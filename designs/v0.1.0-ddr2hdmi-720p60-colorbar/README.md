@@ -93,3 +93,15 @@ https://github.com/dogson50/ddr-multichannel-dma
 上游 Covered Source 使用 CERN-OHL-P-2.0，原有 SPDX、Copyright 和 Source Location 声明均保留。本版本的主要增量是 Logos2 HMIC_S AXI 接口适配、`sfifo` 连续吞吐改进以及 `RFIFO_VIDEO` 握手修复。
 
 `uiFDMA.v` 和 PDS 生成 IP 不属于上述上游仓库的 Covered Source；当前仓库为团队私有上板归档。在将仓库改为公开之前，应单独复核这些文件的许可和再分发条件。
+## 上板实拍
+
+![DDR-to-HDMI 720p60 彩条上板实拍](media/hdmi-colorbar-output.jpg)
+
+上板演示视频作为 `v0.1.0` Release 附件保存：
+
+```text
+v0.1.0-ddr2hdmi-720p60-colorbar-demo.mp4
+```
+
+图片和视频校验值见 [`media/README.md`](media/README.md)。
+
