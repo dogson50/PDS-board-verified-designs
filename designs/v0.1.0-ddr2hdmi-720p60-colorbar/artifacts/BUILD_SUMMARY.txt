@@ -1,0 +1,47 @@
+DDR -> HDMI 彩条修复构建摘要
+================================
+
+构建日期：2026-09-25
+顶层模块：source/colorbar2hdmi_ddr_test.sv
+最终 bitstream：colorbar2hdmi_ddr_test_dma_fix_final_20260925_234038.sbit
+bitstream 大小：9188552 bytes
+bitstream SHA256：574F3312C67E6DDBC167C6666E6FF8C5F30944BE24D98E0DDD66F56EF9D58408
+
+主要修复
+--------
+1. source/ddr/sfifo.v
+   将 256->32 读路径改成双 256-bit 缓存和预取，消除每输出 8 个 32-bit 像素后的固定气泡。
+
+2. source/ddr/RFIFO_VIDEO.v
+   修正 AXI-stream valid/ready 语义：tvalid 只由 FIFO 非空决定；仅在 tvalid && tready 时 pop 并推进坐标、tuser、tlast。
+
+3. source/colorbar2hdmi_ddr_test.sv
+   KEY0/C22 按低有效复位统一连接；watchdog 同步使用低有效判断。
+   mem_dm 从 inout 修正为 output，以匹配 DDR IP 和板级约束。
+
+4. colorbar2hdmi_ddr_test.fdc
+   恢复 HMIC_S DDR PHY 官方 multicycle path 和 clock uncertainty 时序例外。
+
+仿真结果
+--------
+- sfifo_unpack_tb.sv：PASS
+  256 pixels transferred in 256 consecutive read clocks；连续输出无气泡；ready 停顿时 valid/data 保持，恢复后顺序正确。
+
+- dma_axi_bram_tb.sv：PASS
+  32-bit W0 -> 32/256 FIFO -> DMA4DDR_ctrl_v1/uiFDMA -> AXI BRAM -> DMA R0 -> 256/32 FIFO
+  pixels=256, bubbles=0, errors=0
+
+实现和时序
+----------
+- Compile / Synthesize / Device Map / Place / Route / Route Optimize / Report Timing / Generate Bitstream：全部完成。
+- Slow setup WNS：+0.107 ns，Failing Endpoints=0。
+- Slow hold WHS：+0.053 ns，Failing Endpoints=0。
+- pix_clk：74.2501 MHz，相关 setup slack +5.253 ns。
+- ddrphy_sysclk：125.0000 MHz，相关 setup slack +1.199 ns。
+- DDR PHY 跨 lane 最差 setup slack：+0.107 ns。
+- 最终 source 与隔离构建副本中的 4 个修改文件 SHA256 一致。
+
+说明
+----
+主 PDS GUI 工程有活动锁，因此最终构建在隔离副本中完成，避免破坏 GUI 当前会话；本目录中的 bitstream 来自包含全部最终 RTL/约束修复的第二次完整构建。
+KEY0 为低有效复位。正常运行时不要持续按住 KEY0；需要复位时短按后释放。

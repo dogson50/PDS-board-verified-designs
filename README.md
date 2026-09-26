@@ -1,0 +1,41 @@
+# PDS-board-verified-designs
+
+2026 年全国大学生嵌入式芯片与系统设计竞赛 FPGA 创新设计赛道——紫光同创赛题一的各个迭代上板版本。
+
+本仓库只收录经过实际上板验证的 PDS 工程版本。每个版本保存可复现工程输入、仿真记录、最终 bitstream、时序报告以及上板图片/视频索引。
+
+> 仓库当前设置为 Private。项目中包含紫光同创 PDS 生成 IP 和其他第三方依赖；如果未来计划公开仓库，应先逐项检查相应许可与再分发条件。
+
+## 已验证版本
+
+| Tag | 日期 | 版本 | 器件 | 状态 |
+| --- | --- | --- | --- | --- |
+| `v0.1.0` | 2026-09-26 | DDR → HDMI 720p60 Colorbar | Logos2 PG2L200H-6FBB676 | ✅ 上板验证通过 |
+
+版本目录：[`designs/v0.1.0-ddr2hdmi-720p60-colorbar`](designs/v0.1.0-ddr2hdmi-720p60-colorbar)
+
+## 赛题资料
+
+- [`2026 FPGA 创新设计赛道选题指南（紫光同创）`](docs/contest/2026-pango-fpga-innovation-track-topic-guide.pdf)
+
+## 版本归档约定
+
+每次上板验证成功后：
+
+1. 新建 `designs/vX.Y.Z-功能名称/`；
+2. 保存干净的 PDS 工程输入，不提交 `prj_tasks`、ModelSim `work` 等可再生目录；
+3. 保存仿真 testbench、PASS 日志、最终 `.sbit` 和 SHA256；
+4. 在 `media/` 中保存图片，较大的视频优先作为 GitHub Release 附件；
+5. 创建不可变 Git tag 和 GitHub Release。
+
+## 第三方来源
+
+本项目的多通道 DDR DMA RTL 基于：
+
+- `https://github.com/dogson50/ddr-multichannel-dma`
+- 许可证：CERN-OHL-P-2.0
+- Copyright (C) 2026 Xiao Jun
+
+本仓库保留了对应的 SPDX、Copyright 和 Source Location 声明。许可证与 NOTICE 见 [`third_party/ddr-multichannel-dma`](third_party/ddr-multichannel-dma)。
+
+本项目针对紫光同创 Logos2 DDR/HDMI 系统做了集成适配，并重点改进了 `sfifo.v` 的 256→32 位读取路径，使其通过双缓存预取实现连续无气泡像素输出；同时修复了视频读通道 AXI-Stream `valid/ready` 握手。
