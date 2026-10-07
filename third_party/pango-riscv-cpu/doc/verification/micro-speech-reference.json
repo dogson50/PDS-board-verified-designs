@@ -1,0 +1,396 @@
+{
+  "model_sha256": "09e5e2a9dfb2d8ed78802bf18ce297bff54281a66ca18e0c23d69ca14f822a83",
+  "model_bytes": 18800,
+  "schema_version": 3,
+  "tensors": [
+    {
+      "index": 0,
+      "name": "Conv2D_bias",
+      "shape": [
+        8
+      ],
+      "dtype": "INT32",
+      "buffer": 3,
+      "constant_bytes": 32,
+      "scale": [
+        6.329194002319127e-05,
+        1.4514781469188165e-05,
+        7.659821858396754e-05,
+        4.440647171577439e-05,
+        5.7364606618648395e-05,
+        4.921939762425609e-05,
+        8.216375135816634e-05,
+        6.724891863996163e-05
+      ],
+      "zero_point": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 1,
+      "name": "MatMul_bias",
+      "shape": [
+        4
+      ],
+      "dtype": "INT32",
+      "buffer": 1,
+      "constant_bytes": 16,
+      "scale": [
+        4.030073614558205e-05
+      ],
+      "zero_point": [
+        0
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 2,
+      "name": "Relu",
+      "shape": [
+        1,
+        25,
+        20,
+        8
+      ],
+      "dtype": "INT8",
+      "buffer": 9,
+      "constant_bytes": 0,
+      "scale": [
+        0.08418698608875275
+      ],
+      "zero_point": [
+        -128
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 3,
+      "name": "Reshape_1",
+      "shape": [
+        1,
+        1960
+      ],
+      "dtype": "INT8",
+      "buffer": 10,
+      "constant_bytes": 0,
+      "scale": [
+        0.10171568393707275
+      ],
+      "zero_point": [
+        -128
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 4,
+      "name": "Reshape_2",
+      "shape": [
+        1,
+        49,
+        40,
+        1
+      ],
+      "dtype": "INT8",
+      "buffer": 5,
+      "constant_bytes": 0,
+      "scale": [
+        0.10171568393707275
+      ],
+      "zero_point": [
+        -128
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 5,
+      "name": "Reshape_2/shape",
+      "shape": [
+        4
+      ],
+      "dtype": "INT32",
+      "buffer": 6,
+      "constant_bytes": 16,
+      "scale": [],
+      "zero_point": [],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 6,
+      "name": "add_1",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "INT8",
+      "buffer": 4,
+      "constant_bytes": 0,
+      "scale": [
+        0.09173192083835602
+      ],
+      "zero_point": [
+        14
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 7,
+      "name": "final_fc_weights/read/transpose",
+      "shape": [
+        4,
+        4000
+      ],
+      "dtype": "INT8",
+      "buffer": 2,
+      "constant_bytes": 16000,
+      "scale": [
+        0.0004787050711456686
+      ],
+      "zero_point": [
+        0
+      ],
+      "quantized_dimension": 0
+    },
+    {
+      "index": 8,
+      "name": "first_weights/read",
+      "shape": [
+        1,
+        10,
+        8,
+        8
+      ],
+      "dtype": "INT8",
+      "buffer": 8,
+      "constant_bytes": 640,
+      "scale": [
+        0.000622243678662926,
+        0.0001426995440851897,
+        0.000753062020521611,
+        0.00043657448259182274,
+        0.0005639701266773045,
+        0.00048389192670583725,
+        0.0008077786187641323,
+        0.00066114601213485
+      ],
+      "zero_point": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quantized_dimension": 3
+    },
+    {
+      "index": 9,
+      "name": "labels_softmax",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "INT8",
+      "buffer": 7,
+      "constant_bytes": 0,
+      "scale": [
+        0.00390625
+      ],
+      "zero_point": [
+        -128
+      ],
+      "quantized_dimension": 0
+    }
+  ],
+  "operators": [
+    {
+      "index": 0,
+      "op": "RESHAPE",
+      "version": 1,
+      "inputs": [
+        3,
+        5
+      ],
+      "outputs": [
+        4
+      ]
+    },
+    {
+      "index": 1,
+      "op": "DEPTHWISE_CONV_2D",
+      "version": 3,
+      "inputs": [
+        4,
+        8,
+        0
+      ],
+      "outputs": [
+        2
+      ]
+    },
+    {
+      "index": 2,
+      "op": "FULLY_CONNECTED",
+      "version": 4,
+      "inputs": [
+        2,
+        7,
+        1
+      ],
+      "outputs": [
+        6
+      ]
+    },
+    {
+      "index": 3,
+      "op": "SOFTMAX",
+      "version": 2,
+      "inputs": [
+        6
+      ],
+      "outputs": [
+        9
+      ]
+    }
+  ],
+  "input_indices": [
+    3
+  ],
+  "output_indices": [
+    9
+  ],
+  "fixtures": [
+    {
+      "name": "zero_point",
+      "input_sha256": "179c9fe5f27bb407d04c57995aa367677cf714f972ad3a8f66294ba8fa34b08e",
+      "output": [
+        -64,
+        -64,
+        -64,
+        -64
+      ],
+      "predicted_class": 0,
+      "intermediates": {
+        "4": {
+          "sha256": "179c9fe5f27bb407d04c57995aa367677cf714f972ad3a8f66294ba8fa34b08e",
+          "sum": -250880
+        },
+        "2": {
+          "sha256": "f98a0f8991f98b0d9a5d362c01e5292f9170b577ea5aeb6691a59651f36c06eb",
+          "sum": -512000
+        },
+        "6": {
+          "sha256": "ad1ad2b7045dc8cf7a0bbdab21ee5cc3800badac559206e94ff9cf96d2054012",
+          "sum": 56,
+          "values": [
+            14,
+            14,
+            14,
+            14
+          ]
+        },
+        "9": {
+          "sha256": "9de1ee39e1f56d88108b62c11f5fddf01d87615258f8318898311ebf65f03941",
+          "sum": -256,
+          "values": [
+            -64,
+            -64,
+            -64,
+            -64
+          ]
+        }
+      }
+    },
+    {
+      "name": "zero",
+      "input_sha256": "255c3a22d46b57e3f291eac23e404ce7b331400041930a0b43eb777bf8ed06fb",
+      "output": [
+        -128,
+        -121,
+        -120,
+        113
+      ],
+      "predicted_class": 3,
+      "intermediates": {
+        "4": {
+          "sha256": "255c3a22d46b57e3f291eac23e404ce7b331400041930a0b43eb777bf8ed06fb",
+          "sum": 0
+        },
+        "2": {
+          "sha256": "2c0db7f614bf3d196d6f795d122e4cddc3d50e879d13650e75e8dbeb4511f999",
+          "sum": -477123
+        },
+        "6": {
+          "sha256": "5551edf5bd17e3afedae4fee10eeb8ce0ff36eda9e82b75d0e67faddaf062dc2",
+          "sum": 139,
+          "values": [
+            -128,
+            76,
+            77,
+            114
+          ]
+        },
+        "9": {
+          "sha256": "148d1438a60297f93d3e487171329d03aad7a4c4c8c3f6f7765af76869a50162",
+          "sum": -256,
+          "values": [
+            -128,
+            -121,
+            -120,
+            113
+          ]
+        }
+      }
+    },
+    {
+      "name": "ramp",
+      "input_sha256": "7b6f1f9bead9667e4d6e7fd15c5d000b923f0b9577f20948f9e48903639d72aa",
+      "output": [
+        -128,
+        -122,
+        -116,
+        110
+      ],
+      "predicted_class": 3,
+      "intermediates": {
+        "4": {
+          "sha256": "7b6f1f9bead9667e4d6e7fd15c5d000b923f0b9577f20948f9e48903639d72aa",
+          "sum": -1228
+        },
+        "2": {
+          "sha256": "5fff907556d9718a58009847ee50936a8010242d271cf0d173d2cda5bf67b742",
+          "sum": -476068
+        },
+        "6": {
+          "sha256": "a9750db353fecc3a4378fa4928cb0fe10d1e7ca3c21236c24d418371b6c6f337",
+          "sum": 141,
+          "values": [
+            -128,
+            74,
+            81,
+            114
+          ]
+        },
+        "9": {
+          "sha256": "aea9aab5ae302d95d0ca7e968d4248a5fab2bb26b5277785700b6ca3924708b2",
+          "sum": -256,
+          "values": [
+            -128,
+            -122,
+            -116,
+            110
+          ]
+        }
+      }
+    }
+  ]
+}

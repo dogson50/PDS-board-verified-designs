@@ -1,0 +1,16 @@
+source/soc/soc_address_map.vh
+source/soc/soc_axi_addr_decoder.v
+source/soc/soc_axi_master_mux.v
+source/soc/soc_interconnect.v
+source/soc/soc_boot_sram.v
+source/soc/axi32_dma_axis_adapter.v
+source/soc/axi32_loader_write_adapter.v
+source/soc/Imemory_subsystem.v
+source/soc/Dmemory_subsystem.v
+source/soc/cpu_ddr_storage_subsystem.v
+source/uart/uart_rx_phy.v
+source/uart/uart_tx_phy.v
+source/uart/uart_tx_arbiter.v
+source/uart/uart_remote_entry.v
+source/uart/uart_loader.v
+source/uart/soc_uart_axi.v

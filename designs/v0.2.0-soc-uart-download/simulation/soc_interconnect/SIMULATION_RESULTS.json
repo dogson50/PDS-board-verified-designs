@@ -1,0 +1,49 @@
+{
+  "time_utc": "2026-10-07T08:43:39.077990+00:00",
+  "success": true,
+  "scope": "CPU D AXI one-to-two storage/MMIO router; I AXI is direct to Imemory_subsystem",
+  "stages": [
+    {
+      "stage": "vlib",
+      "exit_code": 0,
+      "log": "validation/soc_interconnect/modelsim/vlib.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ]
+    },
+    {
+      "stage": "vlog",
+      "exit_code": 0,
+      "log": "validation/soc_interconnect/modelsim/vlog.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-work",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\soc_interconnect\\modelsim\\work",
+        "+incdir+D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc\\soc_axi_addr_decoder.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc\\soc_axi_master_mux.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc\\soc_interconnect.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\soc_interconnect\\tb_soc_interconnect.sv"
+      ]
+    },
+    {
+      "stage": "vsim",
+      "exit_code": 0,
+      "log": "validation/soc_interconnect/modelsim/vsim.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "D:\\modeltech64_2020.4\\modelsim.ini",
+        "work.tb_soc_interconnect",
+        "-do",
+        "run -all; quit -f"
+      ]
+    }
+  ],
+  "markers": [
+    "# SOC_INTERCONNECT_PASS: D-only decode, backpressure, Boot/DDR routing, and DECERR passed"
+  ]
+}

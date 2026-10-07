@@ -1,0 +1,102 @@
+{
+  "time_utc": "2026-10-06T12:19:52.155735+00:00",
+  "module": "memory_subsystem",
+  "historical": true,
+  "retired": true,
+  "retirement_record": "MEMORY_SUBSYSTEM_REMOVAL.json",
+  "source": "source/soc/memory_subsystem.v",
+  "source_sha256": "aeb933213ee0cfa0c82d6e797bbdf264dff4a74c3d11feb65250a420399e545e",
+  "source_list": "source/soc/soc_sources.f",
+  "registered_in_pds": true,
+  "project_design_inputs": 92,
+  "project_top": "colorbar2hdmi_ddr_test",
+  "board_top_instantiates_memory_subsystem": true,
+  "existing_dma_ddr_connection_replaced": true,
+  "vendor_ddr_phy_instantiated_here": false,
+  "dma_source": "source/ddr/DMA4DDR_ctrl_v1.v",
+  "dma_source_sha256": "d39a0c395737ffbb91eede235cf57ecb468ef7a2c28561babb3bb4396e61ad21",
+  "dma_r2_axis_outputs_added": [
+    "O_R2_tvalid",
+    "O_R2_tlast",
+    "O_R2_tuser"
+  ],
+  "downstream_interface": "DMA4DDR_ctrl_v1 W1/R2 AXIS plus shared 256-bit DDR interconnect",
+  "pds_compile": {
+    "time_utc": "2026-10-06T12:19:29.344599+00:00",
+    "success": true,
+    "scope": "PDS Compile/elaboration; board top module remains colorbar2hdmi_ddr_test and includes CPU+DMA shared DDR",
+    "device": "PG2L200H-6FBB676",
+    "results": [
+      {
+        "top": "memory_subsystem",
+        "success": true,
+        "exit_code": 0,
+        "errors": [],
+        "log": "validation/memory_subsystem/pds_memory_subsystem/compile_console.log",
+        "design_inputs": 1,
+        "warning_count": 9
+      },
+      {
+        "top": "colorbar2hdmi_ddr_test",
+        "success": true,
+        "exit_code": 0,
+        "errors": [],
+        "log": "validation/memory_subsystem/pds_colorbar2hdmi_ddr_test/compile_console.log",
+        "design_inputs": 92,
+        "warning_count": 884
+      }
+    ]
+  },
+  "standalone_simulation": {
+    "time_utc": "2026-10-06T11:52:34.913648+00:00",
+    "success": true,
+    "scope": "Standalone CPU AXI local SRAM plus DMA W1/R2 AXIS FIFOs; DDR PHY and DMA implementation excluded",
+    "stages": [
+      {
+        "stage": "vlib",
+        "exit_code": 0,
+        "log": "validation/memory_subsystem/modelsim/vlib.log",
+        "command": [
+          "D:\\modeltech64_2020.4\\win64\\vlib.exe",
+          "work"
+        ]
+      },
+      {
+        "stage": "vlog",
+        "exit_code": 0,
+        "log": "validation/memory_subsystem/modelsim/vlog.log",
+        "command": [
+          "D:\\modeltech64_2020.4\\win64\\vlog.exe",
+          "-sv",
+          "-work",
+          "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\memory_subsystem\\modelsim\\work",
+          "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc\\memory_subsystem.v",
+          "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\memory_subsystem\\tb_memory_subsystem.sv"
+        ]
+      },
+      {
+        "stage": "vsim",
+        "exit_code": 0,
+        "log": "validation/memory_subsystem/modelsim/vsim.log",
+        "command": [
+          "D:\\modeltech64_2020.4\\win64\\vsim.exe",
+          "-batch",
+          "-modelsimini",
+          "D:\\modeltech64_2020.4\\modelsim.ini",
+          "work.tb_memory_subsystem",
+          "-do",
+          "run -all; quit -f"
+        ]
+      }
+    ],
+    "markers": [
+      "# MEMORY_SUBSYSTEM_PASS: local SRAM, DMA W1/R2 AXIS FIFOs, CSR control, backpressure, and DECERR checks passed"
+    ]
+  },
+  "registration_log": "validation/memory_subsystem/gui_registration.txt",
+  "registration_backup": "backups/before_memory_subsystem_20261006/GUI_saved_before_registration.pds",
+  "project_sha256": "25112ecf4831588ab1ec89fdf0f470e81edd0289a7d3d9a3796be0473ccca6fb",
+  "project_sha256_before_registration": "d5fa5f99e415e3664b0635f570a10e23aa3671873f247fddc30bcc5644cf71c3",
+  "scope": "CPU/DMA shared DDR storage path is integrated; memory_subsystem remains the local DMA CSR/FIFO AXIS endpoint; NPU master port remains reserved",
+  "success": true
+}

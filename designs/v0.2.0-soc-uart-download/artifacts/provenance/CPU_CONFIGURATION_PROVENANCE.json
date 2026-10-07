@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-10-06T11:26:53.754201+00:00",
+  "path": "source/cpu/cpu_subsystem.v",
+  "before_backup": "backups/before_soc_interconnect_20261006/cpu_subsystem_before_local_cache.v",
+  "before_sha256": "29a4c37ac6121eb312410425dc0b92bf9ae0ca92ce13d8d86dad02211dd424df",
+  "current_sha256": "18cc0f6e3f96ddae112bd8f77b23157f38526cde17f45954e8faaf5f7dcbbb81",
+  "change": "Changed default D-Cache range to CPU private DDR window 0x82000000-0x8fffffff; local-cache regression explicitly overrides the parameter.",
+  "reason": "CPU accesses the full DDR window through cpu_ddr_storage_subsystem; video/DMA shared memory remains non-cacheable.",
+  "validated_by": [
+    "validation/cpu_subsystem/SIMULATION_RESULTS.json",
+    "validation/cpu_subsystem/FINAL_AUDIT.json",
+    "validation/cpu_ddr_bridge/SIMULATION_RESULTS.json",
+    "validation/cpu_ddr_storage/COMPILE_RESULTS.json"
+  ]
+}

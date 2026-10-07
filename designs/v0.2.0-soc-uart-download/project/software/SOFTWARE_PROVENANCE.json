@@ -1,0 +1,24 @@
+{
+  "project": "PC2hdmi_720p60_colorbar",
+  "cpu": "RV32IM",
+  "reset_vector": "0x00002000",
+  "boot_sram_range": "0x00000000-0x0000FFFF",
+  "usable_image_range": "0x00002000-0x0000EFFF",
+  "stack_reserved": "0x0000F000-0x0000FFFF",
+  "uart_mmio_base": "0x10000000",
+  "build_entry": "scripts/build_firmware.ps1",
+  "download_entry": "../tools/uart_download.py",
+  "toolchain_requirement": "riscv-none-elf, riscv64-unknown-elf or riscv32-unknown-elf GCC with RV32IM/ILP32",
+  "toolchain_status": "installed outside the project workspace",
+  "toolchain": "xPack GNU RISC-V Embedded GCC 15.2.0-1 Windows x64",
+  "toolchain_root": "D:/riscv_toolchains/xpack-riscv-none-elf-gcc-15.2.0-1",
+  "toolchain_archive_sha256": "85EF714DACD273B1DADF4AF4892774520AC01915BFA6DA816A56E7E41591E09E",
+  "artifacts": ["build/app.elf", "build/app.bin", "build/app.map", "build/app.lst"],
+  "last_build": {
+    "success": true,
+    "entry_point": "0x00002000",
+    "app_bin_bytes": 557,
+    "app_bin_sha256": "d9f3970133e0a190d3e3b040eb3e415ead5ebd2d0932efda7ab4018b136aed37",
+    "app_elf_sha256": "9f4b4747d1728227a0c5f158f272d0f8867e547b65cb6c9f6574bee919cca0ea"
+  }
+}

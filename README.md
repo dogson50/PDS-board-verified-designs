@@ -1,5 +1,7 @@
 # PDS-board-verified-designs
 
+The latest verified archive is [`designs/v0.2.0-soc-uart-download`](designs/v0.2.0-soc-uart-download). It adds the RISC-V SoC, UART firmware download, normal UART MMIO, CPU D AXI storage/MMIO routing, CPU-to-AXIS DDR paths, simulation results, a programmed bitstream, and COM5 hardware evidence.
+
 2026 年全国大学生嵌入式芯片与系统设计竞赛 FPGA 创新设计赛道——紫光同创赛题一的各个迭代上板版本。
 
 本仓库只收录经过实际上板验证的 PDS 工程版本。每个版本保存可复现工程输入、仿真记录、最终 bitstream、时序报告以及上板图片/视频索引。

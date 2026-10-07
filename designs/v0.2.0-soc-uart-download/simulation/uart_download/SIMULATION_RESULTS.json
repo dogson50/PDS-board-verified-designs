@@ -1,0 +1,78 @@
+{
+  "time_utc": "2026-10-07T08:41:12.652387+00:00",
+  "success": true,
+  "scope": "921600 8N1 UART loader, normal RX transparency, CRC-safe 64 KiB Boot SRAM writes, AXI loader adapter",
+  "stages": [
+    {
+      "stage": "vlib",
+      "exit_code": 0,
+      "log": "validation\\uart_download\\modelsim\\vlib.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ]
+    },
+    {
+      "stage": "vlog",
+      "exit_code": 0,
+      "log": "validation\\uart_download\\modelsim\\vlog.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-work",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\uart_download\\modelsim\\work",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\uart\\uart_rx_phy.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\uart\\uart_tx_phy.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\uart\\uart_tx_arbiter.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\uart\\uart_remote_entry.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\uart\\uart_loader.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\uart_download\\tb_uart_download.sv"
+      ]
+    },
+    {
+      "stage": "vsim",
+      "exit_code": 0,
+      "log": "validation\\uart_download\\modelsim\\vsim.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "D:\\modeltech64_2020.4\\modelsim.ini",
+        "work.tb_uart_download",
+        "-do",
+        "run -all; quit -f"
+      ]
+    },
+    {
+      "stage": "vlog_adapter",
+      "exit_code": 0,
+      "log": "validation\\uart_download\\modelsim\\vlog_adapter.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-work",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\uart_download\\modelsim\\work",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\source\\soc\\axi32_loader_write_adapter.v",
+        "D:\\PDS_FPGA_COM\\PC2hdmi_720p60_colorbar\\validation\\uart_download\\tb_axi32_loader_write_adapter.sv"
+      ]
+    },
+    {
+      "stage": "vsim_adapter",
+      "exit_code": 0,
+      "log": "validation\\uart_download\\modelsim\\vsim_adapter.log",
+      "command": [
+        "D:\\modeltech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "D:\\modeltech64_2020.4\\modelsim.ini",
+        "work.tb_axi32_loader_write_adapter",
+        "-do",
+        "run -all; quit -f"
+      ]
+    }
+  ],
+  "markers": [
+    "# UART_DOWNLOAD_PASS: normal RX/TX transparency, BREAK+PING, CRC-safe 64KiB writes, and RUN passed",
+    "# UART_DOWNLOAD_ADAPTER_PASS: decoupled AW/W and B response handshake passed"
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "candidate": "YOLOv3-tiny",
+  "input": [
+    160,
+    160,
+    3
+  ],
+  "classes": 80,
+  "cfg_sha256": "182fbda38d0597ebe2950ac46ad7a8debb4b1647537e1fdfe8f2fa27f28d0f4e",
+  "dense_macs": 411609600,
+  "int8_weight_bytes": 8845488,
+  "folded_int32_bias_bytes": 14776,
+  "peak_materialized_int8_live_bytes": 512000,
+  "layers": [
+    {
+      "index": 0,
+      "op": "convolutional",
+      "inputs": [
+        -1
+      ],
+      "shape": [
+        160,
+        160,
+        16
+      ],
+      "int8_weights": 432,
+      "int32_bias_bytes": 64,
+      "macs": 11059200
+    },
+    {
+      "index": 1,
+      "op": "maxpool",
+      "inputs": [
+        0
+      ],
+      "shape": [
+        80,
+        80,
+        16
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 2,
+      "op": "convolutional",
+      "inputs": [
+        1
+      ],
+      "shape": [
+        80,
+        80,
+        32
+      ],
+      "int8_weights": 4608,
+      "int32_bias_bytes": 128,
+      "macs": 29491200
+    },
+    {
+      "index": 3,
+      "op": "maxpool",
+      "inputs": [
+        2
+      ],
+      "shape": [
+        40,
+        40,
+        32
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 4,
+      "op": "convolutional",
+      "inputs": [
+        3
+      ],
+      "shape": [
+        40,
+        40,
+        64
+      ],
+      "int8_weights": 18432,
+      "int32_bias_bytes": 256,
+      "macs": 29491200
+    },
+    {
+      "index": 5,
+      "op": "maxpool",
+      "inputs": [
+        4
+      ],
+      "shape": [
+        20,
+        20,
+        64
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 6,
+      "op": "convolutional",
+      "inputs": [
+        5
+      ],
+      "shape": [
+        20,
+        20,
+        128
+      ],
+      "int8_weights": 73728,
+      "int32_bias_bytes": 512,
+      "macs": 29491200
+    },
+    {
+      "index": 7,
+      "op": "maxpool",
+      "inputs": [
+        6
+      ],
+      "shape": [
+        10,
+        10,
+        128
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 8,
+      "op": "convolutional",
+      "inputs": [
+        7
+      ],
+      "shape": [
+        10,
+        10,
+        256
+      ],
+      "int8_weights": 294912,
+      "int32_bias_bytes": 1024,
+      "macs": 29491200
+    },
+    {
+      "index": 9,
+      "op": "maxpool",
+      "inputs": [
+        8
+      ],
+      "shape": [
+        5,
+        5,
+        256
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 10,
+      "op": "convolutional",
+      "inputs": [
+        9
+      ],
+      "shape": [
+        5,
+        5,
+        512
+      ],
+      "int8_weights": 1179648,
+      "int32_bias_bytes": 2048,
+      "macs": 29491200
+    },
+    {
+      "index": 11,
+      "op": "maxpool",
+      "inputs": [
+        10
+      ],
+      "shape": [
+        5,
+        5,
+        512
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 12,
+      "op": "convolutional",
+      "inputs": [
+        11
+      ],
+      "shape": [
+        5,
+        5,
+        1024
+      ],
+      "int8_weights": 4718592,
+      "int32_bias_bytes": 4096,
+      "macs": 117964800
+    },
+    {
+      "index": 13,
+      "op": "convolutional",
+      "inputs": [
+        12
+      ],
+      "shape": [
+        5,
+        5,
+        256
+      ],
+      "int8_weights": 262144,
+      "int32_bias_bytes": 1024,
+      "macs": 6553600
+    },
+    {
+      "index": 14,
+      "op": "convolutional",
+      "inputs": [
+        13
+      ],
+      "shape": [
+        5,
+        5,
+        512
+      ],
+      "int8_weights": 1179648,
+      "int32_bias_bytes": 2048,
+      "macs": 29491200
+    },
+    {
+      "index": 15,
+      "op": "convolutional",
+      "inputs": [
+        14
+      ],
+      "shape": [
+        5,
+        5,
+        255
+      ],
+      "int8_weights": 130560,
+      "int32_bias_bytes": 1020,
+      "macs": 3264000
+    },
+    {
+      "index": 16,
+      "op": "yolo",
+      "inputs": [
+        15
+      ],
+      "shape": [
+        5,
+        5,
+        255
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 17,
+      "op": "route",
+      "inputs": [
+        13
+      ],
+      "shape": [
+        5,
+        5,
+        256
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 18,
+      "op": "convolutional",
+      "inputs": [
+        17
+      ],
+      "shape": [
+        5,
+        5,
+        128
+      ],
+      "int8_weights": 32768,
+      "int32_bias_bytes": 512,
+      "macs": 819200
+    },
+    {
+      "index": 19,
+      "op": "upsample",
+      "inputs": [
+        18
+      ],
+      "shape": [
+        10,
+        10,
+        128
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 20,
+      "op": "route",
+      "inputs": [
+        19,
+        8
+      ],
+      "shape": [
+        10,
+        10,
+        384
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    },
+    {
+      "index": 21,
+      "op": "convolutional",
+      "inputs": [
+        20
+      ],
+      "shape": [
+        10,
+        10,
+        256
+      ],
+      "int8_weights": 884736,
+      "int32_bias_bytes": 1024,
+      "macs": 88473600
+    },
+    {
+      "index": 22,
+      "op": "convolutional",
+      "inputs": [
+        21
+      ],
+      "shape": [
+        10,
+        10,
+        255
+      ],
+      "int8_weights": 65280,
+      "int32_bias_bytes": 1020,
+      "macs": 6528000
+    },
+    {
+      "index": 23,
+      "op": "yolo",
+      "inputs": [
+        22
+      ],
+      "shape": [
+        10,
+        10,
+        255
+      ],
+      "int8_weights": 0,
+      "int32_bias_bytes": 0,
+      "macs": 0
+    }
+  ]
+}

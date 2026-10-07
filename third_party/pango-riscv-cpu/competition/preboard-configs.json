@@ -1,0 +1,41 @@
+{
+  "performance": {
+    "top": "competition_top",
+    "implemented": true,
+    "isa": "RV32IM_Zicsr_Zifencei",
+    "machine_mode_only": true,
+    "tcm_base": "0x00000000",
+    "tcm_bytes": 65536,
+    "boot_vector": "0x00002000",
+    "SUPPORT_MUL_E1_BYPASS": 1,
+    "ENABLE_BRANCH_PREDICTOR": 0,
+    "ENABLE_BRANCH_PREDICTOR_REDIRECT": 0,
+    "ENABLE_CUSTOM_DOT4": 0
+  },
+  "application": {
+    "status": "interface plan; DDR/MMIO interconnect not yet integrated",
+    "cpu_cache_top": "riscv_top",
+    "MEM_CACHE_ADDR_MIN": "0x80000000",
+    "MEM_CACHE_ADDR_MAX": "0x80ffffff",
+    "SUPPORT_MUL_E1_BYPASS": 1,
+    "ENABLE_BRANCH_PREDICTOR": 0,
+    "ENABLE_BRANCH_PREDICTOR_REDIRECT": 0,
+    "ENABLE_CUSTOM_DOT4_default": 0,
+    "ENABLE_CUSTOM_DOT4_optional": 1,
+    "ddr_minimum_for_full_map_bytes": 33554432,
+    "axi_data_bits": 32,
+    "axi_id_bits_per_cpu_port": 4,
+    "cache_line_bytes": 32,
+    "cache_refill_beats": 8
+  },
+  "address_map": [
+    {"name": "TCM or application boot SRAM", "start": "0x00000000", "end": "0x0000ffff", "state": "TCM implemented; cache-system SRAM target planned"},
+    {"name": "UART", "start": "0x10000000", "end": "0x10000007", "state": "implemented"},
+    {"name": "GPIO", "start": "0x10000010", "end": "0x1000001b", "state": "implemented"},
+    {"name": "Timer", "start": "0x10000020", "end": "0x10000037", "state": "implemented"},
+    {"name": "Accelerator control", "start": "0x10010000", "end": "0x10010fff", "state": "reserved"},
+    {"name": "DMA control", "start": "0x10011000", "end": "0x10011fff", "state": "reserved"},
+    {"name": "Cacheable DDR", "start": "0x80000000", "end": "0x80ffffff", "state": "planned, physical DDR offset 0"},
+    {"name": "Uncached DMA DDR buffers", "start": "0x81000000", "end": "0x81ffffff", "state": "reserved, physical DDR offset 16 MiB; no alias"}
+  ]
+}

@@ -1,0 +1,214 @@
+﻿
+D:\PDS_FPGA_COM\PC2hdmi_720p60_colorbar\software\build\app.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00002000 <_start>:
+    .type _start, @function
+    .option norvc
+
+_start:
+    /* The linker script places the stack at the top of the 64 KiB Boot SRAM. */
+    la      sp, __stack_top
+    2000:	0000e117          	auipc	sp,0xe
+    2004:	00010113          	mv	sp,sp
+
+    /* Clear .bss before entering C.  No libc or runtime startup is required. */
+    la      t0, __bss_start
+    2008:	00000297          	auipc	t0,0x0
+    200c:	22828293          	addi	t0,t0,552 # 2230 <heartbeat_counter>
+    la      t1, __bss_end
+    2010:	00000317          	auipc	t1,0x0
+    2014:	22430313          	addi	t1,t1,548 # 2234 <__bss_end>
+.Lbss_clear:
+    bgeu    t0, t1, .Lcall_main
+    2018:	0062f863          	bgeu	t0,t1,2028 <_start+0x28>
+    sw      zero, 0(t0)
+    201c:	0002a023          	sw	zero,0(t0)
+    addi    t0, t0, 4
+    2020:	00428293          	addi	t0,t0,4
+    j       .Lbss_clear
+    2024:	ff5ff06f          	j	2018 <_start+0x18>
+
+.Lcall_main:
+    call    main
+    2028:	00000097          	auipc	ra,0x0
+    202c:	040080e7          	jalr	64(ra) # 2068 <main>
+
+.Lhalt:
+    /* A demo application should not return into unmapped memory. */
+    j       .Lhalt
+    2030:	0000006f          	j	2030 <_start+0x30>
+
+00002034 <uart_puts>:
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+}
+
+static void uart_puts(const char *text)
+{
+    while (*text != '\0') {
+    2034:	00054683          	lbu	a3,0(a0)
+    2038:	02068663          	beqz	a3,2064 <uart_puts+0x30>
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    203c:	10000737          	lui	a4,0x10000
+    2040:	00470713          	addi	a4,a4,4 # 10000004 <__stack_top+0xfff0004>
+    2044:	10000637          	lui	a2,0x10000
+        uart_putc(*text++);
+    2048:	00150513          	addi	a0,a0,1
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    204c:	00072783          	lw	a5,0(a4)
+    2050:	0017f793          	andi	a5,a5,1
+    2054:	fe078ce3          	beqz	a5,204c <uart_puts+0x18>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    2058:	00d62023          	sw	a3,0(a2) # 10000000 <__stack_top+0xfff0000>
+    while (*text != '\0') {
+    205c:	00054683          	lbu	a3,0(a0)
+    2060:	fe0694e3          	bnez	a3,2048 <uart_puts+0x14>
+    }
+}
+    2064:	00008067          	ret
+
+00002068 <main>:
+    }
+}
+
+int main(void)
+{
+    uart_puts("\r\nSoC demo started\r\n");
+    2068:	00002537          	lui	a0,0x2
+{
+    206c:	fe010113          	addi	sp,sp,-32 # ffe0 <__stack_limit+0xfe0>
+    uart_puts("\r\nSoC demo started\r\n");
+    2070:	1d450513          	addi	a0,a0,468 # 21d4 <main+0x16c>
+{
+    2074:	00112e23          	sw	ra,28(sp)
+    2078:	00812c23          	sw	s0,24(sp)
+    uart_puts("\r\nSoC demo started\r\n");
+    207c:	00000097          	auipc	ra,0x0
+    2080:	fb8080e7          	jalr	-72(ra) # 2034 <uart_puts>
+    uart_puts("reset_vector=0x");
+    2084:	00002537          	lui	a0,0x2
+    2088:	1ec50513          	addi	a0,a0,492 # 21ec <main+0x184>
+    208c:	00000097          	auipc	ra,0x0
+    2090:	fa8080e7          	jalr	-88(ra) # 2034 <uart_puts>
+    for (shift = 28u; ; shift -= 4u) {
+    2094:	00002437          	lui	s0,0x2
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    2098:	10000737          	lui	a4,0x10000
+    209c:	21c40413          	addi	s0,s0,540 # 221c <digits.0>
+    20a0:	00470713          	addi	a4,a4,4 # 10000004 <__stack_top+0xfff0004>
+    uart_puts("reset_vector=0x");
+    20a4:	03000613          	li	a2,48
+    for (shift = 28u; ; shift -= 4u) {
+    20a8:	01c00693          	li	a3,28
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    20ac:	10000537          	lui	a0,0x10000
+        uart_putc(digits[(value >> shift) & 0xfu]);
+    20b0:	000025b7          	lui	a1,0x2
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    20b4:	00072783          	lw	a5,0(a4)
+    20b8:	0017f793          	andi	a5,a5,1
+    20bc:	fe078ce3          	beqz	a5,20b4 <main+0x4c>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    20c0:	00c52023          	sw	a2,0(a0) # 10000000 <__stack_top+0xfff0000>
+        if (shift == 0u) {
+    20c4:	00068e63          	beqz	a3,20e0 <main+0x78>
+    for (shift = 28u; ; shift -= 4u) {
+    20c8:	ffc68693          	addi	a3,a3,-4
+        uart_putc(digits[(value >> shift) & 0xfu]);
+    20cc:	00d5d7b3          	srl	a5,a1,a3
+    20d0:	00f7f793          	andi	a5,a5,15
+    20d4:	00f407b3          	add	a5,s0,a5
+    20d8:	0007c603          	lbu	a2,0(a5)
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    20dc:	fd9ff06f          	j	20b4 <main+0x4c>
+    uart_puthex32(SOC_RESET_VECTOR);
+    uart_puts("\r\nCPU=RV32IM I-cache+D-cache\r\n");
+    20e0:	00002537          	lui	a0,0x2
+    20e4:	1fc50513          	addi	a0,a0,508 # 21fc <main+0x194>
+    20e8:	00000097          	auipc	ra,0x0
+    20ec:	f4c080e7          	jalr	-180(ra) # 2034 <uart_puts>
+    20f0:	00002837          	lui	a6,0x2
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    20f4:	10000737          	lui	a4,0x10000
+    for (count = 0u; count < 1250000u; ++count) {
+    20f8:	00131537          	lui	a0,0x131
+    20fc:	1d080813          	addi	a6,a6,464 # 21d0 <main+0x168>
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    2100:	00470713          	addi	a4,a4,4 # 10000004 <__stack_top+0xfff0004>
+    for (count = 0u; count < 1250000u; ++count) {
+    2104:	2cf50513          	addi	a0,a0,719 # 1312cf <__stack_top+0x1212cf>
+    2108:	00002eb7          	lui	t4,0x2
+    210c:	000028b7          	lui	a7,0x2
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    2110:	10000637          	lui	a2,0x10000
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    2114:	00d00e13          	li	t3,13
+    2118:	00a00313          	li	t1,10
+    while (*text != '\0') {
+    211c:	06800593          	li	a1,104
+    2120:	1c4e8693          	addi	a3,t4,452 # 21c4 <main+0x15c>
+        uart_putc(*text++);
+    2124:	00168693          	addi	a3,a3,1
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    2128:	00072783          	lw	a5,0(a4)
+    212c:	0017f793          	andi	a5,a5,1
+    2130:	fe078ce3          	beqz	a5,2128 <main+0xc0>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    2134:	00b62023          	sw	a1,0(a2) # 10000000 <__stack_top+0xfff0000>
+    while (*text != '\0') {
+    2138:	0006c583          	lbu	a1,0(a3)
+    213c:	ff0694e3          	bne	a3,a6,2124 <main+0xbc>
+
+    for (;;) {
+        uart_puts("heartbeat=0x");
+        uart_puthex32(++heartbeat_counter);
+    2140:	2308af03          	lw	t5,560(a7) # 2230 <heartbeat_counter>
+    for (shift = 28u; ; shift -= 4u) {
+    2144:	01c00693          	li	a3,28
+        uart_puthex32(++heartbeat_counter);
+    2148:	001f0f13          	addi	t5,t5,1
+    214c:	23e8a823          	sw	t5,560(a7)
+        uart_putc(digits[(value >> shift) & 0xfu]);
+    2150:	00df57b3          	srl	a5,t5,a3
+    2154:	00f7f793          	andi	a5,a5,15
+    2158:	00f407b3          	add	a5,s0,a5
+    215c:	0007c583          	lbu	a1,0(a5)
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    2160:	00072783          	lw	a5,0(a4)
+    2164:	0017f793          	andi	a5,a5,1
+    2168:	fe078ce3          	beqz	a5,2160 <main+0xf8>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    216c:	00b62023          	sw	a1,0(a2)
+        if (shift == 0u) {
+    2170:	00068663          	beqz	a3,217c <main+0x114>
+    for (shift = 28u; ; shift -= 4u) {
+    2174:	ffc68693          	addi	a3,a3,-4
+        uart_putc(digits[(value >> shift) & 0xfu]);
+    2178:	fd9ff06f          	j	2150 <main+0xe8>
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    217c:	00072783          	lw	a5,0(a4)
+    2180:	0017f793          	andi	a5,a5,1
+    2184:	fe078ce3          	beqz	a5,217c <main+0x114>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    2188:	01c62023          	sw	t3,0(a2)
+    while ((SOC_UART_STATUS & SOC_UART_STATUS_TX_READY) == 0u) {
+    218c:	00072783          	lw	a5,0(a4)
+    2190:	0017f793          	andi	a5,a5,1
+    2194:	fe078ce3          	beqz	a5,218c <main+0x124>
+    SOC_UART_TXDATA = (uint32_t)(uint8_t)value;
+    2198:	00662023          	sw	t1,0(a2)
+    for (count = 0u; count < 1250000u; ++count) {
+    219c:	00012623          	sw	zero,12(sp)
+    21a0:	00c12783          	lw	a5,12(sp)
+    21a4:	f6f56ce3          	bltu	a0,a5,211c <main+0xb4>
+        __asm__ volatile ("nop");
+    21a8:	00000013          	nop
+    for (count = 0u; count < 1250000u; ++count) {
+    21ac:	00c12783          	lw	a5,12(sp)
+    21b0:	00178793          	addi	a5,a5,1
+    21b4:	00f12623          	sw	a5,12(sp)
+    21b8:	00c12783          	lw	a5,12(sp)
+    21bc:	fef576e3          	bgeu	a0,a5,21a8 <main+0x140>
+    21c0:	f5dff06f          	j	211c <main+0xb4>
