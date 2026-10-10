@@ -15,6 +15,15 @@ PC 端通过以太网发送 1280×720、RGB565 摄像头图像，板端接收后
 
 RTL、IP、约束、工程输入、时序审计和构建来源记录位于 `project/` 与 `artifacts/`。
 
+## 打开 PDS 工程
+
+使用 PDS 2025.2 时，请在 project/ 目录中打开：
+
+~~~text
+ethernet_rx_r0_hdmi_b044.pds
+~~~
+
+BUILD_INPUT_PROJECT.pds 是本次构建使用的输入工程副本，也可以打开。不要打开 colorbar2hdmi_ddr_test.fdc：.fdc 是约束文件，不是 PDS 工程文件，误打开会提示 “is not PDS project file”。
 ## 一键运行
 
 在 Windows PowerShell 中进入本目录后运行：
