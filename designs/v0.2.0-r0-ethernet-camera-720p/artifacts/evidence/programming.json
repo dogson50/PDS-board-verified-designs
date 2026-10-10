@@ -1,0 +1,90 @@
+{
+  "archive": "D:\\PDS_FPGA_COM\\version_ov5640ddr2hdmi_colorbar\\bitstream\\ethernet_rx_r0_0928B044_20261010_global_fabric",
+  "firmware_id": "0928B044",
+  "bit": "D:\\PDS_FPGA_COM\\version_ov5640ddr2hdmi_colorbar\\bitstream\\ethernet_rx_r0_0928B044_20261010_global_fabric\\build_outputs\\ethernet_video_hdmi_top.sbit",
+  "bit_sha256": "459a98e9f89b7e4ba9f0db7d75cf094521b1000edd25238bed3a82c4f5ba4540",
+  "frozen_inputs_checked": 280,
+  "pre_post_input_provenance_verified": true,
+  "r0_ethernet_return_present": true,
+  "routed_gray_cdc_verified": false,
+  "routed_packet_slot_ownership_verified": true,
+  "packet_slot_bridge_present": true,
+  "routed_descriptor_dual_clock_drm_report_verified": true,
+  "related_io_fabric_handoff": {
+    "launch": "phy0_rx_io",
+    "capture": "phy0_rxc",
+    "rows": [
+      {
+        "check": "setup",
+        "corner": "slow",
+        "launch": "phy0_rx_io",
+        "capture": "phy0_rxc",
+        "slack_ns": 3.592,
+        "failing_endpoints": 0,
+        "total_endpoints": 11,
+        "external_rx": false
+      },
+      {
+        "check": "hold",
+        "corner": "slow",
+        "launch": "phy0_rx_io",
+        "capture": "phy0_rxc",
+        "slack_ns": 1.318,
+        "failing_endpoints": 0,
+        "total_endpoints": 11,
+        "external_rx": false
+      },
+      {
+        "check": "setup",
+        "corner": "fast",
+        "launch": "phy0_rx_io",
+        "capture": "phy0_rxc",
+        "slack_ns": 3.525,
+        "failing_endpoints": 0,
+        "total_endpoints": 11,
+        "external_rx": false
+      },
+      {
+        "check": "hold",
+        "corner": "fast",
+        "launch": "phy0_rx_io",
+        "capture": "phy0_rxc",
+        "slack_ns": 2.259,
+        "failing_endpoints": 0,
+        "total_endpoints": 11,
+        "external_rx": false
+      }
+    ],
+    "missing_checks": [],
+    "passed": true
+  },
+  "fixed_rx_delay_binding": {
+    "selected_binary_tap": 64,
+    "modeled_binary_tap": 0,
+    "mode": "PORT",
+    "selected_matches_modeled": false,
+    "rx_clock_delay_enabled": false,
+    "rx_clock_binary_tap": 28,
+    "raw_pad_capture": true,
+    "modeled_data_control_taps": {
+      "CTRL": 0,
+      "D0": 0,
+      "D1": 0,
+      "D2": 0,
+      "D3": 0
+    }
+  },
+  "rx_input_paths": 40,
+  "rx_min_slack_ns": 0.177,
+  "internal_min_slack_ns": 0.037,
+  "internal_design_summary": "All Constraints Met.",
+  "hardware_accessed": true,
+  "programming_verified": true,
+  "production_release_accepted": false,
+  "at": "20261010_102406",
+  "programmer_rc": 0,
+  "programming_log": "D:\\PDS_FPGA_COM\\version_ov5640ddr2hdmi_colorbar\\bitstream\\ethernet_rx_r0_0928B044_20261010_global_fabric\\hardware\\program_rx_only_20261010_102406.log",
+  "cable_frequency": "1MHz",
+  "reset_before_program": true,
+  "note": "Done/hash only; live UART and video tests remain required."
+}
