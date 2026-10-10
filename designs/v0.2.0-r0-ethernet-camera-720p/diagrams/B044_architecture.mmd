@@ -1,0 +1,44 @@
+flowchart LR
+    subgraph PC[PC 主机]
+        direction TB
+        SENSOR[摄像头]
+        QUALITY[曝光锁定<br/>轻度降噪]
+        SENDER[RGB565 / UDP 发送]
+        RECEIVER[UDP 接收与显示]
+        UARTMON[UART 状态 / 固件 ID]
+        SENSOR --> QUALITY --> SENDER
+        RECEIVER --> WINDOW[FPGA HDMI mirror]
+    end
+
+    subgraph LINK[以太网数据平面]
+        direction TB
+        CABLE[千兆以太网链路]
+        RXPATH[板端接收 / 帧重组]
+        TXPATH[R0 回传]
+        CABLE --> RXPATH
+        TXPATH --> CABLE
+    end
+
+    subgraph FPGA[FPGA 板端]
+        direction TB
+        ACCEPT[W0 准入]
+        BUFFER[DDR3 双向帧缓存]
+        VIDEO[视频读出]
+        R0PATH[accepted stream 镜像]
+        UARTPORT[UART 诊断]
+        RXPATH --> ACCEPT --> BUFFER --> VIDEO
+        ACCEPT --> R0PATH --> TXPATH
+    end
+
+    subgraph DISPLAY[显示输出]
+        direction TB
+        HDMI[HDMI TX]
+        MONITOR[物理 HDMI 显示器]
+        VIDEO --> HDMI --> MONITOR
+    end
+
+    SENDER --> CABLE
+    RXPATH --> ACCEPT
+    R0PATH --> TXPATH
+    TXPATH --> RECEIVER
+    UARTPORT -.-> UARTMON
