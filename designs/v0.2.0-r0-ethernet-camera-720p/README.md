@@ -1,5 +1,7 @@
 # v0.2.0 R0 Ethernet camera to HDMI
 
+**中文说明：** [README_CN.md](README_CN.md)
+
 This is the accepted B044 delivery package for the PGL200Pro / PG2L200H
 board. It receives 1280x720 RGB565 camera frames from the PC over Ethernet,
 writes them through W0 and DDR, displays them on HDMI, and mirrors the
