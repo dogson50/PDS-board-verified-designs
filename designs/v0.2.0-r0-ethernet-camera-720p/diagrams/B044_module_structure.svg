@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1220"/><stop offset="1" stop-color="#17233d"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b6e91"/><stop offset="1" stop-color="#23477a"/></linearGradient>
+  <linearGradient id="net" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123d58"/><stop offset="1" stop-color="#176b78"/></linearGradient>
+  <linearGradient id="mem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31405b"/><stop offset="1" stop-color="#4c4f78"/></linearGradient>
+  <linearGradient id="hdmi" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#513a70"/><stop offset="1" stop-color="#71416e"/></linearGradient>
+  <linearGradient id="ctrl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b3f27"/><stop offset="1" stop-color="#80602d"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".4"/></filter>
+  <marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0L12,6L0,12Z" fill="#66d9e8"/></marker>
+  <style>
+    .title{font:700 32px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#f7fbff}
+    .sub{font:400 16px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#a9bdd2}
+    .head{font:700 19px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#fff}
+    .label{font:700 15px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#fff}
+    .text{font:400 14px 'Microsoft YaHei','Segoe UI',sans-serif;fill:#c0d0e0}
+    .tiny{font:400 13px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#8fa7bc}
+    .wire{stroke:#66d9e8;stroke-width:3;fill:none;marker-end:url(#a)}
+    .wire2{stroke:#91a9ff;stroke-width:2;fill:none;stroke-dasharray:8 7}
+  </style>
+</defs>
+<rect width="1600" height="900" rx="28" fill="url(#bg)"/>
+<text x="70" y="66" class="title">B044 FPGA 模块结构</text>
+<text x="70" y="98" class="sub">顶层模块将以太网接收、W0 准入、DDR 视频缓存、HDMI 输出和 R0 回传组织成一条闭环视频链路</text>
+
+<rect x="550" y="135" width="500" height="105" rx="22" fill="url(#top)" stroke="#65d7eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="800" y="180" text-anchor="middle" class="head">ethernet_video_hdmi_top</text>
+<text x="800" y="208" text-anchor="middle" class="text">0928B044 · frozen top-level integration</text>
+
+<rect x="55" y="305" width="330" height="430" rx="22" fill="#102a3a" stroke="#257b91" stroke-width="2"/>
+<text x="85" y="348" class="head">① Ethernet RX</text>
+<text x="85" y="375" class="tiny">接收、过滤、跨时钟域</text>
+<rect x="85" y="410" width="270" height="72" rx="13" fill="url(#net)"/>
+<text x="105" y="440" class="label">pgl_rgmii_rx</text><text x="105" y="463" class="text">gmii_rx_stage</text>
+<rect x="85" y="500" width="270" height="72" rx="13" fill="url(#net)"/>
+<text x="105" y="530" class="label">gmii_packet_slot_cdc</text><text x="105" y="553" class="text">GMII / system CDC</text>
+<rect x="85" y="590" width="270" height="102" rx="13" fill="url(#net)"/>
+<text x="105" y="620" class="label">MAC + UDP receive</text><text x="105" y="645" class="text">gmii_mac_packet_filter</text><text x="105" y="668" class="text">gmii_fcs_monitor / pc_video_udp_rx</text>
+
+<rect x="440" y="305" width="330" height="430" rx="22" fill="#252946" stroke="#6869a4" stroke-width="2"/>
+<text x="470" y="348" class="head">② W0 + DDR video path</text>
+<text x="470" y="375" class="tiny">接纳数据并完成帧缓存</text>
+<rect x="470" y="410" width="270" height="72" rx="13" fill="url(#mem)"/>
+<text x="490" y="440" class="label">pc_w0_admission</text><text x="490" y="463" class="text">W0 packet admission</text>
+<rect x="470" y="500" width="270" height="72" rx="13" fill="url(#mem)"/>
+<text x="490" y="530" class="label">ethernet_video_link</text><text x="490" y="553" class="text">accepted video stream</text>
+<rect x="470" y="590" width="270" height="102" rx="13" fill="url(#mem)"/>
+<text x="490" y="620" class="label">DDR3 frame buffer</text><text x="490" y="645" class="text">dma_stream_packer</text><text x="490" y="668" class="text">DMA4DDR_ctrl_v1 / WFIFO / RFIFO</text>
+
+<rect x="825" y="305" width="330" height="430" rx="22" fill="#3a2445" stroke="#9a68a3" stroke-width="2"/>
+<text x="855" y="348" class="head">③ HDMI output</text>
+<text x="855" y="375" class="tiny">从 DDR 读出并生成显示时序</text>
+<rect x="855" y="410" width="270" height="102" rx="13" fill="url(#hdmi)"/>
+<text x="875" y="440" class="label">hdmi_readout</text><text x="875" y="465" class="text">DDR pixel readout</text><text x="875" y="488" class="text">frame / line timing</text>
+<rect x="855" y="530" width="270" height="102" rx="13" fill="url(#hdmi)"/>
+<text x="875" y="560" class="label">HDMI control</text><text x="875" y="585" class="text">hdmi_loop</text><text x="875" y="608" class="text">ms7200 / ms7210 / ms72xx</text>
+<rect x="855" y="650" width="270" height="42" rx="13" fill="#5c3565"/>
+<text x="990" y="677" text-anchor="middle" class="label">physical HDMI TX</text>
+
+<rect x="1210" y="305" width="330" height="430" rx="22" fill="#3a3020" stroke="#aa8745" stroke-width="2"/>
+<text x="1240" y="348" class="head">④ R0 + control plane</text>
+<text x="1240" y="375" class="tiny">回传 accepted stream 与 UART 诊断</text>
+<rect x="1240" y="410" width="270" height="102" rx="13" fill="url(#ctrl)"/>
+<text x="1260" y="440" class="label">R0 mirror return</text><text x="1260" y="465" class="text">r0_mirror_tap</text><text x="1260" y="488" class="text">ethernet_r0_return</text>
+<rect x="1240" y="530" width="270" height="72" rx="13" fill="url(#ctrl)"/>
+<text x="1260" y="560" class="label">pgl_rgmii_r0_mirror_tx</text><text x="1260" y="583" class="text">RGMII TX to PC</text>
+<rect x="1240" y="620" width="270" height="72" rx="13" fill="url(#ctrl)"/>
+<text x="1260" y="650" class="label">UART diagnostics</text><text x="1260" y="673" class="text">pc_video_bringup_uart / diag_uart_tx</text>
+
+<path d="M800 240 V275 H220 V400" class="wire"/>
+<path d="M800 240 V275 H605 V400" class="wire"/>
+<path d="M800 240 V275 H990 V400" class="wire"/>
+<path d="M800 240 V275 H1375 V400" class="wire"/>
+<path d="M355 446 H465" class="wire"/>
+<path d="M740 536 H850" class="wire"/>
+<path d="M740 641 H850" class="wire"/>
+<path d="M1125 560 H1235" class="wire2"/>
+<path d="M740 536 C930 780 1160 780 1375 520" class="wire2"/>
+<text x="800" y="815" text-anchor="middle" class="tiny">实线：主视频路径 · 虚线：R0 回传 / 观测路径</text>
+<text x="70" y="860" class="tiny">工程源文件位于 project/source/ethernet、project/source/ddr 与 project/source/hdmi</text>
+</svg>
