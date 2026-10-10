@@ -16,6 +16,15 @@ The latest verified archive is [`designs/v0.2.0-soc-uart-download`](designs/v0.2
 
 版本目录：[`designs/v0.1.0-ddr2hdmi-720p60-colorbar`](designs/v0.1.0-ddr2hdmi-720p60-colorbar)
 
+## B044 R0 以太网摄像头到 HDMI
+
+当前已验收的 B044 R0 版本支持 PC 摄像头经以太网发送到 PGL200Pro / PG2L200H 开发板，板端通过 DDR 输出到物理 HDMI，并将接收流回传到 PC 显示。中文交付说明、运行脚本和验收证据见：
+
+- [B044 中文交付说明](designs/v0.2.0-r0-ethernet-camera-720p/README_CN.md)
+- [B044 英文说明](designs/v0.2.0-r0-ethernet-camera-720p/README.md)
+- [B044 正式标签 v0.2.0-r0-b044](https://github.com/dogson50/PDS-board-verified-designs/tree/v0.2.0-r0-b044/designs/v0.2.0-r0-ethernet-camera-720p)
+
+验收结果：1280×720 实时视频约 29 FPS，实测约每秒丢 1～2 帧，返回 RGB565 像素差异为 0。Bit、源码、下载记录和 SHA256 清单均已归档。
 ## 赛题资料
 
 - [`2026 FPGA 创新设计赛道选题指南（紫光同创）`](docs/contest/2026-pango-fpga-innovation-track-topic-guide.pdf)
