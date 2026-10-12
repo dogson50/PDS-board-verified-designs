@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" role="img" aria-label="R17 · 数据流与软件边界">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#49627c"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324d} .title{font-size:32px;font-weight:700} .sub{font-size:18px;fill:#536e85} .head{font-size:22px;font-weight:700} .body{font-size:18px} .label{font-size:17px;fill:#425f77}</style>
+<rect width="1500" height="1060" fill="#f4f7fb"/><text x="48" y="57" class="title">R17 · 数据流与软件边界</text><text x="48" y="91" class="sub">读取、写回、启动与共享DMA各有明确通路；维护等待完成后才能移交数据</text>
+<text x="48" y="138" class="sub">01  CPU读取</text>
+<rect x="48" y="150" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="182" text-anchor="middle" class="head">CPU + L1</text>
+<text x="200.5" y="211" text-anchor="middle" class="body">L1 miss</text>
+<polyline points="353,200 413,200" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="413" y="150" width="305" height="100" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="182" text-anchor="middle" class="head">统一 L2</text>
+<text x="565.5" y="211" text-anchor="middle" class="body">hit直接返回</text>
+<polyline points="718,200 778,200" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="778" y="150" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="182" text-anchor="middle" class="head">Dmemory · R2</text>
+<text x="930.5" y="211" text-anchor="middle" class="body">L2 miss读取</text>
+<polyline points="1083,200 1143,200" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1143" y="150" width="305" height="100" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="182" text-anchor="middle" class="head">DDR → 返回</text>
+<text x="1295.5" y="211" text-anchor="middle" class="body">填充成功再安装</text>
+<text x="48" y="338" class="sub">02  脏行写回</text>
+<rect x="48" y="350" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="382" text-anchor="middle" class="head">L1 D脏行</text>
+<text x="200.5" y="411" text-anchor="middle" class="body">写回L2</text>
+<polyline points="353,400 413,400" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="413" y="350" width="305" height="100" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="382" text-anchor="middle" class="head">L2 dirty victim</text>
+<text x="565.5" y="411" text-anchor="middle" class="body">替换 / 维护</text>
+<polyline points="718,400 778,400" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="778" y="350" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="382" text-anchor="middle" class="head">Dmemory · W1</text>
+<text x="930.5" y="411" text-anchor="middle" class="body">等待写完成</text>
+<polyline points="1083,400 1143,400" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1143" y="350" width="305" height="100" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="382" text-anchor="middle" class="head">DDR</text>
+<text x="1295.5" y="411" text-anchor="middle" class="body">失败保留脏victim</text>
+<text x="48" y="538" class="sub">03  大程序启动</text>
+<rect x="48" y="550" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="582" text-anchor="middle" class="head">Boot SRAM</text>
+<text x="200.5" y="611" text-anchor="middle" class="body">reset = 0x2000</text>
+<polyline points="353,600 413,600" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="413" y="550" width="305" height="100" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="582" text-anchor="middle" class="head">UART / SD读取</text>
+<text x="565.5" y="611" text-anchor="middle" class="body">XSBI镜像与CRC</text>
+<polyline points="718,600 778,600" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="778" y="550" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="582" text-anchor="middle" class="head">DDR应用区</text>
+<text x="930.5" y="611" text-anchor="middle" class="body">装载 + 缓存维护</text>
+<polyline points="1083,600 1143,600" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1143" y="550" width="305" height="100" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="582" text-anchor="middle" class="head">CPU跳转</text>
+<text x="1295.5" y="611" text-anchor="middle" class="body">应用校验PASS</text>
+<text x="48" y="738" class="sub">04  SD DMA</text>
+<rect x="48" y="750" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="782" text-anchor="middle" class="head">SD卡 · FIFO</text>
+<text x="200.5" y="811" text-anchor="middle" class="body">只读现有扇区</text>
+<polyline points="353,800 413,800" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="413" y="750" width="305" height="100" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="782" text-anchor="middle" class="head">sd_dma_axis_writer</text>
+<text x="565.5" y="811" text-anchor="middle" class="body">32bit数据 / WSTRB</text>
+<polyline points="718,800 778,800" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="778" y="750" width="305" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="782" text-anchor="middle" class="head">DMA · W2 → DDR</text>
+<text x="930.5" y="811" text-anchor="middle" class="body">共享非缓存窗口</text>
+<polyline points="1083,800 1143,800" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1143" y="750" width="305" height="100" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="782" text-anchor="middle" class="head">CPU检查</text>
+<text x="1295.5" y="811" text-anchor="middle" class="body">逐字与边界保护</text>
+<text x="48" y="932" class="sub">缓存维护：L1完成 → L2维护请求 → done/error → CPU继续；代码修改还需FENCE.I。</text>
+<text x="48" y="970" class="sub">SD/视频DMA无硬件snoop；共享缓冲使用非缓存窗口。本次未集成NPU、未重测CoreMark。</text>
+<text x="48" y="1008" class="sub">第03行UART与SD是两个启动来源的功能概括，不代表所有SD启动数据都必经W2 DMA。</text>
+</svg>

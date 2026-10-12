@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1030" viewBox="0 0 1500 1030" role="img" aria-label="R17 · 标准 L2 SoC 架构">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#49627c"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324d} .title{font-size:32px;font-weight:700} .sub{font-size:18px;fill:#536e85} .head{font-size:22px;font-weight:700} .body{font-size:18px} .label{font-size:17px;fill:#425f77}</style>
+<rect width="1500" height="1030" fill="#f4f7fb"/><text x="48" y="57" class="title">R17 · 标准 L2 SoC 架构</text><text x="48" y="91" class="sub">PG2L200H-6FBB676  |  S30 CPU  |  soc_clk_200 = 200MHz  |  2026-10-12 实板验证</text>
+<rect x="490" y="130" width="520" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="162" text-anchor="middle" class="head">S30 RISC-V CPU</text>
+<text x="750.0" y="191" text-anchor="middle" class="body">L1 I-cache 16KiB  /  L1 D-cache 16KiB</text>
+<rect x="490" y="285" width="520" height="125" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="317" text-anchor="middle" class="head">统一 L2 · 64KiB</text>
+<text x="750.0" y="346" text-anchor="middle" class="body">2路 × 1024组 × 32B行</text>
+<text x="750.0" y="371" text-anchor="middle" class="body">write-back / write-allocate · non-inclusive</text>
+<polyline points="750,230 750,285" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="930" y="261" text-anchor="middle" class="label">I / D AXI + 维护旁带</text>
+<rect x="490" y="470" width="520" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="502" text-anchor="middle" class="head">AXI 路由与存储端点</text>
+<text x="750.0" y="531" text-anchor="middle" class="body">Imemory / Dmemory / soc_interconnect</text>
+<polyline points="750,410 750,470" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="932" y="447" text-anchor="middle" class="label">缓存行 / 非缓存旁路</text>
+<rect x="65" y="285" width="320" height="125" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="225.0" y="317" text-anchor="middle" class="head">Boot 与外设</text>
+<text x="225.0" y="346" text-anchor="middle" class="body">64KiB Boot SRAM</text>
+<text x="225.0" y="371" text-anchor="middle" class="body">UART / SD 寄存器 / LED</text>
+<polyline points="490,523 225,523 225,410" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="355" y="501" text-anchor="middle" class="label">Boot / MMIO bypass</text>
+<rect x="1110" y="285" width="330" height="125" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1275.0" y="317" text-anchor="middle" class="head">SD 卡与 DMA</text>
+<text x="1275.0" y="346" text-anchor="middle" class="body">SD FIFO → W2</text>
+<text x="1275.0" y="371" text-anchor="middle" class="body">共享窗口 bypass</text>
+<rect x="65" y="650" width="320" height="110" rx="12" fill="#eee6f7" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="225.0" y="682" text-anchor="middle" class="head">视频通路</text>
+<text x="225.0" y="711" text-anchor="middle" class="body">Colorbar → W0</text>
+<text x="225.0" y="736" text-anchor="middle" class="body">R0 → HDMI</text>
+<rect x="490" y="650" width="520" height="110" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="682" text-anchor="middle" class="head">DMA4DDR_ctrl_v1</text>
+<text x="750.0" y="711" text-anchor="middle" class="body">CPU：W1 / R2 / R3    SD：W2</text>
+<text x="750.0" y="736" text-anchor="middle" class="body">唯一物理 DDR AXI master</text>
+<polyline points="750,575 750,650" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="960" y="615" text-anchor="middle" class="label">CPU命令 + 32bit AXIS</text>
+<polyline points="1275,410 1275,705 1010,705" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1355" y="553" text-anchor="middle" class="label">SD数据流</text>
+<polyline points="385,705 490,705" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="490" y="825" width="520" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="857" text-anchor="middle" class="head">DDR3 控制器 / PHY / 外部 DDR</text>
+<text x="750.0" y="886" text-anchor="middle" class="body">256bit AXI · DMA/FIFO连接各时钟域</text>
+<polyline points="750,760 750,825" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="48" y="975" class="sub">L2 仅服务 CPU 缓存层次；SD/视频 DMA 不经过 L2。逻辑结构图，非物理布图；返回响应沿对应通路。</text>
+</svg>

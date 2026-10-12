@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1190" viewBox="0 0 1500 1190" role="img" aria-label="R17 · 模块连接">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#49627c"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324d} .title{font-size:32px;font-weight:700} .sub{font-size:18px;fill:#536e85} .head{font-size:22px;font-weight:700} .body{font-size:18px} .label{font-size:17px;fill:#425f77}</style>
+<rect width="1500" height="1190" fill="#f4f7fb"/><text x="48" y="57" class="title">R17 · 模块连接</text><text x="48" y="91" class="sub">缓存行 I/D 合流 → L2 → Dmemory R2/W1；非缓存 I 保留 Imemory R3/Boot 通路</text>
+<rect x="400" y="125" width="700" height="90" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="157" text-anchor="middle" class="head">cpu_subsystem + 同步排空 / 响应寄存边界</text>
+<text x="750.0" y="186" text-anchor="middle" class="body">I AXI / D AXI / L1→L2维护请求与完成</text>
+<rect x="400" y="265" width="700" height="90" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="297" text-anchor="middle" class="head">l2_axi_unified</text>
+<text x="750.0" y="326" text-anchor="middle" class="body">I/D仲裁、8拍行判定、bypass、响应分发</text>
+<polyline points="750,215 750,265" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="480" y="410" width="540" height="95" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="442" text-anchor="middle" class="head">l2_cache_core</text>
+<text x="750.0" y="471" text-anchor="middle" class="body">64KiB tag / data / dirty / victim / 维护</text>
+<polyline points="750,355 750,410" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="842" y="387" text-anchor="middle" class="label">32B行</text>
+<rect x="480" y="550" width="540" height="90" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="582" text-anchor="middle" class="head">l2_line_axi_bridge</text>
+<text x="750.0" y="611" text-anchor="middle" class="body">整行 ↔ AXI32八拍读写</text>
+<polyline points="750,505 750,550" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="50" y="550" width="340" height="90" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="220.0" y="582" text-anchor="middle" class="head">Imemory_subsystem</text>
+<text x="220.0" y="611" text-anchor="middle" class="body">非缓存 I → Boot / R3</text>
+<polyline points="400,310 220,310 220,550" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<text x="310" y="437" text-anchor="middle" class="label">m_i bypass</text>
+<rect x="480" y="705" width="540" height="90" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="737" text-anchor="middle" class="head">soc_interconnect</text>
+<text x="750.0" y="766" text-anchor="middle" class="body">m_d + UART loader → 存储 / MMIO</text>
+<polyline points="750,640 750,705" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="867" y="679" text-anchor="middle" class="label">行填充 / 写回</text>
+<polyline points="1100,310 1135,310 1135,750 1020,750" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<text x="1250" y="529" text-anchor="middle" class="label">D bypass</text>
+<rect x="50" y="705" width="340" height="90" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="220.0" y="737" text-anchor="middle" class="head">soc_peripheral_subsystem</text>
+<text x="220.0" y="766" text-anchor="middle" class="body">UART / SD / LED</text>
+<polyline points="480,750 390,750" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="480" y="850" width="540" height="90" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="882" text-anchor="middle" class="head">Dmemory_subsystem</text>
+<text x="750.0" y="911" text-anchor="middle" class="body">Boot SRAM / DDR R2读 + W1写</text>
+<polyline points="750,795 750,850" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="50" y="850" width="340" height="90" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="220.0" y="882" text-anchor="middle" class="head">soc_boot_sram</text>
+<text x="220.0" y="911" text-anchor="middle" class="body">I / D共享64KiB</text>
+<polyline points="480,895 390,895" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<polyline points="220,640 220,675 30,675 30,895 50,895" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="400" y="1005" width="700" height="90" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="1037" text-anchor="middle" class="head">DMA4DDR_ctrl_v1 → DDR3 IP</text>
+<text x="750.0" y="1066" text-anchor="middle" class="body">CPU R3 / R2 / W1；并列视频 W0/R0 与 SD W2</text>
+<polyline points="750,940 750,1005" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<polyline points="50,595 15,595 15,1050 400,1050" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="170" y="1034" text-anchor="middle" class="label">R3</text>
+<text x="48" y="1150" class="sub">实线：缓存行/存储或模块连接。虚线：绕过L2缓存阵列。图中省略反向AXI响应及单根控制信号。</text>
+</svg>

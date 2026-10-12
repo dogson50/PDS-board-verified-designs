@@ -1,0 +1,71 @@
+# vsim -batch -modelsimini D:/modeltech64_2020.4/modelsim.ini -L work work.tb_ddr_boot "+CHECKWORDS=2048" -do "run.do" -l transcript.log 
+# Start time: 14:25:52 on Oct 12,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 46, found 38.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_tstrb_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_tdata_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_tvalid_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_write_start_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_filesize_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'dma_w2_addr_base_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'led_bus_override_o'.
+# ** Warning: E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(32): (vopt-2718) [TFMPC] - Missing connection for port 'led_bus_value_o'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=9.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_ddr_boot(fast)
+# Loading work.dcache_axi_axi(fast)
+# 
+# do run.do
+# BOOT_UART:XINGSHU_BOOT_V1 READY
+# CWC_PACKET_BEGIN idx=0 cmd=0 off=00000000 len=52 exp=0 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=0 ack=0 nak=1 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=1 cmd=52 off=00000034 len=52 exp=0 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=1 ack=0 nak=2 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=2 cmd=104 off=00000068 len=52 exp=1 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=2 ack=1 nak=2 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=3 cmd=156 off=0000009c len=20 exp=0 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=3 ack=1 nak=3 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=4 cmd=176 off=000000b0 len=1044 exp=0 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=4 ack=1 nak=4 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=5 cmd=1220 off=000004c4 len=1044 exp=0 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=5 ack=1 nak=5 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_BEGIN idx=6 cmd=2264 off=000008d8 len=1044 exp=1 flags=0 mem0=a5a5a5a5 writes=0 r2=0 r3=0 l2v0=0 l2d0=0 l2tag0=xxxxx
+# CWC_PACKET_RESP idx=6 ack=2 nak=5 mem0=a5a5a5a5 writes=0 r2=32 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_BEGIN idx=7 cmd=3308 off=00000cec len=1044 exp=1 flags=1 mem0=a5a5a5a5 writes=0 r2=32 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_RESP idx=7 ack=3 nak=5 mem0=a5a5a5a5 writes=0 r2=32 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_BEGIN idx=8 cmd=4352 off=00001100 len=1044 exp=1 flags=0 mem0=a5a5a5a5 writes=0 r2=32 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_RESP idx=8 ack=4 nak=5 mem0=a5a5a5a5 writes=0 r2=64 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_BEGIN idx=9 cmd=5396 off=00001514 len=1044 exp=1 flags=0 mem0=a5a5a5a5 writes=0 r2=64 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_RESP idx=9 ack=5 nak=5 mem0=a5a5a5a5 writes=0 r2=96 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_BEGIN idx=10 cmd=6440 off=00001928 len=1044 exp=1 flags=0 mem0=a5a5a5a5 writes=0 r2=96 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_RESP idx=10 ack=6 nak=5 mem0=a5a5a5a5 writes=0 r2=128 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_PACKET_BEGIN idx=11 cmd=7484 off=00001d3c len=20 exp=0 flags=4 mem0=a5a5a5a5 writes=0 r2=128 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_BEFORE_CORRUPT mem40=a5a5a5a5 mem40_20=a5a5a5a5 mem100=a5a5a5a5 writes=0 l2v0=1 l2d0=0 l2tag0=10800 l2data0=a5a5a5a5 l2v1=0 l2d1=0 l2tag1=xxxxx dc_state=3 dc_flush=0 dc_tag0=000000 dc_data0=xxxxxxxx
+# CWC_MAINT_COMPLETE c=9634195 mem0=100022b7 writes=128 wleft=0 dw=0
+# CWC_EXTERNAL_CORRUPT c=9634196 before=100022b7 after=100022b6
+# CWC_MAINT_RETIRE c=9634197 pc=00002260 armed=0 mem0=100022b6 writes=128 wleft=0 dw=0 maint_req=0 maint_pend=0 maint_ready=1 maint_done=0 l2wait=0 l1done=1 coreack=0 l2state=0 l2core=1 l2busy=0 dcstate=3 dcflush=0 dcack=0 dcreq=1
+# CWC_PACKET_RESP idx=11 ack=6 nak=6 mem0=100022b6 writes=128 r2=256 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_AFTER_CORRUPT mem=100022b6 l2v0=1 l2d0=0 l2tag0=10800 l2v1=0 l2d1=0 l2tag1=xxxxx
+# CWC_PACKET_BEGIN idx=12 cmd=7504 off=00001d50 len=20 exp=1 flags=3 mem0=100022b6 writes=128 r2=256 r3=0 l2v0=1 l2d0=0 l2tag0=10800
+# CWC_MAINT_RETIRE c=10017757 pc=00002260 armed=0 mem0=100022b7 writes=128 wleft=0 dw=0 maint_req=0 maint_pend=0 maint_ready=1 maint_done=0 l2wait=0 l1done=1 coreack=0 l2state=0 l2core=1 l2busy=0 dcstate=3 dcflush=0 dcack=0 dcreq=1
+# CWC_MAINT_RETIRE c=10406022 pc=00002298 armed=0 mem0=100022b7 writes=256 wleft=0 dw=0 maint_req=0 maint_pend=0 maint_ready=1 maint_done=0 l2wait=0 l1done=1 coreack=0 l2state=0 l2core=1 l2busy=0 dcstate=3 dcflush=0 dcack=0 dcreq=1
+# CWC_PACKET_RESP idx=12 ack=7 nak=6 mem0=100022b7 writes=256 r2=512 r3=0 l2v0=0 l2d0=0 l2tag0=10800
+# L2_INTEGRATION_COUNTS commands=514 hits=256 misses=514 memory_commands=514 transfers=4112
+# DDR_BOOT_SIM_PASS cycles=10416339 packets=13 ack=7 nak=6 ddr_retired=16 writes=256 r2=514 r3=0 maint=3 private_stores=2048 post_flush_corruptions=1
+# ** Note: $finish    : E:/PDS_CPU/L2_R17_COMBINED_SYNTH/sim_cwc/tb.sv(177)
+#    Time: 52081845 ns  Iteration: 1  Instance: /tb_ddr_boot
+# End time: 14:27:02 on Oct 12,2026, Elapsed time: 0:01:10
+# Errors: 0, Warnings: 9

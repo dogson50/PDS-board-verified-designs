@@ -1,6 +1,8 @@
 # PDS-board-verified-designs
 
-The latest verified archive is [`designs/v0.2.0-soc-uart-download`](designs/v0.2.0-soc-uart-download). It adds the RISC-V SoC, UART firmware download, normal UART MMIO, CPU D AXI storage/MMIO routing, CPU-to-AXIS DDR paths, simulation results, a programmed bitstream, and COM5 hardware evidence.
+最新上板验证版本为 **[v0.3.0 · S30 标准 L2 SoC · R17](designs/v0.3.0-s30-standard-l2-r17)**：200MHz 时序通过、64KiB 统一 L2、UART/SD DDR 大程序启动、SD DMA 与三轮实板可靠性验证。附中文更新说明、SoC 架构图、模块连接图、数据流 SVG、PPA、原始源码与已下载 bit。
+
+此前的 [v0.2.0 UART SoC 归档](designs/v0.2.0-soc-uart-download) 继续保留。
 
 2026 年全国大学生嵌入式芯片与系统设计竞赛 FPGA 创新设计赛道——紫光同创赛题一的各个迭代上板版本。
 
@@ -12,6 +14,7 @@ The latest verified archive is [`designs/v0.2.0-soc-uart-download`](designs/v0.2
 
 | Tag | 日期 | 版本 | 器件 | 状态 |
 | --- | --- | --- | --- | --- |
+| `v0.3.0-s30-standard-l2-r17` | 2026-10-12 | S30 + 64KiB 标准 L2，200MHz，UART/SD 大程序 | Logos2 PG2L200H-6FBB676 | ✅ 时序及实板功能验证通过 |
 | `v0.1.0` | 2026-09-26 | DDR → HDMI 720p60 Colorbar | Logos2 PG2L200H-6FBB676 | ✅ 上板验证通过 |
 
 版本目录：[`designs/v0.1.0-ddr2hdmi-720p60-colorbar`](designs/v0.1.0-ddr2hdmi-720p60-colorbar)

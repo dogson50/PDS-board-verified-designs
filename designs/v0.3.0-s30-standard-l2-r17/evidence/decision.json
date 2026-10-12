@@ -1,0 +1,26 @@
+{
+  "decision": "retain_as_next_timing_candidate_R9_remains_functional_baseline",
+  "source_hash_mismatches": [],
+  "lookup_cells": {
+    "GTP_DFF_C": 32
+  },
+  "failures": [
+    {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[13]/CLK (GTP_DFF_CE)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_axi/u_req/count_q[0]/CE (GTP_DFF_CE)",
+      "slack": -0.024
+    },
+    {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[13]/CLK (GTP_DFF_CE)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_axi/u_req/count_q[1]/CE (GTP_DFF_CE)",
+      "slack": -0.024
+    }
+  ],
+  "lookup_worst_exported": {
+    "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/fetch_read_slot_q/CLK (GTP_DFF_C)",
+    "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[0]/D (GTP_DFF_C)",
+    "slack": 0.003
+  },
+  "simulation": "not_run",
+  "pnr": "not_run"
+}

@@ -1,0 +1,86 @@
+--- R9/dcache_core.v
++++ R17/dcache_core.v
+@@ -684,36 +684,47 @@
+ else if (state_q == STATE_EVICT && pmem_accept_w)
+     data_write_addr_q <= data_write_addr_q + 1;
+ 
+-// Data RAM address
+-always @ *
+-begin
+-    data_addr_x_r = mem_addr_i[CACHE_DATA_ADDR_W+2-1:2];
+-    data_addr_m_r = mem_addr_m_q[CACHE_DATA_ADDR_W+2-1:2];
+-
+-    // Line refill / evict
++// R16: resolve state-only address choices before the late eviction decision.
++// Both candidates retain the original refill/evict and sweep priority.
++reg [CACHE_DATA_ADDR_W-1:0] data_normal_x_r, data_normal_m_r;
++reg [CACHE_DATA_ADDR_W-1:0] data_evict_x_r, data_evict_m_r;
++wire [CACHE_DATA_ADDR_W-1:0] data_normal_x_w /* synthesis syn_keep=1 */ = data_normal_x_r;
++wire [CACHE_DATA_ADDR_W-1:0] data_normal_m_w /* synthesis syn_keep=1 */ = data_normal_m_r;
++wire [CACHE_DATA_ADDR_W-1:0] data_evict_x_w /* synthesis syn_keep=1 */ = data_evict_x_r;
++wire [CACHE_DATA_ADDR_W-1:0] data_evict_m_w /* synthesis syn_keep=1 */ = data_evict_m_r;
++always @ *
++begin
++    data_normal_x_r = mem_addr_i[CACHE_DATA_ADDR_W+2-1:2];
++    data_normal_m_r = mem_addr_m_q[CACHE_DATA_ADDR_W+2-1:2];
++    if (state_q == STATE_READ)
++        data_normal_x_r = mem_addr_m_q[CACHE_DATA_ADDR_W+2-1:2];
++    data_evict_x_r = {mem_addr_m_q[`DCACHE_TAG_REQ_RNG], {(DCACHE_LINE_SIZE_W-2){1'b0}}};
++    data_evict_m_r = data_evict_x_r;
+     if (state_q == STATE_REFILL || state_q == STATE_EVICT)
+     begin
+-        data_addr_x_r = data_write_addr_q;
+-        data_addr_m_r = data_addr_x_r;
++        data_normal_x_r = data_write_addr_q;
++        data_normal_m_r = data_write_addr_q;
++        data_evict_x_r = data_write_addr_q;
++        data_evict_m_r = data_write_addr_q;
+     end
+     else if (state_q == STATE_FLUSH || state_q == STATE_RESET)
+     begin
+-        data_addr_x_r = {flush_addr_q, {(DCACHE_LINE_SIZE_W-2){1'b0}}};
+-        data_addr_m_r = data_addr_x_r;
+-    end
+-    else if (enter_eviction_r)
+-    begin
+-        data_addr_x_r = {mem_addr_m_q[`DCACHE_TAG_REQ_RNG], {(DCACHE_LINE_SIZE_W-2){1'b0}}};
+-        data_addr_m_r = data_addr_x_r;
+-    end
+-    // Lookup post refill
+-    else if (state_q == STATE_READ)
+-    begin
+-        data_addr_x_r = mem_addr_m_q[CACHE_DATA_ADDR_W+2-1:2];
+-    end
+-    // Possible line update on write
+-    else
+-        data_addr_m_r = mem_addr_m_q[CACHE_DATA_ADDR_W+2-1:2];
++        data_normal_x_r = {flush_addr_q, {(DCACHE_LINE_SIZE_W-2){1'b0}}};
++        data_normal_m_r = data_normal_x_r;
++        data_evict_x_r = data_normal_x_r;
++        data_evict_m_r = data_normal_x_r;
++    end
++end
++always @ *
++begin
++    // Procedural if preserves the original X/Z fall-through semantics.
++    data_addr_x_r = data_normal_x_w;
++    data_addr_m_r = data_normal_m_w;
++    if (enter_eviction_r)
++    begin
++        data_addr_x_r = data_evict_x_w;
++        data_addr_m_r = data_evict_m_w;
++    end
+ end
+ 
+ 
+--- R9/icache.v
++++ R17/icache.v
+@@ -201,6 +201,8 @@
+ //-----------------------------------------------------------------
+ // Lookup address
+ //-----------------------------------------------------------------
++// R14: keep an independent address bank and map its hold mux to D.
++(* syn_preserve = 1, syn_keep = 1, syn_useenables = 0 *)
+ reg [31:0] lookup_addr_q;
+ 
+ always @ (posedge clk_i or posedge rst_i)

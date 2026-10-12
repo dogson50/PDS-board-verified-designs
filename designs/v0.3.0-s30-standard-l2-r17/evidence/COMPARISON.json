@@ -1,0 +1,64 @@
+{
+  "L2_R9_CPU_SD_SYNTH": {
+    "lut": 21604.0,
+    "ff": 25797.0,
+    "drm": 145.0,
+    "latch": 0.0,
+    "wns": -0.121,
+    "tns": -6.446,
+    "endpoints": 58,
+    "worst": [
+      {
+        "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/fetch_read_slot_q/CLK (GTP_DFF_C)",
+        "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[2]/CE (GTP_DFF_CE)",
+        "slack": -0.121
+      }
+    ],
+    "u_fetch": {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/fetch_read_slot_q/CLK (GTP_DFF_C)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[2]/CE (GTP_DFF_CE)",
+      "slack": -0.121
+    },
+    "u_dcache": {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[13]/CLK (GTP_DFF_CE)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_data0/ram_2_bwe_2/ADDRB[4] (GTP_DRM36K_E1)",
+      "slack": -0.109
+    },
+    "u_l2_unified": {
+      "start": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[6]/CLK (GTP_DFF_R)",
+      "end": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/data0_1_0/ADDRB[5] (GTP_DRM36K_E1)",
+      "slack": 0.192
+    }
+  },
+  "L2_R17_COMBINED_SYNTH": {
+    "lut": 21663.0,
+    "ff": 25799.0,
+    "drm": 145.0,
+    "latch": 0.0,
+    "wns": -0.024,
+    "tns": -0.048,
+    "endpoints": 2,
+    "worst": [
+      {
+        "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[13]/CLK (GTP_DFF_CE)",
+        "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_axi/u_req/count_q[0]/CE (GTP_DFF_CE)",
+        "slack": -0.024
+      }
+    ],
+    "u_fetch": {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/fetch_read_slot_q/CLK (GTP_DFF_C)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/icache_fetch_q/D (GTP_DFF_C)",
+      "slack": 0.003
+    },
+    "u_dcache": {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[13]/CLK (GTP_DFF_CE)",
+      "end": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_axi/u_req/count_q[0]/CE (GTP_DFF_CE)",
+      "slack": -0.024
+    },
+    "u_l2_unified": {
+      "start": "u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_axi/u_req/count_q[0]/CLK (GTP_DFF_CE)",
+      "end": "u_cpu_ddr_storage/u_l2_unified/line_addr_q[5]/CE (GTP_DFF_CE)",
+      "slack": 0.14
+    }
+  }
+}
