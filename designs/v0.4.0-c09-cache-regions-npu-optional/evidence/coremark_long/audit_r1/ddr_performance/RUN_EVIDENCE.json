@@ -1,0 +1,154 @@
+{
+  "kind": "board",
+  "iterations": 10000,
+  "cycles": 4824924418,
+  "measured_clock_hz": 200017642.03200406,
+  "retired": "not_collected",
+  "retired_wider_bracket": 2482039042,
+  "validation_runs": {
+    "performance": {
+      "seeds": [
+        0,
+        0,
+        102
+      ],
+      "crc": {
+        "seedcrc": [
+          "e9f5"
+        ],
+        "crclist": [
+          "e714"
+        ],
+        "crcmatrix": [
+          "1fd7"
+        ],
+        "crcstate": [
+          "8e3a"
+        ],
+        "crcfinal": [
+          "988c"
+        ]
+      },
+      "expected_crc": {
+        "seedcrc": [
+          "e9f5"
+        ],
+        "crclist": [
+          "e714"
+        ],
+        "crcmatrix": [
+          "1fd7"
+        ],
+        "crcstate": [
+          "8e3a"
+        ],
+        "crcfinal": [
+          "988c"
+        ]
+      },
+      "run_artifact": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_ddr_performance_0\\run.uart",
+        "sha256": "544a6b4fb103a4279f0d337438c4dc651c1479a48419f8d4d6809e83c9e56813"
+      },
+      "expected_crc_artifact": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\GOLDEN.json",
+        "sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83"
+      },
+      "expected_crc_source_commit": "1f483d5b8316753a742cbf5590caf5bd0a4e4777"
+    },
+    "validation": {
+      "seeds": [
+        13333,
+        13333,
+        102
+      ],
+      "crc": {
+        "seedcrc": [
+          "18f2"
+        ],
+        "crclist": [
+          "e3c1"
+        ],
+        "crcmatrix": [
+          "0747"
+        ],
+        "crcstate": [
+          "8d84"
+        ],
+        "crcfinal": [
+          "d1af"
+        ]
+      },
+      "expected_crc": {
+        "seedcrc": [
+          "18f2"
+        ],
+        "crclist": [
+          "e3c1"
+        ],
+        "crcmatrix": [
+          "0747"
+        ],
+        "crcstate": [
+          "8d84"
+        ],
+        "crcfinal": [
+          "d1af"
+        ]
+      },
+      "run_artifact": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_ddr_validation_0\\run.uart",
+        "sha256": "df260150f57db261a8f6fedb31faa88333933dc997bd263c50c44080ad9e4508"
+      },
+      "expected_crc_artifact": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\GOLDEN.json",
+        "sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83"
+      },
+      "expected_crc_source_commit": "1f483d5b8316753a742cbf5590caf5bd0a4e4777"
+    }
+  },
+  "environment": {
+    "code_location": "ddr",
+    "data_location": "ddr",
+    "cache_state": "L1I/L1D enabled; DDR also uses unified L2; no manual benchmark prewarming",
+    "window_begin": "canonical start_time cycle snapshot",
+    "window_end": "canonical stop_time cycle snapshot"
+  },
+  "timer": {
+    "width_bits": 64,
+    "overflow_safe": true,
+    "overflow_strategy": "Unsigned 64-bit subtraction; RV32 hi/lo/hi retry; all runs below 2^64 cycles",
+    "rv32_split_read": true,
+    "consistent_snapshot": true,
+    "seconds_conversion": "fractional",
+    "review_artifact": {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\TIMER_REVIEW.md",
+      "sha256": "0fb71657ddca5c2be4d41e13bf80bfd4042f3a55fd166a1dabe282042f162c2a"
+    }
+  },
+  "board": {
+    "run_artifact": {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_ddr_performance_0\\run.uart",
+      "sha256": "544a6b4fb103a4279f0d337438c4dc651c1479a48419f8d4d6809e83c9e56813"
+    },
+    "artifacts": {
+      "rtl": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\INPUTS_SHA256.json",
+        "sha256": "a44b1d5c6b1112269df7c4196a91ce7b39431bb9bc8ca7e6fc17ca6d06d40440"
+      },
+      "bitstream": {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\prj_tasks\\pnr_1\\generate_bitstream\\colorbar2hdmi_ddr_test.sbit",
+        "sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f"
+      }
+    },
+    "identities": {
+      "rtl_sha256": "a44b1d5c6b1112269df7c4196a91ce7b39431bb9bc8ca7e6fc17ca6d06d40440",
+      "bitstream_sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f",
+      "firmware_sha256": "5b9d36f189d98c82faa78c8008a436b5a56e1ad0daa87f7cc7d894bedb53d4ec"
+    },
+    "clock_measurement_artifact": {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_board\\RESULT.json",
+      "sha256": "6e30be330c364e7f4f0f55d132cf059d043369ab815b589bb43ce2deca9ac8e8"
+    }
+  }
+}

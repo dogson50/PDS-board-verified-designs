@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "completed_utc": "2026-10-12T16:22:13.326842+00:00",
+  "candidate": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013",
+  "parent": "E:\\PDS_CPU\\handoff_20261009\\work\\soc200_optimization\\cache_regions_20261012\\C09",
+  "enable_npu": 0,
+  "source_file_changes": [
+    "snapshot/source/colorbar2hdmi_ddr_test.sv"
+  ],
+  "source_files_verified": 507,
+  "bitstream": {
+    "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\prj_tasks\\pnr_1\\generate_bitstream\\colorbar2hdmi_ddr_test.sbit",
+    "size": 9188552,
+    "sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f"
+  },
+  "physical_timing_passed": true,
+  "timing_rows": 94,
+  "main_clock": [
+    {
+      "section": "Setup Summary(Slow Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.103,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 66678
+    },
+    {
+      "section": "Hold Summary(Slow Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.062,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 66678
+    },
+    {
+      "section": "Recovery Summary(Slow Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.236,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 7274
+    },
+    {
+      "section": "Removal Summary(Slow Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.343,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 7274
+    },
+    {
+      "section": "Setup Summary(Fast Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 1.086,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 66678
+    },
+    {
+      "section": "Hold Summary(Fast Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.049,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 66678
+    },
+    {
+      "section": "Recovery Summary(Fast Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 2.021,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 7274
+    },
+    {
+      "section": "Removal Summary(Fast Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 0.221,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 7274
+    },
+    {
+      "section": "Minimum Pulse Width Summary(Slow Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 1.155,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 12474
+    },
+    {
+      "section": "Minimum Pulse Width Summary(Fast Corner):",
+      "launch": "soc_clk_200",
+      "capture": "soc_clk_200",
+      "wns": 1.702,
+      "tns": 0.0,
+      "failing": 0,
+      "total": 12474
+    }
+  ],
+  "synthesis_resources": {
+    "lut": 21561.0,
+    "ff": 24892.0,
+    "bram36_equivalent": 141.0,
+    "dsp": 4.0
+  },
+  "physical_resources": {
+    "lut_slots": 25373,
+    "ff": 24780,
+    "drm_grid": 142,
+    "drm36": 138,
+    "drm18": 6,
+    "dsp": 4
+  },
+  "board_reconfigurations": 3,
+  "sd_auto_boot_passes": 4,
+  "applications_per_repeat": 5,
+  "reliability_checks": 405624,
+  "sd_extra_tests": 12,
+  "managed_cached_sd_dma_tests": 9,
+  "npu_disabled_tests": 3,
+  "npu_disabled_load_faults": 48,
+  "npu_disabled_store_faults": 48,
+  "coremark_short": [
+    {
+      "kind": "coremark_short",
+      "repetition": 0,
+      "passed": true,
+      "cycles": 484215,
+      "retired": 248230,
+      "cm_per_mhz": 2.065198310667782,
+      "crc": {
+        "seedcrc": [
+          "e9f5"
+        ],
+        "crclist": [
+          "e714"
+        ],
+        "crcmatrix": [
+          "1fd7"
+        ],
+        "crcstate": [
+          "8e3a"
+        ],
+        "crcfinal": [
+          "e714"
+        ]
+      },
+      "binary_sha256": "26feb49f44e0e8defb818b4db5e5509feab260cf035adbb7d7ae258d6faba834",
+      "official_coremark": false,
+      "duration_requirement_met": false,
+      "qualification": "CRC-valid one-iteration diagnostic; expected EEMBC duration warning; not an official score",
+      "source_error_lines": [
+        "ERROR! Must execute for at least 10 secs for a valid result!"
+      ]
+    },
+    {
+      "kind": "coremark_short",
+      "repetition": 1,
+      "passed": true,
+      "cycles": 484215,
+      "retired": 248230,
+      "cm_per_mhz": 2.065198310667782,
+      "crc": {
+        "seedcrc": [
+          "e9f5"
+        ],
+        "crclist": [
+          "e714"
+        ],
+        "crcmatrix": [
+          "1fd7"
+        ],
+        "crcstate": [
+          "8e3a"
+        ],
+        "crcfinal": [
+          "e714"
+        ]
+      },
+      "binary_sha256": "26feb49f44e0e8defb818b4db5e5509feab260cf035adbb7d7ae258d6faba834",
+      "official_coremark": false,
+      "duration_requirement_met": false,
+      "qualification": "CRC-valid one-iteration diagnostic; expected EEMBC duration warning; not an official score",
+      "source_error_lines": [
+        "ERROR! Must execute for at least 10 secs for a valid result!"
+      ]
+    },
+    {
+      "kind": "coremark_short",
+      "repetition": 2,
+      "passed": true,
+      "cycles": 484215,
+      "retired": 248230,
+      "cm_per_mhz": 2.065198310667782,
+      "crc": {
+        "seedcrc": [
+          "e9f5"
+        ],
+        "crclist": [
+          "e714"
+        ],
+        "crcmatrix": [
+          "1fd7"
+        ],
+        "crcstate": [
+          "8e3a"
+        ],
+        "crcfinal": [
+          "e714"
+        ]
+      },
+      "binary_sha256": "26feb49f44e0e8defb818b4db5e5509feab260cf035adbb7d7ae258d6faba834",
+      "official_coremark": false,
+      "duration_requirement_met": false,
+      "qualification": "CRC-valid one-iteration diagnostic; expected EEMBC duration warning; not an official score",
+      "source_error_lines": [
+        "ERROR! Must execute for at least 10 secs for a valid result!"
+      ]
+    }
+  ],
+  "coremark_simulation": {
+    "passed": true,
+    "metrics": {
+      "cycles": 484215,
+      "retired": 248230,
+      "csr_retired": 248230,
+      "i_ar": 409,
+      "d_ar": 31,
+      "d_aw": 5
+    },
+    "crc": {
+      "seedcrc": [
+        "e9f5"
+      ],
+      "crclist": [
+        "e714"
+      ],
+      "crcmatrix": [
+        "1fd7"
+      ],
+      "crcstate": [
+        "8e3a"
+      ],
+      "crcfinal": [
+        "e714"
+      ]
+    },
+    "cm_per_mhz": 2.065198310667782,
+    "official_coremark": false,
+    "stages": [
+      {
+        "stage": "vlib",
+        "seconds": 0.1337277889251709
+      },
+      {
+        "stage": "vlog",
+        "seconds": 0.33092713356018066
+      },
+      {
+        "stage": "vsim",
+        "seconds": 22.164680242538452
+      }
+    ]
+  },
+  "standard_l2_speedups": [
+    3.1646740433695317,
+    3.1925079647836663,
+    3.191086293720667
+  ],
+  "official_coremark": false,
+  "npu1_pds_compile_passed": true,
+  "npu1_routed_or_board_qualified": false,
+  "persistent_flash_written": false,
+  "sd_written": false,
+  "final_state": "stock Boot SRAM software; SD auto-loaded APP.XBI",
+  "initial_extra_collector_failure": "EXTRA_R1_DISPOSITION.json"
+}

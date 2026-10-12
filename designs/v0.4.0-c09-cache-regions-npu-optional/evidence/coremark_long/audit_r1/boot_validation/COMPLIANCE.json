@@ -1,0 +1,945 @@
+{
+  "schema_version": "1.0",
+  "audit_kind": "read_only_existing_source_and_evidence",
+  "manifests": {
+    "build": {
+      "status": "collected",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\ADAPTED_BUILD.json",
+      "sha256": "7364ce9ba3444929b7f22edd97ab454920acf16a16bc99ebe03eb87ba4fc6667"
+    },
+    "source": {
+      "status": "collected",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\LOCAL_SOURCES.json",
+      "sha256": "b824b6435e031b32866fec700d25d7a63fec9fa078f18fc5c48bf8d20dc9ff18"
+    },
+    "canonical": {
+      "status": "collected",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\CANONICAL_MANIFEST.json",
+      "sha256": "b44675b4f9ce3ebff9e261c10d8b94bba58dd520e03b20c58e9338b2bbd2b57c"
+    },
+    "run": {
+      "status": "collected",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\RUN_EVIDENCE.json",
+      "sha256": "1c1f8fcd139424757cb54dce8844d800a0bef105deca1b0890394ff583739282"
+    },
+    "policy": {
+      "status": "collected",
+      "path": "E:\\PDS_CPU\\handoff_20261009\\tools\\soc200_eval\\policy.json",
+      "sha256": "39c6362df117470c0e95c6b95288f116c160c43aa596b60d26fb7f187903f038"
+    }
+  },
+  "declared_upstream": {
+    "repo": "https://github.com/eembc/coremark",
+    "commit": "1f483d5b8316753a742cbf5590caf5bd0a4e4777"
+  },
+  "canonical_provenance": {
+    "status": "pass",
+    "upstream": {
+      "repo": "https://github.com/eembc/coremark",
+      "commit": "1f483d5b8316753a742cbf5590caf5bd0a4e4777"
+    },
+    "method": "local_git_commit_objects",
+    "network_used": false,
+    "git_repository": "E:\\PDS_CPU\\handoff_20261009\\work\\soc200_optimization\\soc_expansion_20261011\\coremark_reference",
+    "objects": [
+      {
+        "file": "core_list_join.c",
+        "git_path": "core_list_join.c",
+        "expected_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+        "blob_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+        "status": "pass"
+      },
+      {
+        "file": "core_matrix.c",
+        "git_path": "core_matrix.c",
+        "expected_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+        "blob_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+        "status": "pass"
+      },
+      {
+        "file": "core_state.c",
+        "git_path": "core_state.c",
+        "expected_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+        "blob_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+        "status": "pass"
+      },
+      {
+        "file": "core_util.c",
+        "git_path": "core_util.c",
+        "expected_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+        "blob_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+        "status": "pass"
+      },
+      {
+        "file": "core_main.c",
+        "git_path": "core_main.c",
+        "expected_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+        "blob_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+        "status": "pass"
+      },
+      {
+        "file": "coremark.h",
+        "git_path": "coremark.h",
+        "expected_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+        "blob_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+        "status": "pass"
+      }
+    ],
+    "trust_boundary": "Upstream repository/commit identity is the supplied frozen pin; Git blob bytes are independently checked locally."
+  },
+  "source_integrity": {
+    "build_inputs": "pass",
+    "required_inputs": "pass",
+    "local_pin": "pass",
+    "local_manifest_integrity": "pass",
+    "canonical_benchmark": "pass",
+    "note": "Source integrity is independent of CRC, disabled profiling hooks and official score qualification.",
+    "command_inputs": "pass"
+  },
+  "sources": [
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.c",
+      "expected_sha256": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+      "actual_sha256": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+      "status": "pass",
+      "name": "console.c",
+      "category": "build_header",
+      "local_reference_sha256": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.h",
+      "expected_sha256": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+      "actual_sha256": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+      "status": "pass",
+      "name": "console.h",
+      "category": "build_header",
+      "local_reference_sha256": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\coremark.h",
+      "expected_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "actual_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "status": "pass",
+      "name": "coremark.h",
+      "category": "algorithm",
+      "local_reference_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.c",
+      "expected_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "actual_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "status": "pass",
+      "name": "core_list_join.c",
+      "category": "algorithm",
+      "local_reference_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.c",
+      "expected_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "actual_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "status": "pass",
+      "name": "core_main.c",
+      "category": "core_main",
+      "local_reference_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.c",
+      "expected_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "actual_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "status": "pass",
+      "name": "core_matrix.c",
+      "category": "algorithm",
+      "local_reference_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.c",
+      "expected_sha256": "195f1780f7d5ab181e9f9c1f48be3ac3f5309ea4c18d720fa7d12dc63dd31dad",
+      "actual_sha256": "195f1780f7d5ab181e9f9c1f48be3ac3f5309ea4c18d720fa7d12dc63dd31dad",
+      "status": "pass",
+      "name": "core_portme.c",
+      "category": "port",
+      "local_reference_sha256": "195f1780f7d5ab181e9f9c1f48be3ac3f5309ea4c18d720fa7d12dc63dd31dad",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.h",
+      "expected_sha256": "d72188aae73d0953b9adf4663532d69d6e3f7faeb393c308125f6c7a9af2edfe",
+      "actual_sha256": "d72188aae73d0953b9adf4663532d69d6e3f7faeb393c308125f6c7a9af2edfe",
+      "status": "pass",
+      "name": "core_portme.h",
+      "category": "port",
+      "local_reference_sha256": "d72188aae73d0953b9adf4663532d69d6e3f7faeb393c308125f6c7a9af2edfe",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.c",
+      "expected_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "actual_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "status": "pass",
+      "name": "core_state.c",
+      "category": "algorithm",
+      "local_reference_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.c",
+      "expected_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "actual_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "status": "pass",
+      "name": "core_util.c",
+      "category": "algorithm",
+      "local_reference_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "normative_status": "pass",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\ee_printf.c",
+      "expected_sha256": "d63bd4a4278ba2889f46926e823da01d485208d7610f830907e21e4d1de96ad6",
+      "actual_sha256": "d63bd4a4278ba2889f46926e823da01d485208d7610f830907e21e4d1de96ad6",
+      "status": "pass",
+      "name": "ee_printf.c",
+      "category": "port",
+      "local_reference_sha256": "d63bd4a4278ba2889f46926e823da01d485208d7610f830907e21e4d1de96ad6",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\link.ld",
+      "expected_sha256": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+      "actual_sha256": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+      "status": "pass",
+      "name": "link.ld",
+      "category": "linker",
+      "local_reference_sha256": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\memory.c",
+      "expected_sha256": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+      "actual_sha256": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+      "status": "pass",
+      "name": "memory.c",
+      "category": "build_header",
+      "local_reference_sha256": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\soc.h",
+      "expected_sha256": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+      "actual_sha256": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+      "status": "pass",
+      "name": "soc.h",
+      "category": "build_header",
+      "local_reference_sha256": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\start.S",
+      "expected_sha256": "31d004b6e1f40225bfbda71acdb882875c24b4d058c14947ae37c685792b9f13",
+      "actual_sha256": "31d004b6e1f40225bfbda71acdb882875c24b4d058c14947ae37c685792b9f13",
+      "status": "pass",
+      "name": "start.S",
+      "category": "startup",
+      "local_reference_sha256": "31d004b6e1f40225bfbda71acdb882875c24b4d058c14947ae37c685792b9f13",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    },
+    {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\trap.c",
+      "expected_sha256": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac",
+      "actual_sha256": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac",
+      "status": "pass",
+      "name": "trap.c",
+      "category": "build_header",
+      "local_reference_sha256": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac",
+      "local_reference_status": "pass",
+      "normative_reference_sha256": "not_collected",
+      "normative_status": "not_collected",
+      "declared_port_adaptation": "not_collected"
+    }
+  ],
+  "categories": {
+    "algorithm": {
+      "status": "pass",
+      "normative_status": "pass",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\coremark.h",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.c"
+      ]
+    },
+    "core_main": {
+      "status": "pass",
+      "normative_status": "pass",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.c"
+      ]
+    },
+    "port": {
+      "status": "pass",
+      "normative_status": "not_collected",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.h",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\ee_printf.c"
+      ]
+    },
+    "startup": {
+      "status": "pass",
+      "normative_status": "not_collected",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\start.S"
+      ]
+    },
+    "linker": {
+      "status": "pass",
+      "normative_status": "not_collected",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\link.ld"
+      ]
+    },
+    "build_header": {
+      "status": "pass",
+      "normative_status": "not_collected",
+      "files": [
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.h",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\memory.c",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\soc.h",
+        "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\trap.c"
+      ]
+    }
+  },
+  "command_input_binding": {
+    "status": "pass",
+    "referenced_inputs": [
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\link.ld",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\start.S",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\trap.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\memory.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.c",
+        "status": "pass"
+      },
+      {
+        "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\ee_printf.c",
+        "status": "pass"
+      }
+    ]
+  },
+  "local_manifest_files": [
+    {
+      "name": "console.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.c",
+      "expected_sha256": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+      "actual_sha256": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+      "status": "pass"
+    },
+    {
+      "name": "console.h",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.h",
+      "expected_sha256": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+      "actual_sha256": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+      "status": "pass"
+    },
+    {
+      "name": "coremark.h",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\coremark.h",
+      "expected_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "actual_sha256": "42642b9a06c7ed2b3bd9eda971b7c3868c4f5d27bf7ef6c4bba11291a0c2598a",
+      "status": "pass"
+    },
+    {
+      "name": "core_list_join.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.c",
+      "expected_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "actual_sha256": "ca00e4e010ece47d7f040cb92aa50a95345a00d3171b59d088f6b243be06ce7b",
+      "status": "pass"
+    },
+    {
+      "name": "core_main.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.c",
+      "expected_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "actual_sha256": "17884c93c5b94378eb0ff02b4df3725756cf2addb9b8cbcaa6200a4649ff5ca7",
+      "status": "pass"
+    },
+    {
+      "name": "core_matrix.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.c",
+      "expected_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "actual_sha256": "ecdff717b5a5c4907d221a606760e25499899cbf617582c05d40db71c91351e4",
+      "status": "pass"
+    },
+    {
+      "name": "core_portme.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.c",
+      "expected_sha256": "195f1780f7d5ab181e9f9c1f48be3ac3f5309ea4c18d720fa7d12dc63dd31dad",
+      "actual_sha256": "195f1780f7d5ab181e9f9c1f48be3ac3f5309ea4c18d720fa7d12dc63dd31dad",
+      "status": "pass"
+    },
+    {
+      "name": "core_portme.h",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.h",
+      "expected_sha256": "d72188aae73d0953b9adf4663532d69d6e3f7faeb393c308125f6c7a9af2edfe",
+      "actual_sha256": "d72188aae73d0953b9adf4663532d69d6e3f7faeb393c308125f6c7a9af2edfe",
+      "status": "pass"
+    },
+    {
+      "name": "core_state.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.c",
+      "expected_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "actual_sha256": "f4b84bb0a3452c45a4daa664ab502bfdccbd31cb57d93e9ac490c60937717a4e",
+      "status": "pass"
+    },
+    {
+      "name": "core_util.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.c",
+      "expected_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "actual_sha256": "a3fbfcb9bb943b638624b8ece01c5836dd56a96d7bcde2697b248d077447327f",
+      "status": "pass"
+    },
+    {
+      "name": "ee_printf.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\ee_printf.c",
+      "expected_sha256": "d63bd4a4278ba2889f46926e823da01d485208d7610f830907e21e4d1de96ad6",
+      "actual_sha256": "d63bd4a4278ba2889f46926e823da01d485208d7610f830907e21e4d1de96ad6",
+      "status": "pass"
+    },
+    {
+      "name": "link.ld",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\link.ld",
+      "expected_sha256": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+      "actual_sha256": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+      "status": "pass"
+    },
+    {
+      "name": "memory.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\memory.c",
+      "expected_sha256": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+      "actual_sha256": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+      "status": "pass"
+    },
+    {
+      "name": "soc.h",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\soc.h",
+      "expected_sha256": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+      "actual_sha256": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+      "status": "pass"
+    },
+    {
+      "name": "start.S",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\start.S",
+      "expected_sha256": "31d004b6e1f40225bfbda71acdb882875c24b4d058c14947ae37c685792b9f13",
+      "actual_sha256": "31d004b6e1f40225bfbda71acdb882875c24b4d058c14947ae37c685792b9f13",
+      "status": "pass"
+    },
+    {
+      "name": "trap.c",
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\trap.c",
+      "expected_sha256": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac",
+      "actual_sha256": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac",
+      "status": "pass"
+    }
+  ],
+  "firmware_artifacts": {
+    "elf": {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\coremark.elf",
+      "expected_sha256": "4a19a2f7062b5b9804ce544f4307636d6ab929d13fc028a5b042837fd79c5d91",
+      "actual_sha256": "4a19a2f7062b5b9804ce544f4307636d6ab929d13fc028a5b042837fd79c5d91",
+      "status": "pass",
+      "path_inferred_from_elf_output": true
+    },
+    "binary": {
+      "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\coremark.bin",
+      "expected_sha256": "f14efbd033c35f223edc38754e30f7fc07183685569a73fc620d7ff0f0f38833",
+      "actual_sha256": "f14efbd033c35f223edc38754e30f7fc07183685569a73fc620d7ff0f0f38833",
+      "status": "pass",
+      "path_inferred_from_elf_output": true
+    },
+    "memh": {
+      "status": "not_collected"
+    }
+  },
+  "missing_required_sources": [],
+  "macros": {
+    "command_line": {
+      "status": "collected",
+      "definitions": {
+        "ITERATIONS": "10000",
+        "TOTAL_DATA_SIZE": "2000",
+        "STANDALONE": "1",
+        "PERFORMANCE_RUN": "0",
+        "VALIDATION_RUN": "1",
+        "FLAGS_STR": "\"-O3 -finline-functions -finline-limit=1000 -funroll-loops -funroll-all-loops -march=rv32im_zicsr_zifencei -mabi=ilp32; complete argv in BUILD.json\""
+      },
+      "undefinitions": [],
+      "ordered_actions": [
+        {
+          "action": "-D",
+          "name": "ITERATIONS",
+          "value": "10000"
+        },
+        {
+          "action": "-D",
+          "name": "TOTAL_DATA_SIZE",
+          "value": "2000"
+        },
+        {
+          "action": "-D",
+          "name": "STANDALONE",
+          "value": "1"
+        },
+        {
+          "action": "-D",
+          "name": "PERFORMANCE_RUN",
+          "value": "0"
+        },
+        {
+          "action": "-D",
+          "name": "VALIDATION_RUN",
+          "value": "1"
+        },
+        {
+          "action": "-D",
+          "name": "FLAGS_STR",
+          "value": "\"-O3 -finline-functions -finline-limit=1000 -funroll-loops -funroll-all-loops -march=rv32im_zicsr_zifencei -mabi=ilp32; complete argv in BUILD.json\""
+        }
+      ],
+      "scope": "command_line_only; includes and translation-unit directives are not inferred"
+    },
+    "effective": "pass",
+    "profile_markers_build_field": "not_collected",
+    "source_hooks": [],
+    "preprocessing": {
+      "status": "pass",
+      "command_sha256": "e4640beba85df13758d95285a9d62533a0d199f70005c62d41d303c037f7eb39",
+      "translation_units": [
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\console.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\console.i",
+            "expected_sha256": "89c3944a0b440bb6f7d8ead80a5ea12ca467298e51abe6f22bc942bdc3a511ed",
+            "actual_sha256": "89c3944a0b440bb6f7d8ead80a5ea12ca467298e51abe6f22bc942bdc3a511ed",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\console.macros",
+            "expected_sha256": "a3619a42c949d65e6c010a44e324dcceeabdbc03567504e001edae95a614d440",
+            "actual_sha256": "a3619a42c949d65e6c010a44e324dcceeabdbc03567504e001edae95a614d440",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.i",
+            "expected_sha256": "4e492a904833bb0523f5b74777276260b4883e891e0888aa27aab1b3cfcaf84b",
+            "actual_sha256": "4e492a904833bb0523f5b74777276260b4883e891e0888aa27aab1b3cfcaf84b",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_list_join.macros",
+            "expected_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "actual_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.i",
+            "expected_sha256": "87bb6650db0c16a07620148cbf481be5e14dfd6ffab90586ae8bc6250da587a8",
+            "actual_sha256": "87bb6650db0c16a07620148cbf481be5e14dfd6ffab90586ae8bc6250da587a8",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_main.macros",
+            "expected_sha256": "648066a8702b4d5ca8f60b3c7e8a79ec6b222338c5c4237492c46fa783e98956",
+            "actual_sha256": "648066a8702b4d5ca8f60b3c7e8a79ec6b222338c5c4237492c46fa783e98956",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.i",
+            "expected_sha256": "ef176e057af444e86cf02b25a977c79631ef81eecc6c23056c66fd76529fafb6",
+            "actual_sha256": "ef176e057af444e86cf02b25a977c79631ef81eecc6c23056c66fd76529fafb6",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_matrix.macros",
+            "expected_sha256": "68bfb6b84ecacd3c3f3bdfeeb243d279ad592aabcb2930bed672246b3c1369a3",
+            "actual_sha256": "68bfb6b84ecacd3c3f3bdfeeb243d279ad592aabcb2930bed672246b3c1369a3",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.i",
+            "expected_sha256": "74e8dbfb032026ce3ef4ca97dedbf396771de2dd8f41a39abc6e9d70976cf79e",
+            "actual_sha256": "74e8dbfb032026ce3ef4ca97dedbf396771de2dd8f41a39abc6e9d70976cf79e",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_portme.macros",
+            "expected_sha256": "2a88073aefb3b029a1ebf89e68045dc7d781774d43a4ce58885f9cbf86af44a6",
+            "actual_sha256": "2a88073aefb3b029a1ebf89e68045dc7d781774d43a4ce58885f9cbf86af44a6",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.i",
+            "expected_sha256": "009dc385241de9ee98d46510957016e514969e56b05f35ad96019a2d959f62b5",
+            "actual_sha256": "009dc385241de9ee98d46510957016e514969e56b05f35ad96019a2d959f62b5",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_state.macros",
+            "expected_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "actual_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.i",
+            "expected_sha256": "e30808fcdc4b5bedcf456195fceff713a85ba7726db1a00fdace7881664774e1",
+            "actual_sha256": "e30808fcdc4b5bedcf456195fceff713a85ba7726db1a00fdace7881664774e1",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\core_util.macros",
+            "expected_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "actual_sha256": "e6823d00cd42c55c92668d943242dbd052b299983f3fb0284f3e05028a91edc3",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\ee_printf.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\ee_printf.i",
+            "expected_sha256": "56fbceb0f0cf1c73db16715ba83163e6ea76e90272750c02ff2ead7e1d9f6510",
+            "actual_sha256": "56fbceb0f0cf1c73db16715ba83163e6ea76e90272750c02ff2ead7e1d9f6510",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\ee_printf.macros",
+            "expected_sha256": "ec3ef880ea4be2f5d01f58662728cf3a27aa1d73c9cdf1aa01ea0e3ee1f32239",
+            "actual_sha256": "ec3ef880ea4be2f5d01f58662728cf3a27aa1d73c9cdf1aa01ea0e3ee1f32239",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\memory.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\memory.i",
+            "expected_sha256": "8a19327f982eb6999dbe612f9ecdc45992e4fd33223b8fb72c4f226b9d5fdae5",
+            "actual_sha256": "8a19327f982eb6999dbe612f9ecdc45992e4fd33223b8fb72c4f226b9d5fdae5",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\memory.macros",
+            "expected_sha256": "f9b3b34f561a48da366d77c8f99797f46827eb1a9c24bf9181915cc9f8730380",
+            "actual_sha256": "f9b3b34f561a48da366d77c8f99797f46827eb1a9c24bf9181915cc9f8730380",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        },
+        {
+          "input": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\boot_validation\\trap.c",
+          "preprocessed": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\trap.i",
+            "expected_sha256": "e36de697278f842588b03423c07e726c15b3b25cdc8770f054994c19571a8940",
+            "actual_sha256": "e36de697278f842588b03423c07e726c15b3b25cdc8770f054994c19571a8940",
+            "status": "pass"
+          },
+          "effective_macros": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\boot_validation\\trap.macros",
+            "expected_sha256": "b58d9b4da16703dfefe66748cd3f2f2a90872be1fc7f882d1af47dd8d7be115f",
+            "actual_sha256": "b58d9b4da16703dfefe66748cd3f2f2a90872be1fc7f882d1af47dd8d7be115f",
+            "status": "pass"
+          },
+          "input_and_command_bound": true,
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "timing_source_findings": {
+    "status": "observed_source_pattern",
+    "low_word_only_detected": false,
+    "integer_seconds_division_detected": false,
+    "scope": "Static source pattern; no claim of compiler-effective semantics without preprocessing."
+  },
+  "qualification": {
+    "official_valid_result": false,
+    "classification": "internal_research",
+    "run_kind": "board",
+    "elapsed_seconds": 24.238203394199992,
+    "gates": {
+      "canonical_benchmark_source": {
+        "status": "pass",
+        "reason": "Benchmark algorithm/main/header bytes must match independently pinned upstream objects.",
+        "evidence": "not_collected"
+      },
+      "actual_build_inputs": {
+        "status": "pass",
+        "reason": "Actual algorithm, port, startup and linker inputs must be present and hash-matched.",
+        "evidence": "not_collected"
+      },
+      "command_inputs_pinned": {
+        "status": "pass",
+        "reason": "Source/startup/linker/forced-include argv inputs must occur in the actual hash manifest.",
+        "evidence": "not_collected"
+      },
+      "actual_firmware_artifact": {
+        "status": "pass",
+        "reason": "Board firmware identity must refer to an existing hash-matched binary artifact.",
+        "evidence": "not_collected"
+      },
+      "effective_macros_and_preprocessing": {
+        "status": "pass",
+        "reason": "Retain macro dumps and preprocessed translation units bound to actual inputs and argv.",
+        "evidence": "not_collected"
+      },
+      "board_execution": {
+        "status": "pass",
+        "reason": "A simulation flag or unbound result cannot substitute for RTL/bitstream/firmware-bound board execution.",
+        "evidence": {
+          "run": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_boot_validation_0\\run.uart",
+            "expected_sha256": "879020c3983266270d010ae63a08de8f2d722957572fdebde4824a815d08c903",
+            "actual_sha256": "879020c3983266270d010ae63a08de8f2d722957572fdebde4824a815d08c903",
+            "status": "pass"
+          },
+          "identities": {
+            "rtl_sha256": "a44b1d5c6b1112269df7c4196a91ce7b39431bb9bc8ca7e6fc17ca6d06d40440",
+            "bitstream_sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f",
+            "firmware_sha256": "f14efbd033c35f223edc38754e30f7fc07183685569a73fc620d7ff0f0f38833"
+          },
+          "artifacts": {
+            "rtl": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\INPUTS_SHA256.json",
+              "expected_sha256": "a44b1d5c6b1112269df7c4196a91ce7b39431bb9bc8ca7e6fc17ca6d06d40440",
+              "actual_sha256": "a44b1d5c6b1112269df7c4196a91ce7b39431bb9bc8ca7e6fc17ca6d06d40440",
+              "status": "pass"
+            },
+            "bitstream": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\prj_tasks\\pnr_1\\generate_bitstream\\colorbar2hdmi_ddr_test.sbit",
+              "expected_sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f",
+              "actual_sha256": "fa3fe08b10523ce4f05da21ae0888423d5b4b0866d014a7e8af06d6b5e06217f",
+              "status": "pass"
+            }
+          }
+        }
+      },
+      "minimum_dut_duration": {
+        "status": "pass",
+        "reason": "Duration is DUT cycles divided by measured DUT clock; retain clock measurement evidence and ignore host wall time.",
+        "evidence": {
+          "elapsed_seconds": 24.238203394199992,
+          "minimum_seconds": 10,
+          "clock_measurement": {
+            "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_board\\RESULT.json",
+            "expected_sha256": "6e30be330c364e7f4f0f55d132cf059d043369ab815b589bb43ce2deca9ac8e8",
+            "actual_sha256": "6e30be330c364e7f4f0f55d132cf059d043369ab815b589bb43ce2deca9ac8e8",
+            "status": "pass"
+          }
+        }
+      },
+      "reliable_long_timer": {
+        "status": "pass",
+        "reason": "Require a reviewed wide counter or explicit safe overflow strategy, consistent RV32 split reads and fractional seconds conversion.",
+        "evidence": {
+          "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\audit_r1\\TIMER_REVIEW.md",
+          "expected_sha256": "0fb71657ddca5c2be4d41e13bf80bfd4042f3a55fd166a1dabe282042f162c2a",
+          "actual_sha256": "0fb71657ddca5c2be4d41e13bf80bfd4042f3a55fd166a1dabe282042f162c2a",
+          "status": "pass"
+        }
+      },
+      "prescribed_seeds": {
+        "status": "pass",
+        "reason": "Performance and validation seeds must match policy; absent seeds are not collected.",
+        "evidence": {
+          "required": {
+            "performance": [
+              0,
+              0,
+              102
+            ],
+            "validation": [
+              13333,
+              13333,
+              102
+            ]
+          },
+          "observed": {
+            "performance": [
+              0,
+              0,
+              102
+            ],
+            "validation": [
+              13333,
+              13333,
+              102
+            ]
+          }
+        }
+      },
+      "all_crc": {
+        "status": "pass",
+        "reason": "Each prescribed run requires every CRC, matching expected canonical values and a retained run artifact.",
+        "evidence": {
+          "performance": {
+            "observed": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_boot_performance_0\\run.uart",
+              "expected_sha256": "d088b95b7fff9fcfd05cf0d5a0be69bf0cb0b2d94cca8d0d39f8f74551aafe65",
+              "actual_sha256": "d088b95b7fff9fcfd05cf0d5a0be69bf0cb0b2d94cca8d0d39f8f74551aafe65",
+              "status": "pass"
+            },
+            "reference": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\GOLDEN.json",
+              "expected_sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83",
+              "actual_sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83",
+              "status": "pass"
+            }
+          },
+          "validation": {
+            "observed": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\board_boot_validation_0\\run.uart",
+              "expected_sha256": "879020c3983266270d010ae63a08de8f2d722957572fdebde4824a815d08c903",
+              "actual_sha256": "879020c3983266270d010ae63a08de8f2d722957572fdebde4824a815d08c903",
+              "status": "pass"
+            },
+            "reference": {
+              "path": "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\GOLDEN.json",
+              "expected_sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83",
+              "actual_sha256": "4d94ae74a003d65fb7eb7a90efc1919e442bbdbf2acec31f12ca07d908ae9c83",
+              "status": "pass"
+            }
+          }
+        }
+      },
+      "build_storage_cache_window": {
+        "status": "fail",
+        "reason": "Require compiler identity, ISA/argv, code/data locations, Cache state and measurement boundaries.",
+        "evidence": "not_collected"
+      }
+    },
+    "blocking_gates": [
+      "build_storage_cache_window"
+    ],
+    "incoming_official_claim": "not_collected",
+    "host_elapsed_time_used": false
+  },
+  "official_valid_result": false
+}

@@ -1,0 +1,814 @@
+{
+  "schema_version": "1.1",
+  "policy_id": "soc200_performance_evaluation_v1_1",
+  "policy_revision": "2026-10-10_whole_soc_timing_scope",
+  "user_goal": {
+    "authorized_local_date": "2026-10-10",
+    "priority": "synthesis_timing_first",
+    "first_archive_cm_per_mhz_minimum": 3.0,
+    "first_archive_requires_synthesis_200mhz_pass": true,
+    "report_first_archive_before_high_score_experiments": true,
+    "next_cm_per_mhz_strictly_greater_than": 3.5,
+    "aspirational_cm_per_mhz": 4.0,
+    "preserve_200mhz_synthesis_pass_during_score_optimization": true,
+    "source": "docs/SOC200_GOAL_20261010.md",
+    "research_archive_is_not_complete_phase1_or_official_board_score": true,
+    "backend_schedule_scope": {
+      "authorized_20261010": true,
+      "allows": [
+        "execution backend wait optimization",
+        "load-use availability",
+        "forwarding and backend stall schedule"
+      ],
+      "preserve": [
+        "pipeline boundaries",
+        "branch prediction and redirect enabled",
+        "precise exceptions and interrupts",
+        "reset, memory ordering and backpressure correctness"
+      ],
+      "supersedes": "Earlier requirement that backend valid/stall schedule must be identical"
+    },
+    "frontend_combinational_scope": {
+      "authorized_20261010": true,
+      "user_reply": "允许前端组合等价优化（推荐）",
+      "allows": [
+        "Fetch and predictor combinationally equivalent implementation changes",
+        "PC equality structure and training index fanout optimization"
+      ],
+      "preserve": [
+        "prediction strategy and capacity",
+        "register and pipeline boundaries",
+        "branch prediction and redirect enabled",
+        "cycle-by-cycle frontend behavior, including reset, flush and backpressure"
+      ],
+      "supersedes": "Earlier blanket prohibition on modifying branch-prediction frontend RTL",
+      "requires": "Source-bound combinational and sequential equivalence evidence; no change to numerical evaluation thresholds or historical frozen results"
+    },
+    "pipeline_restructuring_scope": {
+      "authorized_20261010": true,
+      "authorization_id": "soc200_pipeline7_authorization_20261010",
+      "user_reply": "开始七级独立原型（推荐）",
+      "allows": [
+        "Isolated seven-stage RTL prototype and register-boundary redistribution",
+        "Backend scheduling, forwarding and per-stage control changes required by that prototype"
+      ],
+      "preserve": [
+        "Original real 5 ns constraint without false-path/cut-path shortcuts",
+        "Branch prediction and redirect enabled",
+        "Prediction strategy and capacity",
+        "Architectural ISA, precise exceptions and interrupts",
+        "Reset, memory ordering, valid/ready stability and exactly-once side effects"
+      ],
+      "requires": [
+        "Separate independent candidate/source manifest",
+        "Explicit old/new boundaries and latency contract",
+        "Source-bound architectural retirement, memory, fault/IRQ and backpressure validation",
+        "Separate synthesis, routed timing, internal short-run and official CoreMark qualification"
+      ],
+      "supersedes": "Earlier fixed pipeline/register boundary and cycle-by-cycle schedule restrictions for this explicitly declared pipeline prototype scope only",
+      "authorization_record": "validation/c_pipeline_refactor_20261010/SCOPE_AUTHORIZATION/AUTHORIZATION.json",
+      "authorization_record_sha256": "e4f224a1af934b71bf94a8fa8611ab6f8ac3389802cc9f8bdd9241f80029213e"
+    }
+  },
+  "provenance": {
+    "document_path": "C:/Users/xj_desktop/Documents/xwechat_files/wxid_vpahbclq7t8122_c5e3/msg/file/2026-10/SOC200_PERFORMANCE_EVALUATION_PROCESS(1).md",
+    "document_title": "SOC200 性能与验证评估流程",
+    "document_version": "v1.1",
+    "document_date": "2026-10-09",
+    "document_sha256": "137129da78f325b08ad06b2fe22190a4858e4913895ac06a38ceb586ff5c8ea7",
+    "duration_standard_source": "CoreMark core_main.c: time_in_secs(total_time) < 10 emits 'Must execute for at least 10 secs for a valid result'; v1.1 section 2.3 requires the normative CoreMark duration.",
+    "duration_source_local_path": "work/soc200_optimization/c_backend/sim/firmware_sources/core_main.c:373",
+    "note": "The local CoreMark source corroborates duration/seed rules, but is not itself proof of normative source identity."
+  },
+  "statuses": {
+    "allowed": [
+      "measured",
+      "not_collected",
+      "not_applicable"
+    ],
+    "measured_requires": [
+      "value",
+      "evidence"
+    ],
+    "not_collected_requires": [
+      "reason"
+    ],
+    "not_applicable_requires": [
+      "reason"
+    ],
+    "unavailable_value_allowed": false,
+    "missing_metrics_are_not_zero": true,
+    "schema_acceptance_is_not_retention": true
+  },
+  "required_identity_keys": [
+    "parent",
+    "rtl",
+    "constraints",
+    "tools",
+    "firmware",
+    "configuration",
+    "window",
+    "isa_compiler"
+  ],
+  "required_invariant_keys": [
+    "branch_prediction",
+    "redirect",
+    "pipeline_boundaries",
+    "reset_semantics"
+  ],
+  "required_tool_stages": [
+    "firmware_compile",
+    "vlib",
+    "vlog",
+    "vsim",
+    "synthesis"
+  ],
+  "required_observation_paths": [
+    "window.clock_hz",
+    "window.counters",
+    "window.excluded_activity",
+    "workload.cycles",
+    "workload.retired",
+    "workload.ipc",
+    "workload.iterations",
+    "workload.cm_per_mhz",
+    "workload.elapsed_seconds",
+    "workload.crc",
+    "cycle_partition",
+    "raw_events.icache",
+    "raw_events.dcache_lsu",
+    "raw_events.branch",
+    "raw_events.pipeline",
+    "raw_events.ddr_axi",
+    "branch",
+    "latencies.memory",
+    "latencies.branch",
+    "hotspots.pc",
+    "hotspots.functions",
+    "hotspots.instruction_categories",
+    "hotspots.exception_windows",
+    "functional.targeted_microtests",
+    "functional.microtest_disassembly",
+    "functional.microtest_outputs",
+    "functional.full_suite",
+    "functional.crc",
+    "functional.exceptions_interrupts",
+    "functional.backpressure",
+    "functional.branch_redirect"
+  ],
+  "required_window_fields": [
+    "window_id",
+    "definition_sha256",
+    "begin_event",
+    "end_event",
+    "clock_domain"
+  ],
+  "identity_comparison_keys": [
+    "firmware",
+    "configuration",
+    "window",
+    "isa_compiler"
+  ],
+  "identity": {
+    "artifacts_require": [
+      "role",
+      "path",
+      "sha256"
+    ],
+    "candidate_requires_frozen_parent": true,
+    "parent_relation_requires": [
+      "candidate_id",
+      "source_manifest_sha256",
+      "frozen"
+    ],
+    "target_clock_hz": 200000000,
+    "constraints_must_match_parent": true,
+    "rtl_may_differ_with_recorded_change": true,
+    "configuration_must_pin": [
+      "branch_prediction",
+      "redirect",
+      "cache",
+      "ddr",
+      "background_traffic",
+      "boot"
+    ],
+    "tools_must_pin": [
+      "synthesis",
+      "simulation",
+      "compiler"
+    ],
+    "firmware_must_pin": [
+      "elf",
+      "boot_image",
+      "data_images",
+      "compiler_flags"
+    ],
+    "window_must_pin": [
+      "begin_event",
+      "end_event",
+      "iterations",
+      "cache_state"
+    ],
+    "legacy_event_baseline_reuse_allowed": false,
+    "invalid_legacy_event_baseline": {
+      "artifact": "soc200_perf_profile_20261009/INDEPENDENT_VALIDATION_RESULTS.json",
+      "actual_candidate": "soc200_synth14_decode_terms_20261008",
+      "cannot_relabel_as": [
+        "soc200_synth94b_mem_store_predecode_20261008",
+        "C3"
+      ]
+    }
+  },
+  "formulas": {
+    "ipc": {
+      "expression": "workload.retired.value / workload.cycles.value",
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-06
+    },
+    "cm_per_mhz": {
+      "expression": "1000000 * workload.iterations.value / workload.cycles.value",
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-06,
+      "meaning": "internal short-run normalization"
+    },
+    "elapsed_seconds": {
+      "expression": "workload.cycles.value / window.clock_hz.value",
+      "absolute_tolerance": 1e-12,
+      "relative_tolerance": 1e-06,
+      "host_wall_time_allowed": false
+    }
+  },
+  "counters": {
+    "preferred_width_bits": 64,
+    "narrower_counter_requires_explicit_overflow_safety": true,
+    "any_width_requires_documented_overflow_strategy": true,
+    "rv32_split_read_requires_consistent_snapshot": true,
+    "retired_must_be_true_retirement_event": true,
+    "fetched_instructions_are_not_retired": true,
+    "cycles_minus_retired_is_not_automatically_removable_stall": true
+  },
+  "unified_window": {
+    "all_metric_windows_must_match": true,
+    "begin_and_end_event_required": true,
+    "excluded_scoring_activities": [
+      "startup",
+      "cache_clear",
+      "data_load",
+      "uart_output",
+      "teardown"
+    ],
+    "included_overhead_must_be_separately_itemized": true,
+    "suggested_event_wording_is_mandatory": false
+  },
+  "cycle_partition": {
+    "mutually_exclusive_required": true,
+    "exhaustive_required": true,
+    "sum_must_equal_workload_cycles": true,
+    "rule_and_priority_required": true,
+    "category_names_are_not_mandatory": true,
+    "suggested_categories": [
+      "retire_or_issue_progress",
+      "front_end_wait",
+      "data_dependency_wait",
+      "structural_wait",
+      "recovery_or_control_wait",
+      "external_memory_wait",
+      "other"
+    ],
+    "overlapping_stall_sum_is_invalid": true,
+    "pipeline_average_duration_sum_is_invalid": true
+  },
+  "raw_events": {
+    "required_families": [
+      "icache",
+      "dcache_lsu",
+      "branch",
+      "pipeline",
+      "ddr_axi"
+    ],
+    "may_overlap": true,
+    "sum_must_equal_cycles": false,
+    "required_definition_fields": [
+      "name",
+      "unit",
+      "clock_domain",
+      "trigger",
+      "counted_object",
+      "cancelled_included",
+      "wrong_path_included",
+      "overlaps",
+      "reset",
+      "overflow_strategy"
+    ],
+    "required_semantics": {
+      "icache": [
+        "request",
+        "accept",
+        "response",
+        "correct_executed_path_response",
+        "cancel",
+        "recheck"
+      ],
+      "dcache_lsu": [
+        "load",
+        "store",
+        "request_accept",
+        "hit",
+        "miss",
+        "response_valid",
+        "exception",
+        "writeback_ack"
+      ],
+      "branch": [
+        "prediction_attempt",
+        "prediction_match",
+        "prediction_failure",
+        "unpredicted_jump",
+        "redirect",
+        "recovery_start",
+        "recovery_end"
+      ],
+      "pipeline": [
+        "frontend_blocked",
+        "load_use",
+        "raw_dependency",
+        "mul_div_occupancy",
+        "structural_conflict",
+        "valid_ready_backpressure"
+      ],
+      "ddr_axi": [
+        "transaction_count",
+        "read_write_direction",
+        "request_accept",
+        "data_valid",
+        "last_beat",
+        "response",
+        "wait_time"
+      ]
+    },
+    "implementation_names_are_not_fixed": true,
+    "request_data_valid_completion_must_be_distinguished": true,
+    "transactions_and_beats_must_be_distinguished": true,
+    "cache_recheck_is_not_new_request": true
+  },
+  "latency": {
+    "raw_timestamps_required": true,
+    "distributions_required": true,
+    "exclusive_attribution_reference_required": true,
+    "stage_overlap_allowed": true,
+    "memory_required_semantics": [
+      "lsu_load_accept",
+      "dcache_request_accept",
+      "cache_hit_miss",
+      "ram_ddr_data_valid",
+      "load_format_complete",
+      "writeback_valid",
+      "dependent_issue_eligible"
+    ],
+    "branch_required_semantics": [
+      "prediction",
+      "instruction_accept",
+      "actual_resolution",
+      "redirect",
+      "fetch_recovery_start",
+      "fetch_recovery_end",
+      "correct_path_reissue"
+    ],
+    "cache_hit_does_not_prove_next_cycle_dependency_release": true
+  },
+  "branch": {
+    "required_fields": [
+      "prediction_attempts",
+      "prediction_matches",
+      "prediction_failures",
+      "unpredicted_jumps",
+      "redirects",
+      "recovery_cycles",
+      "matched_prediction_correct",
+      "matched_prediction_accuracy",
+      "accuracy_denominator",
+      "accuracy_denominator_count"
+    ],
+    "matched_prediction_accuracy_denominator": "prediction_matches",
+    "denominator_count_must_match_prediction_matches": true,
+    "numerator_must_not_exceed_denominator": true,
+    "zero_denominator_accuracy_must_be_null_with_reason": true,
+    "matched_prediction_accuracy_is_not_whole_branch_accuracy": true
+  },
+  "functional": {
+    "targeted_microtests_before_full_suite": true,
+    "microtests_require_disassembly_and_final_output": true,
+    "microtests_do_not_replace_full_soc_and_coremark": true,
+    "required_pass_observations": [
+      "targeted_microtests",
+      "microtest_disassembly",
+      "microtest_outputs",
+      "full_suite",
+      "crc",
+      "exceptions_interrupts",
+      "backpressure",
+      "branch_redirect"
+    ],
+    "coverage_suggestions_are_not_unconditional_architecture_requirements": true
+  },
+  "timing": {
+    "stage_separation_required": true,
+    "estimated_route_is_not_physical_route": true,
+    "required_synthesis_metrics": [
+      "wns_ns",
+      "tns_ns",
+      "failing_endpoints",
+      "worst_path",
+      "estimated_fmax_mhz",
+      "tool_version",
+      "logic_delay_ns",
+      "estimated_route_delay_ns",
+      "fanout",
+      "logic_levels"
+    ],
+    "required_resources": [
+      "lut",
+      "ff",
+      "ram_drm",
+      "dsp",
+      "clock_resources"
+    ],
+    "required_checks": [
+      "constraint_check",
+      "recovery_removal",
+      "cdc"
+    ],
+    "positive_synthesis_wns_required_for_200mhz_claim": true,
+    "positive_means_strictly_greater_than_zero": true,
+    "zero_failing_endpoints_required_for_200mhz_claim": true,
+    "synthesis_only_is_not_final_200mhz_achievement": true,
+    "unavailable_physical_results_allowed_in_exploration": true,
+    "require_all_reported_clock_domains_and_io": true,
+    "require_exception_report_for_synthesis_pass": true,
+    "shared_main_clock_positive_is_not_system_pass": true
+  },
+  "tool_stages": {
+    "frozen_firmware_compile_evidence_may_be_reused": true,
+    "all_recorded_exit_codes_must_equal": 0,
+    "empty_stage_list_is_not_pass": true,
+    "missing_required_stage_is": "incomplete",
+    "required_coverage": [
+      "rtl_compile",
+      "hierarchy_parameters",
+      "targeted_microtests",
+      "full_soc",
+      "coremark",
+      "synthesis"
+    ],
+    "stdout_success_does_not_override_nonzero_exit": true
+  },
+  "phase1": {
+    "default_retention_requires": {
+      "identities_complete": true,
+      "frozen_invariants_preserved": true,
+      "all_required_tool_stages_exit_zero": true,
+      "functionality_no_regression": true,
+      "key_crc_correct": true,
+      "event_explanation_complete": true,
+      "performance_comparison_explained": true,
+      "timing_and_resource_changes_explained": true,
+      "wns_strictly_greater_than_parent": true
+    },
+    "candidate_wns_may_remain_negative_if_improved": true,
+    "equal_or_worse_wns_default_decision": "reject",
+    "missing_evidence_decision": "research_only",
+    "fixed_cycle_count_required": false,
+    "fixed_retired_count_required": false,
+    "changed_cycles_require_explanation": true,
+    "same_firmware_changed_retired_requires_explanation": true,
+    "performance_thresholds": {},
+    "resource_thresholds": {},
+    "formal_pnr_requires": [
+      "phase1_retained",
+      "all_prerequisite_gates_pass",
+      "synthesis_wns_strictly_positive",
+      "zero_failing_endpoints",
+      "constraint_checks_pass"
+    ]
+  },
+  "coremark": {
+    "minimum_duration_seconds": 10,
+    "required_seed_sets": {
+      "performance": [
+        0,
+        0,
+        102
+      ],
+      "validation": [
+        13333,
+        13333,
+        102
+      ]
+    },
+    "seed_source": "CoreMark recognized performance/validation seeds in core_main.c and core_portme.c; full normative inventory remains separately audited.",
+    "short_run_kind": "internal_short",
+    "formal_run_kind": "formal_coremark",
+    "short_run_official_valid_result": false,
+    "formal_requires_real_board": true,
+    "source_audit_official_valid_result_required": true,
+    "qualification_gate_status_required": "pass",
+    "simulation_or_synthesis_cannot_replace_board_evidence": true,
+    "duration_from_cpu_cycles_and_measured_clock": true,
+    "host_elapsed_is_not_cpu_time": true,
+    "low_32bit_only_timer_invalid": true,
+    "integer_second_truncation_invalid": true,
+    "any_normative_benchmark_source_divergence_restricts_to": "internal_research",
+    "disabled_profile_hook_does_not_waive_source_integrity": true,
+    "permitted_observation_location": [
+      "allowed_port_layer",
+      "testbench"
+    ],
+    "required_source_inventory": [
+      "core_main.c",
+      "core_portme.c",
+      "core_portme.h",
+      "startup",
+      "linker",
+      "all_coremark_algorithm_sources"
+    ],
+    "required_per_file_source_audit": [
+      "normative_sha256",
+      "actual_sha256",
+      "macros",
+      "preprocessed_result"
+    ],
+    "required_formal_observations": [
+      "source_integrity",
+      "timing",
+      "seeds",
+      "crc",
+      "placement_cache",
+      "real_board",
+      "standard_requirements",
+      "observation_isolation"
+    ],
+    "required_audit_pass_paths": [
+      "source_integrity.value.source_integrity.canonical_benchmark",
+      "source_integrity.value.source_integrity.build_inputs",
+      "source_integrity.value.source_integrity.required_inputs",
+      "source_integrity.value.source_integrity.command_inputs",
+      "source_integrity.value.qualification.gates.canonical_benchmark_source.status"
+    ],
+    "formal_board_identity_must_match": [
+      "rtl",
+      "bitstream",
+      "firmware",
+      "measurement_window"
+    ],
+    "no_single_issue_ipc_based_universal_cm_per_mhz_bound": true
+  },
+  "system": {
+    "npu_metrics_required_when_integrated": true,
+    "npu_required_metrics": [
+      "cpu_end_to_end_latency",
+      "steady_throughput",
+      "ddr_bandwidth",
+      "ddr_concurrency",
+      "ddr_read_latency",
+      "ddr_write_latency",
+      "ddr_wait_cycles",
+      "effective_mac_or_ops",
+      "transferred_bytes",
+      "arithmetic_intensity",
+      "unit_busy_times",
+      "mutual_blocking"
+    ],
+    "ddr_without_internal_observation_mode": "black_box_response",
+    "ddr_start_end_boundary_required": true,
+    "guessed_dram_internal_causes_forbidden": true,
+    "end_to_end_throughput_and_busy_time_are_distinct": true,
+    "module_duration_sum_is_not_fps": true,
+    "architecture_or_fpu_change_mandated": false
+  },
+  "combinations": {
+    "independently_evaluate_constituents_first": true,
+    "constituent_parent_relations_required": true,
+    "combination_must_not_be_presented_as_single_change": true
+  },
+  "evidence": {
+    "monitor_self_test_and_small_reference_test_required_before_candidate_use": true,
+    "prefer_testbench_monitor_over_critical_dut_instrumentation": true,
+    "default_artifacts": [
+      "manifest.json",
+      "COMPLIANCE.json",
+      "METRICS.json",
+      "COMPARISON.csv",
+      "DECISION.md",
+      "TOP_HOTSPOTS.md",
+      "EVENT_WINDOWS.jsonl",
+      "SYNTH_SUMMARY.json",
+      "key_validation_logs"
+    ],
+    "short_windows_topn_aggregates_default": true,
+    "full_trace_only_for_targeted_diagnosis": true,
+    "large_reconstructable_artifacts_in_scratch": true,
+    "retain_nonreconstructable_evidence": true,
+    "compressed_report_original_sha256_verification_required": true
+  },
+  "rules": [
+    {
+      "id": "ID-FROZEN",
+      "scope": "all",
+      "enforcement": "hard",
+      "requirement": "候选必须有冻结父候选；RTL、约束、工具、固件、配置和统一窗口身份可校验。",
+      "fields": [
+        "manifest.identities",
+        "manifest.parent_candidates",
+        "manifest.artifacts"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "INVARIANTS",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "branch prediction、redirect、流水线边界和reset语义保持冻结；不以关闭真实路径制造通过。",
+      "fields": [
+        "manifest.invariants"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "STATUS-EXPLICIT",
+      "scope": "all",
+      "enforcement": "hard",
+      "requirement": "未采集/不适用必须有状态和原因，禁止用假零填缺失项。",
+      "fields": [
+        "METRICS",
+        "COMPLIANCE",
+        "SYNTH_SUMMARY"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "WINDOW-UNIFIED",
+      "scope": "all",
+      "enforcement": "hard",
+      "requirement": "同一窗口、真实退休事件、CPU时钟；窗口外开销排除或单列。",
+      "fields": [
+        "window",
+        "workload"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "COUNTER-SAFE",
+      "scope": "all",
+      "enforcement": "hard",
+      "requirement": "64位或可证明安全的溢出处理；RV32分拆读取采用一致快照。",
+      "fields": [
+        "window.counters",
+        "COMPLIANCE.timing"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "PARTITION-EXHAUSTIVE",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "周期分区互斥穷尽且合计等于cycles；名称和实现不固定。",
+      "fields": [
+        "cycle_partition",
+        "workload.cycles"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "RAW-OVERLAP",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "原始事件可重叠；不要求其和等于周期，事务和beat区别记录。",
+      "fields": [
+        "raw_events"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "LATENCY-CHAIN",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "保留访存/分支各阶段原始时间、分布与互斥归因，允许阶段重叠。",
+      "fields": [
+        "latencies"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "BRANCH-DENOMINATOR",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "匹配预测准确率分母必须明确且伴随尝试、匹配、失败、未预测跳转和恢复时间。",
+      "fields": [
+        "branch"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "TOOL-EXIT",
+      "scope": "all",
+      "enforcement": "hard",
+      "requirement": "必需阶段都有证据且exit code=0；stdout成功字样不能覆盖失败。",
+      "fields": [
+        "stages"
+      ],
+      "source": "Parent task executable-stage requirement"
+    },
+    {
+      "id": "FUNCTION-FULL",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "微测试核对反汇编/最终输出后，完整SoC/CoreMark、CRC、异常中断、反压及预测redirect均通过。",
+      "fields": [
+        "functional"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "PERF-EXPLAIN",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "周期/退休变化需要解释；不固定341184周期；同固件退休数变化必须解释。",
+      "fields": [
+        "workload",
+        "comparison_explanations"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "WNS-IMPROVE",
+      "scope": "phase1",
+      "enforcement": "hard",
+      "requirement": "默认保留要求WNS严格优于冻结父候选，不添加未授权PPA阈值。",
+      "fields": [
+        "SYNTH_SUMMARY",
+        "parent.SYNTH_SUMMARY"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "PNR-POSITIVE",
+      "scope": "formal_pnr",
+      "enforcement": "hard",
+      "requirement": "正综合WNS及全部前置门通过才能进入正式P&R；综合估算不是最终物理闭合。",
+      "fields": [
+        "SYNTH_SUMMARY",
+        "DECISION"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "FORMAL-SOURCE",
+      "scope": "formal_coremark",
+      "enforcement": "hard",
+      "requirement": "任何规范benchmark源差异或规范身份未证实只能内部研究；hook关闭不豁免规范审计。",
+      "fields": [
+        "COMPLIANCE.source_integrity"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "FORMAL-TIME",
+      "scope": "formal_coremark",
+      "enforcement": "hard",
+      "requirement": "满足CoreMark至少10秒要求，可靠CPU长计时，不用主机时间或整数截断。",
+      "fields": [
+        "COMPLIANCE.timing",
+        "COMPLIANCE.standard_requirements"
+      ],
+      "source": "CoreMark duration validity plus v1.1 section 2.3"
+    },
+    {
+      "id": "FORMAL-BOARD",
+      "scope": "formal_coremark",
+      "enforcement": "hard",
+      "requirement": "正式成绩需要相同RTL/bitstream/固件/窗口的实板证据。",
+      "fields": [
+        "COMPLIANCE.real_board"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    },
+    {
+      "id": "DDR-BOUNDARY",
+      "scope": "system",
+      "enforcement": "hard",
+      "requirement": "无DDR内部观测点时按黑盒响应并声明起止边界，不猜DRAM内部原因。",
+      "fields": [
+        "system.ddr_observation"
+      ],
+      "source": "SOC200_PERFORMANCE_EVALUATION_PROCESS v1.1"
+    }
+  ],
+  "recommendations_not_hard_constraints": [
+    "示例周期分区名称",
+    "建议窗口起止事件的文字",
+    "七组微测试的所有架构相关子项",
+    "第8节建议实施顺序",
+    "加入FPU",
+    "未经用户授权的LUT、CM/MHz或周期阈值"
+  ]
+}

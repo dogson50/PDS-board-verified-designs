@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1270" viewBox="0 0 1500 1270" role="img" aria-label="C09 · 数据流与软件所有权">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#49627c"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324d} .t{font-size:32px;font-weight:700} .s{font-size:18px;fill:#536e85} .h{font-size:22px;font-weight:700} .b{font-size:18px} .l{font-size:17px;fill:#425f77}</style>
+<rect width="1500" height="1270" fill="#f4f7fb"/><text x="48" y="57" class="t">C09 · 数据流与软件所有权</text><text x="48" y="94" class="s">CPU缓存、UART/SD启动、SD DMA分别有明确通路；无硬件一致性snoop</text>
+<text x="48" y="146" class="s">01  private DDR读取</text>
+<rect x="48" y="160" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="193" text-anchor="middle" class="h">CPU + L1</text>
+<text x="200.5" y="224" text-anchor="middle" class="b">L1 miss</text>
+<polyline points="353,213 413,213" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="413" y="160" width="305" height="105" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="193" text-anchor="middle" class="h">统一L2</text>
+<text x="565.5" y="224" text-anchor="middle" class="b">hit直接返回</text>
+<polyline points="718,213 778,213" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="778" y="160" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="193" text-anchor="middle" class="h">Dmemory · R2</text>
+<text x="930.5" y="224" text-anchor="middle" class="b">miss经DMA读DDR</text>
+<polyline points="1083,213 1143,213" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1143" y="160" width="305" height="105" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="193" text-anchor="middle" class="h">返回填充</text>
+<text x="1295.5" y="224" text-anchor="middle" class="b">成功后安装cache行</text>
+<text x="48" y="346" class="s">02  脏缓存行写回</text>
+<rect x="48" y="360" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="393" text-anchor="middle" class="h">L1D dirty</text>
+<text x="200.5" y="424" text-anchor="middle" class="b">写回统一L2</text>
+<polyline points="353,413 413,413" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="413" y="360" width="305" height="105" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="393" text-anchor="middle" class="h">L2 dirty victim</text>
+<text x="565.5" y="424" text-anchor="middle" class="b">替换 / clean维护</text>
+<polyline points="718,413 778,413" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="778" y="360" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="393" text-anchor="middle" class="h">Dmemory · W1</text>
+<text x="930.5" y="424" text-anchor="middle" class="b">DMA写DDR</text>
+<polyline points="1083,413 1143,413" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1143" y="360" width="305" height="105" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="393" text-anchor="middle" class="h">DDR写响应</text>
+<text x="1295.5" y="424" text-anchor="middle" class="b">成功才确认；失败保留</text>
+<text x="48" y="546" class="s">03  DDR大程序启动</text>
+<rect x="48" y="560" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="593" text-anchor="middle" class="h">Boot @ 0x2000</text>
+<text x="200.5" y="624" text-anchor="middle" class="b">64KiB本地BRAM</text>
+<polyline points="353,613 413,613" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="413" y="560" width="305" height="105" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="593" text-anchor="middle" class="h">UART / SD镜像</text>
+<text x="565.5" y="624" text-anchor="middle" class="b">协议与CRC检查</text>
+<polyline points="718,613 778,613" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="778" y="560" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="593" text-anchor="middle" class="h">private DDR</text>
+<text x="930.5" y="624" text-anchor="middle" class="b">装载 + 维护 + FENCE.I</text>
+<polyline points="1083,613 1143,613" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1143" y="560" width="305" height="105" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="593" text-anchor="middle" class="h">CPU跳转执行</text>
+<text x="1295.5" y="624" text-anchor="middle" class="b">应用检查PASS</text>
+<text x="48" y="746" class="s">04  SD写managed cached缓冲</text>
+<rect x="48" y="760" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="793" text-anchor="middle" class="h">CPU release</text>
+<text x="200.5" y="824" text-anchor="middle" class="b">fence + clean/invalidate</text>
+<polyline points="353,813 413,813" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="413" y="760" width="305" height="105" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="793" text-anchor="middle" class="h">DEVICE独占</text>
+<text x="565.5" y="824" text-anchor="middle" class="b">SD FIFO → W2 → DDR</text>
+<polyline points="718,813 778,813" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="778" y="760" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="793" text-anchor="middle" class="h">等待DMA完成</text>
+<text x="930.5" y="824" text-anchor="middle" class="b">CPU不访问该缓冲</text>
+<polyline points="1083,813 1143,813" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1143" y="760" width="305" height="105" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="793" text-anchor="middle" class="h">CPU acquire</text>
+<text x="1295.5" y="824" text-anchor="middle" class="b">invalidate + fence再读</text>
+<text x="48" y="946" class="s">05  CPU数据交给设备读取</text>
+<rect x="48" y="960" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="200.5" y="993" text-anchor="middle" class="h">CPU独占写入</text>
+<text x="200.5" y="1024" text-anchor="middle" class="b">32B对齐的专用缓冲</text>
+<polyline points="353,1013 413,1013" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="413" y="960" width="305" height="105" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="565.5" y="993" text-anchor="middle" class="h">CPU release</text>
+<text x="565.5" y="1024" text-anchor="middle" class="b">clean到DDR + fence</text>
+<polyline points="718,1013 778,1013" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="778" y="960" width="305" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="930.5" y="993" text-anchor="middle" class="h">DEVICE读取</text>
+<text x="930.5" y="1024" text-anchor="middle" class="b">完成前禁止CPU改写</text>
+<polyline points="1083,1013 1143,1013" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1143" y="960" width="305" height="105" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1295.5" y="993" text-anchor="middle" class="h">CPU acquire</text>
+<text x="1295.5" y="1024" text-anchor="middle" class="b">确认设备完成再复用</text>
+<text x="48" y="1140" class="s">cached-DMA专用窗口：CPU 0x98000000–0x9BFFFFFF；没有CPU cached/uncached物理alias。</text>
+<text x="48" y="1179" class="s">每个维护CSR的完成覆盖L1D→L2→DDR响应；包含中断处理程序在内都必须遵守单所有权。</text>
+<text x="48" y="1218" class="s">SD启动不是所有数据必经W2。NPU=0无加速器负载；NPU=1的吞吐与联合运行需另行验收。</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1140" viewBox="0 0 1500 1140" role="img" aria-label="C09 · 缓存地址修复 / NPU可选 SoC">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#49627c"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#18324d} .t{font-size:32px;font-weight:700} .s{font-size:18px;fill:#536e85} .h{font-size:22px;font-weight:700} .b{font-size:18px} .l{font-size:17px;fill:#425f77}</style>
+<rect width="1500" height="1140" fill="#f4f7fb"/><text x="48" y="57" class="t">C09 · 缓存地址修复 / NPU可选 SoC</text><text x="48" y="94" class="s">PG2L200H-6FBB676 | 已验收：ENABLE_NPU=0 · SoC 200 MHz · 2026-10-13</text>
+<rect x="475" y="130" width="550" height="100" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="163" text-anchor="middle" class="h">S30来源 RISC-V CPU</text>
+<text x="750.0" y="194" text-anchor="middle" class="b">L1 I-cache 16KiB / L1 D-cache 16KiB</text>
+<rect x="475" y="280" width="550" height="125" rx="12" fill="#dff3eb" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="313" text-anchor="middle" class="h">统一 L2 · 64KiB</text>
+<text x="750.0" y="344" text-anchor="middle" class="b">2路 × 1024组 × 32B · write-back</text>
+<text x="750.0" y="370" text-anchor="middle" class="b">private DDR + managed cached-DMA</text>
+<polyline points="750,230 750,280" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="930" y="264" text-anchor="middle" class="l">I/D AXI + 维护旁带</text>
+<rect x="475" y="465" width="550" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="498" text-anchor="middle" class="h">AXI端点与地址属性</text>
+<text x="750.0" y="529" text-anchor="middle" class="b">Imemory / Dmemory / soc_interconnect</text>
+<polyline points="750,405 750,465" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="45" y="280" width="325" height="125" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="207.5" y="313" text-anchor="middle" class="h">Boot / MMIO</text>
+<text x="207.5" y="344" text-anchor="middle" class="b">Boot 64KiB：L1D，绕过L2</text>
+<text x="207.5" y="370" text-anchor="middle" class="b">UART / SD / LED；MMIO uncached</text>
+<polyline points="475,516 208,516 208,405" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="323" y="496" text-anchor="middle" class="l">Boot / MMIO旁路</text>
+<rect x="1130" y="280" width="325" height="125" rx="12" fill="#fff1d9" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="1292.5" y="313" text-anchor="middle" class="h">SD读取与DMA</text>
+<text x="1292.5" y="344" text-anchor="middle" class="b">SD FIFO / W2 → DDR</text>
+<text x="1292.5" y="370" text-anchor="middle" class="b">cached缓冲需软件交接</text>
+<rect x="475" y="645" width="550" height="105" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="678" text-anchor="middle" class="h">DMA4DDR_ctrl_v1</text>
+<text x="750.0" y="709" text-anchor="middle" class="b">CPU R2/R3/W1 · SD W2 · 视频W0/R0</text>
+<polyline points="750,570 750,645" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="910" y="611" text-anchor="middle" class="l">CPU命令 + AXIS</text>
+<polyline points="1293,405 1293,445 1080,445 1080,680 1025,680" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1190" y="432" text-anchor="middle" class="l">SD W2</text>
+<rect x="45" y="645" width="325" height="105" rx="12" fill="#eee6f7" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="207.5" y="678" text-anchor="middle" class="h">视频通路</text>
+<text x="207.5" y="709" text-anchor="middle" class="b">Colorbar W0 / HDMI R0</text>
+<text x="207.5" y="735" text-anchor="middle" class="b">视频窗口 uncached</text>
+<polyline points="370,698 475,698" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1130" y="645" width="325" height="135" rx="12" fill="#f0f1f4" stroke="#9ab0c8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="1292.5" y="678" text-anchor="middle" class="h">可选 NPU endpoint</text>
+<text x="1292.5" y="709" text-anchor="middle" class="b">ENABLE_NPU==1 才生成</text>
+<text x="1292.5" y="735" text-anchor="middle" class="b">MMIO / IRQ / CDC / DDR请求</text>
+<text x="1292.5" y="761" text-anchor="middle" class="b">开启分支尚未路由与上板</text>
+<polyline points="1130,728 1025,728" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="8 6"/>
+<text x="1127" y="811" text-anchor="middle" class="l">可选NPU流量</text>
+<rect x="475" y="835" width="550" height="110" rx="12" fill="#e5eefc" stroke="#9ab0c8" stroke-width="1.5"/>
+<text x="750.0" y="868" text-anchor="middle" class="h">AXI CDC → DDR3 IP / PHY</text>
+<text x="750.0" y="899" text-anchor="middle" class="b">core/cache 200 MHz · native UI 125 MHz</text>
+<text x="750.0" y="925" text-anchor="middle" class="b">256bit DDR AXI接口</text>
+<polyline points="750,750 750,835" fill="none" stroke="#49627c" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="48" y="1005" class="s">CPU L2服务I/D缓存层次；SD、视频及可选NPU DMA不经过L2，无硬件snoop。</text>
+<text x="48" y="1044" class="s">实线为已验收NPU=0结构，虚线为可选分支。图为逻辑连接，返回响应沿对应路径；省略部分控制线。</text>
+<text x="48" y="1083" class="s">Boot/DDR CoreMark实板长测：2.07677 / 2.07257 CoreMark/MHz；12次长测全部CRC正确。</text>
+</svg>

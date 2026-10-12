@@ -1,0 +1,80 @@
+{
+  "performance": {
+    "crc": {
+      "seedcrc": [
+        "e9f5"
+      ],
+      "crclist": [
+        "e714"
+      ],
+      "crcmatrix": [
+        "1fd7"
+      ],
+      "crcstate": [
+        "8e3a"
+      ],
+      "crcfinal": [
+        "988c"
+      ]
+    },
+    "command": [
+      "C:/msys64/ucrt64/bin/gcc.exe",
+      "-O2",
+      "-DITERATIONS=10000",
+      "-DTOTAL_DATA_SIZE=2000",
+      "-DPERFORMANCE_RUN=1",
+      "-DVALIDATION_RUN=0",
+      "-I",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_main.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_list_join.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_matrix.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_state.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_util.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_portme.c",
+      "-o",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\performance.exe"
+    ],
+    "log_sha256": "a82eb1e7300114beda73e9a136968239d73eae491572cf1943f85a902405a566",
+    "qualification": "native host CRC oracle only; not an FPGA score"
+  },
+  "validation": {
+    "crc": {
+      "seedcrc": [
+        "18f2"
+      ],
+      "crclist": [
+        "e3c1"
+      ],
+      "crcmatrix": [
+        "0747"
+      ],
+      "crcstate": [
+        "8d84"
+      ],
+      "crcfinal": [
+        "d1af"
+      ]
+    },
+    "command": [
+      "C:/msys64/ucrt64/bin/gcc.exe",
+      "-O2",
+      "-DITERATIONS=10000",
+      "-DTOTAL_DATA_SIZE=2000",
+      "-DPERFORMANCE_RUN=0",
+      "-DVALIDATION_RUN=1",
+      "-I",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_main.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_list_join.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_matrix.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_state.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_util.c",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\core_portme.c",
+      "-o",
+      "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\native_crc\\validation.exe"
+    ],
+    "log_sha256": "6771b259f38345e2b8703bad5500d1ac7fa6150f1f8869e85317cec9fd1db851",
+    "qualification": "native host CRC oracle only; not an FPGA score"
+  }
+}

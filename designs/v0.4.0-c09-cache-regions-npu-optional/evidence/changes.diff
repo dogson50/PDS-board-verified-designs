@@ -1,0 +1,99 @@
+--- C09/top.sv
++++ C09_NPU_OPTIONAL/top.sv
+@@ -48,7 +48,9 @@
+     parameter integer V_ACTIVE         = 720,
+     // DDR initialization watchdog, in the 200 MHz application domain.
+     // Preserve the existing 100 ms timeout.
+-    parameter integer INIT_WDOG_CYCLES = 200_000_000/10
++    parameter integer INIT_WDOG_CYCLES = 200_000_000/10,
++    // Only the exact value 1 elaborates the NPU, its PLL, CDC and DMA.
++    parameter integer ENABLE_NPU = 0
+ )(
+     // ---- board clocks and reset ----------------------------------------
+     input  wire                       sys_clk,        // D18, 27 MHz
+@@ -129,14 +131,7 @@
+     wire core_clk, soc_clk_200, soc_pll_locked;
+     wire ddr_ip_reset_n,pll_lock;
+     wire npu_clk_50,npu_pll_locked,npu_rst_n,npu_irq;
+-    npu50_pll u_npu_pll(.clkin1(ref_clk),.clkout0(npu_clk_50),.lock(npu_pll_locked));
+-    // Flush both ends of every NPU link from the same hardware-reset event.
+-    // A CPU loader halt/reset must not erase NPU's DDR transaction ownership.
+     wire npu_link_rst_n;
+-    rst_sync #(.STAGES(8)) u_npu_link_rst(.clk(core_clk),
+-      .rst_n_in(ddr_ip_reset_n&&pll_lock&&npu_pll_locked),.rst_n_out(npu_link_rst_n));
+-    rst_sync #(.STAGES(8)) u_npu_rst(.clk(npu_clk_50),
+-      .rst_n_in(ddr_ip_reset_n&&pll_lock&&npu_pll_locked),.rst_n_out(npu_rst_n));
+ 
+     // NPU control endpoint, synchronous to the peripheral/core clock.
+     wire npu_wr_valid_o;
+@@ -164,6 +159,15 @@
+ wire [15:0] nr_beats_o;
+ wire [255:0] nr_data_i;
+ wire  nr_valid_i,nr_done_i,nr_error_i;
++    generate if (ENABLE_NPU == 1) begin : g_npu
++    npu50_pll u_npu_pll(.clkin1(ref_clk),.clkout0(npu_clk_50),.lock(npu_pll_locked));
++    // Flush both ends of every NPU link from the same hardware-reset event.
++    // A CPU loader halt/reset must not erase NPU's DDR transaction ownership.
++    rst_sync #(.STAGES(8)) u_npu_link_rst(.clk(core_clk),
++      .rst_n_in(ddr_ip_reset_n&&pll_lock&&npu_pll_locked),.rst_n_out(npu_link_rst_n));
++    rst_sync #(.STAGES(8)) u_npu_rst(.clk(npu_clk_50),
++      .rst_n_in(ddr_ip_reset_n&&pll_lock&&npu_pll_locked),.rst_n_out(npu_rst_n));
++
+     npu_soc_endpoint u_npu_endpoint(
+       .clk(core_clk),.rst_n(npu_link_rst_n),.npu_clk(npu_clk_50),.npu_rst_n(npu_rst_n),
+       .wr_valid_i(npu_wr_valid_o),.wr_ready_o(npu_wr_ready_i),.wr_addr_i(npu_wr_addr_o),.wr_data_i(npu_wr_data_o),
+@@ -188,6 +192,27 @@
+ .nr_valid_i(nr_valid_i),
+ .nr_done_i(nr_done_i),
+ .nr_error_i(nr_error_i));
++    end else begin : g_no_npu
++        // DDR/DMA resets must not depend on a removed NPU PLL/link.
++        assign npu_clk_50 = 1'b0;
++        assign npu_pll_locked = 1'b1;
++        assign npu_link_rst_n = 1'b1;
++        assign npu_rst_n = 1'b0;
++        assign npu_irq = 1'b0;
++        assign npu_wr_ready_i = 1'b0;
++        assign npu_wr_rsp_valid_i = 1'b0;
++        assign npu_rd_ready_i = 1'b0;
++        assign npu_rd_data_i = 32'b0;
++        assign npu_rd_rsp_valid_i = 1'b0;
++        assign nw_req_o = 1'b0;
++        assign nw_addr_o = 32'b0;
++        assign nw_beats_o = 16'b0;
++        assign nw_data_o = 256'b0;
++        assign nw_strb_o = 32'b0;
++        assign nr_req_o = 1'b0;
++        assign nr_addr_o = 32'b0;
++        assign nr_beats_o = 16'b0;
++    end endgenerate
+     wire core_clk_rst_n, ddr_ui_clk, ddr_ui_rst_n;
+     assign core_clk = soc_clk_200;
+     cpu200_pll u_soc_pll (
+@@ -790,7 +815,7 @@
+     // The DMA / frame-buffer controller
+     //------------------------------------------------------------------------
+     DMA4DDR_ctrl_v1 #(
+-        .ENABLE_NPU(1),
++        .ENABLE_NPU(ENABLE_NPU == 1),
+         .AXI_DATA_WIDTH   (AXI_DATA_WIDTH),
+         .AXI_ADDR_WIDTH   (AXI_ADDR_WIDTH),
+         .AXI_ID_WIDTH     (AXI_ID_WIDTH),
+@@ -986,7 +1011,7 @@
+     cpu_ddr_storage_subsystem #(
+         .PERIPHERAL_RESET_SEPARATE(1),
+         .RESET_VECTOR_ADDR (32'h00002000),
+-        .BOOT_INIT_FILE("E:/PDS_CPU/S30_R17_NPU_SOC_V2/snapshot/source/soc/boot_image.memh"),
++        .BOOT_INIT_FILE("D:/PDS_builds/C09_NPU_OPTIONAL_20261013/snapshot/source/soc/boot_image.memh"),
+         .CPU_ASYNC_CLOCK(0),
+          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
+         .UART_CLOCK_HZ(200_000_000), .SD_CLOCK_HZ(200_000_000),
+@@ -1003,7 +1028,7 @@
+         .CPU_CACHE_BOOT_ENABLE(1), .CPU_CACHE_DMA_ENABLE(1), .CPU_CHECK_EXECUTE(1),
+         .CPU_L2_ENABLE(1), .CPU_L2_INDEX_BITS(10),
+         .CPU_CACHE_ADDR_MIN(`SOC_CPU_PRIVATE_CACHE_BASE), .CPU_CACHE_ADDR_MAX(`SOC_CPU_PRIVATE_CACHE_LIMIT),
+-        .ENABLE_NPU(1)
++        .ENABLE_NPU(ENABLE_NPU == 1)
+     ) u_cpu_ddr_storage (
+         .npu_wr_valid_o(npu_wr_valid_o),
+         .npu_wr_ready_i(npu_wr_ready_i),
