@@ -61,4 +61,4 @@ PDS `max_threads=16`，工具实际阶段上限：布局16路、布线10路、�
 
 本轮按共享字节锁与独占串口流程完成三次易失下载及CPU实板检查，结束后释放锁并恢复Boot/SD自动APP。视频直连网口未就绪、UDP5001被占用，因此视频实板测试PENDING。在完整实板验收前不创建或推送verified tag，也不将候选发布为已验证版本。
 
-冻结父版SHA256复核全部通过：C09共1142项、B044共320项，见[父版校验](evidence/PARENT_SHA256.json)。GitHub远端main只读检查因443连接失败未完成，见[Git检查](evidence/GIT_PREFLIGHT.json)；本轮仅做本地提交。
+冻结父版SHA256复核全部通过：C09共1142项、B044共320项，见[父版校验](evidence/PARENT_SHA256.json)。候选工程、Bitstream和证据已推送至GitHub main，初次上传提交为 `404afbc`，见[Git检查](evidence/GIT_PREFLIGHT.json)。未创建verified tag或Release。[交付状态清单](docs/delivery_status.md)逐项说明已完成和待完成项目。
