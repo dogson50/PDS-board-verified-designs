@@ -1,0 +1,40 @@
+[
+  {
+    "test": "tb_fdma_write_responses",
+    "status": "PASS",
+    "seconds": 3.61,
+    "witnesses": [
+      "# FDMA_WRITE_RESPONSES_PASS cases=4 max_pending_B=5 late_SLVERR=checked"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_190146_167330\\tb_fdma_write_responses.log"
+  },
+  {
+    "test": "tb_l2_boot_burst",
+    "status": "PASS",
+    "seconds": 3.61,
+    "witnesses": [
+      "# BOOT_BURST_EXEC_PASS beats=1..8 AW_W_independent=1 stalls=1 byte_strobes=1 B_error=1 execute_faults=2"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_190146_167330\\tb_l2_boot_burst.log"
+  },
+  {
+    "test": "tb_video_joint",
+    "status": "PASS",
+    "seconds": 6.42,
+    "witnesses": [
+      "# VIDEO_JOINT_PASS geometry=64x16 pixels=1024 HDMI=1024 CPU_UART=93 DDR_AW=149 DDR_AR=224 commit=1 abort_ACK=1 bad_FCS_discard=1 max_arb_wait=1 pending_B_highwater=0"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_190146_167330\\tb_video_joint.log"
+  },
+  {
+    "test": "tb_boot_reload",
+    "status": "PASS",
+    "seconds": 6.45,
+    "witnesses": [
+      "# BOOT_RELOAD_VERSION_PASS version=2 led=66",
+      "# BOOT_RELOAD_VERSION_PASS version=3 led=55",
+      "# BOOT_RELOAD_PASS versions=3 bad_CRC=2 real_UART=1 cache_line_fills=3 cycles=556555"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_190146_167330\\tb_boot_reload.log"
+  }
+]

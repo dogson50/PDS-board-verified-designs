@@ -6,7 +6,7 @@
 
 2026 年全国大学生嵌入式芯片与系统设计竞赛 FPGA 创新设计赛道——紫光同创赛题一的各个迭代上板版本。
 
-本仓库只收录经过实际上板验证的 PDS 工程版本。每个版本保存可复现工程输入、仿真记录、最终 bitstream、时序报告以及上板图片/视频索引。
+正式版本均经过实际上板验证；尚未验收的工程单独标记为候选。各目录保存可复现工程输入、仿真记录、bitstream 和时序报告，已上板版本另附实板证据。
 
 > 仓库当前设置为 Private。项目中包含紫光同创 PDS 生成 IP 和其他第三方依赖；如果未来计划公开仓库，应先逐项检查相应许可与再分发条件。
 
@@ -54,3 +54,7 @@
 本仓库保留了对应的 SPDX、Copyright 和 Source Location 声明。许可证与 NOTICE 见 [`third_party/ddr-multichannel-dma`](third_party/ddr-multichannel-dma)。
 
 本项目针对紫光同创 Logos2 DDR/HDMI 系统做了集成适配，并重点改进了 `sfifo.v` 的 256→32 位读取路径，使其通过双缓存预取实现连续无气泡像素输出；同时修复了视频读通道 AXI-Stream `valid/ready` 握手。
+
+## v0.5.0 CPU + 以太网视频集成候选
+
+[候选目录](designs/v0.5.0-cpu-ethernet-hdmi-integrated)已完成真实 RTL 联合仿真及r9完整P&R/新bitstream：720p像素一致，CPU/Cache/UART/SD与视频并发通过；DRM 177/415。200 MHz目标时序仍FAIL（CPU setup −1.189 ns），实板验收PENDING。详情和原始证据见候选README；不标记verified。

@@ -1,0 +1,798 @@
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/ADA0[2]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.175  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.555
+  Launch Clock Delay      :  5.298
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.562       5.298         ntclkbufg_0      
+ CLMA_405_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+
+ CLMA_405_990/Q1                   tco                   0.213       5.511 r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[1]/opit_0_inv_AQ_perm/Q
+                                   net (fanout=97)       6.182      11.693         u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q [1]
+ DRM_280_582/ADA0[2]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/ADA0[2]
+
+ Data arrival time                                                  11.693         Logic Levels: 0  
+                                                                                   Logic: 0.213ns(3.331%), Route: 6.182ns(96.669%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.387       9.555         ntclkbufg_0      
+ DRM_280_582/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.123                          
+ clock uncertainty                                      -0.150       9.973                          
+
+ Setup time                                              0.039      10.012                          
+
+ Data required time                                                 10.012                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 10.012                          
+ Data arrival time                                                  11.693                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.681                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_i_1_7/gopdrm_36k/ADA0[2]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.181  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.549
+  Launch Clock Delay      :  5.298
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.562       5.298         ntclkbufg_0      
+ CLMA_405_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+
+ CLMA_405_990/Q1                   tco                   0.213       5.511 r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[1]/opit_0_inv_AQ_perm/Q
+                                   net (fanout=97)       5.984      11.495         u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q [1]
+ DRM_280_552/ADA0[2]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_1_7/gopdrm_36k/ADA0[2]
+
+ Data arrival time                                                  11.495         Logic Levels: 0  
+                                                                                   Logic: 0.213ns(3.437%), Route: 5.984ns(96.563%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.381       9.549         ntclkbufg_0      
+ DRM_280_552/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_1_7/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.117                          
+ clock uncertainty                                      -0.150       9.967                          
+
+ Setup time                                              0.039      10.006                          
+
+ Data required time                                                 10.006                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 10.006                          
+ Data arrival time                                                  11.495                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.489                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[13]/opit_0_inv_AQ_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_d_1_10/gopdrm_36k/ADA0[14]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.183  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.544
+  Launch Clock Delay      :  5.295
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.559       5.295         ntclkbufg_0      
+ CLMA_405_1008/CLK                                                         r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[13]/opit_0_inv_AQ_perm/CLK
+
+ CLMA_405_1008/Q1                  tco                   0.194       5.489 f       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[13]/opit_0_inv_AQ_perm/Q
+                                   net (fanout=97)       5.882      11.371         u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q [13]
+ DRM_280_828/ADA0[14]                                                      f       u_cpu_ddr_storage/u_boot_sram/mem_d_1_10/gopdrm_36k/ADA0[14]
+
+ Data arrival time                                                  11.371         Logic Levels: 0  
+                                                                                   Logic: 0.194ns(3.193%), Route: 5.882ns(96.807%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.376       9.544         ntclkbufg_0      
+ DRM_280_828/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_d_1_10/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.112                          
+ clock uncertainty                                      -0.150       9.962                          
+
+ Setup time                                              0.062      10.024                          
+
+ Data required time                                                 10.024                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 10.024                          
+ Data arrival time                                                  11.371                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.347                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_4/gopdrm_36k/ADB0[6]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.187  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.545
+  Launch Clock Delay      :  5.300
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.564       5.300         ntclkbufg_0      
+ CLMS_363_979/CLK                                                          r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+
+ CLMS_363_979/Q2                   tco                   0.213       5.513 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=64)       0.937       6.450         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N6138
+ CLMS_363_961/CR0                  td                    0.431       6.881 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/valid1_1_2/ram128x1d/DO
+                                   net (fanout=1)        0.458       7.339         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N11845
+ CLMA_363_990/CR0                  td                    0.304       7.643 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty1_1_mux_b_28_muxf7_perm/L7
+                                   net (fanout=2)        0.266       7.909         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N33
+ CLMA_363_978/Y2                   td                    0.240       8.149 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/req_wstrb_q[9]/opit_0_inv_L6Q_LUT6DL5Q_perm/L6
+                                   net (fanout=4)        0.126       8.275         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N1105
+ CLMA_363_978/Y1                   td                    0.188       8.463 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_13_2/gateop_perm/L6
+                                   net (fanout=1)        0.125       8.588         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N173749
+ CLMA_363_978/Y0                   td                    0.188       8.776 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_2/gateop_perm/L6
+                                   net (fanout=24)       0.451       9.227         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_1_inv
+ CLMA_369_966/Y3                   td                    0.107       9.334 f       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135[2]/gateop/L6
+                                   net (fanout=16)       1.888      11.222         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135 [2]
+ DRM_490_828/ADB0[6]                                                       f       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_4/gopdrm_36k/ADB0[6]
+
+ Data arrival time                                                  11.222         Logic Levels: 6  
+                                                                                   Logic: 1.671ns(28.217%), Route: 4.251ns(71.783%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.377       9.545         ntclkbufg_0      
+ DRM_490_828/CLKB[0]                                                       r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_4/gopdrm_36k/CLKB[0]
+ clock pessimism                                         0.568      10.113                          
+ clock uncertainty                                      -0.150       9.963                          
+
+ Setup time                                              0.032       9.995                          
+
+ Data required time                                                  9.995                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.995                          
+ Data arrival time                                                  11.222                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.227                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[21]/opit_0_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_l2_unified/line_wdata_q[137]/opit_0_inv_L6Q_perm/CE
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.215  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.511
+  Launch Clock Delay      :  5.294
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.558       5.294         ntclkbufg_0      
+ CLMA_351_768/CLK                                                          r       u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[21]/opit_0_L6Q_perm/CLK
+
+ CLMA_351_768/Q2                   tco                   0.213       5.507 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/lookup_addr_q[21]/opit_0_L6Q_perm/L6Q
+                                   net (fanout=6)        1.134       6.641         u_cpu_ddr_storage/c_i_araddr [21]
+ CLMA_369_792/COUT                 td                    0.401       7.042 f       u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/N58.eq_7/gateop_perm/COUT
+                                   net (fanout=1)        0.000       7.042         u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/N58.co [14]
+ CLMA_369_798/Y1                   td                    0.142       7.184 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/N58.eq_9/gateop_perm/Y
+                                   net (fanout=8)        0.425       7.609         u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/tag1_hit_w
+ CLMA_369_817/Y1                   td                    0.101       7.710 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_core/u_fetch/N61_1/gateop_perm/L6
+                                   net (fanout=3)        0.262       7.972         u_cpu_ddr_storage/u_cpu/u_cpu/u_icache/_N14
+ CLMA_369_828/Y1                   td                    0.101       8.073 r       u_cpu_ddr_storage/N373/gateop_perm/L6
+                                   net (fanout=7)        0.654       8.727         u_cpu_ddr_storage/N373
+ CLMA_369_889/Y2                   td                    0.078       8.805 r       u_cpu_ddr_storage/g_cpu_sync.g_drain.u_i_port/N32/gateop_perm/L6
+                                   net (fanout=8)        0.296       9.101         u_cpu_ddr_storage/g_cpu_sync.g_drain.u_i_port/ar_fire
+ CLMA_363_894/Y0                   td                    0.078       9.179 r       u_cpu_ddr_storage/u_l2_unified/N692_2/gateop_perm/L6
+                                   net (fanout=4)        0.128       9.307         u_cpu_ddr_storage/u_l2_unified/N692
+ CLMS_363_895/Y2                   td                    0.240       9.547 r       u_cpu_ddr_storage/u_l2_unified/ibyp_araddr_q[9]/opit_0_inv_L6Q_LUT6DL5Q_perm/L6
+                                   net (fanout=256)      1.355      10.902         u_cpu_ddr_storage/u_l2_unified/N2022
+ CLMA_351_961/CE1                                                          r       u_cpu_ddr_storage/u_l2_unified/line_wdata_q[137]/opit_0_inv_L6Q_perm/CE
+
+ Data arrival time                                                  10.902         Logic Levels: 7  
+                                                                                   Logic: 1.354ns(24.144%), Route: 4.254ns(75.856%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.343       9.511         ntclkbufg_0      
+ CLMA_351_961/CLK                                                          r       u_cpu_ddr_storage/u_l2_unified/line_wdata_q[137]/opit_0_inv_L6Q_perm/CLK
+ clock pessimism                                         0.568      10.079                          
+ clock uncertainty                                      -0.150       9.929                          
+
+ Setup time                                             -0.238       9.691                          
+
+ Data required time                                                  9.691                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.691                          
+ Data arrival time                                                  10.902                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.211                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_6/gopdrm_36k/ADB0[12]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.181  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.551
+  Launch Clock Delay      :  5.300
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.564       5.300         ntclkbufg_0      
+ CLMS_363_979/CLK                                                          r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+
+ CLMS_363_979/Q2                   tco                   0.213       5.513 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=64)       0.937       6.450         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N6138
+ CLMS_363_961/CR0                  td                    0.431       6.881 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/valid1_1_2/ram128x1d/DO
+                                   net (fanout=1)        0.458       7.339         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N11845
+ CLMA_363_990/CR0                  td                    0.304       7.643 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty1_1_mux_b_28_muxf7_perm/L7
+                                   net (fanout=2)        0.266       7.909         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N33
+ CLMA_363_978/Y2                   td                    0.240       8.149 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/req_wstrb_q[9]/opit_0_inv_L6Q_LUT6DL5Q_perm/L6
+                                   net (fanout=4)        0.126       8.275         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N1105
+ CLMA_363_978/Y1                   td                    0.188       8.463 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_13_2/gateop_perm/L6
+                                   net (fanout=1)        0.125       8.588         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N173749
+ CLMA_363_978/Y0                   td                    0.188       8.776 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_2/gateop_perm/L6
+                                   net (fanout=24)       0.289       9.065         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_1_inv
+ CLMA_363_972/Y3                   td                    0.113       9.178 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135[8]/gateop_perm/L6
+                                   net (fanout=16)       2.032      11.210         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135 [8]
+ DRM_490_858/ADB0[12]                                                      r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_6/gopdrm_36k/ADB0[12]
+
+ Data arrival time                                                  11.210         Logic Levels: 6  
+                                                                                   Logic: 1.677ns(28.376%), Route: 4.233ns(71.624%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.383       9.551         ntclkbufg_0      
+ DRM_490_858/CLKB[0]                                                       r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data1_1_6/gopdrm_36k/CLKB[0]
+ clock pessimism                                         0.568      10.119                          
+ clock uncertainty                                      -0.150       9.969                          
+
+ Setup time                                              0.032      10.001                          
+
+ Data required time                                                 10.001                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 10.001                          
+ Data arrival time                                                  11.210                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.209                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_l2_unified/u_l2_core/data0_1_6/gopdrm_36k/ADB0[10]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.221  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.511
+  Launch Clock Delay      :  5.300
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.564       5.300         ntclkbufg_0      
+ CLMS_363_979/CLK                                                          r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/CLK
+
+ CLMS_363_979/Q2                   tco                   0.213       5.513 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[0]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=64)       0.937       6.450         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N6138
+ CLMS_363_961/CR0                  td                    0.431       6.881 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/valid1_1_2/ram128x1d/DO
+                                   net (fanout=1)        0.458       7.339         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N11845
+ CLMA_363_990/CR0                  td                    0.304       7.643 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty1_1_mux_b_28_muxf7_perm/L7
+                                   net (fanout=2)        0.266       7.909         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N33
+ CLMA_363_978/Y2                   td                    0.240       8.149 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/req_wstrb_q[9]/opit_0_inv_L6Q_LUT6DL5Q_perm/L6
+                                   net (fanout=4)        0.126       8.275         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N1105
+ CLMA_363_978/Y1                   td                    0.188       8.463 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_13_2/gateop_perm/L6
+                                   net (fanout=1)        0.125       8.588         u_cpu_ddr_storage/u_l2_unified/u_l2_core/_N173749
+ CLMA_363_978/Y0                   td                    0.188       8.776 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_2/gateop_perm/L6
+                                   net (fanout=24)       0.465       9.241         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3137_1_inv
+ CLMA_369_961/Y1                   td                    0.113       9.354 r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135[6]/gateop_perm/L6
+                                   net (fanout=16)       1.811      11.165         u_cpu_ddr_storage/u_l2_unified/u_l2_core/N3135 [6]
+ DRM_334_798/ADB0[10]                                                      r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data0_1_6/gopdrm_36k/ADB0[10]
+
+ Data arrival time                                                  11.165         Logic Levels: 6  
+                                                                                   Logic: 1.677ns(28.593%), Route: 4.188ns(71.407%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.343       9.511         ntclkbufg_0      
+ DRM_334_798/CLKB[0]                                                       r       u_cpu_ddr_storage/u_l2_unified/u_l2_core/data0_1_6/gopdrm_36k/CLKB[0]
+ clock pessimism                                         0.568      10.079                          
+ clock uncertainty                                      -0.150       9.929                          
+
+ Setup time                                              0.032       9.961                          
+
+ Data required time                                                  9.961                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.961                          
+ Data arrival time                                                  11.165                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.204                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/DA0[0]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.198  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.555
+  Launch Clock Delay      :  5.321
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.585       5.321         ntclkbufg_0      
+ CLMA_447_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/CLK
+
+ CLMA_447_990/Q2                   tco                   0.213       5.534 r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=22)       0.779       6.313         u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q [1]
+ CLMS_447_991/CR2                  td                    0.315       6.628 f       u_cpu_ddr_storage/u_boot_sram/d_wdata_q_9_x2x4/ram32x2C/DOL
+                                   net (fanout=1)        1.860       8.488         u_cpu_ddr_storage/u_boot_sram/N388 [22]
+ CLMS_447_649/CR1                  td                    0.332       8.820 r       u_cpu_ddr_storage/u_boot_sram/N473[7]/gateop_LUT6DL5_perm/L5
+                                   net (fanout=5)        2.332      11.152         u_cpu_ddr_storage/u_boot_sram/N473 [6]
+ DRM_280_582/DA0[0]                                                        r       u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/DA0[0]
+
+ Data arrival time                                                  11.152         Logic Levels: 2  
+                                                                                   Logic: 0.860ns(14.749%), Route: 4.971ns(85.251%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.387       9.555         ntclkbufg_0      
+ DRM_280_582/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_12/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.123                          
+ clock uncertainty                                      -0.150       9.973                          
+
+ Setup time                                             -0.020       9.953                          
+
+ Data required time                                                  9.953                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.953                          
+ Data arrival time                                                  11.152                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.199                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[6]/opit_0_L6Q_LUT6DQL5Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/g_split_read.ram_read_b_q[14]/opit_0_L6Q_perm/I5
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.224  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.497
+  Launch Clock Delay      :  5.289
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.553       5.289         ntclkbufg_0      
+ CLMA_405_774/CLK                                                          r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[6]/opit_0_L6Q_LUT6DQL5Q_perm/CLK
+
+ CLMA_405_774/CR2                  tco                   0.261       5.550 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q[6]/opit_0_L6Q_LUT6DQL5Q_perm/L5Q
+                                   net (fanout=8)        0.445       5.995         u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/mem_addr_m_q [5]
+ CLMA_417_780/Y2                   td                    0.188       6.183 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/N71[0]/gateop_perm/L6
+                                   net (fanout=171)      2.169       8.352         u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/tag_addr_b_r [0]
+ CLMS_363_907/Y2                   td                    0.240       8.592 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/ram_0_12_x1x4/ram64x1C/DO
+                                   net (fanout=1)        1.103       9.695         u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/_N10761
+ CLMA_339_972/Y3                   td                    0.113       9.808 r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/ram_mux_b_48/LUT6_inst_perm/L6
+                                   net (fanout=1)        1.149      10.957         u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/N11 [14]
+ CLMA_369_835/C5                                                           r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/g_split_read.ram_read_b_q[14]/opit_0_L6Q_perm/I5
+
+ Data arrival time                                                  10.957         Logic Levels: 3  
+                                                                                   Logic: 0.802ns(14.150%), Route: 4.866ns(85.850%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.329       9.497         ntclkbufg_0      
+ CLMA_369_835/CLK                                                          r       u_cpu_ddr_storage/u_cpu/u_cpu/u_dcache/u_core/u_tag0/g_split_read.ram_read_b_q[14]/opit_0_L6Q_perm/CLK
+ clock pessimism                                         0.568      10.065                          
+ clock uncertainty                                      -0.150       9.915                          
+
+ Setup time                                             -0.124       9.791                          
+
+ Data required time                                                  9.791                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.791                          
+ Data arrival time                                                  10.957                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.166                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_d_2_1/gopdrm_36k/DA0[1]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.247  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.506
+  Launch Clock Delay      :  5.321
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.585       5.321         ntclkbufg_0      
+ CLMA_447_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/CLK
+
+ CLMA_447_990/Q2                   tco                   0.213       5.534 r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[1]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=22)       0.611       6.145         u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q [1]
+ CLMS_447_1021/Y1                  td                    0.235       6.380 r       u_cpu_ddr_storage/u_boot_sram/d_wdata_q_0_x2x4/ram32x2B/DOH
+                                   net (fanout=1)        1.836       8.216         u_cpu_ddr_storage/u_boot_sram/N388 [3]
+ CLMA_495_798/Y1                   td                    0.200       8.416 f       u_dma/g_r0_enabled.u_r0fifo_video/r0HDMIbuf_fifo/next_word[135]/opit_0_L6Q_LUT6DL5Q_perm/L6
+                                   net (fanout=5)        2.642      11.058         u_cpu_ddr_storage/u_boot_sram/N479 [3]
+ DRM_334_1038/DA0[1]                                                       f       u_cpu_ddr_storage/u_boot_sram/mem_d_2_1/gopdrm_36k/DA0[1]
+
+ Data arrival time                                                  11.058         Logic Levels: 2  
+                                                                                   Logic: 0.648ns(11.295%), Route: 5.089ns(88.705%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.338       9.506         ntclkbufg_0      
+ DRM_334_1038/CLKA[0]                                                      r       u_cpu_ddr_storage/u_boot_sram/mem_d_2_1/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.074                          
+ clock uncertainty                                      -0.150       9.924                          
+
+ Setup time                                             -0.020       9.904                          
+
+ Data required time                                                  9.904                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.904                          
+ Data arrival time                                                  11.058                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.154                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_i_1_11/gopdrm_36k/ADA0[2]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.186  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.544
+  Launch Clock Delay      :  5.298
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.562       5.298         ntclkbufg_0      
+ CLMA_405_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[3]/opit_0_inv_AQ_perm/CLK
+
+ CLMA_405_990/Q1                   tco                   0.213       5.511 r       u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q[1]/opit_0_inv_AQ_perm/Q
+                                   net (fanout=97)       5.642      11.153         u_cpu_ddr_storage/u_boot_sram/d_commit_addr_q [1]
+ DRM_280_522/ADA0[2]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_1_11/gopdrm_36k/ADA0[2]
+
+ Data arrival time                                                  11.153         Logic Levels: 0  
+                                                                                   Logic: 0.213ns(3.638%), Route: 5.642ns(96.362%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.376       9.544         ntclkbufg_0      
+ DRM_280_522/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_1_11/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.112                          
+ clock uncertainty                                      -0.150       9.962                          
+
+ Setup time                                              0.039      10.001                          
+
+ Data required time                                                 10.001                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 10.001                          
+ Data arrival time                                                  11.153                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.152                          
+
+
+Startpoint  : u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[2]/opit_0_inv_L6Q_perm/CLK
+Endpoint    : u_cpu_ddr_storage/u_boot_sram/mem_i_1_10/gopdrm_36k/DA0[0]
+Path Group  : soc_clk_200
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    -0.249  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  4.504
+  Launch Clock Delay      :  5.321
+  Clock Pessimism Removal :  0.568
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         0.000       0.000 r                        
+ N3                                                      0.000       0.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       0.040         clk_p            
+ IOBD_732_774/DIN                  td                    1.019       1.059 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       1.059         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.110       1.169 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        1.092       2.261         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.067       2.328 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.231       3.559         core_clk         
+ USCM_383_885/CLKOUT               td                    0.177       3.736 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.585       5.321         ntclkbufg_0      
+ CLMA_447_990/CLK                                                          r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[2]/opit_0_inv_L6Q_perm/CLK
+
+ CLMA_447_990/Q1                   tco                   0.213       5.534 r       u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[2]/opit_0_inv_L6Q_perm/L6Q
+                                   net (fanout=21)       0.583       6.117         u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q [2]
+ CLMS_447_991/CR1                  td                    0.301       6.418 r       u_cpu_ddr_storage/u_boot_sram/d_wdata_q_9_x2x4/ram32x2B/DOL
+                                   net (fanout=1)        2.022       8.440         u_cpu_ddr_storage/u_boot_sram/N388 [20]
+ CLMS_447_649/CR0                  td                    0.223       8.663 f       u_cpu_ddr_storage/u_boot_sram/N473[5]/gateop_LUT6DL5_perm/L5
+                                   net (fanout=5)        2.374      11.037         u_cpu_ddr_storage/u_boot_sram/N473 [4]
+ DRM_334_462/DA0[0]                                                        f       u_cpu_ddr_storage/u_boot_sram/mem_i_1_10/gopdrm_36k/DA0[0]
+
+ Data arrival time                                                  11.037         Logic Levels: 2  
+                                                                                   Logic: 0.737ns(12.894%), Route: 4.979ns(87.106%)
+----------------------------------------------------------------------------------------------------
+
+ Clock soc_clk_200 (rising edge)                         5.000       5.000 r                        
+ N3                                                      0.000       5.000 r       clk_p (port)     
+                                   net (fanout=1)        0.040       5.040         clk_p            
+ IOBD_732_774/DIN                  td                    0.870       5.910 r       u_refclk_inbuf/opit_0/O
+                                   net (fanout=1)        0.000       5.910         u_refclk_inbuf/ntD
+ IOLHR_724_774/DI_TO_CLK           td                    0.095       6.005 r       u_refclk_inbuf/opit_2/DI_TO_CLK
+                                   net (fanout=5)        0.929       6.934         ref_clk          
+ GPLL_727_157/CLKOUT0              td                    0.033       6.967 r       u_soc_pll/u_gpll/gpll_inst/CLKOUT0
+                                   net (fanout=1)        1.051       8.018         core_clk         
+ USCM_383_885/CLKOUT               td                    0.150       8.168 r       clkbufg_45/gopclkbufg/CLKOUT
+                                   net (fanout=13156)
+                                                         1.336       9.504         ntclkbufg_0      
+ DRM_334_462/CLKA[0]                                                       r       u_cpu_ddr_storage/u_boot_sram/mem_i_1_10/gopdrm_36k/CLKA[0]
+ clock pessimism                                         0.568      10.072                          
+ clock uncertainty                                      -0.150       9.922                          
+
+ Setup time                                             -0.020       9.902                          
+
+ Data required time                                                  9.902                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  9.902                          
+ Data arrival time                                                  11.037                          
+----------------------------------------------------------------------------------------------------
+ Slack (VIOLATED)                                                   -1.135                          

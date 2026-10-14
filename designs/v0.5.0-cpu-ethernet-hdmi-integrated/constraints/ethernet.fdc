@@ -1,0 +1,159 @@
+# B044 PHY RX-ID assumptions and IO binding; needs candidate board validation.
+create_clock -name {phy0_rxc} [get_ports {phy0_rxc}] -period {7.2} -waveform {0 3.6}
+# A146 controlled physical-clock experiment. RX-only A141 placed its PLL at
+# GPLL_7_1381; full video gave that site to u_pll and moved RX to7_1075.
+# Prioritize the exercised RX location; move only the HDMI/config PLL.
+# Do NOT move DDR pins/IP clocks, remove RX checks, or infer a proven cause.
+# UG990004 pp56-57: instance PAP_LOC syntax; actual placed sites must be audited.
+# A153/B008: dedicated IO capture and regional RX fabric are both driven by
+# the physical PHY RXC; the RX PLL branch is absent.
+create_generated_clock -name {phy0_rx_io} -source [get_ports {phy0_rxc}] [get_pins {u_b044_eth.u_b044_link.u_pc_rgmii_rx.g_io_capture_clk.u_rx_ioclk/CLKOUT}] -master_clock [get_clocks {phy0_rxc}] -multiply_by {1} -divide_by {1}
+set_clock_uncertainty 0.10 [get_clocks {phy0_rx_io}] -setup -hold
+# A130: distinguish external DDR launch from internal capture. The delayed
+# rising ICLK captures the nibble launched on that SAME pad rising edge;
+# falling ICLK captures the SAME falling launch. Setup must therefore use
+# same-edge time 0, NOT the default next opposite edge at +3.6ns.
+# Hold checks the NEXT opposite-edge launch (+3.6ns), not that same launch.
+# Keep this virtual clock related to RXC; exceptions affect only port inputs,
+# never RX-domain IDDR outputs, CRC logic, FIFO write logic, or synchronizers.
+create_clock -name {phy0_rx_launch} -period {7.2} -waveform {0 3.6}
+# Review actual edge pairs and the tool's effective uncertainty, which can
+# include additional implementation uncertainty beyond the declared budget.
+# A138 delayed-PHY model: current nibble arrives BEFORE its RXC edge.
+# Tsetup/T hold >=1.2ns; assumed board skew +/-0.25ns.
+# max=-1.2+0.25=-0.95; min=-(3.6-1.2)-0.25=-2.65ns.
+# PHY setup/hold is guaranteed relative to EACH actual RXC edge (Table60).
+# IO capture uses those same edges: PLL duty distortion does not belong on
+# these input paths. Retain an extra assumed0.10ns noise allowance; the full
+# No PLL handoff budget is needed in this coherent-clock candidate. Pad bounds
+# remain unchanged.
+set_clock_uncertainty 0.10 -from [get_clocks {phy0_rx_launch}] -to [get_clocks {phy0_rx_io}] -setup -hold
+set_input_delay -clock [get_clocks {phy0_rx_launch}] -min -2.65 [get_ports {phy0_rxd[*] phy0_rxctrl}]
+set_input_delay -clock [get_clocks {phy0_rx_launch}] -max -0.95 [get_ports {phy0_rxd[*] phy0_rxctrl}]
+set_input_delay -clock [get_clocks {phy0_rx_launch}] -clock_fall -add_delay -min -2.65 [get_ports {phy0_rxd[*] phy0_rxctrl}]
+set_input_delay -clock [get_clocks {phy0_rx_launch}] -clock_fall -add_delay -max -0.95 [get_ports {phy0_rxd[*] phy0_rxctrl}]
+set_false_path -setup -rise_from [get_clocks {phy0_rx_launch}] -fall_to [get_clocks {phy0_rx_io}]
+set_false_path -setup -fall_from [get_clocks {phy0_rx_launch}] -rise_to [get_clocks {phy0_rx_io}]
+set_false_path -hold -rise_from [get_clocks {phy0_rx_launch}] -rise_to [get_clocks {phy0_rx_io}]
+set_false_path -hold -fall_from [get_clocks {phy0_rx_launch}] -fall_to [get_clocks {phy0_rx_io}]
+# B008 raw-RXC capture: use same-edge setup/next-opposite hold.
+# Audit all40 reported combinations; do not accept changed edge association.
+set_multicycle_path -setup 0 -from [get_clocks {phy0_rx_launch}] -to [get_clocks {phy0_rx_io}]
+set_multicycle_path -hold -1 -from [get_clocks {phy0_rx_launch}] -to [get_clocks {phy0_rx_io}]
+# Declare only AFTER create_clock; the earlier statement resolved an empty set.
+# Packet-slot RX/ref crossings are explicitly bounded below.
+define_attribute {p:phy0_rxc} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxc} {PAP_IO_LOC} {D19}
+define_attribute {p:phy0_rxc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_rxctrl} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxctrl} {PAP_IO_LOC} {H16}
+define_attribute {p:phy0_rxctrl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxctrl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxctrl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_rxd[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxd[3]} {PAP_IO_LOC} {B19}
+define_attribute {p:phy0_rxd[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxd[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxd[3]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_rxd[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxd[2]} {PAP_IO_LOC} {A19}
+define_attribute {p:phy0_rxd[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxd[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxd[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_rxd[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxd[1]} {PAP_IO_LOC} {E16}
+define_attribute {p:phy0_rxd[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxd[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxd[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_rxd[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:phy0_rxd[0]} {PAP_IO_LOC} {D16}
+define_attribute {p:phy0_rxd[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_rxd[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_rxd[0]} {PAP_IO_NONE} {TRUE}
+
+
+# RX-only Ethernet management. These pins configure RX-ID and verify the
+# active PHY delay after each reset; they do not carry packet TX traffic.
+define_attribute {p:phy0_mdc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_mdc} {PAP_IO_LOC} {A25}
+define_attribute {p:phy0_mdc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_mdc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_mdc} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_mdc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_mdc} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:phy0_mdio} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:phy0_mdio} {PAP_IO_LOC} {E21}
+define_attribute {p:phy0_mdio} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_mdio} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_mdio} {PAP_IO_DRIVE} {4}
+define_attribute {p:phy0_mdio} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_mdio} {PAP_IO_SLEW} {SLOW}
+
+# B017 PHY transmit clock/control/data binding.
+define_attribute {p:phy0_txc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txc} {PAP_IO_LOC} {G16}
+define_attribute {p:phy0_txc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txc} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txc} {PAP_IO_SLEW} {FAST}
+define_attribute {p:phy0_txctrl} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txctrl} {PAP_IO_LOC} {D20}
+define_attribute {p:phy0_txctrl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txctrl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txctrl} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txctrl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txctrl} {PAP_IO_SLEW} {FAST}
+define_attribute {p:phy0_txd[3]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txd[3]} {PAP_IO_LOC} {D21}
+define_attribute {p:phy0_txd[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txd[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txd[3]} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txd[3]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txd[3]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:phy0_txd[2]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txd[2]} {PAP_IO_LOC} {C21}
+define_attribute {p:phy0_txd[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txd[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txd[2]} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txd[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txd[2]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:phy0_txd[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txd[1]} {PAP_IO_LOC} {B21}
+define_attribute {p:phy0_txd[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txd[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txd[1]} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txd[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txd[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:phy0_txd[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy0_txd[0]} {PAP_IO_LOC} {E20}
+define_attribute {p:phy0_txd[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:phy0_txd[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:phy0_txd[0]} {PAP_IO_DRIVE} {8}
+define_attribute {p:phy0_txd[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:phy0_txd[0]} {PAP_IO_SLEW} {FAST}
+create_generated_clock -name {phy0_tx_clk} -source [get_ports {clk_p}] -master_clock [get_clocks {ref_clk}] -multiply_by 1 -divide_by 1 [get_ports {phy0_txc}]
+
+# B025 packet ownership: both RX/ref remain visible to explicit CDC bounds.
+# Other clock islands retain their original asynchronous groups.
+set_max_delay 6.0 -datapath_only -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_gray_rsync1\[[0-9:]+\](/.*)?}]
+set_false_path -hold -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_gray_rsync1\[[0-9:]+\](/.*)?}]
+set_max_skew 2.0 -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/wptr_gray_rsync1\[[0-9:]+\](/.*)?}]
+set_max_delay 6.0 -datapath_only -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_gray_wsync1\[[0-9:]+\](/.*)?}]
+set_false_path -hold -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_gray_wsync1\[[0-9:]+\](/.*)?}]
+set_max_skew 2.0 -from [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_(gray|bin)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_b044_eth/u_b044_link/u_gmii_packet_cdc/rptr_gray_wsync1\[[0-9:]+\](/.*)?}]
+# Single-bit fault witness, not a data/control gate. Stage1->2 is timed.
+
+# Integrated video CDC: Gray pointers into first stage only, bounded to 4 ns.
+set_max_delay -datapath_only 4.0 -from [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray|rptr_gray)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray_rsync1|rptr_gray_wsync1)\[[0-9:]+\](/.*)?}]
+set_max_skew 2.0 -from [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray|rptr_gray)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray_rsync1|rptr_gray_wsync1)\[[0-9:]+\](/.*)?}]
+set_false_path -hold -from [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray|rptr_gray)\[[0-9:]+\](/.*)?}] -to [get_cells -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/(wptr_gray_rsync1|rptr_gray_wsync1)\[[0-9:]+\](/.*)?}]
+# Scalar first stages. Hierarchical regexp is required for child instances;
+# a top-level wildcard collection can silently match only wr_ring_s1.
+set video_event_meta [get_cells -hierarchical -regexp {(u_pc_w0_admission/(commit_meta_q|abort_meta_q)|u_dma/g_w0_enabled.u_W0FIFO_VIDEO/(abort_meta_q|w0fs_r1)|wr_ring_s1\[[0-9:]+\])(/.*)?}]
+set_max_delay -datapath_only 4.0 -to $video_event_meta
+set_false_path -hold -to $video_event_meta
+# Async assertion into explicit local reset-release chains. Leaf recovery stays timed.
+set_false_path -to [get_pins {u_video_rx_rst.sync[*]/C u_b044_eth.u_b044_link.u_rx_island_rst.sync[*]/C u_b044_eth.u_b044_link.u_gmii_packet_cdc.u_rx_reset.sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_w_sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_r_sync[*]/C}]

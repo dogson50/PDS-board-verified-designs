@@ -1,0 +1,331 @@
+{
+  "build": "pds_build_r8",
+  "timing_status": "FAIL",
+  "checks": {
+    "slow_setup": {
+      "worst_slack_ns": -1.749,
+      "violations": [
+        [
+          "soc_clk_200",
+          "ref_clk",
+          "-1.749",
+          "-3.469",
+          "2",
+          "12"
+        ],
+        [
+          "ref_clk",
+          "soc_clk_200",
+          "-1.583",
+          "-3.106",
+          "2",
+          "15"
+        ],
+        [
+          "soc_clk_200",
+          "soc_clk_200",
+          "-1.093",
+          "-1102.520",
+          "3837",
+          "64549"
+        ],
+        [
+          "ref_clk",
+          "ref_clk",
+          "-0.509",
+          "-6.589",
+          "31",
+          "10242"
+        ],
+        [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0",
+          "-0.013",
+          "-0.013",
+          "1",
+          "196"
+        ]
+      ],
+      "clock_groups": 22
+    },
+    "slow_hold": {
+      "worst_slack_ns": 0.015,
+      "violations": [],
+      "clock_groups": 18
+    },
+    "slow_recovery": {
+      "worst_slack_ns": -2.165,
+      "violations": [
+        [
+          "soc_clk_200",
+          "ref_clk",
+          "-2.165",
+          "-2.165",
+          "1",
+          "1"
+        ],
+        [
+          "soc_clk_200",
+          "soc_clk_200",
+          "-1.113",
+          "-2.150",
+          "2",
+          "7204"
+        ]
+      ],
+      "clock_groups": 8
+    },
+    "slow_removal": {
+      "worst_slack_ns": 0.099,
+      "violations": [],
+      "clock_groups": 8
+    },
+    "slow_mpw": {
+      "worst_slack_ns": 0.035,
+      "violations": [],
+      "clock_groups": 12
+    },
+    "slow_skew": {
+      "worst_slack_ns": 0.211,
+      "violations": [],
+      "clock_groups": 4
+    },
+    "fast_setup": {
+      "worst_slack_ns": -0.926,
+      "violations": [
+        [
+          "soc_clk_200",
+          "ref_clk",
+          "-0.926",
+          "-1.850",
+          "2",
+          "12"
+        ],
+        [
+          "ref_clk",
+          "soc_clk_200",
+          "-0.512",
+          "-0.989",
+          "2",
+          "15"
+        ]
+      ],
+      "clock_groups": 22
+    },
+    "fast_hold": {
+      "worst_slack_ns": -0.2,
+      "violations": [
+        [
+          "ref_clk",
+          "soc_clk_200",
+          "-0.200",
+          "-0.376",
+          "2",
+          "2"
+        ]
+      ],
+      "clock_groups": 18
+    },
+    "fast_recovery": {
+      "worst_slack_ns": -1.14,
+      "violations": [
+        [
+          "soc_clk_200",
+          "ref_clk",
+          "-1.140",
+          "-1.140",
+          "1",
+          "1"
+        ]
+      ],
+      "clock_groups": 8
+    },
+    "fast_removal": {
+      "worst_slack_ns": 0.109,
+      "violations": [],
+      "clock_groups": 8
+    },
+    "fast_mpw": {
+      "worst_slack_ns": 0.035,
+      "violations": [],
+      "clock_groups": 12
+    },
+    "fast_skew": {
+      "worst_slack_ns": 0.24,
+      "violations": [],
+      "clock_groups": 4
+    }
+  },
+  "resources_physical": {
+    "CLMA": {
+      "used": 6400,
+      "available": 30075
+    },
+    "CLMS": {
+      "used": 1982,
+      "available": 9875
+    },
+    "IO": {
+      "used": 136,
+      "available": 400
+    },
+    "ADC": {
+      "used": 0,
+      "available": 1
+    },
+    "ANALOG": {
+      "used": 0,
+      "available": 1
+    },
+    "APM(grid)": {
+      "used": 2,
+      "available": 370
+    },
+    "BKCL": {
+      "used": 5,
+      "available": 10
+    },
+    "CCS": {
+      "used": 1,
+      "available": 1
+    },
+    "DDRPHY_CPD": {
+      "used": 1,
+      "available": 20
+    },
+    "DDRPHY_IOCLK_DIV": {
+      "used": 2,
+      "available": 10
+    },
+    "DDR_PHY": {
+      "used": 7,
+      "available": 40
+    },
+    "DRM(grid)": {
+      "used": 177,
+      "available": 415
+    },
+    "GCLK_INBUF_SYN": {
+      "used": 0,
+      "available": 40
+    },
+    "GPLL": {
+      "used": 4,
+      "available": 10
+    },
+    "GSEB": {
+      "used": 0,
+      "available": 512
+    },
+    "HARD0": {
+      "used": 3404,
+      "available": 25050
+    },
+    "HCKB": {
+      "used": 25,
+      "available": 120
+    },
+    "HSSTLP": {
+      "used": 0,
+      "available": 2
+    },
+    "IOCKB": {
+      "used": 1,
+      "available": 40
+    },
+    "IOLHR": {
+      "used": 135,
+      "available": 500
+    },
+    "KEYRAM": {
+      "used": 0,
+      "available": 1
+    },
+    "MRCKB": {
+      "used": 1,
+      "available": 20
+    },
+    "PCIE": {
+      "used": 0,
+      "available": 1
+    },
+    "PPLL": {
+      "used": 2,
+      "available": 10
+    },
+    "RCKB": {
+      "used": 4,
+      "available": 40
+    },
+    "SCANCHAIN": {
+      "used": 0,
+      "available": 1
+    },
+    "SPAD": {
+      "used": 0,
+      "available": 8
+    },
+    "TSERDES": {
+      "used": 14,
+      "available": 80
+    },
+    "USCM": {
+      "used": 7,
+      "available": 32
+    },
+    "LUT": {
+      "used": 27757,
+      "available": 159800
+    },
+    "FF": {
+      "used": 26712,
+      "available": 319600
+    }
+  },
+  "entity_utilization": {
+    "Module Inst Name": "c09_b044_integrated_top",
+    "LUT": "23591",
+    "FF": "26528",
+    "Distributed RAM": "2265",
+    "APM": "4",
+    "DRM": "175.5",
+    "ADC": "0",
+    "ANALOG": "0",
+    "CCS": "1",
+    "DDRPHY_CPD": "1",
+    "DDRPHY_IOCLK_DIV": "2",
+    "DDR_PHY": "7",
+    "GCLK_INBUF_SYN": "0",
+    "GPLL": "4",
+    "HCKB": "0",
+    "HSSTLP_LANE": "0",
+    "HSSTLP_PLL": "0",
+    "IO": "136",
+    "IOCKB": "1",
+    "KEYRAM": "0",
+    "MRCKB": "1",
+    "PCIE": "0",
+    "PPLL": "2",
+    "RCKB": "3",
+    "SCANCHAIN": "0",
+    "TSERDES": "14",
+    "USCM": "7"
+  },
+  "check_timing": {
+    "no_clock": 0,
+    "virtual_clock": 1,
+    "unexpandable_clocks": 0,
+    "no_input_delay": 37,
+    "no_output_delay": 122,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "io_min_max_delay_consistency": 0,
+    "input_delay_assigned_to_clock": 0,
+    "loops": 0,
+    "latch_loops": 0,
+    "latchs": 0
+  },
+  "external_io_budget_status": "PENDING",
+  "board_acceptance": "PENDING",
+  "release_status": "CANDIDATE_UNVERIFIED"
+}
