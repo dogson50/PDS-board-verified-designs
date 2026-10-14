@@ -1,6 +1,6 @@
 {
   "candidate": "v0.5.0-cpu-ethernet-hdmi-integrated",
-  "generated_utc": "2026-10-14T12:23:30.629228Z",
+  "generated_utc": "2026-10-14T13:02:06.217790Z",
   "release_status": "CANDIDATE_UNVERIFIED",
   "pds_flow": "COMPLETE",
   "reported_internal_and_constrained_timing": "PASS",
@@ -16,8 +16,11 @@
     "current_design_changed_since_build": [],
     "timing_status": "PASS",
     "timing_assessment": "r12_acceptance.json",
-    "board_acceptance": "PENDING",
-    "release_status": "CANDIDATE_UNVERIFIED"
+    "board_acceptance": "PARTIAL",
+    "release_status": "CANDIDATE_UNVERIFIED",
+    "board_cpu_sd_ddr_cache_coremark": "PASS",
+    "board_video_hdmi": "PENDING",
+    "board_evidence": "evidence/board/ACCEPTANCE.json"
   },
   "matching_production_inputs": 404,
   "accepted_simulation_runs": [
@@ -220,12 +223,42 @@
       ]
     }
   ],
-  "formal_coremark_performance": "INVALID: one iteration, under 10 seconds",
-  "physical_board_acceptance": "PENDING",
+  "formal_coremark_performance": "PASS: four real-board runs, 10000 iterations each, over 24 seconds",
+  "physical_board_acceptance": "PARTIAL",
   "camera_hdmi_fps_board_pixels_stress": "PENDING",
   "remote_main_check": "UNAVAILABLE: last github.com:443 check failed",
   "remote_push": "NOT_PERFORMED",
   "verified_tag": "NOT_CREATED",
   "limitations_document": "docs/verification.md",
-  "negative_controls": "evidence/build/negative_controls.json"
+  "negative_controls": "evidence/build/negative_controls.json",
+  "modelsim_coremark_performance": "INVALID: one iteration, functional CRC only",
+  "board": {
+    "status": "PARTIAL",
+    "cpu_uart_sd_ddr_cache_l2": "PASS",
+    "coremark_long": "PASS",
+    "clock_bounds_hz": [
+      199991661.01277024,
+      200048833.34813753
+    ],
+    "coremark_per_mhz": {
+      "boot": 2.0767739220774573,
+      "ddr": 2.072580545389937
+    },
+    "volatile_programming_runs": 3,
+    "done_1_all_runs": true,
+    "shared_locks_released": true,
+    "flash_written": false,
+    "sd_written": false,
+    "video_camera_hdmi_fps_pixels_stress": "PENDING",
+    "video_blockers": [
+      "169.254.82.148 absent and direct video NIC unavailable",
+      "UDP 5001 is already bound by process 7568; not disturbed"
+    ],
+    "final_state": "r12 FPGA configuration; stock Boot software and SD auto APP",
+    "evidence": [
+      "evidence/board/board_smoke/RESULT.json",
+      "evidence/board/board_coremark/RESULT.json",
+      "evidence/board/board_cache/RESULT.json"
+    ]
+  }
 }

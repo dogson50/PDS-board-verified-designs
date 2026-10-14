@@ -1,6 +1,6 @@
 # v0.5.0 B044 + C09 集成候选
 
-B044 以太网视频已接入 C09 RV32IM、Cache/L2、UART、SD 和唯一 DDR3/共享 DMA。正式源在 `project/snapshot/source`；父版本和 R17 保持原样。本版本是未验证候选，实板验收全部 PENDING。
+B044以太网视频已接入C09 RV32IM、Cache/L2、UART、SD和唯一DDR3/共享DMA。正式源在 `project/snapshot/source`，父版本和R17保持原样。CPU/DDR/SD/Cache及CoreMark已实板通过；视频与物理HDMI验收PENDING，整体仍是未验证集成候选。
 
 ## 当前验收结果
 
@@ -14,7 +14,9 @@ B044 以太网视频已接入 C09 RV32IM、Cache/L2、UART、SD 和唯一 DDR3/�
 | 四帧环形缓冲、W0/R0读写重叠与CPU自检 | **PASS**：1280×240，三槽复用、1228800像素，UART5643字节；[日志](evidence/sim/rtl_20261014_201613_417229_37244/tb_video_multiframe.log) |
 | 两帧完整720p、CPU/SD/W0/R0同时负载 | **PASS**：1843200像素一致，SD读取1440次，22427次W2握手与W0/R0重叠，UART8197字节；[日志](evidence/sim/rtl_20261014_201138_149548_43492/tb_video_multiframe.log) |
 | CoreMark功能CRC与退休计数 | **PASS**：e9f5/e714/1fd7/8e3a/e714；484215 cycles、248230 retired |
-| 正式CoreMark性能分数 | **INVALID**：一次迭代不足10秒，不作为正式性能或实板成绩 |
+| 一次迭代ModelSim CoreMark性能 | **INVALID**：仅作为功能CRC回归 |
+| 实板CoreMark长测 | **PASS**：四次10000迭代、每次约24秒；Boot **2.07677** / DDR **2.07258 CoreMark/MHz**，与C09基线基本一致；[实板报告](docs/board_results.md) |
+| 实板CPU/UART/SD/DDR/Cache/L2 | **PASS**：三次下载Done=1，SD自动DDR应用、L2维护及五项应用检查通过 |
 | 最终r12完整PDS构建 | **完成**：综合、布局、布线、时序及新bitstream；[构建日志](evidence/build/pds_console_20261014_r12.log) |
 | CPU 200 MHz及已报告的时序检查 | **PASS**：CPU setup +0.065 ns，ref125 +0.500 ns；Slow/Fast全部六类检查非负；[完整结论](docs/ppa.md) |
 | 外部HDMI/RGMII TX接收器时序预算 | **PENDING**，尚未完成全板级IO签核 |
@@ -31,7 +33,7 @@ B044 以太网视频已接入 C09 RV32IM、Cache/L2、UART、SD 和唯一 DDR3/�
 SHA256 4b19f871c35c16441bc5ffaded6afb4028de71f528dd52b189aa1bf240bf8b58
 ```
 
-[产物元数据](evidence/build/selected_build.json)明确标记已报告时序PASS、实板PENDING和CANDIDATE_UNVERIFIED。全量时序报告保留为 `.rtr.gz`，摘要/异常表的 `.db.gz` 是压缩XML。[架构与连接图](docs/architecture.md)、[验证矩阵](docs/verification.md)、[资源/时序及下一步](docs/ppa.md)、[后续实板入口](docs/board_acceptance.md)提供完整交接。
+[产物元数据](evidence/build/selected_build.json)标记已报告时序PASS、实板部分通过和CANDIDATE_UNVERIFIED。全量时序报告保留为 `.rtr.gz`，摘要/异常表的 `.db.gz` 是压缩XML。[架构与连接图](docs/architecture.md)、[验证矩阵](docs/verification.md)、[资源/时序](docs/ppa.md)、[实板成绩](docs/board_results.md)和[后续实板入口](docs/board_acceptance.md)提供完整交接。
 
 ## 重现
 
@@ -57,6 +59,6 @@ PDS `max_threads=16`，工具实际阶段上限：布局16路、布线10路、�
 
 `project/sim`为早期独立模型，不能当作真实RTL或实板PASS。真实测试在`project/tests`。只有1280×720是本候选目标；640宽附加测试发现4KiB突发跨界，未宣称支持其他几何。DDR PHY电气模型、长期连续压力及板级HDMI/RGMII输出时序预算仍需补充。
 
-本轮未连接或占用远端板卡。之后必须先检查占用并取得共享锁。在完整实板验收前不创建或推送verified tag，也不将候选发布为已验证版本。
+本轮按共享字节锁与独占串口流程完成三次易失下载及CPU实板检查，结束后释放锁并恢复Boot/SD自动APP。视频直连网口未就绪、UDP5001被占用，因此视频实板测试PENDING。在完整实板验收前不创建或推送verified tag，也不将候选发布为已验证版本。
 
 冻结父版SHA256复核全部通过：C09共1142项、B044共320项，见[父版校验](evidence/PARENT_SHA256.json)。GitHub远端main只读检查因443连接失败未完成，见[Git检查](evidence/GIT_PREFLIGHT.json)；本轮仅做本地提交。

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "E:\\PDS_CPU\\handoff_20261009\\work\\soc200_scratch\\c_backend_toolchain\\xpack-riscv-none-elf-gcc-15.2.0-1\\bin\\riscv-none-elf-gcc.exe",
+    "-march=rv32im_zicsr_zifencei",
+    "-mabi=ilp32",
+    "-mcmodel=medany",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-pic",
+    "-fno-pie",
+    "-mno-relax",
+    "-nostdlib",
+    "-nostartfiles",
+    "-nodefaultlibs",
+    "-I",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe",
+    "-T",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\link.ld",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\start.S",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\trap.c",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\console.c",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\memory.c",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\clock_probe.c",
+    "-lgcc",
+    "-o",
+    "D:\\PDS_builds\\C09_NPU_OPTIONAL_20261013\\coremark_long_r3\\clock_probe\\clock.elf"
+  ],
+  "binary_sha256": "fbcd0ef143ba68c13ea65c4f693d8efa9eebfe64292b478d0d4e4b9f0fc271f4"
+}

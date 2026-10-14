@@ -1,6 +1,6 @@
 # r12 完整 P&R 与时序结论
 
-2026-10-14，PDS 2025.2 build211867，PG2L200H-6FBB676，布局seed=2，NPU=0，CPU目标保持200 MHz。compile、synthesis、map、placement、routing、route optimize、全域timing和bitstream均完成。**已报告的内部/受约束时序检查PASS；外部IO预算及实板验收PENDING。**
+2026-10-14，PDS 2025.2 build211867，PG2L200H-6FBB676，布局seed=2，NPU=0，CPU目标保持200 MHz。compile、synthesis、map、placement、routing、route optimize、全域timing和bitstream均完成。**已报告的内部/受约束时序检查PASS；CPU侧实板检查另已通过，外部IO预算及完整视频验收PENDING。**
 
 当前候选为 `evidence/build/c09_b044_integrated_candidate.sbit`，9,188,552字节，SHA256：
 
@@ -51,7 +51,7 @@ Boot的分字节独立地址尝试r10破坏PDS BRAM推断，已中止并恢复�
 | RGMII RX内部 | +2.380 | 0 |
 | pix74.25内部 | +4.897 | 0 |
 
-相较r9，CPU setup从−1.189变为+0.065，ref125从−0.314变为+0.500，DDR跨域−0.019也关闭。最差CPU路径为Boot提交索引到I副本BRAM写数据输入，见[CPU关键路径](../evidence/build/r12_cpu_paths.txt)。65 ps裕量较小，本轮保留这个已通过布局结果；板级稳定性仍待真实硬件验证。
+相较r9，CPU setup从−1.189变为+0.065，ref125从−0.314变为+0.500，DDR跨域−0.019也关闭。最差CPU路径为Boot提交索引到I副本BRAM写数据输入，见[CPU关键路径](../evidence/build/r12_cpu_paths.txt)。65 ps裕量较小，本轮保留这个已通过布局结果；已通过CPU侧实板长测，长期温度/联合视频稳定性仍待验证。
 
 ## 约束审计与边界
 
@@ -59,4 +59,4 @@ W0 FIFO同步释放链异步置位为1，实际综合单元是GTP_DFF_P，其异
 
 [最终例外审计](../evidence/build/r12_exception_audit.json)显示：两corner各707条max-delay setup路径、6条max-delay recovery路径均为正裕量；Slow最小分别+2.267/+1.329 ns。同域max-delay记录共12条，全部是事件同步首级的RS恢复路径，没有同域数据setup例外。原生AXI桥的同域警告仍保留在日志中，不能只依赖警告文本判断真实命中范围。
 
-`no_clock=0`，组合环/锁存器为0；仍有37个无input-delay端口、122个无output-delay端口及1项virtual-clock诊断。原生DDR PHY、异步管理接口与HDMI/RGMII TX外部接收器预算尚需逐项确认。**本结论不构成全板级IO签核，也不构成实板PASS或verified发布。**
+`no_clock=0`，组合环/锁存器为0；仍有37个无input-delay端口、122个无output-delay端口及1项virtual-clock诊断。原生DDR PHY、异步管理接口与HDMI/RGMII TX外部接收器预算尚需逐项确认。**本时序报告不能替代全板级IO签核或视频实板验收，整体仍未verified。**

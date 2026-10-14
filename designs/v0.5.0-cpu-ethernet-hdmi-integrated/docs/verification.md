@@ -38,7 +38,7 @@ r12生产RTL的单帧回归为 rtl_20261014_195151_540064_54732，双帧CPU/SD/�
 
 PDS执行全域slow/fast setup、hold、recovery、removal及脉宽/skew报告，并归档全量压缩rtr。时序失败不能因bitstream成功而改成PASS。check_timing中的无输入/输出延迟包含DDR厂商PHY端口、异步管理口和HDMI/RGMII输出；no_clock=0也不代表所有板级I/O预算完整。RGMII TX及HDMI外部接收器预算需结合板级器件资料完成，仍为PENDING，不能添加无依据的false-path。
 
-r12完整P&R已完成并选为当前候选；资源与时序数值详见[报告](ppa.md)。CPU200 setup +0.065 ns、ref125 setup +0.500 ns，Slow/Fast六类已报告检查及max-delay路径全部非负。外部IO预算和实板仍PENDING。r9时序FAIL及原始报告保留。
+r12完整P&R已完成并选为当前候选；资源与时序数值详见[报告](ppa.md)。CPU200 setup +0.065 ns、ref125 setup +0.500 ns，Slow/Fast六类已报告检查及max-delay路径全部非负。外部IO预算和视频实板仍PENDING，CPU侧实板结果见后表。r9时序FAIL及原始报告保留。
 
 联合测试使用真实生产AXI跨时钟桥，但没有实例化DDR PHY/DRAM电气模型或整个封装顶层。SD卡模型检查主机CMD CRC7并提供合法CMD6与扇区数据；CRC16由模型发送，不能据此宣称主机扇区数据CRC检查已经覆盖。
 
@@ -46,11 +46,13 @@ r12完整P&R已完成并选为当前候选；资源与时序数值详见[报告]
 
 | 项目 | 状态 |
 |---|---|
-| 本候选JTAG下载、DDR训练、CPU/UART/SD基础运行 | PENDING |
+| 本候选JTAG下载、CPU/UART/SD/DDR基础运行 | PASS：三次Done=1，SD自动DDR应用128 KiB校验通过 |
+| 实板Cache/L2维护、可靠性与收益应用 | PASS：五项C09原始应用通过 |
+| 实板CoreMark长测与实际时钟 | PASS：Boot/DDR性能与校验种子共四次，每次约24秒；200 MHz区间确认 |
 | 真正PC摄像头→网线→FPGA | PENDING |
 | 物理HDMI画面与实际FPS | PENDING |
 | 实板端到端像素一致性 | PENDING |
 | CPU＋摄像头持续压力、温度与长时间稳定性 | PENDING |
 | verified tag / verified Release | 禁止创建，等待完整实板验收 |
 
-远端板卡仅在确认无人占用并取得既有共享锁后使用，沿用既有BOARD_RUN_PLAN的操作规则。本轮未探测或占用远端硬件。当前仅授权候选代码/证据/中文文档和本地提交。
+本轮按既有Windows字节锁和独占UART流程完成了上述CPU侧实板检查，详见[实板结果](board_results.md)。每次确认无活动下载进程，结束后释放锁；不写Flash、不修改SD。远端视频直连网口未就绪且UDP5001被进程7568占用，视频项目未执行，保留PENDING。没有创建verified tag或推送正式发布。

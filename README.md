@@ -57,4 +57,4 @@
 
 ## v0.5.0 CPU + 以太网视频集成候选
 
-[候选目录](designs/v0.5.0-cpu-ethernet-hdmi-integrated)已完成真实RTL联合仿真及r12完整P&R/新bitstream：720p像素一致，CPU/Cache/UART/SD与视频并发通过；DRM 162/415。CPU 200 MHz及已报告时序检查PASS（setup +0.065 ns）；外部IO预算与实板验收PENDING。详情和原始证据见候选README；不标记verified。
+[候选目录](designs/v0.5.0-cpu-ethernet-hdmi-integrated)已完成联合RTL仿真及r12完整P&R：720p像素一致，CPU/SD/W0/R0并发通过；DRM 162/415。CPU 200 MHz时序PASS（setup +0.065 ns），实板CPU/SD/DDR/Cache检查和四次CoreMark长测通过，Boot **2.07677** / DDR **2.07258 CoreMark/MHz**。视频/HDMI实板验收及外部IO预算PENDING；仍为候选，不标记verified。
