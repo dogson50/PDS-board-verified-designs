@@ -1,0 +1,41 @@
+[
+  {
+    "test": "tb_l2_boot_burst",
+    "status": "PASS",
+    "seconds": 2.91,
+    "witnesses": [
+      "# BOOT_BURST_EXEC_PASS beats=1..8 AW_W_independent=1 stalls=1 byte_strobes=1 B_error=1 execute_faults=2"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_195151_570030_70264\\tb_l2_boot_burst.log"
+  },
+  {
+    "test": "tb_branch_predictor_equivalence",
+    "status": "PASS",
+    "seconds": 3.11,
+    "witnesses": [
+      "# BRANCH_PREDICTOR_EQUIVALENCE_PASS cycles=60000 matched=9339 wrong_source=9422 resets=14 nonbranches=29980 outputs_and_tables=checked"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_195151_570030_70264\\tb_branch_predictor_equivalence.log"
+  },
+  {
+    "test": "tb_boot_reload",
+    "status": "PASS",
+    "seconds": 4.88,
+    "witnesses": [
+      "# BOOT_RELOAD_VERSION_PASS version=2 led=66",
+      "# BOOT_RELOAD_VERSION_PASS version=3 led=55",
+      "# BOOT_RELOAD_PASS versions=3 bad_CRC=2 real_UART=1 cache_line_fills=3 cycles=556555"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_195151_570030_70264\\tb_boot_reload.log"
+  },
+  {
+    "test": "tb_coremark_crc_smoke",
+    "status": "PASS",
+    "seconds": 33.67,
+    "witnesses": [
+      "COREMARK_CRC_SMOKE_PASS: e9f5/e714/1fd7/8e3a/e714; performance INVALID"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_195151_570030_70264\\tb_coremark_crc_smoke.log",
+    "performance_status": "INVALID: one iteration, less than 10 seconds"
+  }
+]

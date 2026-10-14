@@ -1,0 +1,13 @@
+{
+  "l2_dropped_writeback": {
+    "expected": "FAIL",
+    "actual": "FAIL",
+    "evidence": "../sim/rtl_20261014_195559_427148_29132/tb_l2_cache_random.log",
+    "reason": "Independent backing-memory oracle catches deliberately dropped first writeback at DDR line 3772."
+  },
+  "reset_monitor_correction": {
+    "evidence": "../sim/rtl_20261014_195920_199737_76844/tb_video_joint.log",
+    "reason": "Test monitor kept pre-reset AW/B ledger; reset now clears monitor alongside both AXI endpoints. All non-reset ownership assertions remain active.",
+    "passing_evidence": "../sim/rtl_20261014_200124_035156_62292/tb_video_joint.log"
+  }
+}

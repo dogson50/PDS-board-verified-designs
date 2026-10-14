@@ -104,8 +104,18 @@ module l2_cache_core #(
     (* syn_ramstyle = "lut_ram" *) reg dirty0 [0:SETS-1];
     (* syn_ramstyle = "lut_ram" *) reg dirty1 [0:SETS-1];
     (* syn_ramstyle = "lut_ram" *) reg lru_q   [0:SETS-1]; // 0 selects way 0 next, 1 way 1
-    reg [255:0] data0 [0:SETS-1];
-    reg [255:0] data1 [0:SETS-1];
+    (* syn_ramstyle = "block_ram" *) reg [255:0] data0 [0:SETS-1];
+    (* syn_ramstyle = "block_ram" *) reg [255:0] data1 [0:SETS-1];
+    // One unconditional synchronous read port per way. Metadata/FSM decode
+    // never selects the physical BRAM address or read enable. The address
+    // is installed at request admission (or sweep advancement), so existing
+    // lookup/select states consume these outputs without extra cycles.
+    (* syn_maxfan=16 *) reg [SET_BITS-1:0] data_read_set_q;
+    reg [255:0] data0_read_q, data1_read_q;
+    always @(posedge clk_i) begin
+        data0_read_q <= data0[data_read_set_q];
+        data1_read_q <= data1[data_read_set_q];
+    end
 
     reg req_write_q;
     reg [31:0] req_addr_q;
@@ -187,7 +197,6 @@ module l2_cache_core #(
     wire chosen_dirty_w = choose_way_w ? dirty1[req_set_q] : dirty0[req_set_q];
     wire chosen_valid_w = choose_way_w ? valid1[req_set_q] : valid0[req_set_q];
     wire [TAG_BITS-1:0] chosen_tag_w = choose_way_w ? tag1[req_set_q] : tag0[req_set_q];
-    wire [255:0] chosen_data_w = choose_way_w ? data1[req_set_q] : data0[req_set_q];
     wire [31:0] chosen_addr_w = {chosen_tag_w, req_set_q, {OFFSET_BITS{1'b0}}};
 
     // Address of a selected maintenance line.  For a full sweep these wires
@@ -200,7 +209,6 @@ module l2_cache_core #(
     // maintenance selects the matching way from its tag comparison.
     wire m_active_way_w = maint_full_w ? maint_way_q : m_choose_way_w;
     wire [TAG_BITS-1:0] m_tag_w = m_active_way_w ? tag1[maint_set_q] : tag0[maint_set_q];
-    wire [255:0] m_data_w = m_active_way_w ? data1[maint_set_q] : data0[maint_set_q];
     wire [31:0] m_line_addr_w = {m_tag_w, maint_set_q, {OFFSET_BITS{1'b0}}};
 
     // Maintenance has explicit priority when both producers present a token;
@@ -243,6 +251,7 @@ module l2_cache_core #(
             victim_way_q <= 1'b0;
             victim_valid_q <= 1'b0;
             victim_dirty_q <= 1'b0;
+            data_read_set_q <= 0;
             victim_tag_q <= {TAG_BITS{1'b0}};
             victim_data_q <= 256'b0;
             fill_buf_q <= 256'b0;
@@ -306,12 +315,14 @@ module l2_cache_core #(
                         maint_cmd_q <= maint_cmd_i;
                         maint_addr_q <= maint_addr_i;
                         maint_set_q <= maint_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
+                        data_read_set_q <= maint_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
                         maint_tag_q <= maint_addr_i[31:OFFSET_BITS+SET_BITS];
                         maint_error_q <= 1'b0;
                         maint_wb_had_q <= 1'b0;
                         // cmd 0/1 sweep all sets and ways; cmd 2/3 address one line.
                         if ((maint_cmd_i == 2'd0) || (maint_cmd_i == 2'd1)) begin
                             maint_set_q <= 0;
+                            data_read_set_q <= 0;
                             maint_way_q <= 0;
                         end
                         state_q <= ((maint_cmd_i == 2'd0) || (maint_cmd_i == 2'd1)) ?
@@ -322,6 +333,7 @@ module l2_cache_core #(
                         req_wdata_q <= req_wdata_i;
                         req_wstrb_q <= req_wstrb_i;
                         req_set_q <= req_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
+                        data_read_set_q <= req_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
                         req_tag_q <= req_addr_i[31:OFFSET_BITS+SET_BITS];
                         response_error_q <= 1'b0;
                         miss_q <= 1'b0;
@@ -348,9 +360,9 @@ module l2_cache_core #(
                     // drive data selection; tag comparison ends one cycle earlier.
                     for (bank = 0; bank < 8; bank = bank + 1) begin
                         lookup_hit_data_q[bank*32 +: 32] <= hit_way_bank_q[bank] ?
-                            data1[req_set_q][bank*32 +: 32] : data0[req_set_q][bank*32 +: 32];
+                            data1_read_q[bank*32 +: 32] : data0_read_q[bank*32 +: 32];
                         lookup_chosen_data_q[bank*32 +: 32] <= victim_way_bank_q[bank] ?
-                            data1[req_set_q][bank*32 +: 32] : data0[req_set_q][bank*32 +: 32];
+                            data1_read_q[bank*32 +: 32] : data0_read_q[bank*32 +: 32];
                     end
                     state_q <= ST_LOOKUP_DEC;
                 end
@@ -546,6 +558,7 @@ module l2_cache_core #(
                         else if (&maint_set_q) begin wr_next_state_q <= ST_M_DONE; state_q <= ST_COMMIT; end
                         else begin
                             maint_set_q <= maint_set_q + 1'b1;
+                            data_read_set_q <= maint_set_q + 1'b1;
                             maint_way_q <= 1'b0;
                             wr_next_state_q <= ST_M_SCAN;
                             state_q <= ST_COMMIT;
@@ -555,7 +568,7 @@ module l2_cache_core #(
                 end
                 ST_M_SCAN_DATA: begin
                     maint_wb_tag_q <= maint_way_q ? tag1[maint_set_q] : tag0[maint_set_q];
-                    maint_wb_data_q <= maint_way_q ? data1[maint_set_q] : data0[maint_set_q];
+                    maint_wb_data_q <= maint_way_q ? data1_read_q : data0_read_q;
                     state_q <= ST_M_WB_REQ;
                 end
                 ST_M_LOOK: begin
@@ -569,7 +582,7 @@ module l2_cache_core #(
                 end
                 ST_M_DATA_SELECT: begin
                     maint_wb_tag_q <= maint_lookup_way_q ? tag1[maint_set_q] : tag0[maint_set_q];
-                    maint_wb_data_q <= maint_lookup_way_q ? data1[maint_set_q] : data0[maint_set_q];
+                    maint_wb_data_q <= maint_lookup_way_q ? data1_read_q : data0_read_q;
                     state_q <= ST_M_LOOK_DEC;
                 end
                 ST_M_LOOK_DEC: begin
@@ -627,6 +640,7 @@ module l2_cache_core #(
                                     wr_next_state_q <= ST_M_DONE;
                                 end else begin
                                     maint_set_q <= maint_set_q + 1'b1;
+                                    data_read_set_q <= maint_set_q + 1'b1;
                                     maint_way_q <= 1'b0;
                                     wr_next_state_q <= ST_M_SCAN;
                                 end

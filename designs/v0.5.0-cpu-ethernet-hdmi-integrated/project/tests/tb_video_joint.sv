@@ -4,7 +4,7 @@
 // actual RV32/cache/UART RTL + stalled AXI memory + real HDMI readout.
 // The AXI memory is a functional DDR replacement, not a PHY timing model.
 module tb_video_joint;
- parameter H=64,V=16,WITH_SD=0,DDR_B_DELAY=37,PIPELINED_B=0;
+ parameter H=64,V=16,WITH_SD=0,DDR_B_DELAY=37,PIPELINED_B=0,ROUNDS=1,SD_REPEAT=0;
  reg ui_clk=0,ref_clk=0,pix_clk=0,rxc=0,mclk=0,rst_n=0,display_rst_n=0;
  always #2.5 ui_clk=~ui_clk;
  always #4 ref_clk=~ref_clk;
@@ -138,11 +138,22 @@ module tb_video_joint;
    reg [7:0] value;
    @(negedge uart_tx);if(rst_n)begin
     #(1085.069*1.5);for(integer i=0;i<8;i++)begin value[i]=uart_tx;#1085.069;end
-    if(value!=8'd74)$fatal(1,"CPU memory selfcheck or UART failed byte=%h",value);
-    if(!uart_tx)$fatal(1,"UART stop bit");uart_bytes++;
+    // A global reset may interrupt a UART byte; discard that partial byte.
+    // Reset stress holds reset longer than a full UART character.
+    if(rst_n)begin
+      if(value!=8'd74)$fatal(1,"CPU memory selfcheck or UART failed byte=%h",value);
+      if(!uart_tx)$fatal(1,"UART stop bit");uart_bytes++;
+    end
    end
  end
  initial begin
+  for(integer round=0;round<ROUNDS;round++)begin
+   if(round!=0)begin
+     #1.7;display_rst_n=0;rst_n=0;
+     repeat(6000)@(negedge ui_clk);
+     checked=0;hdmi_checked=0;uart_bytes=0;sd_video_overlap=0;
+   end
+   expected_frame=round+1;
    repeat(100)@(negedge ui_clk);rst_n=1;
    repeat(100)@(negedge ref_clk);
    // Align video traffic with native card initialization finishing. This
@@ -153,7 +164,7 @@ module tb_video_joint;
    if(frames||pixels||commits)$fatal(1,"bad FCS reached W0");
    // Incomplete frame followed by packet0 exercises real drain/reset ACK.
    packet(7,0,0);repeat(3000)@(negedge ref_clk);
-   for(integer p=0;p<(H*V*2+1399)/1400;p++)packet(1,p,0);
+   for(integer p=0;p<(H*V*2+1399)/1400;p++)packet(expected_frame,p,0);
    wait(commits==1);repeat(50)@(negedge pix_clk);display_rst_n=1;
    wait(hdmi_checked==H*V);
    if(WITH_SD)begin
@@ -172,9 +183,12 @@ module tb_video_joint;
      $fatal(1,"insufficient concurrent coverage UART=%0d W/R=%0d/%0d frames=%0d",uart_bytes,ram.aw_count,ram.ar_count,frames);
    if(abort_toggle!==abort_done)$fatal(1,"missing abort ACK");
    $display("VIDEO_JOINT_PASS geometry=%0dx%0d pixels=%0d HDMI=%0d CPU_UART=%0d DDR_AW=%0d DDR_AR=%0d commit=%0d abort_ACK=1 bad_FCS_discard=1 max_arb_wait=%0d pending_B_highwater=%0d",H,V,checked,hdmi_checked,uart_bytes,ram.aw_count,ram.ar_count,commits,ram.max_wait,ram.max_pending_B);
+   if(ROUNDS>1)$display("RESET_ROUND_PASS round=%0d unique_frame_id=%0d pixels=%0d UART=%0d",round+1,expected_frame,checked,uart_bytes);
+  end
+   if(ROUNDS>1)$display("VIDEO_RESET_RECOVERY_PASS rounds=%0d post_reset_pixels=%0d",ROUNDS,ROUNDS*H*V);
    $finish;
  end
- initial begin #100000000;
+ initial begin #(100000000*ROUNDS);
    $display("SD timeout diagnostic commands=%0d sectors=%0d cardstat=%0d HS=%h active=%b done=%b error=%b dest=%h",sd_commands,sd_sectors,cpu.u_peripherals.u_axi2sd.card_stat,cpu.u_peripherals.u_axi2sd.hs_status,cpu.u_peripherals.u_axi2sd.dma_active_q,cpu.u_peripherals.u_axi2sd.done_sticky,cpu.u_peripherals.u_axi2sd.error_sticky,cpu.u_peripherals.u_axi2sd.dma_dest_q);
    $fatal(1,"joint timeout frames=%0d pixels=%0d commits=%0d checked=%0d errors=%0d parser=%0d FCS=%0d/%0d",frames,pixels,commits,checked,errors,eth.u_b044_link.pc_raw_byte_count,fcs_bad,fcs_malformed);
  end

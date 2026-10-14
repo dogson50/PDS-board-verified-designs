@@ -40,7 +40,7 @@ for i,a,b,target,funct in fixups:
 y=(tests/'tb_cache_dma.sv').read_text()
 decl=y[y.index('wire [31:0] dma_w2_addr_base_o;'):y.index(' cpu_ddr_storage_subsystem #(')]
 cpu=y[y.index(' cpu_ddr_storage_subsystem #('):y.index(' npu_soc_endpoint ep(')]
-cpu=cpu.replace('.BOOT_INIT_FILE("")','.BOOT_INIT_FILE("tests/joint_stress.memh")').replace('.ENABLE_NPU(1)', '.ENABLE_NPU(0)')
+cpu=cpu.replace('.BOOT_INIT_FILE("")','.BOOT_INIT_FILE(SD_REPEAT ? "tests/joint_repeat_sd.memh" : "tests/joint_stress.memh")').replace('.ENABLE_NPU(1)', '.ENABLE_NPU(0)')
 cpu=re.sub(r'^\.npu_[^\n]+\n','',cpu,flags=re.M)
 cpu=cpu.replace('.cpu_intr_i(irq)',".cpu_intr_i(1'b0)").replace('.uart_txd_o()', '.uart_txd_o(uart_tx)').replace('.sdclk_o()', '.sdclk_o(sdclk)').replace('.sdcmd_io()', '.sdcmd_io(sdcmd)').replace('.sddat_io()', '.sddat_io(sddat)')
 (tests/'joint_cpu_wiring.vh').write_text(decl+cpu)

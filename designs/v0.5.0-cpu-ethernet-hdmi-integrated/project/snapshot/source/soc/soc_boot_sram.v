@@ -112,7 +112,9 @@ module soc_boot_sram #(
     reg [1:0] d_bresp_q;
     reg [3:0] d_commit_idx_q;
     // Increment between beats, outside the BRAM address path.
-    (* syn_preserve=1, syn_keep=1 *) reg [ADDR_WIDTH-3:0] d_commit_addr_i_q,d_commit_addr_d_q;
+    // ADS UG990102 section 8.2.14 supports register driver replication via
+    // syn_maxfan. Keep the proven full-word BRAM inference pattern intact.
+    (* syn_preserve=1, syn_keep=1, syn_maxfan=16 *) reg [ADDR_WIDTH-3:0] d_commit_addr_i_q,d_commit_addr_d_q;
     reg d_commit_read_q;
     reg [31:0] d_merge_old_q;
     reg [31:0] merged_word;

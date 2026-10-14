@@ -1,0 +1,195 @@
+diff --git a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/constraints/ethernet.fdc b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/constraints/ethernet.fdc
+index 33e5b75..5b96f58 100644
+--- a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/constraints/ethernet.fdc
++++ b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/constraints/ethernet.fdc
+@@ -156,4 +156,9 @@ set video_event_meta [get_cells -hierarchical -regexp {(u_pc_w0_admission/(commi
+ set_max_delay -datapath_only 4.0 -to $video_event_meta
+ set_false_path -hold -to $video_event_meta
+ # Async assertion into explicit local reset-release chains. Leaf recovery stays timed.
+-set_false_path -to [get_pins {u_video_rx_rst.sync[*]/C u_b044_eth.u_b044_link.u_rx_island_rst.sync[*]/C u_b044_eth.u_b044_link.u_gmii_packet_cdc.u_rx_reset.sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_w_sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_r_sync[*]/C}]
++set_false_path -to [get_pins {u_video_rx_rst.sync[*]/C u_b044_eth.u_b044_link.u_rx_island_rst.sync[*]/C u_b044_eth.u_b044_link.u_gmii_packet_cdc.u_rx_reset.sync[*]/C}]
++# sfifo releases active-high reset by shifting 11 -> 10 -> 00. ADS therefore
++# infers GTP_DFF_P (async PRESET pin P), not GTP_DFF_C. r9 synthesis recovery
++# endpoints prove /P, mapped to /RS after route. Select only these four async
++# preset pins; stage0 Q -> stage1 D and local reset leaf recovery remain timed.
++set_false_path -to [get_pins -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/rst_(w|r)_sync\[[0-9:]+\]/P}]
+diff --git a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/core/riscv_branch_predictor.v b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/core/riscv_branch_predictor.v
+index a3c9305..7f09eeb 100644
+--- a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/core/riscv_branch_predictor.v
++++ b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/core/riscv_branch_predictor.v
+@@ -125,8 +125,12 @@ wire fetch_cond_w = ((fetch_instr_i & `INST_BEQ_MASK) == `INST_BEQ)   ||
+ // Conditional branches use BHT direction and BTB target (or B-immediate on a
+ // miss). Direct JAL uses its decoded immediate and is predicted taken.
+ wire fetch_eligible_w = fetch_cond_w || fetch_jal_w;
+-wire btb_hit_w = btb_valid_q[fetch_index_w] &&
+-                  (btb_fetch_tag_w == fetch_tag_w);
++// valid implies initialized: both are set on the same taken training write;
++// reset clears both, and flush/stale replay can only clear valid. Compare the
++// raw tag under valid, removing the initialized-word mux from the taken path.
++// Observable target/table aliases retain their reset-zero semantics.
++wire btb_hit_w = btb_valid_q[fetch_index_w] &&
++                  (btb_tag_mem[fetch_index_w] == fetch_tag_w);
+ 
+ wire fetch_predict_taken_w;
+ wire [31:0] fetch_predict_target_w;
+diff --git a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/l2/l2_cache_core.v b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/l2/l2_cache_core.v
+index 33976a4..6ca5b1e 100644
+--- a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/l2/l2_cache_core.v
++++ b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/cpu/l2/l2_cache_core.v
+@@ -104,8 +104,18 @@ module l2_cache_core #(
+     (* syn_ramstyle = "lut_ram" *) reg dirty0 [0:SETS-1];
+     (* syn_ramstyle = "lut_ram" *) reg dirty1 [0:SETS-1];
+     (* syn_ramstyle = "lut_ram" *) reg lru_q   [0:SETS-1]; // 0 selects way 0 next, 1 way 1
+-    reg [255:0] data0 [0:SETS-1];
+-    reg [255:0] data1 [0:SETS-1];
++    (* syn_ramstyle = "block_ram" *) reg [255:0] data0 [0:SETS-1];
++    (* syn_ramstyle = "block_ram" *) reg [255:0] data1 [0:SETS-1];
++    // One unconditional synchronous read port per way. Metadata/FSM decode
++    // never selects the physical BRAM address or read enable. The address
++    // is installed at request admission (or sweep advancement), so existing
++    // lookup/select states consume these outputs without extra cycles.
++    (* syn_maxfan=16 *) reg [SET_BITS-1:0] data_read_set_q;
++    reg [255:0] data0_read_q, data1_read_q;
++    always @(posedge clk_i) begin
++        data0_read_q <= data0[data_read_set_q];
++        data1_read_q <= data1[data_read_set_q];
++    end
+ 
+     reg req_write_q;
+     reg [31:0] req_addr_q;
+@@ -187,7 +197,6 @@ module l2_cache_core #(
+     wire chosen_dirty_w = choose_way_w ? dirty1[req_set_q] : dirty0[req_set_q];
+     wire chosen_valid_w = choose_way_w ? valid1[req_set_q] : valid0[req_set_q];
+     wire [TAG_BITS-1:0] chosen_tag_w = choose_way_w ? tag1[req_set_q] : tag0[req_set_q];
+-    wire [255:0] chosen_data_w = choose_way_w ? data1[req_set_q] : data0[req_set_q];
+     wire [31:0] chosen_addr_w = {chosen_tag_w, req_set_q, {OFFSET_BITS{1'b0}}};
+ 
+     // Address of a selected maintenance line.  For a full sweep these wires
+@@ -200,7 +209,6 @@ module l2_cache_core #(
+     // maintenance selects the matching way from its tag comparison.
+     wire m_active_way_w = maint_full_w ? maint_way_q : m_choose_way_w;
+     wire [TAG_BITS-1:0] m_tag_w = m_active_way_w ? tag1[maint_set_q] : tag0[maint_set_q];
+-    wire [255:0] m_data_w = m_active_way_w ? data1[maint_set_q] : data0[maint_set_q];
+     wire [31:0] m_line_addr_w = {m_tag_w, maint_set_q, {OFFSET_BITS{1'b0}}};
+ 
+     // Maintenance has explicit priority when both producers present a token;
+@@ -242,7 +250,8 @@ module l2_cache_core #(
+             req_tag_q <= {TAG_BITS{1'b0}};
+             victim_way_q <= 1'b0;
+             victim_valid_q <= 1'b0;
+-            victim_dirty_q <= 1'b0;
++            victim_dirty_q <= 1'b0;
++            data_read_set_q <= 0;
+             victim_tag_q <= {TAG_BITS{1'b0}};
+             victim_data_q <= 256'b0;
+             fill_buf_q <= 256'b0;
+@@ -305,13 +314,15 @@ module l2_cache_core #(
+                     if (maint_valid_i && maint_ready_o) begin
+                         maint_cmd_q <= maint_cmd_i;
+                         maint_addr_q <= maint_addr_i;
+-                        maint_set_q <= maint_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
++                        maint_set_q <= maint_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
++                        data_read_set_q <= maint_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
+                         maint_tag_q <= maint_addr_i[31:OFFSET_BITS+SET_BITS];
+                         maint_error_q <= 1'b0;
+                         maint_wb_had_q <= 1'b0;
+                         // cmd 0/1 sweep all sets and ways; cmd 2/3 address one line.
+                         if ((maint_cmd_i == 2'd0) || (maint_cmd_i == 2'd1)) begin
+-                            maint_set_q <= 0;
++                            maint_set_q <= 0;
++                            data_read_set_q <= 0;
+                             maint_way_q <= 0;
+                         end
+                         state_q <= ((maint_cmd_i == 2'd0) || (maint_cmd_i == 2'd1)) ?
+@@ -321,7 +332,8 @@ module l2_cache_core #(
+                         req_addr_q <= req_addr_i;
+                         req_wdata_q <= req_wdata_i;
+                         req_wstrb_q <= req_wstrb_i;
+-                        req_set_q <= req_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
++                        req_set_q <= req_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
++                        data_read_set_q <= req_addr_i[OFFSET_BITS+SET_BITS-1:OFFSET_BITS];
+                         req_tag_q <= req_addr_i[31:OFFSET_BITS+SET_BITS];
+                         response_error_q <= 1'b0;
+                         miss_q <= 1'b0;
+@@ -348,9 +360,9 @@ module l2_cache_core #(
+                     // drive data selection; tag comparison ends one cycle earlier.
+                     for (bank = 0; bank < 8; bank = bank + 1) begin
+                         lookup_hit_data_q[bank*32 +: 32] <= hit_way_bank_q[bank] ?
+-                            data1[req_set_q][bank*32 +: 32] : data0[req_set_q][bank*32 +: 32];
++                            data1_read_q[bank*32 +: 32] : data0_read_q[bank*32 +: 32];
+                         lookup_chosen_data_q[bank*32 +: 32] <= victim_way_bank_q[bank] ?
+-                            data1[req_set_q][bank*32 +: 32] : data0[req_set_q][bank*32 +: 32];
++                            data1_read_q[bank*32 +: 32] : data0_read_q[bank*32 +: 32];
+                     end
+                     state_q <= ST_LOOKUP_DEC;
+                 end
+@@ -545,7 +557,8 @@ module l2_cache_core #(
+                         if (maint_way_q == 0) maint_way_q <= 1'b1;
+                         else if (&maint_set_q) begin wr_next_state_q <= ST_M_DONE; state_q <= ST_COMMIT; end
+                         else begin
+-                            maint_set_q <= maint_set_q + 1'b1;
++                            maint_set_q <= maint_set_q + 1'b1;
++                            data_read_set_q <= maint_set_q + 1'b1;
+                             maint_way_q <= 1'b0;
+                             wr_next_state_q <= ST_M_SCAN;
+                             state_q <= ST_COMMIT;
+@@ -555,7 +568,7 @@ module l2_cache_core #(
+                 end
+                 ST_M_SCAN_DATA: begin
+                     maint_wb_tag_q <= maint_way_q ? tag1[maint_set_q] : tag0[maint_set_q];
+-                    maint_wb_data_q <= maint_way_q ? data1[maint_set_q] : data0[maint_set_q];
++                    maint_wb_data_q <= maint_way_q ? data1_read_q : data0_read_q;
+                     state_q <= ST_M_WB_REQ;
+                 end
+                 ST_M_LOOK: begin
+@@ -569,7 +582,7 @@ module l2_cache_core #(
+                 end
+                 ST_M_DATA_SELECT: begin
+                     maint_wb_tag_q <= maint_lookup_way_q ? tag1[maint_set_q] : tag0[maint_set_q];
+-                    maint_wb_data_q <= maint_lookup_way_q ? data1[maint_set_q] : data0[maint_set_q];
++                    maint_wb_data_q <= maint_lookup_way_q ? data1_read_q : data0_read_q;
+                     state_q <= ST_M_LOOK_DEC;
+                 end
+                 ST_M_LOOK_DEC: begin
+@@ -626,7 +639,8 @@ module l2_cache_core #(
+                                 end else if (&maint_set_q) begin
+                                     wr_next_state_q <= ST_M_DONE;
+                                 end else begin
+-                                    maint_set_q <= maint_set_q + 1'b1;
++                                    maint_set_q <= maint_set_q + 1'b1;
++                                    data_read_set_q <= maint_set_q + 1'b1;
+                                     maint_way_q <= 1'b0;
+                                     wr_next_state_q <= ST_M_SCAN;
+                                 end
+diff --git a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/ethernet_b044/pgl_rgmii_r0_mirror_tx.v b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/ethernet_b044/pgl_rgmii_r0_mirror_tx.v
+index c1b173b..5c2a841 100644
+--- a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/ethernet_b044/pgl_rgmii_r0_mirror_tx.v
++++ b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/ethernet_b044/pgl_rgmii_r0_mirror_tx.v
+@@ -529,8 +529,10 @@ module pgl_rgmii_r0_mirror_tx #(
+                 payload_read_word_lo_reg <= payload_read_mem_word[7:0];
+             end
+ 
+-            if (tx_active && next_is_payload)
+-                payload_read_byte_reg <= payload_prefetch_byte;
++            // The serializer consumes this register only in the payload.
++            // Sampling unconditionally removes a half-cycle length/index
++            // comparator from its CE; idle/header samples are never emitted.
++            payload_read_byte_reg <= payload_prefetch_byte;
+ 
+             if (tx_active && prefetch_is_payload) begin
+                 payload_read_addr <= (prefetch_byte_index - PAYLOAD_START) >> 1;
+diff --git a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/soc/soc_boot_sram.v b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/soc/soc_boot_sram.v
+index d45f5e1..f63efe1 100644
+--- a/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/soc/soc_boot_sram.v
++++ b/designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/snapshot/source/soc/soc_boot_sram.v
+@@ -112,7 +112,9 @@ module soc_boot_sram #(
+     reg [1:0] d_bresp_q;
+     reg [3:0] d_commit_idx_q;
+     // Increment between beats, outside the BRAM address path.
+-    (* syn_preserve=1, syn_keep=1 *) reg [ADDR_WIDTH-3:0] d_commit_addr_i_q,d_commit_addr_d_q;
++    // ADS UG990102 section 8.2.14 supports register driver replication via
++    // syn_maxfan. Keep the proven full-word BRAM inference pattern intact.
++    (* syn_preserve=1, syn_keep=1, syn_maxfan=16 *) reg [ADDR_WIDTH-3:0] d_commit_addr_i_q,d_commit_addr_d_q;
+     reg d_commit_read_q;
+     reg [31:0] d_merge_old_q;
+     reg [31:0] merged_word;

@@ -100,7 +100,9 @@ if __name__ == '__main__':
     ap.add_argument('--param', action='append', default=[])
     ap.add_argument('tests', nargs='*')
     args = ap.parse_args()
-    run_dir = ROOT / 'evidence/sim' / datetime.datetime.now().strftime('rtl_%Y%m%d_%H%M%S_%f')
+    # Windows clock resolution can give concurrent launches the same timestamp.
+    run_name = datetime.datetime.now().strftime('rtl_%Y%m%d_%H%M%S_%f') + '_' + str(os.getpid())
+    run_dir = ROOT / 'evidence/sim' / run_name
     run_dir.mkdir(parents=True)
     input_paths = sorted(set(SRC.rglob('*.v')) | set(SRC.rglob('*.sv')) |
                          set((PROJECT/'tests').glob('*')))

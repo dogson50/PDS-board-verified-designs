@@ -4,8 +4,9 @@
 // actual RV32/cache/UART RTL + stalled AXI memory + real HDMI readout.
 // The AXI memory is a functional DDR replacement, not a PHY timing model.
 module tb_video_multiframe;
- parameter H=1280,V=240,WITH_SD=0,DDR_B_DELAY=200,PIPELINED_B=1,FRAMES=4;
+ parameter H=1280,V=240,WITH_SD=0,DDR_B_DELAY=200,PIPELINED_B=1,FRAMES=4,SD_REPEAT=0;
  integer wr_rd_overlap=0;
+ integer sd_duplex_overlap=0;
  reg ui_clk=0,ref_clk=0,pix_clk=0,rxc=0,mclk=0,rst_n=0,display_rst_n=0;
  always #2.5 ui_clk=~ui_clk;
  always #4 ref_clk=~ref_clk;
@@ -88,6 +89,8 @@ module tb_video_multiframe;
   .pix_clk(pix_clk),.rst_n(display_rst_n),.s_tready(ready),.s_tvalid(rv),.s_tdata(rd),
   .s_tuser(ru),.s_tlast(rl),.r0_en(ren),.de_out(de),.vs_out(vs),.hs_out(hs),.r_out(r),.g_out(g),.b_out(b));
  always @(posedge ref_clk)if(rst_n && wv && gate && rv && ready)wr_rd_overlap++;
+ always @(posedge ui_clk)if(rst_n && WITH_SD &&
+   dma_w2_tvalid_o && dma_w2_tready_i && wv && gate && rv && ready)sd_duplex_overlap++;
  function automatic [15:0] pattern(input integer id,input integer pixel);
    pattern=(pixel*73)^(pixel>>8)^(id*16'h3529);
  endfunction
@@ -196,7 +199,7 @@ module tb_video_multiframe;
    if(WITH_SD)begin
      // The internal DDR-done latch clears as the two sides complete.
      // Observe the software-visible sticky completion, including error status.
-     wait(sd_sectors==1 && cpu.u_peripherals.u_axi2sd.done_sticky);
+     wait(sd_sectors>=1 && cpu.u_peripherals.u_axi2sd.done_sticky && !cpu.u_peripherals.u_axi2sd.dma_active_q);
      if(cpu.u_peripherals.u_axi2sd.error_sticky || cpu.u_peripherals.u_axi2sd.dma_active_q)
        $fatal(1,"SD DMA completion has error or remains active");
      if(H*V>=640*480 && sd_video_overlap==0)$fatal(1,"SD and video did not overlap");
@@ -204,6 +207,10 @@ module tb_video_multiframe;
        if(ram.mem[13631488+32'hf0000+i]!==8'((i*37)^4^8'h5a))
          $fatal(1,"SD DDR byte mismatch offset=%0d got=%h",i,ram.mem[13631488+32'hf0000+i]);
      $display("NATIVE_SD_DDR_PASS bytes=512 commands=%0d card_sectors=%0d CPU_MMIO=1 video_overlap_pixels=%0d",sd_commands,sd_sectors,sd_video_overlap);
+     if(SD_REPEAT)begin
+       if(sd_sectors<2 || sd_duplex_overlap==0)$fatal(1,"missing repeated SD/W0/R0 concurrency sectors=%0d overlap=%0d",sd_sectors,sd_duplex_overlap);
+       $display("SD_VIDEO_DUPLEX_PASS sectors=%0d W2_handshake_with_W0_R0_samples=%0d",sd_sectors,sd_duplex_overlap);
+     end
    end
    if(uart_bytes<5||ram.aw_count<20||ram.ar_count<20||commits!=FRAMES||frames!=FRAMES||full)
      $fatal(1,"insufficient concurrent coverage UART=%0d W/R=%0d/%0d frames=%0d",uart_bytes,ram.aw_count,ram.ar_count,frames);
@@ -211,7 +218,7 @@ module tb_video_multiframe;
    $display("VIDEO_MULTIFRAME_PASS geometry=%0dx%0d pixels=%0d HDMI=%0d CPU_UART=%0d DDR_AW=%0d DDR_AR=%0d commit=%0d abort_ACK=1 bad_FCS_discard=1 max_arb_wait=%0d pending_B_highwater=%0d",H,V,checked,hdmi_checked,uart_bytes,ram.aw_count,ram.ar_count,commits,ram.max_wait,ram.max_pending_B);
    $finish;
  end
- initial begin #100000000;
+ initial begin #200000000;
    $display("SD timeout diagnostic commands=%0d sectors=%0d cardstat=%0d HS=%h active=%b done=%b error=%b dest=%h",sd_commands,sd_sectors,cpu.u_peripherals.u_axi2sd.card_stat,cpu.u_peripherals.u_axi2sd.hs_status,cpu.u_peripherals.u_axi2sd.dma_active_q,cpu.u_peripherals.u_axi2sd.done_sticky,cpu.u_peripherals.u_axi2sd.error_sticky,cpu.u_peripherals.u_axi2sd.dma_dest_q);
    $fatal(1,"joint timeout frames=%0d pixels=%0d commits=%0d checked=%0d errors=%0d parser=%0d FCS=%0d/%0d",frames,pixels,commits,checked,errors,eth.u_b044_link.pc_raw_byte_count,fcs_bad,fcs_malformed);
  end

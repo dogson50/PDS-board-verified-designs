@@ -529,8 +529,10 @@ module pgl_rgmii_r0_mirror_tx #(
                 payload_read_word_lo_reg <= payload_read_mem_word[7:0];
             end
 
-            if (tx_active && next_is_payload)
-                payload_read_byte_reg <= payload_prefetch_byte;
+            // The serializer consumes this register only in the payload.
+            // Sampling unconditionally removes a half-cycle length/index
+            // comparator from its CE; idle/header samples are never emitted.
+            payload_read_byte_reg <= payload_prefetch_byte;
 
             if (tx_active && prefetch_is_payload) begin
                 payload_read_addr <= (prefetch_byte_index - PAYLOAD_START) >> 1;

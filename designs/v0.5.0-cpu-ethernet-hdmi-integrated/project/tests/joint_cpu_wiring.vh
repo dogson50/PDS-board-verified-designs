@@ -33,7 +33,7 @@ wire  dma_w1_error_i;
  cpu_ddr_storage_subsystem #(
         .PERIPHERAL_RESET_SEPARATE(1),
         .RESET_VECTOR_ADDR (32'h00002000),
-        .BOOT_INIT_FILE("tests/joint_stress.memh"),
+        .BOOT_INIT_FILE(SD_REPEAT ? "tests/joint_repeat_sd.memh" : "tests/joint_stress.memh"),
         .CPU_ASYNC_CLOCK(0),
          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
         .UART_CLOCK_HZ(200_000_000), .SD_CLOCK_HZ(200_000_000),

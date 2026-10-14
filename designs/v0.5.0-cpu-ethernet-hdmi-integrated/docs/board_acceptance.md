@@ -4,7 +4,7 @@
 
 ## 使用本轮产物
 
-先核对 `evidence/build/selected_build.json`、`candidate_bitstream.sha256`、`r9_INPUTS_SHA256.json` 和最终时序结论。`c09_b044_integrated_candidate.sbit` 是待测候选，父版本的旧bit与实测成绩不能作为该候选证据。顶层NPU关闭，CPU保持200 MHz；UART默认921600 baud，实际COM口现场确认。
+先核对 `evidence/build/selected_build.json`、`candidate_bitstream.sha256`、`r12_INPUTS_SHA256.json` 和最终时序结论。`c09_b044_integrated_candidate.sbit` 是待测候选，父版本的旧bit与实测成绩不能作为该候选证据。顶层NPU关闭，CPU保持200 MHz；UART默认921600 baud，实际COM口现场确认。
 
 本机已知共享板卡流程在 `A:/soc200_performance_r17_work/c09_experiments_r1/remote/BOARD_RUN_PLAN.md`。远端 `xj_desktop@xiaojun.tail1d9244.ts.net`，SSH ED25519指纹应为 `SHA256:HS8zlVxhHfj0Dxc1RXeMoMeBmlRExBH+4fUwSfs1Ngk`。已有锁位置为 `E:/PDS_CPU/handoff_20261009/work/soc200_scratch/volatile_board_access.lock`；执行时必须重新检查锁、编程进程、UART占用及存储预算，不能假定现在空闲。
 

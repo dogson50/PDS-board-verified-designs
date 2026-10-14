@@ -1,0 +1,94 @@
+[
+  {
+    "test": "tb_l2_line_axi_bridge",
+    "status": "PASS",
+    "seconds": 4.86,
+    "witnesses": [
+      "# L2 AXI bridge directed/error PASS"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_line_axi_bridge.log"
+  },
+  {
+    "test": "tb_l2_cache_random",
+    "status": "PASS",
+    "seconds": 4.94,
+    "witnesses": [
+      "# L2 random PASS operations=300"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_cache_random.log"
+  },
+  {
+    "test": "tb_l2_axi_unified_line",
+    "status": "PASS",
+    "seconds": 4.98,
+    "witnesses": [
+      "# L2 unified I miss/refill/hit PASS"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_axi_unified_line.log"
+  },
+  {
+    "test": "tb_l2_axi_unified_dline",
+    "status": "PASS",
+    "seconds": 4.98,
+    "witnesses": [
+      "# L2 unified D line write/hit/dirty eviction + consecutive bypass writes PASS"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_axi_unified_dline.log"
+  },
+  {
+    "test": "tb_l2_boot_burst",
+    "status": "PASS",
+    "seconds": 5.03,
+    "witnesses": [
+      "# BOOT_BURST_EXEC_PASS beats=1..8 AW_W_independent=1 stalls=1 byte_strobes=1 B_error=1 execute_faults=2"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_boot_burst.log"
+  },
+  {
+    "test": "tb_l2_axi_unified_bypass",
+    "status": "PASS",
+    "seconds": 5.06,
+    "witnesses": [
+      "# L2 unified bypass PASS"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_axi_unified_bypass.log"
+  },
+  {
+    "test": "tb_l2_cache_core",
+    "status": "PASS",
+    "seconds": 5.12,
+    "witnesses": [
+      "# L2 directed PASS reads=4 writes=3"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_l2_cache_core.log"
+  },
+  {
+    "test": "tb_boot_reload",
+    "status": "PASS",
+    "seconds": 6.69,
+    "witnesses": [
+      "# BOOT_RELOAD_VERSION_PASS version=2 led=66",
+      "# BOOT_RELOAD_VERSION_PASS version=3 led=55",
+      "# BOOT_RELOAD_PASS versions=3 bad_CRC=2 real_UART=1 cache_line_fills=3 cycles=556555"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_boot_reload.log"
+  },
+  {
+    "test": "tb_branch_predictor_equivalence",
+    "status": "PASS",
+    "seconds": 2.16,
+    "witnesses": [
+      "# BRANCH_PREDICTOR_EQUIVALENCE_PASS cycles=20000 matched=5431 wrong_source=5435 outputs_and_tables=checked"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_branch_predictor_equivalence.log"
+  },
+  {
+    "test": "tb_r0_capacity",
+    "status": "PASS",
+    "seconds": 13.58,
+    "witnesses": [
+      "# R0_CAPACITY_PASS frames=2 pixels=1843200 packets=2634 highwater=182 depth=4096 IFG=12 FCS=checked"
+    ],
+    "log": "evidence\\sim\\rtl_20261014_194245_521523\\tb_r0_capacity.log"
+  }
+]

@@ -156,4 +156,9 @@ set video_event_meta [get_cells -hierarchical -regexp {(u_pc_w0_admission/(commi
 set_max_delay -datapath_only 4.0 -to $video_event_meta
 set_false_path -hold -to $video_event_meta
 # Async assertion into explicit local reset-release chains. Leaf recovery stays timed.
-set_false_path -to [get_pins {u_video_rx_rst.sync[*]/C u_b044_eth.u_b044_link.u_rx_island_rst.sync[*]/C u_b044_eth.u_b044_link.u_gmii_packet_cdc.u_rx_reset.sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_w_sync[*]/C u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.rst_r_sync[*]/C}]
+set_false_path -to [get_pins {u_video_rx_rst.sync[*]/C u_b044_eth.u_b044_link.u_rx_island_rst.sync[*]/C u_b044_eth.u_b044_link.u_gmii_packet_cdc.u_rx_reset.sync[*]/C}]
+# sfifo releases active-high reset by shifting 11 -> 10 -> 00. ADS therefore
+# infers GTP_DFF_P (async PRESET pin P), not GTP_DFF_C. r9 synthesis recovery
+# endpoints prove /P, mapped to /RS after route. Select only these four async
+# preset pins; stage0 Q -> stage1 D and local reset leaf recovery remain timed.
+set_false_path -to [get_pins -hierarchical -regexp {u_dma/g_w0_enabled.u_W0FIFO_VIDEO/w0_ISPbuf_fifo/rst_(w|r)_sync\[[0-9:]+\]/P}]

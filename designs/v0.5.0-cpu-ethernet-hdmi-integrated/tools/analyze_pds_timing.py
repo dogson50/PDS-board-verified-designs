@@ -43,7 +43,8 @@ with (build/'c09_b044_integrated_top.rtr').open(encoding='utf-8', errors='replac
                 slack = float(m.group(1))
                 if key not in worst or slack < worst[key][0]:
                     worst[key] = (slack, s)
-                if clocks[:2] == ['soc_clk_200', 'soc_clk_200'] and slack < 0:
+                if (clocks[:2] == ['soc_clk_200', 'soc_clk_200'] and
+                    ptype.startswith('max') and pclass == 'sequential timing path'):
                     cpu_paths.append((slack, s))
                 block = []
 paths = sorted(worst.values(), key=lambda v:v[0])

@@ -6,41 +6,46 @@ B044 以太网视频已接入 C09 RV32IM、Cache/L2、UART、SD 和唯一 DDR3/�
 
 | 项目 | 状态与证据 |
 |---|---|
-| RGMII→UDP/RGB565→W0→DMA→200/125 MHz AXI CDC→DDR功能模型→R0→HDMI | **PASS**：1280×720、921600个像素完全一致；[日志](evidence/sim/rtl_20261014_190247_927667/tb_video_joint.log) |
+| RGMII→UDP/RGB565→W0→DMA→200/125 MHz AXI CDC→DDR功能模型→R0→HDMI | **PASS**：1280×720、921600个像素完全一致；[日志](evidence/sim/rtl_20261014_195151_540064_54732/tb_video_joint.log) |
 | CPU/Cache/UART/SD 与视频并发 | **PASS**：CPU输出6661个UART字节；原生SD读取512字节正确；SD与视频重叠1771像素；DDR AW18485/AR20526；最多5个B响应在途 |
 | 多突发写响应所有权与末响应SLVERR | **PASS**：80/17/16/1拍；修复AW=5/B=1时提前完成的问题；[日志](evidence/sim/rtl_20261014_190146_167330/tb_fdma_write_responses.log) |
 | L2/AXI、Boot burst与字节使能、真实UART多版本重载 | **PASS**；见[验证矩阵](docs/verification.md) |
-| R0以太网回传容量、器件ODDR原语仿真、逐包FCS/像素 | **PASS**：两帧1843200像素、2634包，FIFO4096最高占用182；[日志](evidence/sim/rtl_20261014_184725_100610/tb_r0_capacity.log) |
-| 四帧环形缓冲、W0/R0读写重叠与CPU自检 | **PASS**：1280×240，三槽复用、1228800像素，UART5643字节；[日志](evidence/sim/rtl_20261014_192729_586493/tb_video_multiframe.log) |
-| 两帧完整720p、W0/R0读写重叠与CPU自检 | **PASS**：1843200像素全部一致，714886次重叠采样，UART4523字节；[日志](evidence/sim/rtl_20261014_192631_612004/tb_video_multiframe.log) |
+| R0以太网回传容量、器件ODDR原语仿真、逐包FCS/像素 | **PASS**：两帧1843200像素、2634包，FIFO4096最高占用182；[日志](evidence/sim/rtl_20261014_194245_521523/tb_r0_capacity.log) |
+| 四帧环形缓冲、W0/R0读写重叠与CPU自检 | **PASS**：1280×240，三槽复用、1228800像素，UART5643字节；[日志](evidence/sim/rtl_20261014_201613_417229_37244/tb_video_multiframe.log) |
+| 两帧完整720p、CPU/SD/W0/R0同时负载 | **PASS**：1843200像素一致，SD读取1440次，22427次W2握手与W0/R0重叠，UART8197字节；[日志](evidence/sim/rtl_20261014_201138_149548_43492/tb_video_multiframe.log) |
 | CoreMark功能CRC与退休计数 | **PASS**：e9f5/e714/1fd7/8e3a/e714；484215 cycles、248230 retired |
 | 正式CoreMark性能分数 | **INVALID**：一次迭代不足10秒，不作为正式性能或实板成绩 |
-| 最终r9完整PDS构建 | **完成**：42,923条网络全部布通，新bitstream已生成；[构建日志](evidence/build/pds_console_20261014_r9.log) |
-| CPU 200 MHz及全域时序 | **FAIL**：CPU setup −1.189 ns，ref125 setup −0.314 ns，recovery最差−2.288 ns；[完整结论](docs/ppa.md) |
+| 最终r12完整PDS构建 | **完成**：综合、布局、布线、时序及新bitstream；[构建日志](evidence/build/pds_console_20261014_r12.log) |
+| CPU 200 MHz及已报告的时序检查 | **PASS**：CPU setup +0.065 ns，ref125 +0.500 ns；Slow/Fast全部六类检查非负；[完整结论](docs/ppa.md) |
+| 外部HDMI/RGMII TX接收器时序预算 | **PENDING**，尚未完成全板级IO签核 |
+| 三轮复位与CPU/视频恢复 | **PASS**：61440个不同图案像素，每轮独立UART自检；[日志](evidence/sim/rtl_20261014_200124_035156_62292/tb_video_joint.log) |
 | 真摄像头、物理HDMI、实板FPS/像素/压力 | **PENDING** |
 
 ## 构建与候选产物
 
-本轮保留 CPU 200 MHz目标。r9使用28,038 LUT、26,717 FF、177/415个DRM物理网格。R0回传FIFO缩至4096像素，较早期r3节省142个DRM网格。另分离L2维护判定、登记并复制Boot SRAM写地址、缩短分支预测器训练路径，并保留跨域同步器。
+本轮保留 CPU 200 MHz目标。r12使用28,005 LUT、26,723 FF、162/415个DRM物理网格。R0回传FIFO缩至4096像素，配合L2数据RAM独立同步读端口，较早期r3节省157个DRM网格。另缩短预测器和TX控制路径，并精确修正复位释放链的置位引脚约束。
 
-当前选中r9：[候选Bitstream](evidence/build/c09_b044_integrated_candidate.sbit)，9,188,552字节。归档时404项RTL/IP/约束/构建输入与r9清单一致；旧r3/r6/r7/r8只作历史失败证据。
+当前选中r12：[候选Bitstream](evidence/build/c09_b044_integrated_candidate.sbit)，9,188,552字节。归档时404项RTL/IP/约束/构建输入与r12清单一致；旧r3/r6/r7/r8/r9保留作历史失败证据。
 
 ```text
-SHA256 d0d65025ba96f22220d829e21a94868d37ace3f14beecb6729a560a7297cd892
+SHA256 4b19f871c35c16441bc5ffaded6afb4028de71f528dd52b189aa1bf240bf8b58
 ```
 
-[产物元数据](evidence/build/selected_build.json)明确标记时序FAIL、实板PENDING和CANDIDATE_UNVERIFIED。全量时序报告保留为 `.rtr.gz`，摘要/异常表的 `.db.gz` 是压缩XML。[架构与连接图](docs/architecture.md)、[验证矩阵](docs/verification.md)、[资源/时序及下一步](docs/ppa.md)、[后续实板入口](docs/board_acceptance.md)提供完整交接。
+[产物元数据](evidence/build/selected_build.json)明确标记已报告时序PASS、实板PENDING和CANDIDATE_UNVERIFIED。全量时序报告保留为 `.rtr.gz`，摘要/异常表的 `.db.gz` 是压缩XML。[架构与连接图](docs/architecture.md)、[验证矩阵](docs/verification.md)、[资源/时序及下一步](docs/ppa.md)、[后续实板入口](docs/board_acceptance.md)提供完整交接。
 
 ## 重现
 
 从本目录运行；PDS 2025.2 build211867，ModelSim SE-64 2020.4：
 
 ```powershell
+py -3 tools/generate_repeating_sd_firmware.py
 py -3 tools/run_rtl_regressions.py --jobs 8
 py -3 tools/run_rtl_regressions.py tb_fdma_write_responses tb_branch_predictor_equivalence tb_r0_capacity tb_coremark_crc_smoke
 py -3 tools/run_rtl_regressions.py --param WITH_SD=1 --param H=1280 --param V=720 --param PIPELINED_B=1 --param DDR_B_DELAY=200 tb_video_joint
 py -3 tools/run_rtl_regressions.py tb_video_multiframe
 py -3 tools/run_rtl_regressions.py --param H=1280 --param V=720 --param FRAMES=2 tb_video_multiframe
+py -3 tools/run_rtl_regressions.py --param ROUNDS=3 --param H=1280 --param V=16 --param PIPELINED_B=1 --param DDR_B_DELAY=200 tb_video_joint
+py -3 tools/run_rtl_regressions.py --param WITH_SD=1 --param SD_REPEAT=1 --param H=1280 --param V=720 --param FRAMES=2 tb_video_multiframe
 $env:CANDIDATE_BUILD_NAME='pds_build_reproduce'
 $env:PNR_SEED='2'
 & A:\pango\PDS_2025.2-ads\bin\pds_shell.exe -file project\pds\run_candidate_pnr.tcl

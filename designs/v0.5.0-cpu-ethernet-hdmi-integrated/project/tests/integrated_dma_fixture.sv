@@ -290,6 +290,7 @@ module integrated_dma_fixture #(parameter H=64,V=16,DELAY=37,PIPELINED_B=0)(
   if(!rst_n || !memory_active)begin
    awready<=0;arready<=0;wready<=0;bvalid<=0;rvalid<=0;rlast<=0;
    wactive<=0;ractive<=0;btimer<=0;wremaining<=0;rremaining<=0;response_write<=0;response_read<=0;
+   aw_count<=0;ar_count<=0;b_count<=0;max_pending_B<=0;npu_aw_count<=0;npu_ar_count<=0;
   end else begin
    awready<=!wactive&&(PIPELINED_B?(response_write-response_read<16):(!bvalid&&btimer==0))&&(cycles%5!=1);
    arready<=!ractive&&!rvalid&&(cycles%7!=2);
@@ -341,11 +342,17 @@ module integrated_dma_fixture #(parameter H=64,V=16,DELAY=37,PIPELINED_B=0)(
   end
  end
  integer source_pending_B=0;reg fdma_busy_d=0;
- always @(posedge clk)if(rst_n)begin
+ always @(posedge clk)if(!rst_n)begin
+   // Global reset aborts both AXI endpoints and their outstanding ledger.
+   // Keep this monitor aligned with the real reset contract across rounds.
+   source_pending_B=0;fdma_busy_d<=0;max_wait=0;grants<=0;
+   for(integer k=0;k<11;k=k+1)grant_wait[k]=0;
+ end else begin
    case({d_awvalid&&d_awready,d_bvalid&&d_bready})
     2'b10:source_pending_B++;
     2'b01:source_pending_B--;
    endcase
+   if(source_pending_B<0)$fatal(1,"B response without an outstanding AW");
    if(fdma_busy_d && !u_ddr.u_uiFDMA.O_fdma_wbusy && source_pending_B!=0)
      $fatal(1,"FDMA ownership released with %0d pending responses",source_pending_B);
    fdma_busy_d<=u_ddr.u_uiFDMA.O_fdma_wbusy;

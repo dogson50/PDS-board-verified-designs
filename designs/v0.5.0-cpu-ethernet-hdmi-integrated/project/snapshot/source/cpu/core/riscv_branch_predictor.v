@@ -125,8 +125,12 @@ wire fetch_cond_w = ((fetch_instr_i & `INST_BEQ_MASK) == `INST_BEQ)   ||
 // Conditional branches use BHT direction and BTB target (or B-immediate on a
 // miss). Direct JAL uses its decoded immediate and is predicted taken.
 wire fetch_eligible_w = fetch_cond_w || fetch_jal_w;
+// valid implies initialized: both are set on the same taken training write;
+// reset clears both, and flush/stale replay can only clear valid. Compare the
+// raw tag under valid, removing the initialized-word mux from the taken path.
+// Observable target/table aliases retain their reset-zero semantics.
 wire btb_hit_w = btb_valid_q[fetch_index_w] &&
-                  (btb_fetch_tag_w == fetch_tag_w);
+                  (btb_tag_mem[fetch_index_w] == fetch_tag_w);
 
 wire fetch_predict_taken_w;
 wire [31:0] fetch_predict_target_w;
