@@ -1,6 +1,6 @@
 # PDS-board-verified-designs
 
-最新上板验证版本为 **[v0.3.0 · S30 标准 L2 SoC · R17](designs/v0.3.0-s30-standard-l2-r17)**：200MHz 时序通过、64KiB 统一 L2、UART/SD DDR 大程序启动、SD DMA 与三轮实板可靠性验证。附中文更新说明、SoC 架构图、模块连接图、数据流 SVG、PPA、原始源码与已下载 bit。
+最新上板验证版本为 **[v0.4.0 · D750 D715-D635 CPU · 170MHz](designs/v0.4.0-d750-d715-cpu170)**：CPU/总线 170MHz 时序通过、64KiB 统一 L2、CoreMark 与 DDR stress 实板验证。附中文 CPU 旁注、SoC 架构图、模块连接图、数据流 SVG、完整 P&R 证据、冻结源码与已下载 bit。此前的 [v0.3.0 · S30 标准 L2 SoC · R17](designs/v0.3.0-s30-standard-l2-r17) 继续保留，作为 200MHz 历史版本。
 
 此前的 [v0.2.0 UART SoC 归档](designs/v0.2.0-soc-uart-download) 继续保留。
 
@@ -14,6 +14,7 @@
 
 | Tag | 日期 | 版本 | 器件 | 状态 |
 | --- | --- | --- | --- | --- |
+| `v0.4.0-d750-d715-cpu170` | 2026-10-18 | D750 / D715-D635 CPU，170MHz，NPU0，统一 L2 | Logos2 PG2L200H-6FBB676 | ✅ 时序、CoreMark、DDR stress 及实板配置验证通过 |
 | `v0.3.0-s30-standard-l2-r17` | 2026-10-12 | S30 + 64KiB 标准 L2，200MHz，UART/SD 大程序 | Logos2 PG2L200H-6FBB676 | ✅ 时序及实板功能验证通过 |
 | `v0.1.0` | 2026-09-26 | DDR → HDMI 720p60 Colorbar | Logos2 PG2L200H-6FBB676 | ✅ 上板验证通过 |
 

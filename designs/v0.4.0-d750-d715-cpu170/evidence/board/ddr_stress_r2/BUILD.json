@@ -1,0 +1,41 @@
+{
+  "command": [
+    "D:\\riscv_toolchains\\xpack-riscv-none-elf-gcc-15.2.0-1\\bin\\riscv-none-elf-gcc.exe",
+    "-march=rv32im_zicsr_zifencei",
+    "-mabi=ilp32",
+    "-mcmodel=medany",
+    "-O2",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-pic",
+    "-fno-pie",
+    "-mno-relax",
+    "-nostdlib",
+    "-nostartfiles",
+    "-nodefaultlibs",
+    "-I",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2",
+    "-T",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\link.ld",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\start.S",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\trap.c",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\console.c",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\memory.c",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\ddr_stress.c",
+    "-lgcc",
+    "-o",
+    "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\board\\ddr_stress_r2\\stress.elf"
+  ],
+  "source_sha256": {
+    "console.c": "2d4b977aad20613641dc849036ca006415d4c0e69eb424427378413015c2d149",
+    "console.h": "c344a860f583c80fb2ade0e4dc0491103b5906f9b17f954d5269b590accf03e4",
+    "ddr_stress.c": "552cf22e6485be25024ae50d78d428c0a369bae9054ea5506d4a4ebd394c077f",
+    "link.ld": "fd19c22640853415563074413d1dc33a159b16461eb5fad0eea8c977c0514daa",
+    "memory.c": "9cd9da11c7ce750554e1a53e41628daab0b467fd8c92aee79704e6927f78effb",
+    "soc.h": "723485fdeac4757311c3f455d8e12eaed2518d2318db4c881b15d764d079fa3f",
+    "start.S": "b7c0cd44d69d7b03c96287698469ba465e06e16c80615711a88793cc6c7241d4",
+    "trap.c": "730e56f3ccfd947c0db2eebc7b41196f41762bcca21c3309d43bed6c94efd2ac"
+  },
+  "binary_sha256": "8380313971704f372f02c24d94ed5d16823af2917b2b02555dacf7c4a592c1e0",
+  "elf_sha256": "e1dac6a475bd4c2d374c0cd700f43e6cc2f099714d6570c67a75976062f8ab70"
+}

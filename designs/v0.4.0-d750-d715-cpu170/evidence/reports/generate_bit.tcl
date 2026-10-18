@@ -1,0 +1,6 @@
+open_project {E:/vivado_fpga_projects/cpu_d2el_research/builds/D750_D715_HOLD_MARGIN_100_50/D715_D635_CPU170_BUS170_NPU0_CONTROL.pds}
+set_option max_threads 16
+gen_bit_stream -force_to_run -input_db_file {E:/vivado_fpga_projects/cpu_d2el_research/builds/D750_D715_HOLD_MARGIN_100_50/prj_tasks/pnr_1/place_route/colorbar2hdmi_ddr_test_pnr.adf}
+puts "D750_BIT_DONE"
+save_project
+exit

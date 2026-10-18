@@ -1,0 +1,8 @@
+open_project {E:/vivado_fpga_projects/cpu_d2el_research/builds/D750_D715_HOLD_MARGIN_100_50/D715_D635_CPU170_BUS170_NPU0_CONTROL.pds}
+set_option max_threads 16
+route_optimize -force_to_run -input_db_file {E:/vivado_fpga_projects/cpu_d2el_research/builds/D750_D715_HOLD_MARGIN_100_50/prj_tasks/pnr_1/place_route/colorbar2hdmi_ddr_test_route.adf} -fix_hold_violation_in_route TRUE -fix_hold_violation_threshold_for_clock_path_cross_srb 100 -fix_hold_violation_threshold_for_clk_tree 50
+puts "CLOSURE_ROUTE_OPT_DONE"
+report_timing -force_to_run -max_path 100 -nworst 1 -report_max_skew -report_exception TRUE
+puts "CLOSURE_TIMING_DONE"
+save_project
+exit

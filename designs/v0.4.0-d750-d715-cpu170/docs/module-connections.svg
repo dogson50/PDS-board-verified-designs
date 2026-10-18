@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#424f5b"/></marker><style>text{font-family:"Microsoft YaHei",Arial,sans-serif;fill:#142f45}.n{fill:#f6f9fb;stroke:#42667e;stroke-width:2}.m{fill:#fff3dc;stroke:#a56d16;stroke-width:2}.p{fill:#eef8ef;stroke:#4c8150;stroke-width:2}.e{stroke:#424f5b;stroke-width:3;fill:none;marker-end:url(#b)}.s{font-size:15px}</style></defs>
+  <rect width="1200" height="560" fill="white"/><text x="600" y="38" text-anchor="middle" font-size="26" font-weight="700">D750 实际模块连接关系</text>
+  <rect x="35" y="100" width="190" height="100" rx="12" class="n"/><text x="130" y="140" text-anchor="middle" font-size="20" font-weight="700">CPU / L1</text><text x="130" y="170" text-anchor="middle" class="s">VexiiRiscv + I/D cache</text>
+  <rect x="280" y="100" width="210" height="100" rx="12" class="n"/><text x="385" y="140" text-anchor="middle" font-size="20" font-weight="700">D2elCpuAxi</text><text x="385" y="170" text-anchor="middle" class="s">响应寄存 / drain</text>
+  <rect x="545" y="90" width="220" height="120" rx="12" class="n"/><text x="655" y="130" text-anchor="middle" font-size="20" font-weight="700">AxiMerge + L2 bridge</text><text x="655" y="160" text-anchor="middle" class="s">AXI64 ↔ line / 维护旁带</text>
+  <rect x="820" y="100" width="175" height="100" rx="12" class="n"/><text x="907" y="140" text-anchor="middle" font-size="20" font-weight="700">L2 core</text><text x="907" y="170" text-anchor="middle" class="s">tag / fill / writeback</text>
+  <rect x="1035" y="100" width="130" height="100" rx="12" class="m"/><text x="1100" y="140" text-anchor="middle" font-size="20" font-weight="700">Line bridge</text><text x="1100" y="170" text-anchor="middle" class="s">8× AXI32</text>
+  <path d="M225 150 L275 150" class="e"/><path d="M490 150 L540 150" class="e"/><path d="M765 150 L815 150" class="e"/><path d="M995 150 L1030 150" class="e"/>
+  <rect x="140" y="320" width="215" height="100" rx="12" class="p"/><text x="247" y="360" text-anchor="middle" font-size="20" font-weight="700">Imemory / Dmemory</text><text x="247" y="390" text-anchor="middle" class="s">Boot、非缓存、DDR 路由</text>
+  <rect x="490" y="320" width="215" height="100" rx="12" class="p"/><text x="597" y="360" text-anchor="middle" font-size="20" font-weight="700">DMA4DDR_ctrl_v1</text><text x="597" y="390" text-anchor="middle" class="s">唯一物理 DDR master</text>
+  <rect x="840" y="305" width="280" height="130" rx="12" class="m"/><text x="980" y="345" text-anchor="middle" font-size="20" font-weight="700">DDR3 / 外设侧</text><text x="980" y="375" text-anchor="middle" class="s">DDR PHY · UART · SD · LED</text><text x="980" y="402" text-anchor="middle" class="s">视频与共享 DMA 区</text>
+  <path d="M1100 205 L980 300" class="e"/><path d="M600 420 L850 385" class="e"/><path d="M355 370 L485 370" class="e"/><path d="M655 210 L600 315" class="e"/><path d="M385 200 L280 315" class="e"/>
+  <text x="600" y="500" text-anchor="middle" font-size="17">蓝色：CPU/cache 协议边界　绿色：SoC 存储/控制　黄色：物理内存与外设</text>
+</svg>

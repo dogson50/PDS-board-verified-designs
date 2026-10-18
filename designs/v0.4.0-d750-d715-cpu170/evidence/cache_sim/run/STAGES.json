@@ -1,0 +1,48 @@
+[
+  {
+    "name": "vlib",
+    "command": [
+      "D:\\modeltech64_2020.4\\win64\\vlib.exe",
+      "work"
+    ],
+    "exit_code": 0,
+    "seconds": 0.06299999996554106
+  },
+  {
+    "name": "vlog",
+    "command": [
+      "D:\\modeltech64_2020.4\\win64\\vlog.exe",
+      "-quiet",
+      "-sv",
+      "+incdir+E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\VexiiRiscv.v",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\D2elAxiMerge.v",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\D2elCpuAxi.sv",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\d2el_axi64_l2_bridge.sv",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\l2_axi_unified.v",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\l2_cache_core.v",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\l2_line_axi_bridge.v",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\axi_memory_port.sv",
+      "E:\\PDS_CPU\\evidence\\D750_D715_HOLD_MARGIN_100_50\\cache_sim\\run\\tb_d2el.sv"
+    ],
+    "exit_code": 0,
+    "seconds": 0.35899999999674037
+  },
+  {
+    "name": "vsim",
+    "command": [
+      "D:\\modeltech64_2020.4\\win64\\vsim.exe",
+      "-batch",
+      "-modelsimini",
+      "D:\\modeltech64_2020.4\\modelsim.ini",
+      "-wlf",
+      "nul",
+      "work.tb_d2el",
+      "+DDR_MODE",
+      "-do",
+      "run -all; quit -f"
+    ],
+    "exit_code": 0,
+    "seconds": 3.5
+  }
+]

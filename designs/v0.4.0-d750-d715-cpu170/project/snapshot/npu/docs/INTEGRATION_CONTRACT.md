@@ -1,0 +1,19 @@
+# 子系统抽取合同 V1
+
+本次交付是R17项目中的NPU模块集成，不是SoC连线/时序/上板资格。R17已验证源目录、PF26正式代码版和Git发布均不修改。
+
+唯一结构变化：将PF26 npu_soc_mmio的计算/寄存器/调度部分原样移入npu_engine_subsystem，把原npu_ddr_stream_adapter实例端口连接提升为子系统边界。npu_subsystem是显式端口封装，不增加寄存器或改变延迟。
+
+所有端口属于clk；rst_n为低有效复位。SoC的AXI从接口转换、跨时钟、reset生成、IRQ同步、地址窗口及共享DMA分配留待下一次接口讨论。生产源清单不含PF26旧DDR后端，因此与R17 DMA同名模块不冲突。旧后端仅在独立回归中连接。
+
+寄存器offset、读副作用和全字写语义保持原版，wr_strb_i必须为4'hf。部分字节写应由将来的AXI控制桥明确拒绝，不能默默改变配置。原完整计算、native/view/post、batch/macro队列、background writer请求与reuse失效保留。
+
+读写命令使用字节地址和16bit字节数，原有效访问8B对齐、非零长度；数据64bit、keep8bit、last表示末拍。背景请求仍为原bg_start单周期脉冲、bg_busy排他协议，bg_words单位为64bit字，不能误按字节解释。后续CDC必须显式捕获这类脉冲，不能直接双触发同步。
+
+dma_fenced_i、dma_pending_b_i、dma_bus_error_i及读写计数全部由外部后端真实提供，不常量绑高/绑零以伪造完成。fenced必须在该NPU全部在途读写和background事务、写响应排空后为真；NPU不能看到别的CPU/SD通道未区分归属的全局pending_b。clear_error是原单周期清错请求。
+
+复用计算/存储RTL逐文件哈希保持一致，包含3个ROM镜像；原有容量、signed位宽、同址存储语义、精度均不变。没有新增或更换Pango存储primitive，原PF26 mapped语义待办继续保留。
+
+验证：先静态核对原逻辑体和31个后端端口，再展开38生产源。新子系统接回原DDR后端，与原npu_soc_mmio逐周期比较外部可见结果；实际向量张量运算用独立逐字节golden，覆盖后压/非16B对齐/保护区/读写错误/延迟写响应/恢复/background写。补跑原completion与native ownership定向用例（包含force，单独标识）。
+
+这不是重新执行97项定向测试或完整YOLOv8n CPU pair，不重用旧周期数字充当本版性能。因本轮不综合/route、不作时序或性能优化判决，不触发旧50MHz/50k目标的全流程验收。native PDS只做模块compile和工程可读性检查。
