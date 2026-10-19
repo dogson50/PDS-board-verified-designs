@@ -9,6 +9,7 @@
 **Fmax 线（主线）**
 
 - 在冻结 D750 RTL 上做受控的 seed、placement strategy、congestion/route optimization 对照，至少保存每次的工具版本、约束、seed、WNS/TNS、关键路径、logic/route delay 和资源利用率。
+- 当前物理结果：seed5 + `plc_decongestion=1` 的 CPU setup 为 +10 ps；seed7 + `plc_decongestion=1` 提升到 +45 ps；seed5 + `plc_decongestion=0` 降至 +3 ps。三者 hold 均为 +21 ps，说明本轮应保留 decongestion 与 seed7 组合继续研究。
 - 重点观察 `late adder → 写回旁路 → RS1/JALR target` 路径，同时记录 SD、除法旁路、移位 partial 和 DDR PHY 跨时钟的最差 setup/hold。
 - 当前需要从 170 MHz 到 180 MHz 缩短约 0.3168 ns；如果物理优化不能稳定追回至少 0.10–0.15 ns，再评估局部旁路重构或在 late-ALU/JALR 之间加流水级。没有完整 synth/place/route/STA 和板测，不报告“180 MHz 成功”。
 
@@ -37,6 +38,7 @@ L2 候选只有在以下条件同时满足时进入 RTL：CoreMark 周期改善�
 
 - 170→180 MHz 的理论总吞吐增益约为 5.882%；在每周期效率不变的假设下，总 CoreMark 约从 909.72 到 963.23，归一化 CoreMark/MHz 仍为 5.351274493。频率增加不能直接改善 CoreMark/MHz，实际 DDR/CPU 频率比例和流水线代价仍需复测。
 - 当前窗口即使把 366 次 miss 的 21-cycle hit/miss 差全部消除，理论上限也只有 `366×21 / 1,943,432 ≈ 0.396%`，而且已有 DDR 敏感性实验证明其中相当部分与 CPU 工作重叠。
+- AXI/DMA 模块级证据显示冻结版 `axi32_dma_read_adapter` 的 WAIT/OUT 交替本身形成两拍/32-bit beat 吞吐下限；行为 RAM 的 2-cycle/beat 对照与该结构一致，但仍需完整 DMA4DDR R2 FIFO 供数 trace 才能量化真实 DDR 端的贡献。
 - L2 busy 约占统计窗口 0.517%，I/D pending 也必须和 CPU 真正 exposed stall 区分；因此低命中率本身不是扩大 L2 的充分理由。
 
 ## 下一轮实验的固定输出
