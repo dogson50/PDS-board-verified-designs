@@ -49,6 +49,8 @@
 3. **采集 CPU 关键字与真实暴露等待，再建 early-restart 对照。** 当前首拍在 L2 请求后 9 cycles 到达，既有算术估算中的 12 cycles 是保留其它开销的等效响应假设，不是实测首拍时间。端到端 L1/64↔32 适配/整线响应可能阻止 CPU 提前恢复。
 4. **暂缓 MSHR、容量/way 与 CPU 流水线改动。** 当前 miss 量和收益不足以支持先付出结构、面积和时序成本。若较大工作集暴露不同瓶颈，再重新排序。
 
+冻结版 `axi32_dma_read_adapter` 的短仿真进一步确认了填充接口的结构行为：对理想连续 AXIS 32-bit 输入，8 个字在 15 个周期内完成（首个输入握手到末个输入握手 14 cycles），适配器本身没有额外的固定两拍气泡；CPU 侧首个响应比首个 DMA 输入晚 1 cycle。加入受控 `RREADY` 背压后，payload 保持、ID、响应码和 `RLAST` 均通过检查，记录到 5 个背压周期。该测试是模块级理想 AXIS 源，不代表真实 DDR FIFO 一定每拍供数；因此下一步应在实际 Dmemory/DMA R2 FIFO 边界加入同样的握手计数。
+
 ## 复现与证据
 
 独立输出目录：`A:/PDS-D750-lab-20261019/axi_fill`。仓库归档位于 `experiments/d750-baseline-20261019/evidence/axi_fill`，包括四份 RESULT/INPUTS、CSV、编译与仿真日志，以及文件 SHA256 清单。这些是新增实验记录，不属于历史 verified evidence。
