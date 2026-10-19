@@ -16,6 +16,8 @@
 | `target175-f128-seed9-lut6d` | 175 MHz | −243 ps | 167.8613 MHz | FAIL | seed9 加 LUT6D 反而恶化 |
 | `target175-f128-seed8-decon0` | 175 MHz | −70 ps | 172.8821 MHz | FAIL | decongestion=0 使 seed8 恶化 |
 | `target175-f128-seed7-decon0` | 175 MHz | −66 ps | 173.0017 MHz | FAIL | decongestion=0 对 seed7 也未通过 |
+| `target175-f128-seed10` | 175 MHz | −95 ps | 172.1381 MHz | FAIL | seed10 未超过 seed8 |
+| `target175-f128-seed11` | 175 MHz | −421 ps | 162.9910 MHz | FAIL | seed11 明显恶化 |
 | `target175-jalr-region` | 175 MHz | −321 ps | 165.6918 MHz | FAIL | 局部区域锁定使结果恶化，已止损 |
 | `target175-seed9` | 182.2917 MHz | −483 ps | 167.5385 MHz | FAIL | 旧比例错误的失败诊断，不能算 175 MHz |
 
