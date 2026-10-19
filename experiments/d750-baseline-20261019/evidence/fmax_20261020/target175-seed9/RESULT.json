@@ -1,0 +1,1089 @@
+{
+  "run": "target175-seed9",
+  "report_sha256": "addb15fe69003fcdcd281afa78f86adffbfb227e2218c5e6be8088823ed454d3",
+  "all_constraints_met": false,
+  "performance": {
+    "pix_clk": {
+      "requested_mhz": 74.2501,
+      "estimated_mhz": 119.8179,
+      "requested_period_ns": 13.468,
+      "estimated_period_ns": 8.346,
+      "slack_ns": 5.122
+    },
+    "cfg_clk": {
+      "requested_mhz": 9.9952,
+      "estimated_mhz": 249.2522,
+      "requested_period_ns": 100.048,
+      "estimated_period_ns": 4.012,
+      "slack_ns": 96.036
+    },
+    "rst_clk": {
+      "requested_mhz": 125.0,
+      "estimated_mhz": 297.3536,
+      "requested_period_ns": 8.0,
+      "estimated_period_ns": 3.363,
+      "slack_ns": 4.637
+    },
+    "ddrphy_sysclk": {
+      "requested_mhz": 125.0,
+      "estimated_mhz": 138.2552,
+      "requested_period_ns": 8.0,
+      "estimated_period_ns": 7.233,
+      "slack_ns": 0.767
+    },
+    "soc_clk_170": {
+      "requested_mhz": 182.2917,
+      "estimated_mhz": 167.5385,
+      "requested_period_ns": 5.4857,
+      "estimated_period_ns": 5.9688,
+      "slack_ns": -0.483
+    }
+  },
+  "summaries": {
+    "Setup Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 5.122,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2762
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 96.036,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 474
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 4.637,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 436
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.767,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35697
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 2.082,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 260
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.361,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 2.838,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 389
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 0.026,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 196
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 0.095,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 420
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": -0.483,
+        "total_negative_slack_ns": -39.551,
+        "failing_endpoints": 271,
+        "total_endpoints": 75044
+      },
+      {
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "slack_ns": 4.394,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "soc_clk_170"
+        ],
+        "slack_ns": 2.805,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 279
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "slack_ns": 3.539,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      }
+    ],
+    "Hold Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 0.269,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2762
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 0.181,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 474
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 0.274,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 436
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.03,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35697
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.601,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 260
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.858,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 0.437,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 196
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 0.44,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 420
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 0.021,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 75044
+      },
+      {
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "slack_ns": 2.892,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "slack_ns": 7.302,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      }
+    ],
+    "Recovery Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 9.091,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 213
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 97.616,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 5.803,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 107
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.278,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5983
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 0.335,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5204
+      }
+    ],
+    "Removal Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 0.829,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 213
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 0.148,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 0.392,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 107
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.342,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5983
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 0.379,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5204
+      }
+    ],
+    "Skew Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "phy_dq_clk_0"
+        ],
+        "slack_ns": 0.402,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 31
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "phy_dq_clk_1"
+        ],
+        "slack_ns": 0.402,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 80
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_0",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 0.211,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 31
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_1",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 0.211,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 80
+      }
+    ],
+    "Minimum Pulse Width Summary(Slow Corner)": [
+      {
+        "clocks": [
+          "pix_clk"
+        ],
+        "slack_ns": 5.774,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 612
+      },
+      {
+        "clocks": [
+          "cfg_clk"
+        ],
+        "slack_ns": 49.064,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 98
+      },
+      {
+        "clocks": [
+          "rst_clk"
+        ],
+        "slack_ns": 3.8,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 108
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.8,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 8072
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_0"
+        ],
+        "slack_ns": 0.035,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_1"
+        ],
+        "slack_ns": 0.035,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 84
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 1.85,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 2.4,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 84
+      },
+      {
+        "clocks": [
+          "soc_clk_170"
+        ],
+        "slack_ns": 1.782,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 14536
+      }
+    ],
+    "Setup Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 8.535,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2762
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 97.656,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 474
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 6.062,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 436
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.626,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35697
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.999,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 260
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 4.866,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.33,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 389
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 2.743,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 196
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 2.804,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 420
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 1.176,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 75044
+      },
+      {
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "slack_ns": 5.697,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "soc_clk_170"
+        ],
+        "slack_ns": 3.353,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 279
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "slack_ns": 3.555,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      }
+    ],
+    "Hold Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 0.173,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2762
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 0.116,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 474
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 0.173,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 436
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.021,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35697
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.081,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 260
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.217,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 0.023,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 196
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 0.021,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 420
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 0.021,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 75044
+      },
+      {
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "slack_ns": 1.896,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "slack_ns": 7.616,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      }
+    ],
+    "Recovery Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 10.95,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 213
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 98.557,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 6.637,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 107
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 5.048,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5983
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 2.28,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5204
+      }
+    ],
+    "Removal Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "slack_ns": 0.554,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 213
+      },
+      {
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "slack_ns": 0.138,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2
+      },
+      {
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "slack_ns": 0.26,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 107
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 0.231,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5983
+      },
+      {
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "slack_ns": 0.251,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 5204
+      }
+    ],
+    "Skew Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "phy_dq_clk_0"
+        ],
+        "slack_ns": 0.24,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 31
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "phy_dq_clk_1"
+        ],
+        "slack_ns": 0.24,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 80
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_0",
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 0.527,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 31
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_1",
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 0.527,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 80
+      }
+    ],
+    "Minimum Pulse Width Summary(Fast Corner)": [
+      {
+        "clocks": [
+          "pix_clk"
+        ],
+        "slack_ns": 6.164,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 612
+      },
+      {
+        "clocks": [
+          "cfg_clk"
+        ],
+        "slack_ns": 49.454,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 98
+      },
+      {
+        "clocks": [
+          "rst_clk"
+        ],
+        "slack_ns": 3.8,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 108
+      },
+      {
+        "clocks": [
+          "ddrphy_sysclk"
+        ],
+        "slack_ns": 3.8,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 8072
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_0"
+        ],
+        "slack_ns": 0.035,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35
+      },
+      {
+        "clocks": [
+          "phy_dq_clk_1"
+        ],
+        "slack_ns": 0.035,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 84
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_0"
+        ],
+        "slack_ns": 1.85,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 35
+      },
+      {
+        "clocks": [
+          "phy_dq_sysclk_1"
+        ],
+        "slack_ns": 2.4,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 84
+      },
+      {
+        "clocks": [
+          "soc_clk_170"
+        ],
+        "slack_ns": 2.087,
+        "total_negative_slack_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 14536
+      }
+    ]
+  },
+  "worst_cpu_paths": [
+    {
+      "slack_ns": -0.483,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_0_1/gopdrm_36k_inv/ADB0[1]",
+      "logic_levels": 2,
+      "logic_ns": 2.358,
+      "route_ns": 3.262,
+      "route_percent": 58.043
+    },
+    {
+      "slack_ns": -0.452,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/PcPlugin_logic_harts_0_self_state[2]/opit_0_AQ_perm/I3",
+      "logic_levels": 2,
+      "logic_ns": 2.467,
+      "route_ns": 2.943,
+      "route_percent": 54.399
+    },
+    {
+      "slack_ns": -0.42,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_plru_mem/gopdrm_18k/ADB[6]",
+      "logic_levels": 2,
+      "logic_ns": 2.445,
+      "route_ns": 3.093,
+      "route_percent": 55.85
+    },
+    {
+      "slack_ns": -0.407,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/ADB0[7]",
+      "logic_levels": 2,
+      "logic_ns": 2.445,
+      "route_ns": 3.329,
+      "route_percent": 57.655
+    },
+    {
+      "slack_ns": -0.402,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_2_mem/gopdrm_36k/ADB0[6]",
+      "logic_levels": 2,
+      "logic_ns": 2.445,
+      "route_ns": 3.082,
+      "route_percent": 55.763
+    },
+    {
+      "slack_ns": -0.4,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_ways_2_mem_bwe_2/gopdrm_36k/ADB0[9]",
+      "logic_levels": 2,
+      "logic_ns": 2.445,
+      "route_ns": 3.045,
+      "route_percent": 55.464
+    },
+    {
+      "slack_ns": -0.397,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_2_mem/gopdrm_36k/ADB0[8]",
+      "logic_levels": 2,
+      "logic_ns": 2.467,
+      "route_ns": 3.055,
+      "route_percent": 55.324
+    },
+    {
+      "slack_ns": -0.377,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/ADB0[11]",
+      "logic_levels": 2,
+      "logic_ns": 2.467,
+      "route_ns": 3.277,
+      "route_percent": 57.051
+    },
+    {
+      "slack_ns": -0.375,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_2_mem/gopdrm_36k/ADB0[7]",
+      "logic_levels": 2,
+      "logic_ns": 2.467,
+      "route_ns": 3.033,
+      "route_percent": 55.145
+    },
+    {
+      "slack_ns": -0.372,
+      "startpoint": "u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0/gopdrm_36k_inv/CLKB[0]",
+      "endpoint": "u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_plru_mem/gopdrm_18k/ADB[2]",
+      "logic_levels": 2,
+      "logic_ns": 2.445,
+      "route_ns": 3.045,
+      "route_percent": 55.464
+    }
+  ],
+  "path_scope": "soc_clk_170 synchronous setup paths; may include SoC logic; recovery excluded",
+  "scope": "PDS constrained paths, multi-corner; no board validation of new bitstream",
+  "min_setup_ns": -0.483,
+  "min_hold_ns": 0.021,
+  "bitstreams": {
+    "colorbar2hdmi_ddr_test.sbit": "70aa9dfaf660835037562cd247413c6076f50da84772badddc72df04bb94dc00"
+  }
+}

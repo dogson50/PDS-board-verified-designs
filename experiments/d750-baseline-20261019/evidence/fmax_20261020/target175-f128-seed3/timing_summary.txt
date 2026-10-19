@@ -1,0 +1,247 @@
+
+----------------------------------------------------------------------------------------------------
+| Tool Version : Fabric Compiler (version 2025.2 <build 211867>)
+| Date         : Tue Oct 20 06:06:12 2026
+| Design       : colorbar2hdmi_ddr_test
+| Device       : PG2L200H
+| Speed Grade  : -6
+| Package      : FBB676
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+| Timing Models: Production
+| Tcl Command  : set_option -options { max_path {100} report_max_skew {true}} [get_actions report_timing -of_objects [get_tasks pnr_1]]
+launch_tasks [get_tasks {pnr_1}] -to_action report_timing
+wait_on_tasks [get_tasks {pnr_1}] -to_action report_timing
+----------------------------------------------------------------------------------------------------
+
+Timing analysis mode : multi corner
+
+ Clock Summary:                                                                                                                                                                                                 
+****************************************************************************************************************************************************************************************************************
+                                                                                      Clock   Non-clock                                                                                                         
+ Clock                    Period       Waveform            Type                       Loads       Loads  Sources                                                                                                
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ sys_clk                  37.0370      {0.0000 18.5180}    Declared                       0           3  {sys_clk}                                                                                              
+   pix_clk                13.4680      {0.0000 6.7340}     Generated (sys_clk)          643           1  {u_pll/u_gpll/gpll_inst/CLKOUT0}                                                                       
+   cfg_clk                100.0480     {0.0000 50.0240}    Generated (sys_clk)          120           0  {u_pll/u_gpll/gpll_inst/CLKOUT1}                                                                       
+   clk_25M                40.4040      {0.0000 20.2020}    Generated (sys_clk)            0           0  {u_pll/u_gpll/gpll_inst/CLKOUT2}                                                                       
+ ref_clk                  8.0000       {0.0000 4.0000}     Declared                       0           5  {clk_p}                                                                                                
+   rst_clk                8.0000       {0.0000 4.0000}     Generated (ref_clk)          128           0  {u_ddr3_ip/u_ddrphy_top/rst_clk_gpll/u_gpll/gpll_inst/CLKOUT0}                                         
+   ddrphy_sysclk          8.0000       {0.0000 4.0000}     Generated (ref_clk)         8205           1  {u_ddr3_ip/u_ddrphy_top/ddrphy_gpll/u_gpll/gpll_inst/CLKOUT0}                                          
+   phy_dq_clk_0           1.0000       {0.0000 0.5000}     Generated (ref_clk)           35           1  {u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[0].ddrphy_ppll/u_ppll/ppll_inst/CLKOUTPHY}         
+     phy_dq_sysclk_0      8.0000       {2.0000 6.0000}     Generated (phy_dq_clk_0)      35           0  {u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[0].u_ddrphy_ioclkdiv/ddrphy_ioclk_div_inst/CLKOUT} 
+   phy_dq_clk_1           1.0000       {0.0000 0.5000}     Generated (ref_clk)           84           1  {u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[1].ddrphy_ppll/u_ppll/ppll_inst/CLKOUTPHY}         
+     phy_dq_sysclk_1      8.0000       {2.0000 6.0000}     Generated (phy_dq_clk_1)      84           0  {u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_bank[1].u_ddrphy_ioclkdiv/ddrphy_ioclk_div_inst/CLKOUT} 
+   soc_clk_170            5.7143       {0.0000 2.8570}     Generated (ref_clk)        16050           1  {u_soc_pll/u_gpll/gpll_inst/CLKOUT0}                                                                   
+     sd_hs_clk_50         22.8571      {0.0000 11.4280}    Generated (soc_clk_170)        0           1  {sdclk}                                                                                                
+================================================================================================================================================================================================================
+
+ Clock Groups:                                                                                      
+****************************************************************************************************
+ Clock Group                   Group Type                 Clocks                                    
+----------------------------------------------------------------------------------------------------
+ sys_clk                       asynchronous               sys_clk                                   
+ rst_clk                       asynchronous               rst_clk                                   
+ phy_dq_clk_0                  asynchronous               phy_dq_clk_0                              
+ phy_dq_clk_1                  asynchronous               phy_dq_clk_1                              
+ pix_clk                       asynchronous               pix_clk                                   
+ cfg_clk                       asynchronous               cfg_clk                                   
+ clk_25M                       asynchronous               clk_25M                                   
+====================================================================================================
+
+ Performance Summary:                                                                               
+****************************************************************************************************
+                              Requested       Estimated      Requested      Estimated               
+ Clock                        Frequency       Frequency      Period         Period             Slack
+----------------------------------------------------------------------------------------------------
+ pix_clk                    74.2501 MHz    114.6395 MHz        13.4680         8.7230          4.745
+ cfg_clk                     9.9952 MHz    243.1315 MHz       100.0480         4.1130         95.935
+ rst_clk                   125.0000 MHz    212.1791 MHz         8.0000         4.7130          3.287
+ ddrphy_sysclk             125.0000 MHz    135.4096 MHz         8.0000         7.3850          0.615
+ soc_clk_170               175.0000 MHz    166.0219 MHz         5.7143         6.0233         -0.309
+====================================================================================================
+
+Design Summary : Some Constraints Violated.
+
+Setup Summary(Slow Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Launch Clock           Capture Clock              WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      4.745       0.000              0           2756
+ cfg_clk                cfg_clk                     95.935       0.000              0            459
+ rst_clk                rst_clk                      3.287       0.000              0            433
+ ddrphy_sysclk          ddrphy_sysclk                0.615       0.000              0          35506
+ phy_dq_sysclk_1        ddrphy_sysclk                1.844       0.000              0            260
+ phy_dq_sysclk_0        ddrphy_sysclk                3.129       0.000              0              1
+ soc_clk_170            ddrphy_sysclk                2.979       0.000              0            389
+ ddrphy_sysclk          phy_dq_sysclk_0              0.099       0.000              0            196
+ ddrphy_sysclk          phy_dq_sysclk_1              0.176       0.000              0            420
+ soc_clk_170            soc_clk_170                 -0.309      -1.961             24          75808
+ sd_hs_clk_50           soc_clk_170                  5.424       0.000              0              5
+ ddrphy_sysclk          soc_clk_170                  2.829       0.000              0            279
+ soc_clk_170            sd_hs_clk_50                 3.997       0.000              0              1
+====================================================================================================
+
+Hold Summary(Slow Corner):
+****************************************************************************************************
+                                                                          THS Failing      THS Total
+ Launch Clock           Capture Clock              WHS(ns)     THS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      0.273       0.000              0           2756
+ cfg_clk                cfg_clk                      0.179       0.000              0            459
+ rst_clk                rst_clk                      0.273       0.000              0            433
+ ddrphy_sysclk          ddrphy_sysclk                0.022       0.000              0          35506
+ phy_dq_sysclk_1        ddrphy_sysclk                0.570       0.000              0            260
+ phy_dq_sysclk_0        ddrphy_sysclk                1.240       0.000              0              1
+ ddrphy_sysclk          phy_dq_sysclk_0              0.438       0.000              0            196
+ ddrphy_sysclk          phy_dq_sysclk_1              0.451       0.000              0            420
+ soc_clk_170            soc_clk_170                  0.065       0.000              0          75808
+ sd_hs_clk_50           soc_clk_170                  2.777       0.000              0              5
+ soc_clk_170            sd_hs_clk_50                 7.758       0.000              0              1
+====================================================================================================
+
+Recovery Summary(Slow Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Launch Clock           Capture Clock              WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      7.931       0.000              0            210
+ cfg_clk                cfg_clk                     97.890       0.000              0              2
+ rst_clk                rst_clk                      4.325       0.000              0            107
+ ddrphy_sysclk          ddrphy_sysclk                2.322       0.000              0           5882
+ soc_clk_170            soc_clk_170                  0.462       0.000              0           5172
+====================================================================================================
+
+Removal Summary(Slow Corner):
+****************************************************************************************************
+                                                                          THS Failing      THS Total
+ Launch Clock           Capture Clock              WHS(ns)     THS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      0.758       0.000              0            210
+ cfg_clk                cfg_clk                      0.198       0.000              0              2
+ rst_clk                rst_clk                      0.406       0.000              0            107
+ ddrphy_sysclk          ddrphy_sysclk                0.354       0.000              0           5882
+ soc_clk_170            soc_clk_170                  0.268       0.000              0           5172
+====================================================================================================
+
+Skew Summary(Slow Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Startpoint Clock       Endpoint Clock             WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ phy_dq_sysclk_0        phy_dq_clk_0                 0.402       0.000              0             31
+ phy_dq_sysclk_1        phy_dq_clk_1                 0.402       0.000              0             80
+ phy_dq_clk_0           phy_dq_sysclk_0              0.211       0.000              0             31
+ phy_dq_clk_1           phy_dq_sysclk_1              0.211       0.000              0             80
+====================================================================================================
+
+Minimum Pulse Width Summary(Slow Corner):
+****************************************************************************************************
+                                                                         WPWS Failing     WPWS Total
+ Clock                                            WPWS(ns)    TPWS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                                             5.774       0.000              0            609
+ cfg_clk                                            49.064       0.000              0             96
+ rst_clk                                             3.800       0.000              0            108
+ ddrphy_sysclk                                       3.800       0.000              0           7971
+ phy_dq_clk_0                                        0.035       0.000              0             35
+ phy_dq_clk_1                                        0.035       0.000              0             84
+ phy_dq_sysclk_0                                     1.850       0.000              0             35
+ phy_dq_sysclk_1                                     2.400       0.000              0             84
+ soc_clk_170                                         1.897       0.000              0          14931
+====================================================================================================
+
+Setup Summary(Fast Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Launch Clock           Capture Clock              WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      8.208       0.000              0           2756
+ cfg_clk                cfg_clk                     97.621       0.000              0            459
+ rst_clk                rst_clk                      5.179       0.000              0            433
+ ddrphy_sysclk          ddrphy_sysclk                3.710       0.000              0          35506
+ phy_dq_sysclk_1        ddrphy_sysclk                3.801       0.000              0            260
+ phy_dq_sysclk_0        ddrphy_sysclk                4.594       0.000              0              1
+ soc_clk_170            ddrphy_sysclk                3.455       0.000              0            389
+ ddrphy_sysclk          phy_dq_sysclk_0              2.825       0.000              0            196
+ ddrphy_sysclk          phy_dq_sysclk_1              2.951       0.000              0            420
+ soc_clk_170            soc_clk_170                  1.389       0.000              0          75808
+ sd_hs_clk_50           soc_clk_170                  6.727       0.000              0              5
+ ddrphy_sysclk          soc_clk_170                  3.364       0.000              0            279
+ soc_clk_170            sd_hs_clk_50                 4.013       0.000              0              1
+====================================================================================================
+
+Hold Summary(Fast Corner):
+****************************************************************************************************
+                                                                          THS Failing      THS Total
+ Launch Clock           Capture Clock              WHS(ns)     THS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      0.171       0.000              0           2756
+ cfg_clk                cfg_clk                      0.113       0.000              0            459
+ rst_clk                rst_clk                      0.173       0.000              0            433
+ ddrphy_sysclk          ddrphy_sysclk                0.021       0.000              0          35506
+ phy_dq_sysclk_1        ddrphy_sysclk                0.050       0.000              0            260
+ phy_dq_sysclk_0        ddrphy_sysclk                0.328       0.000              0              1
+ ddrphy_sysclk          phy_dq_sysclk_0              0.022       0.000              0            196
+ ddrphy_sysclk          phy_dq_sysclk_1              0.021       0.000              0            420
+ soc_clk_170            soc_clk_170                  0.027       0.000              0          75808
+ sd_hs_clk_50           soc_clk_170                  1.781       0.000              0              5
+ soc_clk_170            sd_hs_clk_50                 8.072       0.000              0              1
+====================================================================================================
+
+Recovery Summary(Fast Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Launch Clock           Capture Clock              WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                     10.065       0.000              0            210
+ cfg_clk                cfg_clk                     98.734       0.000              0              2
+ rst_clk                rst_clk                      5.742       0.000              0            107
+ ddrphy_sysclk          ddrphy_sysclk                4.429       0.000              0           5882
+ soc_clk_170            soc_clk_170                  2.401       0.000              0           5172
+====================================================================================================
+
+Removal Summary(Fast Corner):
+****************************************************************************************************
+                                                                          THS Failing      THS Total
+ Launch Clock           Capture Clock              WHS(ns)     THS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                pix_clk                      0.506       0.000              0            210
+ cfg_clk                cfg_clk                      0.159       0.000              0              2
+ rst_clk                rst_clk                      0.270       0.000              0            107
+ ddrphy_sysclk          ddrphy_sysclk                0.236       0.000              0           5882
+ soc_clk_170            soc_clk_170                  0.215       0.000              0           5172
+====================================================================================================
+
+Skew Summary(Fast Corner):
+****************************************************************************************************
+                                                                          TNS Failing      TNS Total
+ Startpoint Clock       Endpoint Clock             WNS(ns)     TNS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ phy_dq_sysclk_0        phy_dq_clk_0                 0.240       0.000              0             31
+ phy_dq_sysclk_1        phy_dq_clk_1                 0.240       0.000              0             80
+ phy_dq_clk_0           phy_dq_sysclk_0              0.527       0.000              0             31
+ phy_dq_clk_1           phy_dq_sysclk_1              0.527       0.000              0             80
+====================================================================================================
+
+Minimum Pulse Width Summary(Fast Corner):
+****************************************************************************************************
+                                                                         WPWS Failing     WPWS Total
+ Clock                                            WPWS(ns)    TPWS(ns)      Endpoints      Endpoints
+----------------------------------------------------------------------------------------------------
+ pix_clk                                             6.164       0.000              0            609
+ cfg_clk                                            49.454       0.000              0             96
+ rst_clk                                             3.800       0.000              0            108
+ ddrphy_sysclk                                       3.800       0.000              0           7971
+ phy_dq_clk_0                                        0.035       0.000              0             35
+ phy_dq_clk_1                                        0.035       0.000              0             84
+ phy_dq_sysclk_0                                     1.850       0.000              0             35
+ phy_dq_sysclk_1                                     2.400       0.000              0             84
+ soc_clk_170                                         2.202       0.000              0          14931
+====================================================================================================
+
+Slow Corner
+****************************************************************************************************
+====================================================================================================
+

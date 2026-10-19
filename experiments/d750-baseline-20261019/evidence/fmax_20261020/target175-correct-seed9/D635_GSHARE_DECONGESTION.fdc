@@ -1,0 +1,5 @@
+# D635: preserve and localize the same-cycle branch/flush comparator copy.
+define_global_attribute {PAP_REGION} {sd_local(6,46,0,249)[CLMA,CLMS];late_cmp_dup_local(195,245,45,220)[CLMA,CLMS];}
+define_attribute {i:u_cpu_ddr_storage.u_peripherals.u_axi2sd.u_sd_sectors_high} {PAP_REGION} {sd_local}
+define_attribute {late_cmp_dup_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_cmp_1_less_q_gshare} {PAP_REGION} {late_cmp_dup_local}
