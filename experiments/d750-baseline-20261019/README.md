@@ -2,6 +2,8 @@
 
 本轮在 Rubber 完成 Git 同步、源码补齐、发布内容审计、ModelSim 复现及共享 FPGA 实板复测。开发基线始终是 `designs/v0.4.0-d750-d715-cpu170`。没有修改 CPU/L2 RTL、历史 bitstream/evidence、C09、v0.5 或 LCD/触摸屏接口。
 
+下一阶段的证据驱动路线见[突破计划](../../research/d750-breakthrough-plan-20261019.md)；next-line 地址局部性分析见[evidence/nextline/RESULT.json](evidence/nextline/RESULT.json)。
+
 ## Git 与归档边界
 
 | 引用 | 同步后的提交 |
