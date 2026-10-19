@@ -1,0 +1,415 @@
+{
+  "timing": {
+    "seed5-valid": {
+      "report": "A:\\PDS-D750-lab-20261019\\pnr-sweep\\seed5-valid\\prj_tasks\\pnr_1\\report_timing\\colorbar2hdmi_ddr_test.rtr",
+      "report_file_sha256": "8ef454e544ba10ed3307ec20b32acb63f78c25414ca802465ede20e535f8d2a2",
+      "sampled_paths": 2000,
+      "cpu_wns_ns": 0.01,
+      "target_period_reduction_ns": 0.32679738562091565,
+      "sampled_paths_below_180_period_reduction": 215,
+      "families": {
+        "late_adder": 10,
+        "peripheral": 23,
+        "other_cpu_or_soc": 148,
+        "jalr": 4,
+        "boot_sram_return_or_control": 16,
+        "l1d_lookup_or_return": 10,
+        "register_file": 4
+      },
+      "worst_paths": [
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_0_lo_q[1]/opit_0_AQ_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15985.eq_6/gateop_perm/I1",
+          "family": "late_adder",
+          "slack_ns": 0.01,
+          "logic_ns": 2.01,
+          "route_ns": 3.248,
+          "route_percent": 61.773,
+          "clock_skew_ns": -0.058
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[2]/opit_0_inv/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_nibble_q[6]/opit_0_inv/D",
+          "family": "peripheral",
+          "slack_ns": 0.026,
+          "logic_ns": 0.706,
+          "route_ns": 1.631,
+          "route_percent": 69.79,
+          "clock_skew_ns": -0.285
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl3_up_DivPlugin_DIV_RESULT_lane0[14]/opit_0_AQ_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_addchunk_l1_g1_sum1_q[7]/opit_0_AQ_perm/CIN",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.041,
+          "logic_ns": 1.279,
+          "route_ns": 4.056,
+          "route_percent": 76.026,
+          "clock_skew_ns": -0.24
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_late0_SrcPlugin_SRC2_lane0[2]/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_shift_0_partial_q[21]/opit_0_L6Q_perm/I4",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.053,
+          "logic_ns": 1.325,
+          "route_ns": 4.125,
+          "route_percent": 75.688,
+          "clock_skew_ns": -0.089
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[2]/opit_0_inv/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_nibble_q[4]/opit_0_inv/D",
+          "family": "peripheral",
+          "slack_ns": 0.061,
+          "logic_ns": 0.48,
+          "route_ns": 1.82,
+          "route_percent": 79.13,
+          "clock_skew_ns": -0.287
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl3_up_DivPlugin_DIV_RESULT_lane0[14]/opit_0_AQ_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_addchunk_l1_g1_prop_q/opit_0_L6Q_perm/I2",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.063,
+          "logic_ns": 1.01,
+          "route_ns": 4.183,
+          "route_percent": 80.551,
+          "clock_skew_ns": -0.243
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_late0_SrcPlugin_SRC2_lane0[2]/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_shift_0_partial_q[7]/opit_0_L6Q_perm/I3",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.079,
+          "logic_ns": 1.215,
+          "route_ns": 4.255,
+          "route_percent": 77.788,
+          "clock_skew_ns": -0.031
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_early1_SrcPlugin_SRC2_lane1[3]/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_jalrbad_chunks_1[1]/opit_0_AL5Q_perm/I3",
+          "family": "jalr",
+          "slack_ns": 0.089,
+          "logic_ns": 1.451,
+          "route_ns": 3.905,
+          "route_percent": 72.909,
+          "clock_skew_ns": -0.095
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[1]/opit_0_inv_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/maint_wb_data_q[168]/opit_0_inv_L6Q_perm/CE",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.093,
+          "logic_ns": 1.246,
+          "route_ns": 3.891,
+          "route_percent": 75.745,
+          "clock_skew_ns": -0.264
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/dirty0_1_addrreg[1]/opit_0_inv_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_core/maint_wb_data_q[176]/opit_0_inv_L6Q_perm/CE",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.093,
+          "logic_ns": 1.246,
+          "route_ns": 3.891,
+          "route_percent": 75.745,
+          "clock_skew_ns": -0.264
+        }
+      ],
+      "scope": "170 MHz report; frequency comparison is arithmetic only, not 180 MHz STA; family uses endpoint names"
+    },
+    "seed7-map": {
+      "report": "A:\\PDS-D750-lab-20261019\\pnr-sweep\\seed7-map\\prj_tasks\\pnr_1\\report_timing\\colorbar2hdmi_ddr_test.rtr",
+      "report_file_sha256": "6eae1957c60c7c3ced4e55da5d04344bfb2a143cc07e258abea95750507d8bb5",
+      "sampled_paths": 200,
+      "cpu_wns_ns": 0.045,
+      "target_period_reduction_ns": 0.32679738562091565,
+      "sampled_paths_below_180_period_reduction": 100,
+      "families": {
+        "other_cpu_or_soc": 58,
+        "jalr": 4,
+        "boot_sram_return_or_control": 20,
+        "late_adder": 3,
+        "l1d_lookup_or_return": 11,
+        "register_file": 4
+      },
+      "worst_paths": [
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_LANE_SEL_lane0/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15948.eq_6/gateop_perm/I0",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.045,
+          "logic_ns": 1.94,
+          "route_ns": 3.258,
+          "route_percent": 62.678,
+          "clock_skew_ns": -0.079
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_LANE_SEL_lane0/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15948.eq_5/gateop_perm/I4",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.094,
+          "logic_ns": 1.854,
+          "route_ns": 3.409,
+          "route_percent": 64.773,
+          "clock_skew_ns": -0.079
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_LANE_SEL_lane0/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15948.eq_6/gateop_perm/I2",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.103,
+          "logic_ns": 1.925,
+          "route_ns": 3.257,
+          "route_percent": 62.852,
+          "clock_skew_ns": -0.079
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_LANE_SEL_lane0/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_jalrbad_chunks_0[1]/opit_0_AL5Q_perm/I4",
+          "family": "jalr",
+          "slack_ns": 0.104,
+          "logic_ns": 1.944,
+          "route_ns": 3.426,
+          "route_percent": 63.799,
+          "clock_skew_ns": -0.079
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_2_0/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[33]/opit_0_inv_L6Q_perm/I3",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.124,
+          "logic_ns": 2.385,
+          "route_ns": 2.736,
+          "route_percent": 53.427,
+          "clock_skew_ns": -0.335
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_0_hi1_q[15]/opit_0_AQ_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/d2el_addchunk_l1_g0_sum0_q[11]/opit_0_AQ/CIN",
+          "family": "late_adder",
+          "slack_ns": 0.131,
+          "logic_ns": 1.476,
+          "route_ns": 3.95,
+          "route_percent": 72.798,
+          "clock_skew_ns": -0.059
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_BarrelShifterPlugin_LEFT_lane1/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15985.eq_5/gateop_perm/I4",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.139,
+          "logic_ns": 1.625,
+          "route_ns": 3.601,
+          "route_percent": 68.905,
+          "clock_skew_ns": -0.071
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_BarrelShifterPlugin_LEFT_lane1/opit_0_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15985.eq_6/gateop_perm/I2",
+          "family": "other_cpu_or_soc",
+          "slack_ns": 0.144,
+          "logic_ns": 1.711,
+          "route_ns": 3.438,
+          "route_percent": 66.77,
+          "clock_skew_ns": -0.071
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/d_commit_idx_q[0]/opit_0_inv_L6Q_perm/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_boot_sram/mem_i_1_12/gopdrm_36k/DA0[0]",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.15,
+          "logic_ns": 0.794,
+          "route_ns": 4.542,
+          "route_percent": 85.12,
+          "clock_skew_ns": -0.226
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_2_0/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[97]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.155,
+          "logic_ns": 2.385,
+          "route_ns": 2.738,
+          "route_percent": 53.445,
+          "clock_skew_ns": -0.33
+        }
+      ],
+      "scope": "170 MHz report; frequency comparison is arithmetic only, not 180 MHz STA; family uses endpoint names"
+    },
+    "seed9-map": {
+      "report": "A:\\PDS-D750-lab-20261019\\pnr-sweep\\seed9-map\\prj_tasks\\pnr_1\\report_timing\\colorbar2hdmi_ddr_test.rtr",
+      "report_file_sha256": "2e97a8f324e129069045bd718d9320204c04a47ee3e6e91ba4016cfd32a5196d",
+      "sampled_paths": 200,
+      "cpu_wns_ns": 0.138,
+      "target_period_reduction_ns": 0.32679738562091565,
+      "sampled_paths_below_180_period_reduction": 92,
+      "families": {
+        "l1d_lookup_or_return": 9,
+        "boot_sram_return_or_control": 34,
+        "register_file": 11,
+        "other_cpu_or_soc": 35,
+        "jalr": 1,
+        "late_adder": 1,
+        "peripheral": 1
+      },
+      "worst_paths": [
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/LsuL1Plugin_logic_ways_2_mem_bwe_2/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_LsuL1Plugin_logic_EVENT_WRITE_DATA_lane0[26]_ret/opit_0_L6Q_perm/I5",
+          "family": "l1d_lookup_or_return",
+          "slack_ns": 0.138,
+          "logic_ns": 2.2,
+          "route_ns": 3.035,
+          "route_percent": 57.975,
+          "clock_skew_ns": -0.236
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[255]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.144,
+          "logic_ns": 1.991,
+          "route_ns": 3.162,
+          "route_percent": 61.362,
+          "clock_skew_ns": -0.316
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[159]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.147,
+          "logic_ns": 1.991,
+          "route_ns": 3.161,
+          "route_percent": 61.355,
+          "clock_skew_ns": -0.316
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[95]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.154,
+          "logic_ns": 1.991,
+          "route_ns": 3.142,
+          "route_percent": 61.212,
+          "clock_skew_ns": -0.321
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[31]/opit_0_inv_L6Q_perm/I0",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.157,
+          "logic_ns": 1.991,
+          "route_ns": 3.003,
+          "route_percent": 60.132,
+          "clock_skew_ns": -0.319
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_12/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/g_cpu_sync.g_drain.u_d_port/g_r_registered.payload_q[31]/opit_0_inv_L6Q_perm/I2",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.16,
+          "logic_ns": 2.124,
+          "route_ns": 2.896,
+          "route_percent": 57.689,
+          "clock_skew_ns": -0.319
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[223]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.162,
+          "logic_ns": 1.991,
+          "route_ns": 3.142,
+          "route_percent": 61.212,
+          "clock_skew_ns": -0.313
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_cpu/core/integer_RegFilePlugin_logic_regfile_fpga/ramSyncMwMux_1/location/ram_25[0]_ret_4/opit_0/CLK",
+          "endpoint": "u_cpu_ddr_storage/u_cpu/core/N15976.eq_0/gateop_perm/I4",
+          "family": "register_file",
+          "slack_ns": 0.163,
+          "logic_ns": 1.134,
+          "route_ns": 4.077,
+          "route_percent": 78.238,
+          "clock_skew_ns": -0.061
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[63]/opit_0_inv_L6Q_perm/I5",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.168,
+          "logic_ns": 1.991,
+          "route_ns": 3.135,
+          "route_percent": 61.159,
+          "clock_skew_ns": -0.319
+        },
+        {
+          "startpoint": "u_cpu_ddr_storage/u_boot_sram/mem_d_1_15/gopdrm_36k/CLKB[0]",
+          "endpoint": "u_cpu_ddr_storage/u_l2_unified/u_l2_bridge/rdata_q[191]/opit_0_inv_L6Q_perm/I2",
+          "family": "boot_sram_return_or_control",
+          "slack_ns": 0.186,
+          "logic_ns": 1.991,
+          "route_ns": 3.003,
+          "route_percent": 60.132,
+          "clock_skew_ns": -0.319
+        }
+      ],
+      "scope": "170 MHz report; frequency comparison is arithmetic only, not 180 MHz STA; family uses endpoint names"
+    }
+  },
+  "nextline": {
+    "performance": {
+      "trace": "experiments\\d750-baseline-20261019\\evidence\\axi_fill\\performance_beat2\\fill_trace.csv",
+      "trace_sha256": "981368493c1c30e737531db7764f4ecc1b5dc2f06b3443ca4bfe8f87808c617d",
+      "misses": 366,
+      "unique_lines": 366,
+      "address_candidate_edges": 330,
+      "instruction_pair_edges": 317,
+      "median_lead_after_response_cycles": 13.0,
+      "assumed_full_transaction_fit": {
+        "19": {
+          "target_time_only": 140,
+          "before_next_any_demand": 117
+        },
+        "26": {
+          "target_time_only": 69,
+          "before_next_any_demand": 45
+        }
+      },
+      "caveats": [
+        "Baseline timestamps are held fixed; earlier completions change demand timing.",
+        "Candidate edges are not achievable coverage: a successful prefetch removes a miss trigger.",
+        "No arbitration, occupancy, pollution, CPU backpressure or RTL prefetch was simulated.",
+        "19/26 cycles are assumed full transactions, not measured prefetch service times."
+      ]
+    },
+    "validation": {
+      "trace": "experiments\\d750-baseline-20261019\\evidence\\axi_fill\\validation_beat2\\fill_trace.csv",
+      "trace_sha256": "a64fc5a9b94148b603cb3650afab5f6aa57184e0246bad89ff22ea93d69ad164",
+      "misses": 366,
+      "unique_lines": 366,
+      "address_candidate_edges": 331,
+      "instruction_pair_edges": 317,
+      "median_lead_after_response_cycles": 13,
+      "assumed_full_transaction_fit": {
+        "19": {
+          "target_time_only": 143,
+          "before_next_any_demand": 112
+        },
+        "26": {
+          "target_time_only": 77,
+          "before_next_any_demand": 41
+        }
+      },
+      "caveats": [
+        "Baseline timestamps are held fixed; earlier completions change demand timing.",
+        "Candidate edges are not achievable coverage: a successful prefetch removes a miss trigger.",
+        "No arbitration, occupancy, pollution, CPU backpressure or RTL prefetch was simulated.",
+        "19/26 cycles are assumed full transactions, not measured prefetch service times."
+      ]
+    }
+  }
+}

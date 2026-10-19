@@ -6,7 +6,7 @@
 
 下一阶段应把 **Fmax 物理收敛作为主线**，把 **L2 fill/AXI 端到端测量作为低风险并行线**。暂时不扩大 L2、不增加 way、不引入 MSHR，也不改 CPU 流水线。原因是：
 
-- P&R seed7 在相同综合和约束下把 CPU setup 从 +10 ps 提到 +45 ps，已经证明布局随机性和拥塞优化有可观收益；但 180 MHz 仍需要追回约 281 ps，单个 seed 的 +35 ps 远远不够。
+- 本次新增 seed9 完整 P&R/多角 STA：CPU setup **+138 ps**，全局 setup **+49 ps**（DDR），全局 hold **+20 ps**；全部已约束检查通过。相比 seed5 的 CPU +10 ps 改善 128 ps，比 seed7 的 +45 ps 改善 93 ps。尚无新 bitstream 或高频板测。
 - 当前 CoreMark 计时窗口的 366 次 L2 miss 对应 366 条不同 cache line，346 次是取指 miss，占 94.54%；没有重复 miss，不能把低命中率直接解释成容量或冲突不足。
 - 行为 RAM 从 2 cycles/beat 改为 1 cycle/beat，只让总周期下降 0.101%～0.107%。冻结版生产 `axi32_dma_axis_adapter` 的 `ST_WAIT`/`ST_OUT` 交替又证明了两拍一个 32-bit beat 的结构性吞吐上限，因此值得验证 fill path，但收益要先以真实 FIFO 供数和 CPU 暴露等待为准。
 
@@ -14,25 +14,34 @@
 
 ### 量化目标
 
-170 MHz 周期是 5.882 ns。seed7 的最差 CPU setup 为 +0.045 ns，对应路径能力约 171.3 MHz，只能作为 170 MHz 约束下的 P&R 结果，不能作为 180 MHz 签核。180 MHz 周期为 5.556 ns；按 seed7 路径估算仍需约 0.281 ns，按 seed5 基线估算约需 0.317 ns。只有在 170 MHz 约束下稳定获得约 +0.33 ns 的余量后，才有理由直接用 180 MHz 约束重跑。
+170 MHz 周期约 5.882 ns，180 MHz 周期约 5.556 ns，差 0.3268 ns。seed9 的 +0.138 ns 对应剩余算术缺口 **0.1888 ns**；`1000/(1000/170−0.138)≈174.08 MHz` 只是相同路径/skew 假设下的估计，不是 174 MHz 或 180 MHz 签核。不能把全局 DDR 的 +49 ps 代入 CPU Fmax。
 
-seed7 最差路径的 route 延迟约占 62.7%，seed5 最差路径约占 61.8%。路径起点和终点会随布局迁移：seed5 主要落在 late adder/写回旁路/JALR 目标计算，seed7 则落在 execute control 到控制节点。这说明当前瓶颈是关键控制网、旁路扇出和物理距离的组合，而不是一条固定 LUT 链。
+**现在就值得做 175/180 MHz 目标约束的诊断性 P&R**，不必先等 170 MHz 下出现 +330 ps。工具会按目标周期改变布局和优化决策；先对已布线网表重新 STA 可以定位缺口，之后以真实 PLL 参数和目标约束完整重跑才能验证实现。只改时序报告里的频率数字不能产生 180 MHz 时钟。CDC、UART/计时器频率参数和 CoreMark 时间换算也必须随频率核对。
+
+seed7 最差路径的 route 延迟约占 62.7%，seed5 约 61.8%。seed9 的最差路径迁移到 L1D RAM → way hit 选择 → cache data mux → 返回寄存器：4 级逻辑、logic 2.200 ns、route 3.035 ns、clock skew −0.236 ns。其 RAM 输出首段 net 延迟 1.398 ns、fanout 仅 2，不能把长线都归因于高扇出或拥塞。
+
+紧随其后是 Boot SRAM → SoC 数据路由 → L2 bridge，余量 +144 ps；其中第一段 net 延迟 2.208 ns、fanout 仅 1、skew −0.316 ns。seed9 前十条路径中七条属于 Boot SRAM 返回到 L2，另有一条 Boot SRAM 返回到同步端口。应优先研究 RAM 列位置、返回 mux/寄存器距离和时钟 skew，并与原旁路/JALR 路径一起比较。实际 CPU 是 `source/d2el/VexiiRiscv.v`；工程中保留的 biRISC-V 源码不能当作当前活动核分析。
+
+本次从原始报告解析了 seed5/7/9 的 2000/200/200 条同域 slow setup 路径。seed9 样本中 92 条 slack 小于 0.3268 ns，其中端点名称分类为 Boot SRAM 34、L1D 9、寄存器堆 11、其余 38。**这是报告样本，不能当成全设计 180 MHz 失败端点数；不同报告截断数量也不能直接横向比较。** 布线占比支持优先物理分析，但不足以证明拥塞是唯一根因。
 
 ### 实验顺序
 
-1. 在 `plc_decongestion=1` 和 16 线程下完成 seed9、seed11、seed13 的独立 place/route/route_optimize；每个目录保存输入哈希、PDS 版本、12 组 setup/hold summary、前 10 条 CPU path、logic/route delay、资源和拥塞信息。
+1. seed9 已完成并归档。后续预算限定为少量 seed11/13 和目标周期对照；相同 map、`plc_decongestion=1`、16 线程，避免无界 seed 搜索。每次保存工具/输入哈希、多角时序、路径和资源。当前仅三个 decongestion=1 的 seed，尚不足以宣称收益稳定。
 2. 将每个候选的前 100 条 `soc_clk_170 -> soc_clk_170` 路径按起点、终点和模块族聚类，区分 late-ALU/JALR、移位、除法旁路、SD 和 DDR 跨时钟路径。不能只看一条 WNS 路径。
-3. 对最好的两个 seed 扫描有限的 place strategy、`place_worst_slack`、高扇出复制和 LUT/逻辑优化选项；一次只改变一个变量，避免把 seed、策略和约束改动混在一起。
-4. 对稳定候选用 180 MHz 目标约束重新做完整多角 setup/hold、CDC 和 bitstream 生成。即使 180 MHz 约束失败，也要记录新的 WNS/TNS，作为局部 RTL retiming 的输入。
+3. 核查 PDS 2025.2 实际支持的 place strategy、`place_worst_slack`、复制和 LUT 优化选项后再试，一次只改变一个变量；合成/映射选项改变时必须重新综合映射，不能继续复用旧 map。对低扇出长线优先考虑软布局局部性，强行聚簇可能恶化拥塞。
+4. 先做 175/180 MHz 诊断，记录 WNS/TNS 和失败路径族，再决定物理改动或局部 retiming。不能放松 uncertainty、增加 false/multicycle exception 来制造通过；原有 CDC 例外也需核对适用端点。当前 All Constraints Met 仅覆盖既有约束，不能代替 CDC 功能证明。
 
 ### 可能的 RTL 方向（仅在 P&R 证据之后）
 
-若物理优化的稳定上限仍低于约 174～175 MHz，再比较两个局部方案：
+若有限物理对照仍不能收敛目标周期，再比较局部方案，按新关键路径而非固定频率阈值选择：
 
 - 在 late-ALU 到 JALR/写回旁路之间拆分一个局部寄存器，评估分支目标延迟、旁路选择和 CoreMark CRC 的影响；
-- 将 JALR 目标的 PC+immediate 计算提前到已有解码/早期执行边界，减少写回旁路参与目标计算的扇出。
+- 优先研究 Boot SRAM 返回路径的局部 register slice，以及 L1D 命中选择/数据返回的分段。必须量化新增返回周期对 CPI 的代价。
+- JALR 目标为 `(rs1 + sign_extend(imm12)) & ~1`，并非 PC+immediate；当前 RTL 已有早期目标寄存器。只能评估 RS1 旁路选择和加法边界，必须保留数据相关、flush 和异常语义。
 
-两者都可能增加分支气泡或改变异常/旁路语义，必须先做小范围 RTL 仿真，再做完整 P&R。禁止直接重构整条流水线。
+这些候选可能增加返回延迟、分支气泡或改变异常/旁路语义，必须先做小范围 RTL 仿真，再做完整 P&R。禁止直接重构整条流水线。
+
+最终目标是 `吞吐 ∝ f / CPI`。若 170→180 MHz，周期增长必须低于 5.882% 才有净收益；若 CPI 上升 3%，理想净收益约 `180/170/1.03−1=2.80%`。DDR 频率不变时 CPU 周期数也会变化，因此不能只比较 MHz 或假定 CoreMark/MHz 固定。新增 retire/分支误预测/load-use/issue 空泡统计应绑定当前 Vexii 活动核，重叠 stall 不能直接相加。
 
 ## P1：L2 miss 填充与 AXI 传输
 
@@ -42,9 +51,9 @@ seed7 最差路径的 route 延迟约占 62.7%，seed5 最差路径约占 61.8%�
 
 `CPU/L1 请求周期、原始 byte offset、L2 line 地址、I/D owner、L2 miss、line AR 握手、R 首拍/末拍、L2 response、CPU 真正恢复周期、AXI RVALID/RREADY、R2 FIFO O_R2_tvalid/I_R2_tready、R2_rdusedw`。
 
-这组数据可以把 26-cycle miss 分成：L2 接受到 AR、AR 到 DDR 首拍、FIFO/适配器供数、最后一拍到完整 line response，以及真正暴露给 CPU 的等待。当前 26→19 的行为模型只证明了 beat spacing 的敏感性，尚未证明真实 DDR FIFO 每拍都能供数。
+已测 26-cycle miss 分解是行为模型的 `5 + 4 + 14 + 3`，没有真实 DDR PHY/FIFO。生产端到端监视还需记录 DMA 命令接受、仲裁、256-bit DDR 返回、FIFO 写入/读出和 CDC，两端各自时钟及统一仿真时间；不能把 DDR cycles 当成 CPU cycles。26→19 只证明 beat spacing 敏感性。应先用真实 DMA/FIFO RTL 接行为 DDR AXI 从机测控制链，之后才校准物理 DDR；不要为等待 PHY 全仿真而停掉前者。
 
-### 首选候选：两项 elastic fill 优化
+### 首选候选：两条目 elastic buffer
 
 冻结版 `axi32_dma_axis_adapter` 只有一个 `data_q`，接收 DMA word 后进入 `ST_OUT`，CPU 接收后才返回 `ST_WAIT`。因此理想连续输入也只能两拍输出一个 32-bit beat。应先在 testbench 中建立 2-entry skid/FIFO 模型：
 
@@ -53,11 +62,15 @@ seed7 最差路径的 route 延迟约占 62.7%，seed5 最差路径约占 61.8%�
 - 统计 FIFO occupancy、DMA 供数间隔和 CPU 侧实际输出间隔；
 - 对 1-cycle、2-cycle、随机气泡和受控 `RREADY` 背压分别回归 CRC。
 
-如果 R2 FIFO 已经稳定每拍供数，2-entry 模型可把 8 beat 的传输段从约 14 个周期压到约 7 个周期；在当前 CoreMark 上理论收益仍只有约 0.1%，但流式、大数据集和取指连续段可能更明显。如果 R2 本身只能两拍供数，增加 adapter 缓冲不会产生收益。
+如果 R2 FIFO 稳定每拍供数，模型目标是把首末 beat 间隔从 14 压到 7 cycles；当前行为 CoreMark 收益约 0.1%。若供数稳定且恰好两拍一次，连续吞吐上限不会改善；若气泡有突发性，缓冲仍可能减少对齐等待，需测量而非一概否定。状态机重构还要覆盖 TLAST 提前/滞后、无效请求、drain、reset 中断和错误响应；不能仅用一个正常 burst 的 CRC 验证。
 
 ### 第二候选：取指侧 next-line prefetch
 
-现有 trace 显示后续出现 `line+32` 的比例约 90%，紧邻下一条 miss 约 79%～81%。这只是地址局部性上限，不是预取收益。若真实工作集确认取指流仍然成立，应只在 I-side 先做一个有限深度的 prefetch buffer，并记录 `issued/used/late/pollution/cancelled`。当前 L2 单 outstanding，直接用同一请求通道做预取会延迟 demand miss；因此必须先有第二个 buffer 或明确的请求优先级。
+现有 trace 的 330/331 个 next-line 关联中，I→I 各 317 个；关联比例约 90%，但不是可实现 coverage。若只在 demand miss 上触发预取，成功的 A→B 会消除 B miss，原 trace 上 B→C 的触发也会消失；简单把关联数相加会高估收益。
+
+新增时间诊断：从源 miss response 到目标 line 请求，中位提前量只有 **13 cycles**。假定预取在源 response 后发起、固定原 trace 时间戳、耗时 26 cycles，能在目标请求前结束的仅 69/77 个；要求在**下一次任意 demand** 前结束则仅 45/41 个。假定耗时 19 cycles 时后者为 117/112 个。这里未模拟仲裁、有限 buffer、pollution 和 CPU 提前发请求，不能当作预测成功率。
+
+因此先做 fill path，再用周期模型比较 idle-only next-line、prefetch-hit 继续触发及可丢弃的独立 stream buffer。单 outstanding 可以在空闲时串行预取，但已经发出的 burst 仍可能阻塞后来 demand；并非只加第二个 buffer 就能并行。按需求 miss 降幅、prefetch accuracy、late、额外字节数和总周期评价，不能仅看混合 hit rate。
 
 ### 第三候选：early restart / critical-word-first
 
@@ -65,31 +78,44 @@ seed7 最差路径的 route 延迟约占 62.7%，seed5 最差路径约占 61.8%�
 
 ## P2：只有证据充分才增加并行度
 
-MSHR、request queue、way/容量扩展和 victim cache 都会增加 BRAM、控制状态、AXI ID 重排和布线压力。只有在更长 workload 的 trace 同时证明以下条件，才进入候选：
+容量/way 与 MSHR 解决不同问题，不应共用一组必要条件：容量/way 需要复用距离及 set conflict 证据；MSHR 需要独立请求并行潜力，即使全是 compulsory miss 也可能受益。当前单 outstanding 会抑制实际 MLP，必须观察上游积压或做放宽限制的模型，不能要求在现有 L2 先测出多个在途事务。进入结构研究前应获得：
 
-1. 重复 miss 或 set conflict 明显增加；
-2. 存在两个以上可独立重叠的未完成 miss；
-3. CPU exposed wait 超过约 1%，而且不是单纯计时窗口边界；
+1. 容量候选：完整参考流、复用距离和 set conflict；仅 miss trace 不足以重建替换行为；
+2. MSHR 候选：上游存在独立 miss 潜力，且 L1/桥/DMA 的串行约束有端到端解法；
+3. 对齐统计窗口后的 CPU 暴露等待和反事实延迟对照，不将 pending 时间直接等同为可节省时间；
 4. 行为模型收益在 CoreMark 长迭代和至少一个数据密集 workload 上稳定。
 
 否则保持当前单 outstanding L2，优先减少 fill latency 和控制路径风险。
 
 ## 必须补充的 workload
 
-CoreMark 小集合主要测到首次取指触达，不能单独决定 cache 结构。建议固定工具链和固件哈希，依次加入 CoreMark 长迭代、Dhrystone、Embench 中的整数/分支项目、连续 memcpy/stream、随机 pointer-chase 和大于 L1 的数组扫描。每个 workload 同时记录 cold/warm、I/D miss、reuse distance、set occupancy、dirty eviction、AXI 背压、MLP 和 CPU exposed wait。
+先增加测量能力再谈 L2 结构：固定 CoreMark 原标准参数做长迭代/分阶段冷暖观察；新增独立 memcpy/stream、随机 pointer-chase、多条独立访问链，以及从小于 L1 到超过 64 KiB L2 的工作集扫描。pointer-chase 测串行延迟，独立链测 MLP，stream 测持续带宽，三者不可混用。再按覆盖空缺选少量 Embench 项目；不为扩充列表运行与现有小热工作集重复的 benchmark。所有非标准改参只列为微基准，不冒充标准 CoreMark 提分。
 
-外部资料只用于方法：Kroft/Chen-Baer 用来定义 non-blocking cache 和 MLP，Jouppi 用来定义 victim/prefetch buffer，AMBA AXI 规范用于 VALID/READY、RLAST、ID 和背压检查，MiCache 和 DAC placement 论文用于 FPGA 资源/布局权衡。`research/d750-cache-fmax-literature-20261019.md` 中的 gem5、Ramulator、DRAMsim3、ChampSim、verilog-axi 和 VTR 仅作为可复现实验参考，不能把它们的 benchmark 数值移植成 D750 结果。
+L2 hit rate 是过滤掉 L1 命中后的局部比例；需同时给 L1 miss、L2 demand miss/千条退休指令和每次 miss 暴露周期。预热可能让绝对 miss 大降，却不保证局部 L2 hit rate 变高。当前 366×21 cycles 约占短仿真 0.396%，只是在固定请求、延迟可加假设下的服务时间预算，不能当物理 DDR 或所有优化的严格性能上限。
+
+资料清单和固定代码版本见[文献复核](d750-l2-fmax-literature.md)，本轮沿用已核实来源，不声称新增论文已全文阅读或外部 artifact 已运行。优先把阅读变成实验：
+
+| 来源 | 本项目可复现问题 |
+|---|---|
+| [DAC 2019 placement](https://doi.org/10.1145/3316781.3317743) | 固定网表下比较路径局部性/拥塞/时钟 skew；使用 PDS 做器件验证，VTR 仅作方法研究 |
+| [AXI 规范](https://developer.arm.com/documentation/ihi0022/latest)、[verilog-axi 固定版本](https://github.com/alexforencich/verilog-axi/tree/516bd5dadc3365b7f9e225d2af8fe0b8d804fe53) | 两条目缓冲同拍进出、背压稳定及边界错误回归；不必迁移整个 SoC |
+| [Jouppi ISCA 1990](https://doi.org/10.1145/325096.325162) | 分开评估 stream buffer 与 victim cache；先解决及时性和触发链改变 |
+| [Chen/Baer ASPLOS 1992](https://doi.org/10.1145/143365.143486)、[MiCache FPGA 2024](https://doi.org/10.1145/3626202.3637571) | 在独立访问链 workload 上研究非阻塞 cache 的潜力及 FPGA 面积/时序代价；MiCache 对应代码尚未核实 |
+
+只有得到真实 DDR 请求时序后才优先引入 Ramulator；当前无需先迁移 gem5/ChampSim 全平台。开源代码是协议/实验方法参考，不提供 D750 性能保证。
 
 ## 决策门槛
 
 | 观察结果 | 下一步 |
 |---|---|
-| seed sweep 的中位 CPU WNS ≥ +30 ps，最佳 ≥ +100 ps | 固化物理策略，继续少量 seed；暂不改 RTL |
-| 170 MHz WNS 稳定 ≥ +330 ps | 用 180 MHz 约束做完整 P&R/STA |
+| seed9 CPU +138 ps，但目标仍有约 189 ps 算术缺口 | 进入目标周期诊断和 L1D/Boot SRAM 返回路径分析；少量 seed 用于确认可重复性 |
+| 175/180 MHz 目标重跑完成 | 按全角 setup/hold、约束覆盖、CPI 和正确性联合选择；不按 170 MHz WNS 外推签核 |
 | R2 FIFO 大多数周期 `VALID && READY`，adapter 是唯一瓶颈 | 做 2-entry elastic buffer 行为模型，再决定 RTL |
-| R2 FIFO 本身有气泡 | 先优化 DDR/DMA 供数或 burst 调度，adapter 改动延后 |
+| R2 FIFO 本身有气泡 | 区分固定供数上限与突发气泡，比较缓冲/供数改动的增量收益 |
 | miss 仍几乎全是 unique line，exposed wait < 0.5% | 暂缓容量/way/MSHR/prefetch |
 | 重复 line、连续流和 exposed wait 明显增加 | 先做 I-side prefetch 或有限 MSHR 行为模型 |
-| 任一候选破坏 CRC、AXI 协议、P&R WNS 或板级恢复 | 立即回退，不进入实板 |
+| CRC/协议不正确或目标时序不满足 | 不进入候选板测；保留失败证据。WNS 较旧值降低但仍通过不必自动否决，应比较净性能 |
 
-因此当前最有价值的突破不是追逐一个漂亮的 L2 hit-rate 数字，而是先把 Fmax 的物理瓶颈和 L2 的真实暴露等待测量清楚。这样每一项 RTL 改动都能在性能收益、时序代价和验证成本之间做出可审计的取舍。
+本次新增成果是 seed9 的 170 MHz P&R/STA、路径分组及预取时间诊断。完整 DMA/FIFO 端到端仿真、elastic buffer RTL、175/180 MHz 重约束以及新 bitstream 板测均尚未执行。
+
+证据：[seed9](../experiments/d750-baseline-20261019/evidence/pnr_sweep/seed9-map/RESULT.json)、[诊断 JSON](../experiments/d750-baseline-20261019/evidence/breakthrough/RESULT.json)。复现：`D:\Anaconda\python.exe experiments/d750-baseline-20261019/tools/analyze_breakthrough.py --pnr-root A:/PDS-D750-lab-20261019/pnr-sweep --trace-root experiments/d750-baseline-20261019/evidence/axi_fill --output A:/PDS-D750-lab-20261019/breakthrough-recheck.json`。SHA256 清单覆盖归档时原始字节，文本经 Git EOL 转换后应按原始换行核对。

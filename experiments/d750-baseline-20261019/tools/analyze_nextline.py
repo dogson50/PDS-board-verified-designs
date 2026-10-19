@@ -1,7 +1,10 @@
-"""Measure next-line demand locality from the production-path fill trace.
+"""Measure next-line demand locality from the behavioral-memory fill trace.
 
 This is trace analysis only. It does not claim a prefetch was issued or that
 the current one-outstanding L2 can hide the extra request.
+Legacy RESULT field 'future_next_line_coverage' is an address-candidate ratio,
+not achieved prefetch coverage. Histogram bin 8 means distance >= 8 misses.
+See analyze_breakthrough.py for a separate timestamp-based diagnostic.
 """
 from pathlib import Path
 from collections import Counter

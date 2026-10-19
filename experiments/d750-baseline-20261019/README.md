@@ -4,6 +4,8 @@
 
 下一阶段的证据驱动路线见[突破计划](../../research/d750-breakthrough-plan-20261019.md)；next-line 地址局部性分析见[evidence/nextline/RESULT.json](evidence/nextline/RESULT.json)。
 
+最新补充：seed9 已完成 170 MHz P&R/多角 STA，CPU setup **+138 ps**、全局 DDR setup **+49 ps**、全局 hold **+20 ps**，尚无新 bitstream/高频板测。关键路径迁移到 L1D 返回，Boot SRAM→L2 返回紧随其后。L2 hit rate 仍为 22.4576%/18.3036%；next-line 时间诊断显示源 response 到目标请求的中位间隔仅 13 cycles，约 90% 地址关联不能等同为预取覆盖率。见[新增诊断](evidence/breakthrough/RESULT.json)及[seed9 证据](evidence/pnr_sweep/seed9-map/RESULT.json)。下文冻结报告数据保留作历史基线。
+
 ## Git 与归档边界
 
 | 引用 | 同步后的提交 |
