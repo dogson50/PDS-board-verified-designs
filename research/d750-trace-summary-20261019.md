@@ -20,7 +20,7 @@
 
 ## 对下一轮 trace 的补充
 
-已将脚本修正为从 `l2_axi_unified.line_owner_q` 记录 I/D owner，并固定 AXI line 的 `ARLEN=7`。下一轮只需在有需要时重跑，不改变当前结论。后续还要增加：
+旧脚本存在字段定义缺陷：`first_r,last_r` 实际不是握手时间；AXI 事件要求 miss 与 AR 同拍，可能漏掉全部 burst；旧产物的 I/D owner 也不能使用。上述地址和 hit/miss 总数须由新的握手 trace 交叉核验。新的 `tools/run_axi_fill.py` 独立记录实际 AR、首/末 R、I/D owner 和计时前/计时中/计时后阶段，原始旧结果保留供审计。后续还要增加：
 
 - 每个 miss 的 critical-word offset、首个返回 beat 和最后一个返回 beat；
 - line fill 是否被 CPU 请求完整暴露，以及 I/D outstanding 的重叠区间；

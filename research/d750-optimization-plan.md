@@ -23,9 +23,9 @@
 只有 P0 trace 显示 miss 等待确实暴露给 CPU，才按以下顺序做行为模型对照：
 
 1. **基线**：整线 8 beat、单 outstanding、等待完整 line 后响应。
-2. **关键字优先/early restart**：只在能保证 requested word 正确、错误和背压语义的前提下，让 CPU 先恢复；其余 beat 继续填充。需要改 line-level response protocol，不能只改 `RREADY`。
-3. **有限并行度**：评估 2 个 MSHR 或 request queue，测量 BRAM、LUT、route delay 和 AXI ID/响应重排成本；不能直接假设两个 outstanding 能提升 CoreMark。
-4. **AXI 传输效率**：核对生产路径的 32-bit CPU burst 到 DDR 256-bit 单 beat 的打包、读返回拆分、DMA/互联背压和 row-hit；任何 burst 长度或 ID 改动都要跑 AXI 协议检查。
+2. **AXI 传输效率**：先对照行为 RAM 的 2-cycle/beat 与连续 1-cycle/beat，量化首拍、传输、提交各段开销；随后核对生产路径的 32-bit burst 与 DDR 256-bit 接口之间的打包、拆分和背压。行为 RAM 的气泡不等于真实 DDR 的气泡。
+3. **early restart / critical-word-first**：前者保持顺序传输，关键字到达即恢复；后者改变传输起点或顺序，优先返回关键字，不能混称。两者都需要端到端处理 L2 整线接口、64/32-bit 适配和 L1 的响应语义，不能只改 `RREADY`。L2 收到的对齐 line 地址不代表 CPU 原始关键字 offset。
+4. **有限并行度**：有实际未隐藏等待和并发请求证据后，再评估 2 个 MSHR 或 request queue，测量 BRAM、LUT、route delay 和 AXI ID/响应重排成本。
 
 L2 候选只有在以下条件同时满足时进入 RTL：CoreMark 周期改善达到 1% 以上或在长 workload 上有稳定收益；CRC、L1/L2 计数和 AXI 协议全部通过；PDS 时序没有让 CPU WNS 恶化超过 20 ps；资源和功耗在板卡预算内。
 
@@ -35,7 +35,7 @@ L2 候选只有在以下条件同时满足时进入 RTL：CoreMark 周期改善�
 
 ## 为什么 Fmax 排在 L2 结构改动前
 
-- 170→180 MHz 的理论吞吐增益约为 5.882%；按 5.351274493 CoreMark/MHz 线性估算，分数约从 5.3513 到 5.6664。
+- 170→180 MHz 的理论总吞吐增益约为 5.882%；在每周期效率不变的假设下，总 CoreMark 约从 909.72 到 963.23，归一化 CoreMark/MHz 仍为 5.351274493。频率增加不能直接改善 CoreMark/MHz，实际 DDR/CPU 频率比例和流水线代价仍需复测。
 - 当前窗口即使把 366 次 miss 的 21-cycle hit/miss 差全部消除，理论上限也只有 `366×21 / 1,943,432 ≈ 0.396%`，而且已有 DDR 敏感性实验证明其中相当部分与 CPU 工作重叠。
 - L2 busy 约占统计窗口 0.517%，I/D pending 也必须和 CPU 真正 exposed stall 区分；因此低命中率本身不是扩大 L2 的充分理由。
 
