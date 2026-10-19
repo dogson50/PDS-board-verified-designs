@@ -1,0 +1,49 @@
+# vsim -batch -modelsimini A:\modletech64_2020.4\modelsim.ini -wlf nul work.tb_d2el "+DDR_MODE" -do "run -all; quit -f" 
+# Start time: 11:42:23 on Oct 19,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_d2el(fast)
+# 
+# run -all
+# D2EL_CONFIG period_ns=5 memory=real_L2_and_AXI32_SRAM_model native_L1=1 NPU=0
+# UART:CM_BEGIN iterations=0000000a mode=performance nominal_cpu_hz=0a21fe80
+# SIM_PROGRESS cycles=1000000
+# SIM_PROGRESS cycles=2000000
+# CACHE_STATS l1i_access=1470008 l1i_miss=471 l1d_load_access=517203 l1d_load_miss=8 l2_hits=106 l2_misses=366 ddr_reads=366 ddr_writes=0
+# L2_PROBE active=1943628 busy=10046 hit_n=106 hit_sum=530 hit_min=5 hit_max=5 miss_n=366 miss_sum=9516 miss_min=26 miss_max=26 unique_miss_lines=366 repeat_misses=0 i_pending_cycles=15026 d_pending_cycles=740
+# UART:2K performance run parameters for coremark.
+# UART:CoreMark Size    : 666
+# UART:Total ticks      : 1943432
+# UART:Total time (secs): 0.011432
+# UART:Iterations/Sec   : 874.741180
+# UART:ERROR! Must execute for at least 10 secs for a valid result!
+# UART:Iterations       : 10
+# UART:Compiler version : GCC 15.2.0
+# UART:Compiler flags   : -O3 -finline-functions -finline-limit=1000 -funroll-loops -funroll-all-loops -march=rv32im_zicsr_zifencei -mabi=ilp32; complete argv in BUILD.json
+# UART:Memory location  : DDR private code/data; CPU/bus 170MHz; DDR UI 125MHz
+# UART:seedcrc          : 0xe9f5
+# UART:[0]crclist       : 0xe714
+# UART:[0]crcmatrix     : 0x1fd7
+# UART:[0]crcstate      : 0x8e3a
+# UART:[0]crcfinal      : 0xfcaf
+# UART:Errors detected
+# UART:CM_COUNTERS cycles=00000000001da788 retired_bracket=000000000025df32 cycle_begin=00000000000155c1 cycle_end=00000000001efd49 retired_begin=0000000000003408 retired_end=000000000026133a
+# UART:CM_DONE
+# D2EL_COMPLETE source_cycles=2086766
+# ** Note: $finish    : A:/PDS-D750-lab-20261019/l2_analysis/performance_delay2/tb_d2el.sv(247)
+#    Time: 10433982500 ps  Iteration: 1  Instance: /tb_d2el/ram_d
+# End time: 11:45:33 on Oct 19,2026, Elapsed time: 0:03:10
+# Errors: 0, Warnings: 0
