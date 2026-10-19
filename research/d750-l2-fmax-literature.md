@@ -14,7 +14,7 @@
 | Sahuquillo et al., *Impact of reducing miss write latencies in multiprocessors with two level cache* | EUROMICRO，IEEE DOI [10.1109/EURMIC.1998.711822](https://doi.org/10.1109/EURMIC.1998.711822) | 对比 early restart、critical-word-first 等降低 miss 暴露延迟的方法；D750 目前必须等待 8 beat 完整返回，属于可验证方向。 | 先在行为模型中记录 critical word offset，再做 early-restart 对照，保持 CRC 不变。 |
 | Xu et al., *MiCache: An MSHR-inclusive Non-blocking Cache Design for FPGAs* | FPGA'24，ACM DOI [10.1145/3626202.3637571](https://doi.org/10.1145/3626202.3637571) | 直接讨论 FPGA 上 MSHR-inclusive non-blocking cache 的面积、时序和吞吐权衡；比直接搬用 ASIC cache 方案更接近 D750。 | 只作为第二阶段结构改动参考；先量化 MSHR 数量与 BRAM/route 代价。 |
 | Aasaraai and Moshovos, *NCOR: An FPGA-Friendly Nonblocking Data Cache for Soft Processors with Runahead Execution* | IJRC，DOI [10.1155/2012/915178](https://doi.org/10.1155/2012/915178) | 展示软核上非阻塞 cache、runahead 和 FPGA 资源之间的折中；用于评估 D750 是否能通过有限并行度隐藏 DDR 等待。 | 只复现其测量方法，不直接移植架构。 |
-| Ebrahimi et al., *A Survey on Recent Hardware Data Prefetching Approaches with an Emphasis on Servers* | arXiv [2009.00715](https://arxiv.org/abs/2009.00715) | 用准确率、覆盖率、污染率和带宽开销评价 prefetch；“miss 率低/高”本身不足以证明预取值得做。 | 为 D750 trace 增加 prefetched、used、late、pollution 四类计数。 |
+| Bakhshalipour et al., *A Survey on Recent Hardware Data Prefetching Approaches with an Emphasis on Servers* | arXiv [2009.00715](https://arxiv.org/abs/2009.00715) | 用准确率、覆盖率、污染率和带宽开销评价 prefetch；“miss 率低/高”本身不足以证明预取值得做。 | 为 D750 trace 增加 prefetched、used、late、pollution 四类计数。 |
 | ARM, *AMBA AXI and ACE Protocol Specification* | AXI4 官方规范，[IHI0022](https://developer.arm.com/documentation/ihi0022/latest) | AXI burst、VALID/READY、outstanding ID 和响应保持规则；用于检查 line burst、背压和多个 ID 的合法性。 | 任何 AXI 改动都必须保持 burst 边界、`RLAST`、ID 和 back-pressure 回归。 |
 
 ## 内存和 FPGA 时序研究的参考
