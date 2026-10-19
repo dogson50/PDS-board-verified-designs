@@ -33,6 +33,7 @@ PDS 的 `RefinePlacement Iteration` 合法范围是 10–50；尝试 100 在启�
 |---|---:|---:|---:|---:|---|
 | `rtl-jalr-csel-synth` | −285 ps | 162.1437 MHz | 24978 | 28675 | 比 fanout128 基线 167.1023 MHz 更差，止损 |
 | `rtl-load-dup-synth` | −102 ps | 167.1023 MHz | 24906 | 29060 | 报告 SHA 与基线完全一致，复制寄存器被综合吸收 |
+| `rtl-load-dup-keep-synth` | −102 ps | 167.1023 MHz | 24906 | 29060 | 加 `keep` 后仍与基线逐字一致，继续止损 |
 
 JALR 8/24 位 carry-select 需要更多逻辑且没有综合收益；load 数据同边沿复制没有改变网表。两者都没有进入完整 P&R。
 

@@ -32,7 +32,7 @@ def sha(path: Path) -> str:
     return h.hexdigest()
 
 
-def patch_source(path: Path, jalr_cselect: bool, load_dup: bool) -> dict:
+def patch_source(path: Path, jalr_cselect: bool, load_dup: bool, load_dup_keep: bool = False) -> dict:
     text = path.read_text(encoding="utf-8")
     original_sha = sha(path)
     changes = []
@@ -73,7 +73,8 @@ def patch_source(path: Path, jalr_cselect: bool, load_dup: bool) -> dict:
         anchor = "  reg [31:0] d2el_cache_data_q;\n"
         if text.count(anchor) != 1:
             raise RuntimeError("load duplication declaration anchor is not unique")
-        text = text.replace(anchor, anchor + "  reg [31:0] d2el_cache_data_q_local;\n", 1)
+        decl = "  (* keep = \"true\" *) reg [31:0] d2el_cache_data_q_local;\n" if load_dup_keep else "  reg [31:0] d2el_cache_data_q_local;\n"
+        text = text.replace(anchor, anchor + decl, 1)
         old = "  assign execute_ctrl4_down_LsuL1Plugin_logic_MUXED_DATA_lane0 = d2el_cache_data_q;"
         if text.count(old) != 1:
             raise RuntimeError("load writeback assignment anchor is not unique")
@@ -82,7 +83,7 @@ def patch_source(path: Path, jalr_cselect: bool, load_dup: bool) -> dict:
         if text.count(old_seq) != 1:
             raise RuntimeError("load data sequential anchor is not unique")
         text = text.replace(old_seq, old_seq + "\n      d2el_cache_data_q_local <= d2el_cache_mux_d;", 1)
-        changes.append("load_data_q_local duplicated same-edge register")
+        changes.append("load_data_q_local duplicated same-edge register" + (" with keep attribute" if load_dup_keep else ""))
 
     if not changes:
         raise ValueError("select at least one transformation")
@@ -125,17 +126,20 @@ def main() -> None:
     ap.add_argument("--lut6d", action="store_true")
     ap.add_argument("--jalr-cselect", action="store_true")
     ap.add_argument("--load-dup", action="store_true")
+    ap.add_argument("--load-dup-keep", action="store_true")
     ap.add_argument("--synth-script", action="store_true")
     args = ap.parse_args()
     dst = args.output.resolve()
     if dst.exists():
         raise FileExistsError(dst)
+    if args.load_dup_keep:
+        args.load_dup = True
     if not (args.jalr_cselect or args.load_dup):
         ap.error("select --jalr-cselect and/or --load-dup")
     prepare = HERE / "prepare_pnr.py"
     subprocess.run([sys.executable, str(prepare), "--output", str(dst), "--seed", str(args.seed)], check=True)
     source = dst / "snapshot/source/d2el/VexiiRiscv.v"
-    patch = patch_source(source, args.jalr_cselect, args.load_dup)
+    patch = patch_source(source, args.jalr_cselect, args.load_dup, args.load_dup_keep)
     reproduce = dst / "reproduce.tcl"
     tune_script(reproduce, args.fanout, args.lut6d)
     if args.synth_script:
@@ -147,6 +151,7 @@ def main() -> None:
         "logic_optimize_lut6d": args.lut6d,
         "jalr_cselect": args.jalr_cselect,
         "load_dup": args.load_dup,
+        "load_dup_keep": args.load_dup_keep,
         "source_patch": patch,
         "reproduce_sha256": sha(reproduce),
         "source_sha256": sha(source),
