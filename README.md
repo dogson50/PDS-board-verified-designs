@@ -1,6 +1,8 @@
 # PDS-board-verified-designs
 
-最新上板验证版本为 **[v0.4.0 · C09 缓存地址修复 / NPU可选 SoC](designs/v0.4.0-c09-cache-regions-npu-optional)**：NPU关闭时200MHz时序及实板验收通过；修复Boot D-cache覆盖，新增cached-DMA软件所有权，CoreMark长测Boot **2.07677** / DDR **2.07257 CoreMark/MHz**（12次约24秒测试全部通过）。附中文讲解、3张SVG、PPA、原始工程/bit/ELF与日志；NPU开启分支尚未完成路由和上板验收。旧[R17归档](designs/v0.3.0-s30-standard-l2-r17)保留。
+**当前 CPU 性能开发基线**：[D750 / D715-D635 v0.4（170 MHz）](designs/v0.4.0-d750-d715-cpu170)，已完成 P&R 与实板验证，CoreMark performance 为 **5.351274493 CoreMark/MHz**。此版本由 `d750-release` 合入 `main`；原 C09 v0.4、v0.5 视频集成候选和触摸屏历史工作均独立保留，不参与本次 CPU 改动。
+
+此前已验证的 SoC 版本为 **[v0.4.0 · C09 缓存地址修复 / NPU可选 SoC](designs/v0.4.0-c09-cache-regions-npu-optional)**：NPU关闭时200MHz时序及实板验收通过；修复Boot D-cache覆盖，新增cached-DMA软件所有权，CoreMark长测Boot **2.07677** / DDR **2.07257 CoreMark/MHz**（12次约24秒测试全部通过）。附中文讲解、3张SVG、PPA、原始工程/bit/ELF与日志；NPU开启分支尚未完成路由和上板验收。旧[R17归档](designs/v0.3.0-s30-standard-l2-r17)保留。
 
 此前的 [v0.2.0 UART SoC 归档](designs/v0.2.0-soc-uart-download) 继续保留。
 
@@ -14,6 +16,7 @@
 
 | Tag | 日期 | 版本 | 器件 | 状态 |
 | --- | --- | --- | --- | --- |
+| `v0.4.0-d750-d715-cpu170` | 2026-10-18 | D750 / D715-D635 CPU，170 MHz，CoreMark 实板长测 | Logos2 PG2L200H-6FBB676 | ✅ 时序、CPU 与 DDR 功能实板验证通过 |
 | `v0.4.0-c09-cache-regions-npu-optional` | 2026-10-13 | C09缓存地址修复、NPU可选（关闭版），200MHz，CoreMark长测 | Logos2 PG2L200H-6FBB676 | ✅ 时序、功能及12次长测通过 |
 | `v0.3.0-s30-standard-l2-r17` | 2026-10-12 | S30 + 64KiB 标准 L2，200MHz，UART/SD 大程序 | Logos2 PG2L200H-6FBB676 | ✅ 时序及实板功能验证通过 |
 | `v0.1.0` | 2026-09-26 | DDR → HDMI 720p60 Colorbar | Logos2 PG2L200H-6FBB676 | ✅ 上板验证通过 |

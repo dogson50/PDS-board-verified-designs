@@ -1,0 +1,3 @@
+open_project {E:/vivado_fpga_projects/cpu_d2el_research/builds/D750_D715_HOLD_MARGIN_100_50/D715_D635_CPU170_BUS170_NPU0_CONTROL.pds}
+gen_bit_stream -help
+exit
