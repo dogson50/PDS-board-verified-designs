@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="820" viewBox="0 0 1320 820">
+<defs>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#496278"/></marker>
+ <style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#19354a} .title{font-size:27px;font-weight:700}.h{font-size:21px;font-weight:700}.p{font-size:17px}.small{font-size:15px}.box{rx:12;stroke:#6a8ba1;stroke-width:1.6;fill:#fff}.arrow{fill:none;stroke:#496278;stroke-width:2.4;marker-end:url(#a)}.two{marker-start:url(#a)}</style>
+</defs>
+<rect width="1320" height="820" fill="#f5f8fb"/>
+<text x="48" y="48" class="title">S30 R17 + PF26 NPU · 共享 AXIS DMA 集成 V2</text>
+<text x="48" y="78" class="p">一个 DDR AXI 主口；CPU 200 MHz / NPU 初始 50 MHz；功能仿真与编译阶段</text>
+<rect x="32" y="108" width="760" height="590" rx="18" fill="#e9f2fb"/>
+<text x="54" y="140" class="h">SoC / DMA 时钟域 · 200 MHz</text>
+<rect x="54" y="166" width="232" height="84" class="box"/><text x="76" y="202" class="h">S30 CPU</text><text x="76" y="228" class="p">Boot SRAM / L1</text>
+<rect x="332" y="166" width="232" height="84" class="box"/><text x="352" y="201" class="h">标准统一 L2</text><text x="352" y="229" class="p">CPU 私有缓存窗口</text>
+<path d="M286 209H332" class="arrow two"/>
+<rect x="54" y="286" width="232" height="94" class="box"/><text x="76" y="321" class="h">MMIO 外设路由</text><text x="76" y="347" class="p">NPU 0x10003000</text><text x="76" y="369" class="small">整字写 / ID 与响应保持</text>
+<path d="M170 250V286" class="arrow"/>
+<rect x="332" y="286" width="232" height="94" class="box"/><text x="352" y="321" class="h">CPU DDR 存储端点</text><text x="352" y="347" class="p">W1 / R2 / R3</text><text x="352" y="369" class="small">共享区访问旁路 L1 / L2</text>
+<path d="M448 250V286" class="arrow two"/>
+<rect x="604" y="166" width="164" height="84" class="box"/><text x="623" y="201" class="h">SD / 视频</text><text x="623" y="228" class="p">W2 / W0 / R0</text>
+<rect x="332" y="427" width="436" height="120" class="box"/><text x="354" y="461" class="h">DMA4DDR_ctrl_v1 · 共享调度</text><text x="354" y="489" class="p">轮转仲裁 · 锁定 owner · uiFDMA</text><text x="354" y="518" class="p">NPU 专用 R_NPU / W_NPU + 响应归属</text>
+<path d="M448 380V427" class="arrow two"/><path d="M688 250V427" class="arrow two"/>
+<rect x="54" y="428" width="232" height="119" class="box"/><text x="74" y="460" class="h">NPU UI 适配器</text><text x="74" y="486" class="p">64 ↔ 256 bit</text><text x="74" y="512" class="small">16 beat chunk / 4KiB 切分</text><text x="74" y="535" class="small">WSTRB / keep / 独立错误</text>
+<path d="M286 487H332" class="arrow two"/>
+<rect x="332" y="584" width="436" height="82" class="box"/><text x="354" y="617" class="h">现有 DDR AXI CDC · 256 bit</text><text x="354" y="645" class="p">保持唯一 DDR 主口</text>
+<path d="M550 547V584" class="arrow two"/>
+<rect x="832" y="108" width="456" height="590" rx="18" fill="#e9f6ef"/>
+<text x="854" y="140" class="h">NPU 时钟域 · 初始 50 MHz</text>
+<rect x="854" y="166" width="412" height="100" class="box"/><text x="876" y="201" class="h">控制请求 / 应答 CDC</text><text x="876" y="228" class="p">读副作用执行一次 · IRQ 同步回 CPU</text><text x="876" y="251" class="small">请求、数据、返回值均进入跨域队列</text>
+<path d="M286 333H308V268H804V215H854" class="arrow two"/>
+<rect x="854" y="310" width="412" height="140" class="box"/><text x="876" y="346" class="h">npu_subsystem · PF26 计算主体</text><text x="876" y="378" class="p">调度 / GEMM / native / view / post</text><text x="876" y="407" class="p">保留 background writer 与复用失效语义</text><text x="876" y="433" class="small">原计算容量、位宽、精度不变</text>
+<path d="M1060 266V310" class="arrow two"/>
+<rect x="854" y="504" width="412" height="162" class="box"/><text x="876" y="539" class="h">npu_shared_dma</text><text x="876" y="568" class="p">命令 + 64bit AXIS + 完成 CDC</text><text x="876" y="597" class="p">主任务 / background owner</text><text x="876" y="625" class="p">写完成等待 BRESP；fence 等待全部排空</text><text x="876" y="650" class="small">PF26 offset + local 0x10000000</text>
+<path d="M1060 450V504" class="arrow two"/>
+<path d="M854 585H804V565H170V547" class="arrow two"/>
+<rect x="332" y="727" width="436" height="62" class="box"/><text x="355" y="766" class="h">DDR3 控制器 / PHY · 1 GiB</text>
+<path d="M550 666V727" class="arrow two"/>
+<text x="832" y="741" class="p">CPU 共享指针：0x90000000 + PF26 offset</text>
+<text x="832" y="770" class="small">频率、PPA、完整 YOLO 与上板仍需后续验收</text>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "status": "PREPARED_NOT_QUALIFIED",
+  "parent": "floorplan_r3",
+  "hypothesis": "Fix BTB/I-cache/predictor BRAM locations for the remaining four frontend endpoints.",
+  "source_anchors": 65,
+  "additional_memory_anchors": 15,
+  "memory_names_include_synthesized_array_splits": true,
+  "memory_name_gate": "Every logical split-memory target must resolve at map and remain placed; no RTL-name equivalence assumed.",
+  "corrected_ff_symbol": {
+    "source": "execute_ctrl2_up_Decode_UOP_lane0[9]",
+    "site": "CLMA_237_756",
+    "before": "FF0",
+    "after": "FFAPP0",
+    "reason": "r3 post-place SRL used FFAPP0 at the requested site; constrain the observed physical subslot explicitly."
+  },
+  "seed": 3,
+  "max_threads": 8,
+  "rtl_unchanged": true,
+  "frequency_hz": 170000000,
+  "fixed_route_verified": false,
+  "prior_route": "evidence/pds_route_20261019_202714",
+  "added_anchor_lines": [
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol0_0} {PAP_LOC} {DRM_226_582:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_mem_symbol1_0} {PAP_LOC} {DRM_226_612:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_0_mem} {PAP_LOC} {DRM_280_552:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_1_mem} {PAP_LOC} {DRM_280_642:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_2_mem} {PAP_LOC} {DRM_226_732:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_banks_3_mem} {PAP_LOC} {DRM_226_522:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/FetchL1Plugin_logic_plru_mem} {PAP_LOC} {DRM_226_552:DRM1}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_0_0} {PAP_LOC} {DRM_190_642:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_0_1} {PAP_LOC} {DRM_190_672:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_0_2} {PAP_LOC} {DRM_226_702:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_0_3} {PAP_LOC} {DRM_190_582:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_1_0} {PAP_LOC} {DRM_190_612:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_1_1} {PAP_LOC} {DRM_226_672:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_1_2} {PAP_LOC} {DRM_226_642:DRM0}",
+    "define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_gshare_bank_1_3} {PAP_LOC} {DRM_190_702:DRM0}"
+  ]
+}

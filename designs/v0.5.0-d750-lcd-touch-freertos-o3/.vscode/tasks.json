@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "星枢 D750：编译最新 CPU 软件", "type": "process", "command": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/tasks/compile_cpu.ps1"], "group": {"kind": "build", "isDefault": true}, "problemMatcher": []},
+    {"label": "星枢 D750：UART 下载 CPU 软件", "type": "process", "command": "python", "args": ["${workspaceFolder}/tools/board_session.py", "cpu"], "dependsOn": "星枢 D750：编译最新 CPU 软件", "problemMatcher": []},
+    {"label": "星枢 D750：下载时序通过的比特流", "type": "process", "command": "python", "args": ["${workspaceFolder}/tools/board_session.py", "bit", "--seconds", "5"], "problemMatcher": []}
+  ]
+}

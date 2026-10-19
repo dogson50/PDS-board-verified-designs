@@ -1,0 +1,23 @@
+{
+  "revision": "floorplan_r6",
+  "constraint_file": "project/stable_floorplan_r3.fdc",
+  "route_flow": "project/route_floorplan_r6.tcl",
+  "checker": "tools/check_floorplan_r6.py",
+  "map_check": "evidence/floorplan_r6/MAP_CHECK.json",
+  "placed_check": "evidence/floorplan_r6/PLACED_CHECK.json",
+  "plan": "evidence/floorplan_r6/PLAN.json",
+  "source_anchors": 69,
+  "parameters": {
+    "seed": 3,
+    "max_threads": 8,
+    "place_mode": "normal",
+    "route_mode": "normal",
+    "hold_cross_srb_ps": 100,
+    "hold_clock_tree_ps": 50,
+    "cpu_nominal_hz": 170000000
+  },
+  "mapped_overlay": "project/frontend_physical_r6.json",
+  "template_project": "project/frontend_template_r5b.pds",
+  "physical_orchestrator": "tasks/run_stable_physical.ps1",
+  "overlay_applier": "tools/apply_physical_overlay_r6.py"
+}

@@ -1,0 +1,416 @@
+--- D750/snapshot/source/colorbar2hdmi_ddr_test.sv
++++ LCD_TOUCH/snapshot/source/colorbar2hdmi_ddr_test.sv
+@@ -59,6 +59,18 @@
+     input  wire                       rst_in,         // C22 / KEY0, active low
+     input  wire                       uart_rxd,       // Board UART RX (B24)
+     output wire                       uart_txd,       // Board UART TX (C24)
++    // ZJY350P20CTG21 8-bit 8080 LCD on MES-FMC-LPC-IO J3.
++    output wire                       lcd_blk,
++    output wire                       lcd_res,
++    output wire                       lcd_cs,
++    output wire                       lcd_dc,
++    output wire                       lcd_wr,
++    output wire                       lcd_rd,
++    inout  wire [7:0]                 lcd_d,
++    // GT911 touch lines. CRES is shared with lcd_res on the panel connector.
++    inout  wire                       touch_int,
++    inout  wire                       touch_scl,
++    inout  wire                       touch_sda,
+ 
+     // Native SD card interface.  Pin locations are fixed in the board FDC;
+     // the MES2L676 manual maps CLK/CMD/D0..D3 to F19/H14/F18/F20/H17/H15.
+@@ -1008,10 +1020,17 @@
+     // drains accepted CPU transactions before the loader resets the caches.
+     wire cpu_storage_rst = !core_clk_rst_n;
+ 
++    wire [7:0] lcd_d_out;
++    wire lcd_cint_out, lcd_cint_oe, lcd_cscl_out, lcd_csda_out;
++    // LCD reads use the 8-bit panel bus. During normal LCD_RD=1 cycles the
++    // same MMIO sample register exposes the two touch inputs for bit-banged
++    // GT911 access (bit 0=SDA, bit 1=INT).
++    wire [7:0] lcd_touch_sample = lcd_rd ? {6'b0, touch_int, touch_sda} : lcd_d;
++
+     cpu_ddr_storage_subsystem #(
+         .PERIPHERAL_RESET_SEPARATE(1),
+         .RESET_VECTOR_ADDR (32'h00002000),
+-        .BOOT_INIT_FILE("E:/vivado_fpga_projects/cpu_d2el_research/soc/D005_BOARD/snapshot/source/soc/boot_image.memh"),
++        .BOOT_INIT_FILE("E:/PDS_test_project/d750_lcd_touch/project/snapshot/source/soc/boot_image.memh"),
+         .CPU_ASYNC_CLOCK(0),
+          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
+         .UART_CLOCK_HZ(170_000_000), .SD_CLOCK_HZ(170_000_000),
+@@ -1048,6 +1067,12 @@
+          .uart_rxd_i        (uart_rxd), .uart_txd_o       (uart_txd),
+          .sdclk_o           (sdclk), .sdcmd_io            (sdcmd), .sddat_io (sddat),
+          .led_bus_value_o   (cpu_led_value), .led_bus_override_o(cpu_led_override),
++         .lcd_blk_o         (lcd_blk), .lcd_res_o(lcd_res), .lcd_cs_o(lcd_cs),
++         .lcd_dc_o          (lcd_dc), .lcd_wr_o(lcd_wr), .lcd_rd_o(lcd_rd),
++         .lcd_d_o           (lcd_d_out), .lcd_d_i(lcd_touch_sample), .lcd_cres_o(),
++         .lcd_cint_o(lcd_cint_out), .lcd_cint_oe_o(lcd_cint_oe),
++         .lcd_cscl_o(lcd_cscl_out), .lcd_csda_o(lcd_csda_out),
++         .touch_int_i(touch_int),
+         .dma_r3_addr_base_o(cpu_dma_r3_addr_base), .dma_r3_filesize_o(cpu_dma_r3_filesize),
+         .dma_r3_read_start_o(cpu_dma_r3_read_start), .dma_r3_tvalid_i(cpu_dma_r3_tvalid),
+         .dma_r3_tready_o(cpu_dma_r3_tready), .dma_r3_tdata_i(cpu_dma_r3_tdata),
+@@ -1068,6 +1093,14 @@
+          .dma_w2_done_i(cpu_dma_w2_done), .dma_w2_error_i(cpu_dma_w2_error)
+     );
+ 
++    assign lcd_d = lcd_rd ? lcd_d_out : 8'bz;
++    // CINT is push-pull only during the short GT911 address/reset sequence;
++    // it is released afterward. SCL/SDA are open-drain master lines.
++    assign touch_int = lcd_cint_oe ? lcd_cint_out : 1'bz;
++    assign touch_scl = lcd_cscl_out ? 1'bz : 1'b0;
++    assign touch_sda = lcd_csda_out ? 1'bz : 1'b0;
++
++
+     //------------------------------------------------------------------------
+     // Init watchdog: raise ddr_error if the controller never finishes training.
+     // A silent DDR failure is otherwise indistinguishable from a dead datapath
+--- D750/snapshot/source/soc/cpu_ddr_storage_subsystem.v
++++ LCD_TOUCH/snapshot/source/soc/cpu_ddr_storage_subsystem.v
+@@ -68,6 +68,16 @@
+     input wire cpu_intr_i, input wire cpu_timer_intr_i,
+     input wire uart_rxd_i, output wire uart_txd_o,
+ 
++    // CPU-controlled ZJY350P20CTG21 LCD pins.
++    output wire lcd_blk_o, output wire lcd_res_o, output wire lcd_cs_o,
++    output wire lcd_dc_o, output wire lcd_wr_o, output wire lcd_rd_o,
++    output wire [7:0] lcd_d_o, output wire lcd_cres_o, output wire lcd_cint_o,
++    output wire lcd_cint_oe_o, output wire lcd_cscl_o, output wire lcd_csda_o,
++    input wire [7:0] lcd_d_i,
++    // Asynchronous GT911 INT pin (also driven during address selection).
++    input wire touch_int_i,
++
++
+     // Native SD card pins.  The controller uses the CMD line and all four
+     // DAT lines in the card data phase; the board wrapper is responsible for
+     // assigning these ports to the actual socket pins and external pull-ups.
+@@ -235,6 +245,35 @@
+     wire cpu_clk_domain = (CPU_ASYNC_CLOCK != 0) ? cpu_clk_i : clk_i;
+     wire cpu_rst_i = CPU_DRAIN_HALT ? async_cpu_reset : (rst_i || !loader_cpu_run);
+     wire cpu_irq, cpu_timer_irq;
++    wire machine_timer_irq;
++    wire touch_irq, touch_irq_enable, touch_irq_sample, touch_irq_ready;
++    wire [1:0] touch_irq_mode;
++    soc_touch_irq u_touch_irq (
++        .clk_i(clk_i), .rst_i(rst_i), .int_i(touch_int_i),
++        .drive_i(lcd_cint_oe_o), .panel_reset_i(!lcd_res_o),
++        .enable_i(touch_irq_enable), .mode_i(touch_irq_mode),
++        .irq_o(touch_irq), .sample_o(touch_irq_sample), .ready_o(touch_irq_ready)
++    );
++
++    // External IRQ source map:
++    //   bit 0 = UART RX, bit 1 = legacy cpu_intr_i (NPU),
++    //   bit 2 = GT911 touch INT (software selects trigger), bits 31:3 reserved.
++    // The controller is clocked by the fabric clock; async CPU mode below
++    // synchronizes its aggregate irq_o into the CPU clock domain.
++    wire [31:0] irq_sources = {29'd0, touch_irq, cpu_intr_i, uart_rx_irq};
++    wire [31:0] irq_pending;
++    wire [31:0] irq_clear;
++    wire irq_eoi;
++    wire irq_controller_o;
++    soc_irq_controller #(.IRQ_COUNT(32), .PRIORITY_WIDTH(5),
++                         .NESTING_DEPTH(4), .USE_PRIORITY_INPUT(0)) u_irq_controller (
++        .clk_i(clk_i), .rst_i(rst_i), .irq_i(irq_sources),
++        .irq_o(irq_controller_o), .irq_clear_i(irq_clear),
++        .pending_o(irq_pending), .priority_i(160'd0), .irq_eoi_i(irq_eoi),
++        .active_o(), .active_id_o(), .active_priority_o()
++    );
++
++
+ 
+     // UART download writes are injected as one-beat D-AXI transactions.  The
+     // CPU/cache is held in reset only after drain in asynchronous mode, so the
+@@ -343,7 +382,7 @@
+ 
+     // Optional full I/D AXI clock boundary. The legacy mode has direct wires.
+     generate if (CPU_ASYNC_CLOCK == 0) begin : g_cpu_sync
+-        assign cpu_irq=cpu_intr_i | uart_rx_irq; assign cpu_timer_irq=cpu_timer_intr_i;
++        assign cpu_irq=irq_controller_o; assign cpu_timer_irq=cpu_timer_intr_i | machine_timer_irq;
+         if (CPU_SYNC_DRAIN_HALT == 0) begin : g_legacy
+         assign async_cpu_reset=1'b0; assign async_loader_owns=1'b0; assign async_halt_ack=1'b0;
+         assign i_awvalid=c_i_awvalid;
+@@ -642,8 +681,8 @@
+         always @(posedge cpu_clk_domain or posedge cpu_rst_i) begin
+             if(cpu_rst_i) begin irq_meta_q<=0;irq_sync_q<=0;timer_meta_q<=0;timer_sync_q<=0;end
+             else begin
+-                irq_meta_q<=cpu_intr_i | uart_rx_irq;irq_sync_q<=irq_meta_q;
+-                timer_meta_q<=cpu_timer_intr_i;timer_sync_q<=timer_meta_q;
++                irq_meta_q<=irq_controller_o;irq_sync_q<=irq_meta_q;
++                timer_meta_q<=cpu_timer_intr_i | machine_timer_irq;timer_sync_q<=timer_meta_q;
+             end
+         end
+         assign cpu_irq=irq_sync_q; assign cpu_timer_irq=timer_sync_q;
+@@ -1071,6 +1110,15 @@
+          .sd_dma_tdata_o(dma_w2_tdata_o), .sd_dma_tstrb_o(dma_w2_tstrb_o),
+           .sd_dma_done_i(dma_w2_done_i), .sd_dma_error_i(dma_w2_error_i),
+          .led_value_o(led_bus_value_o), .led_override_o(led_bus_override_o)
++         ,.lcd_blk_o(lcd_blk_o), .lcd_res_o(lcd_res_o), .lcd_cs_o(lcd_cs_o)
++         ,.lcd_dc_o(lcd_dc_o), .lcd_wr_o(lcd_wr_o), .lcd_rd_o(lcd_rd_o)
++         ,.lcd_d_o(lcd_d_o), .lcd_cres_o(lcd_cres_o), .lcd_cint_o(lcd_cint_o)
++         ,.lcd_cint_oe_o(lcd_cint_oe_o), .lcd_cscl_o(lcd_cscl_o)
++         ,.lcd_csda_o(lcd_csda_o), .lcd_d_i(lcd_d_i)
++         ,.irq_pending_i(irq_pending), .irq_clear_o(irq_clear), .irq_eoi_o(irq_eoi)
++         ,.touch_irq_enable_o(touch_irq_enable), .touch_irq_mode_o(touch_irq_mode)
++         ,.touch_irq_sample_i(touch_irq_sample), .touch_irq_ready_i(touch_irq_ready)
++         ,.timer_time_i(d2el_time), .timer_irq_o(machine_timer_irq)
+     );
+ 
+     // The matrix is D-only.  The I AXI path above connects directly to
+--- D750/snapshot/source/soc/soc_peripheral_subsystem.v
++++ LCD_TOUCH/snapshot/source/soc/soc_peripheral_subsystem.v
+@@ -27,6 +27,8 @@
+     parameter [31:0] UART_BASE_ADDR = 32'h1000_0000,
+     parameter [31:0] SD_BASE_ADDR   = 32'h1000_1000,
+     parameter [31:0] LED_BASE_ADDR  = 32'h1000_2000,
++    parameter [31:0] LCD_BASE_ADDR = 32'h1000_6000,
++    parameter [31:0] IRQ_BASE_ADDR = 32'h1000_5000,
+     // The SD command engine derives its native SD clock from this SoC clock.
+     // Keep this explicit so a future clock-rate change cannot silently use
+     // the old 125 MHz divider.
+@@ -137,15 +139,35 @@
+     // LED CSR outputs.
+     // ------------------------------------------------------------------
+     output wire [7:0]  led_value_o,
+-    output wire        led_override_o
++    output wire        led_override_o,
++    // CPU-controlled ZJY350P20CTG21 / ST7796 8-bit LCD pins.
++    output wire        lcd_blk_o, output wire lcd_res_o, output wire lcd_cs_o,
++    output wire        lcd_dc_o, output wire lcd_wr_o, output wire lcd_rd_o,
++    output wire [7:0]  lcd_d_o,
++    input  wire [7:0]  lcd_d_i,
++    output wire        lcd_cres_o, output wire lcd_cint_o,
++    output wire        lcd_cint_oe_o,
++    output wire        lcd_cscl_o, output wire lcd_csda_o,
++    input wire [31:0]  irq_pending_i,
++    output wire [31:0] irq_clear_o,
++    output wire        irq_eoi_o,
++    output wire        touch_irq_enable_o,
++    output wire [1:0]  touch_irq_mode_o,
++    input wire         touch_irq_sample_i, touch_irq_ready_i,
++    input wire [63:0] timer_time_i,
++    output wire timer_irq_o
+ );
+ 
+-    localparam [2:0] TARGET_UART = 2'd0;
+-    localparam [2:0] TARGET_SD   = 2'd1;
+-    localparam [2:0] TARGET_LED  = 2'd2;
+-    localparam [2:0] TARGET_NPU=3'd3;
+-    localparam [2:0] TARGET_BAD=3'd4;
+-    localparam [2:0] TARGET_MAINT=3'd5;
++    
++    
++    
++    
++    
++    
++
++    localparam [3:0] TARGET_UART=0, TARGET_SD=1, TARGET_LED=2,
++        TARGET_NPU=3, TARGET_MAINT=4, TARGET_LCD=5, TARGET_IRQ=6,
++        TARGET_TIMER=7, TARGET_BAD=8;
+ 
+     // The AXI sideband fields are deliberately accepted and discarded.  The
+     // current UART and SD register windows are single-beat AXI-Lite-like
+@@ -156,7 +178,7 @@
+                              s_arlock_i, s_arcache_i, s_arprot_i, s_arqos_i,
+                              s_arregion_i, sd_card_detect_i, uart_rxd_i};
+ 
+-    function [2:0] decode_target;
++    function [3:0] decode_target;
+         input [31:0] addr;
+         begin
+             // Parameters are retained for board-level remapping.  The default
+@@ -171,6 +193,9 @@
+                 decode_target = TARGET_NPU;
+             else if(addr[31:12]==20'h10004)
+                 decode_target = TARGET_MAINT;
++            else if(addr[31:12]==LCD_BASE_ADDR[31:12]) decode_target=TARGET_LCD;
++            else if(addr[31:12]==IRQ_BASE_ADDR[31:12]) decode_target=TARGET_IRQ;
++            else if(addr[31:12]==20'h10007) decode_target=TARGET_TIMER;
+             else
+                 decode_target = TARGET_BAD;
+         end
+@@ -283,7 +308,7 @@
+     reg        wr_bvalid_r, wr_internal_done_r;
+     reg [31:0] wr_addr_r, wr_wdata_r;
+     reg [3:0]  wr_wstrb_r, wr_id_r;
+-    reg [2:0] wr_target_r;reg [1:0] wr_bresp_r;
++    reg [3:0] wr_target_r;reg [1:0] wr_bresp_r;
+     // This predicate owns exactly the same accepted AW as wr_target_r.
+     // Keeping the decoded bit avoids a target-code LUT on the SD write
+     // request/commit/FIFO-clear cone; AW/W ordering and latency are unchanged.
+@@ -321,7 +346,7 @@
+     reg        rd_active_r, rd_sent_r, rd_rvalid_r, rd_internal_done_r;
+     reg [31:0] rd_addr_r, rd_rdata_r;
+     reg [3:0]  rd_id_r;
+-    reg [2:0] rd_target_r;reg [1:0] rd_rresp_r;
++    reg [3:0] rd_target_r;reg [1:0] rd_rresp_r;
+     wire       rd_uart_selected = (rd_target_r == TARGET_UART);
+     wire       rd_sd_selected   = (rd_target_r == TARGET_SD);
+ 
+@@ -369,6 +394,36 @@
+     assign led_value_o    = led_value_r;
+     assign led_override_o = led_override_r;
+ 
++    // Software-generated one-cycle commands for the IRQ controller.
++    reg [31:0] irq_clear_r;
++    reg        irq_eoi_r;
++    assign irq_clear_o = irq_clear_r;
++    assign irq_eoi_o   = irq_eoi_r;
++
++    reg lcd_blk_r, lcd_res_r, lcd_cs_r, lcd_dc_r, lcd_wr_r, lcd_rd_r;
++    reg [7:0] lcd_d_r;
++    reg lcd_cres_r, lcd_cint_r, lcd_cint_oe_r, lcd_cscl_r, lcd_csda_r;
++    reg [2:0] touch_irq_ctrl_r;
++    assign touch_irq_enable_o = touch_irq_ctrl_r[0];
++    assign touch_irq_mode_o = touch_irq_ctrl_r[2:1];
++    assign lcd_blk_o=lcd_blk_r; assign lcd_res_o=lcd_res_r;
++    assign lcd_cs_o=lcd_cs_r; assign lcd_dc_o=lcd_dc_r;
++    assign lcd_wr_o=lcd_wr_r; assign lcd_rd_o=lcd_rd_r;
++    assign lcd_d_o=lcd_d_r; assign lcd_cres_o=lcd_cres_r;
++    assign lcd_cint_o=lcd_cint_r; assign lcd_cint_oe_o=lcd_cint_oe_r;
++    assign lcd_cscl_o=lcd_cscl_r;
++    assign lcd_csda_o=lcd_csda_r;
++
++    wire timer_write = wr_complete && !wr_internal_done_r && wr_target_r==TARGET_TIMER;
++    wire [31:0] timer_read_data;
++    wire [1:0] timer_write_resp, timer_read_resp;
++    soc_machine_timer u_machine_timer(
++        .clk_i(clk_i), .rst_i(rst_i), .time_i(timer_time_i),
++        .wr_valid_i(timer_write), .wr_addr_i(wr_addr_r[11:0]),
++        .wr_data_i(wr_wdata_r), .wr_strb_i(wr_wstrb_r), .wr_resp_o(timer_write_resp),
++        .rd_addr_i(rd_addr_r[11:0]), .rd_data_o(timer_read_data), .rd_resp_o(timer_read_resp),
++        .irq_o(timer_irq_o));
++
+     // UART serialization remains owned by the existing SoC TX arbiter.  This
+     // endpoint exports uart_tx_valid_o/uart_tx_data_o for that arbiter; the
+     // legacy direct pin is intentionally quiescent here.
+@@ -400,7 +455,24 @@
+             rd_rresp_r         <= 2'b00;
+             led_value_r        <= 8'd0;
+             led_override_r     <= 1'b0;
++            irq_clear_r        <= 32'd0;
++            irq_eoi_r          <= 1'b0;
++            lcd_blk_r          <= 1'b0;
++            lcd_res_r          <= 1'b0;
++            lcd_cs_r           <= 1'b1;
++            lcd_dc_r           <= 1'b0;
++            lcd_wr_r           <= 1'b1;
++            lcd_rd_r           <= 1'b1;
++            lcd_d_r            <= 8'd0;
++            lcd_cres_r         <= 1'b0;
++            lcd_cint_r         <= 1'b1;
++            lcd_cint_oe_r      <= 1'b0;
++            touch_irq_ctrl_r   <= 3'b0; // Disabled until software reads GT911 mode.
++            lcd_cscl_r         <= 1'b1;
++            lcd_csda_r         <= 1'b1;
++
+         end else begin
++            irq_clear_r<=0; irq_eoi_r<=0;
+             // Capture AW and W independently.  The address determines the
+             // route; all AXI sideband fields are intentionally single-beat.
+             if (s_awvalid_i && s_awready_o) begin
+@@ -445,17 +517,51 @@
+                 if(npu_wr_valid_o&&npu_wr_ready_i)begin wr_aw_sent_r<=1;wr_w_sent_r<=1;end
+                 if(npu_wr_rsp_valid_i&&npu_wr_rsp_ready_o)begin wr_bvalid_r<=1;wr_bresp_r<=0;end
+             end else if (wr_complete && !wr_internal_done_r &&
+-                         (wr_target_r == TARGET_LED || wr_target_r == TARGET_BAD)) begin
++                         (wr_target_r == TARGET_LED || wr_target_r == TARGET_LCD ||
++                          wr_target_r == TARGET_IRQ || wr_target_r == TARGET_TIMER || wr_target_r == TARGET_BAD)) begin
+                 wr_internal_done_r <= 1'b1;
+                 wr_bvalid_r <= 1'b1;
+                 wr_bresp_r <= (wr_target_r == TARGET_BAD) ? 2'b11 : 2'b00;
+-                if (wr_target_r == TARGET_LED) begin
++                if (wr_target_r == TARGET_TIMER) begin
++                    wr_bresp_r <= timer_write_resp;
++                end else if (wr_target_r == TARGET_LED) begin
+                     if (wr_addr_r[11:0] == 12'h000) begin
+                         if (wr_wstrb_r[0]) led_value_r[7:0] <= wr_wdata_r[7:0];
+                     end else if (wr_addr_r[11:0] == 12'h004) begin
+                         if (wr_wstrb_r[0]) led_override_r <= wr_wdata_r[0];
+                     end else begin
+                         wr_bresp_r <= 2'b11;
++                    end
++                end else if (wr_target_r == TARGET_LCD) begin
++                    if (wr_wstrb_r[0]) begin
++                        case (wr_addr_r[11:0])
++                            12'h000: lcd_d_r <= wr_wdata_r[7:0];
++                            12'h004: lcd_wr_r <= wr_wdata_r[0];
++                            12'h008: lcd_rd_r <= wr_wdata_r[0];
++                            12'h00c: lcd_dc_r <= wr_wdata_r[0];
++                            12'h010: lcd_cs_r <= wr_wdata_r[0];
++                            12'h014: lcd_res_r <= wr_wdata_r[0];
++                            12'h018: lcd_blk_r <= wr_wdata_r[0];
++                            12'h01c: lcd_cres_r <= wr_wdata_r[0];
++                            12'h020: lcd_cint_r <= wr_wdata_r[0];
++                            // CINT value and output-enable are separate so
++                            // the CPU can release the line for GT911 input.
++                            12'h030: lcd_cint_oe_r <= wr_wdata_r[0];
++                            12'h034: touch_irq_ctrl_r <= wr_wdata_r[2:0];
++                            12'h024: lcd_cscl_r <= wr_wdata_r[0];
++                            12'h028: lcd_csda_r <= wr_wdata_r[0];
++                            default: wr_bresp_r <= 2'b11;
++                        endcase
++                    end
++                end else if (wr_target_r == TARGET_IRQ) begin
++                    if (wr_wstrb_r == 4'hf) begin
++                        case (wr_addr_r[11:0])
++                            12'h000: irq_clear_r <= wr_wdata_r;
++                            12'h004: irq_eoi_r   <= wr_wdata_r[0];
++                            default: wr_bresp_r <= 2'b11;
++                        endcase
++                    end else begin
++                        wr_bresp_r <= 2'b10;
+                     end
+                 end
+             end
+@@ -501,11 +607,14 @@
+                     rd_rdata_r<=npu_rd_data_i;rd_rresp_r<=0;rd_rvalid_r<=1;
+                 end
+             end else if (rd_active_r && !rd_internal_done_r &&
+-                         (rd_target_r == TARGET_LED || rd_target_r == TARGET_BAD)) begin
++                         (rd_target_r == TARGET_LED || rd_target_r == TARGET_LCD ||
++                          rd_target_r == TARGET_IRQ || rd_target_r == TARGET_TIMER || rd_target_r == TARGET_BAD)) begin
+                 rd_internal_done_r <= 1'b1;
+                 rd_rvalid_r <= 1'b1;
+                 rd_rresp_r <= (rd_target_r == TARGET_BAD) ? 2'b11 : 2'b00;
+-                if (rd_target_r == TARGET_LED) begin
++                if (rd_target_r == TARGET_TIMER) begin
++                    rd_rdata_r <= timer_read_data; rd_rresp_r <= timer_read_resp;
++                end else if (rd_target_r == TARGET_LED) begin
+                     case (rd_addr_r[11:0])
+                         12'h000: rd_rdata_r <= {24'd0, led_value_r};
+                         12'h004: rd_rdata_r <= {31'd0, led_override_r};
+@@ -514,6 +623,32 @@
+                             rd_rresp_r <= 2'b11;
+                         end
+                     endcase
++                end else if (rd_target_r == TARGET_LCD) begin
++                    case (rd_addr_r[11:0])
++                        12'h000: rd_rdata_r <= {24'd0,lcd_d_r};
++                        12'h004: rd_rdata_r <= {31'd0,lcd_wr_r};
++                        12'h008: rd_rdata_r <= {31'd0,lcd_rd_r};
++                        12'h00c: rd_rdata_r <= {31'd0,lcd_dc_r};
++                        12'h010: rd_rdata_r <= {31'd0,lcd_cs_r};
++                        12'h014: rd_rdata_r <= {31'd0,lcd_res_r};
++                        12'h018: rd_rdata_r <= {31'd0,lcd_blk_r};
++                        12'h01c: rd_rdata_r <= {31'd0,lcd_cres_r};
++                        12'h020: rd_rdata_r <= {31'd0,lcd_cint_r};
++                        12'h030: rd_rdata_r <= {31'd0,lcd_cint_oe_r};
++                        12'h034: rd_rdata_r <= {29'd0,touch_irq_ctrl_r};
++                        12'h038: rd_rdata_r <= {30'd0,touch_irq_ready_i,touch_irq_sample_i};
++                        12'h024: rd_rdata_r <= {31'd0,lcd_cscl_r};
++                        12'h028: rd_rdata_r <= {31'd0,lcd_csda_r};
++                        // 0x02c samples the physical LCD data bus.  The board
++                        // wrapper tri-states lcd_d_o while RD is asserted low.
++                        12'h02c: rd_rdata_r <= {24'd0,lcd_d_i};
++                        default: begin rd_rdata_r<=32'd0; rd_rresp_r<=2'b11; end
++                    endcase
++                end else if (rd_target_r == TARGET_IRQ) begin
++                    case (rd_addr_r[11:0])
++                        12'h000: rd_rdata_r <= irq_pending_i;
++                        default: begin rd_rdata_r<=32'd0; rd_rresp_r<=2'b11; end
++                    endcase
+                 end else begin
+                     rd_rdata_r <= 32'd0;
+                 end

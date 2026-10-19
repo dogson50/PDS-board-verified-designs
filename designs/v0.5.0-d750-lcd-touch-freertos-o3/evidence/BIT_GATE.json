@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "route_evidence": "evidence/pds_route_20261019_210735",
+  "timing_check_sha256": "1f2663bcd5bd31b436e0cb67c7cd53dcd6e82e3b8d4351cda8d6df082a4fec17",
+  "routed_database": "project/prj_tasks/pnr_1/place_route/colorbar2hdmi_ddr_test_pnr.adf",
+  "routed_database_sha256": "82b0609afdb87a3f6900949a53b6a79bef7a6f7350cde0e241d6ee80077541bd",
+  "generated_flow_sha256": "9326a5117e5b804c701791268fb208678cb7aaecbb9fdb4ec5a4b9a15fc00228",
+  "physical_constraints": {
+    "status": "PASS",
+    "revision": "floorplan_r6",
+    "constraint_file": "project/stable_floorplan_r3.fdc",
+    "floorplan_sha256": "4e4b51f1a603de585aadf246c79b6cf06f0ea710594f1cb5dd16414a87993b2e",
+    "source_anchors": 69,
+    "region_assignments": {
+      "xs_ddr_static": 5376,
+      "xs_cpu_local": 11109,
+      "xs_irq_local": 31,
+      "xs_timer_local": 84,
+      "xs_lcd_local": 22
+    },
+    "actual_ddr_bounds": [
+      123,
+      239,
+      101,
+      200
+    ],
+    "fixed_route_verified": false,
+    "parameters": {
+      "seed": 3,
+      "max_threads": 8,
+      "place_mode": "normal",
+      "route_mode": "normal",
+      "hold_cross_srb_ps": 100,
+      "hold_clock_tree_ps": 50,
+      "cpu_nominal_hz": 170000000
+    },
+    "evidence_hashes": {
+      "evidence/ACTIVE_FLOORPLAN.json": "34cf82cdc44322d1967256ca2bd33a462231d633ef96efc6a97182596631597b",
+      "evidence/PHYSICAL_EXTRA_INPUTS_SHA256.json": "2aed4e5316299f688d668d73dd10ac4f7f0c2ca1eb628af2736ced77f847ce72",
+      "evidence/floorplan_r6/MAP_CHECK.json": "8677f2a124cbe8402646df84f25b7ce987537e40ddcd907ae3deca54ccb4cfbb",
+      "evidence/floorplan_r6/PLACED_CHECK.json": "ac66dfebf9fac769d32c05016a5fb7db2712e826e2e8084b2265076f2345a514",
+      "evidence/floorplan_r6/PLAN.json": "b83b22ef498a597fd11d58fdee8500247845fe1aa02ab3b7b4cae99e69a31faa"
+    }
+  },
+  "directed_pass": true,
+  "host_ui_pass": true,
+  "freertos_smoke_pass": true
+}
