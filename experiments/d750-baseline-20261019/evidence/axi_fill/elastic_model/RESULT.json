@@ -1,0 +1,127 @@
+{
+  "scope": "cycle model only; production RTL unchanged; no DDR or board claim",
+  "assumptions": {
+    "line_beats": 8,
+    "first_beat_after_ar": 4,
+    "response_after_last_r": 3,
+    "payload_fields": [
+      "data",
+      "id",
+      "resp",
+      "last"
+    ]
+  },
+  "results": [
+    {
+      "name": "measured_no_bubble",
+      "direct": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 0,
+        "beat_interval": 2,
+        "source_bubble_probability": 0.0,
+        "consumer_stall_probability": 0.0,
+        "seed": 1701,
+        "cycles": 6954,
+        "output_stall_cycles": 0,
+        "max_occupancy": 0,
+        "hold_checks": 0,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "elastic2": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 2,
+        "beat_interval": 2,
+        "source_bubble_probability": 0.0,
+        "consumer_stall_probability": 0.0,
+        "seed": 1701,
+        "cycles": 6955,
+        "output_stall_cycles": 0,
+        "max_occupancy": 1,
+        "hold_checks": 0,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "cycle_delta": -1,
+      "stall_delta": 0
+    },
+    {
+      "name": "stress_bubbles",
+      "direct": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 0,
+        "beat_interval": 2,
+        "source_bubble_probability": 0.1,
+        "consumer_stall_probability": 0.2,
+        "seed": 1702,
+        "cycles": 7677,
+        "output_stall_cycles": 723,
+        "max_occupancy": 0,
+        "hold_checks": 723,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "elastic2": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 2,
+        "beat_interval": 2,
+        "source_bubble_probability": 0.1,
+        "consumer_stall_probability": 0.2,
+        "seed": 1702,
+        "cycles": 6962,
+        "output_stall_cycles": 667,
+        "max_occupancy": 2,
+        "hold_checks": 667,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "cycle_delta": 715,
+      "stall_delta": 56
+    },
+    {
+      "name": "stress_beat1",
+      "direct": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 0,
+        "beat_interval": 1,
+        "source_bubble_probability": 0.1,
+        "consumer_stall_probability": 0.2,
+        "seed": 1703,
+        "cycles": 5395,
+        "output_stall_cycles": 728,
+        "max_occupancy": 0,
+        "hold_checks": 728,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "elastic2": {
+        "bursts": 366,
+        "beats": 2928,
+        "depth": 2,
+        "beat_interval": 1,
+        "source_bubble_probability": 0.1,
+        "consumer_stall_probability": 0.2,
+        "seed": 1703,
+        "cycles": 4882,
+        "output_stall_cycles": 720,
+        "max_occupancy": 2,
+        "hold_checks": 720,
+        "responses": 366,
+        "payload_crc32": "1658080c",
+        "passed": true
+      },
+      "cycle_delta": 513,
+      "stall_delta": 8
+    }
+  ]
+}

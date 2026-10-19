@@ -14,7 +14,12 @@ def prepare(dst, seed):
     with zipfile.ZipFile(archive) as z:
         for name in z.namelist():
             target = (dst / name).resolve()
-            assert target.is_relative_to(dst), name
+            # pathlib.Path.is_relative_to is unavailable on the Python 3.8
+            # runner used by the local PDS environment.
+            try:
+                target.relative_to(dst)
+            except ValueError:
+                raise AssertionError(name)
         z.extractall(dst)
     # Use the frozen run script, and retain all original placement/route settings.
     script = (dst / 'run_full.tcl').read_text(encoding='utf-8')
