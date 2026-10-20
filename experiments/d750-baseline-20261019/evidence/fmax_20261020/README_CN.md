@@ -57,3 +57,9 @@ ModelSim 鍐荤粨 RTL 鍥炲綊宸插畬鎴愶紝褰掓。浜庡€欓€夌洰
 ## 鏈€鏂板€欓€?
 
 See [REAL175_PASS_20261020.md](REAL175_PASS_20261020.md) for the real 175 MHz PLL, route-opt closure, bitstream hash, simulation boundary, and board-validation status.
+
+## EQ8 180 MHz 物理优化（2026-10-20）
+
+`rtl-rdphys-eq8-180-seed3` 将 late equality compare 分成四个 8 位 XOR reduction，真实 P&R 的 CPU setup WNS 为 `-151 ps`，全局 `soc_clk_170` WNS 为 `-122 ps`，估算频率为 `172.4276 MHz`，180 MHz 约束未通过。ModelSim performance/validation 均与基线 exact match，L2 仍为 `106/366` 和 `82/366`。EQ4、EQ16、JALR compare、加法寄存器保留和跨 lane 旁路复制筛选均已止损。
+
+详见 [EQ8_180_ANALYSIS_20261020.md](EQ8_180_ANALYSIS_20261020.md) 和 [EQ8_180_RESULTS.json](EQ8_180_RESULTS.json)。该候选没有 180 MHz bitstream，也没有实板验证，下一步应集中处理 lane0 writeback 到 lane1 JALR 的物理旁路路径。

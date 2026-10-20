@@ -4,6 +4,10 @@ import argparse, hashlib, json
 import xml.etree.ElementTree as ET
 
 
+def mhz(value):
+    return float(value.replace('MHz', '').strip())
+
+
 def sha(path):
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -35,8 +39,8 @@ def summarize(run):
             "resource": sha(db / "synthesize_resource_utilization.db"),
         },
         "clock": "soc_clk_170",
-        "fmax_mhz": float(fmax["Fmax"].removesuffix("MHz")),
-        "requested_mhz": float(fmax["Requested Frequency"].removesuffix("MHz")),
+        "fmax_mhz": mhz(fmax["Fmax"]),
+        "requested_mhz": mhz(fmax["Requested Frequency"]),
         "wns_ns": float(setup["WNS(ns)"]),
         "tns_ns": float(setup["TNS(ns)"]),
         "failing_endpoints": int(setup["Failing Endpoints"]),
