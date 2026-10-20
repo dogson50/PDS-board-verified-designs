@@ -1,0 +1,35 @@
+{
+  "candidate": "rtl-rdphys-jalrhi-180-seed3",
+  "base": "rtl-rdphys-eq8-180-seed3",
+  "scope": "EQ8 physical candidate with split lane-1 JALR high-half compare; cpu170_pll unchanged",
+  "rtl": {
+    "source_sha256": "29f1a7cbe08319d670a1e6e77cdbafd9a725a3571340391bcc6260646985482f",
+    "behavior": "full 32-bit JALR target register retained; mismatch high half recomputed from 16-bit low/high sums",
+    "split_adder_equivalence": "200000 deterministic random source/immediate pairs passed"
+  },
+  "simulation": {
+    "compile": "ModelSim vlog PASS",
+    "performance": {
+      "passed": true,
+      "cycles": 1943432,
+      "l2_hits": 106,
+      "l2_misses": 366,
+      "crc": {"seedcrc": "e9f5", "crclist": "e714", "crcmatrix": "1fd7", "crcstate": "8e3a", "crcfinal": "fcaf"},
+      "exact_match_to_eq8": true
+    },
+    "validation": {
+      "passed": true,
+      "cycles": 1953134,
+      "l2_hits": 82,
+      "l2_misses": 366,
+      "crc": {"seedcrc": "18f2", "crclist": "e3c1", "crcmatrix": "0747", "crcstate": "8d84", "crcfinal": "c64e"},
+      "exact_match_to_eq8": true
+    },
+    "scope_note": "CPU/L1/L2 + behavioral AXI DDR; physical DDR PHY and FPGA board are not included"
+  },
+  "pnr": {
+    "status": "not_run",
+    "reason": "PDS shell executable is unavailable in the current session; no timing claim is made"
+  },
+  "board": {"tested": false}
+}

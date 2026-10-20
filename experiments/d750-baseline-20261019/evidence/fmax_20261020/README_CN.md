@@ -63,3 +63,9 @@ See [REAL175_PASS_20261020.md](REAL175_PASS_20261020.md) for the real 175 MHz PL
 `rtl-rdphys-eq8-180-seed3` 将 late equality compare 分成四个 8 位 XOR reduction，真实 P&R 的 CPU setup WNS 为 `-151 ps`，全局 `soc_clk_170` WNS 为 `-122 ps`，估算频率为 `172.4276 MHz`，180 MHz 约束未通过。ModelSim performance/validation 均与基线 exact match，L2 仍为 `106/366` 和 `82/366`。EQ4、EQ16、JALR compare、加法寄存器保留和跨 lane 旁路复制筛选均已止损。
 
 详见 [EQ8_180_ANALYSIS_20261020.md](EQ8_180_ANALYSIS_20261020.md) 和 [EQ8_180_RESULTS.json](EQ8_180_RESULTS.json)。该候选没有 180 MHz bitstream，也没有实板验证，下一步应集中处理 lane0 writeback 到 lane1 JALR 的物理旁路路径。
+
+## JALR 高半字局部加法实验（2026-10-21）
+
+`rtl-rdphys-jalrhi-180-seed3` 保留完整 JALR 目标状态，仅将 lane1 高半字误预测比较拆成低半字进位加高半字加法。ModelSim 编译、performance、validation 均与 EQ8 exact match；PDS shell 当前不可用，尚未产生新的综合或 P&R 结论。
+
+详见 [JALRHI_180_ANALYSIS_20261021.md](JALRHI_180_ANALYSIS_20261021.md) 和 [JALRHI_180_RESULTS.json](JALRHI_180_RESULTS.json)。
