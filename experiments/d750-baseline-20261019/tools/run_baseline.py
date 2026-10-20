@@ -5,6 +5,7 @@ ARTIFACT = Path(__file__).resolve().parents[1]
 RELEASE = ARTIFACT.parents[1] / 'designs/v0.4.0-d750-d715-cpu170'
 LAB = Path(os.environ.get('D750_OUTPUT', 'A:/PDS-D750-reproduce-new'))
 MS = Path(os.environ.get('D750_MODELSIM', 'A:/modletech64_2020.4/win64'))
+CANDIDATE_CPU = os.environ.get('D750_CANDIDATE_CPU')
 INPUTS = ARTIFACT/'inputs'
 EXPECTED = json.loads((RELEASE/'evidence/cache_sim/CACHE_HIT_RATE_RESULT.json').read_text())
 
@@ -34,8 +35,10 @@ def run_mode(mode):
                 assert len(matches)==1, (name,matches)
                 data=archive.read(matches[0])
         assert hashlib.sha256(data).hexdigest()==expected, name
+        if name == 'VexiiRiscv.v' and CANDIDATE_CPU:
+            data = Path(CANDIDATE_CPU).resolve().read_bytes()
         (dst/name).write_bytes(data)
-        manifest[name]=expected
+        manifest[name]=hashlib.sha256(data).hexdigest()
     assert sha(inputs/'tb_d2el.sv')==EXPECTED['testbench_sha256']
     shutil.copy2(inputs/'tb_d2el.sv',dst/'tb_d2el.sv')
     firmware=INPUTS/'firmware'/mode
@@ -59,6 +62,8 @@ def run_mode(mode):
     l1=original['l1_counters_timed_window'];l2=original['l2_counters_timed_window']
     expected=[l1['i_access'],l1['i_miss'],l1['d_load_access'],l1['d_load_miss'],l2['hits'],l2['misses'],l2['ddr_reads'],l2['ddr_writes']]
     result=dict(mode=mode,passed=True,cycles=cycles,retired_wider_bracket=retired,crc=crc,stats=values,original_cycles=original['cycles'],original_stats=expected,exact_match=cycles==original['cycles'] and values==expected,seconds=seconds,scope='CPU/L1/L2 + behavioral AXI DDR; no physical DDR PHY',official_long_test=False,short_run_time_warning_expected=True)
+    result['candidate_cpu'] = str(Path(CANDIDATE_CPU).resolve()) if CANDIDATE_CPU else None
+    result['source_sha256'] = manifest
     (dst/'RESULT.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
     return result
 
