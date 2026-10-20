@@ -1,0 +1,56 @@
+{
+  "firmware_id": "D7500003",
+  "bit_sha256": "bf3f62e37732a03cbbcbe56228f96c8fb857338e988ca88823e752e6dedc738a",
+  "transport": "LOCAL_NO_SSH",
+  "program": {
+    "rc": 0,
+    "done_bit": true,
+    "success_marker": true,
+    "bit_sha256": "bf3f62e37732a03cbbcbe56228f96c8fb857338e988ca88823e752e6dedc738a"
+  },
+  "uart": {
+    "status": "NOT_REQUESTED",
+    "identity_protocol": "none"
+  },
+  "status": "PASS",
+  "lease_release": "RELEASED",
+  "started": "2026-10-20T20:16:03.188923+08:00",
+  "ended": "2026-10-20T20:17:37.782169+08:00",
+  "functional_acceptance": false,
+  "camera": {
+    "status": "PASS",
+    "measured_fps": 30.25793650799679,
+    "capture_size": [
+      1920,
+      1080
+    ],
+    "frames_advancing": true
+  },
+  "hdmi_signal": {
+    "pixel_rate": 148500000,
+    "active": [
+      1920,
+      1080
+    ],
+    "total": [
+      2200,
+      1125
+    ],
+    "vsync": [
+      14850000,
+      247500
+    ]
+  },
+  "launch_context": "Executed locally in the desktop interactive user session; SSH used only to stage and trigger the test",
+  "physical_screen_observation": "Same D7500003 bit previously confirmed by user; this local-entry run verified programming and source output",
+  "host_script_sha256": {
+    "run_local.py": "2372dc0a0eb67c67a519067467b2b6ef07a8a5f0b0e4a40c0ee2f03bccb5204f",
+    "desktop_hdmi_camera.py": "48ce391d3b0307d56920271ee423aeea3c34ed5f9318aa7d22a403cc9f4aff8c",
+    "passive_camera_window.py": "4cb88208308c586a66376faac578b6b7daee15d3cf01bade2484f529dc77e393",
+    "query_display_paths.py": "3821be4a0ca5b2d54f107141cfdec9e34c52d1c60c4d4ff90ed07ec8e8546549"
+  },
+  "unit_checks": {
+    "passed": 5,
+    "command": "python -m unittest discover -s tests -v"
+  }
+}

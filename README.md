@@ -1,5 +1,7 @@
 # PDS-board-verified-designs
 
+**HDMI 摄像头显示版本**：[v0.5.0-d750-hdmi-only-1080p](designs/v0.5.0-d750-hdmi-only-1080p)，D750 CPU170 + HDMI_IN → DDR3 → HDMI_OUT，统一 1080p60；移除以太网 RX/TX 和 R0 网络分叉。时序全部通过，已下载 D7500003 并由用户确认板卡摄像头画面正常。附[换电脑使用指南](designs/v0.5.0-d750-hdmi-only-1080p/docs/TEAM_GUIDE.md)、可直接在台式机执行的下载/摄像头脚本，以及[可选远程操作说明](designs/v0.5.0-d750-hdmi-only-1080p/docs/REMOTE.md)。这是独立视频版本，不替代下列 CPU 与 LCD/FreeRTOS 工程。
+
 **最新星枢交互集成版**：[v0.5.0-d750-lcd-touch-freertos-o3](designs/v0.5.0-d750-lcd-touch-freertos-o3)，D750 170 MHz + LCD/GT911 + FreeRTOS，全程序 O3/DDR 执行，测评中触摸与切页正常。12/12 时序及实板验收通过；实测约 5.385 CoreMark/MHz（含正常系统负载），NPU 保持关闭。CPU 优化基线仍独立保留。
 
 **当前 CPU 性能开发基线**：[D750 / D715-D635 v0.4（170 MHz）](designs/v0.4.0-d750-d715-cpu170)，已完成 P&R 与实板验证，CoreMark performance 为 **5.351274493 CoreMark/MHz**。此版本由 `d750-release` 合入 `main`；原 C09 v0.4、v0.5 视频集成候选和触摸屏历史工作均独立保留，不参与本次 CPU 改动。
@@ -18,6 +20,7 @@
 
 | Tag | 日期 | 版本 | 器件 | 状态 |
 | --- | --- | --- | --- | --- |
+| `v0.5.0-d750-hdmi-only-1080p` | 2026-10-20 | D7500003 HDMI_IN/DDR3/HDMI_OUT 1080p60，CPU170，无以太网 | Logos2 PG2L200H-6FBB676 | 时序、下载及短时摄像头显示检查通过；本地启动流程实测通过 |
 | `v0.5.0-d750-lcd-touch-freertos-o3` | 2026-10-19 | 星枢 D750 170 MHz + LCD/触摸中断 + FreeRTOS/O3/DDR | Logos2 PG2L200H-6FBB676 | ✅ 时序、显示、触摸、两轮 CPU 实测通过；NPU关闭 |
 | `v0.4.0-d750-d715-cpu170` | 2026-10-18 | D750 / D715-D635 CPU，170 MHz，CoreMark 实板长测 | Logos2 PG2L200H-6FBB676 | ✅ 时序、CPU 与 DDR 功能实板验证通过 |
 | `v0.4.0-c09-cache-regions-npu-optional` | 2026-10-13 | C09缓存地址修复、NPU可选（关闭版），200MHz，CoreMark长测 | Logos2 PG2L200H-6FBB676 | ✅ 时序、功能及12次长测通过 |
