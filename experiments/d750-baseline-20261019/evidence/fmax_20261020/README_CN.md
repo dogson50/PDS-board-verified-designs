@@ -1,46 +1,59 @@
-# D750 v0.4 Fmax 实验归档（2026-10-20）
+# D750 v0.4 Fmax 瀹為獙褰掓。锛?026-10-20锛?
 
-本目录保存 `feat/d750-l2-fmax` 的独立候选证据。所有结果均来自 PDS 2025.2 的真实 placement、route、route_optimize 和多角 STA；没有新增 false path 或 multicycle path。`estimated_mhz` 是共享 `soc_clk_170` setup 报告换算值，不能单独当作 CPU 独立 Fmax，也不能替代 bitstream 和实板验证。
+鏈洰褰曚繚瀛?`feat/d750-l2-fmax` 鐨勭嫭绔嬪€欓€夎瘉鎹€傛墍鏈夌粨鏋滃潎鏉ヨ嚜 PDS 2025.2 鐨勭湡瀹?placement銆乺oute銆乺oute_optimize 鍜屽瑙?STA锛涙病鏈夋柊澧?false path 鎴?multicycle path銆俙estimated_mhz` 鏄叡浜?`soc_clk_170` setup 鎶ュ憡鎹㈢畻鍊硷紝涓嶈兘鍗曠嫭褰撲綔 CPU 鐙珛 Fmax锛屼篃涓嶈兘鏇夸唬 bitstream 鍜屽疄鏉块獙璇併€?
 
-## 已完成的真实实现
+## 宸插畬鎴愮殑鐪熷疄瀹炵幇
 
-| 候选 | 目标时钟 | setup WNS | setup 估算频率 | 全约束 | 判断 |
+| 鍊欓€?| 鐩爣鏃堕挓 | setup WNS | setup 浼扮畻棰戠巼 | 鍏ㄧ害鏉?| 鍒ゆ柇 |
 |---|---:|---:|---:|---|---|
-| `seed4-map` | 170 MHz | +181 ps | 175.3973 MHz | PASS | 当前 170 MHz 物理最佳；优势主要来自 seed/布局 |
-| `seed8-map` | 170 MHz | +179 ps | 175.3358 MHz | FAIL（DDR setup −1 ps） | 不能作为部署候选 |
-| `seed9-lut6d` | 170 MHz | +146 ps | 174.3271 MHz | PASS | 170 MHz 候选；含 `logic_optimize_lut6d` |
-| `target175-correct-seed9` | 175 MHz | −184 ps | 169.5405 MHz | FAIL | 175 MHz 诊断失败 |
-| `target175-f128-lut6d-v2` | 175 MHz | −153 ps | 170.4363 MHz | FAIL | 相对 fanout64 对照追回 31 ps，仍失败 |
-| `target175-f128-seed4` | 175 MHz | −219 ps | 168.5404 MHz | FAIL | 同一映射下 seed4 不适合 175 MHz |
-| `target175-f128-seed8` | 175 MHz | −26 ps | 174.2073 MHz | FAIL | 当前最佳 175 MHz 诊断；同一映射、seed8、decongestion=1 |
-| `target175-f128-seed9-lut6d` | 175 MHz | −243 ps | 167.8613 MHz | FAIL | seed9 加 LUT6D 反而恶化 |
-| `target175-f128-seed8-decon0` | 175 MHz | −70 ps | 172.8821 MHz | FAIL | decongestion=0 使 seed8 恶化 |
-| `target175-f128-seed7-decon0` | 175 MHz | −66 ps | 173.0017 MHz | FAIL | decongestion=0 对 seed7 也未通过 |
-| `target175-f128-seed10` | 175 MHz | −95 ps | 172.1381 MHz | FAIL | seed10 未超过 seed8 |
-| `target175-f128-seed11` | 175 MHz | −421 ps | 162.9910 MHz | FAIL | seed11 明显恶化 |
-| `target175-jalr-region` | 175 MHz | −321 ps | 165.6918 MHz | FAIL | 局部区域锁定使结果恶化，已止损 |
-| `target175-seed9` | 182.2917 MHz | −483 ps | 167.5385 MHz | FAIL | 旧比例错误的失败诊断，不能算 175 MHz |
+| `seed4-map` | 170 MHz | +181 ps | 175.3973 MHz | PASS | 褰撳墠 170 MHz 鐗╃悊鏈€浣筹紱浼樺娍涓昏鏉ヨ嚜 seed/甯冨眬 |
+| `seed8-map` | 170 MHz | +179 ps | 175.3358 MHz | FAIL锛圖DR setup 鈭? ps锛?| 涓嶈兘浣滀负閮ㄧ讲鍊欓€?|
+| `seed9-lut6d` | 170 MHz | +146 ps | 174.3271 MHz | PASS | 170 MHz 鍊欓€夛紱鍚?`logic_optimize_lut6d` |
+| `real175-seed2-decon0-route-h20-10` | 175 MHz锛堢湡瀹?PLL锛?| +84 ps CPU / +15 ps 鍏ㄥ眬 | 177.611 MHz CPU | PASS | 褰撳墠鏈€楂橀鐜囬€氳繃鍊欓€夛紱瀹屾暣澶氳 STA 閫氳繃锛屽皻寰?FPGA 瀹炴澘澶嶆祴 |
+| `target175-correct-seed9` | 175 MHz | 鈭?84 ps | 169.5405 MHz | FAIL | 175 MHz 璇婃柇澶辫触 |
+| `target175-f128-lut6d-v2` | 175 MHz | 鈭?53 ps | 170.4363 MHz | FAIL | 鐩稿 fanout64 瀵圭収杩藉洖 31 ps锛屼粛澶辫触 |
+| `target175-f128-seed4` | 175 MHz | 鈭?19 ps | 168.5404 MHz | FAIL | 鍚屼竴鏄犲皠涓?seed4 涓嶉€傚悎 175 MHz |
+| `target175-f128-seed8` | 175 MHz | 鈭?6 ps | 174.2073 MHz | FAIL | 褰撳墠鏈€浣?175 MHz 璇婃柇锛涘悓涓€鏄犲皠銆乻eed8銆乨econgestion=1 |
+| `target175-f128-seed9-lut6d` | 175 MHz | 鈭?43 ps | 167.8613 MHz | FAIL | seed9 鍔?LUT6D 鍙嶈€屾伓鍖?|
+| `target175-f128-seed8-decon0` | 175 MHz | 鈭?0 ps | 172.8821 MHz | FAIL | decongestion=0 浣?seed8 鎭跺寲 |
+| `target175-f128-seed7-decon0` | 175 MHz | 鈭?6 ps | 173.0017 MHz | FAIL | decongestion=0 瀵?seed7 涔熸湭閫氳繃 |
+| `target175-f128-seed10` | 175 MHz | 鈭?5 ps | 172.1381 MHz | FAIL | seed10 鏈秴杩?seed8 |
+| `target175-f128-seed11` | 175 MHz | 鈭?21 ps | 162.9910 MHz | FAIL | seed11 鏄庢樉鎭跺寲 |
+| `target175-jalr-region` | 175 MHz | 鈭?21 ps | 165.6918 MHz | FAIL | 灞€閮ㄥ尯鍩熼攣瀹氫娇缁撴灉鎭跺寲锛屽凡姝㈡崯 |
+| `target175-seed9` | 182.2917 MHz | 鈭?83 ps | 167.5385 MHz | FAIL | 鏃ф瘮渚嬮敊璇殑澶辫触璇婃柇锛屼笉鑳界畻 175 MHz |
 
-`seed4-map` 报告 SHA256 为 `9d09cb52028af7fb41fd2fc1f3faa6d0ef4d2a1cd02d9899766d48418767a56d`；`target175-f128-seed4` 报告 SHA256 为 `9c8b1cc8afeb1d4230ff7e9caf129ad8ba4b71cccbc16023b98fb9f715503267`。每个候选目录中的 `RESULT.json`、`timing.rtr.gz`、P&R 日志和 `SHA256.json` 可独立复核。
+`seed4-map` 鎶ュ憡 SHA256 涓?`9d09cb52028af7fb41fd2fc1f3faa6d0ef4d2a1cd02d9899766d48418767a56d`锛沗target175-f128-seed4` 鎶ュ憡 SHA256 涓?`9c8b1cc8afeb1d4230ff7e9caf129ad8ba4b71cccbc16023b98fb9f715503267`銆傛瘡涓€欓€夌洰褰曚腑鐨?`RESULT.json`銆乣timing.rtr.gz`銆丳&R 鏃ュ織鍜?`SHA256.json` 鍙嫭绔嬪鏍搞€?
 
-PDS 的 `RefinePlacement Iteration` 合法范围是 10–50；尝试 100 在启动阶段被工具拒绝，没有产生实现结果。
+PDS 鐨?`RefinePlacement Iteration` 鍚堟硶鑼冨洿鏄?10鈥?0锛涘皾璇?100 鍦ㄥ惎鍔ㄩ樁娈佃宸ュ叿鎷掔粷锛屾病鏈変骇鐢熷疄鐜扮粨鏋溿€?
 
-## 综合快速筛选
+## 缁煎悎蹇€熺瓫閫?
 
-本轮在完整 P&R 前并行跑了两个隔离 generated-RTL 候选，均以 fanout128、seed4、LUT6D 选项为共同基线：
+鏈疆鍦ㄥ畬鏁?P&R 鍓嶅苟琛岃窇浜嗕袱涓殧绂?generated-RTL 鍊欓€夛紝鍧囦互 fanout128銆乻eed4銆丩UT6D 閫夐」涓哄叡鍚屽熀绾匡細
 
-| 候选 | 综合 setup WNS | 综合估算 Fmax | LUT | FF | 结论 |
+| 鍊欓€?| 缁煎悎 setup WNS | 缁煎悎浼扮畻 Fmax | LUT | FF | 缁撹 |
 |---|---:|---:|---:|---:|---|
-| `rtl-jalr-csel-synth` | −285 ps | 162.1437 MHz | 24978 | 28675 | 比 fanout128 基线 167.1023 MHz 更差，止损 |
-| `rtl-load-dup-synth` | −102 ps | 167.1023 MHz | 24906 | 29060 | 报告 SHA 与基线完全一致，复制寄存器被综合吸收 |
-| `rtl-load-dup-keep-synth` | −102 ps | 167.1023 MHz | 24906 | 29060 | 加 `keep` 后仍与基线逐字一致，继续止损 |
+| `rtl-jalr-csel-synth` | 鈭?85 ps | 162.1437 MHz | 24978 | 28675 | 姣?fanout128 鍩虹嚎 167.1023 MHz 鏇村樊锛屾鎹?|
+| `rtl-load-dup-synth` | 鈭?02 ps | 167.1023 MHz | 24906 | 29060 | 鎶ュ憡 SHA 涓庡熀绾垮畬鍏ㄤ竴鑷达紝澶嶅埗瀵勫瓨鍣ㄨ缁煎悎鍚告敹 |
+| `rtl-load-dup-keep-synth` | 鈭?02 ps | 167.1023 MHz | 24906 | 29060 | 鍔?`keep` 鍚庝粛涓庡熀绾块€愬瓧涓€鑷达紝缁х画姝㈡崯 |
 
-JALR 8/24 位 carry-select 需要更多逻辑且没有综合收益；load 数据同边沿复制没有改变网表。两者都没有进入完整 P&R。
+JALR 8/24 浣?carry-select 闇€瑕佹洿澶氶€昏緫涓旀病鏈夌患鍚堟敹鐩婏紱load 鏁版嵁鍚岃竟娌垮鍒舵病鏈夋敼鍙樼綉琛ㄣ€備袱鑰呴兘娌℃湁杩涘叆瀹屾暣 P&R銆?
 
-## 关键路径解释
+## 鍏抽敭璺緞瑙ｉ噴
 
-175 MHz fanout128/LUT6D 路径从 `d2el_cache_data_q` 经 L1D load 返回、写回/旁路、RS1 选择到 `d2el_jalr_target_q`，12 级逻辑，logic 约 2.301 ns、route 约 3.000 ns。最大单段路由约 1.026 ns，说明当前主要问题是 load-to-JALR 旁路的物理距离和拥塞，单纯改写加法器不足以追回 317 ps 的 170→180 MHz 周期差。
+175 MHz fanout128/LUT6D 璺緞浠?`d2el_cache_data_q` 缁?L1D load 杩斿洖銆佸啓鍥?鏃佽矾銆丷S1 閫夋嫨鍒?`d2el_jalr_target_q`锛?2 绾ч€昏緫锛宭ogic 绾?2.301 ns銆乺oute 绾?3.000 ns銆傛渶澶у崟娈佃矾鐢辩害 1.026 ns锛岃鏄庡綋鍓嶄富瑕侀棶棰樻槸 load-to-JALR 鏃佽矾鐨勭墿鐞嗚窛绂诲拰鎷ュ锛屽崟绾敼鍐欏姞娉曞櫒涓嶈冻浠ヨ拷鍥?317 ps 鐨?170鈫?80 MHz 鍛ㄦ湡宸€?
 
-## 结论与下一步
+## 175 MHz 鍊欓€変笌鍔熻兘浠跨湡
 
-当前没有 175 MHz、180 MHz 或更高频率的通过候选，也没有为失败诊断 bitstream 上板。下一步先完成正在运行的同一映射 seed sweep；若没有通过，优先研究旁路网络的物理复制/局部化和 load 返回寄存器边界，再做带功能回归的 RTL 流水线改动。L2 统计和 CoreMark 本轮未变化，仍以基线 performance 22.45763%、validation 18.30357% 为准。
+`real175-seed2-decon0-route-h20-10` 浣跨敤鐪熷疄 `125 / 5 脳 42 / 6 = 175 MHz` PLL锛宺oute-opt 鍚?CPU setup WNS 涓?`+84 ps`锛屽叏灞€鏈€灏?setup/hold 涓?`+15/+8 ps`锛屽畬鏁村瑙?STA 涓?`All Constraints Met`銆傚搴?bitstream SHA256 涓?`3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3`銆?
+
+ModelSim 鍐荤粨 RTL 鍥炲綊宸插畬鎴愶紝褰掓。浜庡€欓€夌洰褰曠殑 `functional-sim/`锛歱erformance 涓?validation 鍧囬€氳繃锛屽懆鏈熴€丆RC銆丆oreMark 缁熻涓庡熀绾?`exact_match=true`銆侺2 鍛戒腑鐜囦粛涓?performance `106/366 = 22.45763%`銆乿alidation `82/366 = 18.30357%`锛屾病鏈夋敼鍠勩€?
+
+杩欓噷鐨勪豢鐪熻寖鍥存槸 CPU/L1/L2/AXI + behavioral DDR锛屼笉鍖呭惈鐗╃悊 DDR PHY锛涘叡浜澘鍗″皻鏈繛鎺ワ紝鍥犳涓嶈兘鎶婅缁撴灉鍐欐垚 FPGA 瀹炴祴绋冲畾杩愯銆?
+
+## 缁撹涓庝笅涓€姝?
+
+褰撳墠宸茬粡鏈変竴涓湡瀹?175 MHz PLL銆佸畬鏁?P&R/澶氳 STA 閫氳繃涓斿姛鑳藉洖褰掍竴鑷寸殑閮ㄧ讲鍊欓€夛紱180 MHz 灏氭湭閫氳繃锛屼篃娌℃湁瀹炴澘璇佹嵁銆備笅涓€姝ヤ紭鍏堣幏鍙栧叡浜澘鍗¤繛鎺ワ紝鎵ц鏄撳け JTAG 涓嬭浇銆?75 MHz 鏃堕挓璁℃暟銆丅oot銆丏DR stress 鍜?CoreMark锛涢殢鍚庝互璇?routed database 涓鸿捣鐐圭敓鎴愮湡瀹?180 MHz PLL/FDC锛屽厛鍋?180 MHz seed/route-opt 绛涢€夛紝鍐嶅喅瀹氭槸鍚﹁繘鍏?RTL 娴佹按绾挎敼鍔ㄣ€侺2 浼樺寲缁х画鍥寸粫 miss 鍦板潃瑙勫緥銆乫ill 绛夊緟鍜?AXI 渚涙暟寮€灞曘€?
+
+## 鏈€鏂板€欓€?
+
+See [REAL175_PASS_20261020.md](REAL175_PASS_20261020.md) for the real 175 MHz PLL, route-opt closure, bitstream hash, simulation boundary, and board-validation status.
