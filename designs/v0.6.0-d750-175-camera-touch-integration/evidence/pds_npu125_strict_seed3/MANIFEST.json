@@ -11,22 +11,32 @@
   "npu_clk_50_slow_setup_slack_ns": 1.299,
   "phy0_rxc_fmax_mhz": 211.9093,
   "phy0_rxc_slow_setup_slack_ns": 2.481,
-  "bitstream_generated": false,
-  "fpga_board_tested": false,
+  "bitstream_generated": true,
+  "bitstream_sha256": "305a095d3ea098e5c8c63ab4cb668b358bdae67ac1af2c386a728700d7de115d",
+  "fpga_jtag_scan": "PASS PG2L200H done_bit_1",
+  "fpga_cfg_program_log": "PASS cfg_program succeed; wrapper timeout after command completion",
+  "fpga_board_acceptance": "PENDING_UART_BOOT",
   "npu_endpoint_sim": {
     "status": "PASS",
-    "log": "../sim/modelsim_npu_endpoint_20261022j/run_from_pf26.log",
     "signature": "NPU_ENDPOINT_PASS native_tensor channels=16 read_error=2 write_error=2 irq=1",
     "errors": 0
   },
   "cpu_npu_soc_sim": {
-    "status": "BLOCKED",
-    "reason": "旧层级探针 u_cpu/arb_choice 与当前 RTL 层级不一致，加载阶段失败"
+    "status": "PASS",
+    "signature": "CPU_NPU_PASS cycles=168208 ctrl_writes=31 ctrl_reads=19 irq_cycles=10000 DDR_R=1056 DDR_W=575 legacy_grants=1620 npu_grants=11",
+    "errors": 0
   },
+  "shared_dma_sim": {
+    "status": "PASS",
+    "signature": "SHARED_DMA_PASS checks=161648 commands=38 grants=361 legacy=12 max_grant_wait=1 fence_checks=1640 read_stalls=30096"
+  },
+  "npu_soc_sim": {"status": "PASS", "signature": "NPU_SOC_PASS checks=2176 axi_writes=154 axi_reads=168 npu_writes=152 npu_reads=166 DDR_R=20 DDR_W=22"},
+  "dma_axi_bram_sim": {"status": "PASS", "signature": "DMA_AXI_BRAM_TB PASS"},
   "key_sha256": {
     "main125_npu_strict.fdc": "3b18016cdf83b17722d657d3db9ecd1ad1afbb35237fa92dfc220a3a81aa1c6b",
     "cpu125_pll.v": "08266fad32bd30f10012dfc19cface31679e9695f132f5f7430aab20deb1662b",
     "npu50_pll.v": "df64ae3b23e9b7b8a4d023005a168c1f4707bcb3f7a84a6762cf473712ba13bb",
-    "run_npu125_strict_seed3_local.tcl": "15a147415f65a065cf29a3e6108958520b310bb80c56feb73a2d874de51c67d4"
+    "bitstream": "305a095d3ea098e5c8c63ab4cb668b358bdae67ac1af2c386a728700d7de115d"
   }
 }
+
