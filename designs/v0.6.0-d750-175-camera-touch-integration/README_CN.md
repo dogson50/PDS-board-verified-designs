@@ -13,7 +13,7 @@
   -> FPGA W0 / DDR / R0 / HDMI
 ```
 
-`host/face_overlay_camera.py` 只增加主机端处理，继续调用 B044 已验证的 native sender，不改变 CAM0 包格式、UDP 端口或 FPGA 接收 RTL。默认模型是随 OpenCV 安装提供的 `haarcascade_frontalface_default.xml`；运行记录会写入模型 SHA256、OpenCV 版本、协商分辨率、检测框数量、帧率和错误。
+`host/face_overlay_camera.py` 只增加主机端处理，继续调用 B044 已验证的 native sender，不改变 CAM0 包格式、UDP 端口或 FPGA 接收 RTL。默认模型是随本候选固定的 OpenCV Zoo YuNet `host/models/face_detection_yunet_2023mar.onnx`；运行记录会写入模型 SHA256、OpenCV 版本、协商分辨率、检测框数量、帧率和错误。Haar 只作为显式回退，不能与 YuNet 的性能数据混用。
 
 `project/` 是从 D750 LCD/触摸发布版复制的独立 PDS 输入。`project/imports/b044/` 保存 B044 以太网视频岛和 DMA/诊断源，作为下一阶段顶层合并的输入。当前没有把 B044 top 直接替换 D750 top，也没有生成新的 bitstream；这样可以避免把 C09 200 MHz 或 B044 独立工程的资格误继承给 D750 整合版。
 
