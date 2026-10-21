@@ -19947,7 +19947,12 @@ end
   assign LsuPlugin_pmaBuilder_io_loadExecute_needCheck = (LsuPlugin_logic_onPma_io_cmd_op == 2'b10);
   assign _zz_LsuPlugin_logic_onPma_io_rsp_io = ((LsuPlugin_pmaBuilder_io_addressBits & 32'h10000000) == 32'h0);
   assign LsuPlugin_pmaBuilder_io_loadExecute_fault = ((! _zz_LsuPlugin_pmaBuilder_io_loadExecute_fault[0]) && LsuPlugin_pmaBuilder_io_loadExecute_needCheck);
-  assign LsuPlugin_logic_onPma_io_rsp_fault = ((! ((|{((LsuPlugin_pmaBuilder_io_addressBits & 32'hf0000000) == 32'h10000000),((LsuPlugin_pmaBuilder_io_addressBits & 32'hf0000000) == 32'h80000000),((LsuPlugin_pmaBuilder_io_addressBits & 32'hfffe0000) == 32'h0)}) && (|LsuPlugin_pmaBuilder_io_onTransfers_0_hit))) || LsuPlugin_pmaBuilder_io_loadExecute_fault);
+  // The NPU/DDR shared window is uncached and is reached through the
+  // cacheless AXI path.  Keep the generated PMA strict for all other
+  // addresses, but explicitly admit 0x9000_0000..0x9fff_ffff so CPU
+  // firmware can exchange descriptors/results with the NPU without a
+  // false Store/Load Access Fault before AXI is even issued.
+  assign LsuPlugin_logic_onPma_io_rsp_fault = ((! ((|{((LsuPlugin_pmaBuilder_io_addressBits & 32'hf0000000) == 32'h10000000),((LsuPlugin_pmaBuilder_io_addressBits & 32'hf0000000) == 32'h80000000),((LsuPlugin_pmaBuilder_io_addressBits & 32'hf0000000) == 32'h90000000),((LsuPlugin_pmaBuilder_io_addressBits & 32'hfffe0000) == 32'h0)}) && (|LsuPlugin_pmaBuilder_io_onTransfers_0_hit))) || LsuPlugin_pmaBuilder_io_loadExecute_fault);
   assign LsuPlugin_logic_onPma_io_rsp_io = (! _zz_LsuPlugin_logic_onPma_io_rsp_io_1[0]);
   assign execute_ctrl2_COMPLETED_lane0_bypass = (execute_ctrl2_up_COMPLETED_lane0 || execute_ctrl2_down_COMPLETION_AT_2_lane0);
   assign execute_ctrl4_COMPLETED_lane0_bypass = (execute_ctrl4_up_COMPLETED_lane0 || execute_ctrl4_down_COMPLETION_AT_4_lane0);

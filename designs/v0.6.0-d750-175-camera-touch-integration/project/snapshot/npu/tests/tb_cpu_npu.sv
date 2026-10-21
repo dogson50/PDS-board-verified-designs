@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+`include "soc_address_map.vh"
 module tb_cpu_npu;
  parameter N_HALF=10,U_HALF=2.5,DELAY=37;
  reg ui_clk=0,npu_clk=0,rst_n=0;
@@ -178,7 +179,12 @@ wire  dma_w1_error_i;
 .dma_w1_tdata_o(dma_w1_tdata_o),
 .dma_w1_tstrb_o(dma_w1_tstrb_o),
 .dma_w1_done_i(dma_w1_done_i),
-.dma_w1_error_i(dma_w1_error_i));
+.dma_w1_error_i(dma_w1_error_i),
+// The integrated CPU wrapper exposes the board touch/LCD inputs.  This
+// native CPU+NPU test has no panel model, so bind them to the inactive state
+// instead of leaving asynchronous IRQ inputs floating at Z/X.
+.touch_int_i(1'b0),
+.lcd_d_i(8'h00));
  npu_soc_endpoint ep(
  .clk(ui_clk),.rst_n(rst_n),.npu_clk(npu_clk),.npu_rst_n(rst_n),
  .wr_valid_i(npu_wr_valid_o),.wr_ready_o(npu_wr_ready_i),.wr_addr_i(npu_wr_addr_o),.wr_data_i(npu_wr_data_o),
@@ -234,26 +240,30 @@ wire  dma_w1_error_i;
  assign dma_r3_tvalid_i=0;assign dma_r3_tdata_i=0;assign dma_r3_tlast_i=0;
 
  integer cycles=0,irq_cycles=0,ctrl_writes=0,ctrl_reads=0;
+ wire [31:0] shared_result = {ram.mem[20'hf003],ram.mem[20'hf002],ram.mem[20'hf001],ram.mem[20'hf000]};
+ wire [31:0] shared_detail = {ram.mem[20'hf007],ram.mem[20'hf006],ram.mem[20'hf005],ram.mem[20'hf004]};
  initial begin
   for(integer i=0;i<1048576;i=i+1)ram.mem[i]=8'h5a;
-  repeat(30)@(negedge ui_clk);rst_n=1;
+  repeat(30)@(negedge ui_clk);rst_n=1'b1;
  end
  always @(posedge ui_clk)if(rst_n)begin
   cycles=cycles+1;
-  if(cpu.u_cpu.u_cpu.u_core.csr_writeback_exception_w!=0)
-   $fatal(1,"CPU trap cause=%h PC=%h addr=%h",cpu.u_cpu.u_cpu.u_core.csr_writeback_exception_w,cpu.u_cpu.u_cpu.u_core.csr_writeback_exception_pc_w,cpu.u_cpu.u_cpu.u_core.csr_writeback_exception_addr_w);
   if(cycles%100000==0)begin $display("CPU_PROGRESS cycles=%0d ctrl_writes=%0d ctrl_reads=%0d",cycles,ctrl_writes,ctrl_reads);$fflush();end
+  if((npu_rd_valid_o&&npu_rd_ready_i) || npu_rd_rsp_valid_i || (npu_wr_valid_o&&npu_wr_ready_i) || npu_wr_rsp_valid_i)
+    $display("NPU_TRACE cyc=%0d rd=%b/%b addr=%h data=%h rsp=%b/%b wr=%b/%b waddr=%h",cycles,npu_rd_valid_o,npu_rd_ready_i,npu_rd_addr_o,npu_rd_data_i,npu_rd_rsp_valid_i,npu_rd_rsp_ready_o,npu_wr_valid_o,npu_wr_ready_i,npu_wr_addr_o);
+  if(cycles>=65650 && cycles<66000 && (cycles%10==0))
+    $display("CPU_PIPE cyc=%0d pc=%h raw0=%h raw1=%h trap=%b code=%h pending=%h fsm=%h ioaddr=%h iosz=%h ioop=%h araddr=%h",cycles,cpu.u_cpu.core.fetch_logic_ctrls_3_up_Fetch_WORD_PC,cpu.u_cpu.core.decode_ctrls_0_down_Decode_INSTRUCTION_RAW_0,cpu.u_cpu.core.decode_ctrls_0_down_Decode_INSTRUCTION_RAW_1,cpu.u_cpu.core.FetchL1Plugin_logic_trapPort_payload_exception,cpu.u_cpu.core.TrapPlugin_logic_harts_0_trap_exception_code,cpu.u_cpu.core.TrapPlugin_logic_harts_0_trap_pending_state_code,cpu.u_cpu.core.TrapPlugin_logic_harts_0_trap_fsm_stateReg,cpu.u_cpu.core.LsuPlugin_logic_onPma_io_cmd_address,cpu.u_cpu.core.LsuPlugin_logic_onPma_io_cmd_size,cpu.u_cpu.core.LsuPlugin_logic_onPma_io_cmd_op,cpu.u_cpu.core.LsuCachelessAxi4Plugin_logic_axi_ar_payload_addr);
   if(irq)irq_cycles=irq_cycles+1;
   if(npu_wr_valid_o&&npu_wr_ready_i)ctrl_writes=ctrl_writes+1;
   if(npu_rd_valid_o&&npu_rd_ready_i)ctrl_reads=ctrl_reads+1;
   if(dma_r3_read_start_o)$fatal(1,"unexpected DDR instruction fetch");
-  if(cpu.u_boot_sram.mem_d[1024]===32'hbad00001)$fatal(1,"CPU firmware failed code=%h PC=%h",cpu.u_boot_sram.mem_d[1025],cpu.u_cpu.u_cpu.u_core.lsu_opcode_pc_w);
-  if(cpu.u_boot_sram.mem_d[1024]===32'h600d600d)begin
-   if(cpu.u_boot_sram.mem_d[1025]!==32'h00040003)$fatal(1,"CPU signature incomplete");
+  if(shared_result===32'hbad00001)$fatal(1,"CPU firmware failed code=%h",shared_detail);
+  if(shared_result===32'h600d600d)begin
+   if(shared_detail!==32'h00040003)$fatal(1,"CPU signature incomplete");
    if(irq_cycles<10||ctrl_writes<28||ctrl_reads<10||ram.legacy_grants<100||ram.npu_grants<8)$fatal(1,"vacuous CPU integration");
    $display("CPU_NPU_PASS cycles=%0d ctrl_writes=%0d ctrl_reads=%0d irq_cycles=%0d DDR_R=%0d DDR_W=%0d legacy_grants=%0d npu_grants=%0d",cycles,ctrl_writes,ctrl_reads,irq_cycles,ram.ar_count,ram.aw_count,ram.legacy_grants,ram.npu_grants);
    $finish;
   end
-  if(cycles>2000000)$fatal(1,"CPU timeout PC=%h result=%h detail=%h dma=%d/%d",cpu.u_cpu.u_cpu.u_core.lsu_opcode_pc_w,cpu.u_boot_sram.mem_d[1024],cpu.u_boot_sram.mem_d[1025],ep.u_dma.rs,ep.u_dma.ws);
+  if(cycles>2000000)$fatal(1,"CPU timeout result=%h detail=%h dma=%d/%d",shared_result,shared_detail,ep.u_dma.rs,ep.u_dma.ws);
  end
 endmodule

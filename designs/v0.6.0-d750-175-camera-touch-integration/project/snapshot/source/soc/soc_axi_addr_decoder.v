@@ -101,6 +101,14 @@ module soc_axi_addr_decoder #(
                 fast_legal_r = fast_line_storage_r && (burst_i == 2'b01) &&
                                (addr_i[1:0] == 2'b00) &&
                                (addr_i[11:2] <= 10'd1016);
+        end else if ((size_i == 3'd0) || (size_i == 3'd1)) begin
+            // The CPU cacheless path can issue byte/halfword reads to the
+            // shared DDR window.  The AXI32 DMA adapter aligns the physical
+            // transfer to a 32-bit word and the CPU performs lane extraction;
+            // admit only single-beat aligned requests here.
+            fast_legal_r = fast_word_window_r && (len_i == 8'd0) &&
+                           (burst_i == 2'b01) &&
+                           ((size_i == 3'd0) || (addr_i[0] == 1'b0));
         end
     end
 

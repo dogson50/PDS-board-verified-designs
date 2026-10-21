@@ -117,3 +117,11 @@ snapshot/source/soc/axi32_sync_drain_port.v
 snapshot/source/cpu/l2/l2_cache_core.v
 snapshot/source/cpu/l2/l2_line_axi_bridge.v
 snapshot/source/cpu/l2/l2_axi_unified.v
+snapshot/source/d2el/D2elCpuAxi.sv
+snapshot/source/d2el/D2elAxiMerge.v
+snapshot/source/d2el/d2el_axi64_l2_bridge.sv
+snapshot/source/d2el/d2el_l2_maint_csr.sv
+snapshot/source/d2el/VexiiRiscv.v
+snapshot/source/soc/soc_touch_irq.v
+snapshot/source/soc/soc_irq_controller.v
+snapshot/source/soc/soc_machine_timer.v

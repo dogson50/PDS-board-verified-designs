@@ -200,11 +200,11 @@ module shared_dma_fixture #(parameter DELAY=23)(
    awready<=!wactive&&!bvalid&&btimer==0&&(cycles%5!=1);
    arready<=!ractive&&!rvalid&&(cycles%7!=2);
    wready<=wactive&&(cycles%4!=1);
-   if(u_ddr.WR_S==0 && u_ddr.arb_valid)begin
+    if(u_ddr.WR_S==0 && u_ddr.arb_valid)begin
     grants<=grants+1;
-    if(u_ddr.arb_choice>=9)npu_grants<=npu_grants+1;else legacy_grants<=legacy_grants+1;
+    if(|u_ddr.arb_grant_oh[10:9])npu_grants<=npu_grants+1;else legacy_grants<=legacy_grants+1;
     for(k=0;k<11;k=k+1)begin
-     if(!u_ddr.arb_requests[k] || u_ddr.arb_choice==k)grant_wait[k]=0;
+     if(!u_ddr.arb_requests[k] || u_ddr.arb_grant_oh[k])grant_wait[k]=0;
      else begin
       grant_wait[k]=grant_wait[k]+1;
       if(grant_wait[k]>max_wait)max_wait=grant_wait[k];

@@ -77,9 +77,15 @@ module axi32_dma_read_adapter #(
     reg dma_start_q;
 
     wire [8:0] cpu_beats = {1'b0, cpu_arlen_i} + 9'd1;
-    wire valid_size = (cpu_arsize_i == 3'd2);
+    // AXI32 can service byte, halfword and word CPU reads.  The DMA stream
+    // remains word-wide; for subword reads the adapter returns the containing
+    // word and the CPU's LSU selects the requested byte lane.
+    wire valid_size = (cpu_arsize_i <= 3'd2);
     wire valid_burst = (cpu_arburst_i == 2'b01);
-    wire valid_align = (cpu_araddr_i[1:0] == 2'b00);
+    wire valid_align = (cpu_arsize_i == 3'd2) ?
+                       (cpu_araddr_i[1:0] == 2'b00) :
+                       (cpu_arsize_i == 3'd1) ? (cpu_araddr_i[0] == 1'b0) :
+                       1'b1;
     wire valid_count = (cpu_beats <= MAX_CPU_BEATS) &&
                        (DMA_DATA_WIDTH == 32);
     wire ar_ok = valid_size && valid_burst && valid_align && valid_count;

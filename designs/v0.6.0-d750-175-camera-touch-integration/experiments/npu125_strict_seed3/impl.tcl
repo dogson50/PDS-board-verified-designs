@@ -218,3 +218,8 @@ set_option -options {max_path	1000	nworst	1	report_max_skew	true	report_exceptio
 set_option -options { max_path {1000} report_max_skew {true}} [get_actions report_timing -of_objects [get_tasks pnr_1]]
 launch_tasks [get_tasks {pnr_1}] -to_action report_timing
 wait_on_tasks [get_tasks {pnr_1}] -to_action report_timing
+set_option {max_threads} {16}
+set_option -options {input_db_file	A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/experiments/npu125_strict_seed3/prj_tasks/pnr_1/place_route/d750_b044_lcd_touch_integration_pnr.adf} [get_actions gen_bit_stream -of_objects [get_tasks pnr_1]]
+set_option -options { input_db_file {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/experiments/npu125_strict_seed3/prj_tasks/pnr_1/place_route/d750_b044_lcd_touch_integration_pnr.adf}} [get_actions gen_bit_stream -of_objects [get_tasks pnr_1]]
+launch_tasks [get_tasks {pnr_1}] -to_action gen_bit_stream
+wait_on_tasks [get_tasks {pnr_1}] -to_action gen_bit_stream

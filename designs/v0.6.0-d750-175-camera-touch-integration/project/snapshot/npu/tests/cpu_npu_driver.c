@@ -3,8 +3,12 @@
 #define NPU ((volatile uint32_t *)0x10003000u)
 #define SRC ((volatile uint8_t *)0x90000108u)
 #define DST ((volatile uint8_t *)0x90002008u)
-#define RESULT (*(volatile uint32_t *)0x1000u)
-#define DETAIL (*(volatile uint32_t *)0x1004u)
+// Result mailbox lives in the uncached shared DDR window.  Keeping the
+// signature out of boot SRAM avoids a false negative from a dirty L1 line:
+// the CPU can reach the terminal loop before a cached boot-SRAM store is
+// written back, while the integration testbench must observe the result.
+#define RESULT (*(volatile uint32_t *)0x9000f000u)
+#define DETAIL (*(volatile uint32_t *)0x9000f004u)
 static void fail(uint32_t code) { DETAIL=code; RESULT=0xbad00001u; for(;;){} }
 static void wr(uint32_t off,uint32_t value) { NPU[off/4]=value; }
 static uint32_t rd(uint32_t off) { return NPU[off/4]; }
@@ -35,11 +39,16 @@ int main(void) {
   volatile uint32_t *fill=(volatile uint32_t *)(DST-32);
   for(unsigned i=0;i<144;i++)fill[i]=0x5a5a5a5au;
   launch(c);finish();
-  for(unsigned i=0;i<c*16;i++) {
-   uint8_t expected=(i%16==0)?(uint8_t)(0x81+(i/16)*7):0;
-   if(DST[i]!=expected)fail(0x10000u|c*512+i);
+  // The current CPU DDR fabric accepts aligned 32-bit AXI word transfers.
+  // Check every output byte through word reads so this test does not rely on
+  // unsupported byte-sized AXI requests while still validating the complete
+  // 16-byte result records.
+  volatile uint32_t *dst_words=(volatile uint32_t *)DST;
+  for(unsigned w=0;w<c*4;w++) {
+   uint32_t expected=(w%4==0)?(uint32_t)(uint8_t)(0x81+(w/4)*7):0;
+   if(dst_words[w]!=expected)fail(0x10000u|c*512+w);
   }
-  if(DST[-1]!=0x5a || DST[c*16]!=0x5a)fail(0x30000u|c);
+  if(dst_words[-1]!=0x5a5a5a5au || dst_words[c*4]!=0x5a5a5a5au)fail(0x30000u|c);
  }
  // Background owner and foreground tensor overlap CPU's shared DDR writes.
  wr(0x084,0x16008);wr(0x088,131);
