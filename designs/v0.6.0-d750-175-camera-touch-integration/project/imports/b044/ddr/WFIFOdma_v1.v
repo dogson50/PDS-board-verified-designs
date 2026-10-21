@@ -23,6 +23,7 @@ parameter integer MAX_BURST_LEN = 64
 input I_ui_clk,
 input I_ui_rstn,
 output [AXI_DATA_WIDTH-1:0] O_fdma_w0data,
+output [AXI_DATA_WIDTH/8-1:0] O_fdma_w0strb,
 input I_fdma_w0valid,
 input [3:0]ddr_write_mode,
 input [AXI_ADDR_WIDTH-1:0]W0_addr_base,
@@ -40,6 +41,7 @@ input  wire            I_W0_wclk,
 input  wire            I_W0_tuser,
 input  wire            I_W0_tvalid,
 input  wire [W0_DATAWIDTH-1:0] I_W0_tdata,
+input  wire [W0_DATAWIDTH/8-1:0] I_W0_tstrb,
 input  wire            I_W0_tlast,
 output wire            O_W0_tready,
 output reg [7:0]       O_W0_sync_cnt,
@@ -101,6 +103,7 @@ reg  [W0_RD_DATA_COUNT_WIDTH-1 : 0] W0_rcnt_r1,W0_rcnt_r2;
 
 wire          W0_full_pro;
 wire          O_W0_full;
+wire          O_W0_strb_full;
 
 reg W0fifo_rst;
 wire fifo_rst = (I_ui_rstn == 1'b0) | W0fifo_rst;
@@ -109,12 +112,25 @@ reg  [31:0] w_word_cnt;
 wire        pack_in_ready;
 wire        pack_out_valid;
 wire [AXI_DATA_WIDTH-1:0] pack_out_data;
+wire        strb_pack_in_ready;
+wire        strb_pack_out_valid;
+wire [AXI_DATA_WIDTH/8-1:0] strb_pack_out_data;
 wire        pack_out_ready;
 wire        in_last_word;
 wire        in_hs;
 wire        fifo_we;
 
-assign O_W0_tready = I_W0_en & pack_in_ready & (~O_W0_full);
+// The command/start signal crosses into this clock domain and the FIFO is
+// deliberately reset once for every DMA transaction.  The AXIS source may
+// assert TVALID before that reset has completed, but it must not be allowed to
+// complete a handshake: doing so would consume the first word and then erase
+// it with W0fifo_rst.  Keep TREADY low until the transaction is in S_DATA1;
+// the source will hold TVALID/data and the first beat is then accepted by the
+// live packer/FIFO.  This is the AXIS back-pressure handshake, not a fixed
+// delay, so it remains correct if the synchronizer latency changes.
+assign O_W0_tready = I_W0_en & (W0_MS == S_DATA1) & (~W0fifo_rst) &
+                     pack_in_ready & strb_pack_in_ready &
+                     (~O_W0_full) & (~O_W0_strb_full);
 assign in_hs       = I_W0_en & I_W0_tvalid & O_W0_tready;
 assign in_last_word = (effective_words_w != 0) && (w_word_cnt == effective_words_w - 1);
 
@@ -142,7 +158,7 @@ dma_stream_packer #(
 ) u_dma_stream_packer (
   .clk      (I_W0_wclk),
   .rst      (fifo_rst),
-  .in_valid (I_W0_en & I_W0_tvalid),
+  .in_valid (in_hs),
   .in_data  (I_W0_tdata),
   .in_last  (in_last_word),
   .in_ready (pack_in_ready),
@@ -151,8 +167,30 @@ dma_stream_packer #(
   .out_ready(pack_out_ready)
 );
 
-assign pack_out_ready = ~O_W0_full;
-assign fifo_we        = pack_out_valid & pack_out_ready;
+// Keep the byte strobes in the same eight-lane order as the data packer.
+// The CPU adapter marks only its payload words valid; line-padding words have
+// a zero strobe so a 32-byte DDR write does not destroy neighboring bytes.
+dma_stream_packer #(
+  .IN_DW (W0_DATAWIDTH/8),
+  .OUT_DW(AXI_DATA_WIDTH/8)
+) u_dma_stream_strobe_packer (
+  .clk      (I_W0_wclk),
+  .rst      (fifo_rst),
+  .in_valid (in_hs),
+  .in_data  (I_W0_tstrb),
+  .in_last  (in_last_word),
+  .in_ready (strb_pack_in_ready),
+  .out_valid(strb_pack_out_valid),
+  .out_data (strb_pack_out_data),
+  .out_ready(pack_out_ready)
+);
+
+assign pack_out_ready = ~O_W0_full & ~O_W0_strb_full;
+// Data and byte-mask FIFOs are a pair.  They are fed by lockstep packers,
+// but require both output-valid flags before committing one entry; this
+// prevents a transient reset/clock-domain skew from pairing a data line with
+// the next line's strobe mask.
+assign fifo_we        = pack_out_valid & strb_pack_out_valid & pack_out_ready;
 
 sfifo #(
 .DATA_WIDTH_W(AXI_DATA_WIDTH),
@@ -175,6 +213,29 @@ sfifo #(
 .dout         (O_fdma_w0data),
 .empty_flag   (W0_empty),
 .rdusedw      (W0_rcnt)
+);
+
+sfifo #(
+.DATA_WIDTH_W(AXI_DATA_WIDTH/8),
+.DATA_WIDTH_R(AXI_DATA_WIDTH/8),
+.ADDR_WIDTH_W(W0_RD_DATA_COUNT_WIDTH),
+.ADDR_WIDTH_R(W0_RD_DATA_COUNT_WIDTH),
+.AL_FULL_NUM(W0FIFO_DEPTH-2),
+.AL_EMPTY_NUM(2),
+.SHOW_AHEAD_EN(1'b1),
+.OUTREG_EN ("NOREG")
+) w0_ISPbuf_strobe_fifo (
+.rst          (fifo_rst),
+.clkw         (I_W0_wclk),
+.we           (fifo_we),
+.di           (strb_pack_out_data),
+.full_flag    (O_W0_strb_full),
+.afull        (),
+.clkr         (I_ui_clk),
+.re           (I_fdma_w0valid),
+.dout         (O_fdma_w0strb),
+.empty_flag   (),
+.rdusedw      ()
 );
 
 always @(posedge I_ui_clk) begin

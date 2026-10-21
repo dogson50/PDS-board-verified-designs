@@ -47,6 +47,7 @@ module DMA4DDR_ctrl_v1#(
     parameter integer ENABLE_R2 = 1,
     parameter integer ENABLE_R3 = 1,
     parameter integer ENABLE_R4 = 1,
+    parameter integer ENABLE_NPU = 0,
 
     // ========== 写入路径 (W0_FIFO) 参数 ==========
     //AXIS视频数据写入接口参数
@@ -114,7 +115,7 @@ module DMA4DDR_ctrl_v1#(
      // ========== 读取路径 (R3_FIFO) 参数 ==========
     //AXIS普通数据读取接口参数
     parameter integer R3_BUFDEPTH     = 2048,  // 写入 FIFO 深度 (FIFO 存储单元数)
-    parameter integer R3_DATAWIDTH    = 64,    // 写入 FIFO 数据宽度 (32-bit)
+    parameter integer R3_DATAWIDTH    = 32,    // R3 AXIS 数据宽度（当前 CPU 配置为 32-bit）
 
      // ========== 读取路径 (R4_FIFO) 参数 ==========
     //AXIS普通数据读取接口参数，默认8bit给UART字节流
@@ -125,15 +126,13 @@ module DMA4DDR_ctrl_v1#(
     input  wire            I_ui_clk,      // 模块主时钟 (UI_CLK)
     input  wire            I_ui_rstn,     // 异步低有效复位
     input  wire            sys_rst_n,
-    // Passive W0 diagnostics: done in I_ui_clk; flush/full in I_W0_wclk.
-    output wire            O_diag_w0_done,
-    output wire            O_diag_w0_flush,
-    output wire            O_diag_w0_full,
-    output wire [31:0]     O_diag_w0_input,
-    output wire [31:0]     O_diag_w0_state,
-    // Buffer number captured by WFIFO at the frame's actual DDR commit.
-    // This is a diagnostic/provenance output; it does not add a DDR channel.
-    output wire [7:0]      O_diag_w0_bufn,
+    output wire O_diag_w0_done, O_diag_w0_flush, O_diag_w0_full,
+    output wire [31:0] O_diag_w0_input, O_diag_w0_state,
+    output wire [7:0] O_diag_w0_bufn,
+    input wire I_W0_abort_toggle,
+    output wire O_W0_abort_done_toggle,
+    output wire [31:0] O_R0_frame_sequence,
+    output wire O_R0_frame_sequence_valid,
 
     // ========== 写入路径 (W0_FIFO) 接口 ==========
     //AXIS视频数据写入接口
@@ -143,8 +142,6 @@ module DMA4DDR_ctrl_v1#(
     input  wire            I_W0_tvalid,    // 写入数据有效
     input  wire [W0_DATAWIDTH-1:0] I_W0_tdata,  // 写入数据
     input  wire            I_W0_tlast,     // 写入帧尾标志
-    input  wire            I_W0_abort_toggle,
-    output wire            O_W0_abort_done_toggle,
     output wire            O_W0_tready,    // 写入 FIFO 准备就绪 (始终为 1)
     output wire [7:0]       O_W0_sync_cnt,  // 写入缓冲区同步计数器 (用于帧同步)
     input  wire [7:0]      I_W0_buf,       // 写入缓冲区索引 (来自 FDMA)
@@ -157,8 +154,10 @@ module DMA4DDR_ctrl_v1#(
     input                      I_W1_wclk,      // 写入 FIFO 时钟 (传感器时钟)
     input                      I_W1_tvalid,    // 写入数据有效
     input   [W1_DATAWIDTH-1:0] I_W1_tdata,  // 写入数据
+    input   [W1_DATAWIDTH/8-1:0] I_W1_tstrb, // 每个 32-bit AXIS 字的字节使能
     output                     O_W1_tready,
     output                     O_W1_done,
+    output                     O_W1_error,
     output               [1:0] W1_MS,
 
     // ========== 写入路径 (W2_FIFO) 接口 ==========
@@ -169,8 +168,10 @@ module DMA4DDR_ctrl_v1#(
     input                      I_W2_wclk,      // 写入 FIFO 时钟 (传感器时钟)
     input                      I_W2_tvalid,    // 写入数据有效
     input   [W2_DATAWIDTH-1:0] I_W2_tdata,  // 写入数据
+    input   [W2_DATAWIDTH/8-1:0] I_W2_tstrb, // 每个输入字的字节使能
     output                     O_W2_tready,
     output                     O_W2_done,
+    output                     O_W2_error,
     output               [1:0] W2_MS,
 
 
@@ -196,8 +197,6 @@ module DMA4DDR_ctrl_v1#(
     output wire            O_R0_tuser,     // 读取帧头标志
     output wire            O_R0_tvalid,    // 读取数据有效
     output wire [R0_DATAWIDTH-1:0] O_R0_tdata,  // 读取数据
-    output wire [31:0]      O_R0_frame_sequence,
-    output wire            O_R0_frame_sequence_valid,
     output wire            O_R0_vrst,      // 读取复位信号 (用于 FIFO 同步)
     output wire            O_R0_tlast,     // 读取帧尾标志
     output wire [7:0]      O_R0_sync_cnt,  // 读取缓冲区同步计数器
@@ -228,6 +227,11 @@ module DMA4DDR_ctrl_v1#(
     output wire [R2_DATAWIDTH-1:0] O_R2_tdata,
     output [1:0]R2_MS,
     output [31:0]R2_rdusedw,
+    // R2 原本只导出数据和 FIFO 使用量；补出完整 AXIS 握手标志，
+    // 供 CPU 本地 DMA 接口识别一拍是否有效以及是否为缓冲区末拍。
+    output wire O_R2_tvalid,
+    output wire O_R2_tlast,
+    output wire O_R2_tuser,
 
     //AXIS普通数据读取接口
     input [AXI_ADDR_WIDTH-1:0]R3_addr_base,
@@ -254,6 +258,19 @@ module DMA4DDR_ctrl_v1#(
     output wire O_R4_tlast,
     output reg  O_R4_done,
 
+    // Dedicated, UI-clock NPU channels; each request is one aligned burst
+    // of 1..16 physical beats, with its data buffered by npu_shared_dma.
+    input wire I_NW_req, input wire [31:0] I_NW_addr,
+    input wire [15:0] I_NW_beats, output wire O_NW_grant,
+    input wire [AXI_DATA_WIDTH-1:0] I_NW_data,
+    input wire [AXI_DATA_WIDTH/8-1:0] I_NW_strb,
+    output wire O_NW_take, output reg O_NW_done,
+    output wire O_NW_error, output reg O_NW_pending_b,
+    input wire I_NR_req, input wire [31:0] I_NR_addr,
+    input wire [15:0] I_NR_beats, output wire O_NR_grant,
+    output wire [AXI_DATA_WIDTH-1:0] O_NR_data,
+    output wire O_NR_valid, output reg O_NR_done,
+    output wire O_NR_error,
   input  wire         M_AXI_ACLK,
   input  wire         M_AXI_ARESETn,
     output wire [AXI_ID_WIDTH-1:0]   M_AXI_AWID,
@@ -382,13 +399,30 @@ localparam R4_RD_DATA_COUNT_WIDTH      = clog2(R4_BUFDEPTH);
 localparam integer UI_FDMA_ADDR_WIDTH = 30;
 localparam integer UI_FDMA_ID_WIDTH = AXI_ID_WIDTH;
 
+// The DDR AXI data bus is 256 bits in this board design, hence every physical
+// beat is 32 bytes.  All write clients (video W0/W3, CPU W1 and SD W2) must
+// present a beat-aligned AW address.  W1/W2 already calculate aligned bases in
+// their upstream adapters; applying the same mask here makes the controller
+// boundary robust for legacy video clients as well and prevents a sub-word
+// address from silently rotating the DDR byte lanes.
+localparam [AXI_ADDR_WIDTH-1:0] AXI_ADDR_ALIGN_MASK =
+    {AXI_ADDR_WIDTH{1'b1}} << $clog2(AXI_DATA_WIDTH/8);
+function [AXI_ADDR_WIDTH-1:0] align_axi_write_addr;
+    input [AXI_ADDR_WIDTH-1:0] addr;
+    begin
+        align_axi_write_addr = addr & AXI_ADDR_ALIGN_MASK;
+    end
+endfunction
+
 wire [AXI_ADDR_WIDTH-1:0] O_fdma_waddr;
 wire O_fdma_wareq;
 wire [15:0] O_fdma_wsize;
 wire I_fdma_wbusy;
 wire [AXI_DATA_WIDTH-1:0] O_fdma_wdata;
+wire [AXI_DATA_WIDTH/8-1:0] O_fdma_wstrb;
 wire I_fdma_wvalid;
 wire O_fdma_wready;
+wire I_fdma_werror;
 
 wire [AXI_ADDR_WIDTH-1:0] O_fdma_raddr;
 wire O_fdma_rareq;
@@ -427,7 +461,8 @@ localparam ddr2lcd_mode=0,
            ddr2udp_mode=1,
            ddr2core_mode=2,
            ddr2accel_mode=3,
-           ddr2uart_mode=4;
+           ddr2uart_mode=4,
+           ddr2npu_mode=5;
 // 语义化通道命名（不改变原模式编码）
 localparam WR_MODE_CAM0_TO_DDR = isp2ddr_mode;     // W0
 localparam WR_MODE_CPU_TO_DDR  = core2ddr_mode;    // W1
@@ -485,25 +520,41 @@ end
 else I_fdma_r4valid<=0;
 
 wire I_fdma_w0valid;wire [AXI_DATA_WIDTH-1:0] O_fdma_w0data;
+wire [AXI_DATA_WIDTH/8-1:0] O_fdma_w0strb;
+// WFIFO_VIDEO writes complete pixels and has no per-byte mask.
+assign O_fdma_w0strb = {AXI_DATA_WIDTH/8{1'b1}};
 assign I_fdma_w0valid=(ddr_write_mode==isp2ddr_mode)?I_fdma_wvalid:0;
 
 wire I_fdma_w1valid;wire [AXI_DATA_WIDTH-1:0] O_fdma_w1data;
+wire [AXI_DATA_WIDTH/8-1:0] O_fdma_w1strb;
 assign I_fdma_w1valid=(ddr_write_mode==core2ddr_mode)?I_fdma_wvalid:0;
 
 wire I_fdma_w2valid;wire [AXI_DATA_WIDTH-1:0] O_fdma_w2data;
+wire [AXI_DATA_WIDTH/8-1:0] O_fdma_w2strb;
 assign I_fdma_w2valid=(ddr_write_mode==sd2ddr_mode)?I_fdma_wvalid:0;
 
 wire I_fdma_w3valid;wire [AXI_DATA_WIDTH-1:0] O_fdma_w3data;
 assign I_fdma_w3valid=(ddr_write_mode==resize2ddr_mode)?I_fdma_wvalid:0;
 reg [AXI_DATA_WIDTH-1:0] O_fdma_wdata_r;
+reg [AXI_DATA_WIDTH/8-1:0] O_fdma_wstrb_r;
 always@(*)
-case(ddr_write_mode)
-isp2ddr_mode:O_fdma_wdata_r=O_fdma_w0data;
-core2ddr_mode:O_fdma_wdata_r=O_fdma_w1data;
-sd2ddr_mode:O_fdma_wdata_r=O_fdma_w2data;
-resize2ddr_mode:O_fdma_wdata_r=O_fdma_w3data;
-endcase
+begin
+  // Video/legacy channels have no byte mask and therefore write full
+  // 256-bit beats.  The CPU W1 channel supplies masks for aligned padding
+  // around an arbitrary 32-bit address.
+  O_fdma_wdata_r = {AXI_DATA_WIDTH{1'b0}};
+  O_fdma_wstrb_r = {AXI_DATA_WIDTH/8{1'b1}};
+  case(ddr_write_mode)
+    isp2ddr_mode: begin O_fdma_wdata_r=O_fdma_w0data; O_fdma_wstrb_r=O_fdma_w0strb; end
+    core2ddr_mode: begin O_fdma_wdata_r=O_fdma_w1data; O_fdma_wstrb_r=O_fdma_w1strb; end
+    sd2ddr_mode: begin O_fdma_wdata_r=O_fdma_w2data; O_fdma_wstrb_r=O_fdma_w2strb; end
+    resize2ddr_mode: O_fdma_wdata_r=O_fdma_w3data;
+    accel2ddr_mode: begin O_fdma_wdata_r=I_NW_data; O_fdma_wstrb_r=I_NW_strb; end
+    default: begin end
+  endcase
+end
 assign O_fdma_wdata=O_fdma_wdata_r;
+assign O_fdma_wstrb=O_fdma_wstrb_r;
 
 
 
@@ -587,11 +638,11 @@ end else begin : g_w0_disabled
     assign O_W0_sync_cnt = 8'd0;
 end
 endgenerate
+
+
 assign O_diag_w0_done = O_w0_frame_done;
 assign O_diag_w0_bufn = O_w0_frame_bufn;
-
-
-wire  [AXI_ADDR_WIDTH-1'b1:0]   W1_addr;
+wire  [AXI_ADDR_WIDTH-1:0]      W1_addr;
 wire  [1 :0] W1_MS_r;
 wire W1_REQ;
 wire [15:0] W1_burst_size_auto;
@@ -611,6 +662,7 @@ WFIFOdma_v1 #(
     .I_ui_clk        (I_ui_clk),
     .I_ui_rstn       (I_ui_rstn),
     .O_fdma_w0data   (O_fdma_w1data),
+    .O_fdma_w0strb   (O_fdma_w1strb),
     .I_fdma_w0valid  (I_fdma_w1valid),
     .ddr_write_mode  (ddr_write_mode),
     .W0_addr_base    (W1_addr_base),
@@ -628,6 +680,7 @@ WFIFOdma_v1 #(
     .I_W0_tuser      (1'b0),
     .I_W0_tvalid     (I_W1_tvalid),
     .I_W0_tdata      (I_W1_tdata),
+    .I_W0_tstrb      (I_W1_tstrb),
     .I_W0_tlast      (1'b0),
     .O_W0_tready     (O_W1_tready),
     .O_W0_sync_cnt   (W1_sync_cnt_unused),
@@ -635,10 +688,19 @@ WFIFOdma_v1 #(
 );
 
 assign O_W1_done = (W1_MS_r == S_DATA2) && (W1_MS == S_IDLE);
+// uiFDMA holds BRESP errors until the next physical write starts.  Qualify
+// that sticky indication by the selected channel so a later video/CPU write
+// cannot be mistaken for an SD transfer error.
+// Report a response error only with the completion edge of this channel.
+// uiFDMA keeps BRESP sticky until the next physical request; exposing that
+// level while the channel is idle would make a later transaction inherit the
+// previous error before its own AW/W request has even started.
+assign O_W1_error = (ddr_write_mode == core2ddr_mode) && I_fdma_werror &&
+                    (W1_MS_r == S_DATA2) && (W1_MS == S_IDLE);
 
 
 
-wire  [AXI_ADDR_WIDTH-1'b1:0]   W2_addr;
+wire  [AXI_ADDR_WIDTH-1:0]      W2_addr;
 wire  [1 :0] W2_MS_r;
 wire W2_REQ;
 wire [15:0] W2_burst_size_auto;
@@ -661,6 +723,7 @@ WFIFOdma_v1 #(
     .I_ui_clk        (I_ui_clk),
     .I_ui_rstn       (I_ui_rstn),
     .O_fdma_w0data   (O_fdma_w2data),
+    .O_fdma_w0strb   (O_fdma_w2strb),
     .I_fdma_w0valid  (I_fdma_w2valid),
     .ddr_write_mode  (ddr_write_mode),
     .W0_addr_base    (W2_addr_base),
@@ -678,6 +741,7 @@ WFIFOdma_v1 #(
     .I_W0_tuser      (1'b0),
     .I_W0_tvalid     (I_W2_tvalid),
     .I_W0_tdata      (I_W2_tdata),
+    .I_W0_tstrb      (I_W2_tstrb),
     .I_W0_tlast      (1'b0),
     .O_W0_tready     (O_W2_tready),
     .O_W0_sync_cnt   (W2_sync_cnt_unused),
@@ -691,12 +755,15 @@ end else begin : g_w2_disabled
     assign W2_sync_cnt_unused = 8'd0;
     assign W2_bufn_unused = 8'd0;
     assign O_fdma_w2data = {AXI_DATA_WIDTH{1'b0}};
+    assign O_fdma_w2strb = {AXI_DATA_WIDTH/8{1'b1}};
     assign W2_MS = S_IDLE;
     assign O_W2_tready = 1'b0;
 end
 endgenerate
 
 assign O_W2_done = (W2_MS_r == S_DATA2) && (W2_MS == S_IDLE);
+assign O_W2_error = (ddr_write_mode == sd2ddr_mode) && I_fdma_werror &&
+                    (W2_MS_r == S_DATA2) && (W2_MS == S_IDLE);
 
 
 // 例化WFIFO_VIDEO模块，实例名为u_WFIFO_VIDEO
@@ -726,6 +793,7 @@ WFIFO_VIDEO#(
     .W0FIFO_DEPTH          (W3FIFO_DEPTH),      // FIFO深度（示例：1024）
     .WDDDR_mode            (resize2ddr_mode)          // DDR模式（0=默认模式）
 ) u_W3FIFO_VIDEO (
+    .I_abort_toggle(1'b0), .O_abort_done_toggle(),
     .I_ui_clk              (I_ui_clk),   // 系统UI时钟（例：100MHz）
     .I_ui_rstn             (I_ui_rstn),  // 系统复位（低有效）
     .O_fdma_w0data         (O_fdma_w3data), // FDMA写入数据总线
@@ -769,6 +837,7 @@ WFIFO_VIDEO #(
     .W0FIFO_DEPTH          (W3FIFO_DEPTH),
     .WDDDR_mode            (resize2ddr_mode)
 ) u_W3FIFO_VIDEO (
+    .I_abort_toggle(1'b0), .O_abort_done_toggle(),
     .I_ui_clk       (I_ui_clk),
     .I_ui_rstn      (I_ui_rstn),
     .O_fdma_w0data  (O_fdma_w3data),
@@ -982,7 +1051,7 @@ always @(posedge I_ui_clk) begin
 end
 
 
-wire  [AXI_ADDR_WIDTH-1'b1:0]   R2_addr;
+wire  [AXI_ADDR_WIDTH-1:0]      R2_addr;
 wire  [1 :0] R2_MS_r;
 wire R2_REQ;
 wire [15:0] R2_burst_size_auto;
@@ -1017,6 +1086,9 @@ RFIFOdma_v1 #(
     .I_R0_rclk        (I_R2_rclk),    // 读取FIFO时钟
     .I_R0_tready      (I_R2_tready),   // 数据就绪（输入）
     .O_R0_tdata       (O_R2_tdata),   // 读取数据（24bit）
+    .O_R0_tvalid      (O_R2_tvalid),
+    .O_R0_tlast       (O_R2_tlast),
+    .O_R0_tuser       (O_R2_tuser),
     .R0_rdusedw     (r2_rdusedw_int)
 );
 end else begin : g_r2_disabled
@@ -1027,13 +1099,16 @@ end else begin : g_r2_disabled
     assign r2_rdusedw_int = {R2_RD_DATA_COUNT_WIDTH{1'b0}};
     assign R2_MS = S_IDLE;
     assign O_R2_tdata = {R2_DATAWIDTH{1'b0}};
+    assign O_R2_tvalid = 1'b0;
+    assign O_R2_tlast = 1'b0;
+    assign O_R2_tuser = 1'b0;
 end
 endgenerate
         assign R2_rdusedw = {32{1'b0}} | r2_rdusedw_int;
 
 
 
-wire  [            AXI_ADDR_WIDTH-1'b1:0]   R3_addr;
+wire  [            AXI_ADDR_WIDTH-1:0]      R3_addr;
 wire  [1 :0] R3_MS_r;
 wire R3_REQ;
 wire [15:0] R3_burst_size_auto;
@@ -1065,7 +1140,7 @@ u_RFIFOdma
 
     // -------------------------- 地址与突发配置 --------------------------
     .R0_addr_base(R3_addr_base),    // R0 读取基地址（256bit，来自配置寄存器）
-    .R0_filesize(R3_filesize),      // R0 文件大小（31bit，单位：8字节）
+    .R0_filesize(R3_filesize),      // R3 文件大小：R3_DATAWIDTH 位数据拍数
 
     // -------------------------- 控制信号 --------------------------
     .R0_read_start(R3_read_start),  // R0 读取启动信号（高有效，脉冲触发）
@@ -1089,7 +1164,7 @@ u_RFIFOdma
 );
 
 
-wire  [            AXI_ADDR_WIDTH-1'b1:0]   R4_addr;
+wire  [            AXI_ADDR_WIDTH-1:0]      R4_addr;
 wire  [1 :0] R4_MS_r;
 wire R4_REQ;
 wire [15:0] R4_burst_size_auto;
@@ -1166,10 +1241,82 @@ localparam IDLE=0,
 
 reg  [15:0]O_fdma_wsize_r;
 reg  [15:0]O_fdma_rsize_r;
+// Rotating priority across ALL old clients and both NPU directions.
+// Advance on grant, hold owner until the physical request has completed.
+reg [3:0] arb_next;
+wire arb_valid;
+reg npu_write_owner,npu_read_owner;
+wire [10:0] arb_requests={
+ (ENABLE_NPU!=0 && I_NR_req && !I_fdma_rbusy),
+ (ENABLE_NPU!=0 && I_NW_req && !I_fdma_wbusy),
+ (R4_REQ && R4_MS==S_DATA1 && !I_fdma_rbusy),
+ (R3_REQ && R3_MS==S_DATA1 && !I_fdma_rbusy),
+ (R2_REQ && R2_MS==S_DATA1 && !I_fdma_rbusy),
+ (W3_REQ && W3_MS==S_DATA1 && !I_fdma_wbusy),
+ (W2_REQ && W2_MS==S_DATA1 && !I_fdma_wbusy),
+ (W1_REQ && W1_MS==S_DATA1 && !I_fdma_wbusy),
+ (R1_REQ && R1_MS==S_DATA1 && !I_fdma_rbusy),
+ (R0_REQ && R0_MS==S_DATA1 && !I_fdma_rbusy),
+ (W0_REQ && W0_MS==S_DATA1 && !I_fdma_wbusy)};
+// Parallel circular priority: first request at/above arb_next, else
+// wrap to the first lower request. No dynamic bit index, serial search,
+// or encoded winner decode on the address/owner path. arb_next stays 0..10.
+wire [10:0] arb_masked_requests;
+wire [10:0] arb_low_grant, arb_high_grant;
+wire arb_masked_any = |arb_masked_requests;
+wire [10:0] arb_grant_oh /* synthesis syn_keep=1 */ =
+    (arb_high_grant & {11{arb_masked_any}}) |
+    (arb_low_grant & {11{!arb_masked_any}});
+genvar ag;
+generate for (ag=0; ag<11; ag=ag+1) begin : g_arb_parallel
+    assign arb_masked_requests[ag] = arb_requests[ag] && (arb_next <= ag);
+    if (ag==0) begin : g_first
+        assign arb_low_grant[ag] = arb_requests[ag];
+        assign arb_high_grant[ag] = arb_masked_requests[ag];
+    end else begin : g_rest
+        assign arb_low_grant[ag] = arb_requests[ag] && !(|arb_requests[ag-1:0]);
+        assign arb_high_grant[ag] = arb_masked_requests[ag] && !(|arb_masked_requests[ag-1:0]);
+    end
+end endgenerate
+assign arb_valid = |arb_requests;
+wire [3:0] arb_successor =
+    ({4{arb_grant_oh[0]}} & 4'd1) | ({4{arb_grant_oh[1]}} & 4'd2) |
+    ({4{arb_grant_oh[2]}} & 4'd3) | ({4{arb_grant_oh[3]}} & 4'd4) |
+    ({4{arb_grant_oh[4]}} & 4'd5) | ({4{arb_grant_oh[5]}} & 4'd6) |
+    ({4{arb_grant_oh[6]}} & 4'd7) | ({4{arb_grant_oh[7]}} & 4'd8) |
+    ({4{arb_grant_oh[8]}} & 4'd9) | ({4{arb_grant_oh[9]}} & 4'd10);
+assign O_NW_grant=(WR_S==IDLE)&&arb_valid&&arb_grant_oh[9];
+assign O_NR_grant=(WR_S==IDLE)&&arb_valid&&arb_grant_oh[10];
+assign O_NW_take=npu_write_owner&&I_fdma_wvalid;
+assign O_NW_error=O_NW_done&&I_fdma_werror;
+assign O_NR_data=I_fdma_rdata;
+assign O_NR_valid=npu_read_owner&&I_fdma_rvalid;
+reg npu_rerror;
+reg [15:0] npu_rbeats;
+assign O_NR_error=O_NR_done&&npu_rerror;
+always @(posedge I_ui_clk)begin
+ if(!I_ui_rstn)begin npu_rerror<=0;npu_rbeats<=0;O_NW_pending_b<=0;end
+ else begin
+  if(O_NR_grant)begin npu_rerror<=0;npu_rbeats<=0;end
+  if(npu_read_owner&&M_AXI_RVALID&&M_AXI_RREADY)begin
+   npu_rbeats<=npu_rbeats+1;
+   if(M_AXI_RRESP!=0 || M_AXI_RID!=0 || M_AXI_RLAST!=(npu_rbeats+1==O_fdma_rsize_r))npu_rerror<=1;
+  end
+  case({(npu_write_owner&&M_AXI_AWVALID&&M_AXI_AWREADY),
+         (npu_write_owner&&M_AXI_BVALID&&M_AXI_BREADY)})
+   2'b10:O_NW_pending_b<=1;
+   2'b01:O_NW_pending_b<=0;
+   default:;
+  endcase
+ end
+end
+
 reg [AXI_ADDR_WIDTH-1:0]O_fdma_waddr_r,O_fdma_raddr_r;
 always @(posedge I_ui_clk) begin
   if(!I_ui_rstn)begin
               WR_S            <= 2'd0;
+              arb_next<=0;npu_write_owner<=0;npu_read_owner<=0;
+              O_NW_done<=0;O_NR_done<=0;
               O_fdma_wareq_r  <= 1'd0;
               O_fdma_rareq_r  <= 1'd0;
               O_fdma_wsize_r  <= 16'd0;
@@ -1180,67 +1327,28 @@ always @(posedge I_ui_clk) begin
               ddr_read_mode<=ddr2core_mode;
   end
   else begin
+    O_NW_done<=0;O_NR_done<=0;
     case(WR_S)
     IDLE:begin
-     if(I_fdma_wbusy == 1'b0 && W0_REQ && W0_MS == S_DATA1)begin
-              O_fdma_wsize_r<=FDMA_W0X_BURST;
-              O_fdma_waddr_r<=W0_BASEADDR + {O_fdma_w0bufn,W0_addr};
-               ddr_write_mode<=isp2ddr_mode;
-              WR_S            <= WDDR_REQ;
+      if (arb_valid) begin
+        arb_next <= arb_successor;
+        npu_write_owner <= arb_grant_oh[9];
+        npu_read_owner <= arb_grant_oh[10];
+        case(1'b1) // synthesis parallel_case
+          arb_grant_oh[0]:begin O_fdma_wsize_r<=FDMA_W0X_BURST; O_fdma_waddr_r<=align_axi_write_addr(W0_BASEADDR+{O_fdma_w0bufn,W0_addr}); ddr_write_mode<=isp2ddr_mode; WR_S<=WDDR_REQ;end
+          arb_grant_oh[1]:begin O_fdma_rsize_r<=FDMA_R0X_BURST; O_fdma_raddr_r<=R0_BASEADDR+{O_fdma_r0bufn,R0_addr}; ddr_read_mode<=ddr2lcd_mode; WR_S<=RDDR_REQ;end
+          arb_grant_oh[2]:begin O_fdma_rsize_r<=FDMA_R1X_BURST; O_fdma_raddr_r<=R1_BASEADDR+{O_fdma_r1bufn,R1_addr}; ddr_read_mode<=ddr2udp_mode; WR_S<=RDDR_REQ;end
+          arb_grant_oh[3]:begin O_fdma_wsize_r<=W1_burst_size_auto; O_fdma_waddr_r<=align_axi_write_addr(W1_addr_base+W1_addr); ddr_write_mode<=core2ddr_mode; WR_S<=WDDR_REQ;end
+          arb_grant_oh[4]:begin O_fdma_wsize_r<=W2_burst_size_auto; O_fdma_waddr_r<=align_axi_write_addr(W2_addr_base+W2_addr); ddr_write_mode<=sd2ddr_mode; WR_S<=WDDR_REQ;end
+          arb_grant_oh[5]:begin O_fdma_wsize_r<=FDMA_W3X_BURST; O_fdma_waddr_r<=align_axi_write_addr(W3_BASEADDR+{O_fdma_w3bufn,W3_addr}); ddr_write_mode<=resize2ddr_mode; WR_S<=WDDR_REQ;end
+          arb_grant_oh[6]:begin O_fdma_rsize_r<=R2_burst_size_auto; O_fdma_raddr_r<=R2_addr_base+R2_addr; ddr_read_mode<=ddr2core_mode; WR_S<=RDDR_REQ;end
+          arb_grant_oh[7]:begin O_fdma_rsize_r<=R3_burst_size_auto; O_fdma_raddr_r<=R3_addr_base+R3_addr; ddr_read_mode<=ddr2accel_mode; WR_S<=RDDR_REQ;end
+          arb_grant_oh[8]:begin O_fdma_rsize_r<=R4_burst_size_auto; O_fdma_raddr_r<=R4_addr_base+R4_addr; ddr_read_mode<=ddr2uart_mode; WR_S<=RDDR_REQ;end
+          arb_grant_oh[9]:begin O_fdma_wsize_r<=I_NW_beats; O_fdma_waddr_r<=I_NW_addr; ddr_write_mode<=accel2ddr_mode; WR_S<=WDDR_REQ;end
+          arb_grant_oh[10]:begin O_fdma_rsize_r<=I_NR_beats; O_fdma_raddr_r<=I_NR_addr; ddr_read_mode<=ddr2npu_mode; WR_S<=RDDR_REQ;end
+          default:WR_S<=IDLE;
+        endcase
       end
-         else if(I_fdma_rbusy == 1'b0 && R0_REQ  && R0_MS == S_DATA1)begin
-            O_fdma_rsize_r<=FDMA_R0X_BURST;
-            O_fdma_raddr_r<=R0_BASEADDR + {O_fdma_r0bufn,R0_addr};
-            ddr_read_mode<=ddr2lcd_mode;
-            WR_S            <= RDDR_REQ;
-           end
-         else if(I_fdma_rbusy == 1'b0 && R1_REQ  && R1_MS == S_DATA1)begin
-            O_fdma_rsize_r<=FDMA_R1X_BURST;
-            O_fdma_raddr_r<=R1_BASEADDR + {O_fdma_r1bufn,R1_addr};
-            ddr_read_mode<=ddr2udp_mode;
-            WR_S            <= RDDR_REQ;
-          end
-      else  if(I_fdma_wbusy == 1'b0 && W1_REQ && W1_MS == S_DATA1)begin
-              O_fdma_wsize_r<=W1_burst_size_auto;
-              O_fdma_waddr_r<=W1_addr_base+W1_addr;
-               ddr_write_mode<=core2ddr_mode;
-              WR_S            <= WDDR_REQ;
-     end
-     else if(I_fdma_wbusy == 1'b0 && W2_REQ && W2_MS == S_DATA1)begin
-              O_fdma_wsize_r<=W2_burst_size_auto;
-              O_fdma_waddr_r<=W2_addr_base+W2_addr;
-               ddr_write_mode<=sd2ddr_mode;
-              WR_S            <= WDDR_REQ;
-     end
-     else if(I_fdma_wbusy == 1'b0 && W3_REQ && W3_MS == S_DATA1)begin
-              O_fdma_wsize_r<=FDMA_W3X_BURST;
-              O_fdma_waddr_r<=W3_BASEADDR + {O_fdma_w3bufn,W3_addr};
-               ddr_write_mode<=resize2ddr_mode;
-              WR_S            <= WDDR_REQ;
-     end
-     else if(I_fdma_rbusy == 1'b0 && R2_REQ  && R2_MS == S_DATA1)begin
-              O_fdma_rsize_r<=R2_burst_size_auto;
-              O_fdma_raddr_r<=R2_addr_base+R2_addr;
-              ddr_read_mode<=ddr2core_mode;
-              WR_S            <= RDDR_REQ;
-      end
-     else if(I_fdma_rbusy == 1'b0 && R3_REQ  && R3_MS == S_DATA1)begin
-              O_fdma_rsize_r<=R3_burst_size_auto;
-              O_fdma_raddr_r<=R3_addr_base+R3_addr;
-              ddr_read_mode<=ddr2accel_mode;
-              WR_S            <= RDDR_REQ;
-      end
-     else if(I_fdma_rbusy == 1'b0 && R4_REQ  && R4_MS == S_DATA1)begin
-              O_fdma_rsize_r<=R4_burst_size_auto;
-              O_fdma_raddr_r<=R4_addr_base+R4_addr;
-              ddr_read_mode<=ddr2uart_mode;
-              WR_S            <= RDDR_REQ;
-      end
-
-
-
-
-
     end
     WDDR_REQ: begin
               O_fdma_wareq_r  <= 1'b1;
@@ -1268,8 +1376,11 @@ always @(posedge I_ui_clk) begin
 
 
     DDR_WAIT:begin
-      if(I_fdma_wbusy==0&&I_fdma_rbusy==0)
-              WR_S            <= 0;
+      if(I_fdma_wbusy==0&&I_fdma_rbusy==0)begin
+              WR_S<=IDLE;
+              O_NW_done<=npu_write_owner;O_NR_done<=npu_read_owner;
+              npu_write_owner<=0;npu_read_owner<=0;
+      end
       end
     default:  WR_S            <= 0;
     endcase
@@ -1302,7 +1413,9 @@ uiFDMA #(
     .I_fdma_wareq(O_fdma_wareq),
     .I_fdma_wsize(O_fdma_wsize),
     .O_fdma_wbusy(I_fdma_wbusy),
+    .O_fdma_werror(I_fdma_werror),
     .I_fdma_wdata(O_fdma_wdata),
+    .I_fdma_wstrb(O_fdma_wstrb),
     .O_fdma_wvalid(I_fdma_wvalid),
     .I_fdma_wready(O_fdma_wready),
     .I_fdma_raddr(O_fdma_raddr[UI_FDMA_ADDR_WIDTH-1:0]),

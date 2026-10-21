@@ -46,11 +46,14 @@ module d750_b044_lcd_touch_integration #(
     // Active video geometry -- 720p60. Must match the DDR frame buffer.
     parameter integer H_ACTIVE         = 1280,
     parameter integer V_ACTIVE         = 720,
-    // DDR initialization watchdog, in the 175 MHz application domain.
-    // Preserve the existing 100 ms timeout.
-    parameter integer INIT_WDOG_CYCLES = 175_000_000/10,
+    // CPU application frequency for the first complete NPU build.  The
+    // verified 175 MHz CPU remains available through the explicit 175 value;
+    // the NPU=1 delivery candidate uses a real 150 MHz PLL and matching FDC.
+    parameter integer CPU_FREQ_MHZ = 150,
+    // DDR initialization watchdog, in the application domain.
+    parameter integer INIT_WDOG_CYCLES = CPU_FREQ_MHZ*1_000_000/10,
     // Only the exact value 1 elaborates the NPU, its PLL, CDC and DMA.
-    parameter integer ENABLE_NPU = 0
+    parameter integer ENABLE_NPU = 1
 )(
     // ---- board clocks and reset ----------------------------------------
     input  wire                       sys_clk,        // D18, 27 MHz
@@ -236,7 +239,10 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     end endgenerate
     wire core_clk_rst_n, ddr_ui_clk, ddr_ui_rst_n;
     assign core_clk = soc_clk_175;
-    cpu175_pll u_soc_pll (
+    // The NPU=1 delivery candidate is intentionally fixed to the real
+    // 150 MHz PLL.  The separately verified 175 MHz CPU remains archived in
+    // its own project and is not silently reused by this full-SoC build.
+    cpu150_pll u_soc_pll (
         .clkin1(ref_clk), .clkout0(soc_clk_175), .lock(soc_pll_locked)
     );
 
@@ -441,7 +447,14 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     assign video_w0_tlast = pc_w0_tlast && pc_w0_frame_enable;
 
     ethernet_video_link #(.H_ACTIVE(H_ACTIVE), .V_ACTIVE(V_ACTIVE),
-        .RX_TAP(8'h40), .MAX_PAYLOAD(1400)) u_ethernet_video_link (
+        .RX_TAP(8'h40), .MAX_PAYLOAD(1400),
+        // RX/video is the integration acceptance path.  R0 Ethernet return
+        // remains available in the standalone B044 build, but is disabled
+        // here to remove diagnostic FIFO/TX congestion from CPU timing.
+        .ENABLE_R0_RETURN(0),
+        // Keep the parameter explicit for reproducibility if R0 diagnostics
+        // are re-enabled in a later standalone Ethernet candidate.
+        .R0_FIFO_ADDR_WIDTH(16)) u_ethernet_video_link (
         .r0_pix_clk(pix_clk), .r0_pix_rst_n(pix_reset_n),
         .r0_tvalid(r0_tvalid), .r0_tready(r0_tready), .r0_tuser(r0_tuser),
         .r0_tlast(r0_tlast), .r0_tdata(r0_tdata),
@@ -1102,10 +1115,12 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     cpu_ddr_storage_subsystem #(
         .PERIPHERAL_RESET_SEPARATE(1),
         .RESET_VECTOR_ADDR (32'h00002000),
-        .BOOT_INIT_FILE("E:/PDS_test_project/d750_lcd_touch/project/snapshot/source/soc/boot_image.memh"),
+        // Keep the boot image inside this candidate so PDS and simulation do
+        // not depend on the original developer's absolute drive path.
+        .BOOT_INIT_FILE("snapshot/source/soc/boot_image.memh"),
         .CPU_ASYNC_CLOCK(0),
          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
-        .UART_CLOCK_HZ(175_000_000), .SD_CLOCK_HZ(175_000_000),
+        .UART_CLOCK_HZ(CPU_FREQ_MHZ*1_000_000), .SD_CLOCK_HZ(CPU_FREQ_MHZ*1_000_000),
         .SD_DATA_CLK_HZ(50_000_000), .SD_IO_PIPELINE(1),
         .CPU_SUPPORT_LOAD_BYPASS(1), .CPU_SUPPORT_MUL_BYPASS(1),
         .CPU_SUPPORT_MUL_E1_BYPASS(0), .CPU_REGISTER_MEM_COMPLETE(1),

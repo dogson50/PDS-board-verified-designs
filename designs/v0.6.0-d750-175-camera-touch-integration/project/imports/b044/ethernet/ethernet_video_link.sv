@@ -17,6 +17,10 @@ module ethernet_video_link #(
     parameter [7:0] RX_TAP = 8'h40,
     parameter integer MAX_PAYLOAD = 1400,
     parameter integer R0_FIFO_ADDR_WIDTH = 19,
+    // The R0 Ethernet mirror is a diagnostic return channel.  Integration
+    // builds may disable it to remove the async frame FIFO and RGMII TX
+    // packetizer from the timing-critical RX/video candidate.
+    parameter integer ENABLE_R0_RETURN = 1,
     parameter integer R0_TX_IFG_CYCLES = 500,
     // The recovered RGMII clock can deliver a complete 720p frame in a
     // short Ethernet burst.  The old 4-KB CDC FIFO overflowed before the
@@ -97,6 +101,8 @@ module ethernet_video_link #(
 
     // One PHY-management owner: the RX island below. The return serializer
     // takes its ready status and never drives MDIO or a DDR request.
+    generate
+    if (ENABLE_R0_RETURN != 0) begin : g_r0_return
     ethernet_r0_return #(.H_ACTIVE(H_ACTIVE),.V_ACTIVE(V_ACTIVE),
         .FIFO_ADDR_WIDTH(R0_FIFO_ADDR_WIDTH),.MAX_PAYLOAD_BYTES(MAX_PAYLOAD),
         .TX_IFG_CYCLES(R0_TX_IFG_CYCLES)) u_r0_return (
@@ -113,6 +119,21 @@ module ethernet_video_link #(
         .overflow_count(r0_tap_overflow_count),.fifo_high_water(r0_tap_fifo_high_water),
         .packet_count(mirror_packet_count),.frame_count(mirror_frame_count),.drop_count(mirror_drop_count)
     );
+    end else begin : g_r0_return_disabled
+        assign phy0_txc = 1'b0;
+        assign phy0_txctrl = 1'b0;
+        assign phy0_txd = 4'b0;
+        assign r0_tap_pixel_count = 32'b0;
+        assign r0_tap_frame_count = 32'b0;
+        assign r0_tap_complete_count = 32'b0;
+        assign r0_tap_drop_count = 32'b0;
+        assign r0_tap_overflow_count = 32'b0;
+        assign r0_tap_fifo_high_water = 32'b0;
+        assign mirror_packet_count = 32'b0;
+        assign mirror_frame_count = 32'b0;
+        assign mirror_drop_count = 32'b0;
+    end
+    endgenerate
 
     // Capture the RGMII data/control with the raw PHY RXC edge, while the
     // B008 removes the RX PLL entirely. The regional fabric clock and the IO

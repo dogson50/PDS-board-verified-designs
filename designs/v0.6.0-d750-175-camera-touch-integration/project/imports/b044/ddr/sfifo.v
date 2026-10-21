@@ -64,8 +64,8 @@ module sfifo #(
   // reset independently and synchronously in each local clock domain.  The
   // downstream state flops use rst_w/rst_r rather than the raw cross-domain
   // reset, preventing a reset-removal path from the other clock domain.
-  (* ASYNC_REG = "TRUE" *) reg [1:0] rst_w_sync;
-  (* ASYNC_REG = "TRUE" *) reg [1:0] rst_r_sync;
+  (* PAP_ASYNC_REG=1, syn_preserve=1 *) reg [1:0] rst_w_sync;
+  (* PAP_ASYNC_REG=1, syn_preserve=1 *) reg [1:0] rst_r_sync;
   wire rst_w = rst_w_sync[1];
   wire rst_r = rst_r_sync[1];
 

@@ -60,22 +60,22 @@ localparam    S_DATA2 = 2'd3;
 // new requests, let any already granted burst finish, then reset BOTH sides
 // of the FIFO (including pack_cnt). A quiet guard covers the FDMA request to
 // busy latency. Do not publish an aborted frame as a completed DDR buffer.
-(* ASYNC_REG = "TRUE" *) reg [1:0] abort_sync;
+(* PAP_ASYNC_REG=1, syn_preserve=1, syn_keep=1 *) reg abort_meta_q,abort_sync_q;
 reg abort_seen;
 reg [1:0] abort_state;
 reg [4:0] abort_count;
-wire abort_event = PACKET_MODE && (abort_sync[1] != abort_seen);
+wire abort_event = PACKET_MODE && (abort_sync_q != abort_seen);
 wire abort_busy = PACKET_MODE && ((abort_state != 0) || abort_event);
 wire packet_fifo_reset = PACKET_MODE && (abort_state == 2);
 always @(posedge I_ui_clk or negedge I_ui_rstn) begin
     if (!I_ui_rstn) begin
-        abort_sync<=0; abort_seen<=0; abort_state<=0; abort_count<=0;
+        abort_meta_q<=0;abort_sync_q<=0; abort_seen<=0; abort_state<=0; abort_count<=0;
         O_abort_done_toggle<=0;
     end else begin
-        abort_sync <= {abort_sync[0],I_abort_toggle};
+        abort_meta_q<=I_abort_toggle;abort_sync_q<=abort_meta_q;
         case (abort_state)
             0: if (abort_event) begin
-                abort_seen<=abort_sync[1]; abort_state<=1; abort_count<=0;
+                abort_seen<=abort_sync_q; abort_state<=1; abort_count<=0;
             end
             1: if (I_fdma_wbusy) abort_count<=0;
                else if (abort_count==31) begin abort_state<=2; abort_count<=0; end
@@ -137,7 +137,8 @@ wire [9:0] read_used_10 = W0_rcnt;
 assign O_diag_input = {input_used_12,input_at_eof};
 assign O_diag_state = {abort_state,I_fdma_wbusy,W0_empty,W0_MS,W0_bcnt,read_used_10};
 reg          w0fifo_rst_done_r1 = 1'b0, w0fifo_rst_done_r2 = 1'b0, w0fifo_rst_done_r3 = 1'b0;
-reg           w0fs_r1,w0fs_r2,w0fs_r3,w0fs_r4;
+(* PAP_ASYNC_REG=1, syn_preserve=1 *) reg w0fs_r1,w0fs_r2;
+reg w0fs_r3,w0fs_r4;
 
 wire            w0_fs;
 assign          w0_fs              = {w0fs_r4,w0fs_r3} == 2'b10 ? 1 : 0;

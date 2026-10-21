@@ -46,6 +46,9 @@ reg[1:0]job_status;
 reg[127:0]cmd_stage,cmd_desc;
 reg[3:0]stage_mask;
 reg cmd_pending,comp_valid;
+wire fenced,dma_busy,bus_error;
+wire shared_rd_cmd_ready,shared_rd_valid,shared_rd_last,shared_rd_error,shared_wr_cmd_ready,shared_wr_ready,shared_wr_error;
+wire[63:0]shared_rd_data;wire[7:0]shared_rd_keep;
 // One software-owned raw transaction, including the unpopped completion.
 reg raw_outstanding,submit_error;
 reg[31:0]raw_accepted_count,raw_retired_count,raw_popped_count;
@@ -124,7 +127,6 @@ always @(posedge clk)begin
 end
 wire[7:0]c_tag;wire[1:0]c_status,layer_status;
 wire[31:0]issued,completed,rd_bytes,wr_bytes,pending_b;
-wire fenced,dma_busy,bus_error;
 reg clear_dma_error,bg_start;
 reg[31:0]bg_addr,bg_words;
 wire bg_busy;
@@ -163,8 +165,6 @@ npu_view_tile_reuse u_view_tile_reuse(
 wire post_ready,post_done_valid,post_busy;wire[1:0]post_done_status;
 wire[31:0]post_cfg_read,post_rd_addr;wire[15:0]post_rd_len;
 wire post_rd_cmd,post_rd_ready,post_rd_valid,post_rd_last,post_rd_error;
-wire shared_rd_cmd_ready,shared_rd_valid,shared_rd_last,shared_rd_error,shared_wr_cmd_ready,shared_wr_ready,shared_wr_error;
-wire[63:0]shared_rd_data;wire[7:0]shared_rd_keep;
 assign rd_cmd_ready=shared_rd_cmd_ready&&!native_active&&!view_active&&!post_active;
 assign rd_valid=shared_rd_valid&&!native_active&&!view_active&&!post_active;
 assign rd_data=shared_rd_data;assign rd_keep=shared_rd_keep;assign rd_last=shared_rd_last;

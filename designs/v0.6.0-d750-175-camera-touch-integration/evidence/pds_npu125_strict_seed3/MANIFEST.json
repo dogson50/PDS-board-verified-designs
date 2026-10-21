@@ -1,0 +1,32 @@
+{
+  "candidate": "npu125_strict_seed3",
+  "enable_npu": 1,
+  "cpu_clock_constraint_mhz": 125,
+  "pds_summary": "All Constraints Met",
+  "soc_clk_125_fmax_mhz": 131.6656,
+  "soc_clk_125_slow_setup_slack_ns": 0.405,
+  "ddrphy_sysclk_fmax_mhz": 131.4752,
+  "ddrphy_sysclk_slow_setup_slack_ns": 0.394,
+  "npu_clk_50_fmax_mhz": 53.4731,
+  "npu_clk_50_slow_setup_slack_ns": 1.299,
+  "phy0_rxc_fmax_mhz": 211.9093,
+  "phy0_rxc_slow_setup_slack_ns": 2.481,
+  "bitstream_generated": false,
+  "fpga_board_tested": false,
+  "npu_endpoint_sim": {
+    "status": "PASS",
+    "log": "../sim/modelsim_npu_endpoint_20261022j/run_from_pf26.log",
+    "signature": "NPU_ENDPOINT_PASS native_tensor channels=16 read_error=2 write_error=2 irq=1",
+    "errors": 0
+  },
+  "cpu_npu_soc_sim": {
+    "status": "BLOCKED",
+    "reason": "旧层级探针 u_cpu/arb_choice 与当前 RTL 层级不一致，加载阶段失败"
+  },
+  "key_sha256": {
+    "main125_npu_strict.fdc": "3b18016cdf83b17722d657d3db9ecd1ad1afbb35237fa92dfc220a3a81aa1c6b",
+    "cpu125_pll.v": "08266fad32bd30f10012dfc19cface31679e9695f132f5f7430aab20deb1662b",
+    "npu50_pll.v": "df64ae3b23e9b7b8a4d023005a168c1f4707bcb3f7a84a6762cf473712ba13bb",
+    "run_npu125_strict_seed3_local.tcl": "15a147415f65a065cf29a3e6108958520b310bb80c56feb73a2d874de51c67d4"
+  }
+}

@@ -185,6 +185,7 @@ module bbl_im2col_engine128 #(
     reg prep_in_range_r;
     reg [ADDR_W-1:0] prep_phys_row_r;
     reg [3:0] prep_byte_r;
+    reg [ADDR_W-1:0] prep_calc_phys_row_w;
     // S66 integrated mode keeps a signed byte offset for the current lane,
     // the current K origin, and the x=0 row origin.  Runtime movement is only
     // add/subtract; standalone mode continues to use the legacy formula.
@@ -826,7 +827,6 @@ module bbl_im2col_engine128 #(
     integer prep_calc_y_i,prep_calc_x_i,prep_calc_pixel_i;
     integer prep_calc_linear_i,prep_calc_row_i;
     reg prep_calc_in_range_w;
-    reg [ADDR_W-1:0] prep_calc_phys_row_w;
     reg [3:0] prep_calc_byte_w;
     always @* begin
         prep_calc_y_i = prep_sel_y_stride_w + prep_sel_kernel_y_w -

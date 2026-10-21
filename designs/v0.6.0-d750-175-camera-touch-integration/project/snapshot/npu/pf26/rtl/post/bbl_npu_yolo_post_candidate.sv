@@ -141,6 +141,10 @@ module npu_yolo_post_candidate #(
     wire cand_store_we_w=rst_n && (state_r==S_INSERT);
     wire [8:0] mmio_read_addr_w=(cfg_wr_i && cfg_addr_i==12'h650) ? cfg_data_i[8:0] : record_index_r;
     reg [8:0] primary_read_addr_w,lookahead_read_addr_w;
+    wire [183:0] cand_prev_record_w;
+    reg [183:0] cand_store_data_w;
+    reg det_store_we_w;
+    wire [183:0] det_store_data_w;
     // Prepare the addresses needed AFTER this edge, not the currently consumed
     // addresses. Insertion shifts downward; the existing NMS arithmetic prefix
     // still runs in SCAN / preceding PAIR with no added latency or bubble.
@@ -190,7 +194,7 @@ module npu_yolo_post_candidate #(
     post_record_sdp #(.DEPTH(64),.ADDR_W(6)) u_det_mmio(
         .clk(clk),.we_i(rst_n && det_store_we_w),.waddr_i(nms_kept_r[5:0]),.wdata_i(det_store_data_w),
         .raddr_i(mmio_read_addr_w[5:0]),.rdata_o(det_mmio_record_q));
-    wire [183:0] cand_prev_record_w=cand_valid_r[insert_index_r-1] ? primary_record_q : 184'd0;
+    assign cand_prev_record_w=cand_valid_r[insert_index_r-1] ? primary_record_q : 184'd0;
     wire [183:0] cand_i_record_w=cand_valid_r[nms_i_r] ? primary_record_q : 184'd0;
     wire [8:0] nms_pref_j_w=(state_r==S_NMS_SCAN) ? (nms_i_r+9'd1) :
         (state_r==S_NMS_WARM) ? (nms_j_r+9'd1) : (nms_j_r+9'd2);
@@ -269,8 +273,6 @@ module npu_yolo_post_candidate #(
         begin rec=det_record(idx); det_anchor_r=rec[183:152]; end
     endfunction
 `endif
-    reg [183:0] cand_store_data_w;
-    reg det_store_we_w;
     always @* begin
         cand_store_data_w={insert_anchor_r,insert_cls_r,insert_score_r,insert_y2_r,insert_x2_r,insert_y1_r,insert_x1_r};
         if(insert_index_r!=0 && insert_score_r>cand_prev_record_w[143:128])
@@ -285,7 +287,7 @@ module npu_yolo_post_candidate #(
             default:begin end
         endcase
     end
-    wire [183:0] det_store_data_w=cand_i_record_w;
+    assign det_store_data_w=cand_i_record_w;
     always @(posedge clk or negedge rst_n)begin
         if(!rst_n)begin cand_valid_r<=0;det_valid_r<=0;end
         else begin

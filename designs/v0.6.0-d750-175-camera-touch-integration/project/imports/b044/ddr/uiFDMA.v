@@ -60,7 +60,8 @@ input                                      I_fdma_wareq          ,//FDMAдͨ��
 input   wire [15 : 0]                      I_fdma_wsize          ,//FDMAдͨ��һ��FDMA�Ĵ����С                                            
 output                                     O_fdma_wbusy          ,//FDMA����BUSY״̬��AXI��������д����  
 				
-input   wire [M_AXI_DATA_WIDTH-1 :0]       I_fdma_wdata		     ,//FDMAд����
+input   wire [M_AXI_DATA_WIDTH-1 :0]       I_fdma_wdata             ,
+input   wire [M_AXI_DATA_WIDTH/8-1 :0]     I_fdma_wstrb		     ,//FDMAд����
 output  wire                               O_fdma_wvalid         ,//FDMAд��Ч
 input	wire                               I_fdma_wready		 ,//FDMAд׼���ã��û�����д����
 
@@ -113,8 +114,10 @@ input   wire [M_AXI_ID_WIDTH-1 : 0] 		M_AXI_RID			,
 input   wire [M_AXI_DATA_WIDTH-1 : 0] 	    M_AXI_RDATA			,	 
 input   wire [1 : 0] 						M_AXI_RRESP			,	 
 input   wire  								M_AXI_RLAST			,	 
-input   wire  								M_AXI_RVALID		,    
-output  wire  								M_AXI_RREADY				
+input   wire  								M_AXI_RVALID		,
+output  wire  								M_AXI_RREADY				,
+// Sticky write-response error for the current FDMA transaction.
+output  wire                                 O_fdma_werror
 	);
 
 //��������λ��
@@ -136,6 +139,7 @@ wire    [M_AXI_DATA_WIDTH-1 : 0]        axi_wdata   ;       //AXI4 д����
 wire                                    axi_wlast   ;       //AXI4 дLAST�ź�
 reg                                     axi_wvalid  = 1'b0; //AXI4 д������Ч
 wire                                    w_next= (M_AXI_WVALID & M_AXI_WREADY);//��valid ready�źŶ���Ч������AXI4���ݴ�����Ч
+wire                                    axi_wlast_hs;
 reg   [8 :0]                            wburst_len  = 1  ;  //д�����axi burst���ȣ�������Զ�����ÿ��axi�����burst ����
 reg   [8 :0]                            wburst_cnt  = 0  ;  //ÿ��axi bust�ļ�����
 reg   [15:0]                            wfdma_cnt   = 0  ;  //fdma��д���ݼ�����
@@ -154,7 +158,7 @@ assign M_AXI_AWPROT     = 3'h0;
 assign M_AXI_AWQOS      = 4'h0;
 assign M_AXI_AWVALID         = axi_awvalid;
 assign M_AXI_WDATA      = axi_wdata;
-assign M_AXI_WSTRB      = {(AXI_BYTES){1'b1}};//�������е�WSTRBΪ1�������������������Ч
+assign M_AXI_WSTRB      = I_fdma_wstrb;//�������е�WSTRBΪ1�������������������Ч
 assign M_AXI_WLAST      = axi_wlast;
 assign M_AXI_WVALID     = axi_wvalid & I_fdma_wready;//д������Ч�������������I_fdma_wready��Ч
 assign M_AXI_BREADY     = 1'b1;
@@ -166,15 +170,51 @@ assign M_AXI_WID        = {M_AXI_ID_WIDTH{1'b0}};
 assign  axi_wdata        = I_fdma_wdata;
 assign  O_fdma_wvalid      = w_next;
 reg     fdma_wstart_locked = 1'b0;
+// AXI4 separates the final W beat from the write response.  Keep the FDMA
+// channel busy after WLAST until BVALID/BREADY handshake; otherwise the
+// controller can report completion while DDR still owns the write.
+reg     fdma_wdata_done = 1'b0;
+reg     fdma_werror_r = 1'b0;
 wire    fdma_wend;
 wire    fdma_wstart;
+// An FDMA descriptor can span many AXI bursts. Count every AW/B pair;
+// the first B after the final W is not necessarily the final response.
+reg [15:0] pending_write_responses = 0;
+wire fdma_aw_fire = M_AXI_AWVALID && M_AXI_AWREADY;
+wire fdma_b_fire = M_AXI_BVALID && M_AXI_BREADY;
+always @(posedge M_AXI_ACLK) begin
+    if (!M_AXI_ARESETN || fdma_wstart)
+        pending_write_responses <= 0;
+    else case ({fdma_aw_fire, fdma_b_fire})
+        2'b10: pending_write_responses <= pending_write_responses + 1'b1;
+        2'b01: pending_write_responses <= pending_write_responses - 1'b1;
+        default: ;
+    endcase
+end
+
 assign   O_fdma_wbusy = fdma_wstart_locked ;
+assign   O_fdma_werror = fdma_werror_r;
 //������д������fdma_wstart_locked��������Ч��ֱ������FDMAд����
 always @(posedge M_AXI_ACLK)
-    if(M_AXI_ARESETN == 1'b0 || fdma_wend == 1'b1 )
+    if(M_AXI_ARESETN == 1'b0)
+        fdma_wstart_locked <= 1'b0;
+    else if(((fdma_wdata_done == 1'b1) || (fdma_wend == 1'b1)) &&
+            fdma_b_fire && (pending_write_responses == 1) && !fdma_aw_fire)
         fdma_wstart_locked <= 1'b0;
     else if(fdma_wstart)
         fdma_wstart_locked <= 1'b1;                                
+
+// AXI BRESP is meaningful only on a BVALID/BREADY handshake.  The original
+// reference design waited for that handshake but discarded BRESP, which could
+// turn a DDR SLVERR/DECERR into a false DMA success.  Hold the error until the
+// next FDMA request so the channel owner can sample it after busy drops.
+always @(posedge M_AXI_ACLK)
+    if(M_AXI_ARESETN == 1'b0)
+        fdma_werror_r <= 1'b0;
+    else if(fdma_wstart)
+        fdma_werror_r <= 1'b0;
+    else if(M_AXI_BVALID && M_AXI_BREADY && (M_AXI_BRESP != 2'b00))
+        fdma_werror_r <= 1'b1;
 //����fdma_wstart�źţ������źű���1��  M_AXI_ACLKʱ������
 assign fdma_wstart = (fdma_wstart_locked == 1'b0 && I_fdma_wareq == 1'b1);    
         
@@ -184,7 +224,7 @@ always @(posedge M_AXI_ACLK)
     if(M_AXI_ARESETN == 1'b0 || fdma_wstart)
         axi_wlast_addr_r <= 1'b0;
     else
-        axi_wlast_addr_r <= axi_wlast;
+        axi_wlast_addr_r <= axi_wlast_hs;
 
 always @(posedge M_AXI_ACLK)
     if(fdma_wstart)    
@@ -200,9 +240,10 @@ always @(posedge M_AXI_ACLK)begin
 end
 // axi_wstart_locked�����ô���һ��axiдburst�������ڽ����С�
 always @(posedge M_AXI_ACLK)
-    if((fdma_wstart_locked == 1'b1) &&  axi_wstart_locked == 1'b0)
+    if((fdma_wstart_locked == 1'b1) &&  axi_wstart_locked == 1'b0 &&
+       fdma_wdata_done == 1'b0 && fdma_wend == 1'b0)
         axi_wstart_locked <= 1'b1; 
-    else if(axi_wlast == 1'b1 || fdma_wstart == 1'b1)
+    else if(axi_wlast_hs == 1'b1 || fdma_wstart == 1'b1)
         axi_wstart_locked <= 1'b0;
         
 //AXI4 addr valid and write addr----------------------------------- 
@@ -215,7 +256,7 @@ always @(posedge M_AXI_ACLK)
 always @(posedge M_AXI_ACLK)
     if((axi_wstart_locked_r1 == 1'b1) &&  axi_wstart_locked_r2 == 1'b0)
         axi_wvalid <= 1'b1;
-    else if(axi_wlast == 1'b1 || axi_wstart_locked == 1'b0)
+    else if(axi_wlast_hs == 1'b1 || axi_wstart_locked == 1'b0)
         axi_wvalid <= 1'b0;//   
 //AXI4 write data burst len counter----------------------------------
 always @(posedge M_AXI_ACLK)
@@ -224,14 +265,18 @@ always @(posedge M_AXI_ACLK)
     else if(w_next)
         wburst_cnt <= wburst_cnt + 1'b1;    
             
-assign axi_wlast = (w_next == 1'b1) && (wburst_cnt == M_AXI_AWLEN);
+// WLAST is part of the AXI payload and must remain stable while WVALID is
+// asserted and the DDR slave holds WREADY low.  Use a separate handshake
+// predicate for all internal state transitions that consume the last beat.
+assign axi_wlast = (M_AXI_WVALID == 1'b1) && (wburst_cnt == M_AXI_AWLEN);
+assign axi_wlast_hs = axi_wlast && M_AXI_WREADY;
 //fdma write data burst len counter----------------------------------
 reg wburst_len_req = 1'b0;
 reg [15:0] fdma_wleft_cnt =16'd0;
 
 // wburst_len_req�ź����Զ�����ÿ��axi��Ҫburst�ĳ���
 always @(posedge M_AXI_ACLK)
-        wburst_len_req <= fdma_wstart|axi_wlast;
+        wburst_len_req <= fdma_wstart|axi_wlast_hs;
 
 // fdma_wleft_cnt���ڼ�¼һ��FDMAʣ����Ҫ�������������  
 always @(posedge M_AXI_ACLK)
@@ -245,6 +290,16 @@ always @(posedge M_AXI_ACLK)
     end
 //�����һ�����ݵ�ʱ�򣬲���fdma_wend�źŴ�������fdma�������
 assign  fdma_wend = w_next && (fdma_wleft_cnt == 1 );
+always @(posedge M_AXI_ACLK)
+    if(M_AXI_ARESETN == 1'b0)
+        fdma_wdata_done <= 1'b0;
+    else if(fdma_wstart)
+        fdma_wdata_done <= 1'b0;
+    else if(fdma_wend)
+        // Retain this flag even if BVALID happens in the same cycle.  It also
+        // prevents axi_wstart_locked from opening a phantom second burst
+        // while the original write response is being accepted.
+        fdma_wdata_done <= 1'b1;
 //һ��axi�����ĳ�����256��˵�����256���Զ���ֶ�δ���
 always @(posedge M_AXI_ACLK)begin
     if(M_AXI_ARESETN == 1'b0)begin
@@ -451,8 +506,3 @@ assign  fdma_rend = r_next && (fdma_rleft_cnt_d == 1 );
 
 		              		   
 endmodule
-
-
-
-
-

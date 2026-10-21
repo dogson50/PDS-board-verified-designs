@@ -111,6 +111,11 @@ module soc_boot_sram #(
     reg d_wlast_q [0:7];
     reg [1:0] d_bresp_q;
     reg [3:0] d_commit_idx_q;
+    // Word address used by the serialized write-back engine.  Keeping this
+    // address in a register avoids rebuilding (d_awaddr_q >> 2) + index on
+    // every BRAM access.  The old expression created a long, high-fanout
+    // address path in the integrated design.
+    reg [31:0] d_commit_addr_q;
     reg d_commit_read_q;
     reg [31:0] d_merge_old_q;
     reg [31:0] merged_word;
@@ -159,6 +164,7 @@ module soc_boot_sram #(
             d_awaddr_q <= 0; d_awlen_q <= 0;
             d_awid_q <= 0; d_w_count_q <= 0; d_write_error_q <= 1'b0;
             d_bresp_q <= 2'b00; d_commit_idx_q <= 0;
+            d_commit_addr_q <= 0;
             d_commit_read_q <= 1'b0; d_merge_old_q <= 32'b0;
         end else begin
             if (i_ar_hs) begin
@@ -229,6 +235,7 @@ module soc_boot_sram #(
                     d_bvalid_q <= 1'b1;
                 else begin
                     d_commit_idx_q <= 0;
+                    d_commit_addr_q <= d_awaddr_q >> 2;
                     d_commit_read_q <= 1'b1;
                 end
             end
@@ -237,7 +244,7 @@ module soc_boot_sram #(
             // applying byte strobes.  This extra cycle keeps both replicated
             // memories in a strict 1R1W inference template.
             if (d_commit_read_q) begin
-                d_merge_old_q <= mem_d[(d_awaddr_q >> 2) + d_commit_idx_q];
+                d_merge_old_q <= mem_d[d_commit_addr_q];
                 d_commit_read_q <= 1'b0;
                 d_write_active_q <= 1'b1;
             end
@@ -250,13 +257,14 @@ module soc_boot_sram #(
                 if (d_wstrb_q[d_commit_idx_q][1]) merged_word[15:8]  = d_wdata_q[d_commit_idx_q][15:8];
                 if (d_wstrb_q[d_commit_idx_q][2]) merged_word[23:16] = d_wdata_q[d_commit_idx_q][23:16];
                 if (d_wstrb_q[d_commit_idx_q][3]) merged_word[31:24] = d_wdata_q[d_commit_idx_q][31:24];
-                mem_i[(d_awaddr_q >> 2) + d_commit_idx_q] <= merged_word;
-                mem_d[(d_awaddr_q >> 2) + d_commit_idx_q] <= merged_word;
+                mem_i[d_commit_addr_q] <= merged_word;
+                mem_d[d_commit_addr_q] <= merged_word;
                 if (d_commit_idx_q + 1'b1 >= d_w_count_q) begin
                     d_write_active_q <= 1'b0;
                     d_bvalid_q <= 1'b1;
                 end else begin
                     d_commit_idx_q <= d_commit_idx_q + 1'b1;
+                    d_commit_addr_q <= d_commit_addr_q + 1'b1;
                     d_commit_read_q <= 1'b1;
                     d_write_active_q <= 1'b0;
                 end

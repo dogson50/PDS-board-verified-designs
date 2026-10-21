@@ -111,6 +111,8 @@ module bbl_preprocess_resize_bilinear #(
     reg [15:0] dst_w_r, dst_h_r;
     reg [15:0] pad_left_r, pad_top_r;
     reg [31:0] step_x_r, step_y_r;
+    reg [15:0] load_x_r, load_y_r;
+    reg [15:0] sample_x0_r, sample_x1_r;
     reg        swap_rb_r;
     reg signed [31:0] quant_mul_r;
     reg [5:0] quant_shift_r;
@@ -134,14 +136,12 @@ module bbl_preprocess_resize_bilinear #(
         .a_addr_i(line_a_addr_w),.a_wdata_i(s_pixel_i),.a_rdata_o(line_odd_a_w),
         .b_en_i(1'b1),.b_addr_i(line_b_addr_w),.b_rdata_o(line_odd_b_w));
 
-    reg [15:0] load_x_r, load_y_r;
     reg [16:0] loaded_rows_r;
     reg        input_complete_r;
 
     reg [15:0] dst_x_r, dst_y_r;
     reg [47:0] x_phase_r, y_phase_r;
 
-    reg [15:0] sample_x0_r, sample_x1_r;
     reg [15:0] sample_y0_r, sample_y1_r;
     reg [15:0] frac_x_r, frac_y_r;
     reg [23:0] p00_r, p01_r, p10_r, p11_r;

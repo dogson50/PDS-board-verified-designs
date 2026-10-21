@@ -160,6 +160,7 @@ module bbl_gemm_engine #(
     wire rd_req_ready_w = !rd_req_valid_r || (rd0_ready_i && rd1_ready_i);
     wire rd_current_capture_w = (state_r == S_FETCH) && (issue_count_r < k_r) &&
                                 rd_req_ready_w;
+    wire drain_slot_ready_w;
     // Only prefetch across output-channel GEMMs that reuse exactly the same A
     // tile. Besides being the useful case, this keeps the top-level shadow-slot
     // selection invariant while B/base/destination change for the next group.
@@ -278,7 +279,7 @@ module bbl_gemm_engine #(
 
     // The completed compute context may snapshot when the slot is empty, or in
     // the same cycle that the previous completion is accepted.
-    wire drain_slot_ready_w = !shadow_valid_r || done_fire_w;
+    assign drain_slot_ready_w = !shadow_valid_r || done_fire_w;
     wire normal_snapshot_fire_w = (state_r == S_DWAIT) && drain_slot_ready_w;
     wire roll_snapshot_fire_w = roll_valid_r && roll_inflight_r &&
         (roll_count_r + 1'b1 >= roll_limit_r) && drain_slot_ready_w;

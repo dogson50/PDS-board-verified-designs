@@ -3318,6 +3318,9 @@ module VexiiRiscv (
   wire                execute_ctrl4_down_LsuL1_STORE_lane0;
   wire                execute_ctrl4_down_LsuL1Plugin_logic_NEED_UNIQUE_lane0;
   wire                execute_ctrl4_down_LsuL1Plugin_logic_WAYS_HIT_lane0;
+  // The four way-hit bits fan out into the 32-bit L1D data mux and several
+  // control consumers.  Bound fanout so the implementation can replicate
+  // these controls near the data slices instead of routing one long net.
   reg        [3:0]    execute_ctrl3_down_LsuL1Plugin_logic_WAYS_HITS_lane0;
   wire       [0:0]    execute_ctrl3_down_LsuL1Plugin_logic_SHARED_lane0_plru_0;
   wire       [1:0]    execute_ctrl3_down_LsuL1Plugin_logic_SHARED_lane0_plru_1;

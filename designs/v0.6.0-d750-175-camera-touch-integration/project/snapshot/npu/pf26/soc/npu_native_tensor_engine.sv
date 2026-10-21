@@ -25,6 +25,12 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
  reg[63:0]val_product,val_in,val_out;
  reg[32:0]val_src_end,val_dst_end;
  reg scalar_bad;
+    reg[31:0]cfg_src,cfg_dst,cfg_bytes,cfg_hw,cfg_channels,cfg_mode,cfg_norm;
+    reg[7:0]lut[0:255]; reg[255:0]lut_written;
+    reg signed[15:0]cfg_mul[0:15],job_mul[0:15];
+    reg[4:0]cfg_shift[0:15],job_shift[0:15];
+    reg signed[7:0]cfg_zp[0:15],job_zp[0:15];reg[15:0]coeff_written;
+    reg[3:0]coeff_index;
  always@(posedge clk)if(rst_n&&state==VALIDATE)val_product<=val_mul_a*val_mul_b;
  // Scalar verdict uses only the acceptance-edge configuration. It does not
  // include products, whole-byte limits or address+length arithmetic.
@@ -43,12 +49,6 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
   endcase
   if(cfg_src[2:0]!=0||cfg_dst[2:0]!=0)scalar_bad=1;
  end
- reg[31:0]cfg_src,cfg_dst,cfg_bytes,cfg_hw,cfg_channels,cfg_mode,cfg_norm;
- reg[7:0]lut[0:255]; reg[255:0]lut_written;
- reg signed[15:0]cfg_mul[0:15],job_mul[0:15];
- reg[4:0]cfg_shift[0:15],job_shift[0:15];
- reg signed[7:0]cfg_zp[0:15],job_zp[0:15];reg[15:0]coeff_written;
- reg[3:0]coeff_index;
  reg[31:0]src,dst;reg[15:0]in_bytes,out_bytes,h,w;reg[4:0]channels;
  reg[2:0]mode;reg[4:0]norm_shift;reg signed[15:0]norm_offset;
  reg[15:0]read_pos,issue_pos;reg[1:0]status;
