@@ -52,3 +52,9 @@ bitstream 已由同一个 routed ADF 生成：
 ## 后续执行顺序
 
 先用本报告和哈希清单锁定 `npu125_strict_seed3`，只做易失配置完成板级验收；若板级功能通过，再以真实摄像头链路为主线补齐视频测试。频率优化放在整机功能闭环之后：优先尝试保持 NPU=1 的 125 MHz 并改善拥塞，再评估 130–135 MHz；150 MHz 及以上候选在当前资源占用下仍不具备通过依据。
+
+## 板级预检结果（2026-10-22）
+
+通过既有共享锁流程连接远端 Windows 主机后，COM7 被唯一识别为 CP210x 板卡串口，JTAG 扫描识别 `PG2L200H`。`cfg_program` 日志记录成功，随后重新扫描得到 `done bit = 1`；候选 bitstream 的 SHA256 与清单一致。整个过程未写入 Flash/SD，共享锁已释放。
+
+自动包装器在配置命令完成后等待 `cdt_cfg_shell` 进程退出超时，因此没有把这次记录成完整 board PASS。配置后 UART 20 秒收到 0 字节，尚未取得 Boot、DDR 或 NPU 输出；NPU 计算、DDR stress、CoreMark、USB 摄像头/HDMI 和 LCD/触摸并发仍为 PENDING。原始记录见 `evidence/board_npu125_seed3/BOARD_RESULT.json` 和 `BOARD_PREFLIGHT_CN.md`。
