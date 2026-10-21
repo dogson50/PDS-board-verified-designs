@@ -1,10 +1,10 @@
 `include "soc_address_map.vh"
 //----------------------------------------------------------------------------
-// colorbar2hdmi_ddr_test.sv
+// d750_b044_lcd_touch_integration.sv
 //
 // Project top level: colorbar -> DDR3 -> HDMI.
 //
-// CPU/cache, Boot SRAM, AXI fabric, DMA and UART/SD control share 200 MHz.
+// CPU/cache, Boot SRAM, AXI fabric, DMA and UART/SD control share 175 MHz.
 // The vendor DDR IP retains its 125 MHz native user clock. Its single 256-bit
 // AXI port is crossed in all five channels. Video keeps its 74.25 MHz pixel
 // clock and crosses to/from the application DMA through the video FIFOs.
@@ -30,7 +30,7 @@
 //----------------------------------------------------------------------------
 `timescale 1ns / 1ps
 
-module colorbar2hdmi_ddr_test #(
+module d750_b044_lcd_touch_integration #(
     // DDR3 geometry -- must match the generated IP (see ipcore/ddr3_bist/para.vh)
     parameter integer MEM_ROW_WIDTH    = 15,
     parameter integer MEM_COLUMN_WIDTH = 10,
@@ -46,9 +46,9 @@ module colorbar2hdmi_ddr_test #(
     // Active video geometry -- 720p60. Must match the DDR frame buffer.
     parameter integer H_ACTIVE         = 1280,
     parameter integer V_ACTIVE         = 720,
-    // DDR initialization watchdog, in the 200 MHz application domain.
+    // DDR initialization watchdog, in the 175 MHz application domain.
     // Preserve the existing 100 ms timeout.
-    parameter integer INIT_WDOG_CYCLES = 170_000_000/10,
+    parameter integer INIT_WDOG_CYCLES = 175_000_000/10,
     // Only the exact value 1 elaborates the NPU, its PLL, CDC and DMA.
     parameter integer ENABLE_NPU = 0
 )(
@@ -57,6 +57,15 @@ module colorbar2hdmi_ddr_test #(
     input  wire                       clk_p,          // N3, 125 MHz, HSTL15D_I
     input  wire                       clk_n,          // N2, 125 MHz, HSTL15D_I
     input  wire                       rst_in,         // C22 / KEY0, active low
+    // RTL8211F RGMII receive path for the remote USB-camera host.
+    input  wire                       phy0_rxc,
+    input  wire                       phy0_rxctrl,
+    input  wire [3:0]                 phy0_rxd,
+    output wire                       phy0_txc,
+    output wire                       phy0_txctrl,
+    output wire [3:0]                 phy0_txd,
+    output wire                       phy0_mdc,
+    inout  wire                       phy0_mdio,
     input  wire                       uart_rxd,       // Board UART RX (B24)
     output wire                       uart_txd,       // Board UART TX (C24)
     // ZJY350P20CTG21 8-bit 8080 LCD on MES-FMC-LPC-IO J3.
@@ -140,7 +149,7 @@ module colorbar2hdmi_ddr_test #(
 
     //------------------------------------------------------------------------
     // Application clock comes from the separately verified 125-to-200 GPLL.
-    wire core_clk, soc_clk_170, soc_pll_locked;
+    wire core_clk, soc_clk_175, soc_pll_locked;
     wire ddr_ip_reset_n,pll_lock;
     wire npu_clk_50,npu_pll_locked,npu_rst_n,npu_irq;
     wire npu_link_rst_n;
@@ -226,9 +235,9 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
         assign nr_beats_o = 16'b0;
     end endgenerate
     wire core_clk_rst_n, ddr_ui_clk, ddr_ui_rst_n;
-    assign core_clk = soc_clk_170;
-    cpu170_pll u_soc_pll (
-        .clkin1(ref_clk), .clkout0(soc_clk_170), .lock(soc_pll_locked)
+    assign core_clk = soc_clk_175;
+    cpu175_pll u_soc_pll (
+        .clkin1(ref_clk), .clkout0(soc_clk_175), .lock(soc_pll_locked)
     );
 
     // DDR status, observed on the LEDs rather than exported as pins
@@ -376,52 +385,111 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     );
 
     //------------------------------------------------------------------------
-    // Colourbar source -> W0, on the pixel clock.
+    // Remote USB camera -> RGMII -> checked UDP/RGB565 parser -> W0.
+    // Detection and rectangle drawing happen on the host; the FPGA receives
+    // ordinary CAM0 RGB565 frames and therefore keeps the existing video ABI.
     //------------------------------------------------------------------------
-    wire        w0_tuser, w0_tvalid, w0_tlast;
-    wire [31:0] w0_tdata;
-    wire        w0_tready;
-    wire [7:0]  w0_sync_cnt;
+    wire        video_wclk;
+    wire        video_w0_tuser, video_w0_tvalid, video_w0_tlast;
+    wire [31:0] video_w0_tdata;
+    wire        pc_w0_tuser, pc_w0_tvalid, pc_w0_tlast;
+    wire [31:0] pc_w0_tdata;
+    wire        pc_frame_start_pulse, pc_frame_done_pulse, pc_frame_bad_pulse;
+    wire        pc_w0_frame_enable, pc_slot_ready, pc_packet0_pending;
+    wire        pc_rx_clk;
+    wire        recovered_rx_clk, recovered_rx_valid, recovered_rx_error;
+    wire [7:0]  recovered_rx_data;
+    wire        recovered_pll_locked, recovered_packet_good;
+    wire [31:0] recovered_fcs_bad, staged_fcs_bad, staged_fcs_malformed;
+    wire [31:0] mac_filtered_packets, mac_storage_drops;
+    wire [31:0] gated_fcs_bad, gated_fcs_malformed, rx_filtered_packets;
+    wire [31:0] gmii_cdc_status;
+    wire        phy_init_done, phy_found;
+    wire [31:0] phy_status_ref, phy_delays_ref;
+    wire        pc_rx_valid, pc_rx_error;
+    wire [7:0]  pc_rx_data;
+    wire [31:0] pc_rx_clock_count, pc_fcs_good_count, pc_fcs_bad_count;
+    wire [31:0] pc_fcs_malformed_count, pc_frame_count, pc_packet_count;
+    wire [31:0] pc_pixel_count, pc_error_count, pc_header_reject_count;
+    wire [31:0] pc_active_frame_id, pc_raw_byte_count, pc_raw_frame_count;
+    wire [31:0] pc_sfd_count, pc_raw_error_count, pc_magic_count;
+    wire [31:0] r0_tap_pixel_count, r0_tap_frame_count, r0_tap_complete_count;
+    wire [31:0] r0_tap_drop_count, r0_tap_overflow_count, r0_tap_fifo_high_water;
+    wire [31:0] r0_mirror_packet_count, r0_mirror_frame_count, r0_mirror_drop_count;
+    wire        pc_w0_abort_toggle, pc_w0_abort_done_toggle;
+    wire [31:0] pc_gate_debug;
+    wire [31:0] w0_input_debug, w0_state_debug;
+    wire [7:0]  diag_w0_bufn;
+    wire        diag_w0_done, diag_w0_flush, diag_w0_full;
+    wire        video_w0_tready;
+    reg         w0_commit_toggle_core;
+    // R0 is consumed by both the HDMI readout and the Ethernet mirror. These
+    // nets are declared before either instance so strict Verilog compilers do
+    // not create implicit one-bit nets from the early mirror connection.
+    wire        r0_en, r0_tready;
+    wire        r0_tuser, r0_tvalid, r0_tlast, r0_vrst;
+    wire [31:0] r0_tdata;
+    wire [31:0] r0_frame_sequence;
+    wire        r0_frame_sequence_valid;
+    wire [7:0]  r0_sync_cnt;
+    wire [2:0]  wr_ring;
 
-    // ddr_init_done is a DDR UI signal; synchronise it before using it as an
-    // enable in the pixel domain. Held until the DDR controller has trained, so
-    // the first pixels are not pushed into a PHY that is still calibrating.
-    reg init_done_s1, init_done_s2;
-    always @(posedge pix_clk or negedge pix_reset_n) begin
-        if (!pix_reset_n) begin
-            init_done_s1 <= 1'b0;
-            init_done_s2 <= 1'b0;
-        end else begin
-            init_done_s1 <= ddr_init_done;
-            init_done_s2 <= init_done_s1;
-        end
-    end
+    assign video_wclk     = pc_rx_clk;
+    assign video_w0_tuser = pc_w0_tuser && pc_w0_frame_enable;
+    assign video_w0_tvalid= pc_w0_tvalid && pc_w0_frame_enable;
+    assign video_w0_tdata = pc_w0_tdata;
+    assign video_w0_tlast = pc_w0_tlast && pc_w0_frame_enable;
 
-    colorbar_gen #(
-        .H_ACTIVE (H_ACTIVE),
-        .V_ACTIVE (V_ACTIVE)
-    ) u_colorbar (
-        .pix_clk  (pix_clk),
-        .rst_n    (pix_reset_n),
-        .enable   (init_done_s2),
-        .m_tuser  (w0_tuser),
-        .m_tvalid (w0_tvalid),
-        .m_tdata  (w0_tdata),
-        .m_tlast  (w0_tlast),
-        .vs_out   (),
-        .hs_out   (),
-        .de_out   ()
-    );
+    ethernet_video_link #(.H_ACTIVE(H_ACTIVE), .V_ACTIVE(V_ACTIVE),
+        .RX_TAP(8'h40), .MAX_PAYLOAD(1400)) u_ethernet_video_link (
+        .r0_pix_clk(pix_clk), .r0_pix_rst_n(pix_reset_n),
+        .r0_tvalid(r0_tvalid), .r0_tready(r0_tready), .r0_tuser(r0_tuser),
+        .r0_tlast(r0_tlast), .r0_tdata(r0_tdata),
+        .r0_frame_sequence(r0_frame_sequence),
+        .r0_frame_sequence_valid(r0_frame_sequence_valid),
+        .r0_tap_pixel_count(r0_tap_pixel_count), .r0_tap_frame_count(r0_tap_frame_count),
+        .r0_tap_complete_count(r0_tap_complete_count), .r0_tap_drop_count(r0_tap_drop_count),
+        .r0_tap_overflow_count(r0_tap_overflow_count), .r0_tap_fifo_high_water(r0_tap_fifo_high_water),
+        .mirror_packet_count(r0_mirror_packet_count), .mirror_frame_count(r0_mirror_frame_count),
+        .mirror_drop_count(r0_mirror_drop_count), .rst_n(rst_in), .ref_clk(ref_clk),
+        .phy0_rxc(phy0_rxc), .phy0_rxctrl(phy0_rxctrl), .phy0_rxd(phy0_rxd),
+        .phy0_txc(phy0_txc), .phy0_txctrl(phy0_txctrl), .phy0_txd(phy0_txd),
+        .phy0_mdc(phy0_mdc), .phy0_mdio(phy0_mdio), .pc_rx_clk(pc_rx_clk),
+        .recovered_rx_clk(recovered_rx_clk), .recovered_rx_valid(recovered_rx_valid),
+        .recovered_rx_error(recovered_rx_error), .recovered_rx_data(recovered_rx_data),
+        .recovered_pll_locked(recovered_pll_locked), .recovered_packet_good(recovered_packet_good),
+        .recovered_fcs_bad(recovered_fcs_bad), .staged_fcs_bad(staged_fcs_bad),
+        .staged_fcs_malformed(staged_fcs_malformed), .mac_filtered_packets(mac_filtered_packets),
+        .mac_storage_drops(mac_storage_drops), .gated_fcs_bad(gated_fcs_bad),
+        .gated_fcs_malformed(gated_fcs_malformed), .phy_init_done(phy_init_done),
+        .phy_found(phy_found), .phy_status(phy_status_ref), .phy_delays(phy_delays_ref),
+        .rx_filtered_packets(rx_filtered_packets), .gmii_cdc_status(gmii_cdc_status),
+        .pc_rx_valid(pc_rx_valid), .pc_rx_error(pc_rx_error), .pc_rx_data(pc_rx_data),
+        .pc_rx_clock_count(pc_rx_clock_count), .pc_fcs_good_count(pc_fcs_good_count),
+        .pc_fcs_bad_count(pc_fcs_bad_count), .pc_fcs_malformed_count(pc_fcs_malformed_count),
+        .pc_w0_tuser(pc_w0_tuser), .pc_w0_tvalid(pc_w0_tvalid), .pc_w0_tdata(pc_w0_tdata),
+        .pc_w0_tlast(pc_w0_tlast), .pc_frame_start_pulse(pc_frame_start_pulse),
+        .pc_frame_done_pulse(pc_frame_done_pulse), .pc_frame_bad_pulse(pc_frame_bad_pulse),
+        .pc_slot_ready(pc_slot_ready), .pc_packet0_pending(pc_packet0_pending),
+        .pc_ready_sticky(), .pc_frame_count(pc_frame_count), .pc_packet_count(pc_packet_count),
+        .pc_pixel_count(pc_pixel_count), .pc_error_count(pc_error_count),
+        .pc_header_reject_count(pc_header_reject_count), .pc_active_frame_id(pc_active_frame_id),
+        .pc_raw_byte_count(pc_raw_byte_count), .pc_raw_frame_count(pc_raw_frame_count),
+        .pc_sfd_count(pc_sfd_count), .pc_raw_error_count(pc_raw_error_count),
+        .pc_magic_count(pc_magic_count));
+
+    pc_w0_admission #(.PREPARSER_FENCE(1)) u_pc_w0_admission (
+        .clk(video_wclk), .rst_n(rst_in), .frame_start(pc_frame_start_pulse),
+        .frame_bad(pc_frame_bad_pulse), .fifo_overflow(diag_w0_full),
+        .pixel_valid(pc_w0_tvalid), .pixel_last(pc_w0_tlast),
+        .commit_toggle(w0_commit_toggle_core), .abort_done_toggle(pc_w0_abort_done_toggle),
+        .packet0_pending(pc_packet0_pending), .can_start_frame(pc_slot_ready),
+        .frame_enable(pc_w0_frame_enable), .abort_toggle(pc_w0_abort_toggle),
+        .write_ring(wr_ring), .debug_word(pc_gate_debug));
 
     //------------------------------------------------------------------------
     // R0 -> HDMI readout, on the pixel clock.
     //------------------------------------------------------------------------
-    wire        r0_en;
-    wire        r0_tready;
-    wire        r0_tuser, r0_tvalid, r0_tlast, r0_vrst;
-    wire [31:0] r0_tdata;
-    wire [7:0]  r0_sync_cnt;
-
     hdmi_readout #(
         .H_ACTIVE (H_ACTIVE),
         .V_ACTIVE (V_ACTIVE)
@@ -760,8 +828,9 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     //------------------------------------------------------------------------
     localparam integer N_BUFS = 3;      // must match W0_BUFSIZE / R0_BUFSIZE
 
-    // The frame counter lives in the PIXEL domain, where w0_tuser is generated,
-    // and is handed to the core_clk domain as a one-hot ring.
+    // The frame counter lives in the Ethernet parser clock domain, where the
+    // admitted W0 frame header is generated, and is handed to core_clk as a
+    // one-hot ring.
     //
     // Two reasons for that shape rather than a binary counter sampled directly:
     //   * a one-cycle tuser pulse cannot be reliably sampled by an unrelated
@@ -773,20 +842,6 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     //     legal one-hot samples and retain the previous legal buffer otherwise.
     // This filter assumes frame rotations are separated by settling time;
     // it is not an atomic event/payload handshake for arbitrary-rate changes.
-    reg [N_BUFS-1:0] wr_ring = 3'b001;
-    reg              w0_tuser_d;
-
-    always @(posedge pix_clk or negedge pix_reset_n) begin
-        if (!pix_reset_n) begin
-            wr_ring    <= 3'b001;
-            w0_tuser_d <= 1'b0;
-        end else begin
-            w0_tuser_d <= w0_tuser;
-            if (w0_tuser && !w0_tuser_d)
-                wr_ring <= {wr_ring[N_BUFS-2:0], wr_ring[N_BUFS-1]};   // rotate
-        end
-    end
-
     // Two-flop synchroniser into core_clk, then decode.
     reg [N_BUFS-1:0] wr_ring_s1, wr_ring_s2;
     always @(posedge core_clk or negedge core_clk_rst_n) begin
@@ -814,14 +869,17 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     end
 
     wire [7:0] rd_bufn;
-
-    uisetvbuf #(
-        .BUF_DELAY (1),
-        .BUF_LENTH (N_BUFS)
-    ) u_bufn_delay (
-        .I_bufn (wr_bufn),
-        .O_bufn (rd_bufn)
-    );
+    reg [7:0] rd_bufn_committed_core;
+    assign rd_bufn = rd_bufn_committed_core;
+    always @(posedge core_clk or negedge core_clk_rst_n) begin
+        if (!core_clk_rst_n) begin
+            rd_bufn_committed_core <= 8'd0;
+            w0_commit_toggle_core <= 1'b0;
+        end else if (diag_w0_done) begin
+            rd_bufn_committed_core <= diag_w0_bufn;
+            w0_commit_toggle_core <= ~w0_commit_toggle_core;
+        end
+    end
 
     //------------------------------------------------------------------------
     // The DMA / frame-buffer controller
@@ -834,7 +892,9 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
         .R3_DATAWIDTH     (32),
 
         .ENABLE_W0        (1),
+        .W0_PACKET_MODE   (1),
         .ENABLE_R0        (1),
+        .R0_FRAME_DESCRIPTOR_ENABLE (1),
         // CPU storage uses W1/R2/R3; video continues to use W0/R0.
         .ENABLE_W1        (1),
         .ENABLE_W2        (1),
@@ -981,21 +1041,31 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
         .O_R3_tuser       (),
         .O_R3_tlast       (cpu_dma_r3_tlast),
 
-        // ---- W0 pixel stream (from the colourbar generator) -------------
-        // wclk is the PIXEL clock, not core_clk: the async FIFO inside the
-        // controller is what crosses into the 200 MHz DMA domain.
+        // ---- W0 pixel stream (remote USB camera via RGMII) -------------
+        // video_wclk is the parser clock (recovered RGMII/GMII domain), not
+        // core_clk. The async FIFO inside the controller crosses into the
+        // 175 MHz application/DDR domain.
         .I_W0_en          (1'b1),
-        .I_W0_wclk        (pix_clk),
-        .I_W0_tuser       (w0_tuser),
-        .I_W0_tvalid      (w0_tvalid),
-        .I_W0_tdata       (w0_tdata),
-        .I_W0_tlast       (w0_tlast),
-        .O_W0_tready      (w0_tready),
-        .O_W0_sync_cnt    (w0_sync_cnt),
+        .I_W0_wclk        (video_wclk),
+        .I_W0_tuser       (video_w0_tuser),
+        .I_W0_tvalid      (video_w0_tvalid),
+        .I_W0_tdata       (video_w0_tdata),
+        .I_W0_tlast       (video_w0_tlast),
+        .I_W0_abort_toggle(pc_w0_abort_toggle),
+        .O_W0_abort_done_toggle(pc_w0_abort_done_toggle),
+        .O_W0_tready      (video_w0_tready),
+        .O_W0_sync_cnt    (),
         .I_W0_buf         (wr_bufn),
+        .O_diag_w0_done   (diag_w0_done),
+        .O_diag_w0_flush  (diag_w0_flush),
+        .O_diag_w0_full   (diag_w0_full),
+        .O_diag_w0_input  (w0_input_debug),
+        .O_diag_w0_state  (w0_state_debug),
+        .O_diag_w0_bufn   (diag_w0_bufn),
 
         // ---- R0 pixel stream (to the HDMI readout) ----------------------
         .I_R0_en          (r0_en),
+        .I_R0sync_en      (1'b1),
         .I_R0_rclk        (pix_clk),
         .I_R0_tready      (r0_tready),
         .O_R0_tuser       (r0_tuser),
@@ -1004,6 +1074,8 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
         .O_R0_vrst        (r0_vrst),
         .O_R0_tlast       (r0_tlast),
         .O_R0_sync_cnt    (r0_sync_cnt),
+        .O_R0_frame_sequence(r0_frame_sequence),
+        .O_R0_frame_sequence_valid(r0_frame_sequence_valid),
         .I_R0_buf         (rd_bufn)
     );
 
@@ -1033,7 +1105,7 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
         .BOOT_INIT_FILE("E:/PDS_test_project/d750_lcd_touch/project/snapshot/source/soc/boot_image.memh"),
         .CPU_ASYNC_CLOCK(0),
          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
-        .UART_CLOCK_HZ(170_000_000), .SD_CLOCK_HZ(170_000_000),
+        .UART_CLOCK_HZ(175_000_000), .SD_CLOCK_HZ(175_000_000),
         .SD_DATA_CLK_HZ(50_000_000), .SD_IO_PIPELINE(1),
         .CPU_SUPPORT_LOAD_BYPASS(1), .CPU_SUPPORT_MUL_BYPASS(1),
         .CPU_SUPPORT_MUL_E1_BYPASS(0), .CPU_REGISTER_MEM_COMPLETE(1),
