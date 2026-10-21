@@ -18,9 +18,11 @@
 
 | 引用 | 同步后的提交 |
 |---|---|
-| GitHub main | `3f26178772e2a4d2e0fa78c1288b2aae778aaba1` |
+| GitHub main（最新读取） | `5f7975fd9ab700bcb52627cb231813386a6dfd10` |
+| GitHub main 中的 D750 v0.4 合并祖先 | `3f26178772e2a4d2e0fa78c1288b2aae778aaba1` |
 | GitHub d750-release | `89e824e27698325afe5d637d88cdbc143a571e9d` |
 | feat/d750-l2-fmax 的 CPU 基线父提交 | `3f26178772e2a4d2e0fa78c1288b2aae778aaba1` |
+| feat/d750-l2-fmax（本地与远端） | `ee5703cf8334a228cf28c8d3fdc39d19d693a002` |
 | Rubber 本地 main | `c89dfba7ea3b64b987536868d2ca85635e7909a8` |
 | Rubber 合并前 main | `51df1f08a6d7890e16c7dbfdae20df82d8202517` |
 
