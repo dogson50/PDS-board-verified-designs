@@ -1,0 +1,85 @@
+{
+  "schema": 2,
+  "status": "PASSED_BOARD_FUNCTIONAL_AND_FREQUENCY_SINGLE_POWER_ON",
+  "candidate": "real175-seed2-decon0-route-h20-10",
+  "bitstream_sha256": "3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3",
+  "remote_candidate_root": "E:/PDS_CPU/experiments/d750_real175_board_20261021",
+  "ssh": {
+    "host": "xiaojun.tail1d9244.ts.net",
+    "user": "xj_desktop",
+    "hostname": "Xiaojun",
+    "authenticated": true,
+    "shared_lock_present": true,
+    "pds_cfg_shell": "D:/pango/PDS_2025.2-ads/bin/cdt_cfg_shell.exe"
+  },
+  "initial_power_off_observation": {
+    "cfg_scan_chain": "FAIL_NO_DEVICE",
+    "after_power_on": "PG2L200H detected",
+    "recovery": "board power was enabled before the successful run"
+  },
+  "usb_inventory": {
+    "uart": "Silicon Labs CP210x USB to UART Bridge (COM7), USB\\VID_10C4&PID_EA60\\0001",
+    "jtag_a": "FTDI USB Serial Converter A, USB\\VID_0403&PID_6010&MI_00",
+    "jtag_b": "FTDI USB Serial Converter B, USB\\VID_0403&PID_6010&MI_01"
+  },
+  "programming": {
+    "scan_chain": "PG2L200H",
+    "done_bit": 1,
+    "volatile_jtag_sram": true,
+    "flash_written": false,
+    "sd_written": false,
+    "program_result": "program_175_power/RESULT.json"
+  },
+  "boot_smoke": {
+    "observed_cm_done": true,
+    "coremark_valid": false,
+    "iterations": 10,
+    "reason": "The post-program boot smoke intentionally ran only 10 iterations, below CoreMark's 10-second validity threshold; the subsequent 10000-iteration DDR runs are the functional performance evidence."
+  },
+  "clock": {
+    "passed": true,
+    "min_hz": 174994197.27899787,
+    "max_hz": 175035016.23812935,
+    "mid_hz": 175014606.7585636,
+    "counter_span_exceeds_32bit": true,
+    "independent_timebase": "Windows QPC with UART/OS uncertainty bounds",
+    "script_sha256": "71fc4604c5ac19818cea340317eda8370c2cf3178e3446c55e1024eb8362ae63",
+    "result": "clock_board/RESULT.json"
+  },
+  "coremark": {
+    "passed": true,
+    "iterations": 10000,
+    "location": "private DDR at 0x84000000",
+    "performance": {
+      "cycles": 1868712918,
+      "coremark_per_mhz": 5.351276755074051,
+      "crc": ["e9f5", "e714", "1fd7", "8e3a", "988c"],
+      "uart_sha256": "720af3ba8a568bf69f6e1ff84c239fc7e13808c5288e8348437a9e5e44c39a45"
+    },
+    "validation": {
+      "cycles": 1877820794,
+      "coremark_per_mhz": 5.3253217942585,
+      "crc": ["18f2", "e3c1", "0747", "8d84", "d1af"],
+      "uart_sha256": "2fce4a557ceb91496fe1e6ff84c239fc7e13808c5288e8348437a9e5e44c39a45"
+    },
+    "result": "COREMARK_RESULT.json"
+  },
+  "ddr_stress": {
+    "passed": true,
+    "base_address": "0x86000000",
+    "bytes_per_round": 1048576,
+    "rounds": 4,
+    "maintenance_commands": 65536,
+    "result": "stress_board_r2/RESULT.json"
+  },
+  "restored_initialization_program": true,
+  "independent_power_cycles": "not collected; one successful volatile load after power-on",
+  "official_submission": false,
+  "p_and_r": {
+    "all_constraints_met": true,
+    "target_frequency_mhz": 175.0,
+    "estimated_fmax_mhz": 177.611,
+    "minimum_setup_slack_ns": 0.015,
+    "minimum_hold_slack_ns": 0.008
+  }
+}

@@ -4,7 +4,15 @@
 
 下一阶段的证据驱动路线见[突破计划](../../research/d750-breakthrough-plan-20261019.md)；next-line 地址局部性分析见[evidence/nextline/RESULT.json](evidence/nextline/RESULT.json)。
 
-最新补充：seed9 已完成 170 MHz P&R/多角 STA，CPU setup **+138 ps**、全局 DDR setup **+49 ps**、全局 hold **+20 ps**，尚无新 bitstream/高频板测。关键路径迁移到 L1D 返回，Boot SRAM→L2 返回紧随其后。L2 hit rate 仍为 22.4576%/18.3036%；next-line 时间诊断显示源 response 到目标请求的中位间隔仅 13 cycles，约 90% 地址关联不能等同为预取覆盖率。见[新增诊断](evidence/breakthrough/RESULT.json)及[seed9 证据](evidence/pnr_sweep/seed9-map/RESULT.json)。下文冻结报告数据保留作历史基线。
+最新补充：`real175-seed2-decon0-route-h20-10` 已完成真实 175 MHz PLL、完整 P&R/多角 STA 和一次上电后的 FPGA 实板复测。板上独立 QPC 计数为 **174.994197–175.035016 MHz**，中值 **175.014607 MHz**；DDR stress 和 10000 次 CoreMark 均通过，详情见[175 MHz 实板记录](evidence/fmax_20261020/REAL175_BOARD_RETEST_20261021.md)。seed9 的 170 MHz 和 next-line 诊断仍作为历史对照保留；L2 hit rate 仍为 22.4576%/18.3036%。
+
+## 175 MHz 候选定版与实板验证（2026-10-21）
+
+当前定版候选为 `real175-seed2-decon0-route-h20-10`，P&R 175 MHz setup slack 为 CPU `+84 ps`、全局最小 setup/hold `+15/+8 ps`，估算 Fmax `177.611 MHz`，多角 STA 为 `All Constraints Met`。其 PLL 参数为 `125 / 5 × 42 / 6 = 175 MHz`，对应 bitstream SHA256 为 `3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3`。
+
+板卡上电后，同一 bitstream 的 CPU 频率实测为 `174.994197–175.035016 MHz`，中值 `175.014607 MHz`。私有 DDR `0x84000000` 的 10000 次 CoreMark 为 performance `5.351276755 CoreMark/MHz`（`1,868,712,918` cycles，CRC `e9f5/e714/1fd7/8e3a/988c`）和 validation `5.325321794 CoreMark/MHz`（`1,877,820,794` cycles，CRC `18f2/e3c1/0747/8d84/d1af`）；DDR stress 在 `0x86000000` 的 4×1 MiB 测试全部通过。与 170 MHz 基线相比，每 MHz 得分、周期和 CRC 保持一致，CoreMark/s 理论提升约 `2.81%`。
+
+配置后的 10 次 Boot smoke 观察到 `CM_DONE`，但低于 CoreMark 的 10 秒有效时长，故不作为有效成绩；10000 次 DDR runs 才是本次功能和性能证据。本次只完成一次上电后的成功易失加载，尚未采集多次独立断电重启，因此当前定性为 **175 MHz board-validated candidate（单次上电）**，不宣称长期稳定性或官方提交。完整原始日志和结构化 JSON 见[实板复测目录](evidence/fmax_20261020/real175-board-retest-20261021/)。
 
 ## Git 与归档边界
 
@@ -34,7 +42,7 @@ ca42ee54432b6a127ecfe369476fb6792be31e78
 | Git 文件树 | 队友冻结版 | 630 文件完整；相同 D750 tree；0 缺失对象 |
 | ModelSim CPU/L1/L2/CoreMark | 10 iterations，AXI 内存模型 | 两种模式的 CRC、cycles、全部原缓存计数逐项相同 |
 | DDR 仿真 | 行为 AXI DDR | 已复现；未运行物理 DDR PHY/门级仿真 |
-| PDS 2025.2 build 211867 | 已完成 P&R、170 MHz 多角 STA | 独立副本成功打开；冻结数据库/报告/bit 哈希核对；本次未完成新的 STA/P&R |
+| PDS 2025.2 build 211867 | 已完成 P&R、170 MHz 多角 STA | 另有 `real175-seed2-decon0-route-h20-10` 完成 175 MHz 目标约束下的完整 P&R/多角 STA；冻结 170 MHz 数据仍作为历史基线 |
 | 实板配置与 CPU Boot | 已验证 D750 bit | 使用同一 bit 易失配置成功，CPU 初始化程序输出 CM_DONE |
 | 实板 DDR stress | 1 MiB，4 patterns/rounds | 四轮通过，65536 次 L2 maintenance |
 | 实板 CoreMark | performance 5.351274493；validation 5.325321794 | performance **5.351276775**；validation **5.325321794** |
