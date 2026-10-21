@@ -1,2 +1,4 @@
-opencv-python>=4.8
-numpy>=1.24
+# The checked-in 2023mar YuNet has fixed H/W dimensions. Keep the host on
+# OpenCV 4.x; OpenCV 5.x's ONNX Runtime path expects dynamic dimensions.
+opencv-python>=4.8,<5
+numpy>=1.24,<3
