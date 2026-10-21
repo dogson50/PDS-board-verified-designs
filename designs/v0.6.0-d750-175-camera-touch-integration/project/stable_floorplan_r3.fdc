@@ -1,0 +1,95 @@
+# Physical floorplan r2: one consolidated global PAP_REGION declaration.
+# Inherited D635 region definitions and assignments preserved verbatim.
+# Clock constraints, RTL and firmware unchanged; only physical constraints change.
+define_global_attribute {PAP_REGION} {sd_local(6,46,0,249)[CLMA,CLMS];late_cmp_dup_local(195,245,45,220)[CLMA,CLMS];xs_ddr_static(123,239,78,207)[CLMA,CLMS];xs_cpu_local(43,151,79,163)[CLMA,CLMS];xs_irq_local(115,133,149,160)[CLMA,CLMS];xs_timer_local(112,131,154,172)[CLMA,CLMS];xs_lcd_local(112,138,149,174)[CLMA,CLMS];}
+# D635: preserve and localize the same-cycle branch/flush comparator copy.
+define_attribute {i:u_cpu_ddr_storage.u_peripherals.u_axi2sd.u_sd_sectors_high} {PAP_REGION} {sd_local}
+define_attribute {late_cmp_dup_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_cmp_1_less_q_gshare} {PAP_REGION} {late_cmp_dup_local}
+# Measured physical floorplan r1. No clock or timing exception changes.
+# DDR bounds/15 anchors: timing-passed D750 parent. CPU/IRQ/timer:
+# integrated seed3 measured placement with added space for SoC changes.
+define_attribute {u_ddr3_ip/u_ddrphy_top} {PAP_REGION} {xs_ddr_static}
+define_attribute {u_cpu_ddr_storage/u_cpu} {PAP_REGION} {xs_cpu_local}
+define_attribute {u_cpu_ddr_storage/u_irq_controller} {PAP_REGION} {xs_irq_local}
+define_attribute {u_cpu_ddr_storage/u_touch_irq} {PAP_REGION} {xs_irq_local}
+define_attribute {u_cpu_ddr_storage/u_peripherals/u_machine_timer} {PAP_REGION} {xs_timer_local}
+define_attribute {xs_cpu_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {xs_irq_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {xs_timer_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {xs_lcd_local} {PAP_SOFT_REGION} {TRUE}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_blk_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_res_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_cs_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_dc_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_wr_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_rd_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_cres_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_cint_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_cint_oe_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_cscl_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_csda_r} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[0]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[1]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[2]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[3]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[4]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[5]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[6]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/lcd_d_r[7]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/touch_irq_ctrl_r[0]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/touch_irq_ctrl_r[1]} {PAP_REGION} {xs_lcd_local}
+define_attribute {i:u_cpu_ddr_storage/u_peripherals/touch_irq_ctrl_r[2]} {PAP_REGION} {xs_lcd_local}
+# Native RTL group/FF anchor names survive local LUT permutations.
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_calib_top/ddrphy_init/cnt_t200us[1]} {PAP_LOC} {CLMA_711_756:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_calib_top/ddrphy_init/cnt_t500us[1]} {PAP_LOC} {CLMA_687_787:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_calib_top/ddrphy_init/cnt_tzqinit[1]} {PAP_LOC} {CLMA_717_829:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_cpd_ctrl/cpd_offset_cnt[1]} {PAP_LOC} {CLMA_675_756:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_dll_update_ctrl/dll_freeze_cnt[1]} {PAP_LOC} {CLMA_681_786:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/ddrphy_dqsi_rdel_cal/idly_set_diff_0[0]} {PAP_LOC} {CLMA_675_1164:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/ddrphy_dqsi_rdel_cal/total_delay_even[0]} {PAP_LOC} {CLMA_687_1152:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/ddrphy_dqsi_rdel_cal/total_delay_odd[0]} {PAP_LOC} {CLMA_687_1129:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[0].ddrphy_data_slice/ddrphy_data_slice_wrlvl/vld_init_cnt[1]} {PAP_LOC} {CLMA_717_1219:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[1].ddrphy_data_slice/ddrphy_data_slice_wrlvl/vld_init_cnt[1]} {PAP_LOC} {CLMA_699_1224:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[2].ddrphy_data_slice/ddrphy_data_slice_wrlvl/vld_init_cnt[1]} {PAP_LOC} {CLMA_717_889:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[3].ddrphy_data_slice/ddrphy_data_slice_wrlvl/vld_init_cnt[1]} {PAP_LOC} {CLMA_705_859:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/u_ips2l_ddrphy_rst_clk_phase_adj/cpd_offset_cnt[1]} {PAP_LOC} {CLMS_699_757:FFAPP0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_dfi/phy_wrdata_en_d[0]} {PAP_LOC} {CLMA_687_883:FF3}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_dfi/phy_wrdata_en_d[1]} {PAP_LOC} {CLMS_681_883:FF3}
+
+# r3: CPU native groups from CPU-passed integrated seed3; DDR CA from passed parent.
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/BtbPlugin_logic_initializer_counter[1]} {PAP_LOC} {CLMS_231_577:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/GSharePlugin_logic_initializer_counter[1]} {PAP_LOC} {CLMA_213_570:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/LsuPlugin_logic_onAddress0_ls_storeId[0]} {PAP_LOC} {CLMA_351_696:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_0_lo_q[0]} {PAP_LOC} {CLMA_327_774:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_1_lo_q[0]} {PAP_LOC} {CLMA_261_828:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_early0_SrcPlugin_SRC2_lane0[21]} {PAP_LOC} {CLMA_297_697:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_late1_SrcPlugin_SRC1_lane1[31]} {PAP_LOC} {CLMS_291_847:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/late0_BranchPlugin_logic_jumpLogic_learn_rData_taken} {PAP_LOC} {CLMA_243_660:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/late1_BranchPlugin_logic_jumpLogic_learn_rData_taken} {PAP_LOC} {CLMA_261_696:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[6]} {PAP_LOC} {CLMS_291_823:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[7]} {PAP_LOC} {CLMA_273_823:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[31]} {PAP_LOC} {CLMA_303_822:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[0]} {PAP_LOC} {CLMA_339_774:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[2]} {PAP_LOC} {CLMS_321_745:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_0_hi0_q[0]} {PAP_LOC} {CLMA_315_817:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_0_hi1_q[0]} {PAP_LOC} {CLMA_321_816:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_1_hi0_q[0]} {PAP_LOC} {CLMA_273_858:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/d2el_late_adder_1_hi1_q[0]} {PAP_LOC} {CLMA_273_859:FFAPP0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_Decode_UOP_lane0[9]} {PAP_LOC} {CLMA_237_756:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane0[7]} {PAP_LOC} {CLMA_303_691:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane0[10]} {PAP_LOC} {CLMA_285_673:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane0[14]} {PAP_LOC} {CLMA_285_685:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane1[3]} {PAP_LOC} {CLMA_243_804:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane1[7]} {PAP_LOC} {CLMA_219_841:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl2_up_integer_RS2_lane1[10]} {PAP_LOC} {CLMA_243_828:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[4]} {PAP_LOC} {CLMS_321_751:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[5]} {PAP_LOC} {CLMS_345_787:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[6]} {PAP_LOC} {CLMA_339_793:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[7]} {PAP_LOC} {CLMA_321_780:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl4_up_integer_RS2_lane0[10]} {PAP_LOC} {CLMA_345_774:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[27]} {PAP_LOC} {CLMS_291_787:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[28]} {PAP_LOC} {CLMA_297_816:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[29]} {PAP_LOC} {CLMA_285_798:FF0}
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core/execute_ctrl5_up_lane0_integer_WriteBackPlugin_logic_DATA_lane0[30]} {PAP_LOC} {CLMA_291_822:FF0}
+define_attribute {i:u_ddr3_ip/u_ddrphy_top/ddrphy_slice_top/i_dqs_group[1].ddrphy_data_slice/ddrphy_dqs_rddata_align/this_group_ca_dly} {PAP_LOC} {CLMA_675_1200:FFAPP3}

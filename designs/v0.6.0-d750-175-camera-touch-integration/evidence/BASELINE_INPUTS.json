@@ -1,0 +1,53 @@
+{
+  "candidate_status": "HOST_TOOL_AND_INPUTS_ONLY",
+  "qualification": "NOT_QUALIFIED",
+  "created_from": {
+    "repository": "dogson50/PDS-board-verified-designs",
+    "integration_base": "origin/main",
+    "integration_base_commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10",
+    "cpu_175_branch": "origin/feat/d750-l2-fmax",
+    "cpu_175_commit": "09940a06b369b19b4dd9daefbb8b5f2a650d4f02"
+  },
+  "d750_cpu_only_reference": {
+    "qualification": "BOARD_AND_PNR_VERIFIED_IN_SEPARATE_PROJECT",
+    "run": "real175-seed2-decon0-route-h20-10",
+    "pll_output_hz_measured": 175014607,
+    "pds_estimated_fmax_hz": 177611000,
+    "slow_setup_slack_ns": 0.084,
+    "minimum_setup_slack_ns": 0.015,
+    "minimum_hold_slack_ns": 0.008,
+    "coremark_per_mhz_performance": 5.351276755,
+    "coremark_per_mhz_validation": 5.325321794,
+    "bitstream_sha256": "3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3",
+    "cpu175_pll_sha256": "803dd8c8298069b8658b86bdb51cbc942617c51dd5090b946c7b236fb497f4d3"
+  },
+  "d750_lcd_touch_reference": {
+    "commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10",
+    "qualification": "BOARD_AND_PNR_VERIFIED_IN_SEPARATE_PROJECT",
+    "cpu_nominal_hz": 170000000,
+    "npu_enabled": false,
+    "bitstream_sha256": "4bd0ff0c9999505b7d7dc1a734ff361ef6099d1ef4920916852163e9fbe3a1d7"
+  },
+  "b044_video_reference": {
+    "source_commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10",
+    "qualification": "BOARD_AND_CAMERA_VIDEO_VERIFIED_IN_SEPARATE_PROJECT",
+    "top": "ethernet_video_hdmi_top",
+    "host_ip": "169.254.82.148",
+    "board_ip": "169.254.82.2",
+    "cam0_udp_port": 5000,
+    "r0_udp_port": 5001,
+    "bitstream_sha256": "459a98e9f89b7e4ba9f0db7d75cf094521b1000edd25238bed3a82c4f5ba4540",
+    "camera_30s_complete_frames": 857,
+    "camera_30s_requested_frames": 900,
+    "camera_60s_complete_frames": 1744,
+    "camera_60s_requested_frames": 1800,
+    "physical_hdmi_observed_in_reference": false
+  },
+  "integration_evidence": {
+    "hardware_pnr": "NOT_RUN",
+    "functional_sim": "NOT_RUN",
+    "bitstream": "NOT_GENERATED",
+    "fpga_board": "NOT_RUN",
+    "host_camera_on_current_rubber": "BLOCKED_NO_169.254.82.148_AND_NO_PYTHON_COMMAND"
+  }
+}

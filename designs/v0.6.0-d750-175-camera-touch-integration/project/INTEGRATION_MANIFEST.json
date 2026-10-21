@@ -1,0 +1,39 @@
+{
+  "candidate": "d750-175-camera-touch-integration",
+  "top_currently_inherited": "colorbar2hdmi_ddr_test",
+  "target_top": "d750_b044_lcd_touch_integration",
+  "target_cpu_clock_hz": 175000000,
+  "npu_enabled": false,
+  "video_source": "host_usb_camera_face_overlay",
+  "video_path": "RGMII_RX -> B044 ethernet_video_link -> W0 -> DDR -> R0 -> HDMI",
+  "cpu_ddr_ownership": {
+    "video_write": "W0",
+    "video_read": "R0",
+    "cpu_write": "W1",
+    "cpu_read_private": ["R2", "R3"]
+  },
+  "mmio_contract_from_d750_lcd": {
+    "uart": "0x10000000",
+    "sd": "0x10001000",
+    "led": "0x10002000",
+    "npu_reserved": "0x10003000",
+    "l2_maint": "0x10004000",
+    "irq": "0x10005000",
+    "lcd_touch": "0x10006000",
+    "mtime": "0x10007000"
+  },
+  "imports": {
+    "d750_lcd_project": "designs/v0.5.0-d750-lcd-touch-freertos-o3/project",
+    "b044_video_sources": "project/imports/b044",
+    "d750_175_pll": "project/imports/d750_175/cpu175_pll.v"
+  },
+  "required_before_bitstream": [
+    "replace inherited top with target top",
+    "wire RGMII pins and PHY reset/MDIO constraints",
+    "instantiate cpu175_pll and update generated clock constraints",
+    "prove AXI W0/R0 versus CPU W1/R2/R3 ownership",
+    "run full multi-corner PDS timing and all functional regressions",
+    "generate new input hashes and bitstream hash"
+  ],
+  "qualification": "NOT_QUALIFIED"
+}
