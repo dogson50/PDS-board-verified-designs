@@ -54,8 +54,8 @@ ModelSim CPU/L1/L2/AXI + behavioral DDR 回归的 performance/validation 均与�
 
 170 MHz 实板见证中值为 `170.226442 MHz`，performance/validation 为 `5.351276775/5.325321794 CoreMark/MHz`。175 MHz 候选的每 MHz 得分和周期、CRC 保持一致，CoreMark/s 由频率带来的理论提升约 `2.81%`。因此本轮是实际频率提升，不能把 177.611 MHz P&R 估算当作板上工作频率。
 
-## 后续边界
+## 冻结边界
 
-180 MHz 的 EQ8/JALR 等候选没有通过完整 P&R，不能作为高频定版。下一轮如继续冲击 180 MHz，应以本候选 routed database 为对照，优先处理 L1D 返回→旁路→RS1/JALR 的物理布线和拥塞，再做受控 RTL 重构；任何新频率都必须重新完成完整多角 STA、功能回归、匹配 PLL/bitstream 和板级复测。
+180 MHz 的 EQ8/JALR 等候选没有通过完整 P&R，不能作为高频定版。本阶段已冻结，不再启动新的综合、布局布线、RTL 或板卡实验。若以后重新冲击 180 MHz，应从新的候选目录和新的提交开始，并重新完成完整多角 STA、功能回归、匹配 PLL/bitstream 和板级复测。详细候选对照见 [冻结报告](FREEZE_20261021.md)。
 
 历史实验详见 [`REAL175_PASS_20261020.md`](REAL175_PASS_20261020.md)、[`EQ8_180_ANALYSIS_20261020.md`](EQ8_180_ANALYSIS_20261020.md) 和 [`JALRHI_180_ANALYSIS_20261021.md`](JALRHI_180_ANALYSIS_20261021.md)。

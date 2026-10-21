@@ -2,7 +2,7 @@
 
 本轮在 Rubber 完成 Git 同步、源码补齐、发布内容审计、ModelSim 复现及共享 FPGA 实板复测。开发基线始终是 `designs/v0.4.0-d750-d715-cpu170`。没有修改 CPU/L2 RTL、历史 bitstream/evidence、C09、v0.5 或 LCD/触摸屏接口。
 
-下一阶段的证据驱动路线见[突破计划](../../research/d750-breakthrough-plan-20261019.md)；next-line 地址局部性分析见[evidence/nextline/RESULT.json](evidence/nextline/RESULT.json)。
+本阶段高频实验已冻结，最终结论见[冻结报告](evidence/fmax_20261020/FREEZE_20261021.md)；next-line 地址局部性分析见[evidence/nextline/RESULT.json](evidence/nextline/RESULT.json)。
 
 最新补充：`real175-seed2-decon0-route-h20-10` 已完成真实 175 MHz PLL、完整 P&R/多角 STA 和一次上电后的 FPGA 实板复测。板上独立 QPC 计数为 **174.994197–175.035016 MHz**，中值 **175.014607 MHz**；DDR stress 和 10000 次 CoreMark 均通过，详情见[175 MHz 实板记录](evidence/fmax_20261020/REAL175_BOARD_RETEST_20261021.md)。seed9 的 170 MHz 和 next-line 诊断仍作为历史对照保留；L2 hit rate 仍为 22.4576%/18.3036%。
 
