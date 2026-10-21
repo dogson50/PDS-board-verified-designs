@@ -58,3 +58,5 @@ bitstream 已由同一个 routed ADF 生成：
 通过既有共享锁流程连接远端 Windows 主机后，COM7 被唯一识别为 CP210x 板卡串口，JTAG 扫描识别 `PG2L200H`。`cfg_program` 日志记录成功，随后重新扫描得到 `done bit = 1`；候选 bitstream 的 SHA256 与清单一致。整个过程未写入 Flash/SD，共享锁已释放。
 
 自动包装器在配置命令完成后等待 `cdt_cfg_shell` 进程退出超时，因此没有把这次记录成完整 board PASS。配置后 UART 20 秒收到 0 字节，尚未取得 Boot、DDR 或 NPU 输出；NPU 计算、DDR stress、CoreMark、USB 摄像头/HDMI 和 LCD/触摸并发仍为 PENDING。原始记录见 `evidence/board_npu125_seed3/BOARD_RESULT.json` 和 `BOARD_PREFLIGHT_CN.md`。
+
+补充板级结果：同一 bitstream 在 COM7 上完成共享锁保护的 UART loader，收到 `XINGSHU_BOOT_V1 READY`，CPU 启动链路通过。加载历史 `ddr_performance/COREMARK.XBI` 时第一条 DDR boot 命令被拒绝/超时，未产生 CoreMark/DDR PASS；该镜像与当前 NPU=1 整合地址/协议尚未建立匹配关系，因此 CoreMark 仍标记为 PENDING，不能引用 175 MHz CPU-only 数字。
