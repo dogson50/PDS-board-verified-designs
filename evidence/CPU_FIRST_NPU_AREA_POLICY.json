@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-10-22",
+  "authority": "user_latest_explicit_instruction",
+  "worktree": "A:\\PDS-D750-175-camera-touch",
+  "priority": "preserve_cpu_performance_reduce_npu_area",
+  "baseline_cpu": {
+    "verified_standalone_frequency_mhz": 175.014607,
+    "verified_standalone_coremark_per_mhz": 5.351276755,
+    "note": "historical standalone CPU measurements; integrated v0.6 metrics PENDING"
+  },
+  "integrated_acceptance_targets": {
+    "cpu_frequency_mhz": 175,
+    "coremark_per_mhz_min": 5.3,
+    "enable_npu": 1,
+    "cpu_perf_integrated_status": "PENDING",
+    "npu_functional_status": "PENDING"
+  },
+  "cpu_protections": [
+    "Preserve CPU L1/L2 Cache capacity, ways, key bypass/architecture without explicit user approval",
+    "No reduction of CPU clock as final delivery default",
+    "No claim of integrated CPU PASS before board CoreMark and timing pass",
+    "Prioritize DRM allocation to critical CPU Cache RAMs"
+  ],
+  "allowed_npu_tradeoffs": [
+    "Reduce NPU PE/MAC parallelism and lane count with valid golden results",
+    "Serialize time-multiplex computations",
+    "Reduce safe scratchpad/tile buffers",
+    "Share sequentially-used NPU RAM with correct arbitration",
+    "Use streaming/tiled DDR processing after throughput and correctness checks",
+    "Allow lower NPU throughput and longer execution time"
+  ],
+  "prohibited_shortcuts": [
+    "ENABLE_NPU=0 as official candidate",
+    "NPU dummy outputs or removal of required computations",
+    "Change golden to make tests pass",
+    "Invalid STA exceptions or inconsistent PLL/FDC",
+    "Disable real camera HDMI demonstration",
+    "Git push before user's explicit board acceptance"
+  ],
+  "current_resource_blocker": {
+    "candidate": "NPU=1 CPU 175MHz",
+    "lut_used": 208432,
+    "lut_available": 159800,
+    "lutram_used": 104185,
+    "lutram_available": 39500,
+    "drm_used": 414.5,
+    "drm_available": 415,
+    "stage": "synthesis mapping resource capacity exceeded"
+  },
+  "fallback_policy": "CPU at 125/150MHz may be used for diagnostic/provisional tests only; requires fresh user approval to accept as final instead of 175MHz",
+  "read_first": [
+    "AGENTS.md",
+    "docs/ACTIVE_GOAL_CN.md",
+    "docs/CPU_FIRST_NPU_AREA_POLICY_CN.md",
+    "docs/ACTIVE_PROGRESS_CN.md",
+    "evidence/ACTIVE_PROGRESS.json"
+  ],
+  "release_policy": "No push, main merge, tag, release or branch deletion before explicit user's physical camera HDMI field acceptance; branch deletion requires separate approval."
+}

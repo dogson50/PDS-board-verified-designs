@@ -2,6 +2,16 @@
 
 更新时间：2026-10-22
 
+## 最高优先级：保住 175 MHz CPU，允许 NPU 换面积
+
+**用户最新明确决策：必须优先维护原来已验证的 D750 CPU 175 MHz 和约 5.35 CoreMark/MHz 的性能能力；为尽快让完整 SoC 资源与时序收敛，允许降低 PF26 NPU 的并行度、吞吐率、执行速度和片上缓冲规模，而不能优先牺牲 CPU Cache、CPU 核心性能和正式工作频率。**
+
+- 严格区分历史独立 CPU 实测基线与尚待证明的 v0.6 整机指标；CPU 175 MHz 与 CoreMark/MHz >= 5.3 是整机交付要争取并重新实测的性能门槛，不得把旧结果复制为新 PASS。
+- 先从 NPU Scratchpad/Weight/Tile/IM2COL/GEMM/后处理 RAM、算子并行度及计算与缓冲复用等 RTL 入手，压缩 DRM、LUTRAM 和 LUT；可接受 NPU 较低的吞吐率与更长计算时间，不能牺牲计算正确性、Golden Reference 或真实 NPU 硬件功能。
+- 不得未经用户批准缩小/降配 CPU L1/L2 Cache、改变 CPU 微架构或使用较低 CPU 频率作为最终交付；CPU 125/150 MHz 可作过渡诊断与实验参考，但不自动替代 175 MHz CPU 保留目标。
+- 当前 NPU=1/175 MHz 已因资源超限不能合法 P&R：LUT 208432/159800、LUTRAM 104185/39500、DRM 414.5/415。要特别检查 CPU L1/L2 被 NPU 抢占块 RAM 后退化为 LUTRAM 的现象。
+- **详细可执行规范：** `docs/CPU_FIRST_NPU_AREA_POLICY_CN.md`；每次继续 Codex 任务必须先读该文件，若与旧 AGENTS/NPU=0 或优先降 CPU 配置冲突，以最新用户目标为准。
+
 ## 唯一交付目标
 
 基于已实板验证的 D750 175 MHz CPU 物理实现，整合 B044 USB 摄像头/以太网、DDR 视频 DMA、HDMI、LCD/GT911、FreeRTOS 和 **ENABLE_NPU=1 的 PF26 NPU**，形成同一 RTL、PLL、FDC、PDS 数据库、bitstream 和验证证据对应的 v0.6 SoC 候选。
