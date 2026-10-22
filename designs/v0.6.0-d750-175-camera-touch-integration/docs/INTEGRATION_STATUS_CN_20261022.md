@@ -19,9 +19,9 @@
 | NPU=1 完整顶层 RTL lint | PASS，0 errors / 0 warnings | `evidence/sim/rtl_20261022_npu1_175/full_top_vlog_npu1_175.log` |
 | NPU endpoint | PASS，16 通道 native tensor、读写错误注入、保护区、IRQ | `evidence/sim/rtl_20261022_npu1_175/endpoint_clean/run_final_vopt.log` |
 | NPU SoC 子系统 | PASS，MMIO、native tensor、共享 DDR、错误恢复、fence | `evidence/sim/rtl_20261022_npu1_175/npu_soc/run_complete.log` |
-| shared DMA | PASS，CPU/SD/NPU 并发、ownership、4 KiB 和最大长度 | `evidence/sim/rtl_20261022_npu1_175/shared_dma/run.log` |
-| CPU+NPU directed 回归 | PASS，CPU MMIO、NPU 命令、IRQ、DDR 模型 | `evidence/sim/rtl_20261022_npu1_175/cpu_npu/run.log` |
-| 视频 DMA AXI BRAM 控制回归 | PASS，256 像素、0 bubble、0 error | `evidence/sim/rtl_20261022_npu1_175/dma_axi_bram/run.log` |
+| shared DMA | PASS，CPU/SD/NPU 并发、ownership、4 KiB 和最大长度 | `evidence/sim/rtl_20261022_npu1_175/shared_dma/simulation.log` |
+| CPU+NPU directed 回归 | PASS，CPU MMIO、NPU 命令、IRQ、DDR 模型 | `evidence/sim/rtl_20261022_npu1_175/cpu_npu/simulation.log` |
+| 视频 DMA AXI BRAM 控制回归 | PASS，256 像素、0 bubble、0 error | `evidence/sim/rtl_20261022_npu1_175/dma_axi_bram/simulation.log` |
 
 机器可读汇总见 `evidence/sim/rtl_20261022_npu1_175/RESULT.json`。这些是 RTL/子系统仿真结果，不能替代完整 SoC 的 P&R、bitstream 或 FPGA 实测。
 
@@ -48,4 +48,5 @@
 2. 运行 `project/snapshot/npu/tests/npu_endpoint_sources_fixed.f` 对应的 endpoint 回归；当前正式结果已归档在 `evidence/sim/rtl_20261022_npu1_175/endpoint_clean/`。
 3. 具备 PDS 后，重新生成与当前 RTL、`cpu175_pll`、`npu50_pll` 和 `main175_npu.fdc` 完全匹配的 bitstream，再申请共享板卡锁进行易失 JTAG 测试；禁止写 Flash/SD。
 4. 远端 Windows 主机运行 `host/face_overlay_camera.py`，确认 YuNet 模型哈希、摄像头 index、UDP 5000/5001、帧率和丢帧统计后再连接物理 HDMI。
+
 
