@@ -31,6 +31,7 @@
 - 没有与当前 RTL、PLL、FDC 和 PDS 数据库匹配的新 bitstream。
 - 尚未对当前候选执行共享板卡易失 JTAG 下载、实际 CPU 测频、Boot、DDR stress、NPU 任务、CoreMark/CRC 和长时间稳定性测试。
 - 尚未在真实 USB 摄像头 Windows 主机上运行 YuNet，并通过 B044 输出到物理 HDMI；LCD/GT911 和 CPU/NPU/视频并发也未验收。
+- Rubber 本机缺少 cv2，主机端 --self-test 尚未在真实摄像头 Windows 主机执行；安装 host/requirements.txt 后再测。
 - `npu125_strict_seed3` 的 P&R/bitstream/JTAG 阶段记录和 175 MHz CPU-only 实测，只能作为对照或调试输入，不能作为当前 v0.6 整机证据。
 
 ## 现场演示门禁
@@ -47,3 +48,4 @@
 2. 运行 `project/snapshot/npu/tests/npu_endpoint_sources_fixed.f` 对应的 endpoint 回归；当前正式结果已归档在 `evidence/sim/rtl_20261022_npu1_175/endpoint_clean/`。
 3. 具备 PDS 后，重新生成与当前 RTL、`cpu175_pll`、`npu50_pll` 和 `main175_npu.fdc` 完全匹配的 bitstream，再申请共享板卡锁进行易失 JTAG 测试；禁止写 Flash/SD。
 4. 远端 Windows 主机运行 `host/face_overlay_camera.py`，确认 YuNet 模型哈希、摄像头 index、UDP 5000/5001、帧率和丢帧统计后再连接物理 HDMI。
+
