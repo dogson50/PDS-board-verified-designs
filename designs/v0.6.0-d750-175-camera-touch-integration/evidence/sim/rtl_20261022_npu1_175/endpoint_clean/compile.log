@@ -1,0 +1,200 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 11:51:44 on Oct 22,2026
+vlog -sv -work work -f sources_abs.f
+-- Compiling module bbl_fifo
+-- Compiling module bbl_cfg_fifo2
+-- Compiling module bbl_gemm_engine
+-- Compiling module bbl_mesh_16x16
+-- Compiling module bbl_bank_scoreboard
+-- Compiling module bbl_bank_scoreboard_masked
+-- Compiling module bbl_layer_microsequencer
+-- Compiling module bbl_im2col_patch_cache_2r1w
+-- Compiling module bbl_im2col_engine128
+-- Compiling module im2col_window_banked
+-- Compiling module bbl_load_engine64
+-- Compiling module bbl_weight_packet_reuse64
+-- Compiling module bbl_layer_weight_reuse_guard
+-- Compiling module bbl_store_engine64
+-- Compiling module bbl_banked_scratchpad
+-- Compiling module bbl_dma64_spad_arbiter
+-- Compiling module bbl_spad_bank_128
+-- Compiling module bbl_spad_lane64_tdp
+-- Compiling module bbl_shadow_slot_128
+-- Compiling module bbl_pool_engine128
+-- Compiling module npu_yolo_post_candidate
+-- Compiling module post_nms_pair_arith
+-- Compiling module post_nms_pair_prefix
+-- Compiling module post_nms_pair_suffix
+-- Compiling module post_record_sdp
+-- Compiling module post_nms_prefix_elastic
+-- Compiling module bbl_post_engine128
+-- Compiling module post_class_argmax80
+-- Compiling module post_dfl16_balanced
+-- Compiling module post_dfl16_pipeline
+-- Compiling module post_tile_ram128
+-- Compiling module bbl_preprocess_packer128
+-- Compiling module bbl_preprocess_plane128
+-- Compiling module bbl_resize_line_tdp
+-- Compiling module bbl_preprocess_resize_bilinear
+-- Compiling module bbl_preprocess_tiled_plane128
+-- Compiling module bbl_requant_engine128
+-- Compiling module bbl_route_engine128
+-- Compiling module bbl_tensor_alu_engine128
+-- Compiling module tensor_exact_activation_rom
+-- Compiling module bbl_upsample_engine128
+-- Compiling module bbl_npu_core
+-- Compiling module bbl_npu_r2_core
+-- Compiling module bbl_npu_r3_cnn_system
+-- Compiling module bbl_npu_r3_core
+-- Compiling module bbl_bias_cache_safe_bram
+-- Compiling module bbl_bias_byte_sdp
+-- Compiling module bbl_npu_r3_integrated_top
+-- Compiling module bbl_npu_r3_tiled_cnn_system
+-- Compiling module npu_native_tensor_engine
+-- Compiling module npu_tensor_view_engine
+-- Compiling module npu_view_cursor_step
+-- Compiling module npu_view_tile_reuse
+-- Compiling module npu_engine_subsystem
+-- Compiling module npu_subsystem
+-- Compiling module npu_shared_dma
+-- Compiling module npu_mmio_cdc
+-- Compiling module DMA4DDR_ctrl_v1
+-- Compiling module dma_stream_packer
+-- Compiling module RFIFOdma_v1
+-- Compiling module RFIFO_VIDEO
+-- Compiling module sfifo
+-- Compiling module uiFDMA
+-- Compiling module uisetvbuf
+-- Compiling module WFIFOdma_v1
+-- Compiling module WFIFO_VIDEO
+-- Compiling module AXI2SD
+-- Compiling module sdcmd_ctrl
+-- Compiling module sd_sectors_high
+-- Compiling module soc_uart_axi
+-- Compiling module soc_uart_loader
+-- Compiling module soc_uart_remote_entry
+-- Compiling module soc_uart_rx_phy
+-- Compiling module soc_uart_tx_arbiter
+-- Compiling module soc_uart_tx_phy
+-- Compiling module axi32_async_cdc
+-- Compiling module axi_cdc_channel
+-- Compiling module cpu_axi_quiesce_ctrl
+-- Compiling module soc_peripheral_subsystem
+-- Compiling module sd_dma_axis_writer
+-- Compiling module async_fifo_gray
+-- Compiling module shared_dma_fixture
+-- Compiling module riscv_alu
+-- Compiling module riscv_branch_predictor
+-- Compiling module riscv_core
+-- Compiling module riscv_csr
+-- Compiling module riscv_csr_regfile
+-- Compiling module riscv_decode
+-- Compiling module riscv_decode_terms
+-- Compiling module riscv_decoder
+-- Compiling module riscv_divider
+-- Compiling module riscv_exec
+-- Compiling module riscv_alu_controls
+-- Compiling module riscv_fetch
+-- Compiling module riscv_issue
+-- Compiling module riscv_lsu
+-- Compiling module riscv_lsu_fifo
+-- Compiling module riscv_mmu
+-- Compiling module riscv_multiplier
+-- Compiling module riscv_pipe_ctrl
+-- Compiling module riscv_regfile
+-- Compiling module dport_axi
+-- Compiling module dport_axi_fifo
+-- Compiling module dport_mux
+-- Compiling module riscv_tcm_top
+-- Compiling module tcm_mem
+-- Compiling module tcm_mem_pmem
+-- Compiling module tcm_mem_pmem_fifo2
+-- Compiling module tcm_mem_ram
+-- Compiling module dcache
+-- Compiling module dcache_axi
+-- Compiling module dcache_axi_fifo
+-- Compiling module dcache_axi_axi
+-- Compiling module dcache_core
+-- Compiling module dcache_core_data_ram
+-- Compiling module dcache_core_tag_ram
+-- Compiling module dcache_if_pmem
+-- Compiling module dcache_if_pmem_fifo
+-- Compiling module dcache_mux
+-- Compiling module dcache_pmem_mux
+-- Compiling module icache
+-- Compiling module icache_data_ram
+-- Compiling module icache_tag_ram
+-- Compiling module riscv_top
+-- Compiling module riscv_dport_request_skid
+-- Compiling module competition_peripherals
+-- Compiling module competition_top
+-- Compiling module cpu_subsystem
+-- Compiling module soc_interconnect
+-- Compiling module soc_boot_sram
+-- Compiling module Imemory_subsystem
+-- Compiling module Dmemory_subsystem
+-- Compiling module cpu_ddr_storage_subsystem
+-- Compiling module axi32_dma_read_adapter
+-- Compiling module axi32_dma_write_adapter
+-- Compiling module soc_axi_addr_decoder
+-- Compiling module soc_axi_master_mux
+-- Compiling module axi32_loader_write_adapter
+-- Compiling module axi32_sync_drain_port
+-- Compiling module l2_cache_core
+-- Compiling module l2_line_axi_bridge
+-- Compiling module l2_axi_unified
+-- Compiling module D2elCpuAxi
+-- Compiling module D2elAxiMerge
+-- Compiling module D2elAxiMerge_Axi4WriteOnlyArbiter
+-- Compiling module D2elAxiMerge_Axi4ReadOnlyArbiter
+-- Compiling module D2elAxiMerge_StreamFifoLowLatency
+-- Compiling module D2elAxiMerge_StreamFork
+-- Compiling module D2elAxiMerge_StreamArbiter
+-- Compiling module D2elAxiMerge_StreamFifo
+-- Compiling module d2el_axi64_l2_bridge
+-- Compiling module d2el_l2_maint_csr
+-- Compiling module VexiiRiscv
+-- Compiling module RegFileMem
+-- Compiling module StreamArbiter_2
+-- Compiling module StreamFork_1
+-- Compiling module StreamArbiter_1
+-- Compiling module StreamArbiter
+-- Compiling module StreamFork
+-- Compiling module DivRadix
+-- Compiling module RamSyncMwMux
+-- Compiling module RamAsyncMwReg
+-- Compiling module GTP_LUT6
+-- Compiling module D2elPriorityPcCarry
+-- Compiling module GTP_LUT6CARRY
+-- Compiling module D2elHashPcCarry
+-- Compiling module soc_touch_irq
+-- Compiling module soc_irq_controller
+-- Compiling module soc_machine_timer
+-- Compiling module npu_dma_model
+-- Compiling module tb_npu_endpoint_model
+-- Compiling module npu_soc_endpoint
+
+Top level modules:
+	post_nms_pair_arith
+	post_nms_pair_prefix
+	post_dfl16_balanced
+	bbl_npu_core
+	bbl_npu_r2_core
+	bbl_npu_r3_cnn_system
+	uisetvbuf
+	shared_dma_fixture
+	riscv_csr
+	riscv_decode
+	riscv_divider
+	riscv_exec
+	riscv_fetch
+	riscv_issue
+	riscv_lsu
+	riscv_mmu
+	riscv_multiplier
+	competition_top
+	cpu_subsystem
+	cpu_ddr_storage_subsystem
+	tb_npu_endpoint_model
+End time: 11:51:44 on Oct 22,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

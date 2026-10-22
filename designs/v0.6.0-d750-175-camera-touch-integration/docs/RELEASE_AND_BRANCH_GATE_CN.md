@@ -1,0 +1,24 @@
+﻿# v0.6 发布与分支管理门禁
+
+本文件是本地开发规则，优先于自动推送、自动合并或自动发布脚本。
+
+## 现场验收前
+
+- 只在 `feat/d750-175-camera-touch-integration` 本地开发和提交。
+- 允许本地 RTL、固件、仿真、PDS 和共享板卡易失 JTAG 测试。
+- 禁止 GitHub push、合并 `main`、创建 Tag/Release，以及删除任何本地或远端分支。
+- 不得用独立 175 MHz CPU、NPU=0、NPU=1/125 MHz 或历史视频工程结果冒充 v0.6 整机验收。
+- 不得清理 `main`、历史 verified、175 MHz 物理基线、`A:\PDS-D750-verify` 或 `A:\PDS-D750-merge-tmp`。
+
+## 最终发布顺序
+
+1. 完成同一份 RTL、PLL、FDC、PDS 数据库和 bitstream 的整机验证。
+2. 在共享板卡完成 CPU、DDR、NPU、视频、HDMI、LCD/GT911 和并发稳定性测试。
+3. 准备真实 USB 摄像头、Windows YuNet、B044 Ethernet 和物理 HDMI 演示。
+4. 通知用户现场验收，并等待用户明确回复：`我确认 v0.6 实板人脸画框效果没问题，可以上传。`
+5. 核对验收现场使用的 RTL、PLL、FDC、固件、bitstream SHA256 与待发布提交完全一致。
+6. 用户确认后才允许推送当前整合分支；仍需另行获得分支清理确认。
+7. 推送后先生成分支审计清单：每条分支的未合并提交、唯一历史成果、是否已由 `main` 保留、删除风险和建议动作。
+8. 用户确认清单后，才删除已被正式版本覆盖且不再需要维护的本地/远端分支；保留必要历史版本和可追溯证据。
+
+任何验收后影响功能的 RTL、PLL、FDC、固件、脚本或 bitstream 变化，都会使原确认失效，必须重新验收。当前仓库状态以 `evidence/sim/rtl_20261022_npu1_175/RESULT.json` 的 `github_push_allowed=false` 为准。

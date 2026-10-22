@@ -1,31 +1,37 @@
-# D750 175 MHz + USB 摄像头人脸画框 + HDMI/LCD/GT911 整合候选
+﻿# v0.6 D750 175 MHz + NPU + 摄像头/HDMI/LCD 整合候选
 
-本目录是独立整合候选，基线为已验证的 D750 175 MHz CPU、`origin/main` 中已验证的 LCD/GT911/FreeRTOS 工程，以及 B044 以太网摄像头到 HDMI 的冻结输入。
+这是当前唯一的 v0.6 SoC 整合工程。它在本地 `feat/d750-175-camera-touch-integration` 分支开发，保留历史 verified 工程、main、v0.5 和独立 175 MHz CPU 物理基线。
 
-当前阶段先固定主机端视频链路：
+## 当前配置
 
-```text
-远端 Windows USB 摄像头 index=0
-  -> OpenCV 人脸检测
-  -> 在 BGR 帧上绘制矩形
-  -> RGB565
-  -> 已验证 B044 native Winsock CAM0 UDP :5000
-  -> FPGA W0 / DDR / R0 / HDMI
+- D750 CPU、AXI、Boot、SD、UART：`cpu175_pll`，目标 175 MHz
+- PF26 NPU：`ENABLE_NPU=1`，`npu50_pll` 为 50 MHz
+- B044：RGMII/UDP CAM0、DDR 视频 DMA、HDMI 和 R0 回传
+- LCD/GT911/FreeRTOS：沿用 D750 LCD/触摸工程
+- 人脸检测：远端 Windows USB 摄像头由 OpenCV 读取，YuNet 在主机运行并把框画进 RGB565 图像；FPGA NPU 的计算验证单独记录，不能把主机 YuNet 结果当作 NPU 推理
+
+## 验证状态
+
+当前已通过 NPU=1 顶层 RTL lint、NPU endpoint、NPU SoC、shared DMA、CPU+NPU directed 和视频 DMA AXI BRAM 仿真。完整 PDS/STA、匹配 bitstream、整机 FPGA、CoreMark、DDR stress、真实摄像头到 HDMI、LCD/触摸和并发稳定性仍为 PENDING，详见 [中文状态报告](docs/INTEGRATION_STATUS_CN_20261022.md) 和 `evidence/sim/rtl_20261022_npu1_175/RESULT.json`。
+
+## 启动主机端演示
+
+在连接真实 USB 摄像头的远端 Windows 电脑上运行：
+
+```powershell
+python host/face_overlay_camera.py --camera 0 --board-ip 169.254.82.2 --port 5000 --return-port 5001
 ```
 
-`host/face_overlay_camera.py` 只增加主机端处理，继续调用 B044 已验证的 native sender，不改变 CAM0 包格式、UDP 端口或 FPGA 接收 RTL。默认模型是随本候选固定的 OpenCV Zoo YuNet `host/models/face_detection_yunet_2023mar.onnx`；运行记录会写入模型 SHA256、OpenCV 版本、协商分辨率、检测框数量、帧率和错误。Haar 只作为显式回退，不能与 YuNet 的性能数据混用。
+演示前先用确定性 RGB565 测试帧检查网卡、CAM0/5000、R0/5001 和帧统计，再切换到摄像头。主机端 YuNet 模型路径和 SHA256 会写入运行记录。Rubber 电脑没有摄像头时，不得用离线视频或截图冒充现场验收。
 
-`project/` 是从 D750 LCD/触摸发布版复制的独立 PDS 输入。`project/imports/b044/` 保存 B044 以太网视频岛和 DMA/诊断源，作为下一阶段顶层合并的输入。当前没有把 B044 top 直接替换 D750 top，也没有生成新的 bitstream；这样可以避免把 C09 200 MHz 或 B044 独立工程的资格误继承给 D750 整合版。
+## 构建与板测
 
-## 当前证据边界
+PDS 入口为 `project/run_integration.tcl`，约束为 `project/main175_npu.fdc`。只有在综合、布局布线、多角 STA、CDC、DDR、RGMII、HDMI 和 bitstream 全部对应同一份 RTL 后，才可进行共享板卡易失 JTAG 下载。禁止写 Flash/SD。
 
-| 项目 | 状态 |
-|---|---|
-| D750 175 MHz CPU-only | 已有独立实板证据，见 `evidence/BASELINE_INPUTS.json` |
-| D750 LCD/GT911/FreeRTOS | `origin/main` 已验证，仍作为冻结输入 |
-| B044 USB 摄像头到 HDMI | 独立 bitstream 已有 30/60 秒证据，不能代表本整合版 |
-| 主机端人脸画框工具 | 本目录已实现，需在远端 Windows 摄像头主机运行 |
-| D750+B044+LCD/触摸 PDS | 尚未完成，必须重新综合、P&R、STA 和功能验证 |
-| 整合版 bitstream/实板 | 尚未生成，不能宣称已打通 |
+## 发布门禁
 
-所有硬件实验只在本分支进行。不得修改 `main`、历史 verified 目录、v0.5 工程或队友的 D750 175 MHz 分支。
+PDS 或仿真 PASS 不等于整机通过。最终必须由用户在真实板卡前看到实时人脸画框并明确回复：
+
+> 我确认 v0.6 实板人脸画框效果没问题，可以上传。
+
+在这句话之前禁止任何 GitHub push、main 合并、Tag 或 Release。当前只允许本地修改、仿真、PDS、易失板测和本地 commit；验收后若修改影响功能的文件，必须重新验收。

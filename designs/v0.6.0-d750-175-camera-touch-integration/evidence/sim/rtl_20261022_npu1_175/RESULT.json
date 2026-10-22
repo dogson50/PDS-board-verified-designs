@@ -1,0 +1,43 @@
+﻿{
+    "candidate":  "v0.6.0-d750-175-camera-touch-integration",
+    "enable_npu":  1,
+    "cpu_pll":  "cpu175_pll",
+    "npu_pll":  "npu50_pll",
+    "rtl_top_lint":  {
+                         "status":  "PASS",
+                         "log":  "full_top_vlog_npu1_175.log"
+                     },
+    "npu_endpoint":  {
+                         "status":  "PASS",
+                         "log":  "endpoint_clean/run_final_vopt.log",
+                         "scope":  "native tensor channels 1..16, read/write error injection, guard bytes, IRQ"
+                     },
+    "npu_soc":  {
+                    "status":  "PASS",
+                    "log":  "npu_soc/run_complete.log",
+                    "scope":  "MMIO, PF26 native tensor, shared DDR, error recovery, fence"
+                },
+    "shared_dma":  {
+                       "status":  "PASS",
+                       "log":  "shared_dma/run.log",
+                       "scope":  "CPU/SD/NPU concurrency, ownership, 4KiB and maximum length"
+                   },
+    "cpu_npu":  {
+                    "status":  "PASS",
+                    "log":  "cpu_npu/run.log",
+                    "scope":  "CPU MMIO, NPU command, IRQ and DDR model"
+                },
+    "dma_axi_bram":  {
+                         "status":  "PASS",
+                         "log":  "dma_axi_bram/run.log",
+                         "scope":  "video DMA AXI BRAM control regression"
+                     },
+    "pds_sta":  "PENDING",
+    "bitstream":  "PENDING",
+    "fpga_cpu_npu_ddr":  "PENDING",
+    "usb_camera_hdmi":  "PENDING",
+    "lcd_gt911":  "PENDING",
+    "release_gate":  "LOCAL_ONLY_WAITING_FOR_OWNER_CONFIRMATION",
+    "github_push_allowed":  false,
+    "note":  "These are RTL/subsystem simulations. They do not establish full-SoC P\u0026R, bitstream, FPGA or owner visual acceptance."
+}

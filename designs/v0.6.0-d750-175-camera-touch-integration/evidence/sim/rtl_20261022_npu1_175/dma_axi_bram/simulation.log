@@ -1,0 +1,149 @@
+﻿# vsim -batch -quiet -modelsimini A:/modletech64_2020.4/modelsim.ini -voptargs="+acc" -lib npu/evidence/modelsim_dma_axi_bram_current dma_axi_bram_tb -do "onerror {quit -code 2}; run -all; quit -code 0" -l npu/evidence/modelsim_dma_axi_bram_current/run.log
+# Start time: 06:59:01 on Oct 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "DMA4DDR_ctrl_v1(fast)".
+# ** Warning: source/ddr/WFIFOdma_v1.v(204): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: source/ddr/WFIFOdma_v1.v(204): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: source/ddr/WFIFOdma_v1.v(227): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_strobe_fifo'.  Expected 12, found 11.
+# ** Warning: source/ddr/WFIFOdma_v1.v(227): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "WFIFOdma_v1(fast)".
+# ** Warning: source/ddr/RFIFOdma_v1.v(201): (vopt-2685) [TFMPC] - Too few port connections for 'r0DMAbuf_fifo'.  Expected 12, found 10.
+# ** Warning: source/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: source/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "RFIFOdma_v1(fast)".
+# ** Warning: source/ddr/WFIFO_VIDEO.v(233): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: source/ddr/WFIFO_VIDEO.v(233): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "WFIFO_VIDEO(fast)".
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2685) [TFMPC] - Too few port connections for 'u_dma'.  Expected 154, found 54.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_ARQOS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_ARPROT'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_ARCACHE'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_ARLOCK'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_AWQOS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_AWPROT'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_AWCACHE'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'M_AXI_AWLOCK'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NR_error'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NR_done'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NR_valid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NR_data'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NR_grant'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NR_beats'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NR_addr'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NR_req'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NW_pending_b'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NW_error'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NW_done'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NW_take'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NW_strb'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NW_data'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_NW_grant'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NW_beats'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NW_addr'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_NW_req'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R4_done'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R4_tlast'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R4_tuser'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R4_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R4_MS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R4_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R4_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R4_rclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R4_filesize'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R4_read_start'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R4_addr_base'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R3_tlast'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R3_tuser'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R3_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R3_MS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R3_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R3_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R3_rclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R3_filesize'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R3_read_start'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R3_addr_base'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R2_tuser'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R2_tlast'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R2_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R2_rdusedw'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R2_MS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R2_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R2_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R2_rclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R2_read_start'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R2_filesize'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'R2_addr_base'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R1_buf'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_sync_cnt'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_tlast'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_vrst'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_R1_tuser'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R1_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R1_rclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R1sync_en'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_R1_en'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_buf'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W3_sync_cnt'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W3_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_tlast'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_tuser'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_wclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W3_en'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W2_MS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W2_error'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W2_done'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W2_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W2_tstrb'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W2_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W2_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W2_wclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W2_write_start'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W2_filesize'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W2_addr_base'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W1_MS'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W1_error'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W1_done'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'O_W1_tready'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W1_tstrb'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W1_tdata'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W1_tvalid'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'I_W1_wclk'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W1_write_start'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W1_filesize'.
+# ** Warning: npu/tests/dma_axi_bram_tb.sv(105): (vopt-2718) [TFMPC] - Missing connection for port 'W1_addr_base'.
+# ** Warning: source/ddr/RFIFO_VIDEO.v(219): (vopt-2685) [TFMPC] - Too few port connections for 'r0HDMIbuf_fifo'.  Expected 12, found 9.
+# ** Warning: source/ddr/RFIFO_VIDEO.v(219): (vopt-2718) [TFMPC] - Missing connection for port 'rdusedw'.
+# ** Warning: source/ddr/RFIFO_VIDEO.v(219): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: source/ddr/RFIFO_VIDEO.v(219): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "RFIFO_VIDEO(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=114.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+#
+# onerror {quit -code 2}
+# run -all
+# [3798000] pushed 256 pixels into W0
+# [3975000] W0 frame committed; requesting R0
+# =================================================
+# DMA_AXI_BRAM: pixels=256 bubbles=0 errors=0
+# DMA_AXI_BRAM_TB PASS
+# =================================================
+# ** Note: $finish    : npu/tests/dma_axi_bram_tb.sv(276)
+#    Time: 7737366 ps  Iteration: 1  Instance: /dma_axi_bram_tb
+# End time: 06:59:03 on Oct 22,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 114

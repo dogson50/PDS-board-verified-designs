@@ -183,7 +183,7 @@ add_design {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-in
 add_design {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ethernet/pgl_rgmii_r0_mirror_tx.v} -library work -verilog
 add_design {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ethernet/mdio_clause22_master.v} -library work -verilog
 add_design {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ethernet/rtl8211f_mdio_init.v} -library work -verilog
-add_constraint {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/main175.fdc}
+add_constraint {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/main175_npu.fdc}
 add_constraint {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/D635_GSHARE_DECONGESTION.fdc}
 add_constraint {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/lcd_touch_pins.fdc}
 set_option -options {top_module d750_b044_lcd_touch_integration include_path {{A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/cpu/core} {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/ethernet} {A:/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc}} verilog_standard SystemVerilog loop_limit 8192} [get_filesets design_1]
