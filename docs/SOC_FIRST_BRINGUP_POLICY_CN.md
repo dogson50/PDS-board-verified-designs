@@ -19,6 +19,16 @@ PDS 的 DRM36K/FIFO 即片上块 RAM（BRAM 类资源），**不是一种尚未�
 4. 可对视频非主路径诊断 FIFO、CPU Cache 容量/路数进行受控临时面积实验，但不得破坏摄像头→HDMI、CPU Boot/DDR 和 CoreMark 正确性。永久修改高性能 CPU 配置需留待第二阶段评估；必须在代码与报告中可恢复。
 5. 不通过降低目标时钟、伪造 False Path、删除约束、NPU 空壳、仅 NPU=0 控制版、断开 CPU/DDR/HDMI 来掩盖资源或功能错误。降低频率本身通常不减少容量，功能候选依然必须在资源容量和真实时序条件内。
 
+## C0. 当前阶段门禁：资源已合法后立即转 STA/bitstream/上板（2026-10-22 晚更新）
+
+**这是执行顺序调整，不修改 SoC 完整功能和用户现场发布门禁。** 最新 NPU=1/CPU150/NPU50、R0 可选诊断回传关闭、Scratchpad 4×128、保留 CPU Cache 的修复版综合资源已合法：LUT 82,896/159,800、LUTRAM 2,867/39,500、DRM 360.5/415（见 `docs/ACTIVE_PROGRESS_CN.md`，今后以实际新候选报告为准）。**不要再为压低使用率而削 NPU、Cache 或视频主通路**，除非后续真实 P&R 显示局部资源布置/布线问题。
+
+- **物理时序优先**：先读当前最新 P&R 原始日志与 STA JSON，不重复运行已经完成的候选。2026-10-22 22:02 完成的 `A:/PDS-D750-soc150-accfix-20261022-b4d128/STA_SUMMARY.json` 仍标记 FAIL：DDR PHY → CPU Setup -1.846 ns、CPU → DDR PHY Hold -1.394 ns、CPU 同域 Setup -0.817 ns。跨域路径应先判断是否属于安全 CDC 和有效时序约束；CPU 同域真实违例不可通过 CDC 豁免消除。另有 SCF `SDC-2039` 两条无有效起点和未约束 IO 警告，**映射阶段接受 SCF 不代表最终 STA 全部有效**。数据会变化，按实时原始报告执行，不得固化旧数字冒充最新结论。
+- 每轮先分类真实违例（同域/CDC/复位/外设 IO），列出最大 startpoint→endpoint、组合/布线延迟、扇出及修复收益；只做最小可回退改动，执行相关 RTL/功能回归与合法 P&R，多角检查 Setup/Hold/Recovery/Removal、未约束端口和约束例外。禁止扫大量 Seed、错误 false path/multicycle、只修报告不修硬件；必要时评估合法 CPU125 MHz 的阶段一候选，但需同一真实 PLL/FDC/Boot 与完整功能验证。
+- **尽快进入实板**：仅在初始化内容完整且匹配、RTL/ROM/Boot 固件哈希一致、资源/STA/CDC/必要 IO 检查合格后生成 bitstream；使用既有共享板卡锁同一次会话完成易失 JTAG、UART Boot、DDR、CPU/NPU Golden、CoreMark、Ethernet→DDR→HDMI、LCD/GT911 验证。失败明确记录，不用旧 CPU175、NPU125 或主机 YuNet 冒充新 SoC PASS。
+- **Scratchpad 暂缓扩容物理实验**：4×128 作为收敛基线。8×128 在模型 K192 分块工作量下未带来周期收益，却增加 DRM；4×256 直接 K192 在模型中缩短约 16% 周期，值得保留候选，但当前必须先做出可运行 SoC。另需跟踪固定 bank6/7 自动卷积在 4-bank 下不支持的功能缺口；最终网络若依赖该功能，则不能将 4×128 宣称为通用兼容 NPU。仅在有真实目标工作负载或功能约束时再安排物理 A/B。
+- 每次回报优先给**当前唯一阻塞、真实结果、下一步高收益动作**，明确区分综合 PASS、RTL 仿真 PASS、P&R/STA PASS、bitstream 以及实板 PASS。不要花大量时间堆叠状态文档或无限期做诊断，而不前进到实板。
+
 ## C. 快速闭环，尽量减少阶段一阻塞
 
 现有可用的 NPU=1/125 MHz P&R/bitstream/JTAG/UART Boot 候选可作为**板级排障/阶段一功能起点**，但 CPU DDR/CoreMark/NPU 计算/视频链路尚未验收。175 MHz/150 MHz 资源爆炸的综合日志是问题证据，不能反复只调频率。
