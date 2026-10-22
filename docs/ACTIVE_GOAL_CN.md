@@ -27,6 +27,16 @@
 - PDS：`A:\pango\PDS_2025.2-ads\bin\pds_shell.exe`
 - ModelSim：`A:\modletech64_2020.4\win64\vsim.exe`
 
+## 175 MHz 已验证物理成果继承（优先执行）
+
+**必须先研究复用原 175 MHz 的有效实现成果，再允许无依据地新建全量 P&R。** 原始工程 `A:\PDS-D750-lab-20261020\real175-seed2-decon0-route-h20-10\D750.pds` 与同工程 `prj_tasks\pnr_1\place_route\colorbar2hdmi_ddr_test_route.adf` 是只读基线，不得覆盖。
+
+- 核对冻结 175 MHz CPU 的 RTL/IP/PLL、Cache 参数、RAM 推断、FDC、综合/优化开关、Seed、位置与布线报告、时序关键路径，形成原始文件哈希与 v0.6 差异清单；保留实测 175 MHz、CoreMark/MHz≈5.35 的 CPU 功能/性能优势。
+- **优先在基线副本上试验 PDS 2025.2 真实支持的 checkpoint/ADF 数据库继承、增量综合/布局/布线、区域或关键资源位置约束**，尽可能保存 CPU L1/L2 BRAM、关键寄存器与关键路径的优良相对位置和布线策略，避免盲目从零放置。
+- 若 PDS 不支持直接继承或新 SoC 网表/布局冲突，必须提供具体工具证据，继续复用已验证的 CPU RTL、真实 PLL/FDC、合法时序约束、RAM 映射和已证实有效的综合/P&R 参数；再进行完整 SoC 合法布局布线，**不能把原布线直接复制或假定会继续通过 175 MHz**。
+- NPU=1 资源超限优先优化 NPU RTL/存储/并行度；不得为了省 DRM 把原 CPU L1/L2 改小、降低 CPU 性能或把 CPU Cache 强制拆为 LUTRAM。CPU 关键资源优先保证，逐轮提供资源、Fmax、Setup/Hold/CDC 与 CoreMark 性能对照。
+- 必须保持 CPU/NPU/DDR/视频完整连接、物理引脚和真实时钟正确；旧约束只复用适用部分，新时钟/CDC、IO 必须补齐，不得照抄不适用的 false path/multicycle 或隐藏违例。新的完整 v0.6 bitstream 与实板结果必须重新验证，不得继承旧版 PASS。
+
 ## 硬性限制
 
 1. 在用户现场确认 `我确认 v0.6 实板人脸画框效果没问题，可以上传。` 之前，禁止 Git push、远端更新、main 合并、Tag、Release 和历史分支删除。

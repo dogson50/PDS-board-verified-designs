@@ -47,6 +47,27 @@
     "drm_available": 415,
     "stage": "synthesis mapping resource capacity exceeded"
   },
+  "verified_175mhz_physical_reuse": {
+    "priority": "mandatory_evaluate_before_discarding",
+    "read_only_pds": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\D750.pds",
+    "read_only_routed_adf": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\prj_tasks\\pnr_1\\place_route\\colorbar2hdmi_ddr_test_route.adf",
+    "read_only_evidence": "A:\\PDS-D750-CPU-work\\experiments\\d750-baseline-20261019\\evidence\\fmax_20261020",
+    "reuse_candidates": [
+      "verified CPU RTL, L1/L2 and RAM mapping",
+      "original CPU PLL and applicable FDC timing/IO constraints",
+      "valid PDS synthesis, placement, routing, seed and critical path tuning parameters",
+      "CPU BRAM/register locality and floorplanning constraints where tool-supported",
+      "incremental implementation or routed database restore only if PDS confirms legal compatibility"
+    ],
+    "constraints": [
+      "Never overwrite original 175 MHz physical project or its validation evidence",
+      "Do not transplant incompatible routing/constraints or invent false-path exceptions",
+      "If checkpoint/incremental PDS inheritance unsupported, record actual tool errors and reuse proven constraints/mapping/tuning instead",
+      "Prioritize preserving CPU physical/performance advantages while reducing NPU area",
+      "Full v0.6 SoC requires new P&R, multicorner STA, board CoreMark and NPU+camera acceptance"
+    ],
+    "integrated_reuse_status": "PENDING_VALIDATION"
+  },
   "fallback_policy": "CPU at 125/150MHz may be used for diagnostic/provisional tests only; requires fresh user approval to accept as final instead of 175MHz",
   "read_first": [
     "AGENTS.md",

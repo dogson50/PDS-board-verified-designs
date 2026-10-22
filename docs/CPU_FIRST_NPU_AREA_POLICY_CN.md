@@ -12,6 +12,16 @@
 - CPU 关键结构、原 175 MHz 物理实现和优化成果优先保护；要检查 CPU L1D/L2 BRAM 是否因 NPU 占据 DRM 而被挤成 LUTRAM，并将所需块 RAM 优先留给 CPU。
 - 正式整合必须 `ENABLE_NPU=1`、真实 NPU 计算功能存在，不能留 MMIO 空壳、假完成信号、常量运算或只综合空模块。主机 YuNet 画框不能冒充 FPGA NPU 推理。
 
+## 必须优先复用以前成功的 175 MHz 布局布线与时序约束
+
+原始只读物理基线：`A:\PDS-D750-lab-20261020\real175-seed2-decon0-route-h20-10\D750.pds` 及 `prj_tasks\pnr_1\place_route\colorbar2hdmi_ddr_test_route.adf`；原 CPU 性能与 Fmax 证据：`A:\PDS-D750-CPU-work\experiments\d750-baseline-20261019\evidence\fmax_20261020`。
+
+1. 首先审计原工程与 v0.6 的 RTL SHA256、L1/L2、PMA/地址映射、CPU PLL、FDC、RAM 推断、PDS 综合/布局布线参数、关键 BRAM/FF 的物理位置及原多角 STA 路径。以原始验证结果作 A/B 基准。
+2. 在隔离副本验证 PDS 2025.2 是否支持 routed ADF/PDS 数据库恢复、合法增量实现或 Floorplan/关键资源位置约束；**尽可能保留已验证的 CPU Cache/关键路径优良物理布置，而不是一概重新随机布局**。不触碰原始物理工程和证据。
+3. 工具不支持时必须记录命令、错误和网表差异；改为迁移仍有效的 PLL/FDC、时钟/IO 约束、综合选项、RAM 推断及 Placement/Route 参数，并优先稳定 CPU RAM/关键路径；不得强行锁死与新网表不兼容的物理资源。
+4. 只有旧 FDC 中对完整 SoC 依然正确的部分才可继承。补足 NPU 50 MHz、DDR/RGMII/HDMI、CDC 与新增接口的真实约束；任何复用均以重新完成 Setup/Hold/Recovery/Removal 和完整 v0.6 板级验证为准。
+5. NPU 面积让步与 CPU 物理继承同步推进：给 CPU L1/L2 优先保留 DRM，不用降配 Cache/CPU 核心来装 NPU。允许 NPU 更慢和低并行度，但需要 NPU Golden PASS 及资源/时序对比。
+
 ## 资源优化排序与允许的 NPU 性能取舍
 
 1. **先排除配置/综合映射问题**：核对 CPU/NPU PLL 与 FDC 匹配、RAM 推断/双口读写语义、无意的存储复制、NPU scratchpad/tensor/weight/IM2COL/YOLO Post、视频 FIFO/R0 诊断缓存的综合报告；按照真实 RAM 实例归因 DRM/LUTRAM/LUT。
