@@ -39,5 +39,15 @@
     "lcd_gt911":  "PENDING",
     "release_gate":  "LOCAL_ONLY_WAITING_FOR_OWNER_CONFIRMATION",
     "github_push_allowed":  false,
-    "note":  "These are RTL/subsystem simulations. They do not establish full-SoC P\u0026R, bitstream, FPGA or owner visual acceptance."
+    "note":  "These are RTL/subsystem simulations. They do not establish full-SoC P\u0026R, bitstream, FPGA or owner visual acceptance.",
+    "host_script_syntax":  {
+                               "status":  "PASS",
+                               "command":  "py -3 -m py_compile host/face_overlay_camera.py"
+                           },
+    "host_model":  {
+                       "status":  "PASS",
+                       "bytes":  232589,
+                       "sha256":  "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+                       "checker":  "host/verify_model.py"
+                   }
 }
