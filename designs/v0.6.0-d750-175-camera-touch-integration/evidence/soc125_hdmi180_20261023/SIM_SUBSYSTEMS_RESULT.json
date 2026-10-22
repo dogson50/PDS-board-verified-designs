@@ -1,0 +1,70 @@
+{
+  "updated_at": "2026-10-22T23:51:48.835837+08:00",
+  "candidate": "A:\\PDS-D750-soc125-hdmi180-20261022-b4d128",
+  "cpu_nominal_hz": 125000000,
+  "reused_library": null,
+  "input_manifest_sha256": "7e811781b7a5fca64a6330bd7b239abacb8a724da4e15ab71c3a016849b470a8",
+  "cpu_image_sha256": null,
+  "diagnostic_cpu_fill_word": null,
+  "uart_loader_bin_sha256": null,
+  "uart_loader_boot": null,
+  "ddr_gui_bundle_sha256": null,
+  "ddr_gui_transport": null,
+  "ddr_gui_scope": null,
+  "scope": "Subsystem RTL; AXI RAM model replaces physical DDR. No board or complete SoC claim.",
+  "tests": [
+    {
+      "name": "endpoint",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "endpoint.log",
+      "markers": [
+        "# NPU_ENDPOINT_PASS native_tensor channels=16 read_error=2 write_error=2 irq=1"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 48"
+      ],
+      "failure": null
+    },
+    {
+      "name": "npu_soc",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "npu_soc.log",
+      "markers": [
+        "# NPU_SOC_PASS checks=2176 axi_writes=154 axi_reads=160 npu_writes=152 npu_reads=158 DDR_R=20 DDR_W=22"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 150"
+      ],
+      "failure": null
+    },
+    {
+      "name": "shared_dma",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "shared_dma.log",
+      "markers": [
+        "# SHARED_DMA_PASS checks=161648 commands=38 grants=361 legacy=12 max_grant_wait=1 fence_checks=2724 read_stalls=30096"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 55"
+      ],
+      "failure": null
+    },
+    {
+      "name": "video_dma",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "video_dma.log",
+      "markers": [
+        "# DMA_AXI_BRAM_TB PASS"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 122"
+      ],
+      "failure": null
+    }
+  ],
+  "passed": true
+}

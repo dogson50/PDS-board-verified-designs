@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Routed SoC125/NPU50 CDC and IO qualification; board validation pending",
+  "candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128",
+  "manifest_sha256": "7e811781b7a5fca64a6330bd7b239abacb8a724da4e15ab71c3a016849b470a8",
+  "pnr_adf_sha256": "79c9c651b82499b2ed731da7af6e3a7abce5d40c5f019edaf68919c7ad89df52",
+  "original_sta": "STA_SUMMARY.json",
+  "pin_sta": "cdc-pin-audit-r1/STA_PIN_AUDIT.json",
+  "pin_fifo_audit": "cdc-pin-audit-r1/FIFO_PIN_AUDIT.json",
+  "original_fifo_audit": "FIFO_REPORTED_TIMING_AUDIT.json",
+  "same_domain_endpoints_preserved": {"cpu":104202,"ddr":35827,"npu":179308},
+  "checks": {
+    "slow_fast_setup_hold_recovery_removal": "PASS",
+    "narrow_ram_clock_pin_audit": "PASS",
+    "read_address_and_control_not_exempted": "PASS",
+    "b_response_default_timing": "PASS_8_REPORTED_PATHS_SLOW_SETUP_4.677NS",
+    "sd_cmd_and_all_four_data_inputs": "PASS_REPORTED_IN_DEFAULT_STA",
+    "hdmi_27_outputs": "PASS_108_REPORTED_SETUP_HOLD_PATHS",
+    "slow_protocol_flight_time": "PASS_88_REPORTED_PATHS_20NS_BUDGET"
+  },
+  "remaining_warnings": {
+    "STA-3015_B": "Old packed-cell selection is ineffective for B; B remains checked by stricter default timing. Actual 4 RAM clock pins also pass separate bounded audit.",
+    "SDC-2040": "Scoped RAM payload/slow protocol exceptions; all same-domain endpoint totals and WNS preserved in clock-pin audit. No blanket CPU/DDR clock cut.",
+    "Timing-4086_4087": "Not all protocol datapath budgets are recognized as synchronous IO delays. Classifications and evidence in TIMING_COVERAGE_REVIEW_CN.md."
+  },
+  "physical_database_modified_by_audit": false,
+  "board_status": "PENDING",
+  "github_push_allowed": false
+}

@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-10-22T23:50:56.631952+08:00",
+  "candidate": "A:\\PDS-D750-soc125-hdmi180-20261022-b4d128",
+  "cpu_nominal_hz": 125000000,
+  "reused_library": null,
+  "input_manifest_sha256": "7e811781b7a5fca64a6330bd7b239abacb8a724da4e15ab71c3a016849b470a8",
+  "cpu_image_sha256": null,
+  "diagnostic_cpu_fill_word": null,
+  "uart_loader_bin_sha256": "63b7f4b7c9562b3b4e9360d67dae02cf8bd06e90a15dc772a25aed50e377e16a",
+  "uart_loader_boot": "exact frozen GUI image; actual serial RX and byte AXI writes; no prefill",
+  "ddr_gui_bundle_sha256": "3939db1f250335e2984cef006a4ea19e88d9b492c08967eee05a21eaa2ca9a31",
+  "ddr_gui_transport": "preload",
+  "ddr_gui_scope": "Bulk application preloaded in DDR model; actual SRAM UART loading, XSD1 first/last packet, CPU whole-image CRC, cached DDR execution and FreeRTOS scheduler entry; no LCD/GT911/card model or complete SoC/board claim",
+  "scope": "Subsystem RTL; AXI RAM model replaces physical DDR. No board or complete SoC claim.",
+  "tests": [
+    {
+      "name": "cpu_npu",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "cpu_npu.log",
+      "markers": [
+        "# GUI_DDR_BOOT_PASS application_bytes=127696 ddr_fetch_cycles=126772 cpu_cycles=21695888"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 116"
+      ],
+      "failure": null
+    }
+  ],
+  "passed": true
+}

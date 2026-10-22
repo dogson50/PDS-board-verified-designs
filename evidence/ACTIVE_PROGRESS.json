@@ -1,52 +1,326 @@
-{
-  "updated_at": "2026-10-22",
-  "worktree": "A:\\PDS-D750-175-camera-touch",
-  "branch": "feat/d750-175-camera-touch-integration",
-  "local_head": "4c924af",
-  "remote_head_at_last_audit": "200b9a2ecf87aa7f82de780a7e2dba6771510ef1",
-  "local_ahead_commits": 10,
-  "github_push_allowed": false,
-  "user_field_acceptance_required": true,
-  "target": {
-    "cpu_nominal_hz": 175000000,
-    "enable_npu": true,
-    "host_yunet_allowed": true,
-    "physical_hdmi_face_box_required": true
-  },
-  "checks": {
-    "rtl_lint": {"status": "PASS", "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175/RESULT.json"},
-    "npu_rtl_sim": {"status": "PASS", "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175"},
-    "pds": {"status": "PENDING", "evidence": null},
-    "bitstream": {"status": "PENDING", "evidence": null},
-    "fpga_cpu_ddr_coremark": {"status": "PENDING", "evidence": null},
-    "fpga_npu_compute": {"status": "PENDING", "evidence": null},
-    "usb_camera_to_hdmi": {"status": "PENDING", "evidence": null},
-    "lcd_gt911": {"status": "PENDING", "evidence": null},
-    "user_field_acceptance": {"status": "PENDING", "evidence": null}
-  },
-  "current_blockers": [
-    "尚未生成与当前 NPU=1/175 MHz RTL、PLL、FDC 完全匹配的 v0.6 bitstream",
-    "Rubber 本机无远端 USB 摄像头主机 cv2 环境，主机 YuNet 需在远端 Windows 验证"
-  ],
-  "pds_probe": {
-    "status": "RUNNING",
-    "stage": "synthesis_after_mod_gen",
-    "scratch": "A:\\PDS-D750-pds-scratch-20261022",
-    "license_checkout": "PASS",
-    "compile": "PASS",
-    "mod_gen_wall_seconds": 1321.899,
-    "peak_memory_mb": 4227,
-    "resource_warning": "Adm-4088 DRM exhaustion; LUT RAM decomposition observed",
-    "evidence": "evidence/pds_probe_20261022/README_CN.md"
-  },
-  "existing_v06_pnr_audit": {
-    "status": "FAIL",
-    "estimated_soc_fmax_mhz": 134.6915,
-    "soc_setup_slack_ns": -0.855,
-    "slow_soc_to_soc_wns_ns": -1.290,
-    "failing_soc_setup_endpoints": 4104,
-    "evidence": "docs/BASELINE_AUDIT_CN_20261022.md"
-  },
-  "last_failure": "已有 v0.6 NPU=1/175 MHz P&R 报告实际为 FAIL：soc_clk_175 估算 134.6915 MHz，Slow setup WNS -1.290 ns；本轮综合仍出现 DRM 资源不足警告。",
-  "next_action": "等待隔离 PDS 综合完成，读取最终资源汇总；随后按资源结果修复 NPU/RAM 映射或继续 scratch P&R"
+﻿{
+    "updated_at": "2026-10-23T00:42:00+08:00",
+    "worktree":  "A:\\PDS-D750-175-camera-touch",
+    "branch":  "feat/d750-175-camera-touch-integration",
+    "local_head": "98815cc2de50f6475c7c29db2d4666025c75ff78",
+    "remote_head_at_last_audit":  "200b9a2ecf87aa7f82de780a7e2dba6771510ef1",
+    "local_ahead_commits": 15,
+    "github_push_allowed":  false,
+    "user_field_acceptance_required":  true,
+    "target":  {
+        "stage1_cpu_nominal_hz": 125000000,
+                   "stage1_npu_nominal_hz": 50000000,
+                   "r0_diagnostic_return_enabled": false,
+                   "cpu_cache_reduced": false,
+                   "cpu_nominal_hz":  175000000,
+                   "enable_npu":  true,
+                   "host_yunet_allowed":  true,
+                   "physical_hdmi_face_box_required":  true
+               },
+    "checks":  {
+                   "frozen_rtl_subsystems": {
+                       "status": "PASS",
+                       "evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/sim-full/RESULT.json",
+                       "scope": "Five RTL subsystem tests; AXI RAM model replaces physical DDR; not complete SoC or board"
+                   },
+                   "rtl_lint":  {
+                                    "status":  "PASS",
+                                    "evidence":  "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175/RESULT.json"
+                                },
+                   "npu_rtl_sim":  {
+                                       "status":  "PASS",
+                                       "evidence":  "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175"
+                                   },
+                   "pds":  {
+                               "status": "PASS_STA_AND_COVERAGE",
+                               "stage": "CPU125_BITSTREAM_DONE_BOARD_JTAG_BLOCKED",
+                               "evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/pnr_stdout.log",
+                               "exec_session": null
+                           },
+                   "sram_bringup_rtl": {
+                       "status": "PASS",
+                       "evidence": "A:\\PDS-D750-soc150-meminit-20261022-r1\\sim-bringup-arithmetic128k\\RESULT.json",
+                       "scope": "128KiB DDR model stress, native tensor, signed INT8 arithmetic Golden, DMA and IRQ pending; no board claim",
+                       "cycles": 2530847
+                   },
+                   "remote_usb_camera_capture": {
+                       "status": "PASS",
+                       "scope": "Real DirectShow capture only, no detected face, no FPGA HDMI acceptance",
+                       "host": "Xiaojun",
+                       "approx_fps": 6
+                   },
+                   "bitstream":  {
+                                     "status":  "PASS",
+                                     "sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+                                     "evidence":  "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/selected_build.json"
+                                 },
+                   "fpga_cpu_ddr_coremark":  {
+                                                 "status":  "PENDING",
+                                                 "evidence":  null
+                                             },
+                   "fpga_npu_compute":  {
+                                            "status":  "PENDING",
+                                            "evidence":  null
+                                        },
+                   "usb_camera_to_hdmi":  {
+                                              "status":  "PENDING",
+                                              "evidence":  null
+                                          },
+                   "lcd_gt911":  {
+                                     "status":  "PENDING",
+                                     "evidence":  null
+                                 },
+                   "user_field_acceptance":  {
+                                                 "status":  "PENDING",
+                                                 "evidence":  null
+                                             }
+               },
+    "pds_175_npu1_synthesis":  {
+                                   "status":  "FAIL_RESOURCE",
+                                   "scratch":  "A:\\PDS-D750-pds-scratch-20261022",
+                                   "lut":  "208432/159800 (130.43%)",
+                                   "lutram":  "104185/39500 (263.76%)",
+                                   "drm":  "414.5/415 (99.88%)",
+                                   "evidence":  "A:\\PDS-D750-pds-scratch-20261022\\stdout.log"
+                               },
+    "pds_150_fix2":  {
+                         "status":  "FAIL_RESOURCE",
+                         "scratch":  "A:\\PDS-D750-pds-scratch-150-fix2-20261022",
+                         "script":  "A:\\PDS-D750-pds-scratch-150-fix2-20261022\\run_npu150_fix2.tcl",
+                         "pll":  "cpu150_pll",
+                         "fdc":  "designs/v0.6.0-d750-175-camera-touch-integration/project/main150_npu_d_strict.fdc",
+                         "log":  "A:\\PDS-D750-pds-scratch-150-fix2-20261022\\stdout.log",
+                         "lut":  "208952/159800 (130.76%)",
+                         "lutram":  "104185/39500 (263.76%)",
+                         "drm":  "414.5/415 (99.88%)",
+                         "p_and_r":  "NOT_STARTED_RESOURCE_FAIL"
+                     },
+    "previous_150_candidate": {
+        "directory": "A:/PDS-D750-soc150-accfix-20261022-b4d128",
+        "project": "SOC150_NPU1.pds",
+        "manifest_sha256": "d33adcb8935541a75fdf50a125fd6776976978c8b18e25f208717a467093be2d",
+        "synthesis_status": "PASS",
+        "resources": {"lut": 82896, "lutram": 2867, "drm": 360.5, "registers": 86844, "apm": 261},
+        "pnr_status": "COMPLETE_STA_FAIL",
+        "sta_summary": "A:/PDS-D750-soc150-accfix-20261022-b4d128/STA_SUMMARY.json",
+        "worst_setup_ns": -1.846,
+        "worst_hold_ns": -1.394,
+        "worst_recovery_ns": -0.484,
+        "cpu_same_domain_setup_ns": -0.817,
+        "process_ids_at_resume": [],
+        "exec_session_at_resume": null
+    },
+    "r0off_previous": {
+        "status": "INVALID_MISSING_MEMORY_INIT",
+        "provisional_lut": 74280,
+        "provisional_lutram": 2545,
+        "provisional_drm": 331.5,
+        "p_and_r": "STOPPED_BY_AGENT_BEFORE_QUALIFICATION",
+        "reason": "Missing Boot and NPU ROM data; fresh corrected frozen synthesis is running; old npu125 synthesis has same warning"
+    },
+    "historical_blockers": [
+                             "NPU=1/175 MHz 综合资源超出器件容量，尚未取得合法整机 P\u0026R",
+                             "NPU=1/150 MHz 修正版综合仍超限：LUT 130.76%、LUTRAM 263.76%，P\u0026R 未启动",
+                             "尚未取得与当前 ENABLE_NPU=1 候选完全匹配的 bitstream",
+                             "真实远端 Windows USB 摄像头和用户现场 HDMI 画框验收尚未完成"
+                         ],
+    "current_blockers": ["CPU125旧候选HDMI与两个FIFO payload Hold失败，新相位候选正在完整P&R，CDC/IO覆盖待最终审查", "B通道SCF旧报告无有效起点，映射RAM和反相FF真实存在，须查明实际路径", "GUI双级UART/XSD1/DDR启动回归在途，新125MHz GUI包尚未板测", "当前SoC尚无合格bitstream和整机实板证据", "用户现场HDMI人脸画框验收尚未完成"],
+    "last_failure": "PDS只允许一份SCF，protocol IO替换了CDC约束；已停止本人新启的无效布局，合并唯一soc_combined_review.scf并重新map。34条约束0错误/0严重警告/0警告，最终STA仍PENDING。",
+    "active_run": {"candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128", "stage": "PLACE_ROUTE", "exec_session": 43988, "script": "tools/resume_soc150_pnr.tcl", "log": "pnr_stdout.log", "max_threads": 16, "priority": "AboveNormal", "power_plan": "High performance"},
+    "cpu125_functional_fallback": {
+        "directory": "A:/PDS-D750-soc125-accfix-20261022-b4d128",
+        "cpu_hz": 125000000, "npu_hz": 50000000, "enable_npu": 1,
+        "scratchpad": "4x128", "cpu_cache_changed": false,
+        "manifest_sha256": "f04d169c547afdbc2e51c44fc59521bc0c3aca9818383c9bcdbb33cb7555740e",
+        "modelsim": "PASS_FIVE_SUBSYSTEMS_REAL_UART_DDR_MODEL_ONLY",
+        "modelsim_evidence": "A:/PDS-D750-soc125-accfix-20261022-b4d128/sim-full/RESULT.json",
+        "cycles_including_uart": 25852187,
+        "synthesis": "RUNNING", "pnr_sta": "PENDING", "board": "PENDING"
+    },
+    "board_runner_preparation": {"status": "PASS_HARDWARE_FREE_GATE_TESTS_ONLY", "single_lock_jtag_uart": true, "requires_timing_coverage_review": true, "tests_passed": 3, "tests": "designs/v0.6.0-d750-175-camera-touch-integration/tests/test_board_bringup_gate.py", "real_board": "PENDING"},
+    "accfix_candidate": {
+        "directory": "A:/PDS-D750-soc150-accfix-20261022-b4d128",
+        "manifest_sha256": "d33adcb8935541a75fdf50a125fd6776976978c8b18e25f208717a467093be2d",
+        "change": "Boot write-merge pipeline plus real A-request priority allowing accumulation read when A request is absent",
+        "modelsim": "PASS_FIVE_SUBSYSTEMS_WITH_REAL_UART_LOADER",
+        "modelsim_evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/sim-full/RESULT.json",
+        "equal_work_golden": "PASS_ALL_THREE_CONFIGURATIONS",
+        "equal_work_evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/scratchpad-equal-k-r1/RESULT.json",
+        "cycles_including_uart": 30465477,
+        "synthesis": "PASS_RESOURCE",
+        "resources": {"lut": 82896, "lutram": 2867, "drm": 360.5, "registers": 86844, "apm": 261},
+        "synthesis_evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/SYNTH_RESOURCE.json",
+        "boot_drm_init": "PASS_STATIC_ONLY_80_PRIMITIVES",
+        "boot_npu_rom_init": "PASS_STATIC_ONLY_3_TABLES_94_MAPPED_NPU_ROM_PRIMITIVES",
+        "boot_npu_rom_init_evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/BOOT_NPU_ROM_INIT_AUDIT.json",
+        "pnr_sta": "FAIL",
+        "board": "PENDING"
+    },
+    "bootstage_candidate": {
+        "directory": "A:/PDS-D750-soc150-bootstage-20261022-b4d128",
+        "manifest_sha256": "772921bab3b102f895e147047a8d64db3f6fb7848ae2dd6de25504e4101907d7",
+        "change": "Register Boot SRAM byte merge before writing both I/D RAM copies; BVALID after commit; no CPU core/cache/PLL/NPU/video parameter changes",
+        "modelsim": "PASS_FIVE_SUBSYSTEMS_WITH_REAL_UART_LOADER",
+        "modelsim_evidence": "A:/PDS-D750-soc150-bootstage-20261022-b4d128/sim/RESULT.json",
+        "cycles_including_uart": 30465477,
+        "synthesis": "PASS_RESOURCE",
+        "resources": {"lut": 83137, "lutram": 2867, "drm": 360.5, "registers": 86857, "apm": 261},
+        "pnr_sta": "PENDING",
+        "board": "PENDING"
+    },
+    "active_modelsim": {"candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128", "exec_session": null, "status": "PASS_FIVE_SUBSYSTEMS_AND_GUI_PRELOAD", "evidence": ["sim-subsystems-r1/RESULT.json", "sim-cpu-uncached-uart-r1/RESULT.json", "sim-gui-preload-r2/RESULT.json"], "cpu_cycles_including_uart": 34514304, "ddr_model_reads": 82953, "ddr_model_writes": 75106, "npu_grants": 19, "scope": "Exact frozen RTL; real UART SRAM loading, cached/uncached DDR model stress and NPU Golden; GUI bulk DDR image is preloaded with real XSD1 edge packets and CRC. No complete SoC or board claim."},
+    "fifo_fixed_baseline": {
+        "directory": "A:/PDS-D750-soc150-fifo-fix-20261022-b4d128",
+        "manifest_sha256": "1d078aff98ca0cfc622952dccdea8cf200fdaaba0b9f19a3d533c5569b0e9641",
+        "synthesis": "PASS_RESOURCE",
+        "resources": {"lut": 83135, "lutram": 2867, "drm": 360.5, "registers": 86826, "apm": 261},
+        "pnr_sta": "FAIL_STA",
+        "sta_evidence": "A:/PDS-D750-soc150-fifo-fix-20261022-b4d128/STA_SUMMARY.json",
+        "worst_setup_ns": -1.733,
+        "worst_hold_ns": -1.485,
+        "worst_recovery_ns": -1.518,
+        "cpu_same_domain_setup_ns": -0.809,
+        "ddr_phy_same_domain_setup_ns": -0.038,
+        "rx_same_domain_setup_ns": -0.090,
+        "qualified_bitstream": null,
+        "rawgemm_uninitialized_sram": "FAIL_D420_AFTER_SPECULATIVE_X_FETCH",
+        "diagnostic_fill0": "PASS",
+        "diagnostic_fillff": "PASS",
+        "diagnostic_cycles_both": 3024763,
+        "diagnostic_scope": "All CPU assertions retained; diagnostic SRAM fills only; separate real UART regression now PASS; board tests remain PENDING",
+        "real_uart_loader_regression": "PASS",
+        "real_uart_loader_evidence": "sim-real-uart-r2/RESULT.json",
+        "board_loader_address": 0,
+        "loader_package_sha256": "a06dea3450044adea92f01e012153eadd29f78ef6375476884563b8a4a3a8ba1",
+        "evidence": ["sim-rawgemm128k-r2/RESULT.json", "sim-rawgemm128k-trace2/cpu_npu.log", "sim-rawgemm128k-fill0/RESULT.json", "sim-rawgemm128k-fillff/RESULT.json"]
+    },
+    "cdc_constraint_audit": {
+        "direct_report_timing": "FAIL_NEW_CONSTRAINTS_NOT_APPLIED",
+        "next_method": "Exact logical endpoints generated from structured synthesis netlist; SCF accepted at dev_map; fresh place/route/STA running with map skipped",
+        "routed_save_constraints": "FAIL_FRESH_STA_CARRY_INST_NOT_PLACED",
+        "routed_save_failure_log": "A:/PDS-D750-soc150-cdc-workspace-20261022-r1/resta_saved_adf_stdout.log",
+        "map_prepare_script": "designs/v0.6.0-d750-175-camera-touch-integration/tools/prepare_soc150_map_cdc.tcl",
+        "prepared_launch": "A:/PDS-D750-soc150-cdc-dw-20261022-r1/launch.tcl",
+        "map_save_constraints": "FAIL_EMPTY_PCF_NOT_A_TIMING_SAVE_INTERFACE",
+        "scf_map": "PASS_30_CONSTRAINTS_ZERO_ERRORS_CRITICAL_WARNINGS_WARNINGS",
+        "scf_map_evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/cdc_map_scf_r4_stdout.log",
+        "scf_endpoint_audit": "A:/PDS-D750-soc150-accfix-20261022-b4d128/CDC_SCF_ENDPOINTS.json",
+        "official_reference": "UG990002 Pango Design Suite User Guide p104: SCF applies at dev_map; UG990202 pp208-210: map save saves physical constraints",
+        "status": "EXACT_SCF_MAP_ACCEPTED_FRESH_PNR_STA_RUNNING",
+        "evidence": "A:/PDS-D750-soc150-cdc-workspace-20261022-r1/STA_DIAGNOSTIC_R4.json",
+        "warning_log": "A:/PDS-D750-soc150-cdc-workspace-20261022-r1/apply_r6_stdout.log",
+        "invalid_endpoint_or_empty_collection_warnings": 0,
+        "cpu_same_domain_endpoints_preserved": 102856,
+        "remaining_setup_ns": {"cpu": -0.809, "ddr_phy": -0.038, "rgmii_rx": -0.090},
+        "scope": "Diagnostic STA on frozen routed baseline, not new P&R, qualified bitstream or board validation",
+        "shell_error_log": "A:/PDS-D750-soc150-cdc-dw-20261022-r1/stdout.log"
+    },
+    "scratchpad_ab": {
+        "baseline": "4x128", "candidates": ["8x128", "4x256"],
+        "status": "ACCUMULATION_FIX_GOLDEN_PASS_OLD_SYNTHESIS_RESOURCES_ONLY_PNR_PENDING",
+        "resource_revision": "FIFO fix before Boot pipeline and accumulation arbitration fix; NOT the current physical A/B results",
+        "resource_evidence": "A:/PDS-D750-soc150-fifo-fix-20261022-b4d128/RESOURCE_AB.json",
+        "resources_4x128": {"lut":83135,"lutram":2867,"drm":360.5},
+        "resources_8x128": {"lut":85120,"lutram":2958,"drm":386.5},
+        "resources_4x256": {"lut":83543,"lutram":2967,"drm":360.5},
+        "evidence": "A:/PDS-D750-soc150-accfix-20261022-b4d128/scratchpad-equal-k-r1/RESULT.json",
+        "equal_k192_model_cycles": {"4x128_tiled": 1700, "8x128_tiled": 1700, "4x256_tiled128": 1702, "4x256_direct": 1427},
+        "equal_k192_ddr_bytes": {"read": 6144, "write": 1024},
+        "scope": "Independent Golden with modeled DDR; not board throughput or new physical A/B results",
+        "raw_gemm_k64_cycles_all": 791,
+        "compute_only_k64_cycles_all": 167,
+        "auto_layer_4bank": "UNSUPPORTED_FIXED_BANK6_7",
+        "auto_layer_8x128": "MODELED_GOLDEN_PASS_217_NPU_CYCLES",
+        "k192_4x256": "MODELED_GOLDEN_PASS_1427_NPU_CYCLES",
+        "selected_final": null,
+        "policy": "Single BANKS or DEPTH change; preserve CPU PLL/FDC/cache and other NPU/video/implementation settings; test real scratchpad workloads, not native tensor alone"
+    },
+    "cpu125_io_r2": {
+        "directory": "A:/PDS-D750-soc125-accfix-20261022-b4d128/io-r2",
+        "cpu_hz": 125000000,
+        "npu_hz": 50000000,
+        "synthesis": "PASS_RESOURCE",
+        "pnr_sta": "FAIL_HDMI_HOLD_AND_TWO_FIFO_PAYLOAD_HOLD_PATHS",
+        "sta_evidence": "A:/PDS-D750-soc125-accfix-20261022-b4d128/io-r2/STA_SUMMARY.json",
+        "cpu_same_domain_slow_setup_ns": 0.459,
+        "cpu_same_domain_fast_hold_ns": 0.027,
+        "cpu_same_domain_slow_recovery_ns": 0.727,
+        "cpu_same_domain_endpoints": 104653,
+        "hdmi_worst_hold_ns": -2.568,
+        "fifo_worst_hold_ns": -1.389,
+        "remaining_constraint_warning": "B payload SCF has no valid launch; inspect packed netlist",
+        "manifest_sha256": "d0a51aa399725392fe019c140f32809c8150bad8fb10f88043155341cec2e9b2",
+        "resources_synthesis": {"lut":82980,"lutram":2867,"drm":360.5,"registers":88100,"apm":261},
+        "resources_map": {"lut":82918,"lutram":2857,"drm":360.5,"registers":87919,"apm":261},
+        "init_audit": "PASS_STATIC_ONLY",
+        "rtl_equivalence": "PASS_RTL_EQUIVALENT_526_INPUTS_ONLY_FDC_CHANGED",
+        "rtl_equivalence_evidence": "RTL_EQUIVALENCE_AUDIT.json",
+        "only_changed_input_vs_parent": "main150_npu_d_strict.fdc",
+        "parent_synthesis": "PASS_RESOURCE",
+        "parent_resources": {"lut":82980,"lutram":2867,"drm":360.5,"registers":88100,"apm":261},
+        "parent_init_audit": "PASS_STATIC_ONLY",
+        "parent_rtl_tests": "PASS_FIVE_SUBSYSTEMS_NOT_FULL_BOARD",
+        "rejected_attempt": "HDMI SCF map failed: unavailable wrapper pin and existing pix_clk group; new clock and group moved to initial FDC",
+        "hdmi_pad_clock_and_27_output_coverage": "PRESENT_27_ENDPOINTS_REAL_HOLD_FAIL",
+        "qualified_bitstream": null
+    },
+    "gui125_runtime": {
+        "status": "BUILD_PASS_NOT_BOARD_TESTED",
+        "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/gui125-runtime-r2",
+        "binary_sha256": "3939db1f250335e2984cef006a4ea19e88d9b492c08967eee05a21eaa2ca9a31",
+        "entry_address": "0x84300000",
+        "protocol": "XSFWDDR1 bundle:32B header +1620B SRAM loader +127696B DDR application; XSD1 transfer protocol already implemented",
+        "rtl_regression": "PASS_GUI_DDR_PRELOAD_CRC_AND_FREERTOS_ENTRY_NOT_FULL_UART",
+        "evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-preload-r2/RESULT.json",
+        "cycles_including_uart": 21695888,
+        "scope": "Real SRAM UART, XSD1 first/last packets, CPU full-image CRC, DDR fetch and scheduler entry; bulk image preloaded in model; no LCD/touch or board claim",
+        "last_failure": "Old r1 full UART GUI transfer exceeded2400s; exit124, partial DDR packet ACKs preserved in io-r2/sim-gui-uart-r4"
+    },
+    "current_candidate": {
+        "directory": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128",
+        "name_note": "hdmi180 means forwarded pixel clock phase, not CPU180MHz",
+        "cpu_hz": 125000000, "npu_hz": 50000000,
+        "enable_npu": 1, "scratchpad_banks": 4, "scratchpad_depth": 128,
+        "cpu_cache_reduced": false, "r0_diagnostic_return": false,
+        "synthesis": "PASS_RESOURCE", "pnr_sta": "PASS_STA_AND_COVERAGE",
+        "cpu_setup_ns": 0.532, "cpu_fast_hold_ns": 0.025,
+        "cpu_recovery_ns": 0.616, "ddr_setup_ns": 0.484,
+        "ddr_fast_hold_ns": 0.021,
+        "timing_coverage_status": "PASS",
+        "timing_coverage_evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/TIMING_COVERAGE_REVIEW.json",
+        "last_failure": "Resolved coverage review: B retains stricter default STA; RAM/CLK audit preserves all same-domain totals. Whole-RAM throughpoint diagnostic remains rejected, not qualification evidence.",
+        "resources_map": {"lut":83091.5,"lutram":2857,"drm":360.5,"registers":87735,"apm":261},
+        "init_audit": "PASS_STATIC_ONLY",
+        "rtl_subsystems": "PASS_FIVE_SUBSYSTEMS_AND_GUI_PRELOAD_NOT_BOARD",
+        "combined_scf": "34_CONSTRAINTS_ZERO_ERRORS_CRITICAL_WARNINGS_WARNINGS",
+        "combined_scf_evidence": "prj_tasks/pnr_1/device_map/constraint_check.ccr",
+        "qualified_bitstream": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/prj_tasks/pnr_1/generate_bitstream/d750_b044_lcd_touch_integration.sbit",
+        "selected_build": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/selected_build.json"
+    },
+    "uncached_ddr_bringup": {
+        "status": "RTL_PASS_NOT_BOARD_TESTED",
+        "cpu_cycles_including_uart": 34514304,
+        "ddr_model_reads": 82953, "ddr_model_writes": 75106, "npu_grants": 19,
+        "firmware_sha256": "9e547d3ae62253e9b42328758ba11e38bac134011b8deb24339a58b655c9e6dc",
+        "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+        "uncached_address": "0x90020000", "stress_bytes_per_window": 131072,
+        "evidence": "A:/PDS-D750-soc125-accfix-20261022-b4d128/io-r2/sim-uncached-uart-r1/RESULT.json",
+        "exec_session": 90666,
+        "reason": "Cached private-window test alone does not prove physical DDR access; retain it and add uncached test"
+    },
+    "board_bringup_20261023": {
+        "status": "BLOCKED_HARDWARE_JTAG_NO_DEVICE",
+        "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1",
+        "attempts": ["board-bringup-r1", "board-bringup-r2"],
+        "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r2/RESULT.json",
+        "last_failure": "JtagServer-0306: USB Cable II detected but no FPGA devices found in two fresh-server scans",
+        "ssh_com7_shared_lock": "PASS",
+        "board_programmed": false,
+        "shared_lock_released": true,
+        "owned_config_server_stopped": true,
+        "user_hardware_check_requested": true,
+        "user_hardware_check_reply": null,
+        "next_output_directory": "board-bringup-r3"
+    },
+    "next_action": "用户确认FPGA供电/JTAG恢复后，直接执行docs/ACTIVE_PROGRESS_CN.md中的远端board-bringup-r3命令；同一已核验bitstream/loader，先共享锁易失JTAG、Boot/DDR/NPU Golden/测频，再GUI/CoreMark/真实摄像头HDMI与触摸并发。不再追加CDC诊断，不重综合/P&R、不优化性能、不Push。"
 }
