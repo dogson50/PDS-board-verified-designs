@@ -1,4 +1,4 @@
-﻿# v0.6 D750 175 MHz + NPU + 摄像头/HDMI/LCD 整合候选
+# v0.6 D750 175 MHz + NPU + 摄像头/HDMI/LCD 整合候选
 
 这是当前唯一的 v0.6 SoC 整合工程。它在本地 `feat/d750-175-camera-touch-integration` 分支开发，保留历史 verified 工程、main、v0.5 和独立 175 MHz CPU 物理基线。
 
@@ -19,7 +19,7 @@
 在连接真实 USB 摄像头的远端 Windows 电脑上运行：
 
 ```powershell
-python host/face_overlay_camera.py --camera 0 --board-ip 169.254.82.2 --port 5000 --return-port 5001
+python host/face_overlay_camera.py --camera 0 --target-ip 169.254.82.2 --target-port 5000 --bind-ip 169.254.82.148 --status-json .\\face_overlay_status.json
 ```
 
 演示前先用确定性 RGB565 测试帧检查网卡、CAM0/5000、R0/5001 和帧统计，再切换到摄像头。主机端 YuNet 模型路径和 SHA256 会写入运行记录。Rubber 电脑没有摄像头时，不得用离线视频或截图冒充现场验收。
