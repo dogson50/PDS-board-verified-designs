@@ -1,0 +1,62 @@
+{
+  "audit_date": "2026-10-22",
+  "repository_worktree": "A:\\PDS-D750-175-camera-touch",
+  "baseline_175_cpu": {
+    "project": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\D750.pds",
+    "top_module": "colorbar2hdmi_ddr_test",
+    "constraint_file": "main170.fdc",
+    "cpu_pll_sha256": "803DD8C8298069B8658B86BDB51CBC942617C51DD5090B946C7B236FB497F4D3",
+    "routed_adf_sha256": "138140F1B95405AB5FA12D02686BB8B1C0A646D9927FBF1FF57803C03D2A8F9E",
+    "routed_netlist_sha256": "24B93067B73437D6CBBA515A1318B7CB4FBA0EF4BA8C9945F025277BB9C15D27",
+    "pnr_adf_sha256": "DADD15E43B2E1E297B8125D71F6E06DFA27A34EB551B10DA63649E69B81E5154",
+    "timing_report_sha256": "D6B60030ABD8F9A2D4F3D7A159E904FD92A2F4719C592DF924F77AF54EEA1A1E",
+    "timing_result": "PASS",
+    "slow_soc_setup_slack_ns": 0.084,
+    "measured_cpu_hz": 175014607
+  },
+  "v06_formal_candidate": {
+    "project": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\D750_LCD_TOUCH.pds",
+    "top_module": "d750_b044_lcd_touch_integration",
+    "constraint_file": "main175_npu.fdc",
+    "cpu_pll_sha256": "803DD8C8298069B8658B86BDB51CBC942617C51DD5090B946C7B236FB497F4D3",
+    "npu_pll_sha256": "DF64AE3B23E9B7B8A4D023005A168C1F4707BCB3F7A84A6762CF473712BA13BB",
+    "fdc_sha256": "388743465E1A07A148C212540C5D33D42EC0AFD0C4373949DDB06E7BB45E59E3",
+    "enable_npu": true,
+    "cpu_clock_target_hz": 175000000,
+    "npu_clock_target_hz": 50000000,
+    "existing_pnr_report": {
+      "path": "designs/v0.6.0-d750-175-camera-touch-integration/project/prj_tasks/pnr_1/report_timing/d750_b044_lcd_touch_integration.rtr",
+      "qualification": "FAIL",
+      "soc_clock_requested_mhz": 175.0,
+      "soc_clock_estimated_mhz": 134.6915,
+      "soc_clock_slack_ns": -0.855,
+      "slow_setup_soc_to_soc_wns_ns": -1.290,
+      "slow_setup_soc_to_ref_wns_ns": -1.586,
+      "slow_setup_ref_to_soc_wns_ns": -1.843,
+      "slow_recovery_soc_wns_ns": -0.643,
+      "failing_soc_setup_endpoints": 4104
+    }
+  },
+  "pds_probe_20261022": {
+    "script": "A:\\PDS-D750-pds-scratch-20261022\\run_synth.tcl",
+    "log": "A:\\PDS-D750-pds-scratch-20261022\\stdout.log",
+    "stage": "synth",
+    "threads": 16,
+    "license_checkout": "PASS",
+    "compile": "PASS",
+    "synthesis": "RUNNING_AFTER_MOD_GEN",
+    "mod_gen_wall_seconds": 1321.899,
+    "peak_memory_mb": 4227,
+    "resource_warning": "Adm-4088 DRM exhaustion caused LUT RAM decomposition in NPU, CPU L1/L2 and video FIFOs",
+    "pds_exit_code": null
+  },
+  "inheritance_assessment": {
+    "old_and_new_topology_match": false,
+    "old_top_module": "colorbar2hdmi_ddr_test",
+    "new_top_module": "d750_b044_lcd_touch_integration",
+    "old_constraint_file": "main170.fdc",
+    "new_constraint_file": "main175_npu.fdc",
+    "old_route_database_can_be_used_as_final_v06": false,
+    "reason": "顶层网表、时钟集合、NPU 和视频/LCD/触摸资源均发生变化；只有在副本中通过 PDS 合法增量/位置继承验证后才能复用资源，原始 ADF 不可直接当作 v0.6 结果。"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-10-22",
+  "worktree": "A:\\PDS-D750-175-camera-touch",
+  "branch": "feat/d750-175-camera-touch-integration",
+  "local_head": "4c924af",
+  "remote_head_at_last_audit": "200b9a2ecf87aa7f82de780a7e2dba6771510ef1",
+  "local_ahead_commits": 10,
+  "github_push_allowed": false,
+  "user_field_acceptance_required": true,
+  "target": {
+    "cpu_nominal_hz": 175000000,
+    "enable_npu": true,
+    "host_yunet_allowed": true,
+    "physical_hdmi_face_box_required": true
+  },
+  "checks": {
+    "rtl_lint": {"status": "PASS", "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175/RESULT.json"},
+    "npu_rtl_sim": {"status": "PASS", "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/sim/rtl_20261022_npu1_175"},
+    "pds": {"status": "PENDING", "evidence": null},
+    "bitstream": {"status": "PENDING", "evidence": null},
+    "fpga_cpu_ddr_coremark": {"status": "PENDING", "evidence": null},
+    "fpga_npu_compute": {"status": "PENDING", "evidence": null},
+    "usb_camera_to_hdmi": {"status": "PENDING", "evidence": null},
+    "lcd_gt911": {"status": "PENDING", "evidence": null},
+    "user_field_acceptance": {"status": "PENDING", "evidence": null}
+  },
+  "current_blockers": [
+    "尚未生成与当前 NPU=1/175 MHz RTL、PLL、FDC 完全匹配的 v0.6 bitstream",
+    "Rubber 本机无远端 USB 摄像头主机 cv2 环境，主机 YuNet 需在远端 Windows 验证"
+  ],
+  "pds_probe": {
+    "status": "RUNNING",
+    "stage": "synthesis_after_mod_gen",
+    "scratch": "A:\\PDS-D750-pds-scratch-20261022",
+    "license_checkout": "PASS",
+    "compile": "PASS",
+    "mod_gen_wall_seconds": 1321.899,
+    "peak_memory_mb": 4227,
+    "resource_warning": "Adm-4088 DRM exhaustion; LUT RAM decomposition observed",
+    "evidence": "evidence/pds_probe_20261022/README_CN.md"
+  },
+  "existing_v06_pnr_audit": {
+    "status": "FAIL",
+    "estimated_soc_fmax_mhz": 134.6915,
+    "soc_setup_slack_ns": -0.855,
+    "slow_soc_to_soc_wns_ns": -1.290,
+    "failing_soc_setup_endpoints": 4104,
+    "evidence": "docs/BASELINE_AUDIT_CN_20261022.md"
+  },
+  "last_failure": "已有 v0.6 NPU=1/175 MHz P&R 报告实际为 FAIL：soc_clk_175 估算 134.6915 MHz，Slow setup WNS -1.290 ns；本轮综合仍出现 DRM 资源不足警告。",
+  "next_action": "等待隔离 PDS 综合完成，读取最终资源汇总；随后按资源结果修复 NPU/RAM 映射或继续 scratch P&R"
+}
