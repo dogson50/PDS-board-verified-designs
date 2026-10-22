@@ -1,14 +1,15 @@
-# v0.6 CPU 优先、NPU 面积让步策略（用户最新要求）
+# v0.6 CPU 性能恢复参考策略（阶段二；阶段一 SoC 功能优先）
 
 更新时间：2026-10-22
-适用范围：`A:\PDS-D750-175-camera-touch` 的 `feat/d750-175-camera-touch-integration`，覆盖与之冲突的旧 NPU=0、CPU 降配或优先降频方案。
+**阶段状态：本文件保留为第二阶段恢复 175 MHz CPU / 5.35 CoreMark/MHz 的性能参考。用户最新明确要求是先完成可上板、能工作的完整 SoC，可以阶段性降低 CPU/NPU 频率、并行度、吞吐与必要缓存参数。当前优先执行 `docs/SOC_FIRST_BRINGUP_POLICY_CN.md` 和 `docs/ACTIVE_GOAL_CN.md`。本文件任何“禁止降频/CPU 降配”的旧表述均不得阻碍第一阶段功能候选。**
+适用范围：`A:\PDS-D750-175-camera-touch` 的 `feat/d750-175-camera-touch-integration`。
 
 ## 核心决策（最高优先级）
 
-**优先保护已经实板验证的 D750 CPU 能力：175 MHz，CoreMark/MHz 基线约 5.351276755（用户口述约 5.3）；在不削弱 CPU 微架构及性能基线的前提下，允许适当牺牲 NPU 并行度、吞吐量、延迟及片上缓冲规模，快速实现 NPU=1 的完整 SoC 合法综合、布局布线和实板功能收敛。**
+**性能恢复阶段优先争取 D750 CPU 独立已验证的 175 MHz、CoreMark/MHz 约 5.351276755；但当前第一阶段优先保证 NPU=1 完整 SoC 的合法 P&R、实板 Boot、NPU 实算、视频 HDMI 人脸画框。阶段一可暂降低 CPU/NPU 性能并记录指标，不得把历史 CPU 指标当作整机成绩。**
 
 - 175 MHz 与约 5.35 CoreMark/MHz 是已验证的独立 CPU **基线/整机验收目标**，不是当前 v0.6 整机已通过的性能。最终整机仍须同一 RTL/PLL/FDC/bitstream 实测并重新跑 CoreMark（含 CRC、编译选项、CoreMark/s、CoreMark/MHz）。
-- **禁止用减小 CPU L1/L2 Cache、削减其路数/容量、停用关键旁路或改变 CPU ISA/核心参数等方式换资源**，除非先证明与原 175 MHz CPU 性能/功能等价且取得用户明确批准。不要用降 CPU 频率作为默认正式交付方案。
+- **阶段一允许可回退的 CPU L1/L2 Cache 容量/路数参数实验及较低 CPU 频率，以尽快实现可运行的完整 SoC**；必须保持 ISA、Boot、软件兼容、DDR/NPU/视频正确性，清楚记录与原 CPU 高性能基线的差异。禁止悄悄覆盖旧 175 MHz 工程或伪称指标不变。阶段二再按本文件恢复并验证 CPU 性能。
 - CPU 关键结构、原 175 MHz 物理实现和优化成果优先保护；要检查 CPU L1D/L2 BRAM 是否因 NPU 占据 DRM 而被挤成 LUTRAM，并将所需块 RAM 优先留给 CPU。
 - 正式整合必须 `ENABLE_NPU=1`、真实 NPU 计算功能存在，不能留 MMIO 空壳、假完成信号、常量运算或只综合空模块。主机 YuNet 画框不能冒充 FPGA NPU 推理。
 
@@ -34,11 +35,11 @@
 ## 收敛与验证闭环
 
 - 当前阻塞基线：NPU=1/175 MHz 综合 LUT 208432/159800、LUTRAM 104185/39500、DRM 414.5/415，已超器件资源，必须先解决面积/存储映射才能合法 P&R。
-- 正在运行的 `A:\PDS-D750-pds-scratch-150-fix2-20261022` 为**诊断/功能过渡候选**；严禁中断或混用其输出。较低 CPU 频率可用于诊断或暂存过渡证据，但**不得在未经用户另行批准的情况下替代“保留 175 MHz CPU 能力”的最终目标**。
+- 先查现存 PDS 实验/进程再开展新的运行；旧 `A:\PDS-D750-pds-scratch-150-fix2-20261022` 已完成且资源超限，保留为对照。**阶段一低频合法配置本身可以作为现场可验收的完整 SoC 功能候选**，用户验收通过后再根据目标恢复 175 MHz 性能；频率不达旧性能必须如实标注。
 - 每轮：RAM/单元归因 → 最小独立 RTL 改动 → NPU Golden/CPU+NPU/共享 DMA 回归 → 相同配置综合资源对照 → 资源合法后 P&R、多角 STA → 实板 CPU 175 MHz/CoreMark/DDR/NPU/视频并发验证。先追求明确的大幅资源回收，避免长期抠低价值微优化。
 - 对 CPU 性能的验收必须对照原 175 MHz 基线，解释 CoreMark/MHz、CoreMark/s、CPU Cache、DDR 带宽、视频/NPU 争用和运行稳定性；任何无法维持目标的结果标为 FAIL/PENDING，不虚报。
 - 保留独立 175 MHz 已验证数据库、历史 bitstream 和重要证据。当前开发仅允许本地 commit；**用户现场验证 HDMI 实时人脸画框并明确批准前，禁止 push、合并 main、Tag/Release 和删除分支**；发布后删除历史分支仍须用户另行批准。
 
 ## 执行指令
 
-Codex 当前/新会话必须先读本文件与 `docs/ACTIVE_GOAL_CN.md`、`docs/ACTIVE_PROGRESS_CN.md`、`evidence/ACTIVE_PROGRESS.json`，继续现有唯一整合主线。以“保护 CPU 175 MHz/5.35 CoreMark/MHz，主动牺牲 NPU 性能换面积及资源余量”作为接下来综合前 RTL 优化的优先决策；不得停留在仅有分析或汇报。
+Codex 当前/新会话必须先读 `docs/SOC_FIRST_BRINGUP_POLICY_CN.md`、`docs/ACTIVE_GOAL_CN.md`、`docs/ACTIVE_PROGRESS_CN.md` 和 `evidence/ACTIVE_PROGRESS.json`，继续现有唯一整合主线。**现阶段先使完整 SoC 资源合法、真实上板与视频画框通过，允许 CPU/NPU 性能让步；此文件仅作为后续性能恢复参考**，不得停留在仅有分析或汇报。

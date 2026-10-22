@@ -1,0 +1,69 @@
+{
+  "updated_at": "2026-10-22",
+  "authority": "latest_user_instruction",
+  "current_phase": "phase1_complete_soc_bringup",
+  "worktree": "A:\\PDS-D750-175-camera-touch",
+  "branch": "feat/d750-175-camera-touch-integration",
+  "priority_order": [
+    "real_full_soc_functional_bringup",
+    "fit_drm_lutram_lut_and_legal_pnr",
+    "valid_bitstream_and_cpu_ddr_npu_video_board_acceptance",
+    "restore_cpu_175mhz_coremark_5_35_later"
+  ],
+  "phase1_requirements": {
+    "enable_npu": 1,
+    "real_fpga_cpu_ddr_ethernet_hdmi_lcd_touch_uart_sd_freertos": true,
+    "allow_reduced_cpu_frequency_mhz": [
+      125,
+      150
+    ],
+    "cpu_frequency_policy": "Actual legal PLL/FDC/multicorner STA required; lower frequency allowed in phase1",
+    "cpu_cache_temporary_tuning": "allowed only when reversible and functionality/ISA/software compatibility tested",
+    "npu_tradeoff": "reduce PE/lanes, buffer sizes, frequency, throughput; permit higher latency; maintain actual calculations, Golden results and DMA/MMIO/IRQ",
+    "video_demo": "Real USB camera -> host YuNet -> B044 Ethernet -> DDR -> physical HDMI with live face boxes; host processing must not be described as FPGA NPU inference"
+  },
+  "memory_mapping_policy": {
+    "pds_drm_is_block_ram": true,
+    "do_not_blindly_map_all_lutram_to_bram": true,
+    "first_measure": "Hierarchical RAM instances, inferred styles/ports/depth/width, mapped DRM/LUTRAM/LUT/DSP/APM",
+    "options": [
+      "legal block RAM inference for suitable synchronous/deep RAM/FIFOs with space",
+      "LUTRAM for small or shallow RAM where better",
+      "share/tile/serialize NPU scratchpad and compute",
+      "DDR streaming/tiling for oversized temporary tensors",
+      "correct read/write collision behavior and byte enables",
+      "reversible cache/video buffer choices backed by regression"
+    ],
+    "baseline_drm_used": 414.5,
+    "baseline_drm_total": 415,
+    "baseline_lutram_used": 104185,
+    "baseline_lutram_total": 39500
+  },
+  "phase2_recovery_targets": {
+    "cpu_reference_mhz": 175.014607,
+    "coremark_per_mhz_reference": 5.351276755,
+    "note": "Previously verified CPU-alone benchmark; revalidate integrated v0.6 later, not phase1 acceptance gate"
+  },
+  "original_cpu_physical_design": {
+    "pds": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\D750.pds",
+    "routed_adf": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\prj_tasks\\pnr_1\\place_route\\colorbar2hdmi_ddr_test_route.adf",
+    "reuse": "Prefer legal constraint/layout/reuse but do not block first full SoC layout; protect original as readonly"
+  },
+  "release_gate": {
+    "user_physical_hdmi_face_box_acceptance_required": true,
+    "github_push_allowed": false,
+    "main_merge_allowed": false,
+    "tag_release_allowed": false,
+    "branch_deletion_allowed": false,
+    "after_release_branch_deletion_separate_approval": true
+  },
+  "read_first": [
+    "AGENTS.md",
+    "docs/ACTIVE_GOAL_CN.md",
+    "docs/SOC_FIRST_BRINGUP_POLICY_CN.md",
+    "docs/ACTIVE_PROGRESS_CN.md",
+    "evidence/ACTIVE_PROGRESS.json"
+  ],
+  "phase1_status": "IN_PROGRESS",
+  "full_soc_board_verified": false
+}

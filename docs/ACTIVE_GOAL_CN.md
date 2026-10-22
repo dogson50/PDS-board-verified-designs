@@ -2,15 +2,15 @@
 
 更新时间：2026-10-22
 
-## 最高优先级：保住 175 MHz CPU，允许 NPU 换面积
+## 最高优先级（2026-10-22 最新决策）：先做出能上板运行的完整 SoC，性能随后提升
 
-**用户最新明确决策：必须优先维护原来已验证的 D750 CPU 175 MHz 和约 5.35 CoreMark/MHz 的性能能力；为尽快让完整 SoC 资源与时序收敛，允许降低 PF26 NPU 的并行度、吞吐率、执行速度和片上缓冲规模，而不能优先牺牲 CPU Cache、CPU 核心性能和正式工作频率。**
+**阶段一＝功能与资源收敛优先。** 正式 v0.6 必须包含真正工作的 D750 CPU、`ENABLE_NPU=1` PF26 NPU、DDR、B044 Ethernet/摄像头视频 DMA、HDMI、LCD/GT911、FreeRTOS/UART/SD。先解决 RTL 正确性、DRM/LUTRAM/LUT 资源超限、真实 P&R/STA、匹配 bitstream、Boot/DDR/NPU 实算与摄像头 HDMI 人脸画框，使完整 SoC 真正在 FPGA 上运行。**当前不以 CPU 175 MHz、CoreMark/MHz >= 5.3 或 NPU 峰值吞吐为第一阶段阻塞门槛。**
 
-- 严格区分历史独立 CPU 实测基线与尚待证明的 v0.6 整机指标；CPU 175 MHz 与 CoreMark/MHz >= 5.3 是整机交付要争取并重新实测的性能门槛，不得把旧结果复制为新 PASS。
-- 先从 NPU Scratchpad/Weight/Tile/IM2COL/GEMM/后处理 RAM、算子并行度及计算与缓冲复用等 RTL 入手，压缩 DRM、LUTRAM 和 LUT；可接受 NPU 较低的吞吐率与更长计算时间，不能牺牲计算正确性、Golden Reference 或真实 NPU 硬件功能。
-- 不得未经用户批准缩小/降配 CPU L1/L2 Cache、改变 CPU 微架构或使用较低 CPU 频率作为最终交付；CPU 125/150 MHz 可作过渡诊断与实验参考，但不自动替代 175 MHz CPU 保留目标。
-- 当前 NPU=1/175 MHz 已因资源超限不能合法 P&R：LUT 208432/159800、LUTRAM 104185/39500、DRM 414.5/415。要特别检查 CPU L1/L2 被 NPU 抢占块 RAM 后退化为 LUTRAM 的现象。
-- **详细可执行规范：** `docs/CPU_FIRST_NPU_AREA_POLICY_CN.md`；每次继续 Codex 任务必须先读该文件，若与旧 AGENTS/NPU=0 或优先降 CPU 配置冲突，以最新用户目标为准。
+- **允许阶段一降低 CPU 频率到经真实 PLL/FDC/P&R/STA 验证的 125/150 MHz 或其他合法值**，同时降低 NPU 并行度/时钟/吞吐率、增大 NPU 延迟、复用/缩减缓冲。需要时可尝试经过仿真和测量的 CPU Cache 参数临时缩减，但必须保持 CPU ISA、Boot、DDR、软件兼容和真实计算正确性，且将降配清楚标成“阶段一功能候选”，不得覆盖或伪称原 175 MHz CPU 基线。
+- **允许且鼓励 RAM 资源合理重构**：检查 NPU scratchpad/weight/tensor/IM2COL、CPU Cache、视频 FIFO 的 RAM 推断和物理装箱；适合的同步大 RAM 可映射到 FPGA 块 RAM（PDS 称 DRM），浅小存储可选择 LUTRAM，过量中间张量可在带宽允许时放 DDR，并尝试 bank/位宽/端口/深度优化。**注意 DRM 已接近满额，不能无条件强制全部 LUTRAM 转块 RAM；以 PDS 实际 DRM、LUTRAM、LUT、吞吐和时序资源报表决定方案。**
+- 已知 NPU=1/175 MHz 综合 LUT 208432/159800、LUTRAM 104185/39500、DRM 414.5/415；NPU=1/150 MHz 修正综合也资源超限。**降低 CPU 时钟不能替代面积优化**，先解决存储映射和资源量，再进入合法 P&R。优先从 NPU 面积复用做起，必要时对全 SoC 作小规模可回退资源权衡，避免用空 NPU、假 PASS、虚假时钟约束换成功。
+- **阶段二＝在阶段一真实实板验收通过后逐步恢复性能**：以原已验证 CPU 175 MHz、CoreMark/MHz ≈ 5.351276755 为恢复参考，重新评估 CPU Cache、时序与 NPU 并行度。原成果永远只作为历史基线，不得当作 v0.6 已通过的实测。
+- **详细可执行规范：** `docs/SOC_FIRST_BRINGUP_POLICY_CN.md` 为当前最高优先级，`docs/CPU_FIRST_NPU_AREA_POLICY_CN.md` 转为阶段二性能恢复参考；两级 AGENTS 必须遵守当前阶段一优先原则。
 
 ## 唯一交付目标
 
@@ -27,14 +27,14 @@
 - PDS：`A:\pango\PDS_2025.2-ads\bin\pds_shell.exe`
 - ModelSim：`A:\modletech64_2020.4\win64\vsim.exe`
 
-## 175 MHz 已验证物理成果继承（优先执行）
+## 175 MHz 已验证物理成果保留与复用（不能阻塞第一阶段 SoC 上板）
 
-**必须先研究复用原 175 MHz 的有效实现成果，再允许无依据地新建全量 P&R。** 原始工程 `A:\PDS-D750-lab-20261020\real175-seed2-decon0-route-h20-10\D750.pds` 与同工程 `prj_tasks\pnr_1\place_route\colorbar2hdmi_ddr_test_route.adf` 是只读基线，不得覆盖。
+**优先复用原 175 MHz 的有效成果，但快速做出可运行的完整 SoC 是阶段一的最高目标；增量复用不可行时不能长期卡住全量 P&R。** 原始工程 `A:\PDS-D750-lab-20261020\real175-seed2-decon0-route-h20-10\D750.pds` 与同工程 `prj_tasks\pnr_1\place_route\colorbar2hdmi_ddr_test_route.adf` 是只读基线，不得覆盖。
 
 - 核对冻结 175 MHz CPU 的 RTL/IP/PLL、Cache 参数、RAM 推断、FDC、综合/优化开关、Seed、位置与布线报告、时序关键路径，形成原始文件哈希与 v0.6 差异清单；保留实测 175 MHz、CoreMark/MHz≈5.35 的 CPU 功能/性能优势。
 - **优先在基线副本上试验 PDS 2025.2 真实支持的 checkpoint/ADF 数据库继承、增量综合/布局/布线、区域或关键资源位置约束**，尽可能保存 CPU L1/L2 BRAM、关键寄存器与关键路径的优良相对位置和布线策略，避免盲目从零放置。
 - 若 PDS 不支持直接继承或新 SoC 网表/布局冲突，必须提供具体工具证据，继续复用已验证的 CPU RTL、真实 PLL/FDC、合法时序约束、RAM 映射和已证实有效的综合/P&R 参数；再进行完整 SoC 合法布局布线，**不能把原布线直接复制或假定会继续通过 175 MHz**。
-- NPU=1 资源超限优先优化 NPU RTL/存储/并行度；不得为了省 DRM 把原 CPU L1/L2 改小、降低 CPU 性能或把 CPU Cache 强制拆为 LUTRAM。CPU 关键资源优先保证，逐轮提供资源、Fmax、Setup/Hold/CDC 与 CoreMark 性能对照。
+- NPU=1 资源超限优先优化 NPU RTL/存储/并行度及全 SoC 的合理 RAM 映射；**阶段一可暂降 CPU 频率并尝试可回退且经过功能验证的 Cache 配置**，以优先获得完整可布局、可上板的 SoC。不得覆盖原 175 MHz 成功基线；逐轮记录资源、Fmax、Setup/Hold/CDC 与 CPU/NPU 性能对照。
 - 必须保持 CPU/NPU/DDR/视频完整连接、物理引脚和真实时钟正确；旧约束只复用适用部分，新时钟/CDC、IO 必须补齐，不得照抄不适用的 false path/multicycle 或隐藏违例。新的完整 v0.6 bitstream 与实板结果必须重新验证，不得继承旧版 PASS。
 
 ## 硬性限制
@@ -45,14 +45,13 @@
 4. 不使用历史独立工程的 CoreMark、Boot、视频或触摸结果冒充 v0.6 整机结果。
 5. 任何 PDS 约束必须反映真实时钟和 CDC；不使用虚假 false path、multicycle 或放宽周期制造 PASS。
 
-## 优先级
+## 当前执行优先级（功能先行）
 
-1. 核对 v0.6 CPU/NPU 顶层、PLL、FDC、Boot 镜像、地址映射和参数一致性。
-2. 解决 CPU Boot、DDR/CoreMark、NPU DMA/MMIO/IRQ/结果校验的真实阻塞。
-3. 在原 175 MHz 工程副本上验证合法的增量实现/位置继承；不可行时保存工具错误证据，再执行完整 NPU=1 P&R。
-4. 完成与正式配置一致的 RTL 仿真、PDS 多角 STA、匹配 bitstream。
-5. 通过共享锁进行易失 JTAG 板测：CPU 测频、DDR stress、CoreMark、NPU 计算、视频 HDMI、LCD/触摸及并发复位恢复。
-6. 准备现场演示和中文复现说明；达到门槛后停止可能影响演示的修改，等待用户现场确认。
+1. 找到 NPU=1 完整顶层中 DRM/LUTRAM/LUT 超限的具体实例；优化 RAM 物理映射、NPU 缓冲/并行度及其他非必要资源，保证 CPU/NPU/DDR/视频真实功能。
+2. 允许先用合法的 CPU 125/150 MHz 等低频配置并适度降低 NPU 性能；但必须解决面积容量，确保真正能综合并通过完整 P&R/STA。
+3. 形成同一 RTL/PLL/FDC/Boot 固件的 bitstream；运行 RTL 回归、共享板卡易失 JTAG 的 CPU Boot、DDR、NPU 实算与视频/触摸真实验证。
+4. 用户在真实 USB 摄像头与 FPGA 物理 HDMI 前看到人脸实时画框并亲自确认后，才可申请发布。
+5. 以上功能闭环完成后再提高 CPU 频率、恢复原 175 MHz/5.35 CoreMark/MHz 性能及提升 NPU 吞吐。原 175 MHz 布局、时序约束、RTL 优化成果应保存并尽量复用，但不得妨碍快速上板。
 
 ## 完成门槛
 

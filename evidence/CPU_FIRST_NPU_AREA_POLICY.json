@@ -2,7 +2,9 @@
   "updated_at": "2026-10-22",
   "authority": "user_latest_explicit_instruction",
   "worktree": "A:\\PDS-D750-175-camera-touch",
-  "priority": "preserve_cpu_performance_reduce_npu_area",
+  "priority": "historical_phase2_cpu_perf_recovery_only",
+  "current_phase1_policy": "evidence/SOC_FIRST_BRINGUP_POLICY.json",
+  "current_user_priority": "first_fit_and_board_verify_full_soc_then_restore_175mhz_cpu_performance",
   "baseline_cpu": {
     "verified_standalone_frequency_mhz": 175.014607,
     "verified_standalone_coremark_per_mhz": 5.351276755,
@@ -11,13 +13,15 @@
   "integrated_acceptance_targets": {
     "cpu_frequency_mhz": 175,
     "coremark_per_mhz_min": 5.3,
+    "stage": "phase2_performance_recovery_only_not_phase1_gate",
+    "phase1_cpu_frequency_can_be_lower": true,
     "enable_npu": 1,
     "cpu_perf_integrated_status": "PENDING",
     "npu_functional_status": "PENDING"
   },
   "cpu_protections": [
-    "Preserve CPU L1/L2 Cache capacity, ways, key bypass/architecture without explicit user approval",
-    "No reduction of CPU clock as final delivery default",
+    "Keep original CPU high-performance design untouched as golden; reversible phase1 cache parameters allowed after correctness/compatibility verification",
+    "Phase1 allows reduced CPU clock for real SoC function and board verification; restore later in phase2",
     "No claim of integrated CPU PASS before board CoreMark and timing pass",
     "Prioritize DRM allocation to critical CPU Cache RAMs"
   ],
@@ -68,10 +72,12 @@
     ],
     "integrated_reuse_status": "PENDING_VALIDATION"
   },
-  "fallback_policy": "CPU at 125/150MHz may be used for diagnostic/provisional tests only; requires fresh user approval to accept as final instead of 175MHz",
+  "fallback_policy": "CPU 125/150MHz or other legal frequencies may be used for phase1 FULL SoC function/board acceptance; recover 175MHz and CoreMark target in phase2; report measured actuals",
   "read_first": [
     "AGENTS.md",
     "docs/ACTIVE_GOAL_CN.md",
+    "docs/SOC_FIRST_BRINGUP_POLICY_CN.md",
+    "evidence/SOC_FIRST_BRINGUP_POLICY.json",
     "docs/CPU_FIRST_NPU_AREA_POLICY_CN.md",
     "docs/ACTIVE_PROGRESS_CN.md",
     "evidence/ACTIVE_PROGRESS.json"
