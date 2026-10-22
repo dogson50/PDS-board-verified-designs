@@ -1,4 +1,4 @@
-# 主机端 USB 摄像头人脸画框发送器
+﻿# 主机端 USB 摄像头人脸画框发送器
 
 这个工具运行在真正连接 USB 摄像头的远端 Windows 主机上。OpenCV 读取 DirectShow camera index 0，YuNet 在主机 CPU 上检测人脸并把矩形画到 BGR 帧，再转换成 RGB565，通过已验证的 B044 native Winsock sender 发送到 FPGA 的 CAM0 UDP 5000。FPGA 不参与这一步的人脸检测；NPU 的实际计算验证另有独立回归和板测门禁。
 
