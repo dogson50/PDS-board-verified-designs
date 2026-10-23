@@ -1,6 +1,16 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-更新时间：2026-10-23 10:33。以下最新断点优先于后面的历史记录。
+更新时间：2026-10-23 10:44。以下最新断点优先于后面的历史记录。
+
+## 10:44 用户现场视频与触摸验收通过，冻结功能版本，等待单独发布授权
+
+- 用户对LCD触摸操作/切页、人脸移动跟随、离开消失/重入恢复、连续无明显花屏或卡死回复：**“以上功能均正常”**。连同此前HDMI实时画面确认，现场功能验收标记PASS；问题明确不包含GitHub上传授权，`github_push_allowed=false`保持不变。不再要求用户重复验收同样项目。
+- 冻结CPU125/NPU50、NPU=1、Scratchpad4×128、CPU Cache不变、R0诊断回传关闭的同一候选。实际CPU125.010987MHz；CoreMark Performance/Validation分别5.390546746/5.360303618 CoreMark/MHz，Performance 673.877571 CoreMark/s。175MHz仍仅为历史独立CPU基线，本轮不启动性能实验或改动验收版本。
+- 现场记录：`designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json`。10:41:45原始演示快照已取回：持续1250秒、12508帧、约10.06FPS、624次NPU Golden、1248次CPU心跳、698条触摸坐标，摄像头错误为空。主机发送统计与用户物理HDMI确认分别保留。
+- 唯一本地交付产物：`designs/v0.6.0-d750-175-camera-touch-integration/artifacts/soc125_field_accepted_20261023/`，保存匹配sbit、最终PNR ADF、SRAM loader、GUI r4 bundle及验收清单。526项仓库输入再次逐一核对SHA256和Git跟踪，全部PASS；原物理工程及175MHz基线不变。
+- 只删除14个已审计、无Git跟踪、无在途进程的ModelSim `work/`缓存子目录，共230202066字节；保留父目录诊断源码/日志、所有成功物理数据库及历史失败摘要，清单见同证据目录`CACHE_CLEANUP_20261023.json`。未进行全库清理或分支删除。
+- 仍有已知限制：SD字体/FAT读通过但`SYSTEM/VERSION.TXT`及完整资源包缺失；4-bank不支持固定bank6/7自动卷积，未验证完整YOLO网络；本轮现场观察不是无限时长可靠性认证，断电恢复/完整资源包另列PENDING。人脸检测为Windows YuNet，FPGA NPU独立实算。
+- 远端PID12736/live-demo-r2继续保持同一演示及共享锁/COM7，不重新JTAG、不写Flash/SD。接下来只等待用户明确“可以上传”，再核对验收产物与发布代码；授权前禁止Push/main合并/Tag/Release/删分支。分支清理仍需发布后另行提交审计清单并获确认。
 
 ## 10:33 用户确认 HDMI 实时画面和人脸框正常，继续触摸/动态现场验收
 

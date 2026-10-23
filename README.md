@@ -1,6 +1,6 @@
 # PDS-board-verified-designs
 
-**本地 v0.6 整合候选（尚未现场验收，禁止上传）**：[D750 + NPU + 摄像头/HDMI/LCD](designs/v0.6.0-d750-175-camera-touch-integration/README_CN.md)。当前CPU实测约125.011 MHz、NPU50 MHz，Boot/DDR/NPU真实计算及IRQ、CoreMark双模式、90秒主机摄像头发送与CPU/NPU并发已有新鲜实板证据；HDMI人脸跟随、LCD实际触摸及用户现场验收仍待确认。人脸检测在Windows YuNet运行，NPU独立运算，不混淆两者。接续状态见[持久进度](docs/ACTIVE_PROGRESS_CN.md)，现场操作见[演示与恢复](designs/v0.6.0-d750-175-camera-touch-integration/docs/LIVE_DEMO_125_CN.md)。
+**本地 v0.6 功能版本已获现场确认，尚未授权上传**：[D750 + NPU + 摄像头/HDMI/LCD](designs/v0.6.0-d750-175-camera-touch-integration/README_CN.md)。CPU实测约125.011 MHz、NPU50 MHz；Boot/DDR/NPU实算及IRQ、CoreMark双模式通过。用户已确认物理HDMI实时人脸画框、移动/离开/重入、连续画面和LCD触摸操作正常。Performance 5.390546746 CoreMark/MHz、673.877571 CoreMark/s。人脸检测运行在Windows YuNet，FPGA NPU独立运算。匹配产物见[本地冻结清单](designs/v0.6.0-d750-175-camera-touch-integration/artifacts/soc125_field_accepted_20261023/README_CN.md)，限制及接续状态见[持久进度](docs/ACTIVE_PROGRESS_CN.md)，操作见[演示与恢复](designs/v0.6.0-d750-175-camera-touch-integration/docs/LIVE_DEMO_125_CN.md)。仍禁止Push/main合并/Tag/Release/删分支，等待单独授权。
 
 **最新星枢交互集成版**：[v0.5.0-d750-lcd-touch-freertos-o3](designs/v0.5.0-d750-lcd-touch-freertos-o3)，D750 170 MHz + LCD/GT911 + FreeRTOS，全程序 O3/DDR 执行，测评中触摸与切页正常。12/12 时序及实板验收通过；实测约 5.385 CoreMark/MHz（含正常系统负载），NPU 保持关闭。CPU 优化基线仍独立保留。
 

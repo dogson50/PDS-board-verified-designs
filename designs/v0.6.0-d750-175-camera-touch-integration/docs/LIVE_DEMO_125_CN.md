@@ -1,6 +1,6 @@
 # v0.6 125 MHz 现场演示与恢复
 
-当前是 NPU=1 完整 SoC 的阶段一功能候选，尚未获得用户现场验收或发布批准。CPU 目标125 MHz，NPU50 MHz，Scratchpad4×128，CPU Cache不变，UDP/5001诊断回传关闭，DDR→HDMI主视频通道保留。175 MHz只属于受保护的历史独立CPU基线。
+当前是 NPU=1 完整 SoC 的阶段一功能版本，用户已确认物理HDMI实时/动态画框、连续画面和LCD触摸操作正常，尚未授权发布。CPU 目标125 MHz，实测约125.011 MHz；NPU50 MHz，Scratchpad4×128，CPU Cache不变，UDP/5001诊断回传关闭，DDR→HDMI主视频通道保留。175 MHz只属于受保护的历史独立CPU基线。匹配产物见`../artifacts/soc125_field_accepted_20261023/README_CN.md`。
 
 ## 本轮实板证据
 
@@ -18,6 +18,8 @@
 USB摄像头连接在Xiaojun Windows主机；HDMI显示器必须连接FPGA输出端并选择正确输入。主机YuNet检测并画框，RGB565经B044 Ethernet→FPGA DDR→HDMI显示。NPU独立执行真实INT8/GEMM及周期DMA Golden，**本版人脸模型不在FPGA NPU运行**。
 
 请依次观察：真实摄像头视频、人脸进入出现框、移动跟随、离开消失、重入恢复，以及连续运行无明显花屏或中断；同时实际点击LCD/GT911，确认界面与触摸坐标正常。日志里的初始化和IRQ边沿不等于物理触摸验收。
+
+本轮上述现场项目用户已回复“以上功能均正常”，不必重复请求。记录见`../evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json`。保持器的自动化状态仍可能写`READY_FOR_USER_VIEW_NOT_ACCEPTED`，它不能自行记录用户反馈；以独立现场记录为准，不修改正在运行的保持器。
 
 当前SD FAT/CHFONT.BIN字体CRC通过，但`SYSTEM/VERSION.TXT`缺失（FatFs FR_NO_FILE），完整图标/模型资源包未验收，不修改SD或隐藏此错误。Scratchpad4-bank不支持固定bank6/7自动卷积，不能声称已运行完整YOLO网络。
 
@@ -59,4 +61,4 @@ SSH会话关闭会终止其普通子进程；需要跨SSH保持时，使用隐�
 
 若出现NPU/IRQ异常、心跳停滞或摄像头退出，先保存上述日志并停止保持器，再用新输出目录重新执行完整验证；不得在演示会话持锁时并行JTAG，也不得烧写Flash/SD。
 
-现场结果未由用户明确确认前，GitHub Push、main合并、Tag/Release和分支删除全部禁止。任何影响RTL、PLL、FDC或固件的后续修改均须重新验证。
+现场功能已确认，但用户尚未单独批准上传，GitHub Push、main合并、Tag/Release和分支删除仍全部禁止。任何影响RTL、PLL、FDC或固件的后续修改均须重新验证并获对应批准。分支删除需要发布后另外提交审计清单并取得确认。

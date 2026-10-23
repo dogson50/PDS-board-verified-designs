@@ -1,0 +1,79 @@
+{
+  "recorded_at": "2026-10-23T10:44:00+08:00",
+  "status": "FIELD_FUNCTIONAL_ACCEPTED_LOCAL_ONLY",
+  "branch": "feat/d750-175-camera-touch-integration",
+  "source_commit_at_freeze": "cfadd3286741702604570f7b4ef2bafa53960ed5",
+  "source_audit": "../../evidence/soc125_hdmi180_20261023/ACCEPTED_SOURCE_AUDIT.json",
+  "source_input_count": 526,
+  "input_manifest_sha256": "7e811781b7a5fca64a6330bd7b239abacb8a724da4e15ab71c3a016849b470a8",
+  "original_physical_candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128",
+  "protected_cpu175_reference": "A:/PDS-D750-lab-20261020/real175-seed2-decon0-route-h20-10",
+  "configuration": {
+    "cpu_target_hz": 125000000,
+    "cpu_measured_mid_hz": 125010987.37189639,
+    "cpu_measured_bounds_hz": [124993253.97309346, 125028720.77069929],
+    "npu_target_hz": 50000000,
+    "enable_npu": 1,
+    "scratchpad_banks": 4,
+    "scratchpad_depth": 128,
+    "cpu_cache_reduced": false,
+    "r0_network_diagnostic_return": false,
+    "ddr_to_hdmi_enabled": true,
+    "face_inference": "Windows host YuNet; FPGA NPU runs separate INT8/GEMM/DMA Golden tasks"
+  },
+  "artifacts": {
+    "d750_b044_lcd_touch_integration.sbit": {
+      "bytes": 9188552,
+      "sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9"
+    },
+    "d750_b044_lcd_touch_integration_pnr.adf": {
+      "bytes": 21813565,
+      "sha256": "79c9c651b82499b2ed731da7af6e3a7abce5d40c5f019edaf68919c7ad89df52"
+    },
+    "loader.bin": {
+      "bytes": 16193,
+      "sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+      "load_address": "0x00000000",
+      "entry": "0x00002000"
+    },
+    "gui125_r4.bin": {
+      "bytes": 132060,
+      "sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
+      "format": "XSFWDDR1 bundle containing SRAM loader and DDR application; do not send as raw DDR bytes",
+      "application_entry": "0x84300000"
+    }
+  },
+  "gui_source_manifest_sha256": "575a9c4f8446606f4bbc87c946816ad8d70640e3b97b08691e22345250e2edb1",
+  "evidence": {
+    "directory": "../../evidence/soc125_hdmi180_20261023",
+    "timing": "STA_SUMMARY.json",
+    "cdc_io_coverage": "TIMING_COVERAGE_REVIEW.json",
+    "rom_initialization": "BOOT_NPU_ROM_INIT_AUDIT.json",
+    "automated_board": "board-bringup-r11-gui-npu-video/RESULT.json",
+    "field_confirmation": "USER_FIELD_CHECK_20261023.json",
+    "live_snapshot": "live-demo-field-accepted/DEMO_STATUS.json",
+    "raw_live_uart": "live-demo-field-accepted/live.uart",
+    "cleanup_audit": "CACHE_CLEANUP_20261023.json"
+  },
+  "coremark": {
+    "scope": "FreeRTOS interactive GUI configuration, 11000 iterations per mode; CRC/tick/IRQ checks passed",
+    "performance_cycles": 2040609333,
+    "performance_per_mhz": 5.390546746068421,
+    "performance_per_second_using_measured_clock": 673.8775712003766,
+    "validation_cycles": 2052122563,
+    "validation_per_mhz": 5.360303618473494
+  },
+  "limitations": [
+    "CPU runs near125MHz, not175MHz; CPU175 physical archive is a separate protected baseline",
+    "SD FAT/font reads passed but SYSTEM/VERSION.TXT and complete icon/model resources are missing",
+    "4-bank Scratchpad does not support fixed bank6/7 automatic convolution; no full YOLO network claim",
+    "Live observation and repeated volatile configuration do not qualify cold power-cycle recovery or unlimited-duration reliability"
+  ],
+  "user_field_functional_acceptance": "PASS_USER_REPLIED_以上功能均正常",
+  "user_publication_approval": "NOT_GIVEN",
+  "github_push_allowed": false,
+  "main_merge_allowed": false,
+  "tag_release_allowed": false,
+  "branch_deletion_allowed": false,
+  "key_file_changes_require_revalidation_and_new_approval": true
+}
