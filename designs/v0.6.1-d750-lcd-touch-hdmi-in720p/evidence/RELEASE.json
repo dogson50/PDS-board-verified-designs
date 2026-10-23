@@ -1,0 +1,34 @@
+{
+  "schema": "pds-board-release-v1",
+  "status": "BOARD_PROGRAM_UART_CAMERA_SOURCE_VERIFIED_SINK_USER_CONFIRMED",
+  "version": "v0.6.1-d750-lcd-touch-hdmi-in720p",
+  "top_module": "colorbar2hdmi_ddr_test",
+  "bitstream": "bitstream/colorbar2hdmi_ddr_test_720p_txfix.sbit",
+  "bit_sha256": "1828dc13f681ba76a2d454768bffa1829e6c30c7ee4fbde9288519ef4e279ca6",
+  "firmware": "software/freertos_demo/build/freertos_demo.bin",
+  "firmware_sha256": "fc806f4e5851a67328595b02e88144f93f46171ef8cfc1890aec6b24dbf82825",
+  "firmware_id": "D750_LCD_TOUCH_HDMI_IN720P",
+  "uart_identity_protocol": "none",
+  "video_mode": {"width": 1280, "height": 720, "refresh_hz": 60, "pixel_clock_mhz": 74.25},
+  "hdmi_rx_enabled": true,
+  "ethernet_rx": false,
+  "ethernet_tx": false,
+  "r0_fork_enabled": false,
+  "timing_all_12_pass": true,
+  "timing_report": "evidence/TIMING_CHECK.json",
+  "timing_report_archive": "evidence/TIMING.rtr.zip",
+  "board_verified": true,
+  "functional_acceptance": true,
+  "production_release_accepted": false,
+  "hardware_evidence": {
+    "program_and_cpu_uart": "evidence/hardware_program/RESULT.json",
+    "camera_source_check": "evidence/hardware_camera/secondary_camera_verification.json",
+    "physical_sink": "User confirmed HDMI camera image on 2026-10-24"
+  },
+  "source_provenance": {
+    "reference": "PDS-board-verified-designs v0.4.0-d750-d715-cpu170",
+    "workspace": "D:/PDS_FPGA_COM/hdmi_in2out",
+    "description": "D750 LCD/GT911 SoC with HDMI RX W0 -> DDR -> HDMI TX; 720p60; NPU, Ethernet and R0 disabled"
+  },
+  "correction": "TX init_over_rx is forced high and RX FSM init_over is disconnected from the shared TX selector; 720p EDID checksum is 0xAE."
+}
