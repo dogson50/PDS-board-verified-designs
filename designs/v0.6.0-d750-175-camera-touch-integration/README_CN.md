@@ -12,6 +12,8 @@
 
 ## 验证状态
 
+**2026-10-23 10:33现场更新**：用户已确认“HDMI 实时画面和人脸框正常，继续现场检查触摸”。物理HDMI初验已PASS；LCD触摸界面、人物移动/离开/重入和连续稳定性仍待明确现场确认，GitHub发布尚未授权。当前保持原镜像与摄像头演示，不修改关键文件。见`evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json`。
+
 2026-10-23 00:40：当前125 MHz候选完整P&R、多角STA及CDC/IO定点审计PASS，已从原成功布线生成匹配bitstream，SHA256为`b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9`。CPU Slow Setup/Fast Hold +532/+25ps，DDR +484/+21ps，NPU +1248/+31ps。映射LUT83091.5、LUTRAM2857、DRM360.5/415、FF87735、APM261；Boot/NPU ROM静态初始化审计PASS。
 
 **2026-10-23上午实板自动化阶段已推进，尚未整机验收**：用户恢复供电/JTAG后，相同bitstream完成实际下载、独立DONE检查、完整UART/XSD1加载及应用CRC、缓存/非缓存DDR stress、NPU INT8/raw GEMM/native DMA/真实FreeRTOS IRQ Golden。当前CPU测频中点125.010987 MHz，区间124.993254～125.028721 MHz。CoreMark Performance为5.390546746 CoreMark/MHz、673.877571 CoreMark/s，Validation为5.360303618 CoreMark/MHz，均11000次、超过16秒且CRC/tick/中断检查通过。配置为FreeRTOS交互系统，不能用这些数据宣称相对历史裸机的微架构提升。

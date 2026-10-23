@@ -1,11 +1,11 @@
 ﻿{
-    "updated_at": "2026-10-23T10:25:00+08:00",
+    "updated_at": "2026-10-23T10:33:00+08:00",
     "worktree":  "A:\\PDS-D750-175-camera-touch",
     "branch":  "feat/d750-175-camera-touch-integration",
     "base_head_at_session_start": "7e4540c",
     "local_head_source": "git rev-parse HEAD; progress file cannot embed its own commit hash",
     "remote_head_at_last_audit":  "200b9a2ecf87aa7f82de780a7e2dba6771510ef1",
-    "local_ahead_commits": 17,
+    "local_ahead_commits": 18,
     "github_push_allowed":  false,
     "user_field_acceptance_required":  true,
     "target":  {
@@ -64,16 +64,16 @@
                                             "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r11-gui-npu-video/RESULT.json"
                                         },
                    "usb_camera_to_hdmi":  {
-                                              "status": "PASS_HOST_CAMERA_AND_CONCURRENT_CPU_NPU_PENDING_PHYSICAL_HDMI",
-                                              "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r11-gui-npu-video/RESULT.json"
+                                              "status": "PASS_USER_INITIAL_PHYSICAL_HDMI_REAL_VIDEO_FACE_BOXES_PENDING_DYNAMIC_AND_STABILITY_CONFIRMATION",
+                                              "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json"
                                           },
                    "lcd_gt911":  {
                                      "status": "PASS_INIT_AND_PHYSICAL_TOUCH_COORDINATES_PENDING_VISUAL_UI_RESPONSE",
                                      "evidence": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1/live-demo-r2/live.uart"
                                  },
                    "user_field_acceptance":  {
-                                                 "status":  "PENDING",
-                                                 "evidence":  null
+                                                 "status": "PARTIAL_HDMI_INITIAL_PASS_TOUCH_MOTION_STABILITY_PENDING",
+                                                 "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json"
                                              }
                },
     "pds_175_npu1_synthesis":  {
@@ -331,7 +331,9 @@
         "demo_snapshot_at": "2026-10-23T10:24:52+08:00",
         "demo_snapshot": {"camera_frames":2319,"frames_with_face":1715,"face_presence_transitions":52,"npu_golden_jobs":118,"cpu_heartbeats":236,"physical_touch_coordinate_events":211},
         "field_observation_requested": true,
-        "field_observation_reply": null,
+        "field_observation_reply": "HDMI 实时画面和人脸框正常，继续现场检查触摸",
+        "followup_field_checks": ["physical LCD touch navigation", "face motion exit reentry", "continuous visual stability"],
+        "user_publication_approval": "NOT_GIVEN",
         "gui_r7_status": "FAIL_UNKNOWN_NPU_IRQ1_IN_OLD_GUI_ISR",
         "gui_r3_firmware_sha256": "aadeffbe21f6a0e43ce5795eb888e9b463acd1375f2ea2a65a3aca6eb4dcdd2d",
         "gui_r3_modelsim_exec_session": null,
@@ -351,5 +353,5 @@
         "deployment_preflight_evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/REMOTE_RUNTIME_PREFLIGHT.json",
         "next_output_directory": null
     },
-    "next_action": "唯一持续演示为Xiaojun PID12736/live-demo-r2，持板卡锁和COM7。r11自动化实板阶段已PASS；等待用户查看真实FPGA物理HDMI人脸跟随/进出和LCD触摸界面响应，按反馈定点修复。不要重复启动JTAG/PDS/发送器；STOP文件可优雅退出。未获现场确认和明确发布批准，禁止Push/main合并/Tag/Release/删分支。"
+    "next_action": "唯一持续演示为Xiaojun PID12736/live-demo-r2，持板卡锁和COM7。用户已确认HDMI实时画面和人脸框正常；等待LCD触摸界面、人物移动/离开/重入及连续稳定性的现场反馈。保持当前已验证镜像，不重复启动JTAG/PDS/发送器，按反馈定点修复。STOP文件可优雅退出；尚未获发布批准，禁止Push/main合并/Tag/Release/删分支。"
 }
