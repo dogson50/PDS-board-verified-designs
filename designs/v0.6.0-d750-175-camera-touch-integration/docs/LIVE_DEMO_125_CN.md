@@ -1,5 +1,25 @@
 # v0.6 125 MHz 现场演示与恢复
 
+## V1正式入口（当前状态）
+
+用户已完成现场功能确认，并另行授权仅V1分支上传及安全清理。演示已按授权停止、共享锁释放，保留远端runtime。下文早期“尚未授权/演示运行中”为历史记录。
+
+在完整检出的V1仓库根目录，Windows主机先安装`host/requirements.txt`列出的依赖（路径以本设计目录为前缀）；模型和native sender已包含，不重复下载。默认Verify只查SHA/输入/CRC/依赖，不访问板卡。只有队友交还板卡后才运行BoardTest；必须先取得共享锁，原脚本自动完成。
+
+```powershell
+$v1='./designs/v0.6.0-d750-175-camera-touch-integration/host/run_v1_demo.ps1'
+& $v1 -Mode Verify
+# 真正连接USB摄像头的Windows主机：每次使用全新目录
+& $v1 -Mode BoardTest -Python 'C:/Users/xj_desktop/AppData/Local/Programs/Python/Python312/python.exe' -Output ./board-new
+& $v1 -Mode Demo -Python 'C:/Users/xj_desktop/AppData/Local/Programs/Python/Python312/python.exe' -BoardResult ./board-new/RESULT.json -Output ./demo-new
+# 另一终端停止；摄像头退出后才释放锁
+New-Item -ItemType File ./demo-new/STOP
+```
+
+`-PdsBin`默认远端真实安装`D:/pango/PDS_2025.2-ads/bin`；网卡默认if14/IP169.254.188.46/MAC A4-0C-66-16-EE-E1。换机器需明确提供真实`-BindIP`/`-InterfaceMac`，不能绕过身份检查。Demo要求20分钟内、同固件的板测结果且镜像未被其他任务更换；断电或身份不明必须重跑BoardTest。包装器复用已验收的板测与保持器，不改其实现逻辑。
+
+远端保留目录`C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1`可按下文原命令恢复；不要重用旧RESULT冒充新板测，不写Flash/SD。仅V1上传已获授权，main/Tag/Release仍禁止。
+
 当前是 NPU=1 完整 SoC 的阶段一功能版本，用户已确认物理HDMI实时/动态画框、连续画面和LCD触摸操作正常，尚未授权发布。CPU 目标125 MHz，实测约125.011 MHz；NPU50 MHz，Scratchpad4×128，CPU Cache不变，UDP/5001诊断回传关闭，DDR→HDMI主视频通道保留。175 MHz只属于受保护的历史独立CPU基线。匹配产物见`../artifacts/soc125_field_accepted_20261023/README_CN.md`。
 
 ## 本轮实板证据

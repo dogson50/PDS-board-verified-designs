@@ -1,5 +1,7 @@
 # D750 175 MHz 摄像头/触摸整合候选规则
 
+**2026-10-23 当前规则覆盖下文历史阶段描述**：用户已现场验收，授权仅 `feat/d750-soc125-host-yunet-v1` 正常 Push 及审计通过的安全清理。冻结 CPU125/NPU50、NPU=1 验收设计；不修改 RTL/PLL/FDC/固件/bit，不启动 V2，不合并 main、不 Tag/Release。演示已安全停止释放锁，保留远端 runtime。原 integration 完全覆盖后可按最新授权删除，其他队友/独有成果保留。根 `AGENTS.md` 与 `docs/ACTIVE_GOAL_CN.md` 为本轮准则，不重复索要已给出的上传批准。
+
 - 只在本目录开发；`main`、历史 verified 目录、v0.5 和队友 CPU 分支保持冻结。
 - D750 175 MHz CPU-only、D750 LCD/GT911 和 B044 视频的证据分开记录；新整合版必须重新验证。
 - **2026-10-22 最新用户目标（覆盖此前 CPU 必须先 175 MHz 的旧要求）**：先做出可在真实 FPGA 上运行的完整 v0.6 SoC，必须 `ENABLE_NPU=1`，保留 CPU/DDR/摄像头 HDMI/触摸真实功能。允许阶段一合法降低 CPU/NPU 频率和 NPU 吞吐、并行度，允许可回退且功能验证过的 CPU Cache 临时资源配置；不以独立 CPU 175 MHz、CoreMark/MHz≈5.35 阻碍整机首次上板。先把 DRM/LUTRAM/LUT 资源压到容量内；175 MHz/5.35 性能在第二阶段恢复和重新测。

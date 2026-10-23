@@ -1,6 +1,6 @@
 ﻿# v0.6 D750 + NPU + 摄像头/HDMI/LCD 整合候选
 
-这是当前唯一的 v0.6 SoC 整合工程。它在本地 `feat/d750-175-camera-touch-integration` 分支开发，保留历史 verified 工程、main、v0.5 和独立 175 MHz CPU 物理基线。
+这是当前唯一的 v0.6 SoC 工程，已独立封存为 `feat/d750-soc125-host-yunet-v1`。用户已现场确认全部演示功能，并明确授权仅 V1 正常 Push 及通过审计的清理。验收设计冻结，不合并 main，不 Tag/Release，不启动 V2。演示已按授权停止并释放板卡锁；恢复入口见[运行说明](docs/LIVE_DEMO_125_CN.md)。保留历史 verified、v0.5 和175 MHz物理基线；下文带时间的状态为历史记录，以本段和根进度为准。
 
 ## 当前配置
 
@@ -12,7 +12,7 @@
 
 ## 验证状态
 
-**2026-10-23现场验收PASS，发布尚未授权**：用户对LCD触摸操作/切页、人脸移动跟随、离开消失/重入恢复和连续无明显花屏卡死回复“以上功能均正常”，连同此前HDMI实时画面确认，完成本轮现场功能验收。问题明确不授权GitHub上传，仍禁止Push/main合并/Tag/Release/删分支。当前保持原镜像与摄像头演示，不改关键文件。见`evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json`和[本地冻结产物](artifacts/soc125_field_accepted_20261023/README_CN.md)。
+**现场验收PASS，V1上传已另行授权**：用户对LCD触摸操作/切页、人脸移动跟随、离开消失/重入恢复和连续稳定性回复“以上功能均正常”。随后单独授权V1封存上传及安全清理；不是main发布授权。最终演示22,662帧、约10.06FPS、1,128次NPU Golden、698条触摸坐标，已安全停止。见`evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json`、`DEMO_STOP_HANDOVER.json`和[冻结产物](artifacts/soc125_field_accepted_20261023/README_CN.md)。
 
 2026-10-23 00:40：当前125 MHz候选完整P&R、多角STA及CDC/IO定点审计PASS，已从原成功布线生成匹配bitstream，SHA256为`b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9`。CPU Slow Setup/Fast Hold +532/+25ps，DDR +484/+21ps，NPU +1248/+31ps。映射LUT83091.5、LUTRAM2857、DRM360.5/415、FF87735、APM261；Boot/NPU ROM静态初始化审计PASS。
 

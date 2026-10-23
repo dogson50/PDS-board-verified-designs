@@ -1,5 +1,7 @@
 ﻿# 主机端 USB 摄像头人脸画框发送器
 
+正式V1入口为`run_v1_demo.ps1`，默认Verify不触碰硬件；BoardTest/Demo见[启动说明](../docs/LIVE_DEMO_125_CN.md)。用户已现场确认并授权独立分支上传。演示已安全停止、锁释放，保留远端环境，不重新占用队友板卡。下文早期PENDING为历史状态。
+
 这个工具运行在真正连接 USB 摄像头的远端 Windows 主机上。OpenCV 读取 DirectShow camera index 0，YuNet 在主机 CPU 上检测人脸并把矩形画到 BGR 帧，再转换成 RGB565，通过已验证的 B044 native Winsock sender 发送到 FPGA 的 CAM0 UDP 5000。FPGA 不参与这一步的人脸检测；NPU 的实际计算验证另有独立回归和板测门禁。
 
 板卡为`169.254.82.2:5000`。当前已确认的Xiaojun主机绑定IP为`169.254.188.46`、网卡MAC为`A4-0C-66-16-EE-E1`；历史`169.254.82.148`不作为当前主机身份。发送前脚本只读核对网卡和永久邻居。当前SoC候选关闭UDP/5001诊断回传，保留FPGA DDR到HDMI的视频读通道。

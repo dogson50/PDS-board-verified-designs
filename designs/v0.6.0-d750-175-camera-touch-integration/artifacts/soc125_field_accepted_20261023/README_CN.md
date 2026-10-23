@@ -1,5 +1,7 @@
 # v0.6 阶段一现场验收功能版本
 
+**V1独立封存更新**：用户随后明确授权仅`feat/d750-soc125-host-yunet-v1`上传及审计清理，不合并main、不Tag/Release、不启动V2。下文的未授权/运行中状态是原始冻结时刻记录。当前演示已按用户授权停止，板卡锁释放；最终22,662帧、约10.06FPS、1,128次NPU Golden和698条触摸事件。补齐`LOADER_IMAGE.json`和`selected_build.json`用于现有板测器，绝对路径仅作来源记录；二进制字节不变。原始清单中的历史PENDING/未授权字段不回写，当前授权见`V1_ARCHIVE_MANIFEST.json`。运行入口与恢复命令见`../../docs/LIVE_DEMO_125_CN.md`。
+
 2026-10-23，用户确认物理FPGA HDMI实时画面、人脸框移动跟随/离开消失/重入恢复、连续观察无明显花屏卡死及LCD触摸操作/切页正常，原话为“以上功能均正常”。**该回复不授权上传，本目录仅本地归档，禁止Push、main合并、Tag/Release和删分支。**
 
 这是CPU125/NPU50、`ENABLE_NPU=1`、Scratchpad4×128的完整SoC阶段一版本，CPU Cache未削减。实际CPU约125.010987MHz，不能称为175MHz整机。人脸检测和画框在Windows YuNet运行，图像经B044 Ethernet、FPGA DDR和HDMI输出；FPGA NPU另行完成真实计算Golden。
