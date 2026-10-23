@@ -16,7 +16,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify():
+def verify(git_ref=None):
     design = Path(__file__).resolve().parents[1]
     root = design.parents[1]
     evidence = design / "evidence/soc125_hdmi180_20261023"
@@ -32,6 +32,7 @@ def verify():
         raise ValueError("Input manifest changed")
     tracked = set(subprocess.check_output(
         ["git", "-C", str(root), "ls-files", "-z"]).decode("utf-8").split("\0"))
+    git_expected = {}
     for name, expected in read_json(manifest)["files"].items():
         path = design / "project" / name
         if sha(path) != expected["source_sha256"]:
@@ -39,6 +40,25 @@ def verify():
         if path.relative_to(root).as_posix() not in tracked:
             raise ValueError("Untracked accepted input: " + name)
         count += 1
+        git_expected[path.relative_to(root).as_posix()] = expected["source_sha256"]
+    for name, expected in accepted["artifacts"].items():
+        git_expected[(artifacts / name).relative_to(root).as_posix()] = expected["sha256"]
+    git_expected[manifest.relative_to(root).as_posix()] = accepted["input_manifest_sha256"]
+    if git_ref:
+        requests = "".join(git_ref + ":" + name + "\n" for name in git_expected)
+        process = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"],
+                                 input=requests.encode("utf-8"), stdout=subprocess.PIPE, check=True)
+        data, offset = process.stdout, 0
+        for name, expected in git_expected.items():
+            end = data.index(b"\n", offset)
+            header = data[offset:end].split()
+            if len(header) != 3 or header[1] != b"blob":
+                raise ValueError("Missing Git blob: " + name)
+            size = int(header[2])
+            blob = data[end + 1:end + 1 + size]
+            if hashlib.sha256(blob).hexdigest() != expected:
+                raise ValueError("Git archive bytes differ from accepted input: " + name)
+            offset = end + 2 + size
     build = read_json(artifacts / "selected_build.json")
     loader = artifacts / "loader.bin"
     meta = read_json(artifacts / "LOADER_IMAGE.json")
@@ -78,15 +98,17 @@ def verify():
                 scope="Handoff hashes,526 tracked inputs,metadata,GUI bundle CRC and runtime dependencies; no hardware test",
                 source_inputs=count, bit_sha256=build["sha256"], gui_sha256=sha(gui),
                 gui_regression_sha256=sha(regression), app_address=hex(address), app_bytes=len(application),
+                git_ref_checked=git_ref, git_blobs_checked=len(git_expected) if git_ref else 0,
                 hardware_accessed=False, design_binaries_modified=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--git-ref", help="Also check exact accepted bytes in a committed Git tree")
     args = parser.parse_args()
     try:
-        result = verify()
+        result = verify(args.git_ref)
     except Exception as exc:
         result = dict(status="FAIL", error=repr(exc), hardware_accessed=False)
     text = json.dumps(result, indent=2) + "\n"

@@ -32,8 +32,32 @@
 
 旧`A:\PDS-D750-lab-20261019/20/21`、`A:\pds_build*`、verify/merge-tmp工作树涉及保护或队友依赖，本轮不猜测删除。主工作树main也不清理。GitHub不会只剩两条分支：受保护/独有/队友使用不明分支必须先保留。
 
-## 当前进度
+## 最终执行结果
+
+- V1首次成功上传提交`32426aac6037e38ac19a07c424e97366e53a8581`；最后清理记录提交以远端V1分支为准。旧integration两端引用已删除，main未变；无Tag/Release/force push。
+- A盘19个旧scratch/soc150/soc125-accfix实验目录已完成ZIP归档、逐文件SHA验证并从根目录移除。当前V1物理工程、175MHz物理工程、历史lab和队友项目保留。
+- 仓库内11份旧PDS缓存已移除，关键报告/布线检查点先行压缩保留；55个ModelSim/Python库目录、151个遗留qpg文件已清理。
+- 1,085项未跟踪诊断/重复文件已本地完整归档。原snapshot/rtl目录联接导致别名清理触及37份跟踪源码，已从归档恢复原字节，删除冗余联接，并新增祖先联接防护。526项输入重检PASS，无源码遗失；净释放量已扣回恢复文件字节。
+- 本轮净释放文件空间 **40,459,979,809字节，约40.46GB / 37.681GiB**。按删除字节减ZIP/清单及恢复文件统计，不含文件系统分配差异和Git对象增长。上一阶段230,202,066字节单列，不重复计算。
+- 所有归档位于`A:\PDS-D750-local-archive-20261023`；ZIP约792MB，每包SHA和逐文件清单见设计证据`Projects.cleanup.json`、`PdsCaches.cleanup.json`及`Untracked.cleanup.json`。缓存清单、保护175MHz文件哈希和总统计见`V1_CLEANUP_SUMMARY.json`。
+- 通用空目录扫描删除被自动审批拦截，未执行；允许空目录保留。没有用批量强制清理补做。
+
+源码存储审计发现222项验收输入原Git对象被换行归一化；冻结区现设置`-text`并按现场磁盘原字节保存。531个Git对象SHA校验PASS；忽略行尾的RTL/软件差异为零，bit/ADF/固件SHA不变。详见`V1_GIT_OBJECT_CHECK.json`。
+
+## 远端与本地保留
+
+GitHub最终保留5条：`main`、`feat/d750-soc125-host-yunet-v1`、`feat/d750-l2-fmax`、`d750-release`、`hdmi-only-release`。后两条不能确认队友依赖/独有成果已被替代，暂不删除。
+
+本地保留5个工作树：主仓库main、当前V1工作树、CPU优化工作树、受保护的verify和merge-tmp。未重复创建工程或工作树。核心物理工程只有当前V1与原175MHz作为本轮入口；lab历史和pds_build*暂留待负责人判断。
+
+## 恢复归档
+
+先按清理JSON核对ZIP的SHA256，再解压到**新的空目录**，不要覆盖成功工程。例如`Expand-Archive -LiteralPath A:/PDS-D750-local-archive-20261023/PDS-D750-soc150-accfix-20261022-b4d128.zip -DestinationPath A:/restore-soc150-review`。包内保留相对路径；删除的中间网表/仿真库按`.files.json`的`omitted_rebuildable`清单重建。仓库未跟踪诊断包`repository-untracked.zip`也只解压到新目录，**不要恢复已删除的snapshot/rtl联接**。正式运行只用V1交接目录和板测脚本，不用历史失败候选。
+
+详细失败分析和旧进度可从验收提交bc651ee及本地归档读取；不需要在首页重复列出全部实验。
+
+## 交接检查
 
 交接检查PASS：526项跟踪输入、bit/ADF/固件SHA、GUI CRC及传输依赖一致。新包装器默认只Verify，显式BoardTest/Demo才触碰板卡，复用原共享锁；本轮未重新占用队友板卡。
 
-实际删除项、释放字节和最终远端校验在清理执行后追加；此处为先行白名单，不是已完成声明。上一阶段已清理14个ModelSim库230,202,066字节，原清单保留，不与本轮重复计算。
+全部清理报告对应真实执行结果；原始现场、UART和STA记录不回写。验收设计保持冻结，板卡已交还队友，不启动V2。
