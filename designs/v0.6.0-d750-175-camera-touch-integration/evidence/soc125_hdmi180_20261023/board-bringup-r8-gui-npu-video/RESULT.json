@@ -1,0 +1,124 @@
+{
+  "updated_at": "2026-10-23T09:56:36.775173+08:00",
+  "status": "FAIL_OR_RESOURCE_BUSY",
+  "volatile_only": true,
+  "flash_written": false,
+  "sd_modified": false,
+  "github_push_allowed": false,
+  "user_field_acceptance": "PENDING",
+  "coremark": "PENDING",
+  "camera_hdmi": "PENDING",
+  "lcd_touch": "PENDING",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "done_bit_1": true,
+  "tests": {
+    "sram_loader": {
+      "status": "PASS",
+      "bytes": 16193,
+      "address": 0
+    },
+    "ddr_stress": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_arithmetic": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_raw_gemm": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_native_dma_irq_pending": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "cpu_clock": {
+      "status": "PASS",
+      "min_hz": 124994181.76524061,
+      "max_hz": 125028042.61848034,
+      "mid_hz": 125011112.19186047,
+      "counter_span": 5001472478,
+      "samples": [
+        {
+          "sequence": 1,
+          "cycles": 13739509,
+          "before_ns": 257278783993600,
+          "after_ns": 257278785348600
+        },
+        {
+          "sequence": 2,
+          "cycles": 1264138318,
+          "before_ns": 257288786284900,
+          "after_ns": 257288788004300
+        },
+        {
+          "sequence": 3,
+          "cycles": 2514523815,
+          "before_ns": 257298788463800,
+          "after_ns": 257298789834500
+        },
+        {
+          "sequence": 4,
+          "cycles": 3764854690,
+          "before_ns": 257308790238000,
+          "after_ns": 257308791647800
+        },
+        {
+          "sequence": 5,
+          "cycles": 5015211987,
+          "before_ns": 257318792200000,
+          "after_ns": 257318793682100
+        }
+      ],
+      "bounds": [
+        {
+          "min_hz": 124989751.26046197,
+          "max_hz": 125028174.51202044,
+          "delta_cycles": 1250398809
+        },
+        {
+          "min_hz": 124994181.76524061,
+          "max_hz": 125032804.44263586,
+          "delta_cycles": 1250385497
+        },
+        {
+          "min_hz": 124993289.6365797,
+          "max_hz": 125028042.61848034,
+          "delta_cycles": 1250330875
+        },
+        {
+          "min_hz": 124992680.97074686,
+          "max_hz": 125028825.60824992,
+          "delta_cycles": 1250357297
+        }
+      ],
+      "independent_timebase": "Windows QPC; UART/OS round-trip uncertainty included"
+    }
+  },
+  "bit_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+  "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+  "target_cpu_hz": 125000000,
+  "selected_build": "C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\soc125-hdmi180-qualified-r1\\selected_build.json",
+  "gui_firmware_sha256": "aadeffbe21f6a0e43ce5795eb888e9b463acd1375f2ea2a65a3aca6eb4dcdd2d",
+  "gui_regression_sha256": "e419f62b1394547c4b1b4fc4c673e9e70f76a664d8bffbcd5e01c143097f54de",
+  "uart_port": "COM7",
+  "config_server_started_pid": 57536,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true,
+  "gui_download": {
+    "staged": true,
+    "loader_bytes": 1620,
+    "application_bytes": 130104,
+    "application_address": 2217738240,
+    "application_started": true
+  },
+  "gui_missing_markers": [
+    "SOC_NPU_RTOS_GOLDEN_PASS"
+  ],
+  "error": "RuntimeError: GUI startup missing markers: ['SOC_NPU_RTOS_GOLDEN_PASS']"
+}

@@ -1,5 +1,7 @@
 # PDS-board-verified-designs
 
+**本地 v0.6 整合候选（尚未现场验收，禁止上传）**：[D750 + NPU + 摄像头/HDMI/LCD](designs/v0.6.0-d750-175-camera-touch-integration/README_CN.md)。当前CPU实测约125.011 MHz、NPU50 MHz，Boot/DDR/NPU真实计算及IRQ、CoreMark双模式、90秒主机摄像头发送与CPU/NPU并发已有新鲜实板证据；HDMI人脸跟随、LCD实际触摸及用户现场验收仍待确认。人脸检测在Windows YuNet运行，NPU独立运算，不混淆两者。接续状态见[持久进度](docs/ACTIVE_PROGRESS_CN.md)，现场操作见[演示与恢复](designs/v0.6.0-d750-175-camera-touch-integration/docs/LIVE_DEMO_125_CN.md)。
+
 **最新星枢交互集成版**：[v0.5.0-d750-lcd-touch-freertos-o3](designs/v0.5.0-d750-lcd-touch-freertos-o3)，D750 170 MHz + LCD/GT911 + FreeRTOS，全程序 O3/DDR 执行，测评中触摸与切页正常。12/12 时序及实板验收通过；实测约 5.385 CoreMark/MHz（含正常系统负载），NPU 保持关闭。CPU 优化基线仍独立保留。
 
 **当前 CPU 性能开发基线**：[D750 / D715-D635 v0.4（170 MHz）](designs/v0.4.0-d750-d715-cpu170)，已完成 P&R 与实板验证，CoreMark performance 为 **5.351274493 CoreMark/MHz**。此版本由 `d750-release` 合入 `main`；原 C09 v0.4、v0.5 视频集成候选和触摸屏历史工作均独立保留，不参与本次 CPU 改动。

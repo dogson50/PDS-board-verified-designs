@@ -1,6 +1,67 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-更新时间：2026-10-23 00:42。以下最新断点优先于后面的历史记录。
+更新时间：2026-10-23 10:25。以下最新断点优先于后面的历史记录。
+
+## 10:25 自动化实板链路通过，持续演示已运行，等待用户物理 HDMI 验收
+
+- r11完整自动化测试退出0；同一合格bitstream和GUI r4：真实易失JTAG/DONE、UART完整加载/CRC、Boot、缓存/非缓存DDR stress、NPU INT8/raw GEMM/native DMA/RTOS IRQ Golden及CoreMark双模式PASS。CPU独立测频中点125.010987MHz，界限124.993254～125.028721MHz。
+- r11 Performance：11000次、2040609333周期、16324ms，5.390546746 CoreMark/MHz、673.877571 CoreMark/s；Validation：11000次、2052122563周期、16416ms，5.360303618 CoreMark/MHz。CRC、时间和IRQ/tick通过。r10/r11两次新鲜配置均通过，数据对应FreeRTOS交互负载，不是历史175MHz裸机版本。
+- r11真实摄像头主机提交903帧/约9.85FPS，90秒期间49次NPU Golden，心跳持续且irq_faults=0。此轮当时无人脸，不把发送成功当成FPGA接收/物理HDMI PASS。r8/r9/r10失败原因和原始证据均保留，r10主机JSON竞争已通过r11复测解决。
+- 当前唯一持续演示：Xiaojun Windows，WMI独立进程 **PID12736**，目录 `C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1/live-demo-r2`。状态`READY_FOR_USER_VIEW_NOT_ACCEPTED`，持共享锁和COM7，无活动PDS/JTAG/ModelSim。SSH普通Start-Process会随会话结束而退出，先前live-demo-r1为空，不是有效演示。
+- 10:24:52快照：2319帧、1715帧检测到人脸、52次人脸有/无切换、约10.05FPS；118次NPU Golden、236次CPU心跳、211条真实GT911触摸坐标，无错误。**仍未确认物理HDMI显示、人脸跟随效果和LCD可见界面响应，也未取得发布批准。** 已通过异步问题请求用户现场观察，等待反馈期间保持演示，不重新配置板卡。
+- 优雅停止：在远端创建上述`live-demo-r2/STOP`文件；摄像头进程停止后释放锁。不要另开JTAG、发送器或清理该目录。操作/恢复说明：`designs/v0.6.0-d750-175-camera-touch-integration/docs/LIVE_DEMO_125_CN.md`。
+- 原175MHz工程、main、历史归档不变，未Push、合并、Tag/Release或删除分支。SD完整图标/模型包缺失和4-bank固定bank6/7自动卷积限制仍如实保留。当前仅可进行证据/文档整理；下一步由用户现场确认或反馈显示问题后继续定点修复。
+
+## 10:16 新 SoC CoreMark 双模式实板通过，修复主机状态文件竞争后继续视频
+
+- r9 完整实板 UART/DDR 应用 CRC、LCD/GT911 初始化和周期 NPU IRQ/Golden PASS，10项 NPU 任务均正确、irq_faults=0；其 CoreMark 测试器因字符串/bytes 比较错误退出，已修复并添加回归（4项测试 PASS）。
+- r10 新鲜易失 JTAG/Boot/DDR/NPU/测频、GUI 和 CoreMark Performance/Validation 实板 PASS。实际 CPU 中点 125.011049 MHz（界限124.994727～125.027371 MHz）。Performance 11000次、2040945653周期、16327ms、5.389658458 CoreMark/MHz、673.766859 CoreMark/s；Validation 11000次、2052069478周期、16416ms、5.360442284 CoreMark/MHz。两模式CRC及实际tick/中断检查通过，不能据此宣称175MHz整机或标准裸机性能提升。
+- r10 真实USB/YuNet/B044发送101帧、约9.94FPS，NPU/FreeRTOS并发正常，但主机状态JSON原子替换被读取者短暂锁住，WinError5导致提前退出，90秒稳定性FAIL、物理HDMI仍PENDING。增加最多140ms的有界重命名重试，不掩盖永久权限故障。
+- 当前唯一重测 `board-bringup-r11-gui-npu-video`，session67065；相同bitstream和r4固件，只修主机测试/状态输出。完整验证后转现场演示保持，不再新增PDS/CDC/性能实验；GitHub上传门禁不变。
+
+## 10:08 NPU 初始化修复定点仿真通过，实板 r9 在途
+
+- r3 GUI ModelSim 已 PASS；r8 实际完整 UART/XSD1 加载、DDR 应用 CRC 和 FreeRTOS IRQ 服务正常，`irq_faults=0`，但周期 NPU Golden FAIL：`native=0x0e`。原因已定位为固件误解 `0x304`：该寄存器清除 LUT/系数有效位，并非 LUT 旁路开关。r8 未进入 CoreMark 和摄像头测试，不能标记整机通过。
+- r4 固件已补全 256 项恒等 LUT 与 16 组系数初始化，读取 `0x220==0x1ffff` 后才报告 CONFIG_READY。bundle SHA256 `2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5`，冻结源码位于 `A:/PDS-D750-soc125-hdmi180-20261022-b4d128/gui125-runtime-r4`。
+- 新鲜定点 ModelSim PASS：237735 CPU 周期，7664 DDR 读拍，真实 CPU/MMIO 确认 LUT/系数就绪和 FreeRTOS 入口。`sim-gui-config-r4/RESULT.json` 明确采用测试 SRAM 跳板和 DDR 模型预装，不覆盖完整 UART/CRC、OS 周期任务/ISR或实板；这些由下一轮板测实际执行。
+- 当前唯一板测 `board-bringup-r9-gui-npu-video`，exec session38293，远端共享锁已取得；使用原合格 bitstream，不重跑 PDS。依次基础 Boot/DDR/NPU/测频→r4完整UART加载/CRC/IRQ Golden→CoreMark 双模式→90秒真实USB YuNet发送与CPU/NPU/GUI并发。
+- 物理 HDMI、实际触摸、现场人物进出画面和用户验收仍 PENDING。SD 字体/FAT已通过，SYSTEM/VERSION.TXT 缺失仍保留为真实限制，不写SD。无 Push、main合并、Tag/Release或分支删除。
+
+## 09:51 修复真实 GUI/NPU 中断整合缺口，固件回归在途
+
+- r7实际UART/XSD1完整传输127696B DDR应用，应用CRC、FreeRTOS、LCD、GT911 ID和SD字体CRC均PASS；GUI旧ISR只认识IRQ0/2，将遗留NPU IRQ1当作未知源，irq_faults=1并屏蔽MEIE，因此整轮明确FAIL，未运行CoreMark。原始日志已保存。
+- 只在v0.6新增`software/npu_service.c/.h`，由`tools/build_soc_gui.py`叠加至历史GUI副本，不改历史v0.5和当前已通过P&R的RTL/IP。源端读取/保存完成状态、清NPU完成源、清聚合IRQ并EOI；加入周期性64B INT8 DDR DMA Golden任务，要求真实OS ISR通知完成，避免仅清遗留IRQ后宣称完整NPU并发成功。
+- r3 GUI已构建，bundle SHA256`aadeffbe21f6a0e43ce5795eb888e9b463acd1375f2ea2a65a3aca6eb4dcdd2d`。唯一ModelSim session11016，`A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-npuirq-r3`：验证相同冻结RTL、真实SRAM UART/XSD1边缘包和DDR应用CRC/启动。主体DDR预装，不把此回归冒充OS IRQ实测；OS NPU IRQ/Golden在下一次实板专门检查。
+- `SYSTEM_VERSION_OPEN=00000004`是FatFs `FR_NO_FILE`，不是SD资源版本4。SD字体/FAT读已通过，但`SYSTEM/VERSION.TXT`资源包缺失造成STORAGE_ERROR=0x600；保留原错误，不写SD、不声称所有资源/模型已加载。LCD可用固有布局与字体，模型UI不作为NPU推理证据。
+- 当前无活动板测，r7锁已释放；ModelSim通过后用同一合格bitstream继续r8，运行Boot/DDR/NPU/测频、修复后的GUI服务、CoreMark，再真实摄像头和物理HDMI。无新PDS/CDC/性能实验，无Push。
+
+## 09:40 新候选首次实板 Boot/DDR/NPU/测频通过，推进 GUI/CoreMark
+
+- `board-bringup-r6`退出0；同一合格bitstream完成易失JTAG及下载后独立DONE=1。真实UART地址0加载16193B镜像，缓存与非缓存0x90020000各128KiB两模式DDR stress PASS。
+- NPU真实硬件：64项signed INT8乘法/移位/饱和/LUT Golden、16×16×64 raw GEMM Golden（DDR读2048B/写1024B，NPU计数0x3f1周期）、native channels1/8/16及共享DMA/IRQ pending PASS。pending证据不等于完整OS中断服务或完整网络推理。
+- CPU64位mcycle对Windows QPC实测上下界124.995364～125.026060MHz，中点125.010712MHz；计数跨度5001269713，超过32位回卷。不是175MHz，不用历史CoreMark替代本轮结果。
+- 原始证据已取回`designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r6/`。r4退出等待超时、r5缺失package_firmware依赖的失败证据保留；修复板测脚本，不修改RTL/PLL/FDC/bitstream。
+- 当前唯一板测`board-bringup-r7-gui`，exec session30797：同锁重验Boot/DDR/NPU/测频后实际UART/XSD1加载已回归GUI125 r2，再跑LCD/GT911服务及CoreMark双模式。摄像头/物理HDMI、触摸事件、并发/复位和用户现场验收仍PENDING。未Push。
+
+## 09:35 用户已恢复供电/JTAG，接续实板而非重做 PDS
+
+- 用户确认板卡已通电、JTAG已接好。远端if14为Up/1Gbps，r4扫描实际识别PG2L200H；此前零器件硬件阻塞已解除，主目标恢复ACTIVE。
+- r4配置日志09:27:59记录`cfg_program succeed, 8.1`，但主机配置shell退出等待120秒超时，尚未进入UART功能测试。不能把命令成功或下载前DONE=1冒充本次下载资格/CPU/DDR/NPU PASS。
+- 保留r4原始日志，修复runner将配置输出直接保存文件并隔离stdin，增加下载后的独立DONE扫描；准备同bitstream/loader受控重测r5。无新综合/P&R/CDC实验，无Push/Flash/SD写入。
+- r4共享锁已释放、自建配置服务已退出；当前尚无新SoC实板PASS。后续顺序仍为Boot/DDR/NPU Golden/测频→GUI/CoreMark→真实USB YuNet/B044/HDMI及LCD/GT911并发→用户现场验收。
+
+## 00:48 硬件阻塞复核结束，停止自动重试
+
+- 本轮只读确认远端板卡网卡仍`Disconnected / 0 bps`、无其他JTAG下载器活动；随后共享锁内运行`board-bringup-r3`。全新配置服务仍报`JtagServer-0306: No devices were detected`，没有开始下载。共享锁已释放，自建服务已退出，不写Flash/SD。
+- 相同硬件阻塞已跨连续三轮目标执行复现，全部可独立推进的构建、时序资格、bitstream和远端部署准备已完成；后续CPU/DDR/NPU/CoreMark/视频/触摸实测均需要真实板卡可访问。线程目标标记BLOCKED，而非COMPLETE或整机PASS，等待用户现场恢复供电/JTAG/以太网后继续。未发起额外CDC诊断、综合或性能实验，未Push。
+- 新原始证据：`designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r3/`。不再自动重复零器件扫描；恢复后输出目录使用`board-bringup-r4`，保持原bitstream和loader不变。
+
+## 00:46 远端部署预检完成，板卡物理连接仍待恢复
+
+- 上一轮属于实际进展：完成约束覆盖资格、生成匹配bitstream并执行了两次真实JTAG扫描。本轮未重复PDS或JTAG；只读远端检查发现板卡专用以太网if14为`Disconnected / 0 bps`，进一步确认当前存在物理连接/供电阻塞，不能归因于Git或PDS。
+- 远端GUI125/CoreMark固件、YuNet模型、B044 native发送器、摄像头脚本、网卡守卫和正式测试bitstream均存在，SHA256与本地冻结/仿真记录一致。主机`169.254.188.46/16`及板卡永久邻居`169.254.82.2 -> 02-00-00-00-56-40`保留正确，未修改网卡设置。
+- 证据`evidence/soc125_hdmi180_20261023/REMOTE_RUNTIME_PREFLIGHT.json`（位于v0.6设计目录）。仅为远端部署检查，不是摄像头采集、FPGA运行或HDMI验收。远端另有队友NPU综合任务，未干预。
+- 现场供电/JTAG/Ethernet确认问题仍未回复；不连续重试同一零器件扫描，不启动新性能实验。硬件恢复后直接接续下方`board-bringup-r3`。整机目标保持未完成，禁止Push。
 
 ## 00:42 匹配 bitstream 完成，实板被 JTAG 零器件阻塞
 
@@ -9,6 +70,7 @@
 - 远端独立目录`C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1`已具备匹配bitstream、selected_build、loader及测试入口。共享锁/UART独占均实际取得，两次新配置服务扫描均报`JtagServer-0306: No devices were detected`，仅识别USB Cable II。该下载器标识与历史成功记录一致，不能用COM7存在推断FPGA已供电。两次均没有开始下载；共享锁已释放，测试自建服务已关闭，不写Flash/SD。
 - 需要用户现场检查FPGA主电源/JTAG连接；已发异步问题，尚未得到本轮回复。不是PDS/网络/权限阻塞。全部新SoC实板项目继续PENDING，不得宣称Boot/CoreMark/测频/NPU/视频PASS。
 - 精简证据：`designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/`，包括原始失败扫描与RESULT；大型物理数据库和完整rtr保留在原候选目录，未删除。禁止Push。
+- 本轮证据及复现工具已本地提交`7e4540c`，当前相对上次审计的远端跟踪分支ahead16；没有Push。尚未提交的RTL/实验保持原状，本次没有混入其他候选代码。
 
 ### 硬件恢复后的精确下一步
 
@@ -16,7 +78,7 @@
 
 ```powershell
 Set-Location C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1
-& C:/Users/xj_desktop/AppData/Local/Programs/Python/Python312/python.exe -u run_soc_bringup.py loader.bin --selected-build selected_build.json --bitstream d750_b044_lcd_touch_integration.sbit --pds-bin D:/pango/PDS_2025.2-ads/bin --tools C:/Users/xj_desktop/d750_v06_runtime_20261022/designs/v0.5.0-d750-lcd-touch-freertos-o3/tools --output board-bringup-r3 --timeout 120
+& C:/Users/xj_desktop/AppData/Local/Programs/Python/Python312/python.exe -u run_soc_bringup.py loader.bin --selected-build selected_build.json --bitstream d750_b044_lcd_touch_integration.sbit --pds-bin D:/pango/PDS_2025.2-ads/bin --tools C:/Users/xj_desktop/d750_v06_runtime_20261022/designs/v0.5.0-d750-lcd-touch-freertos-o3/tools --output board-bringup-r4 --timeout 120
 ```
 
 该入口先锁定、校验、扫描，再安全易失下载并测试Boot/物理DDR/NPU Golden/测频。通过后接续已有`gui125-runtime-r2`加载与CoreMark，再真实USB YuNet→Ethernet→DDR→HDMI与触摸并发。不得重跑P&R或扩展本次CDC审计。

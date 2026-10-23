@@ -1,0 +1,795 @@
+# vsim -batch -quiet -modelsimini A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/modelsim.ini work.tb_cpu_npu_soc150 -do "onerror {quit -code 2}; run -all; quit -code 0" 
+# Start time: 10:05:53 on Oct 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(12).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_src1_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(13).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(14).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(15).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_src1_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(16).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1860): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/post/bbl_post_engine128.sv(17).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1885): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/dma/bbl_store_engine64.sv(19).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1885): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/dma/bbl_store_engine64.sv(20).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1822): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/pool/bbl_pool_engine128.sv(12).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1822): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/pool/bbl_pool_engine128.sv(12).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1822): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/pool/bbl_pool_engine128.sv(13).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1822): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/pool/bbl_pool_engine128.sv(13).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1789): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_upsample_engine128.sv(17).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1789): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_upsample_engine128.sv(18).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1789): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_upsample_engine128.sv(19).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1789): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_upsample_engine128.sv(20).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_src0_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(18).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_src1_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(19).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(20).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_src0_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(21).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_src1_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(22).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1750): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_route_engine128.sv(23).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_src0_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(18).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_src1_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(19).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(20).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_src0_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(21).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_src1_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(22).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1714): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_tensor_alu_engine128.sv(23).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(20).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_bias_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(21).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(22).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(23).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_bias_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(24).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1661): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/tensor/bbl_requant_engine128.sv(25).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_src0_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(25).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_src1_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(26).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(27).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_src0_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(28).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_src1_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(29).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(30).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1566): (vopt-2241) Connection width does not match width of port 'cmd_k_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/compute/bbl_gemm_engine.sv(33).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1505): (vopt-2241) Connection width does not match width of port 'cmd_src_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/conv/bbl_im2col_engine128.sv(92).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1505): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/conv/bbl_im2col_engine128.sv(93).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1505): (vopt-2241) Connection width does not match width of port 'cmd_src_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/conv/bbl_im2col_engine128.sv(94).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1505): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/conv/bbl_im2col_engine128.sv(95).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1505): (vopt-2241) Connection width does not match width of port 'cmd_k_rows_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/conv/bbl_im2col_engine128.sv(115).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1457): (vopt-2241) Connection width does not match width of port 'cmd_dst_bank_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/dma/bbl_load_engine64.sv(12).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/top/bbl_npu_r3_core.sv(1457): (vopt-2241) Connection width does not match width of port 'cmd_dst_base_i'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/pf26/rtl/dma/bbl_load_engine64.sv(13).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(139).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_wclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(140).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tuser'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(141).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tvalid'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(142).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tlast'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(144).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_buf'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(147).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(180).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_wclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(181).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tuser'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(182).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tvalid'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(183).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tlast'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(185).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_buf'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(188).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(193).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0sync_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(194).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_rclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(195).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_tready'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(196).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_buf'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(204).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(208).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1sync_en'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(209).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_rclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(210).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_tready'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(211).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_buf'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(219).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'R3_read_start'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(238).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R3_rclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(240).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R3_tready'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(241).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'R4_read_start'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(250).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R4_rclk'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(252).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R4_tready'. The port definition is at: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(253).
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(204): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(204): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(227): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_strobe_fifo'.  Expected 12, found 11.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(227): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(204): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(204): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(227): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_strobe_fifo'.  Expected 12, found 11.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/WFIFOdma_v1.v(227): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2685) [TFMPC] - Too few port connections for 'r0DMAbuf_fifo'.  Expected 12, found 10.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2685) [TFMPC] - Too few port connections for 'r0DMAbuf_fifo'.  Expected 12, found 10.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(1070): (vopt-2685) [TFMPC] - Too few port connections for 'u_rfifo_dma_r2'.  Expected 22, found 21.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v(1070): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_done'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2685) [TFMPC] - Too few port connections for 'u_ddr'.  Expected 164, found 154.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_frame_sequence_valid'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_frame_sequence'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_W0_abort_done_toggle'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'I_W0_abort_toggle'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_bufn'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_state'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_input'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_full'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_flush'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/input/project/snapshot/npu/tests/shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_done'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2685) [TFMPC] - Too few port connections for 'cpu'.  Expected 72, found 60.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_csda_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cscl_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cint_oe_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cint_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cres_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_d_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_rd_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_wr_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_dc_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cs_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_res_o'.
+# ** Warning: A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(154): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_blk_o'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=116.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# 
+# onerror {quit -code 2}
+# run -all
+# GUI_DIRECT_MODEL_PRELOAD bytes=130408; UART/CRC transport is NOT covered
+# CPU_PIPE cyc=65650 pc=84300018 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65660 pc=84300020 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65670 pc=84300020 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65680 pc=84300020 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65690 pc=84300020 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65700 pc=84300028 raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000000
+# CPU_PIPE cyc=65710 pc=84300018 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=00000000 iosz=0 ioop=0 araddr=00000001
+# CPU_PIPE cyc=65720 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd78 iosz=2 ioop=1 araddr=8431fd80
+# CPU_PIPE cyc=65730 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd7c iosz=2 ioop=1 araddr=8431fd94
+# CPU_PIPE cyc=65740 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd70 iosz=2 ioop=1 araddr=8431fda8
+# CPU_PIPE cyc=65750 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fdbc
+# CPU_PIPE cyc=65760 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd78 iosz=2 ioop=1 araddr=8431fdd0
+# CPU_PIPE cyc=65770 pc=84300020 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fd7c iosz=2 ioop=1 araddr=8431fde4
+# CPU_PIPE cyc=65780 pc=8430001c raw0=00000000 raw1=00000000 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fd70
+# CPU_PIPE cyc=65790 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fd70
+# CPU_PIPE cyc=65800 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fd70
+# CPU_PIPE cyc=65810 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fd70
+# CPU_PIPE cyc=65820 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd74 iosz=2 ioop=1 araddr=8431fd70
+# CPU_PIPE cyc=65830 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65840 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65850 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65860 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65870 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65880 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65890 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65900 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65910 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65920 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65930 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65940 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd88 iosz=2 ioop=1 araddr=8431fd84
+# CPU_PIPE cyc=65950 pc=84300020 raw0=0062f863 raw1=0002a023 trap=x code=04 pending=04 fsm=1 ioaddr=8431fd9c iosz=2 ioop=1 araddr=8431fd98
+# CPU_PIPE cyc=65960 pc=84300018 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fdf0 iosz=2 ioop=1 araddr=8431fdc0
+# CPU_PIPE cyc=65970 pc=84300018 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fe04 iosz=2 ioop=1 araddr=fffff4b0
+# CPU_PIPE cyc=65980 pc=84300018 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fe18 iosz=2 ioop=1 araddr=fffff4c4
+# CPU_PIPE cyc=65990 pc=84300018 raw0=00428293 raw1=ff5ff06f trap=x code=04 pending=04 fsm=1 ioaddr=8431fe2c iosz=2 ioop=1 araddr=fffff4d8
+# CPU_PROGRESS cycles=100000 ctrl_writes=0 ctrl_reads=0
+# NPU_TRACE cyc=141079 rd=1/1 addr=000 data=00000000 rsp=0/0 wr=0/1 waddr=000
+# NPU_TRACE cyc=141094 rd=0/1 addr=000 data=4e505532 rsp=1/1 wr=0/1 waddr=000
+# NPU_TRACE cyc=141388 rd=1/1 addr=004 data=4e505532 rsp=0/0 wr=0/1 waddr=000
+# NPU_TRACE cyc=141404 rd=0/1 addr=004 data=00000000 rsp=1/1 wr=0/1 waddr=000
+# NPU_TRACE cyc=141468 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=304
+# NPU_TRACE cyc=141484 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=304
+# NPU_TRACE cyc=141555 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141571 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141633 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141649 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141665 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141681 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141697 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141714 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141730 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141746 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141762 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141779 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141795 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141811 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141827 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141844 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141860 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141876 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141892 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141909 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141925 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141941 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141957 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=141974 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=141990 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142006 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142022 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142039 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142055 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142071 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142087 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142104 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142117 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142134 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142148 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142164 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142178 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142194 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142208 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142224 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142238 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142254 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142268 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142284 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142298 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142314 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142328 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142344 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142358 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142374 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142388 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142404 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142418 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142434 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142448 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142464 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142478 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142494 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142508 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142524 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142538 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142554 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142568 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142584 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142598 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142614 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142628 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142644 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142658 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142674 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142688 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142704 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142718 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142734 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142748 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142764 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142778 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142794 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142808 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142824 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142838 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142854 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142868 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142884 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142898 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142914 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142928 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142944 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142958 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=142974 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=142988 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143004 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143018 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143034 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143048 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143064 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143078 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143094 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143108 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143124 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143138 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143154 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143168 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143184 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143198 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143214 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143228 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143244 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143258 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143274 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143288 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143304 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143318 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143334 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143348 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143364 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143378 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143394 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143408 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143424 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143438 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143454 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143468 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143484 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143498 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143514 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143528 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143544 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143558 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143574 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143588 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143604 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143618 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143634 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143648 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143664 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143678 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143694 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143708 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143724 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143738 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143754 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143768 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143784 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143798 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143814 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143828 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143844 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143858 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143874 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143888 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143904 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143918 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143934 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143948 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143964 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=143978 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=143994 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144008 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144024 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144038 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144054 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144068 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144084 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144098 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144114 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144128 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144144 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144158 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144174 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144188 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144204 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144218 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144234 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144248 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144264 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144278 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144294 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144308 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144324 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144338 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144354 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144368 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144384 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144398 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144414 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144428 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144444 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144458 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144474 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144488 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144504 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144518 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144534 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144548 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144564 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144578 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144594 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144608 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144624 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144638 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144654 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144668 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144684 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144698 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144714 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144728 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144744 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144758 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144774 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144788 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144804 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144818 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144834 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144848 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144864 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144878 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144894 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144908 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144924 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144938 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144954 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144968 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=144984 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=144998 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145014 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145028 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145044 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145058 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145074 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145088 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145104 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145118 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145134 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145148 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145164 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145178 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145194 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145208 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145224 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145238 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145254 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145268 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145284 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145298 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145314 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145328 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145344 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145358 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145374 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145388 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145404 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145418 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145434 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145448 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145464 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145478 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145494 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145508 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145524 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145538 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145554 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145568 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145584 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145598 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145614 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145628 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145644 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145658 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145674 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145688 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145704 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145718 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145734 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145748 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145764 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145778 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145794 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145808 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145824 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145838 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145854 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145868 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145884 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145898 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145914 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145928 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145944 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145958 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=145974 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=145988 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146004 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146018 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146034 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146048 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146064 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146078 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146094 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146108 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146124 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146138 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146154 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146168 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146184 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146198 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146214 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146228 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146244 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146258 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146274 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146288 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146304 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146318 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146334 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146348 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146364 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146378 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146394 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146408 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146424 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146438 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146454 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146468 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146484 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146498 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146514 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146528 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146544 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146558 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146574 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146588 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146604 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146618 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146634 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146648 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146664 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146678 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146694 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146708 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146724 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146738 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146754 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146768 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146784 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146798 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146814 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146828 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146844 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146858 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146874 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146888 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146904 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146918 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146934 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146948 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146964 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=146978 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=146994 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147008 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147024 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147038 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147054 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147068 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147084 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147098 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147114 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147128 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147144 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147158 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147174 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147188 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147204 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147218 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147234 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147248 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147264 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147278 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147294 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147308 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147324 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147338 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147354 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147368 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147384 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147398 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147414 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147428 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147444 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147458 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147474 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147488 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147504 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147518 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147534 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147548 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147564 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147578 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147594 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147608 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147624 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147638 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147654 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147668 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147684 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147698 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147714 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147728 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147744 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147758 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147774 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147788 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147804 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147818 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147834 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147848 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147864 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147878 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147894 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147908 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147924 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147938 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147954 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147968 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=147984 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=147998 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148014 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148028 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148044 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148058 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148074 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148088 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148104 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148118 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148134 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148148 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148164 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148178 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148194 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148208 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148224 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148238 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148254 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148268 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148284 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148298 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148314 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148328 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148344 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148358 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148374 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148388 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148404 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148418 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148434 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148448 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148464 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148478 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148494 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148508 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148524 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148538 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148554 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148568 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148584 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148598 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148614 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148628 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148644 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148658 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148674 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148688 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148704 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148718 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148734 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148748 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148764 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148778 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148794 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148808 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148824 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148838 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148854 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148868 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148884 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148898 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148914 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148928 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148944 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148958 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=148974 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=148988 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149004 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149018 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149034 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149048 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149064 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149078 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149094 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149108 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149124 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149138 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149154 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149168 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149184 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149198 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149214 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149228 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149244 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149258 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149274 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149288 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=300
+# NPU_TRACE cyc=149304 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=300
+# NPU_TRACE cyc=149324 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149339 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=149352 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=149369 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=149383 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=149399 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=149412 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149429 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=149491 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=149506 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=149568 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=149584 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=149597 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149614 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=149627 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=149644 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=149658 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=149674 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=149687 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149704 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=149729 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=149744 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=149757 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=149774 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=149836 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149851 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=149913 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=149929 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=149942 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=149959 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=149972 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=149989 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150002 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150019 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150032 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150049 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150062 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150079 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150103 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150119 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150132 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150149 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150162 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150179 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150241 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150256 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150318 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150334 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150347 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150364 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150377 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150394 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150407 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150424 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150437 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150454 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150467 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150484 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150509 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150524 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150537 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150554 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150616 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150631 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150693 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150709 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150722 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150739 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150752 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150769 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150782 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150799 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150812 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150829 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150842 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150859 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=150883 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=150899 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=150912 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=150929 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=150942 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=150959 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=151023 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=151039 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=151101 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=151116 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=151129 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=151144 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=151157 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=151174 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=151187 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=310
+# NPU_TRACE cyc=151204 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=310
+# NPU_TRACE cyc=151217 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=314
+# NPU_TRACE cyc=151234 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=314
+# NPU_TRACE cyc=151258 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=1/1 waddr=318
+# NPU_TRACE cyc=151274 rd=0/1 addr=004 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=151284 rd=1/1 addr=220 data=00000000 rsp=0/0 wr=0/1 waddr=318
+# NPU_TRACE cyc=151299 rd=0/1 addr=220 data=0001ffff rsp=1/1 wr=0/1 waddr=318
+# CPU_PROGRESS cycles=200000 ctrl_writes=305 ctrl_reads=3
+# GUI_DIRECT_BOOT_PASS config_lut_coeff=1ffff application_bytes=130408 ddr_beats=7664 cpu_cycles=237735
+# ** Note: $finish    : A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/tb_cpu_npu_soc150.sv(129)
+#    Time: 1902124 ns  Iteration: 1  Instance: /tb_cpu_npu_soc150
+# End time: 10:06:03 on Oct 23,2026, Elapsed time: 0:00:10
+# Errors: 0, Warnings: 116

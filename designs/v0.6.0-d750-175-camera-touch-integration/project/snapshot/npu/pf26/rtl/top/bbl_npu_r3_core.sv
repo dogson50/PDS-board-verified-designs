@@ -345,12 +345,14 @@ module bbl_npu_r3_core #(
     end
 
     wire [3:0] d_opcode_w = dispatch_desc_r[127:124];
-    wire [BANK_W-1:0] d_src0_bank_w = dispatch_desc_r[115:113];
-    wire [BANK_W-1:0] d_src1_bank_w = dispatch_desc_r[112:110];
-    wire [BANK_W-1:0] d_dst_bank_w  = dispatch_desc_r[109:107];
-    wire [ADDR_W-1:0] d_src0_base_w = dispatch_desc_r[106:99];
-    wire [ADDR_W-1:0] d_src1_base_w = dispatch_desc_r[98:91];
-    wire [ADDR_W-1:0] d_dst_base_w  = dispatch_desc_r[90:83];
+    // Descriptor fields retain ISA widths until bounds validation. Narrowing
+    // them first aliases invalid banks/rows when the scratchpad is smaller.
+    wire [2:0] d_src0_bank_w = dispatch_desc_r[115:113];
+    wire [2:0] d_src1_bank_w = dispatch_desc_r[112:110];
+    wire [2:0] d_dst_bank_w  = dispatch_desc_r[109:107];
+    wire [7:0] d_src0_base_w = dispatch_desc_r[106:99];
+    wire [7:0] d_src1_base_w = dispatch_desc_r[98:91];
+    wire [7:0] d_dst_base_w  = dispatch_desc_r[90:83];
     wire [4:0] d_m_w = dispatch_desc_r[82:78];
     wire [4:0] d_n_w = dispatch_desc_r[77:73];
     wire [8:0] d_k_w = dispatch_desc_r[72:64];
@@ -578,7 +580,9 @@ module bbl_npu_r3_core #(
                     // or the requested 256-entry slice starts beyond total K.
                     (d_im_slice_rows_w == 0) ||
                     (d_im_src_pixel_stride16_w && (d_im_in_c_w > 16)) ||
-                    d_im_src_overflow_w || (d_im_dst_end_w > DEPTH) ||
+                    d_im_src_overflow_w ||
+                    ((DEPTH < 256) && (d_im_src_byte_end_lo_w > DEPTH*16)) ||
+                    (d_im_dst_end_w > DEPTH) ||
                     ((d_im_tile_w_w != 0) && ((d_im_tile_w_w > 16) ||
                      (d_im_tile_w_w > d_im_points_w) ||
                      ({1'b0,d_im_out_x_w} + d_im_tile_w_w > d_im_out_w_w)));
@@ -865,12 +869,14 @@ module bbl_npu_r3_core #(
 
     wire [3:0] v_opcode_w = validated_desc_r[127:124];
     wire [7:0] v_tag_w = validated_desc_r[123:116];
-    wire [BANK_W-1:0] v_src0_bank_w = validated_desc_r[115:113];
-    wire [BANK_W-1:0] v_src1_bank_w = validated_desc_r[112:110];
-    wire [BANK_W-1:0] v_dst_bank_w = validated_desc_r[109:107];
-    wire [ADDR_W-1:0] v_src0_base_w = validated_desc_r[106:99];
-    wire [ADDR_W-1:0] v_src1_base_w = validated_desc_r[98:91];
-    wire [ADDR_W-1:0] v_dst_base_w = validated_desc_r[90:83];
+    // Every local queue uses the fixed 3-bit bank / 8-bit row payload format.
+    // Keep those widths in concatenations; engine ports narrow only on read.
+    wire [2:0] v_src0_bank_w = validated_desc_r[115:113];
+    wire [2:0] v_src1_bank_w = validated_desc_r[112:110];
+    wire [2:0] v_dst_bank_w = validated_desc_r[109:107];
+    wire [7:0] v_src0_base_w = validated_desc_r[106:99];
+    wire [7:0] v_src1_base_w = validated_desc_r[98:91];
+    wire [7:0] v_dst_base_w = validated_desc_r[90:83];
     wire [4:0] v_m_w = validated_desc_r[82:78];
     wire [4:0] v_n_w = validated_desc_r[77:73];
     wire [8:0] v_k_w = validated_desc_r[72:64];
@@ -1912,7 +1918,10 @@ module bbl_npu_r3_core #(
         .spad_wstrb_o(host_wstrb_w),.spad_rvalid_i(host_rvalid_w),.spad_rdata_i(host_rdata_w));
 
     wire local_gemm_w = compute_busy_o;
-    wire local_gemm_spad_a_w = local_gemm_w && !gemm_rd0_a_owner_w[2];
+    // A completed non-shadow feed must release rd0 for the accumulator drain.
+    // An actual A request keeps priority so the paired A/B responses align.
+    wire local_gemm_spad_a_w = local_gemm_w && !gemm_rd0_a_owner_w[2] &&
+        (gemm_rd0_valid_w || !gemm_acc_rd_valid_w);
     wire local_gemm_acc_rd_w = local_gemm_w && !local_gemm_spad_a_w && gemm_acc_rd_valid_w;
     wire local_im2col_w = !local_gemm_spad_a_w && im2col_busy_o;
 

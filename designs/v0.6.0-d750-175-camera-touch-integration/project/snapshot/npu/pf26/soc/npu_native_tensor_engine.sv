@@ -6,7 +6,12 @@
 //        2 per-channel requant + programmable INT8 SiLU; 3 vector->GEMM A;
 //        4 four contiguous RGB888 rows -> Q1.7 TILE4/PIXEL16 (padded lanes zero).
 // Configuration is immutable for a job. No synthesis/PPA claim accompanies it.
-module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
+module npu_native_tensor_engine #(
+ parameter integer MAX_BYTES=16384,
+ // Area experiment: serialize the native tensor output to four bytes/cycle.
+ // The DMA/MMIO contract remains 64-bit; unused lanes are masked by keep.
+ parameter integer ISSUE_LANES=4
+)(
  input wire clk,rst_n,
  input wire cfg_wr_i,input wire[11:0]cfg_addr_i,input wire[31:0]cfg_data_i,
  input wire[11:0]cfg_rd_addr_i,output reg[31:0]cfg_rd_data_o,
@@ -54,18 +59,14 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
  reg[15:0]read_pos,issue_pos;reg[1:0]status;
  // M50-05: full32-bit address cursors advance only with original issue.
  reg[31:0]panel_row,panel_col,panel_byte,pixel_row,pixel_col;
- // M50-02: full-capacity source banks, synchronous reads in existing p0 stage.
+ // M50-02: full-capacity packed source memory, synchronous reads in existing p0 stage.
  // Exact prepare arithmetic is moved after that boundary, with issue context.
  // Attribute requests DRM inference; only the mapped report proves implementation.
  localparam integer SOURCE_WORDS=(MAX_BYTES+7)/8;
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank0[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank1[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank2[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank3[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank4[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank5[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank6[0:SOURCE_WORDS-1];
- (* syn_ramstyle = "block_ram" *) reg [7:0] source_bank7[0:SOURCE_WORDS-1];
+ // One 64-bit write per incoming DMA beat avoids eight independent byte-bank
+ // write ports and lets the mapper use the native RAM width.  Each active
+ // output lane reads one packed word and selects its byte after the RAM stage.
+ (* syn_ramstyle = "block_ram" *) reg [63:0] source_mem[0:SOURCE_WORDS-1];
  reg p0_valid,p1_valid,p2_valid;
  wire signed[23:0]p0_data[0:7];reg[15:0]p0_pos;
  reg[7:0]p0_source_active;
@@ -225,30 +226,24 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
  wire [32:0]issue_source_w[0:7];
  genvar sl;
  generate for(sl=0;sl<8;sl=sl+1)begin:G_SOURCE_READ
+  if(sl<ISSUE_LANES)begin:G_ACTIVE_LANE
   wire[31:0]pos_w={16'd0,issue_pos}+sl;
   assign issue_source_w[sl]=prepare_lookup(pos_w,mode,w,channels,panel_row,panel_col,panel_byte,pixel_row,pixel_col);
   reg[2:0]bank_r;
-  reg[7:0]q0_r,q1_r,q2_r,q3_r,q4_r,q5_r,q6_r,q7_r;
+  reg[63:0]source_word_r;
   reg[7:0]source_w;
   // No reset on memory output registers: p0_source_active masks reset state.
   // Source write phase and issue phase are disjoint, with no bypass exception.
   always @(posedge clk)if(rst_n && issue)begin
-   q0_r<=source_bank0[issue_source_w[sl][31:3]];
-   q1_r<=source_bank1[issue_source_w[sl][31:3]];
-   q2_r<=source_bank2[issue_source_w[sl][31:3]];
-   q3_r<=source_bank3[issue_source_w[sl][31:3]];
-   q4_r<=source_bank4[issue_source_w[sl][31:3]];
-   q5_r<=source_bank5[issue_source_w[sl][31:3]];
-   q6_r<=source_bank6[issue_source_w[sl][31:3]];
-   q7_r<=source_bank7[issue_source_w[sl][31:3]];
+   source_word_r<=source_mem[issue_source_w[sl][31:3]];
    bank_r<=issue_source_w[sl][2:0];
   end
-  always @*case(bank_r)
-   0:source_w=q0_r;1:source_w=q1_r;2:source_w=q2_r;3:source_w=q3_r;
-   4:source_w=q4_r;5:source_w=q5_r;6:source_w=q6_r;7:source_w=q7_r;
-   default:source_w=8'hxx;
-  endcase
+  always @*source_w=source_word_r>>(bank_r*8);
   assign p0_data[sl]=prepare_value(source_w,p0_source_active[sl],p0_prepare_mode,p0_prepare_offset,p0_prepare_shift,p0_prepare_mul[sl]);
+  end else begin:G_INACTIVE_LANE
+   assign issue_source_w[sl]=33'd0;
+   assign p0_data[sl]=24'sd0;
+  end
  end endgenerate
  assign cmd_ready_o=(state==IDLE);
  assign busy_o=(state!=IDLE);
@@ -309,14 +304,7 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
     end
     READ_CMD:if(rd_cmd_ready_i)state<=READ_DATA;
     READ_DATA:if(rd_valid_i)begin
-     if(rd_keep_i[0]&&(read_pos+16'd0<in_bytes)) source_bank0[read_pos>>3]<=rd_data_i[0+:8];
-     if(rd_keep_i[1]&&(read_pos+16'd1<in_bytes)) source_bank1[read_pos>>3]<=rd_data_i[8+:8];
-     if(rd_keep_i[2]&&(read_pos+16'd2<in_bytes)) source_bank2[read_pos>>3]<=rd_data_i[16+:8];
-     if(rd_keep_i[3]&&(read_pos+16'd3<in_bytes)) source_bank3[read_pos>>3]<=rd_data_i[24+:8];
-     if(rd_keep_i[4]&&(read_pos+16'd4<in_bytes)) source_bank4[read_pos>>3]<=rd_data_i[32+:8];
-     if(rd_keep_i[5]&&(read_pos+16'd5<in_bytes)) source_bank5[read_pos>>3]<=rd_data_i[40+:8];
-     if(rd_keep_i[6]&&(read_pos+16'd6<in_bytes)) source_bank6[read_pos>>3]<=rd_data_i[48+:8];
-     if(rd_keep_i[7]&&(read_pos+16'd7<in_bytes)) source_bank7[read_pos>>3]<=rd_data_i[56+:8];
+     source_mem[read_pos>>3]<=rd_data_i;
      read_pos<=read_pos+8;
      if(read_bad)status<=2;
      if(expected_last)state<=(read_bad||status!=0)?DONE:WRITE_CMD;
@@ -341,14 +329,14 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
      if(p0_ready)begin
       p0_valid<=issue;
       if(issue)begin
-       p0_pos<=issue_pos;p0_keep<=out_bytes-issue_pos>=8?8'hff:(8'hff>>(8-(out_bytes-issue_pos)));
-       p0_last<=issue_pos+8>=out_bytes;issue_pos<=issue_pos+8;
+       p0_pos<=issue_pos;p0_keep<=out_bytes-issue_pos>=ISSUE_LANES?(8'hff>>(8-ISSUE_LANES)):(8'hff>>(8-(out_bytes-issue_pos)));
+       p0_last<=issue_pos+ISSUE_LANES>=out_bytes;issue_pos<=issue_pos+ISSUE_LANES;
        if(mode==0)begin
         if(panel_byte==568)begin
          panel_byte<=0;
          if(panel_col+1==(({16'd0,w}-32'd2)>>2))begin panel_col<=0;panel_row<=panel_row+1;end
          else panel_col<=panel_col+1;
-        end else panel_byte<=panel_byte+8;
+        end else panel_byte<=panel_byte+ISSUE_LANES;
        end
        if(mode==1 && issue_pos[3])begin
         if(pixel_col+1==w)begin pixel_col<=0;pixel_row<=pixel_row+1;end
@@ -356,7 +344,7 @@ module npu_native_tensor_engine #(parameter integer MAX_BYTES=16384)(
        end
        p0_prepare_mode<=mode;p0_prepare_offset<=norm_offset;p0_prepare_shift<=norm_shift;
        for(lane=0;lane<8;lane=lane+1)begin
-        p0_source_active[lane]<=issue_pos+lane<out_bytes && issue_source_w[lane][32];
+        p0_source_active[lane]<=lane<ISSUE_LANES && issue_pos+lane<out_bytes && issue_source_w[lane][32];
         p0_prepare_mul[lane]<=job_mul[(issue_pos+lane)%16];
        end
       end

@@ -1,0 +1,7 @@
+SOC_BRINGUP_BEGIN CPU_PLL_TARGET_HZ=07735940 NPU=1
+DDR_CACHED_RW_PASS bytes=00020000 patterns=2
+DDR_STRESS_PASS bytes=00020000 patterns=2 uncached_address=90020000
+NPU_ARITHMETIC_GOLDEN_PASS int8_mul_shift_saturate_lut=64 irq_pending=1
+NPU_RAW_GEMM_GOLDEN_PASS m=16 n=16 k=64 read_bytes=2048 write_bytes=1024 npu_cycles=00000417
+NPU_GOLDEN_PASS native_channels=1,8,16 concurrent_dma=1
+CLK_PROBE_READY

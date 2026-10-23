@@ -1,0 +1,111 @@
+{
+  "updated_at": "2026-10-23T09:34:05.499891+08:00",
+  "status": "UART_BRINGUP_PASS_NOT_COMPLETE_SOC_ACCEPTANCE",
+  "volatile_only": true,
+  "flash_written": false,
+  "sd_modified": false,
+  "github_push_allowed": false,
+  "user_field_acceptance": "PENDING",
+  "coremark": "PENDING",
+  "camera_hdmi": "PENDING",
+  "lcd_touch": "PENDING",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "done_bit_1": true,
+  "tests": {
+    "sram_loader": {
+      "status": "PASS",
+      "bytes": 16193,
+      "address": 0
+    },
+    "ddr_stress": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_arithmetic": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_raw_gemm": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_native_dma_irq_pending": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "cpu_clock": {
+      "status": "PASS",
+      "min_hz": 124995364.24399838,
+      "max_hz": 125026060.49473827,
+      "mid_hz": 125010712.36936831,
+      "counter_span": 5001269713,
+      "samples": [
+        {
+          "sequence": 1,
+          "cycles": 13741744,
+          "before_ns": 255925966452900,
+          "after_ns": 255925967625700
+        },
+        {
+          "sequence": 2,
+          "cycles": 1264057773,
+          "before_ns": 255935968069000,
+          "after_ns": 255935969352100
+        },
+        {
+          "sequence": 3,
+          "cycles": 2514386645,
+          "before_ns": 255945969830200,
+          "after_ns": 255945971133200
+        },
+        {
+          "sequence": 4,
+          "cycles": 3764694444,
+          "before_ns": 255955971391100,
+          "after_ns": 255955972667900
+        },
+        {
+          "sequence": 5,
+          "cycles": 5015011457,
+          "before_ns": 255965973038100,
+          "after_ns": 255965974390400
+        }
+      ],
+      "bounds": [
+        {
+          "min_hz": 124995364.24399838,
+          "max_hz": 125026060.49473827,
+          "delta_cycles": 1250316029
+        },
+        {
+          "min_hz": 124994586.35884792,
+          "max_hz": 125026909.66344899,
+          "delta_cycles": 1250328872
+        },
+        {
+          "min_hz": 124995309.98088673,
+          "max_hz": 125027555.43934523,
+          "delta_cycles": 1250307799
+        },
+        {
+          "min_hz": 124994211.786059,
+          "max_hz": 125027072.79776503,
+          "delta_cycles": 1250317013
+        }
+      ],
+      "independent_timebase": "Windows QPC; UART/OS round-trip uncertainty included"
+    }
+  },
+  "bit_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+  "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+  "target_cpu_hz": 125000000,
+  "selected_build": "C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\soc125-hdmi180-qualified-r1\\selected_build.json",
+  "uart_port": "COM7",
+  "config_server_started_pid": 54852,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true
+}

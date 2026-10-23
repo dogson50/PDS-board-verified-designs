@@ -118,6 +118,8 @@ module soc_boot_sram #(
     reg [31:0] d_commit_addr_q;
     reg d_commit_read_q;
     reg [31:0] d_merge_old_q;
+    reg d_commit_write_q;
+    reg [31:0] d_merged_word_q /* synthesis syn_preserve=1 */;
     reg [31:0] merged_word;
 
     wire i_ar_hs = i_arvalid_i && i_arready_o;
@@ -166,6 +168,7 @@ module soc_boot_sram #(
             d_bresp_q <= 2'b00; d_commit_idx_q <= 0;
             d_commit_addr_q <= 0;
             d_commit_read_q <= 1'b0; d_merge_old_q <= 32'b0;
+            d_commit_write_q <= 1'b0; d_merged_word_q <= 32'b0;
         end else begin
             if (i_ar_hs) begin
                 i_rd_active_q <= 1'b1;
@@ -229,7 +232,7 @@ module soc_boot_sram #(
             // Commit at most one word per cycle.  A burst is first collected,
             // then written sequentially, so the FPGA RAM sees one write port
             // instead of eight nonblocking writes in one clock edge.
-            if (d_aw_pending_q && d_w_done_q && !d_write_active_q && !d_commit_read_q && !d_bvalid_q) begin
+            if (d_aw_pending_q && d_w_done_q && !d_write_active_q && !d_commit_read_q && !d_commit_write_q && !d_bvalid_q) begin
                 d_bresp_q <= d_write_error_q ? 2'b11 : 2'b00;
                 if (d_write_error_q)
                     d_bvalid_q <= 1'b1;
@@ -249,16 +252,24 @@ module soc_boot_sram #(
                 d_write_active_q <= 1'b1;
             end
 
-            // All writes, including UART download writes, arrive through the
-            // normal D AXI port.  Commit the merged word to both copies.
+            // Register the byte merge before driving the replicated RAMs.
+            // This breaks the measured DRM -> merge -> distant DRM path.
             if (d_write_active_q) begin
                 merged_word = d_merge_old_q;
                 if (d_wstrb_q[d_commit_idx_q][0]) merged_word[7:0]   = d_wdata_q[d_commit_idx_q][7:0];
                 if (d_wstrb_q[d_commit_idx_q][1]) merged_word[15:8]  = d_wdata_q[d_commit_idx_q][15:8];
                 if (d_wstrb_q[d_commit_idx_q][2]) merged_word[23:16] = d_wdata_q[d_commit_idx_q][23:16];
                 if (d_wstrb_q[d_commit_idx_q][3]) merged_word[31:24] = d_wdata_q[d_commit_idx_q][31:24];
-                mem_i[d_commit_addr_q] <= merged_word;
-                mem_d[d_commit_addr_q] <= merged_word;
+                d_merged_word_q <= merged_word;
+                d_commit_write_q <= 1'b1;
+                d_write_active_q <= 1'b0;
+            end
+
+            // BVALID follows the actual write to both instruction/data copies.
+            if (d_commit_write_q) begin
+                mem_i[d_commit_addr_q] <= d_merged_word_q;
+                mem_d[d_commit_addr_q] <= d_merged_word_q;
+                d_commit_write_q <= 1'b0;
                 if (d_commit_idx_q + 1'b1 >= d_w_count_q) begin
                     d_write_active_q <= 1'b0;
                     d_bvalid_q <= 1'b1;

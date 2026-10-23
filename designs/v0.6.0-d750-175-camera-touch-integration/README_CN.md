@@ -14,13 +14,17 @@
 
 2026-10-23 00:40：当前125 MHz候选完整P&R、多角STA及CDC/IO定点审计PASS，已从原成功布线生成匹配bitstream，SHA256为`b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9`。CPU Slow Setup/Fast Hold +532/+25ps，DDR +484/+21ps，NPU +1248/+31ps。映射LUT83091.5、LUTRAM2857、DRM360.5/415、FF87735、APM261；Boot/NPU ROM静态初始化审计PASS。
 
-**当前阻塞为实板JTAG器件扫描失败**：两次独立配置服务均识别USB Cable II，但未检测到FPGA器件。SSH/COM7/共享锁正常，未进行JTAG下载，不写Flash/SD。需要现场确认板卡主电源与JTAG连接。CPU实际频率、Boot/物理DDR/NPU/CoreMark/视频HDMI/触摸仍PENDING，不是整机PASS。精简证据见`evidence/soc125_hdmi180_20261023/`，准确接续命令见根目录`docs/ACTIVE_PROGRESS_CN.md`。
+**2026-10-23上午实板自动化阶段已推进，尚未整机验收**：用户恢复供电/JTAG后，相同bitstream完成实际下载、独立DONE检查、完整UART/XSD1加载及应用CRC、缓存/非缓存DDR stress、NPU INT8/raw GEMM/native DMA/真实FreeRTOS IRQ Golden。当前CPU测频中点125.010987 MHz，区间124.993254～125.028721 MHz。CoreMark Performance为5.390546746 CoreMark/MHz、673.877571 CoreMark/s，Validation为5.360303618 CoreMark/MHz，均11000次、超过16秒且CRC/tick/中断检查通过。配置为FreeRTOS交互系统，不能用这些数据宣称相对历史裸机的微架构提升。
+
+`board-bringup-r11-gui-npu-video`完整90秒主机摄像头/YuNet/CAM0提交903帧、约9.85FPS，同时49次NPU Golden通过，CPU心跳及IRQ正常。LCD初始化、GT911 ID和SD字体CRC通过；**物理HDMI显示、人脸移动/进出跟随和实际触摸仍PENDING**。持续演示保持器已部署，不因自动化通过而宣称整机PASS。主机YuNet和NPU计算分开记录；R0关闭，发送帧数不能证明FPGA接收或HDMI显示。证据见`evidence/soc125_hdmi180_20261023/`，[现场演示/恢复](docs/LIVE_DEMO_125_CN.md)和根目录`docs/ACTIVE_PROGRESS_CN.md`。
+
+GUI r4修复旧GUI未知NPU IRQ及LUT/系数初始化遗漏；固件SHA256为`2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5`。不改历史v0.5源树。SD仍缺少`SYSTEM/VERSION.TXT`资源包，不能把FatFs FR_NO_FILE误说为版本号，也不能宣称完整图标/模型已加载；不写SD。当前阶段不恢复NPU Scratchpad或追求175MHz，先完成现场功能验收。
 
 当前冻结候选 `A:\PDS-D750-soc125-hdmi180-20261022-b4d128` 包含526个输入SHA256、精确SCF端点清单和PDS日志；名称hdmi180指像素转发时钟相位，CPU仍125 MHz。PDS仅支持一份SCF，CDC30条与慢速IO4条合并为唯一`soc_combined_review.scf`，34条映射检查0错误/0严重警告/0警告。最终STA告警已按真实默认路径、RAM写时钟引脚、同域端点总数及IO协议预算完成审查，不删除告警或修改报告；详情见精简证据中的`TIMING_COVERAGE_REVIEW_CN.md`。Scratchpad保持4x128，固定bank6/7自动卷积不支持；扩容暂停。
 
-新候选四项NPU/DMA/视频子系统回归PASS。CPU/NPU/非缓存DDR真实UART回归也已PASS，34514304周期（含加载），覆盖缓存及非缓存128KiB DDR模型stress、NPU算术/raw GEMM/DMA/IRQ。GUI125 r2通过真实SRAM串口加载、XSD1首尾包、全应用CRC、DDR取指及FreeRTOS调度入口；主体应用预装在DDR模型中，不能作为完整UART传输或实板PASS。此前完整GUI串口传输因执行时限结束，失败证据保留。
+新候选四项NPU/DMA/视频子系统回归PASS。CPU/NPU/非缓存DDR真实UART回归也已PASS，34514304周期（含加载），覆盖缓存及非缓存128KiB DDR模型stress、NPU算术/raw GEMM/DMA/IRQ。GUI r2/r3采用真实SRAM串口、XSD1首尾包和主体DDR模型预装，检查全应用CRC与调度入口；GUI r4定点模型以测试跳板进入DDR，确认真实CPU/MMIO LUT/系数有效位及调度入口，237735 CPU周期。明确这些仿真不覆盖OS周期IRQ/物理外设；最新r11实板已实际完成完整传输/CRC及周期IRQ Golden。保留此前失败记录。
 
-旧125 MHz综合日志也有Boot/NPU ROM打开失败，旧板测只保留阶段证据。当前Boot memh是FreeRTOS GUI，不含XBU1软件加载器，不能沿用旧CoreMark/XBU1流程。`tools/build_soc_bringup.py`生成DDR/NPU/测频程序；`tools/prepare_sram_loader_image.py`将低8KiB显式清零并保留0x2000入口。经真实UART流程的RTL回归已PASS，物理DDR及板测仍PENDING。
+旧125 MHz综合日志也有Boot/NPU ROM打开失败，旧板测只保留阶段证据。当前Boot memh是FreeRTOS GUI，不含XBU1软件加载器，不能沿用旧CoreMark/XBU1流程。`tools/build_soc_bringup.py`生成DDR/NPU/测频程序；`tools/prepare_sram_loader_image.py`将低8KiB显式清零并保留0x2000入口。经真实UART流程的RTL回归和r11物理DDR基础板测已PASS；完整SoC用户验收仍PENDING。
 
 ## 启动主机端演示
 

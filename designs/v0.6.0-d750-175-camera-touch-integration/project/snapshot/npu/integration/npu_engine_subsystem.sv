@@ -1,7 +1,11 @@
 `timescale 1ns/1ps
 // PF26 logic extracted without sequential or arithmetic changes.
 // All ports synchronous to clk. DDR backend is external to this module.
-module npu_engine_subsystem(
+module npu_engine_subsystem #(
+ parameter integer NPU_BANKS = 4,
+ parameter integer NPU_DEPTH = 128,
+ parameter integer NPU_ISSUE_LANES = 8
+)(
  input wire clk,rst_n,input wire wr_en_i,input wire[11:0]wr_addr_i,input wire[31:0]wr_data_i,input wire[3:0]wr_strb_i,
  input wire rd_en_i,input wire[11:0]rd_addr_i,output reg[31:0]rd_data_o,
  output wire irq_o,output reg[31:0]report_o,output reg[31:0]sim_fault_o,
@@ -442,7 +446,10 @@ always@(posedge clk)begin
   end
  end
 end
-bbl_npu_r3_integrated_top #(.LAYER_QUANT_CONFIG(1),.K_PANEL_AGGREGATE(1),.HAS_EXTERNAL_WEIGHT_KILL(1)) u_npu(
+bbl_npu_r3_integrated_top #(
+ .BANKS(NPU_BANKS), .DEPTH(NPU_DEPTH),
+ .LAYER_QUANT_CONFIG(1),.K_PANEL_AGGREGATE(1),.HAS_EXTERNAL_WEIGHT_KILL(1)
+) u_npu(
  .external_weight_kill_i(weight_external_kill_w),
  .clk(clk),
  .rst_n(rst_n),
@@ -573,7 +580,7 @@ bbl_npu_r3_integrated_top #(.LAYER_QUANT_CONFIG(1),.K_PANEL_AGGREGATE(1),.HAS_EX
 );
 // The native engine and resident S121 engine never own DMA concurrently.
 // Completion ownership is retained through the adapter's AXI BRESP fence.
-npu_native_tensor_engine u_native(
+npu_native_tensor_engine #(.ISSUE_LANES(NPU_ISSUE_LANES)) u_native(
  .clk(clk),.rst_n(rst_n),
  .cfg_wr_i(wr_en_i&&native_config_free&&wr_addr_i!=12'h200),.cfg_addr_i(wr_addr_i),.cfg_data_i(wr_data_i),
  .cfg_rd_addr_i(rd_addr_i),.cfg_rd_data_o(native_cfg_read),

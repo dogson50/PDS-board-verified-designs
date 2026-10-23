@@ -1,0 +1,289 @@
+{
+  "updated_at": "2026-10-23T10:09:46.274130+08:00",
+  "status": "FAIL_OR_RESOURCE_BUSY",
+  "volatile_only": true,
+  "flash_written": false,
+  "sd_modified": false,
+  "github_push_allowed": false,
+  "user_field_acceptance": "PENDING",
+  "coremark": "PASS_DUAL_MODE_WITH_GUI_NOT_COMPLETE_SOC_ACCEPTANCE",
+  "camera_hdmi": "PENDING",
+  "lcd_touch": "PENDING",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "done_bit_1": true,
+  "tests": {
+    "sram_loader": {
+      "status": "PASS",
+      "bytes": 16193,
+      "address": 0
+    },
+    "ddr_stress": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_arithmetic": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_raw_gemm": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_native_dma_irq_pending": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "cpu_clock": {
+      "status": "PASS",
+      "min_hz": 124994727.47431034,
+      "max_hz": 125027370.91090405,
+      "mid_hz": 125011049.1926072,
+      "counter_span": 5001359618,
+      "samples": [
+        {
+          "sequence": 1,
+          "cycles": 13763252,
+          "before_ns": 258065345592000,
+          "after_ns": 258065346970700
+        },
+        {
+          "sequence": 2,
+          "cycles": 1264111189,
+          "before_ns": 258075347485000,
+          "after_ns": 258075348848200
+        },
+        {
+          "sequence": 3,
+          "cycles": 2514438357,
+          "before_ns": 258085349220700,
+          "after_ns": 258085350639200
+        },
+        {
+          "sequence": 4,
+          "cycles": 3764806264,
+          "before_ns": 258095351285500,
+          "after_ns": 258095352585900
+        },
+        {
+          "sequence": 5,
+          "cycles": 5015122870,
+          "before_ns": 258105352929000,
+          "after_ns": 258105354254500
+        }
+      ],
+      "bounds": [
+        {
+          "min_hz": 124994093.12339716,
+          "max_hz": 125028363.49126564,
+          "delta_cycles": 1250347937
+        },
+        {
+          "min_hz": 124993291.41602156,
+          "max_hz": 125028059.50478345,
+          "delta_cycles": 1250327168
+        },
+        {
+          "min_hz": 124994727.47431034,
+          "max_hz": 125028710.0944666,
+          "delta_cycles": 1250367907
+        },
+        {
+          "min_hz": 124994549.71818867,
+          "max_hz": 125027370.91090405,
+          "delta_cycles": 1250316606
+        }
+      ],
+      "independent_timebase": "Windows QPC; UART/OS round-trip uncertainty included"
+    },
+    "gui_services": {
+      "status": "PASS",
+      "ticks": [
+        232,
+        1275,
+        2275,
+        3275,
+        4275,
+        5275,
+        6275,
+        7275,
+        8275,
+        9275,
+        10275,
+        11275,
+        12275,
+        13275,
+        14275,
+        15275,
+        16275,
+        17275,
+        18275,
+        19275
+      ],
+      "irq_faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_touch_coordinate_events": 0,
+      "scope": "DDR application CRC, RTOS, LCD/GT911 initialization and MMIO; visual/touch acceptance pending"
+    },
+    "npu_rtos_irq_golden": {
+      "status": "PASS",
+      "jobs": [
+        [
+          "00000001",
+          "00000002"
+        ],
+        [
+          "00000002",
+          "00000003"
+        ],
+        [
+          "00000003",
+          "00000004"
+        ],
+        [
+          "00000004",
+          "00000005"
+        ],
+        [
+          "00000005",
+          "00000006"
+        ],
+        [
+          "00000006",
+          "00000007"
+        ],
+        [
+          "00000007",
+          "00000008"
+        ],
+        [
+          "00000008",
+          "00000009"
+        ],
+        [
+          "00000009",
+          "0000000a"
+        ],
+        [
+          "0000000a",
+          "0000000b"
+        ]
+      ],
+      "scope": "Actual periodic native INT8 DDR DMA Golden and IRQ service in FreeRTOS"
+    },
+    "gui_after_coremark": {
+      "status": "PASS",
+      "ticks": [
+        56275,
+        57275,
+        58275,
+        59275,
+        60275,
+        61275,
+        62275,
+        63275
+      ],
+      "irq_faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_touch_coordinate_events": 0
+    }
+  },
+  "bit_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+  "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+  "target_cpu_hz": 125000000,
+  "selected_build": "C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\soc125-hdmi180-qualified-r1\\selected_build.json",
+  "gui_firmware_sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
+  "gui_regression_sha256": "8ea070f6e5ee1cdffe149727a7151c2973cdf904da12c7d2e1074a566dd24d73",
+  "uart_port": "COM7",
+  "config_server_started_pid": 60836,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true,
+  "gui_download": {
+    "staged": true,
+    "loader_bytes": 1620,
+    "application_bytes": 130408,
+    "application_address": 2217738240,
+    "application_started": true
+  },
+  "gui_missing_markers": [],
+  "coremark_rounds": [
+    {
+      "round": 1,
+      "results": [
+        {
+          "mode": "performance",
+          "iterations": 11000,
+          "cycles": 2040945653,
+          "ms": 16327,
+          "rate_milli": 673707,
+          "per_mhz_milli": 5389,
+          "valid": 1,
+          "time_retries": 0,
+          "timed_windows": 4,
+          "irq_enabled_ok": 1,
+          "timed_ticks": 17978,
+          "seedcrc": 59893,
+          "list": 59156,
+          "matrix": 8151,
+          "state": 36410,
+          "final": 13311,
+          "coremark_per_mhz_from_cycles": 5.389658457505238,
+          "coremark_per_s_using_measured_clock": 673.7668585625387
+        },
+        {
+          "mode": "validation",
+          "iterations": 11000,
+          "cycles": 2052069478,
+          "ms": 16416,
+          "rate_milli": 670055,
+          "per_mhz_milli": 5360,
+          "valid": 1,
+          "time_retries": 0,
+          "timed_windows": 4,
+          "irq_enabled_ok": 1,
+          "timed_ticks": 18076,
+          "seedcrc": 6386,
+          "list": 58305,
+          "matrix": 1863,
+          "state": 36228,
+          "final": 13505,
+          "coremark_per_mhz_from_cycles": 5.36044228420613,
+          "coremark_per_s_using_measured_clock": 670.1145140850241
+        }
+      ]
+    }
+  ],
+  "camera_pid": 22964,
+  "error": "RuntimeError: Camera/sender process failed; inspect camera.log"
+}

@@ -1,10 +1,11 @@
 ﻿{
-    "updated_at": "2026-10-23T00:42:00+08:00",
+    "updated_at": "2026-10-23T10:25:00+08:00",
     "worktree":  "A:\\PDS-D750-175-camera-touch",
     "branch":  "feat/d750-175-camera-touch-integration",
-    "local_head": "98815cc2de50f6475c7c29db2d4666025c75ff78",
+    "base_head_at_session_start": "7e4540c",
+    "local_head_source": "git rev-parse HEAD; progress file cannot embed its own commit hash",
     "remote_head_at_last_audit":  "200b9a2ecf87aa7f82de780a7e2dba6771510ef1",
-    "local_ahead_commits": 15,
+    "local_ahead_commits": 17,
     "github_push_allowed":  false,
     "user_field_acceptance_required":  true,
     "target":  {
@@ -33,7 +34,7 @@
                                    },
                    "pds":  {
                                "status": "PASS_STA_AND_COVERAGE",
-                               "stage": "CPU125_BITSTREAM_DONE_BOARD_JTAG_BLOCKED",
+                               "stage": "CPU125_AUTOMATED_BOARD_PASS_LIVE_DEMO_AWAITING_PHYSICAL_HDMI_ACCEPTANCE",
                                "evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/pnr_stdout.log",
                                "exec_session": null
                            },
@@ -55,20 +56,20 @@
                                      "evidence":  "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/selected_build.json"
                                  },
                    "fpga_cpu_ddr_coremark":  {
-                                                 "status":  "PENDING",
-                                                 "evidence":  null
+                                                 "status": "PASS_125MHZ_DDR_COREMARK_DUAL_MODE_GUI_NPU",
+                                                 "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r10-gui-npu-video/RESULT.json"
                                              },
                    "fpga_npu_compute":  {
-                                            "status":  "PENDING",
-                                            "evidence":  null
+                                            "status": "PASS_ARITHMETIC_RAW_GEMM_NATIVE_DMA_RTOS_IRQ_GOLDEN",
+                                            "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r11-gui-npu-video/RESULT.json"
                                         },
                    "usb_camera_to_hdmi":  {
-                                              "status":  "PENDING",
-                                              "evidence":  null
+                                              "status": "PASS_HOST_CAMERA_AND_CONCURRENT_CPU_NPU_PENDING_PHYSICAL_HDMI",
+                                              "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r11-gui-npu-video/RESULT.json"
                                           },
                    "lcd_gt911":  {
-                                     "status":  "PENDING",
-                                     "evidence":  null
+                                     "status": "PASS_INIT_AND_PHYSICAL_TOUCH_COORDINATES_PENDING_VISUAL_UI_RESPONSE",
+                                     "evidence": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1/live-demo-r2/live.uart"
                                  },
                    "user_field_acceptance":  {
                                                  "status":  "PENDING",
@@ -124,9 +125,9 @@
                              "尚未取得与当前 ENABLE_NPU=1 候选完全匹配的 bitstream",
                              "真实远端 Windows USB 摄像头和用户现场 HDMI 画框验收尚未完成"
                          ],
-    "current_blockers": ["CPU125旧候选HDMI与两个FIFO payload Hold失败，新相位候选正在完整P&R，CDC/IO覆盖待最终审查", "B通道SCF旧报告无有效起点，映射RAM和反相FF真实存在，须查明实际路径", "GUI双级UART/XSD1/DDR启动回归在途，新125MHz GUI包尚未板测", "当前SoC尚无合格bitstream和整机实板证据", "用户现场HDMI人脸画框验收尚未完成"],
-    "last_failure": "PDS只允许一份SCF，protocol IO替换了CDC约束；已停止本人新启的无效布局，合并唯一soc_combined_review.scf并重新map。34条约束0错误/0严重警告/0警告，最终STA仍PENDING。",
-    "active_run": {"candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128", "stage": "PLACE_ROUTE", "exec_session": 43988, "script": "tools/resume_soc150_pnr.tcl", "log": "pnr_stdout.log", "max_threads": 16, "priority": "AboveNormal", "power_plan": "High performance"},
+    "current_blockers": ["GUI r2继承v0.5中断处理只识别UART/触摸；r7 NPU遗留完成IRQ触发irq_faults=1，需要真实NPU IRQ服务与Golden回归", "当前CoreMark双模式、实际视频HDMI、触摸并发/复位及用户现场验收尚未完成"],
+    "last_failure": "r7 GUI真实XSD1 DDR加载及CRC、FreeRTOS/LCD/GT911/SD字体启动成功，但IRQ1被旧GUI当未知源，irq_faults=1；未运行CoreMark，不宣称整机PASS。",
+    "active_run": {"candidate": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128", "stage": "GUI_NPU_IRQ_FIX", "exec_session": null, "script": "tools/build_soc_gui.py", "log": "gui125-runtime-r3/build.log", "pnr_complete": true},
     "cpu125_functional_fallback": {
         "directory": "A:/PDS-D750-soc125-accfix-20261022-b4d128",
         "cpu_hz": 125000000, "npu_hz": 50000000, "enable_npu": 1,
@@ -265,16 +266,17 @@
         "qualified_bitstream": null
     },
     "gui125_runtime": {
-        "status": "BUILD_PASS_NOT_BOARD_TESTED",
-        "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/gui125-runtime-r2",
-        "binary_sha256": "3939db1f250335e2984cef006a4ea19e88d9b492c08967eee05a21eaa2ca9a31",
+        "status": "PASS_BOARD_GUI_COREMARK_NPU_IRQ_GOLDEN_PENDING_FIELD_ACCEPTANCE",
+        "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/gui125-runtime-r4",
+        "binary_sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
         "entry_address": "0x84300000",
         "protocol": "XSFWDDR1 bundle:32B header +1620B SRAM loader +127696B DDR application; XSD1 transfer protocol already implemented",
-        "rtl_regression": "PASS_GUI_DDR_PRELOAD_CRC_AND_FREERTOS_ENTRY_NOT_FULL_UART",
-        "evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-preload-r2/RESULT.json",
-        "cycles_including_uart": 21695888,
-        "scope": "Real SRAM UART, XSD1 first/last packets, CPU full-image CRC, DDR fetch and scheduler entry; bulk image preloaded in model; no LCD/touch or board claim",
-        "last_failure": "Old r1 full UART GUI transfer exceeded2400s; exit124, partial DDR packet ACKs preserved in io-r2/sim-gui-uart-r4"
+        "rtl_regression": "PASS_DIRECT_CPU_MMIO_LUT_COEFF_INIT_SCHEDULER_NOT_UART_OR_OS_IRQ",
+        "evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/RESULT.json",
+        "cycles_including_uart": null,
+        "direct_init_cpu_cycles": 237735,
+        "scope": "r4 simulation directly enters modeled DDR using test SRAM shim; board r11 separately covers full UART/XSD1 CRC, real RTOS IRQ and NPU Golden",
+        "last_failure": "r8 NPU config validity cleared without all256 LUT entries; fixed in r4 firmware and proven in r9/r10/r11 board tests"
     },
     "current_candidate": {
         "directory": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128",
@@ -298,29 +300,56 @@
         "selected_build": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/selected_build.json"
     },
     "uncached_ddr_bringup": {
-        "status": "RTL_PASS_NOT_BOARD_TESTED",
+        "status": "PASS_RTL_AND_BOARD_R11",
         "cpu_cycles_including_uart": 34514304,
         "ddr_model_reads": 82953, "ddr_model_writes": 75106, "npu_grants": 19,
         "firmware_sha256": "9e547d3ae62253e9b42328758ba11e38bac134011b8deb24339a58b655c9e6dc",
         "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
         "uncached_address": "0x90020000", "stress_bytes_per_window": 131072,
         "evidence": "A:/PDS-D750-soc125-accfix-20261022-b4d128/io-r2/sim-uncached-uart-r1/RESULT.json",
-        "exec_session": 90666,
+        "exec_session": null,
         "reason": "Cached private-window test alone does not prove physical DDR access; retain it and add uncached test"
     },
     "board_bringup_20261023": {
-        "status": "BLOCKED_HARDWARE_JTAG_NO_DEVICE",
+        "status": "AUTOMATED_BOARD_COMPONENTS_PASS_LIVE_DEMO_AWAITING_USER_PHYSICAL_HDMI_ACCEPTANCE",
         "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1",
-        "attempts": ["board-bringup-r1", "board-bringup-r2"],
-        "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r2/RESULT.json",
-        "last_failure": "JtagServer-0306: USB Cable II detected but no FPGA devices found in two fresh-server scans",
+        "attempts": ["board-bringup-r1", "board-bringup-r2", "board-bringup-r3", "board-bringup-r4", "board-bringup-r5", "board-bringup-r6", "board-bringup-r7-gui", "board-bringup-r8-gui-npu-video", "board-bringup-r9-gui-npu-video", "board-bringup-r10-gui-npu-video", "board-bringup-r11-gui-npu-video"],
+        "evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/board-bringup-r11-gui-npu-video/RESULT.json",
+        "last_failure": "RESOLVED_R11: r10 camera JSON rename hit Windows reader lock after101frames; bounded retry added, r11 completed903frames and90s concurrent test",
+        "blocked_goal_turns": 0,
+        "goal_status": "ACTIVE",
         "ssh_com7_shared_lock": "PASS",
-        "board_programmed": false,
-        "shared_lock_released": true,
+        "board_programmed": true,
+        "boot_ddr_npu_clock_status": "PASS",
+        "cpu_measured_bounds_hz": [124993253.97309346, 125028720.77069929],
+        "active_exec_session": null,
+        "active_output_directory": null,
+        "active_demo_pid": 12736,
+        "active_demo_output_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1/live-demo-r2",
+        "demo_launch_method": "Detached hidden Win32_Process.Create; process observed across independent SSH sessions",
+        "demo_status": "READY_FOR_USER_VIEW_NOT_ACCEPTED",
+        "demo_snapshot_at": "2026-10-23T10:24:52+08:00",
+        "demo_snapshot": {"camera_frames":2319,"frames_with_face":1715,"face_presence_transitions":52,"npu_golden_jobs":118,"cpu_heartbeats":236,"physical_touch_coordinate_events":211},
+        "field_observation_requested": true,
+        "field_observation_reply": null,
+        "gui_r7_status": "FAIL_UNKNOWN_NPU_IRQ1_IN_OLD_GUI_ISR",
+        "gui_r3_firmware_sha256": "aadeffbe21f6a0e43ce5795eb888e9b463acd1375f2ea2a65a3aca6eb4dcdd2d",
+        "gui_r3_modelsim_exec_session": null,
+        "gui_r3_modelsim_status": "PASS_PRELOAD_UART_EDGE_CRC_SCHEDULER_NOT_OS_IRQ",
+        "gui_r8_status": "FAIL_NATIVE_LUT_NOT_INITIALIZED_IRQ_FAULTS_ZERO",
+        "gui_r4_firmware_sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
+        "gui_r4_modelsim_status": "PASS_DIRECT_DDR_CPU_MMIO_CONFIG_NOT_UART_OR_OS_IRQ",
+        "gui_r4_modelsim_evidence": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-config-r4/RESULT.json",
+        "gui_r3_modelsim_output": "A:/PDS-D750-soc125-hdmi180-20261022-b4d128/sim-gui-npuirq-r3",
+        "shared_lock_released": false,
         "owned_config_server_stopped": true,
         "user_hardware_check_requested": true,
-        "user_hardware_check_reply": null,
-        "next_output_directory": "board-bringup-r3"
+        "user_hardware_check_reply": "板卡已通电，JTAG已接好",
+        "nic_status_at_0927": "Up / 1Gbps; interface14",
+        "nic_status_at_0044": "Disconnected / 0 bps; interface14",
+        "deployment_preflight": "ARTIFACTS_MATCH_HARDWARE_LINK_DOWN",
+        "deployment_preflight_evidence": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023/REMOTE_RUNTIME_PREFLIGHT.json",
+        "next_output_directory": null
     },
-    "next_action": "用户确认FPGA供电/JTAG恢复后，直接执行docs/ACTIVE_PROGRESS_CN.md中的远端board-bringup-r3命令；同一已核验bitstream/loader，先共享锁易失JTAG、Boot/DDR/NPU Golden/测频，再GUI/CoreMark/真实摄像头HDMI与触摸并发。不再追加CDC诊断，不重综合/P&R、不优化性能、不Push。"
+    "next_action": "唯一持续演示为Xiaojun PID12736/live-demo-r2，持板卡锁和COM7。r11自动化实板阶段已PASS；等待用户查看真实FPGA物理HDMI人脸跟随/进出和LCD触摸界面响应，按反馈定点修复。不要重复启动JTAG/PDS/发送器；STOP文件可优雅退出。未获现场确认和明确发布批准，禁止Push/main合并/Tag/Release/删分支。"
 }

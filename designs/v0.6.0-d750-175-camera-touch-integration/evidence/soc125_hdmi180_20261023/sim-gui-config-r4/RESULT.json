@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-10-23T10:06:03.423166+08:00",
+  "candidate": "A:\\PDS-D750-soc125-hdmi180-20261022-b4d128",
+  "cpu_nominal_hz": 125000000,
+  "reused_library": null,
+  "input_manifest_sha256": "7e811781b7a5fca64a6330bd7b239abacb8a724da4e15ab71c3a016849b470a8",
+  "cpu_image_sha256": null,
+  "diagnostic_cpu_fill_word": null,
+  "uart_loader_bin_sha256": "1364fedf24130757d34cfecc8cf48363a5e3480200fad2a10adabb5e4d02c39b",
+  "uart_loader_boot": "NOT_TESTED_DIRECT_DDR_ENTRY",
+  "ddr_gui_bundle_sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
+  "ddr_gui_transport": "direct",
+  "ddr_gui_scope": "Direct DDR model entry; real CPU executes GUI/NPU initialization, MMIO LUT/coefficient readiness and scheduler entry. NO UART/CRC transport or OS NPU task/ISR coverage.",
+  "scope": "Subsystem RTL; AXI RAM model replaces physical DDR. No board or complete SoC claim.",
+  "tests": [
+    {
+      "name": "cpu_npu",
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "cpu_npu.log",
+      "markers": [
+        "# GUI_DIRECT_BOOT_PASS config_lut_coeff=1ffff application_bytes=130408 ddr_beats=7664 cpu_cycles=237735"
+      ],
+      "warning_counts": [
+        "Errors: 0, Warnings: 116"
+      ],
+      "failure": null
+    }
+  ],
+  "passed": true
+}
