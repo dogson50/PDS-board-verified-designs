@@ -65,6 +65,9 @@ def main() -> int:
         "packet_merge_has_fence": has(packet, r"assign m_fence=!active")
             and has(packet, r"finished\|~active_mask"),
         "packet_payload_has_explicit_external_pages": has(packet, r"All four external B pages already contain1024 payload words"),
+        "weight_packet_phase_overlay_already_in_formal_rtl": has(frontend, r"for\(genvar p=4;p<PAGES;p\+\+\).*?phase_payload")
+            and has(frontend, r"wire queue_write=packet_phase&&packet_we\[p-5\]")
+            and has(frontend, r"wire weight_write=write_weight&&weight_wa\[13:10\]==p"),
         "frontend_has_disjoint_context_bases": has(frontend, r"localparam A1_BASE=64")
             and has(frontend, r"context0\[0,32\), context1\[32,96\)"),
         "frontend_checks_native_read_write_alias": has(frontend, r"Native physical A read/write alias"),
@@ -117,6 +120,15 @@ def main() -> int:
             "lutram": 18740,
         },
         "compensation": mapping["instance_attribution"],
+        "independent_storage_lower_bounds": [
+            {"module": "runtime.paired_weight_pages", "naive_36k_lower_bound": 29, "status": "existing_formal_storage"},
+            {"module": "runtime.shared_weight_pages", "naive_36k_lower_bound": 36, "status": "already_phase_shared_with_packet_pages"},
+            {"module": "runtime.A_bank", "naive_36k_lower_bound": 32, "status": "hybrid_screen_rejected"},
+            {"module": "feature_storage_pool", "naive_36k_lower_bound": 27, "status": "largest_unmodified_reuse_target"},
+            {"module": "upper_sppf_storage_pool", "naive_36k_lower_bound": 32, "status": "already_phase_reused_but_physically_present"},
+            {"module": "mirror_storage_pool.payload", "naive_36k_lower_bound": 18, "status": "independent_canonical_payload"},
+            {"module": "retirement_storage_pool", "naive_36k_lower_bound": 6, "status": "small_timing_sensitive_pool"},
+        ],
     }
 
     large_buffers = sorted(
@@ -124,19 +136,25 @@ def main() -> int:
         key=lambda item: (-item["bytes"], item["producer_op"]),
     )[:20]
     candidates = {
-        "rank1_phase_exclusive_weight_packet_overlay": {
-            "expected_drm_direction": "up to 10 equivalent DRM, subject to real RAM packing",
-            "mechanism": "Reuse external B pages only after queue_phase disables packet traffic and pool_empty is observed; preserve 1R1W, 128-packet chunks, half-write masks and producer Fence/ACK.",
-            "verification": ["static phase/Fence guard audit", "module RTL scoreboard", "full74 DDR transaction identity", "quick SoC synthesis"],
-            "risk": "high: a missed outstanding packet or prefetch write corrupts graph state",
-            "reject_if": ["any packet/weight overlap", "changed AW/B/AR counts", "Golden mismatch", "no measured DRM margin"],
+        "existing_weight_packet_phase_overlay": {
+            "status": "ALREADY_PRESENT_IN_FORMAL_RTL",
+            "evidence": "p125_graph74_frontend.sv shared_weight_pages and p125_graph74_fabric.sv queue_phase/pool_empty/Fence",
+            "measured_new_drm": "none_claimed",
+            "reason_not_a_new_candidate": "The current C10 already multiplexes pages 5..8 between packet payload and weights under packet_phase. Repeating this change would double-count an existing optimization.",
         },
-        "rank2_streamed_feature_sppf_ping_pong": {
+        "rank1_streamed_feature_sppf_ping_pong": {
             "expected_drm_direction": "roughly 20-30 equivalent DRM if only two feature banks remain",
             "mechanism": "Move phase-exclusive feature/SPPF intermediates to DDR-backed bounded ping-pong windows; retire only after Fence/ACK and preserve three-reader bandwidth.",
             "verification": ["lifetime proof with context overlap", "DDR bandwidth model", "module backpressure simulation", "full74 Golden", "quick SoC synthesis"],
             "risk": "very high: changes window-reader backpressure and DDR arbitration",
             "reject_if": ["any context overlap not covered", "latency/DDR traffic changes without model", "Golden or reset mismatch"],
+        },
+        "rank2_mirror_retirement_lifetime_reuse": {
+            "expected_drm_direction": "up to roughly 18-24 equivalent DRM, subject to canonical payload and reader overlap",
+            "mechanism": "Reuse mirror/retirement storage only across proven producer/consumer phase boundaries, keeping canonical quant/activated representation and output ordering.",
+            "verification": ["consumer interval proof", "packet/Fence scoreboard", "module backpressure simulation", "full74 Golden", "quick SoC synthesis"],
+            "risk": "high: output ordering and post head visibility can be corrupted",
+            "reject_if": ["any live mirror overlap", "changed detection order", "DDR transaction or Golden mismatch"],
         },
     }
 
@@ -153,7 +171,7 @@ def main() -> int:
         "candidates": candidates,
         "decision": {
             "abankhybrid2": "REJECTED_FOR_PNR: measured 408.5/415 DRM, LUT +7800 and LUTRAM +5344; module saving was absorbed by post-pack remapping.",
-            "next_candidate": "rank1_phase_exclusive_weight_packet_overlay",
+            "next_candidate": "rank1_streamed_feature_sppf_ping_pong",
             "pnr_ready": False,
             "reason": "No structural candidate has yet produced measured whole-SoC DRM headroom; keep P&R stopped until quick synthesis shows material margin.",
         },
