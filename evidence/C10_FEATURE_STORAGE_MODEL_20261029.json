@@ -1,0 +1,95 @@
+{
+  "kind": "C10_FEATURE_STORAGE_CAPACITY_AND_SPILL_MODEL",
+  "status": "SCREEN_COMPLETE_NO_RTL_INTEGRATION",
+  "sources": {
+    "graph74": "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029/source/software/freertos_demo/app/graph74.h",
+    "graph74_sha256": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "fabric_rtl": "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/p125_graph74_fabric.sv",
+    "fabric_rtl_sha256": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e"
+  },
+  "contract": {
+    "physical_banks": 4,
+    "words_per_bank": 1920,
+    "bits_per_word": 128,
+    "bytes_total": 122880,
+    "drm36k_capacity_equivalent": 27.30666666666667,
+    "read_ports_per_bank": 1,
+    "write_ports_per_bank": 1,
+    "read_latency_cycles": 1,
+    "read_during_write": "forbidden_by_protocol_guard",
+    "phase_clients": {
+      "0": "prefix_shared",
+      "1": "graph74_job_conv_or_upsample",
+      "2": "raster_reader"
+    }
+  },
+  "checks": {
+    "feature_pool_declaration": true,
+    "feature_pool_four_banks": true,
+    "feature_pool_sync_read": true,
+    "feature_pool_phase_owner": true,
+    "feature_pool_collision_guard": true
+  },
+  "graph74_window_jobs": 64,
+  "max_job": {
+    "op": 15,
+    "kind": 1,
+    "h": 80,
+    "w": 80,
+    "src_h": 80,
+    "src_w": 80,
+    "cin": 128,
+    "cout": 64,
+    "kernel": 1,
+    "stride": 1,
+    "groups": 8,
+    "row_words": 640,
+    "slot_count": 3,
+    "required_words_per_bank": 1920,
+    "source_bytes": 819200,
+    "source_beats": 51200,
+    "direct_stream_read_amplification": 1,
+    "one_slot_spill_extra_bytes": 546134,
+    "one_slot_spill_extra_beats": 34134
+  },
+  "phase_window_lower_bounds_words_per_bank": {
+    "prefix_window1": 160,
+    "job_context1": 1920,
+    "raster_reader_external": 640
+  },
+  "lifetime_and_capacity": {
+    "max_live_job_words_per_bank": 1920,
+    "current_pool_words_per_bank": 1920,
+    "trim_possible_without_spill": false,
+    "physical_bank_removal_without_semantic_change": 0,
+    "reason": "op37/op42 require two four-row slots at row_words=960, i.e. 1920 words/bank; 4-bank 1R1W mapping is required for four lane positions"
+  },
+  "bandwidth_model": {
+    "conv_source_bytes_all_graph74": 18752000,
+    "one_slot_spill_extra_bytes_all_conv": 13115786,
+    "one_slot_spill_extra_axi128_beats_all_conv": 819737,
+    "direct_ddr_window_extra_bytes_all_conv": 75212800,
+    "existing_endpoint_nominal_axi": {
+      "ar": 42172,
+      "aw": 18404,
+      "b": 18404
+    },
+    "concurrent_video_note": "B044/HDMI share the same DDR owner; these extra bursts are additive and need a real arbiter trace before P&R"
+  },
+  "candidates": {
+    "low_risk_local_window": {
+      "status": "REJECTED_NO_WHOLE_SOC_DRM_GAIN",
+      "mechanism": "phase-specific depth trim while retaining 4-bank 1R1W",
+      "measured_capacity_gain": 0,
+      "reject_reason": "shared pool must fit the 1920-word/bank context1 peak"
+    },
+    "ddr_backed_ping_pong": {
+      "status": "REJECTED_BEFORE_RTL",
+      "mechanism": "spill one or more row slots to shared DDR with Fence/ACK",
+      "expected_pool_release_upper_bound_drm": 27.30666666666667,
+      "extra_ddr_bytes_model": 13115786,
+      "reject_reason": "one-slot spill cannot release 20 DRM; full removal would multiply window reads and requires a new bandwidth/arbiter contract"
+    }
+  },
+  "decision": "Do not modify feature/SPPF RTL or start P&R from this screen; preserve the existing full74 contract and investigate a larger independent storage object instead."
+}

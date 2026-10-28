@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ISOLATED_PROTOCOL_ONLY",
+  "date": "2026-10-29",
+  "tool": {
+    "name": "Verilator",
+    "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "command": "verilator --lint-only --timing -Wall -Wno-fatal c10_feature_window_probe.sv tb_c10_feature_window_probe.sv; verilator --binary --timing --top-module tb_c10_feature_window_probe c10_feature_window_probe.sv tb_c10_feature_window_probe.sv -Mdir evidence/c10_feature_window_probe_20261029/obj"
+  },
+  "sources": {
+    "rtl": "designs/v0.6.0-d750-175-camera-touch-integration/project/experimental/c10_feature_window_probe/c10_feature_window_probe.sv",
+    "rtl_sha256": "f1195a428dcee1f0227d018b7e7ea4300d69bc47be9369232f8ed4c7edbf92bf",
+    "testbench": "designs/v0.6.0-d750-175-camera-touch-integration/project/experimental/c10_feature_window_probe/tb_c10_feature_window_probe.sv",
+    "testbench_sha256": "84afe5471c963cf4f6fede4e39e11db12a970b17579306d738fd0556c325e234"
+  },
+  "checks": {
+    "four_bank_1r1w_write_read": "PASS",
+    "synchronous_read_latency": "PASS",
+    "response_backpressure": "PASS",
+    "fence_ack_after_drain": "PASS",
+    "same_address_read_write_guard": "PASS",
+    "invalid_phase_guard": "PASS",
+    "reset_state": "PASS"
+  },
+  "log": "evidence/c10_feature_window_probe_20261029/run.log",
+  "scope": "This is an isolated protocol probe. It is not connected to p125_graph74_fabric, does not prove full74 Golden, whole-SoC resources, P&R, STA, bitstream, or board behavior.",
+  "decision": "Do not integrate the DDR-backed feature-window proposal until a real arbiter/bandwidth trace and full74 regression exist. The current 4-bank x 1920-word pool remains the functional baseline."
+}

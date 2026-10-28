@@ -1,0 +1,41 @@
+{
+  "status": "BLOCKED_DYNAMIC_NPU_PAYLOAD_NOT_LOADED",
+  "date": "2026-10-29",
+  "firmware_build": "evidence/c10_firmware_build_20261029/C10_FIRMWARE_BUILD_RESULT.json",
+  "descriptor_contract": {
+    "low_address": "0x01140100",
+    "high_address": "0x021fac00",
+    "inclusive_span_bytes": 17541889,
+    "graph74_descriptor_count": 74
+  },
+  "existing_loader_limits": {
+    "transport_payload_buffer_bytes": 1024,
+    "accepted_command": "command=1 only when address is within 0x84300000..0x8433ffff application image",
+    "source": "evidence/c10_firmware_build_20261029/source/software/freertos_demo/startup/ddr_loader.c",
+    "npu_payload_write_supported": false,
+    "cache_clean_invalidate_supported": false
+  },
+  "available_golden_inputs_not_in_bundle": {
+    "rgb_mem_bytes": 3276800,
+    "feature_mem_bytes": 13926400,
+    "pairs_mem_bytes": 3225600,
+    "full_raw_int32_bytes": 60390400,
+    "full_quant_reference_bytes": 13888000,
+    "connected_reference_bytes": 24108800,
+    "connected_model_hex_bytes": 15938767,
+    "root": "A:/PDS-D750-c10-golden-inputs-20261028/sim/deps"
+  },
+  "checks": {
+    "application_private_ddr_disjoint_from_video": "PASS_STATIC",
+    "graph_descriptor_addresses_do_not_overlap_application_region": "PASS_STATIC",
+    "input_payload_loaded_by_current_bundle": "FAIL_MISSING_LOADER_PATH",
+    "weight_bias_tensor_payload_loaded_by_current_bundle": "FAIL_MISSING_LOADER_PATH",
+    "dynamic_cpu_to_npu_to_ddr_golden": "PENDING"
+  },
+  "required_next_work": [
+    "Define an authorized DDR payload transport or SD/host DMA source for the C10 address window.",
+    "Add cache clean/invalidate and memory barrier coverage around CPU-owned payload buffers.",
+    "Run same-source CPU firmware -> MMIO descriptor submit -> C10 RTL -> shared DDR -> dynamic Golden simulation before board use."
+  ],
+  "qualification_boundary": "The current ELF/app.bin/loader/bundle build is valid for application boot staging only. It is not a dynamic C10 graph74 inference PASS, bitstream PASS, or board PASS."
+}

@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-28",
+  "updated_at": "2026-10-29",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "C10_ARCHITECTURE_STORAGE_SCREEN",
+  "phase": "C10_FIRMWARE_AND_STORAGE_PROTOTYPE",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -27,7 +27,7 @@
     "endpoint_verilator": "PASS_DIRECTED_SIM_COPY",
     "full74_with_soc_dma": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
     "full74_evidence": "evidence/C10_FULL74_GOLDEN_20261028.json",
-    "firmware_compatibility": "FAIL_OLD_PF26_MMIO_NOT_COMPATIBLE",
+    "firmware_compatibility": "C10_CONTRACT_BUILD_PASS_PAYLOAD_PENDING",
     "cdc_io_review": "PENDING",
     "pnr_multicorner_sta": "PENDING_POST64_STOPPED_UNROUTED",
     "bitstream": "PENDING",
@@ -38,7 +38,7 @@
   "active_run": null,
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "Post64 P&R was intentionally stopped after route iteration 60 for low short-term yield: 20624 unrouted and 51503 overused; PDS logged Flow-0189/exit -1 after termination. This is not Route PASS or natural Route FAIL; no STA or bitstream.",
-  "next_action": "abank4_hybrid2 Full74 and quick SoC synthesis are complete and the candidate is rejected for P&R. Next, adapt the C10 graph74 firmware descriptor/DDR Golden contract and run directed simulation; do not start P&R until resource margin is material and timing paths are explainable.",
+  "next_action": "Complete a real DDR payload loader/cache-maintenance path and a same-source CPU->MMIO->C10->shared-DDR directed simulation. Keep feature/SPPF DDR restructuring rejected until bandwidth and full74 evidence exist; do not start P&R at 408.5/415 DRM.",
   "architecture_screen": {
     "feature640": {
       "status": "REJECTED",
@@ -111,7 +111,7 @@
     "board": "PENDING"
   },
   "firmware_contract_audit": {
-    "status": "STATIC_PASS_BUILD_PENDING",
+    "status": "BUILD_PASS_NOT_BOARD_TESTED",
     "previous_audit": "evidence/C10_FIRMWARE_CONTRACT_AUDIT_20261028.json",
     "evidence": "evidence/C10_FIRMWARE_CONTRACT_IMPLEMENTED_20261028.json",
     "service": "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c",
@@ -121,11 +121,17 @@
     "full_graph_submit": true,
     "post_golden_and_detection_checks": true,
     "riscv_source_syntax": "PASS_WSL_RISCV64_UNKNOWN_ELF_GCC",
-    "firmware_binary": "PENDING_TOOLCHAIN_BUILD",
+    "firmware_binary": "PASS_ELF_APP_BIN_LOADER_BUNDLE",
     "soc_firmware_simulation": "PENDING",
     "board": "PENDING",
-    "runtime_contract": "MMIO_DESCRIPTOR_CONTRACT_ONLY",
-    "software_ddr_payload_loader": "PENDING_NOT_PRESENT",
+    "runtime_contract": "MMIO_DESCRIPTOR_CONTRACT_BUILT",
+    "build_evidence": "evidence/c10_firmware_build_20261029/C10_FIRMWARE_BUILD_RESULT.json",
+    "payload_gap_evidence": "evidence/C10_FIRMWARE_DDR_PAYLOAD_GAP_20261029.json",
+    "elf_sha256": "704cdd7dccad9c61cce9f9aa88b200545e4b6a35a1bfb5c4b9d153d08295cdbc",
+    "app_bin_sha256": "b7eacf16a0098b0a9ab67dc73cf0b561289b5454b602ca0a598434037dba3a47",
+    "loader_bin_sha256": "528277ffc0afebbb559ffd6e84b195114e07928fec6a95d5474afbd4be738679",
+    "bundle_sha256": "da20a4cf02a4a373a2fd259197090ba32501b13447111e50c233a0fbc9a8b4a8",
+    "software_ddr_payload_loader": "BLOCKED_MISSING_C10_ADDRESS_WINDOW_TRANSPORT",
     "cache_dma_coherency": "PENDING_NOT_PRESENT"
   },
   "architecture_audit": {
@@ -143,7 +149,10 @@
       "baseline_lutram": 13396,
       "abankhybrid2_lutram": 18740
     },
-    "pnr_ready": false
+    "pnr_ready": false,
+    "feature_storage_model": "evidence/C10_FEATURE_STORAGE_MODEL_20261029.json",
+    "feature_window_probe": "evidence/C10_FEATURE_WINDOW_PROBE_20261029.json",
+    "feature_window_probe_status": "PASS_ISOLATED_PROTOCOL_ONLY"
   },
   "frozen_v1_history": {
   "updated_at": "2026-10-23",
@@ -232,7 +241,12 @@
     "report": "V1_CLEANUP_SUMMARY.json",
     "empty_directory_sweep": "NOT_EXECUTED_AUTOMATIC_APPROVAL_REJECTED"
   },
-  "current_blockers": [],
+  "current_blockers": [
+    "C10 动态 DDR payload 尚未有合法装载通路；现有 loader 只允许应用区写入",
+    "CPU->MMIO->C10->共享 DDR->Golden 同源联合仿真尚未完成",
+    "整机 DRM 410/415（abankhybrid2 为 408.5/415）没有可信 P&R 余量",
+    "当前没有新的完整 SoC bitstream；P&R/多角 STA/实板均 PENDING"
+  ],
   "remaining_limitations": [
     "SD SYSTEM/VERSION.TXT and complete icon/model resources missing; FAT/font CRC passed",
     "4-bank Scratchpad does not support fixed bank6/7 automatic convolution; no full YOLO acceptance",

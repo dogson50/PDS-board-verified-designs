@@ -116,3 +116,12 @@
 - `npu_service.c` 已完成 74 项描述符提交、post 配置、4 个检测结果和 useful-products 检查的静态合同；但新审计明确显示它还没有软件 DDR 输入/权重/Bias/Tensor 装载，也没有 Cache flush/invalidate 或 DMA 一致性 API。因此当前软件资格仍为 `MMIO_DESCRIPTOR_CONTRACT_ONLY`，距离真实 CPU/FreeRTOS/Cache/共享 DMA/DDR 推理 PASS 还差固件镜像构建、动态数据装载、同源 SoC 仿真和实板验证。
 - 当前没有足够余量进入真实 P&R：`408.5/415` DRM（98.43%）且 LUT/LUTRAM 已上升。由于 B-pool phase 复用已在正式 RTL 中，下一项最高收益改造改为 feature/SPPF 的 DDR 分层与受控 ping-pong；它风险更高，必须先做生命周期/带宽证明、模块回归和快速整机综合。只有实测 DRM 形成明显余量、DDR 事务与 Golden 不变，才允许一次有停止条件的 P&R。继续不 Push、不合并 main、不占板卡。
 
+## 2026-10-29 进展：固件构建与 feature window 协议原型
+
+- **P0 固件构建：PASS（未上板）**。在 Ubuntu-A 使用 `riscv64-unknown-elf-gcc 13.2.0` 完成 C10 FreeRTOS 应用、DDR loader 和 `XSFWDDR1` bundle。应用 ELF `132,804 B`，loader `1,576 B`，bundle `134,412 B`；应用地址 `0x84300000`，任务私有区 `0x84200000..0x8420ffff`，视频帧缓冲 `0x80000000..0x83ffffff`，graph74 payload 合同区 `0x01140100..0x021fac00`，当前静态地址检查无重叠。完整 SHA 与复现入口见 `evidence/c10_firmware_build_20261029/C10_FIRMWARE_BUILD_RESULT.json` 和 `tools/build_c10_firmware_wsl.py`。
+- 固件构建只证明 ELF/loader/bundle 可生成，**不等于真实 NPU 推理 PASS**：当前没有动态输入/权重/Bias/Tensor 装载器，也没有 Cache clean/invalidate API；同源 CPU→MMIO→C10→共享 DDR→Golden 联合仿真和实板仍为 PENDING。
+- 已把固件阻塞量化：graph74 描述符覆盖 `0x01140100..0x021fac00`，跨度 `17,541,889 B`；当前 loader 每包仅 `1024 B`，并且地址检查只允许写应用区 `0x84300000..0x8433ffff`，不能写 C10 payload 区。golden 目录中的 `rgb.mem=3,276,800 B`、`feature.mem=13,926,400 B`、`pairs.mem=3,225,600 B`、model/reference 文件均未进入 bundle。证据：`evidence/C10_FIRMWARE_DDR_PAYLOAD_GAP_20261029.json`。这是真实的动态推理阻塞，不用固定 detection 结果冒充 PASS。
+- **P1 feature window 模型：完成并淘汰大规模重构**。正式 `feature_storage_pool` 为 4 bank、每 bank `1920×128 bit`、1R1W 同步读；graph74 的最大 context1 需求正好为 `1920 words/bank`，无 spill 不能缩深度，也不能删 bank。单 slot spill 模型新增约 `13,115,786 B`（819,737 个 AXI128 beat）DDR 流量，无法释放 20 DRM；完全绕过片上窗口会增加约 `75,212,800 B` 读流量并改变共享 DDR 仲裁。因此候选在 RTL 前淘汰，证据为 `evidence/C10_FEATURE_STORAGE_MODEL_20261029.json`。
+- 已完成隔离 `c10_feature_window_probe`，验证四 bank 1R1W 写/同步读、响应反压、Fence ACK、同址读写保护、非法 phase 和 reset；Verilator 5.020 输出 `C10_FEATURE_WINDOW_PROBE_PASS ...`。这只是协议原型，不接入正式 fabric，也没有产生整机资源、P&R 或 bitstream 资格；机器证据见 `evidence/C10_FEATURE_WINDOW_PROBE_20261029.json`。
+- 当前实测整机资源仍为基线 `DRM 410/415`（`abank4_hybrid2` 已拒绝，`408.5/415` 也没有足够布线余量），因此不启动长时间 P&R。下一项最高收益动作是补齐真实 DDR payload loader、Cache 维护和同源联合仿真；随后只对有实测资源余量的结构候选做一次整机快速综合。
+

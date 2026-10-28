@@ -1,0 +1,56 @@
+
+Discarded input sections
+
+ .riscv.attributes
+                0x00000000       0x41 /tmp/ccFZDO8B.o
+ .comment       0x00000000       0x23 /tmp/ccGUc7Jh.o
+ .riscv.attributes
+                0x00000000       0x3f /tmp/ccGUc7Jh.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+BOOT             0x00002000         0x0000dc00         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccFZDO8B.o
+LOAD /tmp/ccGUc7Jh.o
+
+.text           0x00002000      0x5cc
+ *(.text.start)
+ .text.start    0x00002000       0x40 /tmp/ccFZDO8B.o
+                0x00002000                _start
+ *(.text .text.*)
+ .text          0x00002040        0x0 /tmp/ccFZDO8B.o
+ .text          0x00002040      0x58c /tmp/ccGUc7Jh.o
+                0x00002040                ddr_loader_trap
+                0x00002078                ddr_loader_main
+
+.rodata         0x000025cc       0x5c
+ *(.rodata .rodata.*)
+ .rodata.str1.4
+                0x000025cc       0x58 /tmp/ccGUc7Jh.o
+ .rodata        0x00002624        0x4 /tmp/ccGUc7Jh.o
+
+.data           0x00002628        0x0
+ *(.data .data.*)
+ .data          0x00002628        0x0 /tmp/ccFZDO8B.o
+ .data          0x00002628        0x0 /tmp/ccGUc7Jh.o
+ *(.sdata .sdata.*)
+
+.bss            0x00002628      0x400
+ *(.bss .bss.*)
+ .bss           0x00002628        0x0 /tmp/ccFZDO8B.o
+ .bss           0x00002628      0x400 /tmp/ccGUc7Jh.o
+ *(.sbss .sbss.*)
+ *(COMMON)
+                0x00000001                        ASSERT ((SIZEOF (.data) == 0x0), loader must not require data relocation)
+                0x00000001                        ASSERT ((. <= 0xfc00), UART loader overlaps reserved stack)
+
+/DISCARD/
+ *(.comment)
+ *(.eh_frame .eh_frame.*)
+ *(.riscv.attributes)
+OUTPUT(/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029/source/software/freertos_demo/build/ddr_loader.elf elf32-littleriscv)

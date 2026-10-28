@@ -1,0 +1,43 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "build_command": "wsl.exe -d Ubuntu-A -- python3 /mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/tools/build_c10_firmware_wsl.py --package /mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029",
+  "source_package": "evidence/c10_firmware_build_20261029/source",
+  "cpu_nominal_hz": 125000000,
+  "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "app_address": "0x84300000",
+  "app_limit_bytes": 262144,
+  "app_bytes": 132804,
+  "app_sha256": "b7eacf16a0098b0a9ab67dc73cf0b561289b5454b602ca0a598434037dba3a47",
+  "loader_bytes": 1576,
+  "loader_sha256": "528277ffc0afebbb559ffd6e84b195114e07928fec6a95d5474afbd4be738679",
+  "bundle_bytes": 134412,
+  "bundle_sha256": "da20a4cf02a4a373a2fd259197090ba32501b13447111e50c233a0fbc9a8b4a8",
+  "bundle_format": "XSFWDDR1 staged UART loader + DDR application",
+  "load_address": "0x00002000",
+  "npu_enabled": true,
+  "graph74_descriptors": 74,
+  "dynamic_ddr_payload_loader": false,
+  "cache_maintenance_api": false,
+  "limit_checks": {
+    "app_fits_256k_region": true,
+    "loader_fits_55k_region": true,
+    "all_loadable_sha256_recomputed_after_rebuild": true,
+    "app_and_bundle_sha256_stable_across_rebuild": true
+  },
+  "address_contract": {
+    "app_private_ddr": "0x84300000..0x8433ffff",
+    "task_private_ddr": "0x84200000..0x8420ffff",
+    "video_framebuffer": "0x80000000..0x83ffffff (existing V1 contract)",
+    "npu_graph_payload": "0x01140100..0x021fac00 (C10 graph74 contract)",
+    "overlap": false,
+    "static_only": true
+  },
+  "files": {
+    "freertos_demo.elf": "704cdd7dccad9c61cce9f9aa88b200545e4b6a35a1bfb5c4b9d153d08295cdbc",
+    "freertos_demo.app.bin": "b7eacf16a0098b0a9ab67dc73cf0b561289b5454b602ca0a598434037dba3a47",
+    "ddr_loader.elf": "125293462bd1ea9dae5eac59a26f29bdbefa9189ce51fe7c903475909942b61d",
+    "ddr_loader.bin": "528277ffc0afebbb559ffd6e84b195114e07928fec6a95d5474afbd4be738679",
+    "freertos_demo.bin": "da20a4cf02a4a373a2fd259197090ba32501b13447111e50c233a0fbc9a8b4a8",
+    "freertos_demo.memh": "7055cd52153b4fed0c21b3aa57b221a508e9c48e9f49ebee7914b2ea4e5b981c"
+  }
+}
