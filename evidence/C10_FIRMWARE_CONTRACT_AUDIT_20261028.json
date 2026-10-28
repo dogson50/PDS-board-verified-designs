@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-28",
+  "kind": "C10_SOC_FIRMWARE_CONTRACT_AUDIT",
+  "scope": "Static comparison of the tracked C10 service and p125_graph74_cpu_endpoint; no board execution.",
+  "endpoint": {
+    "source": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_cpu_endpoint.sv",
+    "id_register": "0x000 = 0x50313700",
+    "status_register": "0x004 = started/op0_visible/op1_visible/protocol_error/finish_seen/general_visible/submit_ready",
+    "command_register": "0x008 = 1 start, 2 acknowledge OP0, 4 submit graph op, 8 acknowledge general op",
+    "submit_op_register": "0x02c",
+    "cycle_registers": ["0x00c", "0x010", "0x014"],
+    "graph74_result_registers": ["0x018", "0x01c", "0x024", "0x028", "0x030", "0x034", "0x038"],
+    "post_register_window": "0x600..0x6a0"
+  },
+  "driver": {
+    "source": "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c",
+    "id_read": "0x000",
+    "status_read": "0x004",
+    "commands_written": ["0x008=1", "0x008=2"],
+    "status_bits_used": {"op0_visible": 1, "error": 3, "submit_ready": 6},
+    "graph_descriptor_programming": false,
+    "ddr_golden_buffer_programming": false,
+    "result_checksum_validation": false,
+    "full_graph_submit": false,
+    "driver_message": "SOC_NPU_C10_HANDSHAKE_PASS golden_pending"
+  },
+  "decision": {
+    "status": "PARTIAL_ADAPTATION_ONLY",
+    "pass": ["C10 ID address and value match", "start/status handshake addresses match", "IRQ clear/EOI path is present"],
+    "pending": ["real graph74 descriptor and submit sequence", "CPU-visible DDR buffer contract", "NPU Golden result and checksum validation", "CPU/NPU/DDR concurrent firmware test"],
+    "do_not_claim": ["software full graph74 compatibility", "board NPU inference PASS", "complete SoC firmware qualification"]
+  }
+}

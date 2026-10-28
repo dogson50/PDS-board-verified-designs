@@ -1,0 +1,44 @@
+{
+  "updated_at": "2026-10-28",
+  "purpose": "Avoid rerunning unchanged high-cost C10 experiments; entries are reusable only when all listed inputs match.",
+  "key_fields": ["source_sha256", "upstream_commit", "cpu_hz", "npu_hz", "enable_npu", "pll_fdc_id", "tool_version", "variant"],
+  "entries": [
+    {
+      "variant": "c10_nominal_soc_synthesis",
+      "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+      "source_sha256": "tracked in evidence/C10_SYNTHESIS_20261028.json and INPUT_MANIFEST.json",
+      "upstream_commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+      "cpu_hz": 125000000,
+      "npu_hz": 50000000,
+      "enable_npu": 1,
+      "status": "REUSABLE_SYNTHESIS_ONLY",
+      "evidence": "evidence/C10_SYNTHESIS_20261028.json"
+    },
+    {
+      "variant": "abank4_hybrid2_full74_soc_synthesis",
+      "candidate": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028",
+      "source_sha256": "9bc6109b957707f6587f6e1a9134713628b04fbff3308da0784244e49ec53d25",
+      "upstream_commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+      "cpu_hz": 125000000,
+      "npu_hz": 50000000,
+      "enable_npu": 1,
+      "pll_fdc_id": "cpu125+npu50 existing contract",
+      "tool_version": "PDS 2025.2",
+      "status": "REJECTED_FOR_PNR",
+      "evidence": "evidence/C10_ABANK_HYBRID2_SOC_SYNTHESIS_20261028.json"
+    },
+    {
+      "variant": "c10_npu100_clock_recovery",
+      "candidate": "A:/PDS-D750-p125-c10-npu100-20261028-r2",
+      "source_sha256": "same C10 production RTL; npu100 PLL/FDC overlay",
+      "upstream_commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+      "cpu_hz": 125000000,
+      "npu_hz": 100000000,
+      "enable_npu": 1,
+      "pll_fdc_id": "npu100_pll STATIC_RATIO0=10",
+      "tool_version": "PDS 2025.2",
+      "status": "DIAGNOSTIC_NOT_READY_FOR_PNR",
+      "evidence": "evidence/C10_NPU100_SYNTHESIS_20261028.json"
+    }
+  ]
+}

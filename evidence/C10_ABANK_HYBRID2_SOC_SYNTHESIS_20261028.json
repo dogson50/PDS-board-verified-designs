@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-28",
+  "kind": "C10_ABANK_HYBRID2_FULL74_AND_SOC_SYNTHESIS",
+  "candidate": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028",
+  "baseline": {
+    "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+    "cpu_hz": 125000000,
+    "npu_hz": 50000000,
+    "drm36k": "410/415",
+    "lut": "107620/159800",
+    "lutram": "13396/39500",
+    "ff": "101026/319600",
+    "apm": "569/740",
+    "synthesis_fmax_mhz": {
+      "soc_clk_125": 140.5086,
+      "npu_clk_50": 86.3782
+    }
+  },
+  "variant": {
+    "name": "abank4_hybrid2",
+    "source_original_sha256": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+    "source_patched_sha256": "9bc6109b957707f6587f6e1a9134713628b04fbff3308da0784244e49ec53d25",
+    "lutram_rows": [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23],
+    "block_rows": [8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31],
+    "contract": {
+      "depth": 512,
+      "width": 72,
+      "lane_width": 9,
+      "lanes_per_row": 8,
+      "read_latency_cycles": 1,
+      "same_address_behavior": "read_first",
+      "native_a_path_preserved": true,
+      "graph74_and_ddr_unchanged": true
+    }
+  },
+  "full74": {
+    "status": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
+    "result_sha256": "7C5A9661D9B18B5DB6BE1302D65271F30D135103F9FC36A7FDCD5F57A2D618AB",
+    "feature_fabric_sha256": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e",
+    "operator_checkpoints": 74,
+    "convolution_operators": 63,
+    "detections": 4,
+    "cycles": 5329519,
+    "hardware_cycles": 5328679,
+    "ddr_aw": 18404,
+    "ddr_b": 18404,
+    "ddr_ar": 42172,
+    "verified_bytes": 17555200,
+    "scope": "Fresh full74 nominal workload; endpoint and shared-DMA behavior model, no P&R or board qualification."
+  },
+  "soc_synthesis": {
+    "status": "PASS_SYNTHESIS_ONLY",
+    "resources": {
+      "lut": "115420/159800",
+      "lutram": "18740/39500",
+      "ff": "101929/319600",
+      "drm36k": "408.5/415",
+      "apm": "569/740"
+    },
+    "synthesis_fmax_mhz": {
+      "soc_clk_125": null,
+      "npu_clk_50": null
+    },
+    "runtime": {
+      "synthesize_real_time": "0h:13m:35s",
+      "compile_to_synthesize_real_time": "0h:15m:13s",
+      "peak_memory_mb": 11765,
+      "cpu_time": "0h:4m:13s"
+    },
+    "artifacts": {
+      "pds_sha256": "653E94B8B001F884FDE77E8F9F5FCC59A93E3A894CDF9C1CDDA67C903479604A",
+      "synthesis_log_sha256": "1375C0A7FFB43B2C192DFB9681A18AFCDA8EA7F9CD731975CB32BFD974824449",
+      "stdout_log_sha256": "45F846F4F4C4BCCDAD2B377D6F121209DDC893130E07A3DAFCAC3EE002049507"
+    }
+  },
+  "comparison": {
+    "drm_delta": -1.5,
+    "lut_delta": 7800,
+    "lutram_delta": 5344,
+    "drm_headroom_after": 6.5,
+    "decision": "REJECT_FOR_PNR",
+    "reason": "Full74 semantics are preserved, but the complete SoC only releases 1.5 DRM and remains at 98.43% DRM. LUT and LUTRAM increase materially; no trustworthy routing margin is created."
+  },
+  "qualification": {
+    "rtl": "PASS_CANDIDATE_ONLY",
+    "full74": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
+    "synthesis": "PASS_RESOURCE_MEASURED",
+    "pnr": "NOT_STARTED",
+    "sta": "PENDING",
+    "bitstream": "NOT_STARTED",
+    "board": "PENDING"
+  },
+  "artifacts": {
+    "result": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028/sim-full74-abankhybrid2-r2/RESULT.json",
+    "synthesis_log": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028/prj_tasks/syn_1/synthesize/run.log",
+    "manifest": "A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028/ABANK_HYBRID_MANIFEST.json"
+  }
+}

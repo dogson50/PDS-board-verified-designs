@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-28",
+  "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+  "source_commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+  "tool": "PDS 2025.2 build 211867",
+  "device": "Logos2 PG2L200H-6 FBB676",
+  "configuration": {
+    "cpu_hz": 125000000,
+    "npu_hz": 50000000,
+    "enable_npu": 1,
+    "cpu_cache_changed": false,
+    "seed": 5,
+    "constraints": ["main150_npu_d_strict.fdc", "D635_GSHARE_DECONGESTION.fdc", "lcd_touch_pins.fdc"]
+  },
+  "synthesis": {
+    "lut": "107620/159800",
+    "lutram": "13396/39500",
+    "ff": "101026/319600",
+    "drm": "410/415",
+    "apm": "569/740"
+  },
+  "route": {
+    "status": "FAIL_ROUTE_CONGESTION",
+    "error": "Route-0039: Iteration time exceeds limitation which is 2000 secs. Design is too congested to be routed.",
+    "route_succeed_nets": "164217/225403",
+    "unrouted_nets": 113815,
+    "route_log": "A:/PDS-D750-p125-c10-integration-20261028/prj_tasks/pnr_1/place_route/run_route.log",
+    "failed_nets": "A:/PDS-D750-p125-c10-integration-20261028/prj_tasks/pnr_1/place_route/fail_route_nets.txt",
+    "partial_adf": "A:/PDS-D750-p125-c10-integration-20261028/prj_tasks/pnr_1/place_route/partial_route.adf",
+    "device_utilization": {
+      "drm": "413/415 (100%)",
+      "clma": "25754/30075 (86%)",
+      "clms": "8135/9875 (83%)",
+      "lut": "131431/159800 (82%)",
+      "apm": "569/740 (77%)"
+    }
+  },
+  "sta": "NOT_RUN_ROUTE_FAILED",
+  "bitstream": "NOT_GENERATED",
+  "board": "NOT_RUN",
+  "interpretation": "Synthesis mapping succeeded, but physical routing failed from congestion and near-exhausted DRM. No timing or board PASS is implied.",
+  "next_controlled_experiment": "Reduce only C10 optional post candidate storage, rerun synthesis, then rerun P&R if resource margin improves. Preserve full graph74 path as the failing reference."
+}

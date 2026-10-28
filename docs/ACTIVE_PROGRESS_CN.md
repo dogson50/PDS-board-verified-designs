@@ -1,6 +1,33 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-更新：2026-10-23。当前仅收尾V1封存、上传和安全整理，不启动V2，不改变已验收设计。
+## 2026-10-28：P125 C10 整合进行中
+
+- 用户已指定上游私有仓库 `dogson50/p125-npu-yolov8-d750`，固定正式main提交 `e0e73dcae506f75264b8a3015470fbe2234d2b66`；之前检查的公开NPU仓库不作为来源。
+- 已从V1 `4ba248f` 在原工作树建立 `feat/d750-soc-p125-c10-integration`；V1分支与产物未改，禁止推送新候选。上游remote已设置不可推送地址。
+- PDS `A:\pango\PDS_2025.2-ads\bin\pds_shell.exe` 和 ModelSim `A:\modletech64_2020.4\win64\vsim.exe` 均存在，开始时没有在途EDA进程。
+- 上游资格：完整74正常DDR仿真5,329,783周期、4个检测结果、17,555,200校验字节；NPU100/UI170仅综合时序通过，LUT78,345/DRM228.5/APM565。不将这些数据宣称为新SoC、P&R或实板结果。
+- 已精确提取49份生产RTL/3份ROM、源码/固件清单和接入说明（生产源码/ROM合计1,876,864字节）。当前审计MMIO与DMA/IRQ边界，首轮保持CPU125/NPU50，替换PF26后重新验证；尚未生成新bitstream或使用板卡。
+- 下一步：完成源码哈希核对、同名模块去重、DDR/CDC/ROM适配及定向仿真，再运行整机综合和合法P&R/多角STA。
+
+## 2026-10-28 进展：C10 综合完成，P&R 进行中
+
+- 已完成队友正式 main `e0e73dcae506f75264b8a3015470fbe2234d2b66` 的 52 份生产 RTL/ROM 精确导入；正式顶层已使用 `p125_graph74_cpu_endpoint`，`ENABLE_NPU=1`，CPU125/NPU50、Cache、B044 Ethernet/DDR/HDMI、LCD/GT911 保持不变。
+- PDS 综合真实完成（`A:/PDS-D750-p125-c10-integration-20261028/prj_tasks/syn_1/synthesize`）：LUT 107620/159800（67.35%），LUTRAM 13396/39500（33.91%），寄存器101026/319600（31.61%），DRM 410/415（98.80%），APM 569/740（76.89%）。综合时序 `soc_clk_125` Fmax 140.5086 MHz、综合 slack 0.883 ns；该数字不替代 P&R STA。
+- ModelSim 定向回归：C10 精确 signed INT8 MAC PASS；V1 共享 DMA 在 128-beat 写、64-beat 读、AXI16 拆分、延迟 B/反压下 PASS。Verilator C10 MMIO/CDC/复位/阻塞 NR PASS；为兼容 Verilator，仅在未跟踪仿真副本把两处 postprocessor 数组清零改为 blocking assignment，PDS 源码未改。
+- 旧 `software/npu_service.c` 的 PF26 寄存器访问已替换为 C10 ID/命令/状态一次性握手，graph74 图像/权重 DDR Golden 仍明确为 PENDING，不能把握手输出宣称为 NPU 推理 PASS。
+- 当前真实 P&R 使用综合网表、125/50 MHz FDC 和引脚约束，未套用 PF26 专用 SCF；P&R、多角 Setup/Hold、Recovery/Removal、CDC/IO 和匹配 bitstream 均 PENDING。板卡未占用，禁止 Push。
+
+## 2026-10-28 进展：C10 首轮 P&R 真实失败
+
+- 首轮 P&R 已完整运行约 1 小时 55 分钟后由 PDS 终止，错误为 `Route-0039`/`Route-0008`：iteration time 超过 2000 秒，设计过度拥塞，不能完成 route。
+- 最终 route 统计：225,403 条网络中仅 164,217 条成功，仍有 113,815 条未布线；`DRM 413/415 (100%)`、`CLMA 25,754/30,075 (86%)`、`CLMS 8,135/9,875 (83%)`。这不是 STA PASS，也没有生成 bitstream。
+- 失败原始证据保存在 `evidence/C10_PNR_ROUTE_FAILURE_20261028.json`、候选目录 `prj_tasks/pnr_1/place_route/run_route.log`、`fail_route_nets.txt` 和 `partial_route.adf`。原始综合网表、P&R 输入和上游 RTL 未修改。
+- 资源树显示 NPU 端的 `runtime(p125_graph74_frontend)` 使用约 91 DRM，`upper_sppf_storage` 32 DRM，`feature_storage` 30 DRM，`mirror_storage` 20 DRM；CPU/DDR/视频既有资源保持不变。下一轮只对 C10 可选后处理候选存储做单变量降压，先重新综合再决定是否重跑 P&R。
+- 当前结论：C10 上游 RTL 的定向 MAC/DMA/MMIO 仿真仍有效，但完整 graph74 DDR Golden、P&R/STA、bitstream、实板和视频触摸并发均为 PENDING/FAIL，不能把上游仿真或 V1 实板结果移植为新 SoC PASS。
+
+## 以下为已完成的 V1 阶段记录
+
+更新：2026-10-23。以下为V1验收和封存记录，不是当前新候选的资格。
 
 ## 已完成
 
@@ -27,3 +54,48 @@
 运行`host/run_v1_demo.ps1 -Mode Verify`（路径以本设计目录为前缀）。板卡已交还队友；恢复演示前协调使用共享锁，再显式BoardTest/Demo。操作见设计`docs/LIVE_DEMO_125_CN.md`。
 
 本轮仅同步V1最后的交接/清理提交并核对远端SHA；最终核验记录保存在`A:\PDS-D750-local-archive-20261023\V1_FINAL_REMOTE_CHECK.json`，不为嵌入自身提交号反复制造文档提交。封存结束后停止，不进入V2；未来功能更新另行验证和授权。
+# 2026-10-28 最新执行覆盖：功能优先，性能后恢复
+
+- 阶段一 CPU 先尝试 125 MHz，必要时可尝试 100 MHz 或更低的工程诊断频率；NPU 独立使用 50 MHz 或更低合法配置。CPU150/175 MHz 改为阶段二性能恢复目标，原 175 MHz CPU 和 V1 继续冻结只读。
+- `A:/PDS-D750-p125-c10-post64-20261028` 已按限时策略停止。最后 route 第 60 轮为未布线 20,624、过用 51,503；PDS 记录 `Flow-0189`/exit `-1`，属于主动终止后的中止，不是 Route PASS，也不宣称自然 Route FAIL。详细 SHA 和路径见 `evidence/C10_POST64_ROUTE_STOP_20261028.json`。
+- 下一步不再等待或重复该 P&R：建立逐模块 DRM/LUTRAM 存储表，优先验证 NPU runtime/frontend、upper SPPF、feature、mirror 的存储生命周期复用/分块/流式方案；先做完整 74 算子 Golden 和快速综合，再对资源余量合理候选进行限时 P&R。
+- 新候选保持 `ENABLE_NPU=1`、CPU Cache、DDR、Ethernet/HDMI、LCD/GT911、FreeRTOS/UART/SD；不以删算子、缩小模型、断开 DMA/DDR 或虚假约束换取收敛。阶段一需完成真实 P&R/多角 STA/bitstream 后才能上板，所有旧 V1/独立 CPU 结果不能代替新 SoC 验收。
+- 发布门禁不变：只允许本地提交，用户现场验收前禁止 Push、main 合并、Tag/Release 和删分支。
+
+## 2026-10-28 进展：full74 nominal 已完成
+
+- 从固定上游提交 `e0e73dcae506f75264b8a3015470fbe2234d2b66` 的 Git 对象恢复完整 `sim/deps` 输入到独立目录 `A:/PDS-D750-c10-golden-inputs-20261028`；没有复制或修改当前 SoC 工作树。
+- 使用 C10 的 109 项编译清单、真实输入、CPU firmware、shared DMA 行为模型和当前 52 份生产 RTL 做 fresh full74 nominal。74/74 checkpoint、63 个卷积、4 个检测均通过，`raw32/quant/activated=15097600`，`useful=4371456000`，`peak=1024`。
+- DDR 事务 `AW/B/AR=18404/18404/42172`，校验字节 `17555200`，CPU 周期 `5329519`、hardware cycles `5328679`，与固定上游周期门槛一致。证据：`evidence/C10_FULL74_GOLDEN_20261028.json`。
+- ModelSim MAC/DMA 和 Verilator MMIO/CDC 回归也已重新 PASS。full74 仍是 endpoint + shared DMA 行为模型资格；完整 SoC P&R、STA、bitstream、厂商 DDR/外设并发和实板均保持 PENDING。
+- 逐模块 DRM/LUTRAM 归因已保存于 `evidence/C10_RESOURCE_INVENTORY_20261028.json` 和 `docs/C10_RESOURCE_INVENTORY_CN.md`。当前不修改上游 RTL；下一步只审计 runtime 权重页/context 生命周期，形成一个可回退的 phase-exclusive B-pool 复用候选，再做快速综合。
+
+## 2026-10-28 进展：A-bank 映射架构筛选完成
+
+- `feature640` 已淘汰：full74 通过，但综合为 DRM `411/415`、LUT `116749`，STA 构图出现 `Memory alloc failed`/`Program Error Out`，未进入 P&R。
+- `post64` 已按限时策略停止：第 60 轮仍有 `20624` 条未布线、`51503` 条过用网络；保存的中止证据不视为 Route PASS/自然 FAIL。
+- A-bank 4/8-bank Block RAM/LUTRAM 四象限均完成真实 PDS 模块综合；4/8-bank 结果相同。Block RAM 为 `32 DRM/0 LUTRAM/0 LUT`，全 LUTRAM 为 `0 DRM/18432 LUTRAM/26644 LUT/2304 FF`，四种 RTL 合同仿真均 PASS。
+- 受控混合候选 `abank4_hybrid2`（bank 0/2 LUTRAM）仿真 PASS，综合为 `16 DRM/9216 LUTRAM/13318 LUT/1152 FF`。它只保留为下一轮 full74 + 快速整机综合候选，尚未修改正式 C10 顶层。
+- NPU100 独立 PLL/FDC 快速综合完成，但 NPU100→CPU125 Setup WNS `-0.736 ns`、NPU100 同域 `-0.055 ns`，DRM 仍为 `410/415`；不进入 P&R，50 MHz 仅作 Bring-up 对照。
+- 证据：`evidence/C10_ABANK_MAPPING_20261028.json`、`evidence/C10_NPU100_SYNTHESIS_20261028.json`、`docs/NPU100_CLOCK_RECOVERY_CN.md`。当前完整 SoC P&R、STA、bitstream、实板仍为 PENDING，发布门禁和不 Push 规则不变。
+
+## 下一步
+
+对 `abank4_hybrid2` 先做真实 full74 nominal 和快速整机综合；若 DRM/LUT 余量和功能证据均合格，再做有限 P&R。若混合方案没有物理收益，则回到 runtime weight/context 生命周期复用分析；不再重复全 LUTRAM、MAX_CANDIDATES 或 post64 Seed 实验。
+
+## 2026-10-28 进展：abankhybrid2 Full74 与整机综合已定案
+
+- `A:/PDS-D750-p125-c10-abankhybrid2-r2-20261028` 的 fresh Full74 已完成，`74/74` 算子、`63` 个卷积和 `4` 个检测全部通过；`DDR AW/B/AR=18404/18404/42172`、校验字节 `17555200`、CPU 周期 `5329519`、hardware cycles `5328679`。这只证明候选 C10 endpoint + shared-DMA 行为模型语义正确，不包含 P&R、STA、bitstream 或实板资格。
+- 同一候选整机 PDS 综合实际耗时 `15m13s`，峰值内存 `11765 MB`，资源为 LUT `115420/159800`、LUTRAM `18740/39500`、FF `101929/319600`、DRM `408.5/415`、APM `569/740`。相对 CPU125/NPU50 基线仅释放 `1.5 DRM`，但增加约 `7800 LUT` 和 `5344 LUTRAM`，DRM 仍为 `98.43%`，没有形成可信布线余量。
+- 决策：`abank4_hybrid2` **REJECT_FOR_PNR**，不进入完整布局布线。原始输入、Full74 结果、综合日志和 SHA256 已记录在 `evidence/C10_ABANK_HYBRID2_SOC_SYNTHESIS_20261028.json`；不修改正式 C10 顶层。
+
+## 2026-10-28 进展：C10 软件合同审计
+
+- `npu_service.c` 的 C10 ID `0x50313700`、状态读取 `0x004`、启动/OP0 握手命令 `0x008=1/2` 与 `p125_graph74_cpu_endpoint.sv` 一致，IRQ 清除和 EOI 路径也存在。
+- 当前驱动没有写入 `submit_op(0x02c)`，没有配置 graph74 描述符、DDR Golden 缓冲或结果校验，最终日志明确为 `SOC_NPU_C10_HANDSHAKE_PASS golden_pending`。因此软件资格是 **PARTIAL_ADAPTATION_ONLY**，不能宣称完整 graph74 NPU 或整机实板 PASS。审计见 `evidence/C10_FIRMWARE_CONTRACT_AUDIT_20261028.json`。
+
+## 当前真实决策
+
+- 保护冻结 V1、CPU175 物理基线、main 和上游 C10；不 Push、不合并、不启动 P&R 低收益候选、不占用板卡。
+- 不再投入 B-pool P4/P5、全 LUTRAM、MAX_CANDIDATES 或 post64 Seed 扫描。下一项最高收益任务是基于现有 C10 MMIO/共享 DMA 合同补齐 graph74 软件描述符和 DDR Golden 校验路径，再做同源定向仿真和整机快速综合；只有 DRM 有明显余量且时序路径可解释时才进入限时 P&R。
+

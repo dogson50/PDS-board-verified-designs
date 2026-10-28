@@ -1,6 +1,6 @@
 # D750 175 MHz 摄像头/触摸整合候选规则
 
-**2026-10-23 当前规则覆盖下文历史阶段描述**：用户已现场验收，授权仅 `feat/d750-soc125-host-yunet-v1` 正常 Push 及审计通过的安全清理。冻结 CPU125/NPU50、NPU=1 验收设计；不修改 RTL/PLL/FDC/固件/bit，不启动 V2，不合并 main、不 Tag/Release。演示已安全停止释放锁，保留远端 runtime。原 integration 完全覆盖后可按最新授权删除，其他队友/独有成果保留。根 `AGENTS.md` 与 `docs/ACTIVE_GOAL_CN.md` 为本轮准则，不重复索要已给出的上传批准。
+**2026-10-28 当前覆盖规则**：用户授权将 `dogson50/p125-npu-yolov8-d750` 的正式C10接入现有SoC。开发分支 `feat/d750-soc-p125-c10-integration`，保留冻结V1分支和交接产物。先保持CPU125/NPU50、Cache和完整外设，重新进行资源、功能、P&R/STA和实板验收。仅本地提交，未经新版现场验收和上传授权不Push；不修改main、历史CPU175物理工程，不占用队友板卡。下文仅封存限制为历史阶段记录。
 
 - 只在本目录开发；`main`、历史 verified 目录、v0.5 和队友 CPU 分支保持冻结。
 - D750 175 MHz CPU-only、D750 LCD/GT911 和 B044 视频的证据分开记录；新整合版必须重新验证。

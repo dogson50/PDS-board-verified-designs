@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-28",
+  "kind": "PDS_POST64_ROUTE_STOP_EVIDENCE",
+  "candidate": "A:/PDS-D750-p125-c10-post64-20261028",
+  "branch": "feat/d750-soc-p125-c10-integration",
+  "top": "d750_b044_lcd_touch_integration",
+  "device": "Logos2 PG2L200H FBB676 -6",
+  "configuration": {
+    "cpu_clock_mhz": 125,
+    "npu_clock_mhz": 50,
+    "enable_npu": 1,
+    "max_candidates": 64,
+    "cpu_cache_changed": false,
+    "graph74_required": true
+  },
+  "route": {
+    "started_at": "2026-10-28T14:34:32+08:00",
+    "stopped_at": "2026-10-28T17:20:22+08:00",
+    "last_iteration": 60,
+    "last_unrouted_nets": 20624,
+    "last_overused_count": 51503,
+    "iteration_59_unrouted_nets": 20952,
+    "iteration_59_overused_count": 52970,
+    "termination": "INTENTIONALLY_STOPPED_FOR_FUNCTION_FIRST_POLICY",
+    "pds_message": "Flow-0189: Internal error occurred; Route exit code -1 after process termination",
+    "route_pass": false,
+    "natural_route_fail": false,
+    "sta_available": false,
+    "bitstream_available": false
+  },
+  "preserved_inputs": {
+    "stdout_log": {
+      "path": "A:/PDS-D750-p125-c10-post64-20261028/pnr_stdout.log",
+      "sha256": "F4E53ED05EF5FF73828C9E7DEDC1BB720983325236180390EB152797D63031FF"
+    },
+    "route_log": {
+      "path": "A:/PDS-D750-p125-c10-post64-20261028/prj_tasks/pnr_1/place_route/run_route.log",
+      "sha256": "830B0B3598E85DFC8947106176B58B4B10B289DEC240EE8D9C7C4138472BD8D3"
+    },
+    "placement_adf": {
+      "path": "A:/PDS-D750-p125-c10-post64-20261028/prj_tasks/pnr_1/place_route/d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "EA2F01EFA8C2C9C8DE31A5D0BFDFA3F52E12819D1B02A292EC6BCAFA0193CEDE"
+    },
+    "placement_plr": {
+      "path": "A:/PDS-D750-p125-c10-post64-20261028/prj_tasks/pnr_1/place_route/d750_b044_lcd_touch_integration.plr",
+      "sha256": "B3BD89447200FD42252D7E1DC3AB0EA357DE8626303D66302A16B580B0944D58"
+    },
+    "constraints": [
+      "A:/PDS-D750-p125-c10-post64-20261028/input/project/main150_npu_d_strict.fdc",
+      "A:/PDS-D750-p125-c10-post64-20261028/input/project/D635_GSHARE_DECONGESTION.fdc",
+      "A:/PDS-D750-p125-c10-post64-20261028/input/project/lcd_touch_pins.fdc"
+    ]
+  },
+  "interpretation": {
+    "status": "PHYSICAL_CONGESTION_EXPERIMENT_ONLY",
+    "do_not_claim": ["P&R PASS", "STA PASS", "bitstream PASS", "board PASS"],
+    "next_highest_value_action": "Reduce duplicated NPU storage with full graph74 semantic preservation, quick synthesis screening, then limited P&R"
+  }
+}

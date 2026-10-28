@@ -1,8 +1,26 @@
 # D750 当前生效规则
 
+## 2026-10-28 最新覆盖：功能优先与限时 P&R
+
+- 阶段一首先获得功能真实、资源合法、时序通过、可上板的 `ENABLE_NPU=1` 完整 SoC；本条覆盖此前的 CPU150/175 硬门槛和“必须等待每次 P&R 自然结束”规则。
+- CPU 先尝试 125 MHz，必要时可尝试 100 MHz 或更低的诊断频率；NPU 独立使用 50 MHz 或更低合法配置。100 MHz 及以下只能标为工程验证候选，CPU150/175 MHz 改为阶段二性能恢复目标。
+- DDR PHY、Ethernet、HDMI、RGMII、SD 等接口按各自真实协议约束配置，不能因 CPU 降频而盲目修改。
+- P&R 采用限时、分级流程：先做 RTL/功能/资源筛选，再对资源余量合理的候选运行完整 P&R。高拥塞候选在保存日志、输入和哈希后可有序终止；中途结果不得宣称 Route/STA PASS。
+- 优先做 NPU 存储生命周期复用、RAM 映射、分块和流式处理等大收益优化，保持完整 74 算子和真实检测语义；不得通过删算子、预加载 Golden、断开 DMA/DDR 或虚假时序例外制造收敛。
+- 保留原 175 MHz CPU、冻结 V1、main 和上游 NPU 不变。当前分支仅允许本地研发与提交，用户现场验收前禁止 Push、main 合并、Tag/Release 和删分支。
+
 开始或恢复工作先读 `docs/ACTIVE_GOAL_CN.md`、`docs/SOC_FIRST_BRINGUP_POLICY_CN.md`、`docs/ACTIVE_PROGRESS_CN.md`、`evidence/ACTIVE_PROGRESS.json` 和设计内发布门禁。
 
-## 当前任务：V1 独立封存与审计清理
+## 2026-10-28 当前任务覆盖规则
+
+用户已授权把队友 `dogson50/p125-npu-yolov8-d750` 的优化 NPU 接入现有 SoC。当前工作树仍为 `A:\PDS-D750-175-camera-touch`，开发分支为 `feat/d750-soc-p125-c10-integration`。冻结 V1 分支、交接产物和原物理工程保持不变；下文“仅封存、不开发”的限制属于已完成的上一阶段。
+
+- 固定上游正式 C10 提交 `e0e73dcae506f75264b8a3015470fbe2234d2b66`，不得拼接不同候选分支冒充已接受配置。
+- 首轮保持 CPU125/NPU50、CPU Cache、Ethernet/DDR/HDMI/LCD/GT911/UART/SD，使用同一个物理 DMA owner，先验证接口、资源、功能和真实 P&R/多角 STA。
+- 新候选所有验收重新记录；上游完整74仿真/综合、V1实板资格不能继承为新SoC PASS。
+- 仅本地研发与提交；新版本未经用户现场验收及独立上传授权，禁止 Push/main合并/Tag/Release/删分支。不占用队友板卡；上板需先检查既有共享锁。
+
+## 历史已完成任务：V1 独立封存与审计清理
 
 - 工作树 `A:\PDS-D750-175-camera-touch`，分支 `feat/d750-soc125-host-yunet-v1`；不复制工程、不创建空 V2 分支。
 - 用户已现场确认视频、人脸动态框、触摸及连续稳定性，并授权仅 V1 正常 Push。允许审计后清理完全覆盖、无独有成果、无队友依赖的旧分支和可重建临时文件；不得因旧的“等待上传授权”记录重复索要批准。
@@ -15,3 +33,19 @@
 - 中文 README 与记录，Conventional Commits。本轮授权不覆盖未来功能更新；影响功能的变化必须重新验证并获得批准。
 
 历史性能恢复策略见 `docs/CPU_FIRST_NPU_AREA_POLICY_CN.md`，不属于本轮执行范围。
+# 2026-10-28 最新执行覆盖：C10 SoC CPU 频率门槛
+
+- 当前 C10 完整 SoC 的 CPU 目标频率为 **175 MHz**，正式交付最低接受 **150 MHz**；低于 150 MHz 只能作为诊断实验，不能作为新版 SoC 交付候选。
+- NPU 时钟独立评估，不得用 NPU 频率替代 CPU 频率门槛。保持 `ENABLE_NPU=1`、CPU Cache、DDR、Ethernet/HDMI、LCD/GT911、FreeRTOS/UART/SD 和完整 graph74 语义。
+- 正在运行的 post64 P&R 必须接续完成；`MAX_CANDIDATES=64` 仅为资源/物理实验，必须补做完整 74 算子和候选筛选验证，不能以功能缩水换取收敛。
+- 先做真实 P&R/多角 STA，再评估存储复用、RAM 映射和 CPU150/175 物理方案；不得使用虚假 false path、multicycle 或未约束路径制造 PASS，不得盲扫 Seed。
+- 新候选仍只允许本地提交，用户现场验收前禁止 Push、合并 main、Tag/Release 和删除分支；冻结 V1、main、原 175 MHz CPU 物理基线和上游仓库保持不变。
+
+## 2026-10-28 最新执行指令：功能真实优先，允许降频并限时 P&R
+
+- 本节覆盖本文件此前关于“CPU 最低 150 MHz”和“必须等待 P&R 自然结束”的旧规则。阶段一目标是尽快得到 `ENABLE_NPU=1`、资源合法、真实 STA 通过且可上板运行的完整 C10 SoC。
+- CPU 首选 125 MHz，必要时可使用 100 MHz 或更低的工程诊断频率；NPU 独立使用 50 MHz 或更低的合法时钟。低于 150 MHz 的候选必须明确标为阶段一功能/诊断版本，不得冒充性能定版；CPU150/175 MHz 仅在整机功能成立后恢复。
+- DDR PHY、Ethernet、HDMI、RGMII、SD 等接口时钟继续遵守各自真实协议约束。不得用虚假 false path、multicycle、删约束或删减 graph74 语义制造收敛。
+- 高拥塞 P&R 必须保存日志、输入、约束和哈希后限时有序停止；停止点不得写成 Route/STA PASS，也不得生成正式 bitstream。先做 RTL、完整 graph74 Golden、快速综合和资源归因，仅让有合理余量的候选进入完整 P&R。
+- 保护冻结 V1、main、原 175 MHz CPU 物理基线和上游 C10；本分支在用户现场验收前只允许本地修改/提交，禁止 Push、合并 main、Tag/Release 和删除分支。
+

@@ -1,4 +1,123 @@
 ﻿{
+  "updated_at": "2026-10-28",
+  "worktree": "A:/PDS-D750-175-camera-touch",
+  "branch": "feat/d750-soc-p125-c10-integration",
+  "phase": "C10_ARCHITECTURE_STORAGE_SCREEN",
+  "github_push_allowed": false,
+  "main_merge_allowed": false,
+  "tag_release_allowed": false,
+  "branch_deletion_allowed": false,
+  "upstream": {
+    "url": "https://github.com/dogson50/p125-npu-yolov8-d750",
+    "commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+    "variant": "c10_geometry_precompute",
+    "production_rtl_rom_hashes": "PASS_52_FILES"
+  },
+  "target": {"cpu_hz": 125000000, "stage_one_cpu_fallback_hz": 100000000,
+             "performance_restore_targets_hz": [150000000, 175000000],
+             "npu_hz": 50000000, "enable_npu": 1,
+             "cpu_cache_changed": false, "r0_diagnostic_return": false,
+             "frequency_policy": "FUNCTION_FIRST_CPU125_THEN_CPU100_DIAGNOSTIC_PERFORMANCE_STAGE2_CPU150_CPU175"},
+  "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+  "checks": {
+    "soc_synthesis": "PASS_SYNTHESIS_ONLY",
+    "synthesis_resources": {"lut": "107620/159800", "lutram": "13396/39500", "ff": "101026/319600", "drm": "410/415", "apm": "569/740"},
+    "synthesis_fmax": {"soc_clk_125_mhz": 140.5086, "npu_clk_50_mhz": 86.3782},
+    "mac_dma_modelsim": "PASS_DIRECTED",
+    "endpoint_verilator": "PASS_DIRECTED_SIM_COPY",
+    "full74_with_soc_dma": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
+    "full74_evidence": "evidence/C10_FULL74_GOLDEN_20261028.json",
+    "firmware_compatibility": "FAIL_OLD_PF26_MMIO_NOT_COMPATIBLE",
+    "cdc_io_review": "PENDING",
+    "pnr_multicorner_sta": "PENDING_POST64_STOPPED_UNROUTED",
+    "bitstream": "PENDING",
+    "board_cpu_ddr_coremark_npu": "PENDING",
+    "video_touch_concurrency": "PENDING",
+    "user_field_acceptance": "PENDING"
+  },
+  "active_run": null,
+  "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
+  "last_failure": "Post64 P&R was intentionally stopped after route iteration 60 for low short-term yield: 20624 unrouted and 51503 overused; PDS logged Flow-0189/exit -1 after termination. This is not Route PASS or natural Route FAIL; no STA or bitstream.",
+  "next_action": "abank4_hybrid2 Full74 and quick SoC synthesis are complete and the candidate is rejected for P&R. Next, adapt the C10 graph74 firmware descriptor/DDR Golden contract and run directed simulation; do not start P&R until resource margin is material and timing paths are explainable.",
+  "architecture_screen": {
+    "feature640": {
+      "status": "REJECTED",
+      "reason": "DRM 411/415, LUT 116749, STA graph Memory alloc failed and Program Error Out",
+      "evidence": "A:/PDS-D750-p125-c10-feature640-r2-20261028/sim-full74-feature640-r2/RESULT.json"
+    },
+    "post64": {
+      "status": "INTENTIONALLY_STOPPED",
+      "last_iteration": 60,
+      "unrouted_nets": 20624,
+      "overused_count": 51503,
+      "evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json"
+    },
+    "abank_mapping": {
+      "status": "MODULE_SCREEN_COMPLETE",
+      "evidence": "evidence/C10_ABANK_MAPPING_20261028.json",
+      "functional_simulation": "PASS_ALL_FOUR_PLUS_HYBRID",
+      "full_lutram": "REJECTED_FOR_FULL_SOC_SCREEN",
+      "hybrid4_2": {
+        "status": "REJECTED_AFTER_FULL74_AND_SOC_SYNTHESIS",
+        "drm36k": "408.5/415",
+        "lutram": "18740/39500",
+        "lut": "115420/159800",
+        "ff": "101929/319600",
+        "drm_delta_vs_baseline": -1.5,
+        "lut_delta_vs_baseline": 7800,
+        "lutram_delta_vs_baseline": 5344,
+        "evidence": "evidence/C10_ABANK_HYBRID2_SOC_SYNTHESIS_20261028.json"
+      }
+    }
+  },
+  "npu100_clock_recovery": {
+    "status": "SYNTHESIS_DIAGNOSTIC_ONLY",
+    "evidence": "evidence/C10_NPU100_SYNTHESIS_20261028.json",
+    "npu_fmax_mhz": 99.453,
+    "npu100_to_soc125_setup_wns_ns": -0.736,
+    "npu100_to_npu100_setup_wns_ns": -0.055,
+    "drm36k": "410/415",
+    "pnr_allowed": false
+  },
+  "latest_full74": {
+    "status": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
+    "evidence": "evidence/C10_FULL74_GOLDEN_20261028.json",
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "cpu_cycles": 5329519,
+    "hardware_cycles": 5328679,
+    "ddr_aw": 18404,
+    "ddr_b": 18404,
+    "ddr_ar": 42172,
+    "verified_bytes": 17555200,
+    "complete_soc_pnr_sta": "PENDING",
+    "board": "PENDING"
+  },
+  "latest_abankhybrid2_full74": {
+    "status": "PASS_ENDPOINT_SHARED_DMA_NOMINAL_ONLY",
+    "evidence": "evidence/C10_ABANK_HYBRID2_SOC_SYNTHESIS_20261028.json",
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "cpu_cycles": 5329519,
+    "hardware_cycles": 5328679,
+    "ddr_aw": 18404,
+    "ddr_b": 18404,
+    "ddr_ar": 42172,
+    "verified_bytes": 17555200,
+    "soc_synthesis": "PASS_SYNTHESIS_ONLY",
+    "pnr": "REJECTED_FOR_PNR",
+    "board": "PENDING"
+  },
+  "firmware_contract_audit": {
+    "status": "PARTIAL_ADAPTATION_ONLY",
+    "evidence": "evidence/C10_FIRMWARE_CONTRACT_AUDIT_20261028.json",
+    "graph74_descriptor_programming": false,
+    "ddr_golden_validation": false,
+    "full_graph_submit": false
+  },
+  "frozen_v1_history": {
   "updated_at": "2026-10-23",
   "worktree": "A:\\PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc125-host-yunet-v1",
@@ -94,4 +213,5 @@
   ],
   "last_failure": "RESOLVED: legacy snapshot/rtl junction aliases tracked NPU RTL;37 archived originals restored byte-for-byte,alias removed,526-input SHA check PASS. Cleanup now rejects aliased ancestors.",
   "next_action": "V1 archive only; final SHA/remote check at A:/PDS-D750-local-archive-20261023/V1_FINAL_REMOTE_CHECK.json. Stop after final sync; no V2,main merge,Tag/Release or board use."
+  }
 }

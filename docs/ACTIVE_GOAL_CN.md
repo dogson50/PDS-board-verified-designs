@@ -1,6 +1,19 @@
 # 当前目标：D750 SoC V1 封存与安全整理
 
-更新：2026-10-23。用户最新指令覆盖历史自动推送/发布安排。本轮不启动 V2，不改变验收版设计。
+## 2026-10-28 当前目标：接入优化 P125 C10 NPU
+
+用户已明确授权接入 `https://github.com/dogson50/p125-npu-yolov8-d750`。以下新目标覆盖下文已完成的 V1 封存阶段限制。
+
+1. 保护冻结 V1 分支 `feat/d750-soc125-host-yunet-v1`（`4ba248f`）、验收二进制和原 CPU175 物理基线，不修改 main。
+2. 在现有工作树的 `feat/d750-soc-p125-c10-integration` 开发；不复制完整工程。正式上游固定为 `e0e73dcae506f75264b8a3015470fbe2234d2b66` / `c10_geometry_precompute`，精确采用49份生产RTL及配套ROM，不混入ARCH67或独立候选。
+3. 首轮维持 CPU125/NPU50、CPU Cache 与完整外设。核对 MMIO、IRQ、NW/NR、共享DMA、DDR地址和Fence、CDC/复位、ROM及Boot。确认旧PF26接口/固件差异，必须适配而非仅替换文件。
+4. 上游已有同源完整74正常档Golden与综合时序，但压力档、P&R、整机及实板仍未验收。新SoC从PENDING开始，完成相关ModelSim回归、真实资源分析、P&R/多角STA，合格后再生成bitstream、共享锁易失JTAG和实板验证。
+5. 复用B044视频、LCD/GT911和既有CPU/DDR；保留一个物理DMA owner。不得删功能、伪造异步时序豁免或将主机YuNet冒充NPU推理。
+6. 新版需重新通过 CPU/DDR/CoreMark、NPU真实计算及Golden、视频/触摸并发和用户现场验收。本轮只授权本地研发与提交，禁止Push/main合并/Tag/Release/删历史分支。
+
+## 已完成的 V1 封存阶段记录
+
+更新：2026-10-23。以下内容为历史阶段记录，不是当前开发禁令。
 
 ## 已验收版本
 
@@ -28,3 +41,19 @@ CPU125/NPU50、`ENABLE_NPU=1`、Scratchpad4×128、CPU Cache 未削减、R0 UDP 
 ## 完成标准
 
 V1 远端分支正常上传并核验，验收二进制哈希不变，交接检查通过；安全清理真实执行且可恢复；报告少量暂留项目。main 不合并，V2 不启动。下一轮功能更新需新的验收与上传授权。
+# 2026-10-28 最新覆盖：功能优先，性能后恢复
+
+阶段一的最高优先级是获得功能真实、资源合法、时序通过并可上板运行的完整 C10 SoC。CPU 首先尝试 **125 MHz**，必要时可尝试 **100 MHz 或更低的诊断频率**；NPU 时钟独立使用 50 MHz 或更低的合法配置。100 MHz 及以下只能作为工程验证候选，不能冒充高性能定版。CPU150/175 MHz 改为阶段二的性能恢复目标，原 175 MHz CPU 物理成果继续只读保留。
+
+接下来的顺序是：先完成资源归因和完整 graph74 语义/Golden 验证，再以资源余量合理的候选运行限时 P&R、完整多角 STA、bitstream 和实板。任何存储复用、RAM 重映射、缓冲分时或物理约束都必须单变量、可回退并经 RTL/Golden/资源/P&R 验证。高拥塞 P&R 在保全日志、输入、约束和哈希后可以有序停止，不得把中途结果冒充 Route/STA PASS。
+
+阶段一必须保持 `ENABLE_NPU=1`、CPU Cache、DDR、Ethernet/HDMI、LCD/GT911、FreeRTOS/UART/SD 和完整 74 算子语义；不得通过删功能、缩小合法输入、断开真实 DMA/DDR、虚假 false path/multicycle 或未约束路径取得假 PASS。V1、main、原 175 MHz CPU 物理基线及上游 C10 源码不得修改，当前分支在现场验收前禁止 Push、合并 main、Tag/Release 和删分支。
+
+## 2026-10-28 最新执行覆盖：停止低收益 P&R，先做功能和资源闭环
+
+本节覆盖此前“CPU 最低 150 MHz”和“必须等待每次 P&R 自然结束”的规则。阶段一先取得真实可运行的完整 C10 SoC：CPU 首选 125 MHz，必要时允许 100 MHz 或更低的工程诊断频率；NPU 独立为 50 MHz 或更低合法配置。低于 150 MHz 的结果只能标为功能/诊断候选，CPU150/175 MHz 放到整机功能通过后的性能恢复阶段。
+
+当前 post64 已在保全日志、输入、约束和 SHA256 后有序停止，不能继续消耗时间等待自然失败。下一步优先建立 DRM/LUTRAM 分模块清单，完成完整 graph74 Golden 语义验证，再对资源有明显余量的单变量存储复用/分块候选做快速综合；只有候选通过资源筛选才进入限时 P&R、STA、bitstream 和实板。
+
+完整功能合同不变：`ENABLE_NPU=1`、CPU Cache、DDR、Ethernet/HDMI、LCD/GT911、FreeRTOS/UART/SD、真实 DMA/DDR 和完整 74 算子语义必须保留。新版本所有等级（RTL、综合、P&R、STA、bitstream、实板）分别记录，V1/独立 CPU/上游仿真不能代替新 SoC 验收。用户现场验收前禁止 Push、main 合并、Tag/Release 和删除分支。
+

@@ -192,7 +192,7 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
     rst_sync #(.STAGES(8)) u_npu_rst(.clk(npu_clk_50),
       .rst_n_in(ddr_ip_reset_n&&pll_lock&&npu_pll_locked),.rst_n_out(npu_rst_n));
 
-    npu_soc_endpoint u_npu_endpoint(
+    p125_graph74_cpu_endpoint u_npu_endpoint(
       .clk(core_clk),.rst_n(npu_link_rst_n),.npu_clk(npu_clk_50),.npu_rst_n(npu_rst_n),
       .wr_valid_i(npu_wr_valid_o),.wr_ready_o(npu_wr_ready_i),.wr_addr_i(npu_wr_addr_o),.wr_data_i(npu_wr_data_o),
       .wr_rsp_valid_o(npu_wr_rsp_valid_i),.wr_rsp_ready_i(npu_wr_rsp_ready_o),
@@ -215,7 +215,8 @@ wire  nr_valid_i,nr_done_i,nr_error_i;
 .nr_data_i(nr_data_i),
 .nr_valid_i(nr_valid_i),
 .nr_done_i(nr_done_i),
-.nr_error_i(nr_error_i));
+.nr_error_i(nr_error_i),
+.op0_visible(),.op1_visible(),.protocol_error(),.useful_products(),.products());
     end else begin : g_no_npu
         // DDR/DMA resets must not depend on a removed NPU PLL/link.
         assign npu_clk_50 = 1'b0;

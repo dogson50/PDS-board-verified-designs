@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-28",
+  "kind": "C10_NPU100_CLOCK_RECOVERY_SYNTHESIS",
+  "candidate": "A:/PDS-D750-p125-c10-npu100-20261028-r2",
+  "upstream_commit": "e0e73dcae506f75264b8a3015470fbe2234d2b66",
+  "configuration": {
+    "cpu_hz": 125000000,
+    "npu_hz": 100000000,
+    "enable_npu": 1,
+    "graph_operators": 74,
+    "cpu_cache_changed": false,
+    "pll": "npu100_pll STATIC_RATIO0=10",
+    "clock_relation": "125*40/(5*10)=100 MHz",
+    "fdc_clock": "npu_clk_100 multiply_by 4 divide_by 5"
+  },
+  "resources": {
+    "lut": "108702/159800",
+    "lutram": "13396/39500",
+    "ff": "100884/319600",
+    "drm36k": "410/415",
+    "apm": "569/740"
+  },
+  "synthesis_fmax_mhz": {
+    "npu_clk_100": 99.4530,
+    "soc_clk_125": 135.9804,
+    "ddrphy_sysclk": 141.8440,
+    "ref_clk": 212.8565,
+    "pix_clk": 241.6626
+  },
+  "setup": {
+    "npu100_to_soc125_wns_ns": -0.736,
+    "npu100_to_soc125_failing_endpoints": 1,
+    "npu100_to_npu100_wns_ns": -0.055,
+    "npu100_to_npu100_tns_ns": -0.770,
+    "npu100_to_npu100_failing_endpoints": 14,
+    "phy0_rxc_to_ref_clk_wns_ns": -0.123
+  },
+  "hold": {
+    "soc125_to_ddrphy_wns_ns": -4.114,
+    "phy0_rx_launch_to_io_wns_ns": -2.842,
+    "ref_clk_to_soc125_wns_ns": -1.850,
+    "npu100_to_soc125_whs_ns": 0.061,
+    "soc125_to_npu100_whs_ns": 0.151,
+    "npu100_to_npu100_whs_ns": 0.406
+  },
+  "recovery_removal": {
+    "recovery_failing_endpoints": 0,
+    "removal_failing_endpoints": 0,
+    "qualification": "SYNTHESIS_ONLY"
+  },
+  "runtime": {
+    "real_time": "0h:14m:31s",
+    "peak_memory_mb": 12227
+  },
+  "decision": "NPU100_CLOCK_CANDIDATE_NOT_READY_FOR_PNR: 100 MHz PLL/FDC is present and synthesizes, but NPU100 setup has real violations and DRM remains 410/415. Keep 50 MHz only as bring-up comparison; fix timing and storage before P&R."
+}

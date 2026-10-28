@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-28",
+  "kind": "C10_BPOOL_LIFETIME_AUDIT",
+  "source": "third_party/p125-npu/rtl/p125_npu_c10_20261028/p125_graph74_frontend.sv",
+  "constants": {
+    "b1_base_words": 1024,
+    "pool_words": 9216,
+    "pages": 9,
+    "paired_pages": [0, 1, 2, 3],
+    "weight_only_pages": [4],
+    "packet_reusable_pages": [5, 6, 7, 8],
+    "a_depth": 512,
+    "a_context1_base": 64
+  },
+  "current_contract": {
+    "paired_weight_pages": "two 2048x256 RAM pairs; pages0..3",
+    "shared_weight_pages": "pages4..8, each 1024x256",
+    "packet_ports": "four independent 1R1W queues on pages5..8",
+    "phase_exclusion": "packet_phase forbids weight access to packet-reserved pages",
+    "context_protection": ["a_collision", "weight_collision", "Fence", "half_write_mask"]
+  },
+  "lifecycle_status": "CURRENT_PHASE_REUSE_ALREADY_PRESENT",
+  "proposed_schemes": [
+    {
+      "name": "P4_P5_DEEP_BANK",
+      "theoretical_drm_lower_bound_saving": 1,
+      "risk": "page-select mux, shared 1R1W arbitration, packet/weight fence and CDC",
+      "status": "HYPOTHESIS_NOT_IMPLEMENTED"
+    },
+    {
+      "name": "P4_P8_FIVE_PAGE_POOL",
+      "theoretical_drm_lower_bound_saving": 4,
+      "risk": "non-power-of-two 5120 depth, decode/route pressure, four packet ports",
+      "status": "HYPOTHESIS_NOT_IMPLEMENTED"
+    }
+  ],
+  "qualification": {
+    "full74": "PENDING_FOR_NEW_SCHEMES",
+    "quick_soc_synthesis": "PENDING",
+    "pnr_sta": "NOT_ALLOWED_BEFORE_SCREEN",
+    "board": "PENDING"
+  }
+}

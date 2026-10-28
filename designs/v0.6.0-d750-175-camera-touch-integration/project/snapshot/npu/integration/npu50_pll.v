@@ -15,7 +15,12 @@
 //////////////////////////////////////////////////////////////////////////////
 `timescale 1ns/10fs
 
-module npu50_pll (
+module npu50_pll #(
+    // The default preserves the frozen V1/bring-up clock.  The 100 MHz
+    // wrapper below uses the same GPLL topology with only CLKOUT0 divided
+    // by 10 instead of 20.
+    parameter integer OUTPUT_MHZ = 50
+) (
     
     output wire clkout0,
     
@@ -34,7 +39,7 @@ module npu50_pll (
     
     localparam integer STATIC_RATIOM    = 1; //@IPC int 1,128 
     
-    localparam real    STATIC_RATIO0    = 20.0; //@IPC int 1.0000,128.0000 
+    localparam real    STATIC_RATIO0    = (OUTPUT_MHZ == 100) ? 10.0 : 20.0; //@IPC int 1.0000,128.0000 
         
     localparam integer STATIC_RATIO1    = 8; //@IPC int 1,128 
     
@@ -52,7 +57,7 @@ module npu50_pll (
         
     localparam integer STATIC_RATIOPHY  = 1; //@IPC int 1,128 
     
-    localparam integer STATIC_DUTY0     = 20; //@IPC int 2,255
+    localparam integer STATIC_DUTY0     = (OUTPUT_MHZ == 100) ? 10 : 20; //@IPC int 2,255
     
     localparam integer STATIC_DUTY1     = 8; //@IPC int 2,255
     
@@ -364,4 +369,17 @@ module npu50_pll (
     .APB_WDATA      (apb_wdata[15:0])   
 );
 
+endmodule
+
+// C10's original NPU clock contract is 100 MHz from the 125 MHz board
+// reference.  Keep it as a separately named wrapper so a 50 MHz bring-up
+// build cannot be mistaken for the production C10 target.
+module npu100_pll (
+    output wire clkout0,
+    input  wire clkin1,
+    output wire lock
+);
+    npu50_pll #(.OUTPUT_MHZ(100)) u_npu100_gpll (
+        .clkout0(clkout0), .clkin1(clkin1), .lock(lock)
+    );
 endmodule

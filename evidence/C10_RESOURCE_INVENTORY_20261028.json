@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-28",
+  "kind": "C10_STORAGE_RESOURCE_INVENTORY",
+  "source": "third_party/p125-npu/rtl/p125_npu_c10_20261028",
+  "configuration": {"cpu_hz": 125000000, "npu_hz": 50000000, "enable_npu": 1, "scratchpad": "upstream_exact"},
+  "synthesis_snapshot": {
+    "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+    "lut": "107620/159800",
+    "lutram": "13396/39500",
+    "ff": "101026/319600",
+    "drm36k": "410/415",
+    "apm": "569/740",
+    "soc_clk_125_fmax_mhz": 140.5086,
+    "npu_clk_50_fmax_mhz": 86.3782,
+    "qualification": "SYNTHESIS_ONLY"
+  },
+  "logical_storage": [
+    {"module": "runtime.paired_weight_pages", "source_line": "p125_graph74_frontend.sv:292", "instances": 4, "width_bits": 128, "depth": 2048, "logical_bits": 1048576, "mapping": "DRM", "naive_36k_lower_bound": 29, "reported_hierarchy_drm": 91, "note": "Two 1R1W weight page pairs; preserve independent half writes and reads."},
+    {"module": "runtime.shared_weight_pages", "source_line": "p125_graph74_frontend.sv:303", "instances": 10, "width_bits": 128, "depth": 1024, "logical_bits": 1310720, "mapping": "DRM", "naive_36k_lower_bound": 36, "reported_hierarchy_drm": 91, "note": "Pages 5..8 are phase-shared with packet queues; page 4 is weight-only."},
+    {"module": "runtime.A_bank", "source_line": "p125_graph74_frontend.sv:229", "instances": 32, "width_bits": 72, "depth": 512, "logical_bits": 1179648, "mapping": "DRM", "naive_36k_lower_bound": 32, "reported_hierarchy_drm": 91, "note": "EXTERNAL_UPPER=1 leaves rows 32..63 in the shared upper pool."},
+    {"module": "runtime.carry_banks", "source_line": "p125_graph74_frontend.sv:182", "instances": 4, "width_bits": 64, "depth": 32, "logical_bits": 8192, "mapping": "LUTRAM", "naive_36k_lower_bound": 1, "reported_hierarchy_drm": 91, "note": "Small carry state; not a DRM reduction target."},
+    {"module": "runtime.bias_banks", "source_line": "p125_graph74_frontend.sv:363", "instances": 64, "width_bits": 32, "depth": 8, "logical_bits": 16384, "mapping": "LUTRAM", "naive_36k_lower_bound": 1, "reported_hierarchy_drm": 91, "note": "Two context copies and eight tiles per bank."},
+    {"module": "feature_storage_pool", "source_line": "p125_graph74_fabric.sv:1048", "instances": 4, "width_bits": 128, "depth": 1920, "logical_bits": 983040, "mapping": "DRM", "naive_36k_lower_bound": 27, "reported_hierarchy_drm": 32, "note": "Four independent 1R1W banks; three phase clients broadcast reads."},
+    {"module": "upper_sppf_storage_pool", "source_line": "p125_upper_sppf_storage_pool.sv:82", "instances": 32, "width_bits": 72, "depth": 512, "logical_bits": 1179648, "mapping": "DRM", "naive_36k_lower_bound": 32, "reported_hierarchy_drm": 32, "note": "Already phase-reused across RGB, mirror/history/align and upper A."},
+    {"module": "mirror_storage_pool.payload", "source_line": "p125_mirror_storage_pool.sv:101", "instances": 6, "width_bits": 128, "depth_sum": 2560, "logical_bits": 655360, "mapping": "DRM", "naive_36k_lower_bound": 18, "reported_hierarchy_drm": 20, "note": "Two banks, three segmented depths; canonical quant/activated representation."},
+    {"module": "mirror_storage_pool.mode", "source_line": "p125_mirror_storage_pool.sv:102", "instances": 6, "width_bits": 2, "depth_sum": 2560, "logical_bits": 10240, "mapping": "LUTRAM", "naive_36k_lower_bound": 1, "reported_hierarchy_drm": 20, "note": "Mode metadata follows canonical mirror payload."},
+    {"module": "retirement_storage_pool", "source_line": "p125_graph74_fabric.sv:1127", "instances": 16, "width_bits": 33, "depth_sum": 768, "logical_bits": 202752, "mapping": "DRM", "naive_36k_lower_bound": 6, "reported_hierarchy_drm": 8, "note": "Two regions with mesh-select broadcast; shared phase contract is timing-sensitive."},
+    {"module": "upsample", "source_line": "p125_graph74_upsample.sv:13", "instances": 1, "width_bits": 128, "depth": 640, "logical_bits": 81920, "mapping": "DRM", "naive_36k_lower_bound": 3, "reported_hierarchy_drm": 0, "note": "Two row banks reused between op36 and op41."},
+    {"module": "post_candidate_records", "source_line": "bbl_npu_yolo_post_candidate.sv:876", "instances": 2, "width_bits": 184, "depth": 300, "logical_bits": 110400, "mapping": "DRM/LUTRAM_BY_DEPTH", "naive_36k_lower_bound": 6, "reported_hierarchy_drm": 0, "note": "MAX_CANDIDATES is not the current dominant DRM source; do not use depth reduction as the first structural fix."}
+  ],
+  "next_candidate": {
+    "status": "NOT_YET_MODIFIED",
+    "proposal": "Audit runtime weight-page lifetime and context overlap, then prototype one phase-exclusive B-pool reuse scheme with exact DDR address and 1R1W port invariants.",
+    "must_preserve": ["all 74 operators", "real DDR transactions", "two-context fence semantics", "weight half-write masks", "full74 Golden output"],
+    "screening_order": ["RTL directed invariants", "fresh full74 nominal", "quick synthesis", "resource margin", "limited P&R only if DRM has material headroom"],
+    "do_not_claim": ["resource reduction before synthesis", "P&R/STA PASS before route", "board PASS from endpoint simulation"]
+  }
+}
