@@ -1,0 +1,308 @@
+{
+  "kind": "C10_ARCHITECTURE_RESOURCE_AND_RUNTIME_AUDIT",
+  "status": "ARCHITECTURE_SCREEN_ONLY",
+  "mapping_evidence": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RAM_MAPPING_ATTRIBUTION_20261028.json",
+  "lifetime_evidence": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_STORAGE_LIFETIME_20261028.json",
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_fabric.sv": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_packet_merge.sv": "759b0313b6c77106b6c3dcdcd609acb3b0f58ca71ddd107386d5e58e469bf242",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\sim\\latest_c10\\rtl_support\\tb_graph74.sv": "999cc90da738b2d4702cc89cd680c0ddd491365d9507e78912327333bb950620",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\npu_service.c": "e6767a0267eb8c4fdd9acbe1d40a077bac0324291edb8e7d14c8b63282f552d5"
+  },
+  "phase_contract": {
+    "queue_phase_expression": true,
+    "packet_disabled_during_op1": true,
+    "pool_empty_required_on_phase_change": true,
+    "prefix_and_chain_are_mutually_selected": true,
+    "packet_merge_has_fence": true,
+    "packet_payload_has_explicit_external_pages": true,
+    "frontend_has_disjoint_context_bases": true,
+    "frontend_checks_native_read_write_alias": true,
+    "tb_checks_prefetch_drain_and_fence": true,
+    "tb_checks_packet_order_and_phase_reset": true,
+    "all_static_guards_present": true
+  },
+  "runtime_contract": {
+    "graph74_descriptor_loop": true,
+    "mmio_ordering_fences": true,
+    "irq_clear_and_eoi": true,
+    "timeout_guard": true,
+    "software_ddr_payload_loader": false,
+    "cache_maintenance_api": false,
+    "software_ddr_payload_loader_exact": false,
+    "cache_maintenance_api_exact": false,
+    "software_owns_real_payload": false,
+    "cache_dma_coherency_proven": false,
+    "status": "MMIO_DESCRIPTOR_CONTRACT_ONLY"
+  },
+  "resource_budget": {
+    "baseline_post_pack": {
+      "drm36k": 398,
+      "drm18k": 24,
+      "drm_equivalent": 410.0,
+      "lut": 107620,
+      "lutram": 13396
+    },
+    "abankhybrid2_post_pack": {
+      "drm36k": 396,
+      "drm18k": 25,
+      "drm_equivalent": 408.5,
+      "lut": 115420,
+      "lutram": 18740
+    },
+    "compensation": [
+      {
+        "hierarchy": "runtime.abank",
+        "baseline_equivalent_drm": 31,
+        "hybrid_equivalent_drm": 16,
+        "delta": -15,
+        "evidence": "mapped group lines and abank hierarchy in both synthesis logs"
+      },
+      {
+        "hierarchy": "runtime.shared_weight_pages",
+        "delta_equivalent_drm": 10,
+        "evidence": "hybrid Adm-4088 shortage/automatic LUTRAM conversion for pages 4..8; exact capacity is tool-packed"
+      },
+      {
+        "hierarchy": "prefix01",
+        "delta_equivalent_drm": 2,
+        "evidence": "hybrid mapped instances and prefix01 RAM/copy warnings"
+      },
+      {
+        "hierarchy": "u_cpu_ddr_storage",
+        "delta_equivalent_drm": 2,
+        "evidence": "hybrid CPU DDR RAM grouping changed while CPU Cache contract stayed unchanged"
+      },
+      {
+        "hierarchy": "pf_next_op",
+        "delta_equivalent_drm": 1,
+        "evidence": "new hybrid control state; one DRM18K-equivalent mapping line"
+      }
+    ]
+  },
+  "largest_lifetime_buffers": [
+    {
+      "address": "0x01140100",
+      "bytes": 1638400,
+      "producer_op": 0,
+      "first_consumer_op": 1,
+      "last_consumer_op": 1,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x012d0200",
+      "bytes": 819200,
+      "producer_op": 1,
+      "first_consumer_op": 2,
+      "last_consumer_op": 2,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01398300",
+      "bytes": 819200,
+      "producer_op": 2,
+      "first_consumer_op": 3,
+      "last_consumer_op": 6,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0158c700",
+      "bytes": 819200,
+      "producer_op": 6,
+      "first_consumer_op": 6,
+      "last_consumer_op": 7,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01b90200",
+      "bytes": 819200,
+      "producer_op": 41,
+      "first_consumer_op": 41,
+      "last_consumer_op": 42,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01fb7c00",
+      "bytes": 512000,
+      "producer_op": 59,
+      "first_consumer_op": 60,
+      "last_consumer_op": 60,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x02034d00",
+      "bytes": 512000,
+      "producer_op": 60,
+      "first_consumer_op": 61,
+      "last_consumer_op": 61,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x020b1e00",
+      "bytes": 512000,
+      "producer_op": 61,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01460400",
+      "bytes": 409600,
+      "producer_op": 3,
+      "first_consumer_op": 4,
+      "last_consumer_op": 4,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x014c4500",
+      "bytes": 409600,
+      "producer_op": 4,
+      "first_consumer_op": 5,
+      "last_consumer_op": 5,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01528600",
+      "bytes": 409600,
+      "producer_op": 5,
+      "first_consumer_op": 6,
+      "last_consumer_op": 6,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01654800",
+      "bytes": 409600,
+      "producer_op": 7,
+      "first_consumer_op": 8,
+      "last_consumer_op": 8,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x016b8900",
+      "bytes": 409600,
+      "producer_op": 8,
+      "first_consumer_op": 9,
+      "last_consumer_op": 15,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01849000",
+      "bytes": 409600,
+      "producer_op": 15,
+      "first_consumer_op": 15,
+      "last_consumer_op": 42,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a95d00",
+      "bytes": 409600,
+      "producer_op": 36,
+      "first_consumer_op": 36,
+      "last_consumer_op": 37,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01c58300",
+      "bytes": 409600,
+      "producer_op": 42,
+      "first_consumer_op": 43,
+      "last_consumer_op": 45,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01d20600",
+      "bytes": 409600,
+      "producer_op": 45,
+      "first_consumer_op": 45,
+      "last_consumer_op": 59,
+      "consumer_count": 4,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e8b900",
+      "bytes": 409600,
+      "producer_op": 56,
+      "first_consumer_op": 57,
+      "last_consumer_op": 57,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01eefa00",
+      "bytes": 409600,
+      "producer_op": 57,
+      "first_consumer_op": 58,
+      "last_consumer_op": 58,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01f53b00",
+      "bytes": 409600,
+      "producer_op": 58,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    }
+  ],
+  "candidates": {
+    "rank1_phase_exclusive_weight_packet_overlay": {
+      "expected_drm_direction": "up to 10 equivalent DRM, subject to real RAM packing",
+      "mechanism": "Reuse external B pages only after queue_phase disables packet traffic and pool_empty is observed; preserve 1R1W, 128-packet chunks, half-write masks and producer Fence/ACK.",
+      "verification": [
+        "static phase/Fence guard audit",
+        "module RTL scoreboard",
+        "full74 DDR transaction identity",
+        "quick SoC synthesis"
+      ],
+      "risk": "high: a missed outstanding packet or prefetch write corrupts graph state",
+      "reject_if": [
+        "any packet/weight overlap",
+        "changed AW/B/AR counts",
+        "Golden mismatch",
+        "no measured DRM margin"
+      ]
+    },
+    "rank2_streamed_feature_sppf_ping_pong": {
+      "expected_drm_direction": "roughly 20-30 equivalent DRM if only two feature banks remain",
+      "mechanism": "Move phase-exclusive feature/SPPF intermediates to DDR-backed bounded ping-pong windows; retire only after Fence/ACK and preserve three-reader bandwidth.",
+      "verification": [
+        "lifetime proof with context overlap",
+        "DDR bandwidth model",
+        "module backpressure simulation",
+        "full74 Golden",
+        "quick SoC synthesis"
+      ],
+      "risk": "very high: changes window-reader backpressure and DDR arbitration",
+      "reject_if": [
+        "any context overlap not covered",
+        "latency/DDR traffic changes without model",
+        "Golden or reset mismatch"
+      ]
+    }
+  },
+  "decision": {
+    "abankhybrid2": "REJECTED_FOR_PNR: measured 408.5/415 DRM, LUT +7800 and LUTRAM +5344; module saving was absorbed by post-pack remapping.",
+    "next_candidate": "rank1_phase_exclusive_weight_packet_overlay",
+    "pnr_ready": false,
+    "reason": "No structural candidate has yet produced measured whole-SoC DRM headroom; keep P&R stopped until quick synthesis shows material margin."
+  }
+}

@@ -74,7 +74,7 @@ def prepare(output: Path, cpu_hz: int) -> None:
         ("当前显示版本NPU关闭", "NPU硬件另行实测"),
     ):
         replace_once(ui, old, new)
-    for name in ("npu_service.c", "npu_service.h"):
+    for name in ("npu_service.c", "npu_service.h", "graph74.h"):
         shutil.copy2(Path(__file__).resolve().parents[1] / "software" / name, demo / "app" / name)
     for path in (demo / "app/main.c", demo / "app/gt911.c"):
         replace_once(path, '#include "benchmark_service.h"',

@@ -1,0 +1,806 @@
+{
+  "kind": "C10_GRAPH74_STORAGE_LIFETIME_SCREEN",
+  "status": "ARCHITECTURAL_SCREEN_ONLY",
+  "graph74": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\graph74.h",
+  "graph74_sha256": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+  "descriptor_count": 74,
+  "operator_kind_counts": {
+    "1": 63,
+    "2": 6,
+    "3": 3,
+    "4": 2
+  },
+  "phases": [
+    {
+      "phase": "op0",
+      "first_op": 0,
+      "last_op": 1,
+      "kinds": [
+        1
+      ],
+      "weight_addresses": [
+        67108864,
+        67239936
+      ],
+      "dst_bytes": 2457600
+    },
+    {
+      "phase": "generic_graph",
+      "first_op": 2,
+      "last_op": 30,
+      "kinds": [
+        1,
+        2
+      ],
+      "weight_addresses": [
+        67502080,
+        67764224,
+        67895296,
+        68026368,
+        68288512,
+        68812800,
+        69337088,
+        69599232,
+        69861376,
+        70123520,
+        70385664,
+        70909952,
+        71958528,
+        73007104,
+        73531392,
+        74055680,
+        74579968,
+        75104256,
+        76152832,
+        78249984,
+        80347136,
+        81395712,
+        82444288
+      ],
+      "dst_bytes": 7014400
+    },
+    {
+      "phase": "chain_and_post",
+      "first_op": 31,
+      "last_op": 73,
+      "kinds": [
+        1,
+        3,
+        4
+      ],
+      "weight_addresses": [
+        84541440,
+        85590016,
+        87687168,
+        88735744,
+        89260032,
+        89784320,
+        90832896,
+        91357184,
+        91619328,
+        91881472,
+        92405760,
+        92930048,
+        93978624,
+        94502912,
+        95027200,
+        96075776,
+        97124352,
+        99221504,
+        100270080,
+        101318656,
+        103415808,
+        103940096,
+        104464384,
+        104988672,
+        105644032,
+        106299392,
+        106954752,
+        107479040,
+        108003328,
+        108527616,
+        109182976,
+        109838336,
+        110493696,
+        111017984,
+        111542272,
+        112066560,
+        112721920,
+        113377280
+      ],
+      "dst_bytes": 8083200
+    }
+  ],
+  "buffer_lifetimes": [
+    {
+      "address": "0x01140100",
+      "bytes": 1638400,
+      "producer_op": 0,
+      "first_consumer_op": 1,
+      "last_consumer_op": 1,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x012d0200",
+      "bytes": 819200,
+      "producer_op": 1,
+      "first_consumer_op": 2,
+      "last_consumer_op": 2,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01398300",
+      "bytes": 819200,
+      "producer_op": 2,
+      "first_consumer_op": 3,
+      "last_consumer_op": 6,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01460400",
+      "bytes": 409600,
+      "producer_op": 3,
+      "first_consumer_op": 4,
+      "last_consumer_op": 4,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x014c4500",
+      "bytes": 409600,
+      "producer_op": 4,
+      "first_consumer_op": 5,
+      "last_consumer_op": 5,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01528600",
+      "bytes": 409600,
+      "producer_op": 5,
+      "first_consumer_op": 6,
+      "last_consumer_op": 6,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0158c700",
+      "bytes": 819200,
+      "producer_op": 6,
+      "first_consumer_op": 6,
+      "last_consumer_op": 7,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01654800",
+      "bytes": 409600,
+      "producer_op": 7,
+      "first_consumer_op": 8,
+      "last_consumer_op": 8,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x016b8900",
+      "bytes": 409600,
+      "producer_op": 8,
+      "first_consumer_op": 9,
+      "last_consumer_op": 15,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0171ca00",
+      "bytes": 204800,
+      "producer_op": 9,
+      "first_consumer_op": 10,
+      "last_consumer_op": 10,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0174eb00",
+      "bytes": 204800,
+      "producer_op": 10,
+      "first_consumer_op": 11,
+      "last_consumer_op": 11,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01780c00",
+      "bytes": 204800,
+      "producer_op": 11,
+      "first_consumer_op": 12,
+      "last_consumer_op": 15,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x017b2d00",
+      "bytes": 204800,
+      "producer_op": 12,
+      "first_consumer_op": 13,
+      "last_consumer_op": 15,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x017e4e00",
+      "bytes": 204800,
+      "producer_op": 13,
+      "first_consumer_op": 14,
+      "last_consumer_op": 14,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01816f00",
+      "bytes": 204800,
+      "producer_op": 14,
+      "first_consumer_op": 15,
+      "last_consumer_op": 15,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01849000",
+      "bytes": 409600,
+      "producer_op": 15,
+      "first_consumer_op": 15,
+      "last_consumer_op": 42,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x018ad100",
+      "bytes": 204800,
+      "producer_op": 16,
+      "first_consumer_op": 17,
+      "last_consumer_op": 17,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x018df200",
+      "bytes": 204800,
+      "producer_op": 17,
+      "first_consumer_op": 18,
+      "last_consumer_op": 24,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01911300",
+      "bytes": 102400,
+      "producer_op": 18,
+      "first_consumer_op": 19,
+      "last_consumer_op": 19,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0192a400",
+      "bytes": 102400,
+      "producer_op": 19,
+      "first_consumer_op": 20,
+      "last_consumer_op": 20,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01943500",
+      "bytes": 102400,
+      "producer_op": 20,
+      "first_consumer_op": 21,
+      "last_consumer_op": 24,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0195c600",
+      "bytes": 102400,
+      "producer_op": 21,
+      "first_consumer_op": 22,
+      "last_consumer_op": 24,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01975700",
+      "bytes": 102400,
+      "producer_op": 22,
+      "first_consumer_op": 23,
+      "last_consumer_op": 23,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0198e800",
+      "bytes": 102400,
+      "producer_op": 23,
+      "first_consumer_op": 24,
+      "last_consumer_op": 24,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x019a7900",
+      "bytes": 204800,
+      "producer_op": 24,
+      "first_consumer_op": 24,
+      "last_consumer_op": 37,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x019d9a00",
+      "bytes": 102400,
+      "producer_op": 25,
+      "first_consumer_op": 26,
+      "last_consumer_op": 26,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x019f2b00",
+      "bytes": 102400,
+      "producer_op": 26,
+      "first_consumer_op": 27,
+      "last_consumer_op": 30,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a0bc00",
+      "bytes": 51200,
+      "producer_op": 27,
+      "first_consumer_op": 28,
+      "last_consumer_op": 28,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a18500",
+      "bytes": 51200,
+      "producer_op": 28,
+      "first_consumer_op": 29,
+      "last_consumer_op": 29,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a24e00",
+      "bytes": 51200,
+      "producer_op": 29,
+      "first_consumer_op": 30,
+      "last_consumer_op": 30,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a31700",
+      "bytes": 102400,
+      "producer_op": 30,
+      "first_consumer_op": 30,
+      "last_consumer_op": 31,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a4a800",
+      "bytes": 51200,
+      "producer_op": 31,
+      "first_consumer_op": 32,
+      "last_consumer_op": 35,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a57100",
+      "bytes": 51200,
+      "producer_op": 32,
+      "first_consumer_op": 33,
+      "last_consumer_op": 35,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a63a00",
+      "bytes": 51200,
+      "producer_op": 33,
+      "first_consumer_op": 34,
+      "last_consumer_op": 35,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a70300",
+      "bytes": 51200,
+      "producer_op": 34,
+      "first_consumer_op": 35,
+      "last_consumer_op": 35,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a7cc00",
+      "bytes": 102400,
+      "producer_op": 35,
+      "first_consumer_op": 35,
+      "last_consumer_op": 52,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01a95d00",
+      "bytes": 409600,
+      "producer_op": 36,
+      "first_consumer_op": 36,
+      "last_consumer_op": 37,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01af9e00",
+      "bytes": 204800,
+      "producer_op": 37,
+      "first_consumer_op": 38,
+      "last_consumer_op": 40,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01b2bf00",
+      "bytes": 102400,
+      "producer_op": 38,
+      "first_consumer_op": 39,
+      "last_consumer_op": 39,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01b45000",
+      "bytes": 102400,
+      "producer_op": 39,
+      "first_consumer_op": 40,
+      "last_consumer_op": 40,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01b5e100",
+      "bytes": 204800,
+      "producer_op": 40,
+      "first_consumer_op": 40,
+      "last_consumer_op": 47,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01b90200",
+      "bytes": 819200,
+      "producer_op": 41,
+      "first_consumer_op": 41,
+      "last_consumer_op": 42,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01c58300",
+      "bytes": 409600,
+      "producer_op": 42,
+      "first_consumer_op": 43,
+      "last_consumer_op": 45,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01cbc400",
+      "bytes": 204800,
+      "producer_op": 43,
+      "first_consumer_op": 44,
+      "last_consumer_op": 44,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01cee500",
+      "bytes": 204800,
+      "producer_op": 44,
+      "first_consumer_op": 45,
+      "last_consumer_op": 45,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01d20600",
+      "bytes": 409600,
+      "producer_op": 45,
+      "first_consumer_op": 45,
+      "last_consumer_op": 59,
+      "consumer_count": 4,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01d84700",
+      "bytes": 102400,
+      "producer_op": 46,
+      "first_consumer_op": 47,
+      "last_consumer_op": 59,
+      "consumer_count": 2,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01d9d800",
+      "bytes": 204800,
+      "producer_op": 47,
+      "first_consumer_op": 47,
+      "last_consumer_op": 50,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01dcf900",
+      "bytes": 102400,
+      "producer_op": 48,
+      "first_consumer_op": 49,
+      "last_consumer_op": 49,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01de8a00",
+      "bytes": 102400,
+      "producer_op": 49,
+      "first_consumer_op": 50,
+      "last_consumer_op": 50,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e01b00",
+      "bytes": 204800,
+      "producer_op": 50,
+      "first_consumer_op": 50,
+      "last_consumer_op": 65,
+      "consumer_count": 4,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e33c00",
+      "bytes": 51200,
+      "producer_op": 51,
+      "first_consumer_op": 52,
+      "last_consumer_op": 52,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e40500",
+      "bytes": 102400,
+      "producer_op": 52,
+      "first_consumer_op": 52,
+      "last_consumer_op": 55,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e59600",
+      "bytes": 51200,
+      "producer_op": 53,
+      "first_consumer_op": 54,
+      "last_consumer_op": 54,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e65f00",
+      "bytes": 51200,
+      "producer_op": 54,
+      "first_consumer_op": 55,
+      "last_consumer_op": 55,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e72800",
+      "bytes": 102400,
+      "producer_op": 55,
+      "first_consumer_op": 55,
+      "last_consumer_op": 71,
+      "consumer_count": 3,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01e8b900",
+      "bytes": 409600,
+      "producer_op": 56,
+      "first_consumer_op": 57,
+      "last_consumer_op": 57,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01eefa00",
+      "bytes": 409600,
+      "producer_op": 57,
+      "first_consumer_op": 58,
+      "last_consumer_op": 58,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01f53b00",
+      "bytes": 409600,
+      "producer_op": 58,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x01fb7c00",
+      "bytes": 512000,
+      "producer_op": 59,
+      "first_consumer_op": 60,
+      "last_consumer_op": 60,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x02034d00",
+      "bytes": 512000,
+      "producer_op": 60,
+      "first_consumer_op": 61,
+      "last_consumer_op": 61,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x020b1e00",
+      "bytes": 512000,
+      "producer_op": 61,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0212ef00",
+      "bytes": 102400,
+      "producer_op": 62,
+      "first_consumer_op": 63,
+      "last_consumer_op": 63,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x02148000",
+      "bytes": 102400,
+      "producer_op": 63,
+      "first_consumer_op": 64,
+      "last_consumer_op": 64,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x02161100",
+      "bytes": 102400,
+      "producer_op": 64,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x0217a200",
+      "bytes": 128000,
+      "producer_op": 65,
+      "first_consumer_op": 66,
+      "last_consumer_op": 66,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x02199700",
+      "bytes": 128000,
+      "producer_op": 66,
+      "first_consumer_op": 67,
+      "last_consumer_op": 67,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021b8c00",
+      "bytes": 128000,
+      "producer_op": 67,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021d8100",
+      "bytes": 25600,
+      "producer_op": 68,
+      "first_consumer_op": 69,
+      "last_consumer_op": 69,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021de600",
+      "bytes": 25600,
+      "producer_op": 69,
+      "first_consumer_op": 70,
+      "last_consumer_op": 70,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021e4b00",
+      "bytes": 25600,
+      "producer_op": 70,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021eb000",
+      "bytes": 32000,
+      "producer_op": 71,
+      "first_consumer_op": 72,
+      "last_consumer_op": 72,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021f2e00",
+      "bytes": 32000,
+      "producer_op": 72,
+      "first_consumer_op": 73,
+      "last_consumer_op": 73,
+      "consumer_count": 1,
+      "overlap_conservative": true
+    },
+    {
+      "address": "0x021fac00",
+      "bytes": 32000,
+      "producer_op": 73,
+      "first_consumer_op": null,
+      "last_consumer_op": null,
+      "consumer_count": 0,
+      "overlap_conservative": true
+    }
+  ],
+  "derived_candidates": {
+    "phase_exclusive_weight_overlay": {
+      "target": "runtime pages 5..8 versus packet payload storage",
+      "expected_drm_direction": "up to 10 equivalent DRM if one physical bank is proven phase-exclusive",
+      "required_proof": [
+        "packet_phase and weight_phase never overlap",
+        "1R1W port and half-write masks preserved",
+        "full74 DDR transaction identity unchanged"
+      ],
+      "risk": "high: current RTL already multiplexes these pages; an unsafe change corrupts prefetch or packet state"
+    },
+    "streamed_feature_ping_pong": {
+      "target": "feature_storage_pool and upper SPPF/retirement consumers",
+      "expected_drm_direction": "roughly 20-30 equivalent DRM if only two active feature banks remain",
+      "required_proof": [
+        "all consumers wait for Fence/ACK",
+        "DDR bandwidth model covers three read clients",
+        "phase and context overlap are disjoint",
+        "full74 Golden and cycle/DDR counts remain valid"
+      ],
+      "risk": "very high: changes backpressure, DDR traffic and the window reader contract"
+    }
+  },
+  "decision": "Do not modify RTL from this screen alone; use it to choose one isolated single-variable candidate."
+}

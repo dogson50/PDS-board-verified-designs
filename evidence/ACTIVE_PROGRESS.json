@@ -111,11 +111,38 @@
     "board": "PENDING"
   },
   "firmware_contract_audit": {
-    "status": "PARTIAL_ADAPTATION_ONLY",
-    "evidence": "evidence/C10_FIRMWARE_CONTRACT_AUDIT_20261028.json",
-    "graph74_descriptor_programming": false,
-    "ddr_golden_validation": false,
-    "full_graph_submit": false
+    "status": "STATIC_PASS_BUILD_PENDING",
+    "previous_audit": "evidence/C10_FIRMWARE_CONTRACT_AUDIT_20261028.json",
+    "evidence": "evidence/C10_FIRMWARE_CONTRACT_IMPLEMENTED_20261028.json",
+    "service": "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c",
+    "graph74_header": "designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h",
+    "graph74_descriptor_count": 74,
+    "graph74_descriptor_programming": true,
+    "full_graph_submit": true,
+    "post_golden_and_detection_checks": true,
+    "riscv_source_syntax": "PASS_WSL_RISCV64_UNKNOWN_ELF_GCC",
+    "firmware_binary": "PENDING_TOOLCHAIN_BUILD",
+    "soc_firmware_simulation": "PENDING",
+    "board": "PENDING",
+    "runtime_contract": "MMIO_DESCRIPTOR_CONTRACT_ONLY",
+    "software_ddr_payload_loader": "PENDING_NOT_PRESENT",
+    "cache_dma_coherency": "PENDING_NOT_PRESENT"
+  },
+  "architecture_audit": {
+    "status": "ARCHITECTURE_SCREEN_ONLY",
+    "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
+    "phase_fence_static_guards": "PASS",
+    "abankhybrid2_decision": "REJECTED_FOR_PNR",
+    "next_candidate": "phase_exclusive_weight_packet_overlay",
+    "resource_budget": {
+      "baseline_drm_equivalent": 410.0,
+      "abankhybrid2_drm_equivalent": 408.5,
+      "baseline_lut": 107620,
+      "abankhybrid2_lut": 115420,
+      "baseline_lutram": 13396,
+      "abankhybrid2_lutram": 18740
+    },
+    "pnr_ready": false
   },
   "frozen_v1_history": {
   "updated_at": "2026-10-23",

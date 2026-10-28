@@ -99,3 +99,20 @@
 - 保护冻结 V1、CPU175 物理基线、main 和上游 C10；不 Push、不合并、不启动 P&R 低收益候选、不占用板卡。
 - 不再投入 B-pool P4/P5、全 LUTRAM、MAX_CANDIDATES 或 post64 Seed 扫描。下一项最高收益任务是基于现有 C10 MMIO/共享 DMA 合同补齐 graph74 软件描述符和 DDR Golden 校验路径，再做同源定向仿真和整机快速综合；只有 DRM 有明显余量且时序路径可解释时才进入限时 P&R。
 
+## 2026-10-28 进展：C10 graph74 SoC 软件合同已补齐
+
+- 已把上游 `sim/latest_c10/firmware/graph74_main.c` 的真实启动序列移植到 `software/npu_service.c`：C10 ID/启动、OP0/OP1 握手、13 项 post 配置、`2..73` 全部 graph operation 提交与完成确认均已覆盖。
+- 驱动现在使用与上游字节一致的 `software/graph74.h`（74 项描述符，SHA256 `4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294`），并检查 4 个检测头、post Golden 字段、总 useful products 和硬件周期。
+- 新增 `tools/audit_c10_firmware_contract.py`，静态合同审计为 `STATIC_PASS_BUILD_PENDING`；RISC-V 源文件语法检查在 WSL `riscv64-unknown-elf-gcc` 下 PASS，GUI 准备脚本已验证会携带 `graph74.h`。
+- 这仍不是固件二进制、完整 SoC 仿真、P&R/STA、bitstream 或实板 PASS。当前 `build`、同源 CPU/NPU/DDR 回归、真实 DMA Golden、板测均为 `PENDING`；本机 Windows 默认路径未发现 RISC-V 工具链，后续复用 WSL/远端现有工具链完成完整构建。
+- 证据：`evidence/C10_FIRMWARE_CONTRACT_IMPLEMENTED_20261028.json`。保护 V1、CPU175、main 和上游 C10；不 Push、不合并 main、不启动新的长时间 P&R。
+
+## 2026-10-28 最新架构审计：P0 资源归因与 P1 软件边界
+
+- 新增 `tools/audit_c10_architecture.py` 和 `evidence/C10_ARCHITECTURE_DECISION_20261028.json`。审计把原始/`abankhybrid2` 的 PDS RAM 映射、graph74 生命周期、C10 phase/Fence RTL 和上游 testbench 保护条件合并到同一份证据；当前为 `ARCHITECTURE_SCREEN_ONLY`。
+- A-bank 从约 `31` 个 DRM 等效降到 `16`，但整机后打包只从 `410` 降到 `408.5`。同时 `GTP_DRM36K_E1` 为 `398→396`、`GTP_DRM18K_E1` 为 `24→25`，LUT `107620→115420`，LUTRAM `13396→18740`。补偿来自 `shared_weight_pages` 的自动 LUTRAM 替代/重打包、`prefix01`、CPU DDR 存储和新增控制状态；层级行数是归因证据，不是可相加的物理容量。因此 `abankhybrid2` 仍为 `REJECT_FOR_PNR`。
+- RTL 静态证明已覆盖：op1 阶段关闭 packet pool，phase 切换要求 `pool_empty`，prefix/chain producer 互斥，packet merge 的 128-word 分块和 Fence，frontend 两 context 的不重叠地址，以及 testbench 对 prefetch drain、B Fence、packet 顺序和 phase reset 的检查。排名第一的低成本候选是“权重页/packet phase-exclusive 复用”，但还没有改 RTL 或产生整机资源收益。
+- 最大的独立生命周期对象是 op0 产生的 `0x01140100/1,638,400 B`，其次是多处 `819,200 B` 与 `512,000 B` feature/post 缓冲。第二候选是受 Fence/ACK 保护的 feature/SPPF DDR 分层 ping-pong，理论收益更大但会改变 reader/backpressure/DDR 带宽，暂不先做。
+- `npu_service.c` 已完成 74 项描述符提交、post 配置、4 个检测结果和 useful-products 检查的静态合同；但新审计明确显示它还没有软件 DDR 输入/权重/Bias/Tensor 装载，也没有 Cache flush/invalidate 或 DMA 一致性 API。因此当前软件资格仍为 `MMIO_DESCRIPTOR_CONTRACT_ONLY`，距离真实 CPU/FreeRTOS/Cache/共享 DMA/DDR 推理 PASS 还差固件镜像构建、动态数据装载、同源 SoC 仿真和实板验证。
+- 当前没有足够余量进入真实 P&R：`408.5/415` DRM（98.43%）且 LUT/LUTRAM 已上升。下一步只做 phase-exclusive 候选的模块级 RTL/Full74 语义证明和快速整机综合；只有实测 DRM 形成明显余量、DDR 事务与 Golden 不变，才允许一次有停止条件的 P&R。继续不 Push、不合并 main、不占板卡。
+

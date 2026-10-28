@@ -1,0 +1,109 @@
+{
+  "kind": "C10_RAM_MAPPING_ATTRIBUTION",
+  "status": "SYNTHESIS_LOG_AUDIT",
+  "baseline": {
+    "log": "A:\\PDS-D750-p125-c10-integration-20261028\\prj_tasks\\syn_1\\synthesize\\run.log",
+    "sha256": "396b68f3e22fd11a7d5902c9ed9f19f3c0167ec98f1aa7a8b73b529b7a061051",
+    "resources": {
+      "GTP_DRM36K_E1": 398,
+      "GTP_DRM18K_E1": 24,
+      "GTP_RAM32X2X4": 1809,
+      "GTP_RAM64X1X4": 2562
+    },
+    "warnings": {
+      "drm_shortage_to_lutram": 19,
+      "async_read_block_ram_decomposition": 3776,
+      "dual_port_read_write_mismatch": 100,
+      "memory_alloc_failed": 0,
+      "program_error_out": 0
+    },
+    "hierarchy_line_hits": {
+      "A_bank": 894,
+      "shared_weight_pages": 3240,
+      "paired_weight_pages": 14,
+      "prefix01": 1096,
+      "cpu_ddr_storage": 3372,
+      "feature_storage": 10,
+      "upper_sppf_storage": 352,
+      "mirror_storage": 14,
+      "retirement_storage": 40,
+      "pf_next_op": 1
+    },
+    "mapped_group_lines": {
+      "GTP_DRM36K_E1": 52,
+      "GTP_DRM18K_E1": 2
+    }
+  },
+  "hybrid": {
+    "log": "A:\\PDS-D750-p125-c10-abankhybrid2-r2-20261028\\prj_tasks\\syn_1\\synthesize\\run.log",
+    "sha256": "1375c0a7ffb43b2c192dfb9681a18afcda8ea7f9cd731975cb32bfd974824449",
+    "resources": {
+      "GTP_DRM36K_E1": 396,
+      "GTP_DRM18K_E1": 25,
+      "GTP_RAM32X2X4": 1777,
+      "GTP_RAM64X1X4": 4322
+    },
+    "warnings": {
+      "drm_shortage_to_lutram": 1,
+      "async_read_block_ram_decomposition": 0,
+      "dual_port_read_write_mismatch": 101,
+      "memory_alloc_failed": 0,
+      "program_error_out": 0
+    },
+    "hierarchy_line_hits": {
+      "A_bank": 374,
+      "shared_weight_pages": 10,
+      "paired_weight_pages": 14,
+      "prefix01": 995,
+      "cpu_ddr_storage": 3391,
+      "feature_storage": 10,
+      "upper_sppf_storage": 352,
+      "mirror_storage": 14,
+      "retirement_storage": 40,
+      "pf_next_op": 0
+    },
+    "mapped_group_lines": {
+      "GTP_DRM36K_E1": 37,
+      "GTP_DRM18K_E1": 2
+    }
+  },
+  "measured_resource_delta": {
+    "drm36k": "408.5 - 410 = -1.5",
+    "lut": "115420 - 107620 = +7800",
+    "lutram": "18740 - 13396 = +5344"
+  },
+  "instance_attribution": [
+    {
+      "hierarchy": "runtime.abank",
+      "baseline_equivalent_drm": 31,
+      "hybrid_equivalent_drm": 16,
+      "delta": -15,
+      "evidence": "mapped group lines and abank hierarchy in both synthesis logs"
+    },
+    {
+      "hierarchy": "runtime.shared_weight_pages",
+      "delta_equivalent_drm": 10,
+      "evidence": "hybrid Adm-4088 shortage/automatic LUTRAM conversion for pages 4..8; exact capacity is tool-packed"
+    },
+    {
+      "hierarchy": "prefix01",
+      "delta_equivalent_drm": 2,
+      "evidence": "hybrid mapped instances and prefix01 RAM/copy warnings"
+    },
+    {
+      "hierarchy": "u_cpu_ddr_storage",
+      "delta_equivalent_drm": 2,
+      "evidence": "hybrid CPU DDR RAM grouping changed while CPU Cache contract stayed unchanged"
+    },
+    {
+      "hierarchy": "pf_next_op",
+      "delta_equivalent_drm": 1,
+      "evidence": "new hybrid control state; one DRM18K-equivalent mapping line"
+    }
+  ],
+  "interpretation": {
+    "why_module_saving_did_not_transfer": "The 15 A-bank group reduction did not become a free 15-DRM budget. The synthesizer repacked other memories, hit the DRM shortage path, and substituted some RAM fragments into LUTRAM. Resource counters are post-packing totals, so hierarchy line counts are evidence of movement, not additive capacity accounting.",
+    "compensation_confirmed": true,
+    "pnr_decision": "REJECT_HYBRID_FOR_PNR_UNTIL_STRUCTURAL_STORAGE_CHANGE"
+  }
+}
