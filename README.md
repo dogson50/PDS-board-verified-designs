@@ -1,4 +1,4 @@
-# D750 完整 SoC V1
+# D750 + P125 C10 SoC
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。CPU/FreeRTOS驱动完整74算子已通过SIM_ONLY Golden；新增CPU→原生SD控制器→共享DMA→DDR模型512B CRC及两项故障注入通过。当前完整候选DRM392.5/415，已Place，正在进行唯一一次限时诊断Route；尚无新Route/STA/bitstream/实板资格。
 

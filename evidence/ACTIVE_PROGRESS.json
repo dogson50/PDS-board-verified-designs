@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T18:00:00+08:00",
+  "updated_at": "2026-10-29T18:30:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "CPU_SD_512B_PASS_ROUTE_STOPPED_OPERAND_FULL74_PASS_SOC_SYNTHESIS_RUNNING",
+  "phase": "CPU_SD_512B_PASS_ROUTE_STOPPED_OPERAND_SOC_INIT_PASS_SINGLE_PLACE_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -41,9 +41,10 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": {
-    "stage": "OPERAND_GROUPS_SINGLE_SOC_SYNTHESIS_NOT_PHYSICAL_PASS",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/soc_synth_initialized",
-    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/FULL74_COMPARISON.json"
+    "stage": "OPERAND_GROUPS_SINGLE_SAME_SEED_PLACE_NOT_ROUTE_OR_STA",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/placement_r1",
+    "budget_seconds": 900,
+    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/SOC_SYNTHESIS.json"
   },
   "latest_diagnostic_route": {
     "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
@@ -60,7 +61,7 @@
     "sta_bitstream_board": "PENDING"
   },
   "latest_operand_groups": {
-    "status": "MODULE_AND_NEW_FULL74_PASS_SOC_SYNTHESIS_RUNNING",
+    "status": "MODULE_FULL74_SOC_SYNTHESIS_INIT_PASS_SINGLE_PLACE_RUNNING",
     "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json",
     "module_resources": {"lut": 14267, "ff": 38108, "lutram": 0, "drm": 0, "apm": 515},
     "module_deltas": {"lut": 116, "ff": 1536, "lutram": 0, "drm": 0, "apm": 0},
@@ -73,7 +74,12 @@
       "ddr_aw_b_ar": [18406,18406,43447], "verified_bytes": 17555200,
       "all_operation_markers_and_final_equal_baseline": true,
       "clock_scope": "SIM_ONLY_CPU_UI170_NPU100_NOT_CPU125_NPU50_PHYSICAL"},
-    "physical_gain": "PENDING_WHOLE_SOC_SYNTHESIS_AND_SAME_SEED_PLACE"
+    "soc_resources": {"lut": 102620, "ff": 102274, "lutram": 9521, "drm": 392.5, "apm": 569},
+    "soc_deltas": {"lut": 302, "ff": 1555, "lutram": 0, "drm": 0, "apm": 0},
+    "soc_same_domain_setup_estimate_ns": {"cpu125": 0.755, "npu50": 8.499},
+    "soc_b_pair_ports": {"ports": 1024, "drivers": 256, "max_load": 4, "mismatches": 0},
+    "boot_init": "PASS_STATIC_13354_WORDS_48_RAM_LANES_ADDRESSES",
+    "physical_gain": "PENDING_SAME_SEED_PLACE_COMPARISON"
   },
   "latest_cpu_sd": {
     "status": "PASS_CPU_SD_RAW_LBA_DDR_MODEL_CRC_WITH_TWO_NEGATIVES",
@@ -114,7 +120,7 @@
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "Diagnostic Route intentionally stopped at2408.844seconds,28898unrouted/81734overused. Not a natural Route failure or STA result.",
-  "next_action": "Finish sole Operand-group wholeSoC synthesis, inspect actual FF groups/RAM and INIT; if qualified one same-seed Place comparison. No Route retry, seed sweep, board or Push.",
+  "next_action": "Finish sole Operand-group same-seed Place; compare all congestion windows, wire length, paths and matched operand geometry. Decide keep/reject without another Route. No seed sweep, board or Push.",
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",

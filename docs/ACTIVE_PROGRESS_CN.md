@@ -1,5 +1,13 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29：Operand分组整机综合/INIT通过，唯一Place对照进行中
+
+- 整机综合948.266秒：LUT102620（相对fanout128 +302）、FF102274（+1555）、LUTRAM9521/DRM392.5/APM569不变，逐层级RAM增减均为0。实际512个pair的1024个B端口匹配256组驱动、每组4个pair，1536新增FF确实分担计算端口负载。
+- 新网表48个Boot RAM的13354个有效word INIT、DIA位线及14bit读写地址全部通过静态解码/复制寄存器证明；镜像SHA仍`28792cac…e3c5`，VM SHA`28c6a2a0…1586b`，SYN ADF SHA`2cf86958…ac53`，无初始化文件失败。
+- 综合估算CPU125/NPU50同域Setup +0.755/+8.499ns；仍有RGMII跨域Setup -0.123ns、CPU→DDR Hold -4.204ns等，不能声称多角STA PASS。完整估算表与原SNR SHA见`SOC_TIMING_ESTIMATE.json`。
+- 仅对新SYN ADF做同Seed5/decon1一次Device Map和Place，Map87.860秒PASS，Place上限15分钟；不重综合、不改约束、不自动Route。原fanout128的40分钟中止证据保持独立。
+- 新清理274个`.o/.d/.a/.gch`常规文件183520327字节，保留同源`obj/sim`、生成源码和Makefile；Windows进程及WSL fuser均确认未使用，逐文件SHA和删除后不存在复核。连同前一报告累计371文件386273047字节，不把PCF迁移或其他盘剩余变化计入收益。
+
 ## 2026-10-29：Operand分组新Full74通过，进入唯一整机综合
 
 - 新编译97.953秒，运行560.141秒，Full74完整PASS；74/63/4、全部74项逐算子标记及最终标记与Boot端口合并基准逐字一致，run.log SHA也相同。硬件5333296周期、CPU5335458周期、DDR AW/B/AR=18406/18406/43447、17555200字节验证不变；没有额外DDR流量或计算周期。

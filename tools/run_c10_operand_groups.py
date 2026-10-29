@@ -1,5 +1,6 @@
 """Single isolated B-operand row-group prototype, retaining all MACs and cycles."""
 import argparse
+from collections import Counter
 import difflib
 import json
 from pathlib import Path
@@ -15,6 +16,32 @@ ROOT = Path('A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_group
 BASE = ROOT.parent / 'capture_fanout_r1/soc_synth_initialized/P125AdaptiveCompute.sv'
 RTL = REPO / 'third_party/p125-npu/rtl/p125_npu_c10_20261028'
 EVIDENCE = REPO / 'evidence/C10_OPERAND_GROUPS_20261029'
+
+
+def operand_mapping(vm):
+    from analyze_c10_interconnect import modules, cells
+    module = modules(vm, ['P125AdaptiveCompute'])['P125AdaptiveCompute']
+    flops = [c for c in cells(module) if c['kind'].startswith('GTP_DFF')
+             and re.match(r'localB_\d', c['instance'])]
+    pairs = re.findall(r'\bbbl_mac2_s8_exact\w*\s+(pair(?:_\d+)?)\s*\((.*?)\);', module, re.S)
+    targets = {}
+    for name, body in pairs:
+        pins = dict(re.findall(r'\.(b[01])\s*\(([^()]*)\)', body))
+        for pin, net in pins.items():
+            targets[(name, pin)] = net.strip()
+    expected = {(row['pair'], row['pin']): row['target'] for row in read(ROOT / 'CANDIDATE.json')['bindings']}
+    loads = Counter(targets.values())
+    mismatches = [(pair, pin, net, targets.get((pair, pin)))
+                  for (pair, pin), net in expected.items() if targets.get((pair, pin)) != net]
+    return {'scope': 'ACTUAL_MAPPED_MAC_PAIR_BYTE_PORTS_NOT_ROUTED_APM_PIN_FANOUT',
+            'netlist_sha256': sha(vm), 'all_b_ff': len(flops),
+            'new_group_ff': sum('_rg' in c['instance'] for c in flops),
+            'mapped_pair_count': len(pairs), 'mapped_b_ports': len(targets),
+            'distinct_byte_drivers': len(loads), 'max_pair_byte_load': max(loads.values(), default=0),
+            'load_histogram': dict(Counter(loads.values())), 'mismatches': mismatches,
+            'pass': (len(pairs) == 512 and len(targets) == 1024 and not mismatches
+                     and len(loads) == 256 and set(loads.values()) == {4}
+                     and len(flops) == 2048)}
 
 
 def prepare():
@@ -214,6 +241,46 @@ def archive_full74():
     return passed
 
 
+def archive_soc():
+    out = ROOT / 'soc_synth_initialized'
+    result = read(out / 'RESULT.json')
+    if result['status'] != 'PASS_SYNTHESIS_ONLY':
+        raise RuntimeError('completed synthesis required')
+    report = Path(result['snr']['path'])
+    tables, current = {}, None
+    for line in report.read_text(errors='replace').splitlines():
+        header = re.match(r'^(Setup|Hold|Recovery|Removal) Summary\((Slow|Fast) Corner\):', line)
+        if header:
+            current = '_'.join(header.groups()).lower()
+            tables[current] = []
+        elif re.match(r'^\w.* Summary\(', line):
+            current = None
+        elif current:
+            row = re.fullmatch(r'\s*(\S+)\s+(\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(\d+)\s+(\d+)\s*', line)
+            if row:
+                launch, capture, worst, total, failing, endpoints = row.groups()
+                tables[current].append({'launch': launch, 'capture': capture,
+                    'worst_ns': float(worst), 'total_ns': float(total),
+                    'failing_endpoints': int(failing), 'total_endpoints': int(endpoints)})
+    timing = {'scope': 'SYNTHESIS_ESTIMATE_NOT_PLACED_ROUTED_MULTICORNER_STA',
+              'source_report': str(report), 'source_sha256': sha(report), 'tables': tables}
+    write(EVIDENCE / 'SOC_TIMING_ESTIMATE.json', timing)
+    artifacts = [out / 'RESULT.json', out / 'pds.log', out / 'run.tcl']
+    snapshot = ROOT / 'placement_r1/synthesis_project_before_placement.pds'
+    if snapshot.exists():
+        artifacts.append(snapshot)
+    artifacts += [Path(result[key]['path']) for key in ('vm', 'adf', 'snr')]
+    artifacts += [Path(row['path']) for row in result['rom_inputs']]
+    write(EVIDENCE / 'SOC_ARTIFACT_INDEX.json', {
+        'scope': 'EXTERNAL_PROTECTED_SYNTHESIS_ARTIFACTS_NO_LARGE_DATABASES_IN_GIT',
+        'source_commit': subprocess.check_output(['git','rev-parse','HEAD'], cwd=REPO, text=True).strip(),
+        'artifacts': [{'path': str(p), 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in artifacts],
+        'reproduction': 'py -3 tools/run_c10_operand_groups.py --soc-synth (existing output refuses repeat)',
+        'constraints_and_inputs': 'SOC_SYNTHESIS.json inputs/rom_inputs SHA list'})
+    shutil.copy2(out / 'RESULT.json', EVIDENCE / 'SOC_SYNTHESIS.json')
+    print(json.dumps({'resources': result['resources'], 'timing_rows': {k: len(v) for k,v in tables.items()}}))
+
+
 def soc_synth():
     base = ROOT.parent / 'capture_fanout_r1/soc_synth_initialized'
     baseline = read(base / 'RESULT.json')
@@ -307,10 +374,11 @@ def soc_synth():
         groups = [c for c in mapped if c['kind'].startswith('GTP_DFF') and re.match(r'localB_\d', c['instance'])
                   and '_rg' in c['instance']]
         record['new_mapped_b_registers'] = len(groups)
+        record['operand_mapping'] = operand_mapping(vm)
         capture = capture_ce_summary(vm)
         record['capture_ce'] = {k: v for k, v in capture.items() if k != 'all_ce_top'}
         record['deltas'] = {k: resources[k]-baseline['resources'][k] for k in resources}
-        record['mapping_gate'] = (len(groups) >= 1536 and resources['drm'] <= 395
+        record['mapping_gate'] = (len(groups) >= 1536 and record['operand_mapping']['pass'] and resources['drm'] <= 395
             and resources['apm'] == baseline['resources']['apm']
             and resources['lut'] <= baseline['resources']['lut']*1.03
             and capture['registers'] == 27648 and capture['max_load'] <= 128)
@@ -327,6 +395,9 @@ if __name__ == '__main__':
     parser.add_argument('--synth', action='store_true')
     parser.add_argument('--soc-synth', action='store_true')
     parser.add_argument('--archive-full74', action='store_true')
+    parser.add_argument('--inspect-mapping', action='store_true')
+    parser.add_argument('--inspect-soc-mapping', action='store_true')
+    parser.add_argument('--archive-soc', action='store_true')
     parser.add_argument('--refresh-testbench', action='store_true')
     parser.add_argument('--archive', action='store_true')
     args = parser.parse_args()
@@ -350,6 +421,21 @@ if __name__ == '__main__':
         raise SystemExit(soc_synth())
     if args.archive_full74:
         raise SystemExit(0 if archive_full74() else 1)
+    if args.inspect_mapping:
+        mapped = operand_mapping(ROOT / 'module_synth/prj_tasks/syn_1/synthesize/P125AdaptiveCompute_syn.vm')
+        write(EVIDENCE / 'MODULE_OPERAND_CONNECTIVITY.json', mapped)
+        print(json.dumps(mapped))
+        raise SystemExit(0 if mapped['pass'] else 1)
+    if args.inspect_soc_mapping:
+        result = read(ROOT / 'soc_synth_initialized/RESULT.json')
+        if result['status'] != 'PASS_SYNTHESIS_ONLY':
+            raise RuntimeError('completed synthesis required')
+        mapped = operand_mapping(Path(result['vm']['path']))
+        write(EVIDENCE / 'SOC_OPERAND_CONNECTIVITY.json', mapped)
+        print(json.dumps(mapped))
+        raise SystemExit(0 if mapped['pass'] else 1)
+    if args.archive_soc:
+        archive_soc()
     if args.archive:
         before=BASE.read_text().splitlines(keepends=True)
         after=(ROOT/'P125AdaptiveCompute.sv').read_text().splitlines(keepends=True)

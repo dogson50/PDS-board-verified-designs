@@ -1,0 +1,63 @@
+{
+  "scope": "EXTERNAL_PROTECTED_SYNTHESIS_ARTIFACTS_NO_LARGE_DATABASES_IN_GIT",
+  "source_commit": "082a7cf5120feb6725b1cf678f626c092101ca7d",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\RESULT.json",
+      "bytes": 50596,
+      "sha256": "efef8a1579e930887a3344c27b87e9b7d87b99e5bb9154ba4af3203e4e1b1cd0"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\pds.log",
+      "bytes": 8097912,
+      "sha256": "5386ad0a3ce3da72cf44c90a3c263632a22624d619c30b35496cc2ee519aba3b"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\run.tcl",
+      "bytes": 26143,
+      "sha256": "0fd9336c8baf2bf0b942e9692bf2a5ca0b18bc76d7fb23d0e0b082127b55964e"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\placement_r1\\synthesis_project_before_placement.pds",
+      "bytes": 124048,
+      "sha256": "0c8095c338aa50ec738cfe7373a9f35371c77981628dd4a418783d4784528f9e"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+      "bytes": 126048857,
+      "sha256": "28c6a2a0fe03b22b1e9cb6c58e7f46c64a0507f9d1343fdba5aeb49796c1586b"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+      "bytes": 10424858,
+      "sha256": "2cf869581c0b9c4baab8747dd39218f7c8c55ccd6eee481ac3e816a86c26ac53"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration.snr",
+      "bytes": 241418112,
+      "sha256": "5cf1a722e07371ed9c798732337db2575ffc032d0a48287576a6405e051408f5"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\silu.mem",
+      "bytes": 1024,
+      "sha256": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\rtl\\post\\cy_exp.mem",
+      "bytes": 2560,
+      "sha256": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\rtl\\post\\cy_sigmoid.mem",
+      "bytes": 1536,
+      "sha256": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\soc_synth_initialized\\snapshot\\source\\soc\\boot_image.memh",
+      "bytes": 133551,
+      "sha256": "28792cacd4e3b8fc0b0278017c2f88f9004f6ee1406317aa0e087fca2993e3c5"
+    }
+  ],
+  "reproduction": "py -3 tools/run_c10_operand_groups.py --soc-synth (existing output refuses repeat)",
+  "constraints_and_inputs": "SOC_SYNTHESIS.json inputs/rom_inputs SHA list"
+}

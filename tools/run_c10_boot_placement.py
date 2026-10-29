@@ -80,11 +80,13 @@ def main():
             raise RuntimeError('local capture mapping/control gate not met')
     if candidate_root == operand_root:
         module = read(operand_root / 'module_synth/RESULT.json')
+        operand_map = read(REPO / 'evidence/C10_OPERAND_GROUPS_20261029/SOC_OPERAND_CONNECTIVITY.json')
         compute = synth / 'P125AdaptiveCompute.sv'
         if (result.get('variant') != 'B_OPERAND_FOUR_ROW_GROUPS'
                 or not result.get('mapping_gate') or not module.get('mapping_gate')
                 or result['new_mapped_b_registers'] < 1536
                 or result['resources']['apm'] != 569
+                or not operand_map['pass'] or operand_map['netlist_sha256'] != sha(vm)
                 or result['full74_result_sha256'] != sha(full_path)
                 or full['sha256'] != sha(compute)):
             raise RuntimeError('same-source Operand Full74/mapping gate not met')
