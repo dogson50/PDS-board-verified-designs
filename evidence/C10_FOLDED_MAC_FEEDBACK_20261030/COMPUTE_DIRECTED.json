@@ -1,0 +1,63 @@
+{
+  "status": "PASS_DIRECTED_FULL_COMPUTE_TRANSACTION_EQUIVALENT",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.406,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\directed_r2\\modelsim.ini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\baseline.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\P125AdaptiveCompute.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_folded_mac2.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\tb.sv"
+      ],
+      "log_sha256": "c3dd5c71105954b85efc45859396c648c46a0a865a40e35fce40496f430431cf"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 13.094,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\directed_r2\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_folded_compute",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/compute/directed_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_FOLDED_COMPUTE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "458ae4caf12d0cce0d12f5db80d5eb1bdb953697cfaf4c43fad01de52fbeea5d"
+    }
+  ],
+  "inputs_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\baseline.sv": "543eb5bf96d429fc3050e5736d01306ffb5d6725a01c172de88940f15c47cb5b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\P125AdaptiveCompute.sv": "699038bf5f6fd70425c81c745e0daa7cb2006354fd9f44a06683fe4852bceb29",
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_folded_mac2.sv": "c57f088e9b96ad9345a6ff1182d52fa155b3c27e40ebce2ef6db6e9e9341de37",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v": "7211b9646140c6c7fc0c261a3fe2ee599b538f39d0714bcb9ff5ec0caee007de",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v": "dae720bcc467ddb4ff99f2753368934e2649b87f6ac63b8a0d7219699bac1dec",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\compute\\tb.sv": "85978c1d0d9c37095540c463c348f4df2eb18cb60ebd6578d263f33c160cb63c"
+  },
+  "scope": "3modes,K1/2/33/2304,partial shapes,all416 output beats/tag/mask/order,backpressure,reset midfeed and blocked retirement; exact vendor APM model; not Full74."
+}

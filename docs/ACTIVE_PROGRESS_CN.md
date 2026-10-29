@@ -5,6 +5,11 @@
 - ModelSim/Verilator 双工具通过3代UI125/NPU50 drain/reset/release握手，覆盖DMA/MMIO/IRQ/NPU缺失、未消费结果和超时拒绝；正式endpoint未修改，实际两帧推理仍PENDING。权重常驻还须证明静态区无写及scratch每帧初始化，故障状态要求外部恢复。见`evidence/C10_FRAME_REARM_20261030/SUMMARY_CN.md`。
 - 唯一计算候选是两行共享APM、Z反馈恢复虚拟累加状态；无K重放RAM，保留全部shadow和输出合同。完整Compute模块ModelSim定向416个输出对照通过，模块PDS进行中；尚无新Full74/整机/Place资格，不继承旧PASS。冻结fanout128物理参照不变。
 
+## 2026-10-30：唯一Folding模块通过，运行新Full74
+
+- 实际完整Compute PDS130.672秒：APM515→259、LUT14151→25607、FF36572→60337，DRM/LUTRAM仍0、shadow仍27648。综合估计Setup+10.761ns，不是STA。新增FF/MUX的物理代价未被证明可接受。
+- 厂商APM单元双工具PASS、完整Compute416输出事务PASS；Full74编译81秒，保留全部原数值/协议断言执行中，尚无整机综合或Place。参见`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。不因APM减少就宣称可布通。
+
 ## 2026-10-30：分段装载完成真实FatFs宿主验证及固件构建
 
 - MODEL逻辑72,378,368字节/CRC ecb31740完全保持；687个DATA/ZERO段，SD文件18,342,912字节，54,035,456字节实际uncached清零，全部DDR读回CRC。复用原c10_payload，不放开地址检查，不预加载参考输出。

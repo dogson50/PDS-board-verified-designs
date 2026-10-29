@@ -55,16 +55,18 @@ def main():
     capture_root = ROOT.parent / 'capture_fanout_r1'
     operand_root = ROOT.parent / 'operand_groups_r1'
     serial_root = ROOT.parent / 'serial_retire_r1'
-    if candidate_root not in (ROOT, capture_root, operand_root, serial_root) or synth.parent != candidate_root or out.parent != candidate_root:
+    folded_root = ROOT.parent / 'folded_mac_feedback_r1'
+    if candidate_root not in (ROOT, capture_root, operand_root, serial_root, folded_root) or synth.parent != candidate_root or out.parent != candidate_root:
         raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
     full_path = ((serial_root / 'full74_r2/RESULT.json') if candidate_root == serial_root else
-                 (operand_root if candidate_root == operand_root else ROOT) / 'full74/RESULT.json')
+                 (candidate_root if candidate_root in (operand_root, folded_root) else ROOT) / 'full74/RESULT.json')
     full = read(full_path)
     mapping = read(args.mapping)
     init = read(args.init_audit)
     vm = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.vm'
-    if (result['status'] != 'PASS_SYNTHESIS_ONLY' or full['status'] != 'PASS'
+    full_status = 'PASS_NEW_FULL74_GOLDEN' if candidate_root == folded_root else 'PASS'
+    if (result['status'] != 'PASS_SYNTHESIS_ONLY' or full['status'] != full_status
             or result['resources']['drm'] > 395
             or mapping['candidate']['drm_equivalent'] != result['resources']['drm']):
         raise RuntimeError('functional/resource gate not met')
@@ -105,6 +107,20 @@ def main():
                 or result['full74_result_sha256'] != sha(full_path) or full['sha256'] != sha(compute)
                 or full['overrides_sha256']['tb_graph74_freertos.sv'] != sha(serial_root / 'serial_full74_test/tb_graph74_freertos.sv')):
             raise RuntimeError('same-source serial retirement functional/mapping gate not met')
+    if candidate_root == folded_root:
+        module = read(folded_root / 'compute/SYNTHESIS.json')
+        directed = read(folded_root / 'compute/DIRECTED.json')
+        compute = synth / 'P125AdaptiveCompute.sv'
+        cell = synth / 'c10_folded_mac2.sv'
+        if (result.get('variant') != 'TWO_ROW_APM_Z_FEEDBACK_FOLDING'
+                or not result.get('mapping_gate') or result['resources']['apm'] > 313
+                or result['resources']['drm'] > 392.5
+                or module['status'] != 'PASS_MODULE_MAPPING_ELIGIBLE_FULL74'
+                or directed['status'] != 'PASS_DIRECTED_FULL_COMPUTE_TRANSACTION_EQUIVALENT'
+                or full['candidate_sha256'] != sha(compute) or full['cell_sha256'] != sha(cell)
+                or module['candidate_sha256'] != sha(compute) or module['cell_sha256'] != sha(cell)
+                or result['full74_result_sha256'] != sha(full_path)):
+            raise RuntimeError('same-source folded Compute Full74/mapping gate not met')
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])
@@ -117,7 +133,12 @@ def main():
     project = synth / 'capacity_soc.pds'
     adf = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.adf'
     syn_sha = sha(adf)
-    if sha(ROOT / 'soc_boot_sram.v') != full['overrides_sha256']['soc_boot_sram.v']:
+    if candidate_root == folded_root:
+        manifest = read(folded_root / 'full74/PREPARED.json')
+        boot_sources = [(p, digest) for p, digest in manifest['rtl_inputs_sha256'].items() if p.endswith('soc_boot_sram.v')]
+        if len(boot_sources) != 1 or sha(ROOT / 'soc_boot_sram.v') != boot_sources[0][1]:
+            raise RuntimeError('Folded Full74 Boot source changed')
+    elif sha(ROOT / 'soc_boot_sram.v') != full['overrides_sha256']['soc_boot_sram.v']:
         raise RuntimeError('Full74 source changed')
     pnr = synth / 'prj_tasks/pnr_1'
     if args.stage != 'place':

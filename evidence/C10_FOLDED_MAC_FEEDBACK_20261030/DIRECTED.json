@@ -1,0 +1,107 @@
+{
+  "status": "PASS_DIRECTED_LOCAL_CELL_VENDOR_APM_MODEL_NOT_FULL_COMPUTE",
+  "steps": [
+    {
+      "name": "library",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "seconds": 0.078,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\directed_r3\\modelsim\\modelsim.ini",
+        "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_folded_mac2.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_folded_mac2.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v"
+      ],
+      "log_sha256": "0a59d6fe5465547d90c9f782f67bc50aa787757b492d4e4fdbd8da2a20187796"
+    },
+    {
+      "name": "simulate",
+      "exit_code": 0,
+      "seconds": 1.297,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\directed_r3\\modelsim\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_folded_mac2",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/directed_r3/modelsim/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_FOLDED_MAC_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "050c4e15898330fd9f3f54476c7d4d4e6bdbb2f22f99ac2dd13c52376688ecff"
+    },
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "seconds": 45.687,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "-Wno-fatal",
+        "--top-module",
+        "tb_c10_folded_mac2",
+        "-j",
+        "4",
+        "--Mdir",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/directed_r3/verilator/obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/rtl/c10_folded_mac2.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_folded_mac2.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_exact.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_apm.sv",
+        "/mnt/a/pango/PDS_2025.2-ads/arch/vendor/pango/verilog/simulation/GTP_APM_E2.v",
+        "/mnt/a/pango/PDS_2025.2-ads/arch/vendor/pango/verilog/simulation/GTP_GRS.v"
+      ],
+      "log_sha256": "d4ec3ead01fe227403f86e1a6902aa7821163a565d183a7ef164d50356391046"
+    },
+    {
+      "name": "simulate",
+      "exit_code": 0,
+      "seconds": 0.125,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "bash",
+        "-lc",
+        "cd /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/directed_r3/verilator && ./obj/sim"
+      ],
+      "log_sha256": "a1a206b0cbd326ee028bc55554bbd79540d5ac134dd12a582e0c91365f8c472e"
+    }
+  ],
+  "inputs_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_folded_mac2.sv": "c57f088e9b96ad9345a6ff1182d52fa155b3c27e40ebce2ef6db6e9e9341de37",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_folded_mac2.sv": "d6128659b0d605e778b9108af3a2175706330f38a84d6c68658e908dcf4ee281",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v": "7211b9646140c6c7fc0c261a3fe2ee599b538f39d0714bcb9ff5ec0caee007de",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v": "dae720bcc467ddb4ff99f2753368934e2649b87f6ac63b8a0d7219699bac1dec"
+  },
+  "scope": "Two adjacent rows sharing B columns, four exact32 accumulators, K1/2/33/2304 signed24 wrap, gaps, continuation and reset mid-packet. No graph/AXI/Fence/SoC claim.",
+  "hypothesis": "Replace two simultaneous APM pairs by one APM with MODEZ=2 restoring registered per-virtual low24 sums; feed accepts every2cycles; no K replay RAM or DDR reread.",
+  "budget": "Only cell simulation and two small syntheses; no Full74/SoC until a complete controller/retirement prototype is qualified.",
+  "stop": "Any numeric mismatch, vendor/cross-tool discrepancy, added DRM, no APM saving, or impractical local feedback timing stops expansion."
+}
