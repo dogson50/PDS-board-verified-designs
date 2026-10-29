@@ -1,0 +1,39 @@
+{
+  "status": "PASS_CROSS_TOOL_EXACT_WINDOW_NOT_FULL_MODEL",
+  "exit_code": 0,
+  "seconds": 17.657,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fast_model_r1/bresp",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "240s",
+    "/tmp/c10-cpu-fast-model-20261030-r1-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+inject_bresp"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fast_model_r1\\bresp",
+  "log_sha256": "8566133c09ae6f9bdc012b9d30337be67b81fb18d34907aa42d4f487bc07d748",
+  "markers": [
+    "CPU_SD_SEGMENT_WINDOW_BRESP_REJECT_PASS"
+  ],
+  "metrics": {
+    "cycles": 5541052,
+    "commands": 22,
+    "sectors": 9,
+    "sd_starts": 1,
+    "sd_done": 1,
+    "sd_words": 128,
+    "zero_words": 0,
+    "zero_done": 0,
+    "crc_reads": 0,
+    "axi_aw": 1,
+    "axi_b": 1,
+    "axi_ar": 0
+  }
+}

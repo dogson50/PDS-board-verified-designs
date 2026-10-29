@@ -1,0 +1,39 @@
+{
+  "status": "PASS_CROSS_TOOL_EXACT_WINDOW_NOT_FULL_MODEL",
+  "exit_code": 0,
+  "seconds": 32.859,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fast_model_r1/zero_corrupt",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "240s",
+    "/tmp/c10-cpu-fast-model-20261030-r1-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+corrupt_zero"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fast_model_r1\\zero_corrupt",
+  "log_sha256": "91eb894d93ba9c09524dc2002026a05890d88d94013c5f2cde07151431070d64",
+  "markers": [
+    "CPU_SD_SEGMENT_WINDOW_ZERO_CRC_REJECT_PASS"
+  ],
+  "metrics": {
+    "cycles": 10434107,
+    "commands": 24,
+    "sectors": 15,
+    "sd_starts": 2,
+    "sd_done": 2,
+    "sd_words": 768,
+    "zero_words": 32640,
+    "zero_done": 32640,
+    "crc_reads": 33408,
+    "axi_aw": 32646,
+    "axi_b": 32646,
+    "axi_ar": 33408
+  }
+}

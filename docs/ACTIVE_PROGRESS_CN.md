@@ -1,5 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：CPU/SD窗口跨工具逐周期一致并提速6.09倍
+
+- 未修改生产RTL或固件。相同133632B正式地址DATA/ZERO窗口在Verilator33.203秒通过，ModelSim202.218秒；10434192 CPU周期、SD/AXI计数、CRC、全部字节和guard逐项相同。BRESP17.657秒、ZERO破坏32.859秒由真实CPU拒绝。O3正常31.031秒，收益有限，不再扫描编译参数。原始日志及O3首次日志命名说明见`evidence/C10_CPU_SIM_ACCELERATION_20261030/RESULT.json`。
+- 此结果仅加速既有裸机RTL_DDR_MODEL资格，完整模型CPU/SD、FreeRTOS/NPU及BOARD仍PENDING。下一项使用无low20-bit混叠的全地址DDR模型，复用生产模型分区入口执行全量真实装载和CPU CRC；全部54,035,456B ZERO仍实际写入。两个ext4编译目录保留，无新EDA或Route。
+
 ## 2026-10-30：生产固件接入静态权重/Camera/scratch分区
 
 - npu_service实际调用复用c10_payload的三个固定模型窗口：47,212,544B权重只在首次成功时装载，2,764,800B SD初始图与22,401,024B真实ZERO scratch分别CRC后才开放推理。正式execution_started/one-shot防护保留，未新增rearm或实时Camera API；生成表/分区CRC由冻结MODEL.BIN复现，未重建大文件。
