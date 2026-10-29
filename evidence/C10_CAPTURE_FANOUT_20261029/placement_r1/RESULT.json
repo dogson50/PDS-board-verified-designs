@@ -1,0 +1,54 @@
+{
+  "scope": "PLACEMENT_DIAGNOSTIC_NOT_ROUTE_STA_BITSTREAM_BOARD",
+  "status": "PASS_PLACE_ONLY",
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "resources_synthesis": {
+    "lut": 102318.0,
+    "lutram": 9521.0,
+    "ff": 100719.0,
+    "drm": 392.5,
+    "apm": 569.0
+  },
+  "syn_adf": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\soc_synth_initialized\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+  "syn_adf_sha256": "c6367d85da54cd81f1c9e13c9ae11a6a71ca0a6b6c894f3ee622cc3e171cb634",
+  "synthesis_result_sha256": "6f6df3889d4e3e9d505a45378b5c5cdf76fe8d1c69ae242657a5abf63ce0ca6b",
+  "full74_result_sha256": "08da6630f473a8545d55c0d66c73e90bf7fd85029b0db07e15137823d270b54c",
+  "mapping_sha256": "8146d194e9d52099b286a4f365101878b12fe90c29748965644bab9fc4a2382a",
+  "init_audit_sha256": "6e3ad949e2ac7772f055a3441a4124a77b92a6cc3396f55547bf8c18cb1ca811",
+  "boot_init_scope": "PASS_STATIC_USED_WORDS_INIT_PLANES_NOT_CONNECTIVITY_OR_BOARD",
+  "seed": 5,
+  "seed_sweep": false,
+  "constraints_changed": false,
+  "route_authorized_by_this_script": false,
+  "stages": {
+    "dev_map": {
+      "status": "PASS_DEV_MAP_ONLY",
+      "seconds": 76.078,
+      "exit_code": 0,
+      "budget_minutes": 6,
+      "project_action_state": "OK",
+      "log_sha256": "2521b4e06591c23777b74cb2dfbb964be2a5725f5a05b4505e946e7ab6c566d2",
+      "script_sha256": "4d1bff6efb0b5c2096be55f3d3f35a9764697bbcaa515c415b4d117b595edd27",
+      "unexpected_synthesis": false
+    },
+    "place": {
+      "status": "PASS_PLACE_ONLY",
+      "seconds": 567.906,
+      "exit_code": 0,
+      "budget_minutes": 15,
+      "project_action_state": "OK",
+      "log_sha256": "71ef818370b1cae4755e3e0155d07d0b93721d2fcf8257f6acaf963f1c584c96",
+      "script_sha256": "bc3b350b25826813d937a06302ba1b1e27a81e8afbd1594464b0e0d6280011a6",
+      "unexpected_synthesis": false
+    }
+  },
+  "stop_method": "PDS wait_on_tasks timeout then native stop_flow -all in candidate project only",
+  "active_stage": null,
+  "pds_pid": null,
+  "placed_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\soc_synth_initialized\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+    "sha256": "6c96dce6c0707bac859565bed88f46eb9b609efd96dfa232068afecdd8a314a6",
+    "bytes": 10325536
+  }
+}

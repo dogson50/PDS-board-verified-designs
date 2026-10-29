@@ -63,6 +63,8 @@ def main():
             stages[name] = {'status': 'RUNNER_ABORT_BEFORE_RESULT_NOT_RTL_FAIL',
                             'reason': 'ModelSim -c native preference FileWatch stderr interrupted PowerShell; isolated -batch modelsimini runner used in r2'}
         for file in ('RESULT.json', 'run.tcl', 'compute.fdc', 'modelsim.ini', 'compile.log', 'run.log', 'pds.log'):
+            if file == 'run.log' and (run / 'pds.log').exists():
+                continue
             if (run / file).exists():
                 copy(run / file, Path(name) / file)
         for report in (run / 'prj_tasks/syn_1/synthesize').glob('*.snr'):
@@ -73,20 +75,53 @@ def main():
     accepted = (positive['shadow_ce']['max_load'] == 128 and positive['resources']['drm'] == 0
                 and positive['resources']['apm'] == baseline_result['resources']['apm']
                 and positive['resources']['lut'] <= baseline_result['resources']['lut'] * 1.02)
+    physical = ROOT / 'placement_r1'
+    comparison_path = dst / 'PLACEMENT_COMPARISON.json'
+    comparison = read(comparison_path) if comparison_path.exists() else None
+    physical_rejected = comparison is not None and not comparison['physical_gate_passed']
+    if (physical / 'RESULT.json').exists():
+        placement = read(physical / 'RESULT.json')
+        if not placement.get('active_stage'):
+            stages['placement_r1'] = placement
+            for name in ('RESULT.json', 'dev_map.tcl', 'dev_map.log', 'place.tcl', 'place.log',
+                         'synthesis_project_before_placement.pds'):
+                if (physical / name).exists():
+                    copy(physical / name, Path('placement_r1') / name)
+            pnr = ROOT / 'soc_synth_initialized/prj_tasks/pnr_1'
+            for path in list((pnr / 'device_map').glob('*.dmr')) + list((pnr / 'place_route').glob('*.plr')) + list((pnr / 'place_route').glob('*.cgs')):
+                copy(path, Path('placement_r1') / path.name)
+            for path in (pnr / 'place_route/run_place.log', pnr / 'device_map/run.log',
+                         pnr / 'device_map/d750_b044_lcd_touch_integration.pcf'):
+                copy(path, Path('placement_r1') / path.parent.name / path.name)
     write(dst / 'SUMMARY.json', {
-        'scope': 'TARGETED_N34513_MODULE_MAPPING_NOT_PLACEMENT_ROUTE_STA_BOARD',
+        'scope': 'TARGETED_N34513_MODULE_SOC_SYNTHESIS_AND_SEPARATE_PLACEMENT_NOT_ROUTE_STA_BOARD',
         'baseline_preserved': 'boot_read_ports_r1/soc_synth_initialized_r1 DRM392.5',
         'baseline_source_sha256': sha(FROZEN / SOURCE), 'results': stages,
         'inverse_attribute': 'REJECTED_NO_CE_FANOUT_IMPROVEMENT',
-        'positive_alias': 'PASS_MODULE_GATE_SOC_RESULT_PENDING' if accepted else 'REJECTED_MODULE_GATE',
+        'positive_alias': 'PASS_MODULE_AND_SOC_MAPPING_PHYSICAL_GATE_NOT_MET_NO_ROUTE'
+                          if accepted and physical_rejected else
+                          'PASS_MODULE_AND_SOC_SYNTHESIS_PHYSICAL_QUALIFICATION_SEPARATE'
+                          if accepted and 'soc_synth_initialized' in stages
+                          else 'PASS_MODULE_GATE_SOC_RESULT_PENDING' if accepted else 'REJECTED_MODULE_GATE',
         'module_delta': {key: positive['resources'][key] - baseline_result['resources'][key]
                          for key in positive['resources']},
         'shadow_ce_max_load': [baseline_result['shadow_ce']['max_load'], inverse['shadow_ce']['max_load'],
                                positive['shadow_ce']['max_load']],
         'source_semantics': 'Double-inversion alias; source restore proof and 59049-case four-state control regression; old Full74 reused for unchanged computation, not rerun',
         'archives': archives,
+        'placement_comparison': {'evidence': str(comparison_path.relative_to(REPO)),
+                                 'sha256': sha(comparison_path),
+                                 'physical_gate_passed': comparison['physical_gate_passed'],
+                                 'decision': comparison['decision'],
+                                 'worst_congestion_reduction_percent': comparison['worst_congestion_reduction_percent']}
+                                if comparison else None,
+        'boot_lane_audit': {'evidence': 'evidence/C10_CAPTURE_FANOUT_20261029/BOOT_INIT_LANE_AUDIT_R2.json',
+                            'sha256': sha(dst / 'BOOT_INIT_LANE_AUDIT_R2.json'),
+                            'status': read(dst / 'BOOT_INIT_LANE_AUDIT_R2.json')['write_lane_address_audit']['status']}
+                           if (dst / 'BOOT_INIT_LANE_AUDIT_R2.json').exists() else None,
         'preserved_local_databases': str(ROOT),
-        'placement_route_sta_bitstream_board': 'PENDING',
+        'placement_route_sta_bitstream_board': 'PLACEMENT_COMPLETE_PHYSICAL_GATE_NOT_MET_ROUTE_NOT_STARTED_STA_BITSTREAM_BOARD_PENDING'
+                                               if physical_rejected else 'PENDING',
     })
     print('Archived ' + str(len(archives)) + ' immutable evidence files')
 

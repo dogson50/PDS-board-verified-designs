@@ -47,12 +47,21 @@ def main():
     ap.add_argument('--baseline', type=Path, required=True)
     ap.add_argument('--candidate', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--min-worst-reduction-percent', type=float, default=0)
     args = ap.parse_args()
     baseline, candidate = parse(args.baseline), parse(args.candidate)
+    reduction = 100 * (1 - candidate['worst_windows'][0]['congestion_percent'] /
+                       baseline['worst_windows'][0]['congestion_percent'])
+    gate_failed = (candidate['worst_windows'][0]['congestion_percent'] > 200
+                   or reduction < args.min_worst_reduction_percent)
     result = {'scope': 'PLACEMENT_CONGESTION_ESTIMATE_NOT_ROUTE_OR_STA',
               'baseline': baseline, 'candidate': candidate,
+              'worst_congestion_reduction_percent': round(reduction, 6),
+              'minimum_worst_reduction_percent': args.min_worst_reduction_percent,
+              'physical_gate_passed': not gate_failed,
               'decision': 'NO_ROUTE_HIGH_ESTIMATED_LOCAL_CONGESTION'
                           if candidate['worst_windows'][0]['congestion_percent'] > 200
+                          else 'NO_ROUTE_INSUFFICIENT_CONGESTION_IMPROVEMENT' if gate_failed
                           else 'MANUAL_PHYSICAL_REVIEW_REQUIRED_NOT_AUTOMATIC_ROUTE',
               'threshold_reason': 'Exploratory stop rule: demand above twice estimated capacity is too high for an expensive blind Route; not a vendor guarantee of Route failure'}
     args.out.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

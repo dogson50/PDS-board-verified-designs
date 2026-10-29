@@ -1,5 +1,22 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 16:04：N34513唯一物理对照完成，局部改善不足以进入Route
+
+- CPU125/NPU50、392.5 DRM正确INIT基线保持；本轮局部候选整机LUT102318（+190）、LUTRAM9521、APM569，RAM逐层级变化为0。N34513的27648个shadow CE从单驱动变为217驱动、每路最多128负载，Device Map仍保留复制，没有改运算、存储或周期合同。
+- 唯一Placement567.906秒完成，Seed5/decon1/PLL/FDC不变；最坏拥塞338.68%→297.40%（降低12.1885%），超100%窗口66→82，估算线长2668819→2499214（-6.36%）。改善低于20%门槛且仍超过200%，故不Route、不再扫布局参数；这不是Route FAIL或STA PASS。
+- 最坏新窗口为site`(522,1140)..(569,1217)`，报告贡献为共享DMA55%、compute26%、chain_writer17%，局部DRM/APM均100%。原高扇出是可改善因素，但并非全局拥塞的唯一成因；下次只读审计优先该数据通路与真实端口/连线，不能凭层级贡献直接强加floorplan。
+- 布局内部WNS/TNS为`-1240/-7322`（原`-1249/-21458`，工具内部原始单位），不能换算成已布线多角Setup/Hold。现有CDC/RGMII、DDR Hold问题仍待真实物理STA，bitstream/BOARD仍PENDING。
+- Boot增强位线检查首轮失败是检查器未识别综合器复制的写地址寄存器，保留原FAIL。r2逐项验证复制寄存器D/CLK/CE/复位/INIT/GRS与原版相同后，48个RAM的实际DIA位线、读写地址顺序及13354个有效word全部匹配；关键启动字`0x2000=8420e117`、`0xf0a4=aaaaaaaa`一致。3项检查器测试含6种错误复制注入均通过；不等于完整CPU网表或板测PASS。
+- 所有SYN/placed ADF、VM、日志、输入SHA保留在隔离候选；归档与决策见`evidence/C10_CAPTURE_FANOUT_20261029/DECISION_CN.md`。当前无在途重型任务，CPU175 GUI PID63304未动；本轮已核对清理报告44个文件/1668557字节与实际删除一致，不再删除物理数据库。不Push、不上板、不改main/V1/CPU175。
+
+## 2026-10-29 15:48：整机扇出分裂与RAM/INIT门禁通过，一次物理归因验证
+
+- 唯一整机综合828.281秒PASS：DRM392.5/415保持，LUT102318（+190）、LUTRAM9521不变、FF100719（+220）、APM569不变；VM逐实例枚举所有RAM层级变化均为0，Boot仍48 DRM、64KiB逻辑地址不变。
+- 实际SoC compute中27648个shadow寄存器分为217个CE驱动、最大128负载，原N34513全阵列单驱动已消除；没有用模块数字代替整机结果。48个Boot物理RAM的13354个有效word INIT位平面再次匹配原SHA`28792cac…e3c5`，日志无初始化文件失败。
+- 综合估算CPU同域Setup+0.789ns、NPU50同域+8.496ns；原RGMII跨域Setup及CPU→DDR Hold等问题仍存在，不宣称STA通过。模块Setup/Hold估算+10.761/+0.619ns前后相同。
+- 唯一`capture_fanout_r1/placement_r1`复用新SYN ADF`c6367d85…cb634`，Seed5/decon1/原PLL/FDC全部不变；Device Map6分钟、Place15分钟预算，不重新综合，不自动Route。只检验这项局部优化的物理效果；若最差拥塞改善不足20%或仍>200%，不进入Route，不继续布局参数试探。
+- 本地里程碑`58bce8a`已保存正确INIT基线及模块证据；仍无Push/Tag/main修改/板卡操作。仅清理两个已终结ModelSim work库44个文件、1668557字节，删除清单/独立求和/实际不存在三项一致；所有PDS数据库、RTL/Golden/日志保留。
+
 ## 2026-10-29 15:37：N34513局部映射已改善，仅进行一次整机综合确认
 
 - 正式392.5 DRM基线、原Placement与正确Boot INIT均保持；未启动新的Placement或Route。只读`-reg_net`导出27700个相关打包单元，分布跨9个粗区域；项目/原placed ADF哈希未变。导出含打包邻居，不能当作逐pin坐标或证明全部拥塞由此网造成。

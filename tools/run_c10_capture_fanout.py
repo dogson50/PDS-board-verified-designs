@@ -18,6 +18,32 @@ ANCHOR = '  wire         _GEN_11 = ~(&state) | defer | ~_GEN_10;'
 REPLACEMENT = '  wire         _GEN_11 /* synthesis syn_maxfan = 128 */ = ~(&state) | defer | ~_GEN_10;'
 
 
+def capture_ce_summary(vm):
+    lines = []
+    inside = False
+    with vm.open(encoding='utf-8', errors='replace') as stream:
+        for line in stream:
+            if re.match(r'^module P125AdaptiveCompute\b', line):
+                inside = True
+            if inside:
+                lines.append(line)
+                if line.startswith('endmodule'):
+                    break
+    if not inside:
+        raise RuntimeError('mapped compute module missing')
+    cells = re.findall(r'\b(GTP_\w+)\s*(?:/\*.*?\*/\s*)?(?:#\(.*?\)\s*)?(\S+)\s*\((.*?)\);', ''.join(lines), re.S)
+    loads, shadow = Counter(), Counter()
+    for kind, name, body in cells:
+        ce = re.search(r'\.CE\s*\(([^()]+)\)', body)
+        if ce:
+            loads[ce.group(1).strip()] += 1
+            if 'shadow_' in name:
+                shadow[ce.group(1).strip()] += 1
+    return {'registers': sum(shadow.values()), 'distinct_drivers': len(shadow),
+            'max_load': max(shadow.values(), default=0), 'top': shadow.most_common(12),
+            'all_ce_top': loads.most_common(12)}
+
+
 def prepare():
     if ROOT.exists():
         raise RuntimeError('refusing to overwrite candidate')
@@ -100,21 +126,10 @@ exit
                          else 'FAIL_OR_BUDGET_STOP')
     vm = out / 'prj_tasks/syn_1/synthesize/P125AdaptiveCompute_syn.vm'
     if vm.exists():
-        mapped = vm.read_text(errors='replace')
-        # Output snapshot CE distribution is the actual load metric, not source references.
-        cells = re.findall(r'\b(GTP_\w+)\s*(?:/\*.*?\*/\s*)?(?:#\(.*?\)\s*)?(\S+)\s*\((.*?)\);', mapped, re.S)
-        loads = Counter()
-        shadow = Counter()
-        for kind, name, body in cells:
-            ce = re.search(r'\.CE\s*\(([^()]+)\)', body)
-            if ce:
-                loads[ce.group(1).strip()] += 1
-                if 'shadow_' in name:
-                    shadow[ce.group(1).strip()] += 1
+        mapped = capture_ce_summary(vm)
         record['mapped_vm'] = {'path': str(vm), 'sha256': sha(vm)}
-        record['shadow_ce'] = {'registers': sum(shadow.values()), 'distinct_drivers': len(shadow),
-                               'max_load': max(shadow.values(), default=0), 'top': shadow.most_common(12)}
-        record['all_ce_top'] = loads.most_common(12)
+        record['all_ce_top'] = mapped.pop('all_ce_top')
+        record['shadow_ce'] = mapped
     write(out / 'RESULT.json', record)
     print(json.dumps(record), flush=True)
     return record
@@ -214,6 +229,7 @@ def main():
     ap.add_argument('--prepare-positive', action='store_true')
     ap.add_argument('--synth', choices=['baseline', 'candidate', 'positive'])
     ap.add_argument('--soc-synth', action='store_true')
+    ap.add_argument('--inspect-soc', action='store_true', help='Read only the completed mapped SoC, no EDA run')
     args = ap.parse_args()
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip()
     if branch != 'feat/d750-soc-p125-c10-integration':
@@ -257,6 +273,22 @@ def main():
         return 0 if synth(args.synth)['status'] == 'PASS_MODULE_SYNTHESIS_ONLY' else 1
     if args.soc_synth:
         return soc_synth()
+    if args.inspect_soc:
+        result = read(ROOT / 'soc_synth_initialized/RESULT.json')
+        if result['status'] != 'PASS_SYNTHESIS_ONLY':
+            raise RuntimeError('completed synthesis required')
+        vm = ROOT / f'soc_synth_initialized/prj_tasks/syn_1/synthesize/{TOP}_syn.vm'
+        mapped = capture_ce_summary(vm)
+        passed = mapped['registers'] == 27648 and 1 < mapped['distinct_drivers'] and mapped['max_load'] <= 128
+        record = {'scope': 'ACTUAL_SOC_MAPPED_CAPTURE_CE_NOT_PLACEMENT_OR_STA',
+                  'status': 'PASS_SOC_CAPTURE_SPLIT' if passed else 'FAIL_SOC_CAPTURE_SPLIT',
+                  'vm_sha256': sha(vm), 'resources': result['resources'], 'capture': mapped,
+                  'resource_gate': result['resources']['drm'] <= 395, 'boot_init': 'SEPARATE_AUDIT_REQUIRED',
+                  'placement_allowed_by_this_report': False}
+        out = REPO / 'evidence/C10_CAPTURE_FANOUT_20261029/SOC_CAPTURE_MAPPING.json'
+        write(out, record)
+        print(record)
+        return 0 if passed else 1
     return 0
 
 

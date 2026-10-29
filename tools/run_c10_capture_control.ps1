@@ -1,7 +1,8 @@
+param([ValidatePattern('^[a-z0-9_]+$')][string]$Label='control_test_r2')
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments\capture_fanout_r1'
-$out=Join-Path $root 'control_test_r2'
+$out=Join-Path $root $Label
 if(Test-Path -LiteralPath $out){throw 'Refusing to repeat completed control test'}
 $manifest=Get-Content -Raw -Encoding UTF8 (Join-Path $root 'positive/CANDIDATE.json') | ConvertFrom-Json
 $source=Join-Path $root 'positive/P125AdaptiveCompute.sv'

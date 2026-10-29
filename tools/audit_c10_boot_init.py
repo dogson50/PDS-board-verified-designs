@@ -15,11 +15,50 @@ def sha(path):
     return digest.hexdigest()
 
 
+def flop_signatures(text):
+    signatures = {}
+    for params, name, body in re.findall(
+            r'\bGTP_DFF_CE\s*#\((.*?)\)\s+(\S+)\s*\((.*?)\);', text, re.S):
+        pins = dict(re.findall(r'\.(\w+)\s*\(([^()]*)\)', body))
+        if set(pins) != {'Q', 'C', 'CE', 'CLK', 'D'}:
+            continue
+        q = pins.pop('Q').strip()
+        signatures[q] = {
+            'instance': name,
+            'parameters': re.sub(r'\s+', '', params),
+            'pins': {k: re.sub(r'\s+', '', v) for k, v in pins.items()},
+        }
+    return signatures
+
+
+def address_binding(expression, bus, signatures):
+    proof = {'bus': bus, 'expression': expression, 'replicated_flops': [], 'valid': False}
+    expression = expression.strip()
+    if not expression.startswith('{') or not expression.endswith('}'):
+        return proof
+    fields = [v.strip() for v in expression[1:-1].split(',')]
+    if len(fields) != 16 or fields[0] != "1'b1" or fields[-1] != "1'b1":
+        return proof
+    for bit, token in zip(range(13, -1, -1), fields[1:-1]):
+        canonical = f'{bus}[{bit}]'
+        if token == canonical:
+            continue
+        reference, replica = signatures.get(canonical), signatures.get(token)
+        if (not reference or not replica or reference['parameters'] != replica['parameters']
+                or reference['pins'] != replica['pins']):
+            return proof
+        proof['replicated_flops'].append({'canonical': canonical, 'replica': token,
+                                          'reference': reference, 'copy': replica})
+    proof['valid'] = True
+    return proof
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--netlist', type=Path, required=True)
     ap.add_argument('--image', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--check-lanes', action='store_true', help='Also bind INIT planes to actual write-data lanes and ordered14-bit read addresses')
     args = ap.parse_args()
     lines = []
     inside = False
@@ -68,6 +107,7 @@ def main():
     expected = Counter(hashlib.sha256(bytes((words[a] >> (lane * 2)) & 3 for a in addresses)).hexdigest()
                        for lane in range(16))
     actual = {'i': Counter(), 'd': Counter()}
+    decoded = {}
     supported = all(row['ram_configuration'].get('DATA_WIDTH_A') == '2'
                     and row['ram_configuration'].get('DATA_WIDTH_B') == '2'
                     and row['init_blocks'] == 128 and not row['unknown_literal_digits'] for row in records)
@@ -78,10 +118,53 @@ def main():
             # Vendor V_DRM36K_E1 lines525-653 and669-674: four2-bit words
             # occupy bits0..7 of each9-bit cell; bit8 is unused in this mode.
             data = bytes((bits >> ((a // 4) * 9 + (a % 4) * 2)) & 3 for a in addresses)
+            decoded[row['instance']] = data
             row['used_words_sha256'] = hashlib.sha256(data).hexdigest()
             side = 'i' if row['instance'].startswith('mem_i_') else 'd'
             actual[side][row['used_words_sha256']] += 1
     plane_match = supported and actual['i'] == expected and actual['d'] == Counter({k: v * 2 for k, v in expected.items()})
+    lane_audit = None
+    if args.check_lanes:
+        signatures = flop_signatures(text)
+        ports = {name: dict(re.findall(r'\.(\w+)\s*\(([^()]*)\)', body)) for name, body in re.findall(
+            r'\)\s+(mem_[id]_\S+)\s*\((.*?)\);', text, re.S)}
+        bindings, multiplicities = [], Counter()
+        critical = sorted({addresses[0], addresses[0] + 1, addresses[0] + 2, addresses[0] + 3, addresses[-1]})
+        rebuilt = {'i': {a: 0 for a in critical}, 'd': {a: 0 for a in critical}}
+        seen = set()
+        for row in records:
+            name = row['instance']
+            pin = ports.get(name, {})
+            bits = list(map(int, re.findall(r'd_merged_word_q\[(\d+)\]', pin.get('DIA', ''))))
+            side = 'i' if name.startswith('mem_i_') else 'd'
+            read_bus = ('i_mem_ra' if side == 'i' else
+                        'd_commit_addr_q' if name.startswith('mem_d_1_') else 'd_mem_ra')
+            read_proof = address_binding(pin.get('ADDRB', ''), read_bus, signatures)
+            write_proof = address_binding(pin.get('ADDRA', ''), 'd_commit_addr_q', signatures)
+            shape = len(bits) == 2 and bits[0] == bits[1] + 1 and bits[1] % 2 == 0
+            ordered = read_proof['valid'] and write_proof['valid']
+            lane = bits[1] // 2 if shape else None
+            match = (shape and ordered and name in decoded
+                     and decoded[name] == bytes((words[a] >> (lane * 2)) & 3 for a in addresses))
+            bindings.append({'instance': name, 'side': side, 'logical_2bit_lane': lane,
+                             'read_address_bus': read_bus,
+                             'read_address_proof': read_proof, 'write_address_proof': write_proof,
+                             'ordered14bit_read_write_address': ordered, 'used_words_match_this_lane': match})
+            if lane is not None:
+                multiplicities[(side, lane)] += 1
+            if match and (side, lane) not in seen:
+                for a in critical:
+                    rebuilt[side][a] |= decoded[name][addresses.index(a)] << (lane * 2)
+                seen.add((side, lane))
+        expected_multiplicity = Counter({(side, lane): count for side, count in [('i', 1), ('d', 2)] for lane in range(16)})
+        lane_pass = (len(bindings) == 48 and all(b['used_words_match_this_lane'] for b in bindings)
+                     and multiplicities == expected_multiplicity)
+        lane_audit = {'status': 'PASS_WRITE_LANE_AND_ADDRESS_BINDING' if lane_pass else 'FAIL_WRITE_LANE_OR_ADDRESS_BINDING',
+                      'bindings': bindings,
+                      'critical_words': [{'byte_offset_hex': hex(a * 4), 'source_word_hex': format(words[a], '08x'),
+                                          'i_image_hex': format(rebuilt['i'][a], '08x'), 'd_image_hex': format(rebuilt['d'][a], '08x')}
+                                         for a in critical],
+                      'scope': 'INIT matched to DIA lanes and ordered ADDRA/ADDRB; replicas require identical GTP_DFF_CE D/CLK/CE/C/INIT/GRS parameters. Not full CPU read-response connectivity or board equivalence'}
     if any(row['init_blocks'] != 128 for row in records):
         status = 'FAIL_MISSING_INIT_PARAMETERS'
     elif any(row['unknown_literal_digits'] for row in records):
@@ -92,6 +175,8 @@ def main():
         status = 'PENDING_UNSUPPORTED_RAM_PACKING'
     elif not plane_match:
         status = 'FAIL_USED_WORDS_INIT_PLANES_DIFFER_FROM_BOOT_IMAGE'
+    elif lane_audit and lane_audit['status'].startswith('FAIL'):
+        status = lane_audit['status']
     else:
         status = 'PASS_STATIC_USED_WORDS_INIT_PLANES_NOT_CONNECTIVITY_OR_BOARD'
     result = {'scope': 'STATIC_INIT_PRESENCE_NOT_ADDRESS_CONNECTIVITY_EQUIVALENCE_OR_BOARD',
@@ -108,6 +193,8 @@ def main():
               'primitive_count': len(records), 'init_plane_multiplicities': dict(same_images),
               'primitives': records,
               'limitation': 'Unknown bits can include unused parity/padding; no bitstream qualification without proving every used word and ROM binding'}
+    if lane_audit:
+        result['write_lane_address_audit'] = lane_audit
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k: v for k, v in result.items() if k not in ('primitives', 'init_plane_multiplicities')}, indent=2))

@@ -44,14 +44,17 @@ def main():
     ap.add_argument('--out-dir', type=Path, required=True)
     ap.add_argument('--mapping', type=Path, required=True)
     ap.add_argument('--init-audit', type=Path, required=True)
+    ap.add_argument('--candidate-root', type=Path, default=ROOT)
     args = ap.parse_args()
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip()
     if branch != 'feat/d750-soc-p125-c10-integration':
         raise RuntimeError('wrong branch')
     synth = args.synth_dir.resolve()
     out = args.out_dir.resolve()
-    if synth.parent != ROOT or out.parent != ROOT:
-        raise RuntimeError('physical experiment must stay in the isolated Boot candidate')
+    candidate_root = args.candidate_root.resolve()
+    capture_root = ROOT.parent / 'capture_fanout_r1'
+    if candidate_root not in (ROOT, capture_root) or synth.parent != candidate_root or out.parent != candidate_root:
+        raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
     full = read(ROOT / 'full74/RESULT.json')
     mapping = read(args.mapping)
@@ -66,6 +69,13 @@ def main():
             or init['netlist_sha256'] != sha(vm)
             or mapping['candidate']['netlist_sha256'] != sha(vm)):
         raise RuntimeError('mapped Boot initialization gate not met for this exact netlist')
+    if candidate_root == capture_root:
+        capture = read(REPO / 'evidence/C10_CAPTURE_FANOUT_20261029/SOC_CAPTURE_MAPPING.json')
+        control = read(capture_root / 'control_test_r2/RESULT.json')
+        if (capture['status'] != 'PASS_SOC_CAPTURE_SPLIT' or capture['vm_sha256'] != sha(vm)
+                or control['status'] != 'PASS_CONTROL_4STATE_59049_CASES'
+                or result.get('variant') != 'CAPTURE_ENABLE_LOCAL_FANOUT128'):
+            raise RuntimeError('local capture mapping/control gate not met')
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])

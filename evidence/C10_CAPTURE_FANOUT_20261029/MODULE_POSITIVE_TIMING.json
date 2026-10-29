@@ -1,0 +1,55 @@
+{
+  "scope": "SYNTHESIS_ESTIMATES_NOT_PLACED_ROUTED_MULTICORNER_STA",
+  "report": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute.snr",
+  "report_sha256": "8e3f4d7fb93937c9323fb52fad320837aa604101967d8b07f050dac5493584e7",
+  "summaries": {
+    "Setup|Slow Corner": [
+      {
+        "launch": "npu_clk_50",
+        "capture": "npu_clk_50",
+        "worst_ns": 10.761,
+        "total_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 96446
+      }
+    ],
+    "Hold|Slow Corner": [
+      {
+        "launch": "npu_clk_50",
+        "capture": "npu_clk_50",
+        "worst_ns": 0.619,
+        "total_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 96446
+      }
+    ],
+    "Recovery|Slow Corner": [],
+    "Removal|Slow Corner": [],
+    "Skew|Slow Corner": [],
+    "Minimum Pulse Width|Slow Corner": [],
+    "Setup|Fast Corner": [],
+    "Hold|Fast Corner": [],
+    "Recovery|Fast Corner": [],
+    "Removal|Fast Corner": [],
+    "Skew|Fast Corner": [],
+    "Minimum Pulse Width|Fast Corner": []
+  },
+  "worst_reported_paths": {
+    "max (slow corner)|npu_clk_50|npu_clk_50": {
+      "slack_ns": 10.761,
+      "status": "MET",
+      "line": 1237,
+      "startpoint": "mode[1]/CLK (GTP_DFF_E)\r",
+      "endpoint": "io_products_REG_1[10]/D (GTP_DFF)\r"
+    },
+    "min (slow corner)|npu_clk_50|npu_clk_50": {
+      "slack_ns": 0.619,
+      "status": "MET",
+      "line": 8607,
+      "startpoint": "pair/product_sign[0]/CLK (GTP_DFF_E)\r",
+      "endpoint": "pair/committed_sign[0]/D (GTP_DFF_E)\r"
+    }
+  },
+  "raw_paths": "evidence\\C10_CAPTURE_FANOUT_20261029\\MODULE_POSITIVE_TIMING.paths.txt",
+  "unreported_paths": "Not inferred to pass; original PDS max_path/nworst limit still applies"
+}

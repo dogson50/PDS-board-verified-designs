@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T15:37:00+08:00",
+  "updated_at": "2026-10-29T16:04:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "DRM392_5_BASELINE_PRESERVED_N34513_MODULE_FANOUT128_PASS_SINGLE_SOC_SYNTHESIS_RUNNING",
+  "phase": "N34513_PHYSICAL_COMPARISON_COMPLETE_PARTIAL_GAIN_GATE_NOT_MET_NO_ROUTE",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -40,12 +40,7 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {
-    "kind": "N34513_LOCAL_CAPTURE_FANOUT128_SINGLE_SOC_SYNTHESIS_NO_PLACEMENT",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/capture_fanout_r1/soc_synth_initialized",
-    "exec_session": 33624,
-    "do_not_restart": true
-  },
+  "active_run": null,
   "experiment_policy": {
     "order": ["MODULE_FUNCTION", "MODULE_SYNTHESIS", "FULL74", "SOC_SYNTHESIS", "PLACEMENT", "CONTROLLED_ROUTE"],
     "exploratory_soc_drm_max": 395,
@@ -68,32 +63,47 @@
   },
   "current_blockers": [
     "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
-    "Boot read-port SoC synthesis is392.5/415; Placement completed but worst estimated congestion338.68percent and66 windows over100percent, so no Route",
-    "Initialized synthesis has48 Boot DRM with13354 used words matching source INIT planes; decon3 worsened congestion to372.74percent and is rejected; preserve392.5DRM baseline and target only N34513 fanout",
+    "Preserved baseline is392.5DRM/338.68percent congestion. N34513 fanout128 candidate remains392.5DRM, worst297.40percent with82 windows over100percent: physical improvement gate not met, no Route",
+    "Boot lane/address/INIT r2 audit passes with explicit replicated-flop proof; retain initial checker FAIL. Worst new window is shared DMA55percent/compute26percent/chain_writer17percent with local DRM/APM100percent",
     "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "A single-stripe function PASS but zero physical DRM gain (102 remains 102), +29.7% cycles: rejected before SoC synthesis. Upper-SPPF cross-tool discrepancy remains isolated and rejected from the active pipeline.",
-  "next_action": "Finish the single same-function SoC synthesis for N34513 local positive capture alias fanout128. Verify mapped CE split, DRM<=395, Boot INIT decode and timing against preserved392.5DRM baseline before deciding any physical run. No placement parameter sweep, repeated Full74, board or Push.",
+  "last_failure": "N34513 fanout optimization is mapped correctly but sole placement comparison improves worst congestion only12.1885percent to297.40percent and overlimit windows66to82; no Route. This is a physical screening rejection, not functional or Route failure.",
+  "next_action": "Preserve initialized392.5DRM baseline and isolated fanout128 evidence. No further placement parameter sweep or blind Route. Next inexpensive work is read-only attribution of actual shared-DMA/compute/chain_writer hotspot and port/connectivity demand before proposing any new physical run. No Full74 rebuild, board or Push.",
   "latest_capture_fanout": {
-    "scope": "MODULE_MAPPING_AND_LOCAL_CONTROL_SIM_NOT_PHYSICAL_STA",
+    "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",
     "formal_soc_total_ce_loads": [27729,27728],
     "placed_coarse_regions": 9,
     "module_seconds": [118.719,114.343,112.797],
     "inverse_attribute": "REJECTED_NO_FANOUT_IMPROVEMENT",
-    "positive_attribute": "PASS_MODULE_GATE_SOC_SYNTHESIS_RUNNING",
+    "positive_attribute": "PASS_MAPPING_INIT_PLACEMENT_PHYSICAL_GATE_NOT_MET_NO_ROUTE",
     "module_lut_baseline_positive": [13924,14151],
     "module_ff_baseline_positive": [36563,36572],
     "module_drm_apm_unchanged": [0,515],
     "shadow_ce_max_load_baseline_positive": [27648,128],
     "shadow_ce_drivers_baseline_positive": [1,217],
     "control_4state": "PASS_59049_CASES_NOT_FULL_COMPUTE_TEST",
+    "soc_synthesis": {"status": "PASS_SYNTHESIS_ONLY", "seconds": 828.281,
+      "drm": 392.5, "lut": 102318, "lutram": 9521, "ff": 100719, "apm": 569,
+      "ram_hierarchy_delta": 0, "shadow_drivers": 217, "shadow_max_ce_load": 128,
+      "boot_init": "PASS_STATIC_USED_WORD_PLANES_48_DRM_13354_WORDS",
+      "cpu_npu_same_domain_setup_ns": [0.789,8.496],
+      "mapped_evidence": "evidence/C10_CAPTURE_FANOUT_20261029/SOC_CAPTURE_MAPPING.json"},
     "full74": "REUSED_UNCHANGED_COMPUTATION_SEMANTICS_NOT_RERUN",
     "evidence": "evidence/C10_CAPTURE_FANOUT_20261029/SUMMARY.json",
     "connectivity": "evidence/C10_BOOT_READ_PORTS_20261029/N34513_MAPPED_CONNECTIVITY.json",
-    "placement_route_sta_bitstream_board": "PENDING"
+    "boot_lane_audit": {"status": "PASS_WRITE_LANE_AND_ADDRESS_BINDING_WITH_EXACT_REPLICA_FLOP_PROOF",
+      "evidence": "evidence/C10_CAPTURE_FANOUT_20261029/BOOT_INIT_LANE_AUDIT_R2.json",
+      "initial_checker_failure_retained": "evidence/C10_CAPTURE_FANOUT_20261029/BOOT_INIT_LANE_AUDIT.json",
+      "checker_regression": "PASS_3_TESTS_INCLUDING6_MISMATCHED_REPLICA_INJECTIONS"},
+    "placement": {"status": "PASS_PLACE_ONLY_PHYSICAL_GATE_NOT_MET", "seconds": 567.906,
+      "worst_congestion_percent": [338.68,297.4], "reduction_percent": 12.188497,
+      "windows_over_100_percent": [66,82], "wire_length_raw": [2668819,2499214],
+      "placer_wns_tns_candidate_raw": [-1240,-7322], "route_allowed": false,
+      "evidence": "evidence/C10_CAPTURE_FANOUT_20261029/PLACEMENT_COMPARISON.json"},
+    "placement_route_sta_bitstream_board": "PLACEMENT_COMPLETE_ROUTE_NOT_STARTED_STA_BITSTREAM_BOARD_PENDING"
   },
   "latest_decon3": {
     "status": "REJECTED_CONGESTION_WORSE_NOT_ROUTE_FAIL",
@@ -123,6 +133,12 @@
     "evidence": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_CAPACITY.json",
     "removed_files": 694, "removed_file_bytes": 528910956,
     "retained": "All sim executables; Mirror/paired/Boot candidates and physical databases; r17; Golden; V1; CPU175; Git/Codex"
+  },
+  "latest_capture_cleanup": {
+    "status": "PASS_WHITELIST_REMOVAL_COUNTS_BYTES_ABSENCE",
+    "removed_files": 44, "removed_file_bytes": 1668557,
+    "scope": "TWO_COMPLETED_CONTROL_TEST_MODELSIM_WORK_LIBRARIES_ONLY",
+    "evidence": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_CAPTURE.json"
   },
   "architecture_screen": {
     "single_a_stripe": {
@@ -454,7 +470,7 @@
     "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
     "phase_fence_static_guards": "PASS",
     "abankhybrid2_decision": "REJECTED_FOR_PNR",
-    "next_candidate": "BOOT_READ_PORT_COALESCING_INITIALIZATION_FIX_SYNTHESIS_THEN_MACRO_CONGESTION_DECISION",
+    "next_candidate": "PRESERVE392_5DRM_N34513_LOCAL_PHYSICAL_TEST_COMPLETE_NO_MORE_PARAMETER_SWEEPS",
     "existing_weight_packet_overlay": "ALREADY_PRESENT_FORMAL_RTL_NO_NEW_DRM_CLAIM",
     "resource_budget": {
       "baseline_drm_equivalent": 410.0,
