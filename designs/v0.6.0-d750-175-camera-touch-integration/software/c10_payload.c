@@ -110,9 +110,21 @@ int c10_payload_load_sd(uint32_t lba, uint32_t offset, uint32_t bytes,
 int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
                           uint32_t expected_crc32)
 {
+    const struct c10_payload_segment segment = {bytes, C10_PAYLOAD_DATA};
+    return c10_payload_load_segments(path, offset, bytes, expected_crc32,
+                                     &segment, 1u);
+}
+
+int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
+                             uint32_t expected_crc32,
+                             const struct c10_payload_segment *segments,
+                             uint32_t segment_count)
+{
     FIL file;
     uint32_t cpu_addr;
-    uint32_t remaining;
+    uint32_t first_cpu;
+    uint64_t logical_bytes = 0u;
+    uint64_t file_bytes = 0u;
     uint32_t crc = UINT32_C(0xffffffff);
     FRESULT open_result;
     int address_result;
@@ -124,17 +136,44 @@ int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
     if (address_result != C10_PAYLOAD_OK) {
         return address_result;
     }
+    if (segments == (const struct c10_payload_segment *)0 ||
+        segment_count == 0u || segment_count > C10_PAYLOAD_MAX_SEGMENTS) {
+        return C10_PAYLOAD_BAD_SEGMENTS;
+    }
+    /* Validate the complete manifest before any destination is touched. */
+    for (uint32_t i = 0u; i < segment_count; ++i) {
+        if (segments[i].bytes == 0u ||
+            segments[i].bytes % C10_PAYLOAD_SECTOR_BYTES != 0u ||
+            segments[i].kind > C10_PAYLOAD_ZERO) {
+            return C10_PAYLOAD_BAD_SEGMENTS;
+        }
+        logical_bytes += segments[i].bytes;
+        if (segments[i].kind == C10_PAYLOAD_DATA)
+            file_bytes += segments[i].bytes;
+    }
+    if (logical_bytes != bytes || file_bytes > UINT32_MAX) {
+        return C10_PAYLOAD_BAD_SEGMENTS;
+    }
     open_result = f_open(&file, path, FA_READ);
     if (open_result != FR_OK) {
         return C10_PAYLOAD_FILE_ERROR;
     }
-    if ((uint64_t)f_size(&file) != (uint64_t)bytes) {
+    if ((uint64_t)f_size(&file) != file_bytes) {
         (void)f_close(&file);
         return C10_PAYLOAD_SIZE_ERROR;
     }
 
-    remaining = bytes;
-    while (remaining != 0u) {
+    first_cpu = cpu_addr;
+    for (uint32_t i = 0u; i < segment_count; ++i) {
+      uint32_t remaining = segments[i].bytes;
+      if (segments[i].kind == C10_PAYLOAD_ZERO) {
+        volatile uint32_t *destination = (volatile uint32_t *)(uintptr_t)cpu_addr;
+        for (uint32_t word = 0u; word < remaining / 4u; ++word)
+            destination[word] = 0u;
+        cpu_addr += remaining;
+        continue;
+      }
+      while (remaining != 0u) {
         UINT request = (UINT)(remaining > C10_PAYLOAD_CMD_BYTES ?
                               C10_PAYLOAD_CMD_BYTES : remaining);
         UINT received = 0u;
@@ -150,12 +189,15 @@ int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
             (void)f_close(&file);
             return C10_PAYLOAD_FILE_ERROR;
         }
-        crc = c10_crc32_update(crc, (const uint8_t *)(uintptr_t)cpu_addr,
-                               (uint32_t)received);
         cpu_addr += (uint32_t)received;
         remaining -= (uint32_t)received;
+      }
     }
     (void)f_close(&file);
+    C10_PAYLOAD_FENCE();
+    /* Real readback covers ZERO too. The uncached range check above is
+     * necessary: a memory fence alone cannot repair a cached DMA alias. */
+    crc = c10_crc32_update(crc, (const uint8_t *)(uintptr_t)first_cpu, bytes);
     return (crc ^ UINT32_C(0xffffffff)) == expected_crc32 ?
            C10_PAYLOAD_OK : C10_PAYLOAD_CRC_ERROR;
 }

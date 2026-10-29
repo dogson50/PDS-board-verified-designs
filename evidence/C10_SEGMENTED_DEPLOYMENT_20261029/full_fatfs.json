@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "seconds": 16.203,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/fatfs_test",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/C10/MODEL.SEG",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+  ],
+  "log_sha256": "ee3827ff6eb74633df1ae01a627c7fd83a05f362dbb30cd928245c94c711b90f",
+  "required_markers": [
+    "mode=nominal result=0 expected=0",
+    "mode=data_corruption result=-6 expected=-6",
+    "mode=zero_hole_corruption result=-6 expected=-6",
+    "FATFS_FULL_DDR_BYTES=72378368 expected=72378368",
+    "C10_SEGMENT_REAL_FATFS_HOST=PASS NOT_RTL_NOT_BOARD"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "status": "PASS_BYTE_EXACT_REAL_FATFS_HOST_AND_RISCV_BUILD_NOT_BOARD",
+  "logical_bytes": 72378368,
+  "crc32": "ecb31740",
+  "host": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 16.203,
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/fatfs_test",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/C10/MODEL.SEG",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+    ],
+    "log_sha256": "ee3827ff6eb74633df1ae01a627c7fd83a05f362dbb30cd928245c94c711b90f",
+    "required_markers": [
+      "mode=nominal result=0 expected=0",
+      "mode=data_corruption result=-6 expected=-6",
+      "mode=zero_hole_corruption result=-6 expected=-6",
+      "FATFS_FULL_DDR_BYTES=72378368 expected=72378368",
+      "C10_SEGMENT_REAL_FATFS_HOST=PASS NOT_RTL_NOT_BOARD"
+    ]
+  },
+  "linked_memory": {
+    "app_end": "0x84323280",
+    "app_free_bytes": 118144,
+    "private_workspace_end": "0x842064f0",
+    "stack_limit": "0x8420f000",
+    "workspace_free_before_stack": 35600
+  },
+  "firmware": {
+    "status": "BUILD_PASS_NOT_BOARD_TESTED",
+    "qualification": "RISC_V_FREERTOS_BUILD_ONLY; current service and storage load hook; no RTL or board claim",
+    "run_mode": "INFERENCE_RUN",
+    "sim_only_preloaded": false,
+    "cpu_nominal_hz": 125000000,
+    "npu_nominal_hz": 50000000,
+    "graph74_descriptors": 74,
+    "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+    "c10_payload_source": "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+    "elf": {
+      "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/firmware/freertos_demo.elf",
+      "bytes": 714596,
+      "sha256": "5aaa89558b944ee07e49ad6600fa74aa978c9197a2564b8521365058f2124ceb"
+    },
+    "app_bin": {
+      "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/firmware/freertos_demo.app.bin",
+      "bytes": 140948,
+      "sha256": "09d014323189eaa2584f10cb1ee7fc280adb65be90de10a29c9b5bfaf5475ed9"
+    },
+    "bundle": {
+      "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/firmware/freertos_demo.bin",
+      "bytes": 142556,
+      "sha256": "181deb97d2c483ef66c5ed8b9ac41a5065bc852bbd2686cf17c4670afba499bd"
+    },
+    "payload_loader": "called_by_storage_task_unless_explicit_SIM_ONLY; task waits for full CRC readiness",
+    "board_payload": "PENDING",
+    "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
+    "input_sha256": {
+      "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c": "b7e712bcb5e607de0541f10e7298e065801946571d685395b0d5e234bcc8116b",
+      "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c": "460d7ff3fcb6ab976bad445fff59317bfb5aa6888002b361b0ee525fc145761c",
+      "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h": "2d12ae5bc3a78b7747c56e45a9149e723dedec111041486c3b4183d8ad9c970a",
+      "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/firmware/storage_service.c": "c35fcb8455090a5313c527c1ea7bf4158070ef9647dd0fd5258b13a7fa9b48ec",
+      "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6"
+    },
+    "reproduction": "C10_FIRMWARE_OUT=<new-directory> bash tests/c10_payload_host/build_firmware_wsl.sh"
+  },
+  "scope": "Real ff.c + diskio.c + c10_payload.c; fragmented virtual FAT16 sector transport. Not CPU instruction simulation, real SD controller, full74 of this firmware, or BOARD.",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\c10_model_segments.h",
+      "bytes": 23221,
+      "sha256": "e691d09bf04d135aeb95ea45c85e439d65953f498e9bc30178c65b9056399d56"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\compile.json",
+      "bytes": 1502,
+      "sha256": "4fafbaca5a6de198e390fb2f8ed344e3dcd0304f24949ae62bf167ecec827879"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\compile.log",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\fatfs_test",
+      "bytes": 34992,
+      "sha256": "aa22ae759a1b6768d16c0a172ccba6458cc93ba41aa4bdc3ac9eb623ec174b38"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware.json",
+      "bytes": 588,
+      "sha256": "af2e854718591f338f749d0d8011188dfa65288a939c603e2d0064f12edd49bf"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware.log",
+      "bytes": 3293,
+      "sha256": "6fbe4857084996f20f13b944ca7da3ac473291d595562a9ba775d170ea3cdb26"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\full_fatfs.json",
+      "bytes": 836,
+      "sha256": "58b44c6486a3783ad939b360ca525ad64076b335f2832bd4c0efa71754856544"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\full_fatfs.log",
+      "bytes": 586,
+      "sha256": "ee3827ff6eb74633df1ae01a627c7fd83a05f362dbb30cd928245c94c711b90f"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\HOST_INPUTS.json",
+      "bytes": 1430,
+      "sha256": "91dc26d44079ac97184f903d6a94e996c36436ec911df2a62187cbf9860d2e26"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\MANIFEST.json",
+      "bytes": 82177,
+      "sha256": "6e250b520bbcc4e506e7532ad85568fe7f702c35d6dbccec830c76f678f521ed"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\C10\\CAMERA.BIN",
+      "bytes": 2764800,
+      "sha256": "23c80f2f0a55fb1a6808f883bc384ce07a224b4bb694201fa6f195796d5ba227"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\C10\\MODEL.SEG",
+      "bytes": 18342912,
+      "sha256": "8cbcaa957f1dd587ef6d115c99dfec93989d6439bc2e1277c2528b69890483cc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\C10_FIRMWARE_BUILD_RESULT.json",
+      "bytes": 2690,
+      "sha256": "a683ee425fe076de3c1777348382ed4912884647a6edf6a626e5e90e14b088fa"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_list_join.o",
+      "bytes": 132504,
+      "sha256": "25ece5c76f3b6e14175cc1899e61c1dd671d4f6d57cf81fe2c597b66fd0ceec2"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_main_entry.o",
+      "bytes": 66244,
+      "sha256": "3382722c062ae48f969a7ae117466546b184063393930a90642ab2a4fb888fcf"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_matrix.o",
+      "bytes": 295592,
+      "sha256": "1effc658cefebda0a4b65ea619f265d043fc3525c775020c71f42014b566442f"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_portme.o",
+      "bytes": 68804,
+      "sha256": "901444b05177c41315b08488a38c6b4b9e86072d5345199c6dc983729b05aa9a"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_state.o",
+      "bytes": 102788,
+      "sha256": "963bcab004392ed6e8a2e23b32cbcd7788875ee4526f4c2c5eb27538d7d940fb"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\core_util.o",
+      "bytes": 59448,
+      "sha256": "a8cbde652a91313adcf82f2261c02c8d5284885d40a30505b8e2bb9883ca5006"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ddr_image.h",
+      "bytes": 144,
+      "sha256": "387de66e31e08246c96df381df63fc18a8c5989ac39b4e60883331d962a48bc6"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ddr_loader.bin",
+      "bytes": 1576,
+      "sha256": "40675ac9e8e952697bf0ef18a3e058e80a9f445c8b38c2b007291cb6689293e8"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ddr_loader.elf",
+      "bytes": 6332,
+      "sha256": "1b95b35317c419fa58e407eb05b89f72c564de0b8eb15558438391807f7c7bbc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ddr_loader.map",
+      "bytes": 1898,
+      "sha256": "caff99b6ea808ae0d1d65678c8042faccabcf381e99687bc168c26024f71c211"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ddr_loader_compile.log",
+      "bytes": 235,
+      "sha256": "29b57e58b55f1773d8f1e5d279bdd7caa985f03f6e77c4b31a308e85c9a52765"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\DDR_PACKAGE_RESULT.json",
+      "bytes": 1766,
+      "sha256": "7a40ec4895aa621837400446b5ecb460116f38b8c1b56ff261c061818c7a337e"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\ee_printf.o",
+      "bytes": 88300,
+      "sha256": "db04993223e013dd0b5cf40c9ab82fb6371f0b24bab8842363215e2935e03b9a"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\freertos_demo.app.bin",
+      "bytes": 140948,
+      "sha256": "09d014323189eaa2584f10cb1ee7fc280adb65be90de10a29c9b5bfaf5475ed9"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\freertos_demo.bin",
+      "bytes": 142556,
+      "sha256": "181deb97d2c483ef66c5ed8b9ac41a5065bc852bbd2686cf17c4670afba499bd"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\freertos_demo.elf",
+      "bytes": 714596,
+      "sha256": "5aaa89558b944ee07e49ad6600fa74aa978c9197a2564b8521365058f2124ceb"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\freertos_demo.map",
+      "bytes": 100252,
+      "sha256": "3078b85afd5d1f281ed6193559af8352c7daa9258e4985233c0165957b1ad797"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\SHA256SUMS",
+      "bytes": 538,
+      "sha256": "7f781dbabf1c016e10849d503129b14ffc7ce3bce600113f0203989dec55d590"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\firmware\\storage_service.c",
+      "bytes": 8439,
+      "sha256": "c35fcb8455090a5313c527c1ea7bf4158070ef9647dd0fd5258b13a7fa9b48ec"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\unit\\c10_payload_host_test",
+      "bytes": 21384,
+      "sha256": "57d99ea58cd90fae44fdc8dab5e91a34f4b099d2c536cfcf1eee6235201ddc41"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\unit\\RESULT.json",
+      "bytes": 1044,
+      "sha256": "5eeb8666f15c9874fe03fbeb25ac0ba8b6e5d4b21375e0f570c7f84fc9f55d5c"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\unit\\run.log",
+      "bytes": 1042,
+      "sha256": "5108fe530a1473590a857681eec9519e711f40f8313b02cca4148bcd7f8c08ec"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segmented_r2\\unit\\SHA256SUMS",
+      "bytes": 493,
+      "sha256": "502fc8b5977274d89beef8cee4b908d84d6e9b72d493bba3a2ee0b9cd0e1bab0"
+    }
+  ],
+  "excluded_links": "WSL compiler aliases only; never follow reparse points for hashing or cleanup",
+  "first_pack_failure": "segmented_r1 raw8021 runs exceeded4096 manifest bound; no transfer occurred. r2 retains short zero gaps as DATA, reducing table with byte-exact reconstruction.",
+  "reproduce": "py tools/pack_c10_segments.py <new-dir>; recorded command arrays in compile/full_fatfs/firmware.json"
+}

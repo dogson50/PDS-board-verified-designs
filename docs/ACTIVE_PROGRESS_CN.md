@@ -1,5 +1,11 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：分段装载完成真实FatFs宿主验证及固件构建
+
+- MODEL逻辑72,378,368字节/CRC ecb31740完全保持；687个DATA/ZERO段，SD文件18,342,912字节，54,035,456字节实际uncached清零，全部DDR读回CRC。复用原c10_payload，不放开地址检查，不预加载参考输出。
+- 生产ff.c/diskio.c跨4478个碎片边界，完整逐字节重建PASS；DATA破坏和已清零scratch破坏均CRC拒绝。24项Loader检查PASS。新非预加载INFERENCE_RUN FreeRTOS ELF/App/Boot bundle构建PASS，App140948字节、链接和栈范围合法。这是HOST_REAL_FATFS＋BUILD，非整模型SD RTL/CPU执行/BOARD；详见`evidence/C10_SEGMENTED_DEPLOYMENT_20261029/SUMMARY_CN.md`。
+- 动态双输入提交`e2e5ddd`。接下来隔离连续帧rearm验证及有限Folding成本原型；不重试serial-retire，不启动没有物理收益资格的新Route。
+
 ## 2026-10-30：动态双输入真实CPU Full74通过
 
 - 复用同一模拟器/同一INFERENCE_RUN固件，原图512.188秒、全零rawcamera493.125秒均74/74、63卷积完成。原图保留全部独立数值Golden，CPU实际读回4条/24word检测；零图0候选/0检测，校验和579111→738701。零图仅输入响应、协议和CPU读回资格，不具有独立数值Golden。日志/源码/固件/输入SHA与复现命令见`evidence/C10_DEPLOYMENT_20261029/DYNAMIC_SUITE.json`。

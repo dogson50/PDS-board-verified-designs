@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "seconds": 2.282,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DC10_PAYLOAD_HOST_TEST",
+    "-I/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software",
+    "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/fs/fatfs",
+    "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/drivers",
+    "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/include",
+    "-I/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/fs/fatfs/ff.c",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/fs/fatfs/diskio.c",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/c10_payload_host/test_fatfs_segments.c",
+    "-o",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/fatfs_test"
+  ],
+  "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+  "required_markers": []
+}

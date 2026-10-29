@@ -19,7 +19,15 @@ enum c10_payload_result {
     C10_PAYLOAD_FILE_ERROR = -4,
     C10_PAYLOAD_SIZE_ERROR = -5,
     C10_PAYLOAD_CRC_ERROR = -6,
+    C10_PAYLOAD_BAD_SEGMENTS = -7,
 };
+
+enum c10_payload_segment_kind { C10_PAYLOAD_DATA, C10_PAYLOAD_ZERO };
+struct c10_payload_segment {
+    uint32_t bytes;
+    uint32_t kind;
+};
+#define C10_PAYLOAD_MAX_SEGMENTS UINT32_C(4096)
 
 /* Translate a C10 descriptor offset to the uncached CPU alias only after
  * checking alignment, overflow and the shared DDR window. */
@@ -40,6 +48,15 @@ int c10_payload_load_sd(uint32_t lba, uint32_t offset, uint32_t bytes,
  * the file; no payload is accepted when size or CRC differs. */
 int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
                           uint32_t expected_crc32);
+
+/* Trusted firmware manifest, consecutive destination spans covering exactly
+ * bytes. DATA consumes the next compact-file sectors; ZERO writes actual
+ * uncached DDR. CRC is read from all reconstructed DDR bytes, never inferred
+ * from omitted file data. No arbitrary destination addresses come from SD. */
+int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
+                             uint32_t expected_crc32,
+                             const struct c10_payload_segment *segments,
+                             uint32_t segment_count);
 
 /* Validate the fixed feature/RGB/model address contract used by graph74. */
 int c10_payload_self_check(void);

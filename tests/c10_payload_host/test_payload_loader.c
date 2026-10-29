@@ -209,6 +209,48 @@ int main(void)
     failures += expect("OVERFLOW_REJECT",
         c10_payload_cpu_alias(0xfffffe00u, 1024u, NULL) == C10_PAYLOAD_BAD_RANGE);
 
+    {
+        struct c10_payload_segment spans[] = {
+            {512u, C10_PAYLOAD_DATA}, {1024u, C10_PAYLOAD_ZERO},
+            {512u, C10_PAYLOAD_DATA}, {2048u, C10_PAYLOAD_ZERO}
+        };
+        uint8_t expected[4096] = {0};
+        reset_fixture(1024u);
+        memset(destination, 0xa5, 4096u);
+        memcpy(expected, file_data, 512u);
+        memcpy(expected + 1536u, file_data + 512u, 512u);
+        crc = crc32_update(0xffffffffu, expected, sizeof expected) ^ 0xffffffffu;
+        failures += expect("SEGMENT_DATA_ZERO_RECONSTRUCTION",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, 4u) == C10_PAYLOAD_OK &&
+            memcmp(destination, expected, 4096u) == 0 && dma_sectors == 2u);
+        reset_fixture(1024u);
+        spans[1].kind = C10_PAYLOAD_DATA;
+        failures += expect("SEGMENT_WRONG_ZERO_KIND_CANNOT_PASS_CRC",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, 4u) == C10_PAYLOAD_SIZE_ERROR && dma_calls == 0u);
+        spans[1].kind = C10_PAYLOAD_ZERO;
+        spans[1].bytes = 512u;
+        failures += expect("SEGMENT_COVERAGE_REJECT_BEFORE_WRITE",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, 4u) == C10_PAYLOAD_BAD_SEGMENTS && dma_calls == 0u);
+        spans[1].bytes = 1023u;
+        failures += expect("SEGMENT_ALIGNMENT_REJECT",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, 4u) == C10_PAYLOAD_BAD_SEGMENTS);
+        spans[1].bytes = 1024u;
+        spans[1].kind = 2u;
+        failures += expect("SEGMENT_INVALID_KIND_REJECT",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, 4u) == C10_PAYLOAD_BAD_SEGMENTS);
+        failures += expect("SEGMENT_NULL_REJECT",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, NULL, 1u) == C10_PAYLOAD_BAD_SEGMENTS);
+        failures += expect("SEGMENT_COUNT_REJECT",
+            c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                4096u, crc, spans, C10_PAYLOAD_MAX_SEGMENTS + 1u) == C10_PAYLOAD_BAD_SEGMENTS);
+    }
+
     printf("PAYLOAD_DMA_SUMMARY calls=%u sectors=%u first_lba=0x%08x last_dst=0x%08x\n",
            dma_calls, dma_sectors, dma_first_lba, dma_last_destination);
     printf("C10_PAYLOAD_HOST_RESULT=%s\n", failures == 0 ? "PASS" : "FAIL");

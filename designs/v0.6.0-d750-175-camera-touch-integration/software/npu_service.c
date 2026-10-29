@@ -5,6 +5,7 @@
 #include "npu_service.h"
 #include "graph74.h"
 #include "c10_payload.h"
+#include "c10_model_segments.h"
 
 #define NPU_REG(offset) (*(volatile uint32_t *)(UINT32_C(0x10003000) + (offset)))
 #define C10_ID UINT32_C(0x50313700)
@@ -107,7 +108,7 @@ void soc_npu_init(void)
 {
     /* Keep the bounded FatFs loader reachable in the linked image while its
      * file names and CRC manifest remain an explicit board configuration. */
-    soc_npu_payload_api_entry = (uint32_t)(uintptr_t)&c10_payload_load_file;
+    soc_npu_payload_api_entry = (uint32_t)(uintptr_t)&c10_payload_load_segments;
     /* This check proves only that the firmware's translated C10 payload
      * windows are internally consistent. It does not claim that SD files
      * have been loaded, nor that a board inference has run. */
@@ -132,11 +133,6 @@ void soc_npu_init(void)
 
 void soc_npu_load_payload(void)
 {
-    static const struct { const char *path; uint32_t offset, bytes, crc; } files[] = {
-        /* Feature and resized RGB are RTL producer outputs, not payload.
-         * MODEL includes rawcamera, weights/Bias and required zero holes. */
-        {"C10/MODEL.BIN", SOC_C10_MODEL_OFFSET, SOC_C10_MODEL_END_OFFSET - SOC_C10_MODEL_OFFSET, UINT32_C(0xecb31740)}
-    };
 #if C10_SIM_ONLY_PRELOADED
     return;
 #endif
@@ -144,11 +140,14 @@ void soc_npu_load_payload(void)
      * overwrite NPU-owned input/weights after the one-shot job is submitted. */
     if (execution_started || soc_npu_payload_state == PAYLOAD_READY) return;
     soc_npu_payload_state = PAYLOAD_PENDING;
-    for (unsigned i = 0; i < sizeof(files) / sizeof(files[0]); ++i) {
-        int error = c10_payload_load_file(files[i].path, files[i].offset,
-                                          files[i].bytes, files[i].crc);
+    {
+        /* Includes the initial rawcamera and all required zero bytes.
+         * No feature/RGB reference outputs are loaded. */
+        int error = c10_payload_load_segments("C10/MODEL.SEG", SOC_C10_MODEL_OFFSET,
+                SOC_C10_MODEL_END_OFFSET - SOC_C10_MODEL_OFFSET,
+                C10_MODEL_LOGICAL_CRC, c10_model_segments, C10_MODEL_SEGMENT_COUNT);
         if (error) {
-            soc_npu_fault = UINT32_C(0x2100) | ((i + 1u) << 4) | (uint32_t)(-error & 15);
+            soc_npu_fault = UINT32_C(0x2110) | (uint32_t)(-error & 15);
             soc_npu_payload_state = PAYLOAD_FAILED;
             console_puts("SOC_C10_DDR_PAYLOAD_FAIL\r\n");
             return;
