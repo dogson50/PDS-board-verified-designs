@@ -63,7 +63,7 @@ def main():
         for name in ('RESULT.json', 'compile.log', 'run.log', 'sources.f', 'run.tcl', 'frontend.fdc', 'pds.log'):
             if (run / name).exists():
                 # PDS run.log duplicates pds.log; preserve one complete original.
-                if stage.endswith('synth') and name == 'run.log':
+                if (run / 'pds.log').exists() and name == 'run.log':
                     continue
                 copy(run / name, Path(stage) / name)
         synth = run / 'prj_tasks/syn_1/synthesize'
@@ -81,19 +81,36 @@ def main():
                 results[stage].setdefault('local_adf', []).append(identity(path))
             for path in list(synth.glob('*.snr')) + list(synth.glob('apm_drm_hrm_lutram_utilization.log')):
                 copy(path, Path(stage) / path.name)
-    physical = root / 'placement_r1'
-    if (physical / 'RESULT.json').exists():
+    for label, synthesis in (('placement_r1', 'soc_synth'),
+                             ('placement_initialized_r1', 'soc_synth_initialized_r1'),
+                             ('placement_decon3_r1', 'placement_decon3_r1')):
+        physical = root / label
+        if not (physical / 'RESULT.json').exists():
+            continue
         result = json.loads((physical / 'RESULT.json').read_text(encoding='utf-8'))
         if result.get('active_stage') is None:
-            results['placement_r1'] = result
-            for name in ('RESULT.json', 'dev_map.tcl', 'dev_map.log', 'place.tcl', 'place.log',
+            results[label] = result
+            for name in ('RESULT.json', 'create.tcl', 'create.log', 'dev_map.tcl', 'dev_map.log',
+                         'place.tcl', 'place.log', 'decon3.pds',
                          'synthesis_project_before_placement.pds'):
                 if (physical / name).exists():
-                    copy(physical / name, Path('placement_r1') / name)
-            placed = root / 'soc_synth/prj_tasks/pnr_1/place_route'
+                    copy(physical / name, Path(label) / name)
+            placed = root / synthesis / 'prj_tasks/pnr_1/place_route'
             for path in list(placed.glob('*.plr')) + list(placed.glob('*.cgs')):
-                copy(path, Path('placement_r1') / path.name)
-    summary = {'scope': 'MODULE_AND_SIM_ONLY_AND_SYNTHESIS_SEPARATE_NOT_PLACEMENT_ROUTE_STA_BOARD',
+                copy(path, Path(label) / path.name)
+            if label in ('placement_initialized_r1', 'placement_decon3_r1'):
+                for path in (root / synthesis / 'prj_tasks/pnr_1/device_map').glob('*.dmr'):
+                    copy(path, Path(label) / path.name)
+            for inspection_name in ('readonly_inspection', 'capture_net_inspection'):
+                inspection = physical / inspection_name
+                if (inspection / 'RESULT.json').exists():
+                    for path in inspection.iterdir():
+                        # The two net exports are identical; retain the region export and both SHA identities.
+                        if path.name == 'capture_net_logic.pcf':
+                            continue
+                        if path.is_file() and path.suffix in ('.json', '.pcf', '.tcl', '.log'):
+                            copy(path, Path(label) / inspection_name / path.name)
+    summary = {'scope': 'MODULE_SIM_ONLY_SYNTHESIS_PLACEMENT_SEPARATE_NO_ROUTE_STA_BITSTREAM_BOARD',
                'candidate': str(root), 'results': results, 'archives': copied,
                'preserved': ['CPU Cache/capacity/AXI contract', 'r17', 'V1', 'CPU175', 'main', 'upstream C10'],
                'full74_clock_scope': 'CPU/UI170 NPU100 inherited functional model; physical synthesis CPU125 NPU50'}

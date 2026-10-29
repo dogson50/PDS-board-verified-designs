@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 
 
 def parse(path):
@@ -15,9 +16,30 @@ def parse(path):
         windows.append({'values': row, 'region': item['region'], 'cells': item['cell_name'],
                         'congestion_percent': float(row['Congestion'].rstrip('%'))})
     windows.sort(key=lambda row: row['congestion_percent'], reverse=True)
+    run_log = path.parent / 'run_place.log'
+    metrics = {}
+    if run_log.exists():
+        log = run_log.read_text(errors='replace')
+        final = re.findall(r'Stage: after EP_FP \| Performance: WL = (\d+) ; TNS = (-?\d+) ; WNS = (-?\d+)', log)
+        if final:
+            metrics['final_ep_fp'] = dict(zip(('wire_length_raw', 'tns_raw', 'wns_raw'), map(int, final[-1])))
+        metrics['scope'] = 'PLACER_INTERNAL_COST_AND_TIMING_ESTIMATE_NOT_ROUTED_STA'
+        metrics['log_sha256'] = hashlib.sha256(run_log.read_bytes()).hexdigest()
+    report = next(path.parent.glob('*.plr'), None)
+    if report:
+        rows = []
+        for line in report.read_text(errors='replace').splitlines():
+            fields = [part.strip() for part in line.split('|')]
+            if len(fields) > 7 and '(' in fields[1] and all(re.fullmatch(r'[\d.]+', v) for v in fields[2:7]):
+                if float(fields[6]) >= 4 or float(fields[5]) >= 8:
+                    rows.append(dict(zip(('instance', 'lut', 'ff', 'lutram', 'apm', 'drm'), fields[1:7])))
+        metrics['macro_heavy_hierarchy_rows'] = rows
+        metrics['hierarchy_note'] = 'Inclusive module rows overlap and must not be summed'
     return {'path': str(path), 'sha256': hashlib.sha256(data).hexdigest(),
             'windows_over_100_percent': sum(row['congestion_percent'] > 100 for row in windows),
-            'reported_windows': len(windows), 'worst_windows': windows[:10]}
+            'reported_windows': len(windows), 'worst_windows': windows[:10],
+            'windows_over_200_percent': [row for row in windows if row['congestion_percent'] > 200],
+            'placement_metrics': metrics}
 
 
 def main():

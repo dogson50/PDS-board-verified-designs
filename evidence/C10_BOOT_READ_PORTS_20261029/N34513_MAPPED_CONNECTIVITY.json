@@ -1,0 +1,344 @@
+{
+  "scope": "ACTUAL_SYNTHESIS_CONNECTIVITY_NOT_CAUSAL_ROUTABILITY_PROOF",
+  "status": "PASS_SINGLE_NET_ATTRIBUTION",
+  "vm": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_synth_initialized_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+  "vm_sha256": "649b18a650f009e952c437555e9e8a3554324d5e7bb6126ff0834820857a6f05",
+  "module": "P125AdaptiveCompute",
+  "net": "N34513",
+  "driver": {
+    "kind": "GTP_LUT5",
+    "name": "N34513_vname",
+    "pins": {
+      "Z": "N34513",
+      "I0": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_4__107 ",
+      "I1": "io_outValid",
+      "I2": "state_1",
+      "I3": "state_0",
+      "I4": "_N1298687"
+    }
+  },
+  "immediate_input_drivers": {
+    "I0": {
+      "kind": "GTP_DFF_RE",
+      "name": "\\retire_copy[4]_107",
+      "pins": {
+        "Q": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_4__107 ",
+        "CE": "_lastPop_T",
+        "CLK": "clock",
+        "D": "N34559_4_",
+        "R": "N41262"
+      }
+    },
+    "I1": {
+      "kind": "GTP_DFF_R",
+      "name": "shadowValid",
+      "pins": {
+        "Q": "io_outValid",
+        "CLK": "clock",
+        "D": "N34557",
+        "R": "\\g_npu.u_npu_endpoint/engine/chain31/mirror31/rst_n_inv_1 "
+      }
+    },
+    "I2": {
+      "kind": "GTP_DFF_RE",
+      "name": "state_1_vname",
+      "pins": {
+        "Q": "state_1",
+        "CE": "_N5139",
+        "CLK": "clock",
+        "D": "_N5142",
+        "R": "N41262"
+      }
+    },
+    "I3": {
+      "kind": "GTP_DFF_RE",
+      "name": "state_0_vname",
+      "pins": {
+        "Q": "state_0",
+        "CE": "_N5139",
+        "CLK": "clock",
+        "D": "state_snext[0]",
+        "R": "N41262"
+      }
+    },
+    "I4": {
+      "kind": "GTP_LUT6D",
+      "name": "N34296_2",
+      "pins": {
+        "Z": "_N1298687",
+        "Z5": "N34559[3]",
+        "I0": "_lastPop_T",
+        "I1": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_0__8 ",
+        "I2": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_1__26 ",
+        "I3": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_2__53 ",
+        "I4": "\\/g_npu.u_npu_endpoint/engine/sa_outIndex[0]_3__107 ",
+        "I5": "1'b1"
+      }
+    }
+  },
+  "total_load_pins": 27729,
+  "pin_kinds": {
+    "I1": 1,
+    "CE": 27728
+  },
+  "groups": [
+    {
+      "group": "other",
+      "pin": "I1",
+      "loads": 1
+    },
+    {
+      "group": "shadowMask_0",
+      "pin": "CE",
+      "loads": 16
+    },
+    {
+      "group": "shadowMask_1",
+      "pin": "CE",
+      "loads": 16
+    },
+    {
+      "group": "shadowMask_2",
+      "pin": "CE",
+      "loads": 16
+    },
+    {
+      "group": "shadowMask_3",
+      "pin": "CE",
+      "loads": 16
+    },
+    {
+      "group": "other",
+      "pin": "CE",
+      "loads": 16
+    },
+    {
+      "group": "shadow_0",
+      "pin": "CE",
+      "loads": 6912
+    },
+    {
+      "group": "shadow_1",
+      "pin": "CE",
+      "loads": 6912
+    },
+    {
+      "group": "shadow_2",
+      "pin": "CE",
+      "loads": 6912
+    },
+    {
+      "group": "shadow_3",
+      "pin": "CE",
+      "loads": 6912
+    }
+  ],
+  "example_loads": [
+    {
+      "kind": "GTP_LUT2",
+      "name": "N41262_vname",
+      "pin": "I1"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_0_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_16_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_32_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_48_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_64_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_80_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_96_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_112_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_128_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_144_vname",
+      "pin": "CE"
+    },
+    {
+      "kind": "GTP_DFF_E",
+      "name": "shadowMask_0_160_vname",
+      "pin": "CE"
+    }
+  ],
+  "rtl_origin": "_GEN_11 inverted capture enable, state/shadowValid/defer/retire/outReady decode",
+  "interpretation": "Global snapshot capture across four output quadrants, not a clock or reset. Co-location in congested windows does not prove this net is their sole cause.",
+  "local_candidate": "Documented syn_maxfan128 on original _GEN_11; executable RTL identical; require mapped split before SoC synthesis",
+  "route_sta_board": "PENDING",
+  "placed_neighborhood": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\placement_initialized_r1\\capture_net_inspection\\capture_net_region.pcf",
+    "sha256": "6ae2d4dd17ad4fefea83ba8da6c9bfe70aea2c4b8d8fa3e6d7e310e721ff0d50",
+    "packed_cell_assignments": 27700,
+    "regions": [
+      {
+        "name": "reg_0",
+        "bounds_x1_y1_x2_y2": [
+          7,
+          306,
+          375,
+          607
+        ],
+        "packed_cells_by_snapshot_group": {
+          "other_packed_cell": 3,
+          "shadowMask_0": 7,
+          "shadowMask_1": 7,
+          "shadow_0": 227,
+          "shadow_1": 2249,
+          "shadow_2": 170,
+          "shadow_3": 3377
+        }
+      },
+      {
+        "name": "reg_1",
+        "bounds_x1_y1_x2_y2": [
+          387,
+          612,
+          731,
+          913
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadowMask_0": 1,
+          "shadowMask_2": 1,
+          "shadow_0": 69,
+          "shadow_1": 1,
+          "shadow_2": 2622
+        }
+      },
+      {
+        "name": "reg_2",
+        "bounds_x1_y1_x2_y2": [
+          387,
+          306,
+          731,
+          607
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadowMask_1": 1,
+          "shadowMask_2": 9,
+          "shadowMask_3": 9,
+          "shadow_1": 2177,
+          "shadow_2": 1806,
+          "shadow_3": 1040
+        }
+      },
+      {
+        "name": "reg_3",
+        "bounds_x1_y1_x2_y2": [
+          7,
+          612,
+          375,
+          913
+        ],
+        "packed_cells_by_snapshot_group": {
+          "other_packed_cell": 14,
+          "shadow_0": 2641,
+          "shadow_1": 2,
+          "shadow_2": 565,
+          "shadow_3": 523
+        }
+      },
+      {
+        "name": "reg_4",
+        "bounds_x1_y1_x2_y2": [
+          7,
+          918,
+          375,
+          1219
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadow_0": 2759,
+          "shadow_2": 402,
+          "shadow_3": 1
+        }
+      },
+      {
+        "name": "reg_5",
+        "bounds_x1_y1_x2_y2": [
+          7,
+          1224,
+          283,
+          1525
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadow_0": 1148,
+          "shadow_3": 2
+        }
+      },
+      {
+        "name": "reg_6",
+        "bounds_x1_y1_x2_y2": [
+          7,
+          0,
+          283,
+          301
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadow_0": 45,
+          "shadow_1": 773,
+          "shadow_3": 1521
+        }
+      },
+      {
+        "name": "reg_7",
+        "bounds_x1_y1_x2_y2": [
+          387,
+          918,
+          731,
+          1219
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadow_0": 23,
+          "shadow_2": 1347
+        }
+      },
+      {
+        "name": "reg_8",
+        "bounds_x1_y1_x2_y2": [
+          484,
+          0,
+          731,
+          301
+        ],
+        "packed_cells_by_snapshot_group": {
+          "shadow_1": 1710,
+          "shadow_3": 448
+        }
+      }
+    ],
+    "scope": "Vendor net-neighborhood export expands packed co-residents; these are coarse regions, not exact pin coordinates or timing delays"
+  }
+}

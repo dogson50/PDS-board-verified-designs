@@ -1,5 +1,40 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 15:37：N34513局部映射已改善，仅进行一次整机综合确认
+
+- 正式392.5 DRM基线、原Placement与正确Boot INIT均保持；未启动新的Placement或Route。只读`-reg_net`导出27700个相关打包单元，分布跨9个粗区域；项目/原placed ADF哈希未变。导出含打包邻居，不能当作逐pin坐标或证明全部拥塞由此网造成。
+- 实际综合网表`N34513`为1个组合LUT驱动27728个CE及1个逻辑输入。四组shadow各6912个寄存器，另64个mask和16个其他CE；属于跨全阵列快照捕获，不是clock/reset。
+- 模块基线118.719秒：LUT13924、FF36563、DRM0、APM515；反相端`syn_maxfan128`114.343秒：LUT13925，快照CE仍27648单驱动，已淘汰，不进入整机。最后一个局部修订直接绑定正相capture_enable，112.797秒：LUT14151（+227，+1.63%）、FF36572（+9）、DRM/APM不变，27648个快照CE分为217驱动、每个最多128负载。
+- 正相别名满足`capture_enable=~_GEN_11`，原if条件改为`~capture_enable`，保留空true/write-else结构；反向还原只涉及别名和条件，源码与原版逐字一致。ModelSim局部59049组0/1/X输入和快照更新PASS（capture730/hold46873/unknown11446）。此为局部控制资格，原74算子功能按等价语义复用，未声称新增Full74运行或物理PASS。
+- 当前唯一重任务为`capture_fanout_r1/soc_synth_initialized`，复用正确INIT综合输入，仅替换上述局部compute文件；CPU125/NPU50、Cache、PLL/FDC、RAM和数据流不变。门禁为实际SoC扇出分裂仍成立、DRM≤395且INIT解码通过；尚未授权脚本自动Placement/Route。复现`py -3 tools/run_c10_capture_fanout.py --soc-synth`，已有目录禁止重复运行。
+
+## 2026-10-29 15:23：布局扩散淘汰，保留392.5 DRM并聚焦N34513
+
+- 正确INIT综合及原Placement保持：DRM392.5/415、LUT102128、LUTRAM9521、APM569；原最差拥塞338.68%、66个超限窗口，没有Route/STA/bitstream。
+- 唯一decongestion1→3实验已完成，Place605.547秒、Device Map82.156秒。最差拥塞372.74%、67个超限窗口，WL2668819→2737831（+2.59%）；最差拥塞反而增加10.06%，按既定门槛淘汰，不再继续参数扫描或Route。输入为同一正确INIT ADF，原物理数据库和失败证据保留。
+- `N34513`明确为compute快照输出寄存器的捕获使能，不是时钟或全局reset；Device Map同时报告27728个CE负载、27729总扇出。热点仍是compute/runtime/prefix互连，当前不继续Boot容量改造。
+- 隔离`capture_fanout_r1`只对原`_GEN_11`添加PDS官方`syn_maxfan=128`属性；去除新增属性后源码逐字一致，RAM/计算/握手/周期/DDR语义均不改。先做同口径baseline/candidate模块综合，检查实际shadow CE负载分布；若仍>512或资源增加>2%，淘汰，不重跑Full74、整机综合或Placement。模块结果尚PENDING。
+- 当前单一重任务为baseline模块综合，10分钟工具预算；PID63304 GUI保持，未访问板卡、未Push。最新用户要求已写入AGENTS/ACTIVE_GOAL。
+
+## 2026-10-29 15:10：正确INIT的Placement完成，针对真实热点只测试布局扩散
+
+- 正确INIT网表的Device Map82.515秒、Placement607.047秒均PASS；没有重跑综合、Route、STA或bitstream。最差估计拥塞338.68%、超100%窗口66个，与旧全零INIT的布局完全相同；不能因Placement通过就宣布可布线。
+- 最差窗口site坐标`(324,318)..(371,359)`中，compute/runtime/prefix conv0贡献43%/28%/18%，DRM/APM局部100%；真实导出的该窗口为2个compute APM、1个runtime DRM，没有Boot RAM。另一个热点`(12,546)..(113,707)`为CPU core67%与compute31%，也没有Boot。计算阵列整体515 APM，runtime102 DRM，Boot进一步合并不作为当前主线。
+- 已保存实际宏坐标PCF、逐严重窗口归因及映射高扇出。默认PDS导出仅包含group base，少16 DRM及1 APM的非base成员（主要Ethernet成组RAM），这些位置不虚构；NPU/Boot热点计数按已导出实例报告。总资源以原始VM/PLR完整报告为准。
+- 布局内部估算WL2668819、WNS-1249/TNS-21458（原始内部单位），并非已布线多角STA。只读路径报告命令正常返回但未导出可见路径正文，不能把命令退出0当作Setup/Hold合格。综合报告的CDC/RGMII/Hold问题仍需后续检查。
+- 唯一追加物理实验`placement_decon3_r1`复用同一正确INIT SYN ADF，单变量`plc_decongestion=1→3`、Seed5、CPU125/NPU50及全部源/约束不变；这是官方手册的布局扩散选项，不是Seed扫描。Device Map82.156秒PASS，Place预算15分钟进行中；若最坏拥塞改善不足20%或WL增加超过20%，淘汰。即便改善也不自动Route，仍须评估拥塞与真实时序。
+- 冻结V1分支`4ba248f`的531个Git blob与本地4个交接二进制全部哈希通过，bitstream仍`b4a55e…a4b2e9`，UART loader921600。历史交接脚本在当前C10源码树运行会因有意不同的PLL失败，已保留失败记录并改用独立的冻结Git分支/产物只读检查，不改冻结V1。
+- 远端Xiaojun主机密钥经已有DNS记录匹配，但批处理SSH认证失败；远端设备、串口及运行镜像仍PENDING。未占板、未打开串口、未扫描或下载；CPU175 GUI PID63304仍保留。
+
+## 2026-10-29 14:47：初始化修复综合与实际INIT解码通过，单次Placement进行中
+
+- `soc_synth_initialized_r1`已完成，906.222秒：DRM392.5/415、LUT102128、LUTRAM9521、FF100499、APM569，与此前诊断综合相同；实际VM实例枚举确认Boot80→48、整机净减17.5 DRM。64KiB容量、CPU Cache、PLL/FDC、AXI RTL与Full74来源均未变。
+- Boot源文件及复制文件SHA256均为`28792cacd4e3b8fc0b0278017c2f88f9004f6ee1406317aa0e087fca2993e3c5`；日志无缺失初始化文件。依据厂商DRM模型解码48个RAM INIT，13354个有效地址（word2048..15401）全部位平面与源文件匹配，I镜像1份、D/merge镜像2份，非零位159343×3。资格为静态INIT内容匹配，不是网表连接等价或板测；3030个未提供word不据此声称已初始化。
+- 新SYN ADF SHA256为`090989ca7fe0acb92c3648d89054e46c74c15ba2f1cbac0a9f4ed56592641990`，VM SHA256为`649b18a650f009e952c437555e9e8a3554324d5e7bb6126ff0834820857a6f05`。旧全零INIT VM/ADF和布局仍保留，禁止作为交付输入。
+- 按用户最新指令复用这份正确初始化网表启动唯一`placement_initialized_r1`：Device Map82.515秒PASS、未重跑综合；Place单Seed5/15分钟预算进行中。启动器已强制校验INIT审计、VM、ROM和全部输入SHA；不会自动Route或生成bitstream。
+- 综合时序仍是估计：CPU同域Setup+0.823ns、NPU50同域+8.494ns；RGMII跨域Setup及CPU→DDR Hold等违例未消失，不宣称STA PASS。下一步比较真实布局热点，再决定针对热点的一项物理改动；Boot进一步合并仅为备选，不因可省RAM而偏离实际热点。
+- Rubber本机只读枚举仅COM3/COM4蓝牙串口；历史板卡在Xiaojun主机。已有DNS主机密钥匹配，但SSH批处理认证失败，远端当前JTAG/UART/配置状态保持PENDING；未打开串口、未扫描JTAG或下载。V1冻结bitstream与921600波特率记录待只读复核。PID63304保持不动。
+
 ## 2026-10-29 14:28：Placement完成但不Route，修复已证实的Boot初始化缺失
 
 - 原SYN ADF的唯一Placement在622.719秒完成，峰值6032MB；没有重跑综合。布局后最差拥塞估计338.68%（原始367.36%）、66个窗口超过100%（原始62个），局部DRM/APM均100%；主要热点是shared/compute、runtime、prefix01和CPU相邻区域。资源减少已成立，但这份布局不进入Route，不能称可布通或STA PASS。

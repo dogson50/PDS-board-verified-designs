@@ -1,0 +1,16 @@
+{
+  "hypothesis": "Local duplication of the 27729-load snapshot enable reduces compute interconnect concentration",
+  "single_change": "syn_maxfan=128 on _GEN_11; no executable RTL token changes",
+  "baseline": "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\P125AdaptiveCompute.sv",
+  "baseline_sha256": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8",
+  "candidate_sha256": "919408d2f0e129a541f590f66774abf056576e32fa68a5124c9bff26cb38ce45",
+  "rtl_after_removing_new_attribute_identical": true,
+  "clock_mhz": 50,
+  "cpu_mhz_soc_target": 125,
+  "expected_drm_apm_delta": 0,
+  "expected_cycles_ddr_delta": 0,
+  "reference": "PDS2025.2 ADS Synthesis User Guide section8.2.14 pp111-114 (PDF113-116)",
+  "budget": "10min per module synthesis; no Full74 rebuild for comment-only change",
+  "stop_rule": "Reject if target shadow CE remains above512 loads, resources grow over2percent or new synthesis errors occur; whole SoC synthesis only after module proof",
+  "qualification": "NONE_YET_NOT_ROUTE_STA_BITSTREAM_BOARD"
+}

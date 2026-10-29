@@ -1,0 +1,20 @@
+{
+  "baseline_sha256": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8",
+  "candidate_sha256": "356cb5a2d27123e9c17b4c12be53ab80f30015f31383d393ed5d55337559f5f7",
+  "single_change": "same syn_maxfan128 moved to positive capture alias actually feeding CE",
+  "inverse_attribute_result": {
+    "registers": 27648,
+    "distinct_drivers": 1,
+    "max_load": 27648,
+    "top": [
+      [
+        "_GEN_11_inv",
+        27648
+      ]
+    ]
+  },
+  "proof": "capture_enable=~_GEN_11; original if(_GEN_11) replaced by if(~capture_enable), retaining empty true branch and write else; double inversion preserves0/1/X Boolean-derived condition",
+  "reverse_only_alias_and_conditional_reproduces_baseline_exactly": true,
+  "latency_ram_ddr_changes": false,
+  "budget": "one final module synthesis10min; no further attribute search if ineffective"
+}

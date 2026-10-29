@@ -1,0 +1,11 @@
+--- formal/P125AdaptiveCompute.sv
++++ inverse/P125AdaptiveCompute.sv
+@@ -36444,7 +36444,7 @@
+   wire         _lastPop_T = shadowValid & io_outReady;
+   wire         lastPop = _lastPop_T & (&retire);
+   wire         _GEN_10 = ~shadowValid | lastPop;
+-  wire         _GEN_11 = ~(&state) | defer | ~_GEN_10;
++  wire         _GEN_11 /* synthesis syn_maxfan = 128 */ = ~(&state) | defer | ~_GEN_10;
+   wire         _GEN_12 = fire & _ki_T == k;
+   wire [511:0] _av_T_5 = io_a >> {503'h0, ag_2, 7'h0};
+   wire [511:0] _bv_T_5 = io_b >> {503'h0, ~_GEN_5, 8'h0};

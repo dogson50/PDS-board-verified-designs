@@ -1,0 +1,68 @@
+{
+  "scope": "ONE_VARIABLE_PLACEMENT_DIAGNOSIS_NOT_ROUTE_STA_BITSTREAM_BOARD",
+  "status": "PASS_PLACE_ONLY",
+  "hypothesis": "Density expansion separates compute/runtime/prefix hotspots without RTL or latency changes",
+  "single_change": {
+    "plc_decongestion": [
+      1,
+      3
+    ]
+  },
+  "seed": 5,
+  "seed_sweep": false,
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "syn_adf": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_synth_initialized_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+  "syn_adf_sha256": "090989ca7fe0acb92c3648d89054e46c74c15ba2f1cbac0a9f4ed56592641990",
+  "resources_synthesis": {
+    "lut": 102128,
+    "lutram": 9521,
+    "ff": 100499,
+    "drm": 392.5,
+    "apm": 569
+  },
+  "source_result_sha256": "9806f11b25076d24d8608f945476be09fa7f0e2e301cbfe2128f20623b180512",
+  "boot_init_audit_sha256": "6dfbbdf72aef2f092073c57686bf61cc85ff184626d64ccb1c9e7fc8134bfa81",
+  "constraints_changed": false,
+  "route_allowed": false,
+  "stages": {
+    "create": {
+      "seconds": 2.891,
+      "exit_code": 0,
+      "project_action_state": null,
+      "budget_minutes": 1,
+      "unexpected_synthesis_or_route": false,
+      "status": "PASS",
+      "script_sha256": "c0c9ed064cbf7e1fad9dda8110d3febcf85fdcacbfab81a9540d7b39bde7c26e",
+      "log_sha256": "823f477ce4159814aad3580ee88db97a9d6794365af5b411c476f64ead1845d8"
+    },
+    "dev_map": {
+      "seconds": 82.156,
+      "exit_code": 0,
+      "project_action_state": "OK",
+      "budget_minutes": 6,
+      "unexpected_synthesis_or_route": false,
+      "status": "PASS",
+      "script_sha256": "f5d20ee2ee2ffb99595e35c898f68f831f4c33167b00dbf71146f99515089dc4",
+      "log_sha256": "f310a028caf98b8e2f663928d32d445541d2412ea4ee76e411c54613fcd0a412"
+    },
+    "place": {
+      "seconds": 605.547,
+      "exit_code": 0,
+      "project_action_state": "OK",
+      "budget_minutes": 15,
+      "unexpected_synthesis_or_route": false,
+      "status": "PASS",
+      "script_sha256": "c85891b016e43423dc9191719d37e0fbde6b5395cc810d4061d719c9a1755fca",
+      "log_sha256": "51513bc8153e7a110f27c8b97fa3f1fc45767ebc15c786d7bd9228690ba57dbe"
+    }
+  },
+  "stop_rule": "Place budget15min; reject if worst congestion is not reduced by20percent or wire length grows over20percent; even improvement is not Route authorization or STA PASS",
+  "active_stage": null,
+  "pds_pid": null,
+  "placed_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\placement_decon3_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+    "sha256": "73fbb2c284994acb09de6e86b6055a81a4032596108bcc0c5569197302b619a9",
+    "bytes": 10310074
+  }
+}

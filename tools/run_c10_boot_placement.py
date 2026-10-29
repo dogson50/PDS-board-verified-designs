@@ -40,28 +40,47 @@ def states(project):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--stage', choices=['both', 'dev_map', 'place'], default='both')
+    ap.add_argument('--synth-dir', type=Path, required=True)
+    ap.add_argument('--out-dir', type=Path, required=True)
+    ap.add_argument('--mapping', type=Path, required=True)
+    ap.add_argument('--init-audit', type=Path, required=True)
     args = ap.parse_args()
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip()
     if branch != 'feat/d750-soc-p125-c10-integration':
         raise RuntimeError('wrong branch')
-    synth = ROOT / 'soc_synth'
+    synth = args.synth_dir.resolve()
+    out = args.out_dir.resolve()
+    if synth.parent != ROOT or out.parent != ROOT:
+        raise RuntimeError('physical experiment must stay in the isolated Boot candidate')
     result = read(synth / 'RESULT.json')
     full = read(ROOT / 'full74/RESULT.json')
-    mapping = read(REPO / 'evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json')
+    mapping = read(args.mapping)
+    init = read(args.init_audit)
+    vm = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.vm'
     if (result['status'] != 'PASS_SYNTHESIS_ONLY' or full['status'] != 'PASS'
             or result['resources']['drm'] > 395
             or mapping['candidate']['drm_equivalent'] != result['resources']['drm']):
         raise RuntimeError('functional/resource gate not met')
+    if (not result.get('boot_image_bound') or result.get('initialization_errors')
+            or init['status'] != 'PASS_STATIC_USED_WORDS_INIT_PLANES_NOT_CONNECTIVITY_OR_BOARD'
+            or init['netlist_sha256'] != sha(vm)
+            or mapping['candidate']['netlist_sha256'] != sha(vm)):
+        raise RuntimeError('mapped Boot initialization gate not met for this exact netlist')
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])
+    for row in result['rom_inputs']:
+        if sha(Path(row['path'])) != row['sha256']:
+            raise RuntimeError('synthesis ROM changed: ' + row['path'])
+    boot = next(row for row in result['rom_inputs'] if row['relative_path'].endswith('boot_image.memh'))
+    if boot['sha256'] != init['image_sha256']:
+        raise RuntimeError('mapped Boot audit uses a different image')
     project = synth / 'capacity_soc.pds'
     adf = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.adf'
     syn_sha = sha(adf)
     if sha(ROOT / 'soc_boot_sram.v') != full['overrides_sha256']['soc_boot_sram.v']:
         raise RuntimeError('Full74 source changed')
     pnr = synth / 'prj_tasks/pnr_1'
-    out = ROOT / 'placement_r1'
     if args.stage != 'place':
         if out.exists() or pnr.exists():
             raise RuntimeError('refusing to repeat physical experiment')
@@ -76,7 +95,8 @@ def main():
         'resources_synthesis': result['resources'], 'syn_adf': str(adf),
         'syn_adf_sha256': syn_sha, 'synthesis_result_sha256': sha(synth / 'RESULT.json'),
         'full74_result_sha256': sha(ROOT / 'full74/RESULT.json'),
-        'mapping_sha256': sha(REPO / 'evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json'),
+        'mapping_sha256': sha(args.mapping), 'init_audit_sha256': sha(args.init_audit),
+        'boot_init_scope': init['status'],
         'seed': 5, 'seed_sweep': False, 'constraints_changed': False,
         'route_authorized_by_this_script': False, 'stages': {},
         'stop_method': 'PDS wait_on_tasks timeout then native stop_flow -all in candidate project only',

@@ -1,0 +1,19 @@
+--- formal/P125AdaptiveCompute.sv
++++ positive/P125AdaptiveCompute.sv
+@@ -36445,6 +36445,7 @@
+   wire         lastPop = _lastPop_T & (&retire);
+   wire         _GEN_10 = ~shadowValid | lastPop;
+   wire         _GEN_11 = ~(&state) | defer | ~_GEN_10;
++  wire capture_enable /* synthesis syn_maxfan = 128 */ = ~_GEN_11;
+   wire         _GEN_12 = fire & _ki_T == k;
+   wire [511:0] _av_T_5 = io_a >> {503'h0, ag_2, 7'h0};
+   wire [511:0] _bv_T_5 = io_b >> {503'h0, ~_GEN_5, 8'h0};
+@@ -36732,7 +36733,7 @@
+       localB_3_15 <= (|(localN_3[6:4])) ? _bv_T_7[127:120] : 8'h0;
+     end
+     io_products_REG_1 <= _currentProducts_T_8;
+-    if (_GEN_11) begin
++    if (~capture_enable) begin
+     end
+     else begin
+       shadow_0_0 <= _pair_s0;

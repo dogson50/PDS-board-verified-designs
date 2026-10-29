@@ -1,0 +1,596 @@
+{
+  "scope": "TARGETED_N34513_MODULE_MAPPING_NOT_PLACEMENT_ROUTE_STA_BOARD",
+  "baseline_preserved": "boot_read_ports_r1/soc_synth_initialized_r1 DRM392.5",
+  "baseline_source_sha256": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8",
+  "results": {
+    "baseline_synth": {
+      "status": "PASS_MODULE_SYNTHESIS_ONLY",
+      "scope": "MODULE_SYNTHESIS_ONLY",
+      "variant": "baseline",
+      "inputs": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\P125AdaptiveCompute.sv": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\compute.fdc": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54"
+      },
+      "tool": "A:\\pango\\PDS_2025.2-ads\\bin\\pds_shell.exe",
+      "script_sha256": "dd2e83ae1d04c03bbf63dc3c850d8df625263f52acc0d219b47822afcb56f6df",
+      "max_threads": 8,
+      "budget_minutes": 10,
+      "clock_mhz": 50,
+      "pid": null,
+      "seconds": 118.719,
+      "exit_code": 0,
+      "resources": {
+        "lut": 13924.0,
+        "lutram": 0.0,
+        "ff": 36563.0,
+        "drm": 0.0,
+        "apm": 515.0
+      },
+      "log_sha256": "b567cd58197657150a155910ec9c115e24d196a1f79361743547e9d168b9ddd8",
+      "attribute_recognized": false,
+      "mapped_vm": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_syn.vm",
+        "sha256": "db8c17ee2859d7998254cb8c87b7a7805c7fea82fb3b7ee67d4712c007c0ad45"
+      },
+      "shadow_ce": {
+        "registers": 27648,
+        "distinct_drivers": 1,
+        "max_load": 27648,
+        "top": [
+          [
+            "_GEN_11_inv",
+            27648
+          ]
+        ]
+      },
+      "all_ce_top": [
+        [
+          "_GEN_11_inv",
+          28690
+        ],
+        [
+          "\\correction0[2:0]_and",
+          3072
+        ],
+        [
+          "N58",
+          2044
+        ],
+        [
+          "fire",
+          1168
+        ],
+        [
+          "N56",
+          1022
+        ],
+        [
+          "N41271",
+          313
+        ],
+        [
+          "N34572",
+          64
+        ],
+        [
+          "N34565",
+          64
+        ],
+        [
+          "_GEN_1",
+          58
+        ],
+        [
+          "\\u_low/N19",
+          44
+        ],
+        [
+          "\\u_low/N18",
+          3
+        ],
+        [
+          "_GEN_0",
+          2
+        ]
+      ]
+    },
+    "candidate_synth": {
+      "status": "PASS_MODULE_SYNTHESIS_ONLY",
+      "scope": "MODULE_SYNTHESIS_ONLY",
+      "variant": "candidate",
+      "inputs": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\P125AdaptiveCompute.sv": "919408d2f0e129a541f590f66774abf056576e32fa68a5124c9bff26cb38ce45",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\compute.fdc": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54"
+      },
+      "tool": "A:\\pango\\PDS_2025.2-ads\\bin\\pds_shell.exe",
+      "script_sha256": "8ef3e91495908a71d6709ef380b336d9488b995cab1b7b153516ab0912bb9ae5",
+      "max_threads": 8,
+      "budget_minutes": 10,
+      "clock_mhz": 50,
+      "pid": null,
+      "seconds": 114.343,
+      "exit_code": 0,
+      "resources": {
+        "lut": 13925.0,
+        "lutram": 0.0,
+        "ff": 36563.0,
+        "drm": 0.0,
+        "apm": 515.0
+      },
+      "log_sha256": "82e150aa6358cdad2016216c09c861dd1a8ab01397716a147c162c1e78fae779",
+      "attribute_recognized": true,
+      "mapped_vm": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_syn.vm",
+        "sha256": "eef55593a117ecb33b18001183e06c340d19bee4d0b76b58a0e25d40a9615bfd"
+      },
+      "shadow_ce": {
+        "registers": 27648,
+        "distinct_drivers": 1,
+        "max_load": 27648,
+        "top": [
+          [
+            "_GEN_11_inv",
+            27648
+          ]
+        ]
+      },
+      "all_ce_top": [
+        [
+          "_GEN_11_inv",
+          28690
+        ],
+        [
+          "\\correction0[2:0]_and",
+          3072
+        ],
+        [
+          "N58",
+          2044
+        ],
+        [
+          "fire",
+          1168
+        ],
+        [
+          "N56",
+          1022
+        ],
+        [
+          "N41271",
+          313
+        ],
+        [
+          "N34572",
+          64
+        ],
+        [
+          "N34565",
+          64
+        ],
+        [
+          "_GEN_1",
+          58
+        ],
+        [
+          "\\u_low/N19",
+          44
+        ],
+        [
+          "\\u_low/N18",
+          3
+        ],
+        [
+          "_GEN_0",
+          2
+        ]
+      ]
+    },
+    "positive_synth": {
+      "status": "PASS_MODULE_SYNTHESIS_ONLY",
+      "scope": "MODULE_SYNTHESIS_ONLY",
+      "variant": "positive",
+      "inputs": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\P125AdaptiveCompute.sv": "356cb5a2d27123e9c17b4c12be53ab80f30015f31383d393ed5d55337559f5f7",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\npu\\p125_c10\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\compute.fdc": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54"
+      },
+      "tool": "A:\\pango\\PDS_2025.2-ads\\bin\\pds_shell.exe",
+      "script_sha256": "0a8c748187cc3d11087156b71e6aad08727eb80c95ac8d4fd7f7ea44b766aa67",
+      "max_threads": 8,
+      "budget_minutes": 10,
+      "clock_mhz": 50,
+      "pid": null,
+      "seconds": 112.797,
+      "exit_code": 0,
+      "resources": {
+        "lut": 14151.0,
+        "lutram": 0.0,
+        "ff": 36572.0,
+        "drm": 0.0,
+        "apm": 515.0
+      },
+      "log_sha256": "04fd53d2b52b1eb5f1680a82aa1a7295f78284ea0acf59fec208ccefccbde76f",
+      "attribute_recognized": true,
+      "mapped_vm": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_syn.vm",
+        "sha256": "8074e68ce0f8964a124ff4fc4c7d6ef16051a39f39ad4ff49f6c4cd80952c12d"
+      },
+      "shadow_ce": {
+        "registers": 27648,
+        "distinct_drivers": 217,
+        "max_load": 128,
+        "top": [
+          [
+            "capture_enable_9",
+            128
+          ],
+          [
+            "capture_enable_10",
+            128
+          ],
+          [
+            "capture_enable_11",
+            128
+          ],
+          [
+            "capture_enable_12",
+            128
+          ],
+          [
+            "capture_enable_13",
+            128
+          ],
+          [
+            "capture_enable_14",
+            128
+          ],
+          [
+            "capture_enable_15",
+            128
+          ],
+          [
+            "capture_enable_16",
+            128
+          ],
+          [
+            "capture_enable_17",
+            128
+          ],
+          [
+            "capture_enable_18",
+            128
+          ],
+          [
+            "capture_enable_19",
+            128
+          ],
+          [
+            "capture_enable_20",
+            128
+          ]
+        ]
+      },
+      "all_ce_top": [
+        [
+          "\\correction0[2:0]_and",
+          3072
+        ],
+        [
+          "N58",
+          2044
+        ],
+        [
+          "fire",
+          1168
+        ],
+        [
+          "N56",
+          1022
+        ],
+        [
+          "N41271",
+          313
+        ],
+        [
+          "capture_enable_1",
+          128
+        ],
+        [
+          "capture_enable_2",
+          128
+        ],
+        [
+          "capture_enable_3",
+          128
+        ],
+        [
+          "capture_enable_4",
+          128
+        ],
+        [
+          "capture_enable_5",
+          128
+        ],
+        [
+          "capture_enable_6",
+          128
+        ],
+        [
+          "capture_enable_7",
+          128
+        ]
+      ]
+    },
+    "control_test": {
+      "status": "RUNNER_ABORT_BEFORE_RESULT_NOT_RTL_FAIL",
+      "reason": "ModelSim -c native preference FileWatch stderr interrupted PowerShell; isolated -batch modelsimini runner used in r2"
+    },
+    "control_test_r2": {
+      "scope": "LOCAL_CAPTURE_DECISION_AND_SNAPSHOT_UPDATE_NOT_MAC_FULL74_OR_BOARD",
+      "status": "PASS_CONTROL_4STATE_59049_CASES",
+      "seconds": 1.526,
+      "exit_code": 0,
+      "testbench_sha256": "88c4dd7e8d42eaa5ce40f1f76f2da8a524b5146b7cc106c6ef450cb2e99c64c6",
+      "candidate_sha256": "356cb5a2d27123e9c17b4c12be53ab80f30015f31383d393ed5d55337559f5f7",
+      "run_log_sha256": "70d3d1ca422a8811e1ecc42f5d301b3a6f6b0c75020f718600746f06715f7618",
+      "marker": "PASS C10_CAPTURE_CONTROL cases=59049 capture=730 hold=46873 unknown=11446",
+      "full74": "REUSE_UNCHANGED_FUNCTIONAL_SEMANTICS_NOT_A_NEW_FULL74_RUN"
+    }
+  },
+  "inverse_attribute": "REJECTED_NO_CE_FANOUT_IMPROVEMENT",
+  "positive_alias": "PASS_MODULE_GATE_SOC_RESULT_PENDING",
+  "module_delta": {
+    "lut": 227.0,
+    "lutram": 0.0,
+    "ff": 9.0,
+    "drm": 0.0,
+    "apm": 0.0
+  },
+  "shadow_ce_max_load": [
+    27648,
+    27648,
+    128
+  ],
+  "source_semantics": "Double-inversion alias; source restore proof and 59049-case four-state control regression; old Full74 reused for unchanged computation, not rerun",
+  "archives": [
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\CANDIDATE.json",
+      "source_sha256": "2e1bfbf4a5e9a4ff882b945ffe7472713b9c6f8b9021c54e77706b5a7d8ee769",
+      "source_bytes": 1093,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\CANDIDATE.json",
+      "archive_sha256": "2e1bfbf4a5e9a4ff882b945ffe7472713b9c6f8b9021c54e77706b5a7d8ee769",
+      "archive_bytes": 1093
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive\\CANDIDATE.json",
+      "source_sha256": "bf12791871fc0a8d1c0ed7f6acacd3f7015955f80ad793d67c797b779a60ee50",
+      "source_bytes": 874,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive\\CANDIDATE.json",
+      "archive_sha256": "bf12791871fc0a8d1c0ed7f6acacd3f7015955f80ad793d67c797b779a60ee50",
+      "archive_bytes": 874
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\RESULT.json",
+      "source_sha256": "6ddbed4c4c91bbcb557d857edf84cb3d2e9cec043a91187816212ff75fe0ecc4",
+      "source_bytes": 2386,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\RESULT.json",
+      "archive_sha256": "6ddbed4c4c91bbcb557d857edf84cb3d2e9cec043a91187816212ff75fe0ecc4",
+      "archive_bytes": 2386
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\run.tcl",
+      "source_sha256": "dd2e83ae1d04c03bbf63dc3c850d8df625263f52acc0d219b47822afcb56f6df",
+      "source_bytes": 1336,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\run.tcl",
+      "archive_sha256": "dd2e83ae1d04c03bbf63dc3c850d8df625263f52acc0d219b47822afcb56f6df",
+      "archive_bytes": 1336
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\compute.fdc",
+      "source_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "source_bytes": 60,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\compute.fdc",
+      "archive_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "archive_bytes": 60
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\run.log",
+      "source_sha256": "71e9c5b5cdfac2f2c9c9d30c168eea7efabf09cdc8200691cc5f823337543572",
+      "source_bytes": 1986541,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\run.log.gz",
+      "archive_sha256": "99e3f97be354773f310b768ef5c919a739621bf8c70b00be9f40acebf65f6e56",
+      "archive_bytes": 44658
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\pds.log",
+      "source_sha256": "b567cd58197657150a155910ec9c115e24d196a1f79361743547e9d168b9ddd8",
+      "source_bytes": 1987005,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\pds.log.gz",
+      "archive_sha256": "911f74ff29ede80a72374da72e34ddaf62950ffec240fc101744a196624f790e",
+      "archive_bytes": 44643
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute.snr",
+      "source_sha256": "38aa4180d8aa853c49c575f73b1f00255e27921dff31f6201f666286c04aee91",
+      "source_bytes": 1929832,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\P125AdaptiveCompute.snr.gz",
+      "archive_sha256": "91504087506dd13e9192bd4a49e1550ee79d11ac9782674f9d27d71aa1e6b95a",
+      "archive_bytes": 27361
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_exception.snr",
+      "source_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "source_bytes": 4744,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\baseline_synth\\P125AdaptiveCompute_exception.snr",
+      "archive_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive_bytes": 4744
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\RESULT.json",
+      "source_sha256": "f1d737546649386914385ef9d57e976c8ffeb220aa6caf69bd7e3ef5ea7ac43e",
+      "source_bytes": 2389,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\RESULT.json",
+      "archive_sha256": "f1d737546649386914385ef9d57e976c8ffeb220aa6caf69bd7e3ef5ea7ac43e",
+      "archive_bytes": 2389
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\run.tcl",
+      "source_sha256": "8ef3e91495908a71d6709ef380b336d9488b995cab1b7b153516ab0912bb9ae5",
+      "source_bytes": 1339,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\run.tcl",
+      "archive_sha256": "8ef3e91495908a71d6709ef380b336d9488b995cab1b7b153516ab0912bb9ae5",
+      "archive_bytes": 1339
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\compute.fdc",
+      "source_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "source_bytes": 60,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\compute.fdc",
+      "archive_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "archive_bytes": 60
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\run.log",
+      "source_sha256": "e6b6610746db5a25918a79726c689c48b466eb94f0a00457d8d9bd0b3630499b",
+      "source_bytes": 1992383,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\run.log.gz",
+      "archive_sha256": "c5ab94c15623d8bc411d49ad39e0555b14891a31ecbafd1f9bdedba1f136962a",
+      "archive_bytes": 44718
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\pds.log",
+      "source_sha256": "82e150aa6358cdad2016216c09c861dd1a8ab01397716a147c162c1e78fae779",
+      "source_bytes": 1992850,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\pds.log.gz",
+      "archive_sha256": "02e9fd12740595b6f77d99e2a464f813273b1eea87031b7a99fb83e493c90c6e",
+      "archive_bytes": 44701
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute.snr",
+      "source_sha256": "cfe176936603ef4eeab6b41dc93e2133273ed2e1034e30e7254bd334ac1181a4",
+      "source_bytes": 1930379,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\P125AdaptiveCompute.snr.gz",
+      "archive_sha256": "8afcb489889bb6b975d301e1d5e8bd630d802f97d965ef616b843a8f8d70611b",
+      "archive_bytes": 27364
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_exception.snr",
+      "source_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "source_bytes": 4744,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\candidate_synth\\P125AdaptiveCompute_exception.snr",
+      "archive_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive_bytes": 4744
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\RESULT.json",
+      "source_sha256": "e0611c3e9ab495e84dbb86959acb016d3bb44cd20601ac4295b9ba9579541c6c",
+      "source_bytes": 3131,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\RESULT.json",
+      "archive_sha256": "e0611c3e9ab495e84dbb86959acb016d3bb44cd20601ac4295b9ba9579541c6c",
+      "archive_bytes": 3131
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\run.tcl",
+      "source_sha256": "0a8c748187cc3d11087156b71e6aad08727eb80c95ac8d4fd7f7ea44b766aa67",
+      "source_bytes": 1336,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\run.tcl",
+      "archive_sha256": "0a8c748187cc3d11087156b71e6aad08727eb80c95ac8d4fd7f7ea44b766aa67",
+      "archive_bytes": 1336
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\compute.fdc",
+      "source_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "source_bytes": 60,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\compute.fdc",
+      "archive_sha256": "6defe4e9c597509c031b70579dab7bda19787ddd1ec9a7d7faef0765bdc8da54",
+      "archive_bytes": 60
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\run.log",
+      "source_sha256": "f0eec45034d8cd2ddeb12c6c861388f8bfa42284f7834b7b7065b84673954bcb",
+      "source_bytes": 1986734,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\run.log.gz",
+      "archive_sha256": "7bd8a59b3e59568504bc17223a754972807e3b0752a7e70570ba265874e2277f",
+      "archive_bytes": 44730
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\pds.log",
+      "source_sha256": "04fd53d2b52b1eb5f1680a82aa1a7295f78284ea0acf59fec208ccefccbde76f",
+      "source_bytes": 1987198,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\pds.log.gz",
+      "archive_sha256": "ff18057910aafb4eccead17f8f1f3da0ecfdd59f4a40d366f16e5ed6a4022041",
+      "archive_bytes": 44715
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute.snr",
+      "source_sha256": "8e3f4d7fb93937c9323fb52fad320837aa604101967d8b07f050dac5493584e7",
+      "source_bytes": 1986824,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\P125AdaptiveCompute.snr.gz",
+      "archive_sha256": "c4776492b8ed508f2a04990b931c2af6828a1b830c49e6b7d0b4956b40262d79",
+      "archive_bytes": 30153
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\positive_synth\\prj_tasks\\syn_1\\synthesize\\P125AdaptiveCompute_exception.snr",
+      "source_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "source_bytes": 4744,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\positive_synth\\P125AdaptiveCompute_exception.snr",
+      "archive_sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive_bytes": 4744
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test\\compile.log",
+      "source_sha256": "b3bee109516275654af98a6fef7c1f258e933de0ac0b6a79d6dc8eac945a463d",
+      "source_bytes": 714,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test\\compile.log",
+      "archive_sha256": "b3bee109516275654af98a6fef7c1f258e933de0ac0b6a79d6dc8eac945a463d",
+      "archive_bytes": 714
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test\\run.log",
+      "source_sha256": "a70729ee2e09204ea18b621ef899b7209928f59bf5051cb182e5a30dc3d5da3c",
+      "source_bytes": 1266,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test\\run.log",
+      "archive_sha256": "a70729ee2e09204ea18b621ef899b7209928f59bf5051cb182e5a30dc3d5da3c",
+      "archive_bytes": 1266
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test_r2\\RESULT.json",
+      "source_sha256": "e5c7d107cd62605b7f25d38bc707d20740eec6ef0a9f9b05e8caaaa658087f0c",
+      "source_bytes": 635,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test_r2\\RESULT.json",
+      "archive_sha256": "e5c7d107cd62605b7f25d38bc707d20740eec6ef0a9f9b05e8caaaa658087f0c",
+      "archive_bytes": 635
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test_r2\\modelsim.ini",
+      "source_sha256": "9ad3918714596c97fcd5ca1dfec1c27b62992879409030f37dbaa11c9c15b48b",
+      "source_bytes": 110,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test_r2\\modelsim.ini",
+      "archive_sha256": "9ad3918714596c97fcd5ca1dfec1c27b62992879409030f37dbaa11c9c15b48b",
+      "archive_bytes": 110
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test_r2\\compile.log",
+      "source_sha256": "f5e20ceddf6f5d956749f4d01c399b9e2879f4a38b1fef6671264c811c0b0c54",
+      "source_bytes": 964,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test_r2\\compile.log",
+      "archive_sha256": "f5e20ceddf6f5d956749f4d01c399b9e2879f4a38b1fef6671264c811c0b0c54",
+      "archive_bytes": 964
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\control_test_r2\\run.log",
+      "source_sha256": "70d3d1ca422a8811e1ecc42f5d301b3a6f6b0c75020f718600746f06715f7618",
+      "source_bytes": 2874,
+      "archive": "evidence\\C10_CAPTURE_FANOUT_20261029\\control_test_r2\\run.log",
+      "archive_sha256": "70d3d1ca422a8811e1ecc42f5d301b3a6f6b0c75020f718600746f06715f7618",
+      "archive_bytes": 2874
+    }
+  ],
+  "preserved_local_databases": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1",
+  "placement_route_sta_bitstream_board": "PENDING"
+}
