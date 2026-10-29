@@ -1,0 +1,97 @@
+{
+  "status": "PASS_RTL_AXI_DDR_MODEL",
+  "scope": "RTL_WRITER_PRODUCTION_DMA_AXI_DDR_MODEL_READBACK_ONLY_NOT_SD_CONTROLLER_PHY_OR_BOARD",
+  "tool": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "payload": "/mnt/a/PDS-D750-c10-payload-staging-20261029/C10_GRAPH74_FEATURE.BIN",
+  "payload_slice": "first 2048 bytes",
+  "payload_slice_sha256": "a7a0ff89196d7788ceb4f204840358c36c56b3131fb0cbadcdd146feeaa015da",
+  "payload_file_sha256": "31469295f7d523bfd311d9d60cde2e14301f8827187b4a5c88b45c04c7dcd51f",
+  "source_sha256": {
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc/sd_dma_axis_writer.v": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/npu/tests/shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/tb_sd_dma_axi_ddr.sv": "c88c7b055cf194e2c85539aa6c4b574c2caec9f1ff45829cc1e892415ede3709"
+  },
+  "compile_command": [
+    "verilator",
+    "--binary",
+    "--timing",
+    "-Wno-fatal",
+    "-j",
+    "8",
+    "--Mdir",
+    "obj",
+    "-o",
+    "sim",
+    "--top-module",
+    "tb_sd_dma_axi_ddr",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/uiFDMA.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/WFIFOdma_v1.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/RFIFOdma_v1.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/sfifo.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/dma_stream_packer.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/uisetvbuf.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/WFIFO_VIDEO.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/imports/b044/ddr/RFIFO_VIDEO.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc/sd_dma_axis_writer.v",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/npu/tests/shared_dma_fixture.sv",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/tb_sd_dma_axi_ddr.sv"
+  ],
+  "runs": [
+    {
+      "name": "nominal",
+      "command": [
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_axi_ddr_r3/obj/sim"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true
+    },
+    {
+      "name": "bresp_error",
+      "command": [
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_axi_ddr_r3/obj/sim",
+        "+inject_bresp"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true
+    },
+    {
+      "name": "corrupt_readback",
+      "command": [
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_axi_ddr_r3/obj/sim",
+        "+corrupt_readback"
+      ],
+      "exit_code": -6,
+      "expected_failure": true,
+      "passed": true
+    }
+  ],
+  "compile_exit_code": 0,
+  "compile_seconds": 3.499,
+  "nominal_metrics": {
+    "bytes": 2048,
+    "words": 512,
+    "crc32": "5a19e07e",
+    "cycles": 1524,
+    "aw": 4,
+    "b": 4,
+    "ar": 4,
+    "w_beats": 64,
+    "r_beats": 64,
+    "source_stalls": 5,
+    "axi_w_stalls": 137,
+    "readback_stalls": 206,
+    "delayed_b_cycles": 148
+  }
+}

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-module shared_dma_fixture #(parameter DELAY=23)(
+module shared_dma_fixture #(parameter DELAY=23, parameter W2_DEPTH=256)(
  input wire clk,rst_n,input wire inject_read_error,inject_write_error,
  input wire cpu_error,
  input wire [31:0] c1_addr,c1_words,input wire c1_start,c1_valid,
@@ -33,7 +33,7 @@ module shared_dma_fixture #(parameter DELAY=23)(
  initial for(i=0;i<11;i=i+1)grant_wait[i]=0;
  DMA4DDR_ctrl_v1 #(.ENABLE_NPU(1),.ENABLE_VSYNC(0),
   .ENABLE_W0(0),.ENABLE_W3(0),.ENABLE_R0(0),.ENABLE_R1(0),.ENABLE_R4(0),
-  .W1_BUFDEPTH(256),.W2_BUFDEPTH(256),.R2_BUFDEPTH(256),.R3_BUFDEPTH(256)) u_ddr(
+  .W1_BUFDEPTH(256),.W2_BUFDEPTH(W2_DEPTH),.R2_BUFDEPTH(256),.R3_BUFDEPTH(256)) u_ddr(
  .I_ui_clk(clk),
  .I_ui_rstn(rst_n),
  .sys_rst_n(rst_n),
