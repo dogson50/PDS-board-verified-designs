@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T18:58:00+08:00",
+  "updated_at": "2026-10-29T21:05:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "OPERAND_GROUPS_REJECTED_AFTER_SINGLE_PLACE_DMA_INTERCONNECT_NEXT_NO_ROUTE_AUTHORIZATION",
+  "phase": "DMA_OWNER_REJECTED_AFTER_MODULE_SYNTHESIS_COMPUTE_COMMUNICATION_NEXT_NO_ROUTE_AUTHORIZATION",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -43,6 +43,22 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": null,
+  "latest_dma_owner": {
+    "status": "REJECTED_NO_MODULE_RESOURCE_TIMING_NET_GAIN",
+    "evidence": "evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md",
+    "decision": "evidence/C10_DMA_OWNER_20261029/DECISION.json",
+    "formal_rtl_changed": false,
+    "directed": "PASS_MODULE_PROTOCOL_38_COMMANDS_161648_CHECKS_FAULTS_BACKPRESSURE_RESET",
+    "soc_parameter_module_baseline": {"drm":25,"lut":3976,"ff":5575,"lutram":16,"apm":0,"seconds":28.344},
+    "soc_parameter_module_candidate": {"drm":25,"lut":4122,"ff":5596,"lutram":16,"apm":0,"seconds":27.812},
+    "cpu_module_synthesis_setup_ns": [1.132,1.104],
+    "full74_soc_synthesis_place": "NOT_RUN_MODULE_GATE_REJECTED",
+    "new_route": "NOT_RUN_NOT_AUTHORIZED",
+    "archived": "evidence/C10_DMA_OWNER_20261029/ARCHIVE_INDEX.json",
+    "cleanup": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_DMA_OWNER.json",
+    "cleanup_removed_files": 56,
+    "cleanup_removed_bytes": 5923727
+  },
   "latest_diagnostic_route": {
     "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
     "evidence": "evidence/C10_DIAGNOSTIC_ROUTE_20261029/RESULT.json",
@@ -135,13 +151,13 @@
   "current_blockers": [
     "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
     "fanout128 diagnostic Route stopped at40min with28898unrouted/81734overused; no Route PASS. Single authorized Route used, no retry. Operand Groups rejected after sole Place: worst297.4->460.32percent and wirelength+6.37percent",
-    "Boot lane/address/INIT r2 audit passes with explicit replicated-flop proof; retain initial checker FAIL. Worst new window is shared DMA55percent/compute26percent/chain_writer17percent with local DRM/APM100percent",
+    "Boot lane/address/INIT r2 audit passes. Local DRM/APM occupancy remains100percent; DMA hierarchy share alone is not congestion causality. New one-hot owner experiment rejected at module stage: unchanged DRM, +146LUT/+21FF and slightly worse setup",
     "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Operand Groups REJECT after same Seed5/decon1 Place: B-port geometry improves but global worst460.32percent, wirelength2658536, NPU setup estimate deteriorates; not a Route failure.",
-  "next_action": "Use existing fanout128 mapped/placed evidence to isolate256bit shared DMA write-data mux,32bit strobes and Compute/ChainWriter boundary; prove ownership,take,BRESP,Fence/reset before a single local prototype. No additional Place/Route,seed sweep,board or Push in this round.",
+  "last_failure": "DMA one-hot owner REJECT after real SoC-parameter module synthesis: DRM25 unchanged, LUT3976->4122, FF5575->5596, setup1.132->1.104ns. Formal RTL untouched; no new Full74 or SoC EDA.",
+  "next_action": "Bounded compute tile state/complete-K scheduling/port-bandwidth model targeting operand-to-APM communication and local macro density; select only one evidence-backed prototype afterwards. No repeat owner/Operand Groups experiment or new Route authorized.",
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",
@@ -542,7 +558,7 @@
     "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
     "phase_fence_static_guards": "PASS",
     "abankhybrid2_decision": "REJECTED_FOR_PNR",
-    "next_candidate": "OPERAND_GROUPS_REJECTED_PRESERVE392_5DRM_REFERENCE_SHARED_DMA_DATA_SELECTION_INTERCONNECT_NEXT",
+    "next_candidate": "DMA_OWNER_REJECTED_PRESERVE392_5DRM_REFERENCE_COMPUTE_TILE_STATE_AND_COMMUNICATION_MODEL_NEXT",
     "existing_weight_packet_overlay": "ALREADY_PRESENT_FORMAL_RTL_NO_NEW_DRM_CLAIM",
     "resource_budget": {
       "baseline_drm_equivalent": 410.0,

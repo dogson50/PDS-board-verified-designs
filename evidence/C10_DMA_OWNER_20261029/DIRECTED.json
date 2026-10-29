@@ -1,0 +1,170 @@
+{
+  "status": "PASS_MODULE_PROTOCOL",
+  "qualification": "MODULE_PROTOCOL_DDR_MODEL_NOT_FULL74_OR_PHYSICAL",
+  "runs": {
+    "baseline": {
+      "passed": true,
+      "steps": [
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlib.exe",
+            "work"
+          ],
+          "exit_code": 0,
+          "seconds": 0.046,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlog.exe",
+            "-sv",
+            "-modelsimini",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_baseline_r3\\modelsim.ini",
+            "-work",
+            "work",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\baseline.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uiFDMA.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\sfifo.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\dma_stream_packer.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uisetvbuf.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\ethernet\\async_fifo_gray.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\cdc\\axi_cdc_channel.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_shared_dma.sv",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_baseline_r3\\tb_shared_dma.sv"
+          ],
+          "exit_code": 0,
+          "seconds": 0.125,
+          "log_sha256": "b743cda1e63d60d3cd401dd9b2c957d1685644686b0b17d273290ca87e16f872"
+        },
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vsim.exe",
+            "-batch",
+            "-modelsimini",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_baseline_r3\\modelsim.ini",
+            "-onfinish",
+            "stop",
+            "work.tb_shared_dma",
+            "-do",
+            "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_baseline_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+          ],
+          "exit_code": 0,
+          "seconds": 1.766,
+          "log_sha256": "e934684028b1d6c703eca0ee77e6ff2ed184740381666fa3913cab619300f977"
+        }
+      ],
+      "inputs_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\baseline.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\ethernet\\async_fifo_gray.v": "3f0c6891a31caf85df91c2e1d581e1be9db50d3ea46d6ffc44609191fc8b7b88",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\cdc\\axi_cdc_channel.v": "5fd4e93b43626ce86f6a29c3b1ae52e52ccf32a1c4441ff8c057de90a3354c54",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_shared_dma.sv": "7c1337e9dc5db4da45b1da108d0582af324389040822f4613257bef20cb8d699",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_baseline_r3\\tb_shared_dma.sv": "b880f44d0b0d1140cffbe1771cd1841602df494a022120811c38ea9641e36ad1"
+      },
+      "markers": [
+        "# vsim -batch -modelsimini A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_baseline_r3\\modelsim.ini -onfinish stop work.tb_shared_dma -do \"set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_baseline_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0\" ",
+        "# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_baseline_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]",
+        "# PASS byte counts, all prefix lanes, guards, 4KiB and maximum length",
+        "# PASS CPU W1 / SD W2 / CPU R2 / NPU concurrency",
+        "# PASS response errors, ownership isolation and recovery",
+        "# DMA_OWNER_AXI_PASS stalls=1244 checks=244760",
+        "# SHARED_DMA_PASS checks=161648 commands=38 grants=361 legacy=12 max_grant_wait=1 fence_checks=1640 read_stalls=30096"
+      ]
+    },
+    "candidate": {
+      "passed": true,
+      "steps": [
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlib.exe",
+            "work"
+          ],
+          "exit_code": 0,
+          "seconds": 0.047,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlog.exe",
+            "-sv",
+            "-modelsimini",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_candidate_r3\\modelsim.ini",
+            "-work",
+            "work",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\DMA4DDR_ctrl_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uiFDMA.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\sfifo.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\dma_stream_packer.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uisetvbuf.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\ethernet\\async_fifo_gray.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\cdc\\axi_cdc_channel.v",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_shared_dma.sv",
+            "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_candidate_r3\\tb_shared_dma.sv"
+          ],
+          "exit_code": 0,
+          "seconds": 0.094,
+          "log_sha256": "97b7389b7718ec91f4d2f11225f8178d7b31c8e4614e19869b8b48ff2e58103d"
+        },
+        {
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vsim.exe",
+            "-batch",
+            "-modelsimini",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_candidate_r3\\modelsim.ini",
+            "-onfinish",
+            "stop",
+            "work.tb_shared_dma",
+            "-do",
+            "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_candidate_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+          ],
+          "exit_code": 0,
+          "seconds": 1.687,
+          "log_sha256": "b9b4a9c0e40d4ac3f7c2cb6be02db55921b457f8e4175f517d600e5645b52827"
+        }
+      ],
+      "inputs_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\DMA4DDR_ctrl_v1.v": "b58e242b2a75dce971fa5f518e6f13df985fec755b29d32067876a86affc7389",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\ethernet\\async_fifo_gray.v": "3f0c6891a31caf85df91c2e1d581e1be9db50d3ea46d6ffc44609191fc8b7b88",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\cdc\\axi_cdc_channel.v": "5fd4e93b43626ce86f6a29c3b1ae52e52ccf32a1c4441ff8c057de90a3354c54",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_shared_dma.sv": "7c1337e9dc5db4da45b1da108d0582af324389040822f4613257bef20cb8d699",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_candidate_r3\\tb_shared_dma.sv": "b880f44d0b0d1140cffbe1771cd1841602df494a022120811c38ea9641e36ad1"
+      },
+      "markers": [
+        "# vsim -batch -modelsimini A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\shared_dma_owner_r1\\directed_candidate_r3\\modelsim.ini -onfinish stop work.tb_shared_dma -do \"set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_candidate_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0\" ",
+        "# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/shared_dma_owner_r1/directed_candidate_r3/completion.txt} r]; set body [read $f]; close $f; if {[string trim $body] ne {SHARED_DMA_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]",
+        "# PASS byte counts, all prefix lanes, guards, 4KiB and maximum length",
+        "# PASS CPU W1 / SD W2 / CPU R2 / NPU concurrency",
+        "# PASS response errors, ownership isolation and recovery",
+        "# DMA_OWNER_AXI_PASS stalls=1244 checks=244760",
+        "# SHARED_DMA_PASS checks=161648 commands=38 grants=361 legacy=12 max_grant_wait=1 fence_checks=1640 read_stalls=30096"
+      ]
+    }
+  }
+}

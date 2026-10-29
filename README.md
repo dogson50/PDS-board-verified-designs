@@ -1,8 +1,8 @@
 # D750 + P125 C10 SoC
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。CPU/FreeRTOS驱动完整74算子已通过SIM_ONLY Golden；CPU→原生SD控制器→共享DMA→DDR模型512B CRC及两项故障注入通过。当前完整候选DRM392.5/415，Place完成但拥塞未解决，唯一40分钟诊断Route中止，尚无Route/STA/bitstream/实板资格。Operand Groups同Seed Place物理回退，已撤下；下一步聚焦共享DMA与计算区互连。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。CPU/FreeRTOS驱动完整74算子已通过SIM_ONLY Golden；CPU→原生SD控制器→共享DMA→DDR模型512B CRC及两项故障注入通过。当前完整候选DRM392.5/415，Place完成但拥塞未解决，唯一40分钟诊断Route中止，尚无Route/STA/bitstream/实板资格。Operand Groups已因物理回退撤下；唯一DMA写owner候选协议PASS但模块资源/时序无净收益，已止损。下一步针对计算输入分发与APM/DRM局部聚集，先核实小Tile分时的状态和带宽代价。
 
-入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [唯一Place对照与决策](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据与复现](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
+入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
 ## 冻结V1历史成果
 

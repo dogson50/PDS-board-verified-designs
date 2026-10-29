@@ -1,0 +1,67 @@
+--- baseline/DMA4DDR_ctrl_v1.v
++++ candidate/DMA4DDR_ctrl_v1.v
+@@ -451,6 +451,7 @@
+ 
+ 
+ reg [3:0]ddr_write_mode;
++reg [4:0] write_owner_oh;
+ localparam isp2ddr_mode=0,
+            core2ddr_mode=1,
+            sd2ddr_mode=2,
+@@ -535,26 +536,17 @@
+ 
+ wire I_fdma_w3valid;wire [AXI_DATA_WIDTH-1:0] O_fdma_w3data;
+ assign I_fdma_w3valid=(ddr_write_mode==resize2ddr_mode)?I_fdma_wvalid:0;
+-reg [AXI_DATA_WIDTH-1:0] O_fdma_wdata_r;
+-reg [AXI_DATA_WIDTH/8-1:0] O_fdma_wstrb_r;
+-always@(*)
+-begin
+-  // Video/legacy channels have no byte mask and therefore write full
+-  // 256-bit beats.  The CPU W1 channel supplies masks for aligned padding
+-  // around an arbitrary 32-bit address.
+-  O_fdma_wdata_r = {AXI_DATA_WIDTH{1'b0}};
+-  O_fdma_wstrb_r = {AXI_DATA_WIDTH/8{1'b1}};
+-  case(ddr_write_mode)
+-    isp2ddr_mode: begin O_fdma_wdata_r=O_fdma_w0data; O_fdma_wstrb_r=O_fdma_w0strb; end
+-    core2ddr_mode: begin O_fdma_wdata_r=O_fdma_w1data; O_fdma_wstrb_r=O_fdma_w1strb; end
+-    sd2ddr_mode: begin O_fdma_wdata_r=O_fdma_w2data; O_fdma_wstrb_r=O_fdma_w2strb; end
+-    resize2ddr_mode: O_fdma_wdata_r=O_fdma_w3data;
+-    accel2ddr_mode: begin O_fdma_wdata_r=I_NW_data; O_fdma_wstrb_r=I_NW_strb; end
+-    default: begin end
+-  endcase
+-end
+-assign O_fdma_wdata=O_fdma_wdata_r;
+-assign O_fdma_wstrb=O_fdma_wstrb_r;
++// Owner is captured only on a write grant and held through all responses.
++assign O_fdma_wdata = ({AXI_DATA_WIDTH{write_owner_oh[0]}} & O_fdma_w0data) |
++                     ({AXI_DATA_WIDTH{write_owner_oh[1]}} & O_fdma_w1data) |
++                     ({AXI_DATA_WIDTH{write_owner_oh[2]}} & O_fdma_w2data) |
++                     ({AXI_DATA_WIDTH{write_owner_oh[3]}} & O_fdma_w3data) |
++                     ({AXI_DATA_WIDTH{write_owner_oh[4]}} & I_NW_data);
++assign O_fdma_wstrb = ({AXI_DATA_WIDTH/8{write_owner_oh[0]}} & O_fdma_w0strb) |
++                     ({AXI_DATA_WIDTH/8{write_owner_oh[1]}} & O_fdma_w1strb) |
++                     ({AXI_DATA_WIDTH/8{write_owner_oh[2]}} & O_fdma_w2strb) |
++                     {AXI_DATA_WIDTH/8{write_owner_oh[3]}} |
++                     ({AXI_DATA_WIDTH/8{write_owner_oh[4]}} & I_NW_strb);
+ 
+ 
+ 
+@@ -1324,6 +1316,7 @@
+               O_fdma_waddr_r  <= {AXI_ADDR_WIDTH{1'b0}};
+               O_fdma_raddr_r  <= {AXI_ADDR_WIDTH{1'b0}};
+               ddr_write_mode<=core2ddr_mode;
++              write_owner_oh<=5'b00010;
+               ddr_read_mode<=ddr2core_mode;
+   end
+   else begin
+@@ -1334,6 +1327,10 @@
+         arb_next <= arb_successor;
+         npu_write_owner <= arb_grant_oh[9];
+         npu_read_owner <= arb_grant_oh[10];
++        if (arb_grant_oh[0] || arb_grant_oh[3] || arb_grant_oh[4] ||
++            arb_grant_oh[5] || arb_grant_oh[9])
++          write_owner_oh <= {arb_grant_oh[9], arb_grant_oh[5], arb_grant_oh[4],
++                             arb_grant_oh[3], arb_grant_oh[0]};
+         case(1'b1) // synthesis parallel_case
+           arb_grant_oh[0]:begin O_fdma_wsize_r<=FDMA_W0X_BURST; O_fdma_waddr_r<=align_axi_write_addr(W0_BASEADDR+{O_fdma_w0bufn,W0_addr}); ddr_write_mode<=isp2ddr_mode; WR_S<=WDDR_REQ;end
+           arb_grant_oh[1]:begin O_fdma_rsize_r<=FDMA_R0X_BURST; O_fdma_raddr_r<=R0_BASEADDR+{O_fdma_r0bufn,R0_addr}; ddr_read_mode<=ddr2lcd_mode; WR_S<=RDDR_REQ;end

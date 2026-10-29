@@ -1,0 +1,20 @@
+{
+  "decision": "REJECT",
+  "qualification": "MODULE_PROTOCOL_PASS_AND_MODULE_SYNTHESIS_ONLY",
+  "reason": "One fewer data mux level increases mapped cells, LUT and FF; unchanged DRM/APM, no timing or physical communication gain demonstrated.",
+  "formal_rtl_replaced": false,
+  "new_full74": "NOT_RUN_RESOURCE_GATE_REJECTED",
+  "new_soc_synthesis": "NOT_RUN",
+  "new_place": "NOT_RUN",
+  "new_route": "NOT_RUN_NOT_AUTHORIZED",
+  "soc_parameter_module_delta": {"lut":146,"ff":21,"drm":0,"lutram":0,"apm":0,"cpu_setup_ns":-0.028},
+  "added_scheduling_cycles_by_construction": 0,
+  "added_ddr_bytes_by_construction": 0,
+  "full74_cycle_equivalence": "NOT_CLAIMED",
+  "selected_soc_unchanged": {"cpu_mhz":125,"npu_mhz":50,"enable_npu":1,"lut":102318,"ff":100719,"drm":392.5,"lutram":9521,"apm":569},
+  "selected_place": {"worst_congestion_percent":297.40,"over100_windows":82,"over200_windows":21,"wire_length_estimate":2499214},
+  "selected_route": "STOPPED_DIAGNOSTIC_28898_UNROUTED_81734_OVERUSED_NOT_FINAL_FAIL_OR_PASS",
+  "routed_sta_bitstream_board": "PENDING",
+  "next_action": "Bounded compute tile scheduling/state/bandwidth model targeting operand-to-APM communication and local macro density; no second RTL candidate or Route launched in this round.",
+  "evidence": ["SUMMARY_CN.md","DIRECTED.json","MODULE_BASELINE_SOC_CONFIG.json","MODULE_CANDIDATE_SOC_CONFIG.json","CONNECTIVITY.json","ARCHIVE_INDEX.json"]
+}

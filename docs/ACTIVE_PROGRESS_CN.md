@@ -1,5 +1,15 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29：共享DMA唯一候选在模块阶段REJECT
+
+- 新增真实模块实验：one-hot写owner在CPU/SD/NPU并发、W背压、RRESP/BRESP注错、Fence和reset下与原版相同，38命令/161648检查PASS。实际SoC参数模块PDS：DRM25→25、LUT3976→4122、FF5575→5596、LUTRAM16/APM0不变；28.344/27.812秒。数据cone少一级但primitive399→512，Setup +1.132→+1.104ns，**REJECT**；没有新增Full74/整机综合/Place/Route，正式RTL未替换。
+- 物理连线核对：三路FIFO→DMA mux的768条直接边全部定位，几何P95 187；Chain Writer→组合DMA→CDC FIFO的288bit路径端点P95 271。后者不是单网路长，部分mux精确位置仍缺失。不能以DMA55%层级占比认定首因；计算输入→APM较长通信及DRM/APM热点满占位应优先处理。简单2:1 Folding没有免费状态/缓冲收益，不直接砍半阵列。
+- 较优完整SoC仍为fanout128：LUT102318、FF100719、DRM392.5、LUTRAM9521、APM569；Place297.40%/82个超限窗口，唯一旧诊断Route中止于28898未布线/81734过用。CDC、DDR Hold、IO、多角STA及bitstream/BOARD仍PENDING，512B CPU原生SD闭环仅RTL_DDR_MODEL。
+- 源码/差异、协议日志、RAM映射、模块VM/ADF/SNR及物理输入SHA已归档；详细连线JSON保存在外部实验区。唯一结论入口`evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md`；清理仅本轮四个已结束ModelSim work库，56文件/5923727字节，逐文件清单与删除后不存在复核一致，见`evidence/EXPERIMENT_CLEANUP_REPORT_20261029_DMA_OWNER.json`，不累计历史收益。无在途重型任务，CPU175 GUI PID63304保留。
+- 下一项：计算Tile状态/完整K调度与端口带宽的有界模型，判断能否真正减轻计算输入分发/局部宏密度，再选唯一原型；无新Route授权，不重复本轮已否证DMA选择逻辑。
+
+以下为历史里程碑，旧“下一步”不代表当前活动任务。
+
 ## 2026-10-29：Operand Groups唯一Place结束，REJECT并恢复父候选
 
 - Seed5/decon1、PLL/FDC相同，Device Map87.860秒、Place632.125秒。相对直接父基线fanout128：最坏拥塞297.40%→460.32%，>100窗口82→74，>200窗口21→19，估计线长2499214→2658536（+6.37%）；placer原始WNS -1240不变、TNS -7322→-6837。拥塞从西向转向更严重南向，不能只挑窗口数量或B端口距离下降宣布成功。

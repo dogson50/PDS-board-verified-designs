@@ -1,5 +1,13 @@
 # D750 当前生效规则
 
+## 2026-10-29 当前覆盖：共享DMA候选已REJECT
+
+- Operand Groups已REJECT并本地提交1d5942d；保留全部成功/失败证据，禁止重试该方案。
+- 唯一事务级one-hot DMA写owner候选定向协议PASS，实际SoC配置模块DRM25不变、LUT+146、FF+21、综合Setup略退，已REJECT。正式RTL未替换，不再对其运行Full74/整机综合/Place。结论见`evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md`。
+- 继续以capture_fanout_r1/soc_synth_initialized为较优物理参照。DMA层级占比不是主因证明；下一项针对计算输入到APM的真实远距离通信及宏聚集，先建立有约束Tile分时的状态/端口/带宽模型，禁止直接砍半阵列或重试Operand Groups。
+- 后续仍限一个有证据支持的隔离候选：模块功能及故障注入→模块PDS→Full74→一次整机综合→同Seed5/decon1一次Place。前级无净收益立即停止；本轮DMA已止损，不追加EDA。下方旧任务范围仅作历史记录。
+- 不授权新Route、Seed Sweep、Push、main合并、Tag或上板。CPU125/NPU50、NPU=1、Cache/全部外设与74算子不变；保护CPU175 GUI PID63304。
+
 ## 2026-10-29 当前收尾覆盖：Operand Groups唯一Place
 
 - 本轮仅完成已有Operand Groups的Seed5/decon1 Place比较及KEEP/REJECT，不追加Seed、布局参数或Route。此前唯一40分钟Route授权已使用且中止，不能继承为再次运行许可。
