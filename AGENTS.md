@@ -1,9 +1,16 @@
 # D750 当前生效规则
 
-## 2026-10-29 最新执行点：serial retirement物理止损
+## 2026-10-29 最新覆盖：动态双输入、分段部署与连续帧
+
+- serial retirement已REJECT，不重试。完成当前原图/零图真实CPU双输入测试，原图保留全部数值Golden，零图仅输入响应与协议资格。
+- 复用c10_payload实现显式DATA/ZERO分段SD装载，保持逐地址DDR内容及读回CRC；静态权重、每帧Camera和scratch分别管理。禁止跳过未证明可省的DDR初始化，fence不替代Cache维护。
+- 本条覆盖旧“不追加第二个架构候选”：动态与装载链路完成后，可基于真实网表/宏位置/通信及吞吐模型选择唯一新结构候选，按定向→模块综合→Full74→整机综合→同Seed Place；只有系统性物理改善才允许限时Route。禁止重试已REJECT方案或凭FF减少选型。
+- 先隔离设计/验证多帧drain、UI/NPU双域reset/rearm、IRQ和数据所有权，不直接改正式endpoint。CPU125/NPU50、ENABLE_NPU=1、74算子、Cache及全部外设保留；其他保护和本地提交限制继续生效。
+
+## 2026-10-29 历史执行点：serial retirement物理止损
 
 - 串行retirement模块/Full74/整机综合PASS，但唯一Seed5/decon1 Place最坏297.40→316.14%、超100/200窗口82/21→93/27，线长虽降12.231%仍REJECT；不重Place、不Route、不将FF减少冒充宏密度改善。正式RTL未替换，保留fanout128物理参照与全部数据库。
-- 本轮不追加第二个架构候选。先完成SD首层权重正常/两负向的CPU/SD/DDR/C10闭环和已准备的双实际输入INFERENCE_RUN；未通过项按实际状态记录。原图有独立数值Golden，零图仅输入响应/协议验证，不冒充数值Golden或BOARD。
+- 当时未追加第二个架构候选；最新授权以上节为准。SD首层权重正常/两负向已PASS，双实际输入INFERENCE_RUN正在执行；未通过项按实际状态记录。原图有独立数值Golden，零图仅输入响应/协议验证，不冒充数值Golden或BOARD。
 - 已清理的562个文件仅为serial_retire已结束ModelSim/Verilator缓存，保留可执行文件/生成源/全部PDS及原始失败。其他保护和本地提交限制继续生效。
 
 ## 2026-10-29 当前任务覆盖：模型装载与架构/PPA收敛

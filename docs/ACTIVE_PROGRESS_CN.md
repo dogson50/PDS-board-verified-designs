@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-29：真实SD权重op0与两项故障注入完整PASS
+## 2026-10-30：动态双输入真实CPU Full74通过
+
+- 复用同一模拟器/同一INFERENCE_RUN固件，原图512.188秒、全零rawcamera493.125秒均74/74、63卷积完成。原图保留全部独立数值Golden，CPU实际读回4条/24word检测；零图0候选/0检测，校验和579111→738701。零图仅输入响应、协议和CPU读回资格，不具有独立数值Golden。日志/源码/固件/输入SHA与复现命令见`evidence/C10_DEPLOYMENT_20261029/DYNAMIC_SUITE.json`。
+- 两次硬件周期5335906/5335743，DDR AW/B/AR为18428/18428/43502与18428/18428/43500。仍为SIM_ONLY模型预加载，CPU/UI170、NPU100仿真；不能升级为SD完整模型、CPU125/NPU50 STA或BOARD。
+- 下一步复用c10_payload的DATA/ZERO分段装载、实际DDR CRC及隔离连续帧rearm验证；最新授权允许此后选择唯一有物理依据的新结构候选。serial retirement保持REJECT，不重试、不继承旧Full74到新计算调度。
+
+## 2026-10-29：真实SD权重op0与两项故障注入完整PASS（历史）
 
 - 正常SD权重→CPU uncached CRC→C10实际op0 Golden 394.406秒PASS；新增BRESP 399.032秒、DDR数据破坏399.688秒均被真实CPU拒绝且NPU启动0。三项同一固件/可执行文件、原始SD引脚/共享DMA/DDR模型，日志与SHA见`evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json`。资格是512B裸机权重片段、其他资产SIM_ONLY，不是完整FatFs/FreeRTOS模型装载或BOARD。
 - 当前唯一重任务为双实际输入INFERENCE_RUN模拟器编译；之后复用同一可执行文件运行原图/零图。原图保留完整数值Golden，零图仅输入响应与协议资格；未经最终完成标记和真实结果差异比对不记PASS。

@@ -2,7 +2,9 @@
 
 ## 当前执行点：物理候选否证，推进真实输入闭环
 
-唯一serial-retirement候选已完成全部前级与同Seed Place：FF明显减少、线长降低，但最坏拥塞及超限窗口恶化，正式REJECT，不Route或追加架构试验。冻结fanout128仍为较优物理参照而非可布通候选。下一步完成真实SD权重的两项负向验证及原图/零图CPU固件驱动的实际后处理读回；保留SIM_ONLY/RTL_DDR_MODEL/Place/STA/BOARD边界。后续架构必须解决实际APM/DRM宏占位和跨区通信，不能再仅凭FF或逻辑数量下降推进。
+唯一serial-retirement候选已完成全部前级与同Seed Place：FF明显减少、线长降低，但最坏拥塞及超限窗口恶化，正式REJECT，不重试。冻结fanout128仍为较优物理参照而非可布通候选。SD真实512B权重/op0与BRESP/CRC负向已PASS；先完成当前原图/零图CPU实际后处理读回，再复用c10_payload完成显式DATA/ZERO分段部署、真实DDR CRC与多帧rearm隔离验证。保留SIM_ONLY/RTL_DDR_MODEL/Place/STA/BOARD边界。
+
+最新用户允许上述链路完成后选择唯一有物理证据的新结构候选，覆盖旧“不追加架构试验”限制。先建Compute Tile局部化/有限Folding的容量、端口、DDR与吞吐模型；按定向→模块综合→Full74→整机综合→同Seed Place推进。只有系统性物理改善才限时Route，不能再仅凭FF或几何线长减少推进。CPU125/NPU50、完整74与全部外设不变；正式endpoint重入修改前先验证drain、双域复位、权重常驻和帧所有权。
 
 ## 最新覆盖：完整模型装载、动态结果与物理收敛
 

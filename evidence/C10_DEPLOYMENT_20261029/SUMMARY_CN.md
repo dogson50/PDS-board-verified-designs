@@ -2,6 +2,7 @@
 
 ## 已取得的证据
 
+- **动态双输入CPU/FreeRTOS Full74通过**：同一固件/模拟器，原图512.188秒、零图493.125秒；各74算子/63卷积完成，原图全量数值Golden及CPU实际4条检测/24word一致，零图0候选/0检测，实际结果发生变化。硬件5335906/5335743周期，DDR AW/B/AR=18428/18428/43502与18428/18428/43500。零图仅输入响应/协议资格，无独立数值Golden。全部SHA/原日志及适用边界见`DYNAMIC_SUITE.json`，仍是SIM_ONLY预加载，不是完整SD/板载或物理时钟STA。
 - **真实512B权重→CPU CRC→实际op0通过**：394.406秒，13条SD命令/1扇区/1次W2 DMA，目标DDR-local0x14000000启动前毒化；CPU从uncached0x94000000读取512字节校验后才启动C10，NPU实际AXI读该权重区，1638400个op0输出全量Golden通过。模型其余输入/Bias/权重仍SIM_ONLY预加载，裸机单算子、CPU/UI170/NPU100，不是FatFs/FreeRTOS全模型装载或实板。`SD_WEIGHT_SUITE.json`三项同可执行文件/同固件完整PASS。
 - **新增两项真实负向验证**：BRESP 399.032秒，CPU识别DMA错误，AW/B=1/1、CPU读回0、NPU启动0；DDR第17字节在B完成后破坏，399.688秒，CPU实际读取512字节并因CRC错误拒绝，NPU启动0。均exit0且具有各自预期错误标记；不是把超时或异常当作PASS。原始日志与全部输入/可执行文件SHA同目录可核对。
 - 首次Verilator编译因多级defparam不支持，改用隔离INIT_PRECLOCKS=80默认参数；首次CPU执行因旧仿真decoder/adapter拒绝byte而Trap。两次失败均保留，最终仅绑定已在正式综合和原SD测试使用的byte-read模块，生产RTL/地址/Trap未修改。实际源码/ELF/输入/日志SHA及复现命令保留在SD_WEIGHT_PREPARED/COMPILE与外部RESULT中。
@@ -17,7 +18,7 @@
 
 完整FatFs→真实SD控制器→共享DMA→72MB DDR payload→C10执行尚未联合通过；既有512B raw-LBA CPU/SD/DDR模型PASS保持独立。SIM_ONLY装载不代表板级模型部署。
 
-INFERENCE_RUN读取真实后处理数量、坐标、类别、置信度与anchor，和固定四组Golden比较明确分离。当前endpoint的started只能经reset清除，API明确one-shot；尚不能连续摄像头推理。两个不同实际rawcamera输入的CPU/RTL测试在隔离目录准备，取得最终标记前不记PASS。零图测试将保留协议/覆盖/实际CPU结果读回检查，但不能冒称有独立的全模型数值Golden。
+INFERENCE_RUN读取真实后处理数量、坐标、类别、置信度与anchor，和固定四组Golden比较明确分离。当前endpoint的started只能经reset清除，API明确one-shot；尚不能连续摄像头推理。两种实际输入已通过，采用两次独立reset，不能当作同一实例连续帧资格。分段装载及rearm隔离验证将另存证据。
 
 物理参照仍为CPU125/NPU50、DRM392.5、Place297.40%的fanout128。唯一串行retirement虽整机减少27579 FF、线长降12.231%，但Place最坏316.14%、超限93/27，REJECT、不Route，详见相邻`C10_SERIAL_RETIRE_20261029/SUMMARY_CN.md`。模型执行仿真使用CPU/UI170、NPU100，不是该物理频率的STA证据。Route、STA、bitstream、BOARD均未通过。
 

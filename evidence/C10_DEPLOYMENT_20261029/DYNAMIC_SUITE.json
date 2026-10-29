@@ -1,0 +1,461 @@
+{
+  "status": "PASS_TWO_INPUT_CPU_RESPONSE_SIM_ONLY",
+  "scope": "Actual CPU/FreeRTOS instruction execution, C10 computation, shared DMA/DDR and hardware post-result reads; SIM_ONLY preloaded model, not SD/FatFs or BOARD.",
+  "numeric_qualification": {
+    "original": "Full independent numeric Golden",
+    "zero": "Input response and protocol coverage only; no independent numeric oracle"
+  },
+  "cases": {
+    "original": {
+      "status": "PASS_CPU_ACTUAL_INPUT_RESPONSE_SIM_ONLY",
+      "input_zero": false,
+      "seconds": 512.188,
+      "exit_code": 0,
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/dynamic",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "900s",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "./obj/sim",
+        "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/full74/boot.memh",
+        "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/dynamic/original/app.private.memh",
+        "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+        "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+        "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+        "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+        "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+      ],
+      "firmware_manifest_sha256": "8014e60358d8c9fb93c7ac744274eb42a2c945ec8bea55f17a1f3ee3536f4a16",
+      "firmware_app_sha256": "0ec1abea699c11a80ac9a833f5f7f2730b84672ea89e45560b0fe39c5390d6df",
+      "rtl_manifest_sha256": "bbc3978b22429d6119559ad4e69956db31a0c27257ade42ded0a84080173fed0",
+      "sim_sha256": "2f84646ae1bb0bf87c5c6bf97df8f65dd0285a3762538e7d74aaa30a15ed30ad",
+      "log_sha256": "cb02e54be100f8196fd807bf669a51062c1a59cf6c806670e53cc8b2c9932274",
+      "ops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "runtime_inputs_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\full74\\boot.memh": "024a6e74f779ed33e248fe5e3117a02edadf92849b9c14a1d2495e3d1530956d",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\ingress\\rgb.mem": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\ingress\\feature.mem": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_model.hex": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_raw_int32.bin": "34f3a197648e549622115f747d241e3e3f595da01009a5dc7ad5e1b41392053e",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_quant_reference.bin": "4f4e37f7bb94bbc271bb41c2c9f9d4a6f38f45a763dc10fafe737343a3142995",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_reference.bin": "1e218ae07315eec888d7ace1d7a503553516fe1f7d8f4be1e1a8932ee336ba8a",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\rtl\\post\\cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\rtl\\post\\cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+      },
+      "rawcamera_override": "Unmodified model DDR preload",
+      "scope": "SIM_ONLY_PRELOAD_CPU_INSTRUCTIONS_SHARED_DMA_DDR_NOT_SD_TRANSFER_NOT_BOARD; zero input is not independently numerically certified",
+      "metrics": {
+        "input_zero": 0,
+        "ops": 74,
+        "raw_values": 15097600,
+        "hardware_cycles": 5335906,
+        "ddr_aw": 18428,
+        "ddr_b": 18428,
+        "ddr_ar": 43502,
+        "candidates": 28,
+        "detections": 4,
+        "checksum": 579111,
+        "nms_signature": 1797171503,
+        "cpu_result_reads": 24,
+        "independent_numeric_golden": 1
+      }
+    },
+    "zero": {
+      "status": "PASS_CPU_ACTUAL_INPUT_RESPONSE_SIM_ONLY",
+      "input_zero": true,
+      "seconds": 493.125,
+      "exit_code": 0,
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/dynamic",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "900s",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "./obj/sim",
+        "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/full74/boot.memh",
+        "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/dynamic/zero/app.private.memh",
+        "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+        "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+        "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+        "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+        "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+        "+ZERO_CAMERA"
+      ],
+      "firmware_manifest_sha256": "8014e60358d8c9fb93c7ac744274eb42a2c945ec8bea55f17a1f3ee3536f4a16",
+      "firmware_app_sha256": "0ec1abea699c11a80ac9a833f5f7f2730b84672ea89e45560b0fe39c5390d6df",
+      "rtl_manifest_sha256": "bbc3978b22429d6119559ad4e69956db31a0c27257ade42ded0a84080173fed0",
+      "sim_sha256": "2f84646ae1bb0bf87c5c6bf97df8f65dd0285a3762538e7d74aaa30a15ed30ad",
+      "log_sha256": "fb2001764586a1b1f9d42522197d4455e9aaabca8497a26afbed2fecb7fcde89",
+      "ops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "runtime_inputs_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\full74\\boot.memh": "024a6e74f779ed33e248fe5e3117a02edadf92849b9c14a1d2495e3d1530956d",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\ingress\\rgb.mem": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\ingress\\feature.mem": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_model.hex": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_raw_int32.bin": "34f3a197648e549622115f747d241e3e3f595da01009a5dc7ad5e1b41392053e",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_quant_reference.bin": "4f4e37f7bb94bbc271bb41c2c9f9d4a6f38f45a763dc10fafe737343a3142995",
+        "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_reference.bin": "1e218ae07315eec888d7ace1d7a503553516fe1f7d8f4be1e1a8932ee336ba8a",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\rtl\\post\\cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\rtl\\post\\cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+      },
+      "rawcamera_override": "2,764,800 zero bytes at DDR model offset0x02800000",
+      "scope": "SIM_ONLY_PRELOAD_CPU_INSTRUCTIONS_SHARED_DMA_DDR_NOT_SD_TRANSFER_NOT_BOARD; zero input is not independently numerically certified",
+      "metrics": {
+        "input_zero": 1,
+        "ops": 74,
+        "raw_values": 15097600,
+        "hardware_cycles": 5335743,
+        "ddr_aw": 18428,
+        "ddr_b": 18428,
+        "ddr_ar": 43500,
+        "candidates": 0,
+        "detections": 0,
+        "checksum": 738701,
+        "nms_signature": 2166136261,
+        "cpu_result_reads": 0,
+        "independent_numeric_golden": 0
+      }
+    }
+  },
+  "actual_cpu_detection_words": {
+    "original": [
+      [
+        "0",
+        "684",
+        "000000c8"
+      ],
+      [
+        "0",
+        "688",
+        "0000010f"
+      ],
+      [
+        "0",
+        "68c",
+        "0000010b"
+      ],
+      [
+        "0",
+        "690",
+        "000001bc"
+      ],
+      [
+        "0",
+        "694",
+        "0000e17b"
+      ],
+      [
+        "0",
+        "698",
+        "00001c7e"
+      ],
+      [
+        "1",
+        "684",
+        "00000104"
+      ],
+      [
+        "1",
+        "688",
+        "00000111"
+      ],
+      [
+        "1",
+        "68c",
+        "0000012c"
+      ],
+      [
+        "1",
+        "690",
+        "000001a8"
+      ],
+      [
+        "1",
+        "694",
+        "0000a6bf"
+      ],
+      [
+        "1",
+        "698",
+        "00001c31"
+      ],
+      [
+        "2",
+        "684",
+        "000000c2"
+      ],
+      [
+        "2",
+        "688",
+        "000000d8"
+      ],
+      [
+        "2",
+        "68c",
+        "000001c7"
+      ],
+      [
+        "2",
+        "690",
+        "00000180"
+      ],
+      [
+        "2",
+        "694",
+        "000597b8"
+      ],
+      [
+        "2",
+        "698",
+        "00002012"
+      ],
+      [
+        "3",
+        "684",
+        "0000019a"
+      ],
+      [
+        "3",
+        "688",
+        "00000119"
+      ],
+      [
+        "3",
+        "68c",
+        "000001c7"
+      ],
+      [
+        "3",
+        "690",
+        "000001ad"
+      ],
+      [
+        "3",
+        "694",
+        "000087fd"
+      ],
+      [
+        "3",
+        "698",
+        "00001cb3"
+      ]
+    ],
+    "zero": []
+  },
+  "detection_outputs_changed": true,
+  "prepared_sha256": "bbc3978b22429d6119559ad4e69956db31a0c27257ade42ded0a84080173fed0",
+  "executable_sha256": "2f84646ae1bb0bf87c5c6bf97df8f65dd0285a3762538e7d74aaa30a15ed30ad",
+  "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\original\\app.private.memh",
+      "bytes": 536475,
+      "sha256": "211f3a3d0e7bc43af3702968b7be7fe5bcc4cb4f63cac3ccdbd13cecf7891737"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\original\\metrics.json",
+      "bytes": 247,
+      "sha256": "47bfae7aa2d115c089e1a621b4ffc334aaf9e34ad9445751277b0236d7de09f5"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\original\\RESULT.json",
+      "bytes": 4501,
+      "sha256": "4386d5e416b4c28b86f7157e3c377043362d447565b4e22921ca270df2f17cb4"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\original\\run.log",
+      "bytes": 161224,
+      "sha256": "cb02e54be100f8196fd807bf669a51062c1a59cf6c806670e53cc8b2c9932274"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\zero\\app.private.memh",
+      "bytes": 536475,
+      "sha256": "211f3a3d0e7bc43af3702968b7be7fe5bcc4cb4f63cac3ccdbd13cecf7891737"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\zero\\metrics.json",
+      "bytes": 245,
+      "sha256": "896761d26d71fd1b156a54f42b98568083e3278ba463d2a758206d20f80711cb"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\zero\\RESULT.json",
+      "bytes": 4537,
+      "sha256": "ece808b276dba974c59d27c6306694bc432a336cdd2693f43f02513add9959b4"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\dynamic\\zero\\run.log",
+      "bytes": 159934,
+      "sha256": "fb2001764586a1b1f9d42522197d4455e9aaabca8497a26afbed2fecb7fcde89"
+    }
+  ],
+  "reproduce": "Recorded command arrays in COMPILE.json and original/zero RESULT.json; immutable experiment refuses accidental repeats."
+}
