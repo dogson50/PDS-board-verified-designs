@@ -1,6 +1,13 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-30：Folding有限验证暂停，保留覆盖失败
+## 2026-10-30：新增真实CPU/FatFs/SD分段模型片段PASS
+
+- 裸机CPU125执行生产FatFs/c10_payload，真实SD引脚跨非连续簇4→6，装入1024字节模型权重并实际清零后续512字节；1536次uncached读回CRC、完整字节及边界保护通过。106.656秒、5527162周期、18命令/6扇区、两次SD DMA、AXI AW/B/AR130/130/1536。BRESP101.063秒及ZERO破坏109.250秒均由真实固件拒绝。证据`evidence/C10_CPU_FATFS_SLICE_20261030/SUMMARY_CN.md`。
+- r1 CPU已完成CRC但TB误把32bit写补齐至256bit的padding也计为有效ZERO word；r2按握手/WSTRB计数，保留128有效写、128命令及1024含padding word三项要求。实际加载BIN/Boot SHA相同，ELF容器SHA差异如实保留；不改正式RTL/固件/CRC。首错原始证据已归档。
+- 本结果是裸机CPU/FatFs/SD/DDR模型片段，未执行NPU或完整模型，不能拼接旧op0/SIM_ONLY证明整模型FreeRTOS/BOARD。C10偏移0x04020600对应控制器0x14020600、CPU uncached0x94020600，已更正相关说明中的地址层级。
+- 无在途重任务，CPU175 GUI PID63304保留。Folding仍因最终覆盖暂停，无整机综合/Place/Route；下一物理资格需要小规模retirement生命周期/并发证明，不能重扫DDR参数或放宽断言。完整模型实传、实际两帧推理、Route/STA/bitstream及板级检测仍PENDING。
+
+## 2026-10-30：Folding有限验证暂停，保留覆盖失败（此前执行点）
 
 - 模块APM515→259，代价LUT+11456/FF+23765；首轮新Full74在601.203秒完成74项数值及4检测检查后，最终region1重叠覆盖FAIL。唯一加强反压前缀117.562秒仍overlap=0，保留原断言和Golden，暂停候选，不进行整机综合/Place/Route；不是算术错误或物理REJECT结论。详见`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。
 - 动态双输入SIM_ONLY通过、分段全模型HOST/BUILD通过、三代rearm隔离验证通过；实际完整模型CPU/FatFs/SD传输和真正连续帧推理仍未通过。当前无重型任务；下一项为小范围CPU+真实FatFs+原生SD+分段DDR读回验证。

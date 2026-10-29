@@ -1,0 +1,151 @@
+{
+  "status": "PASS_CPU_FATFS_NATIVE_SD_DDR_MODEL_SLICE_WITH_NEGATIVES",
+  "scope": "Baremetal CPU executes production ff.c/diskio/sdio/c10_payload through native SD pins and shared DMA/DDR model; actual static-weight slice, not FreeRTOS/full-model/NPU/board.",
+  "logical_bytes": 1536,
+  "sd_data_bytes": 1024,
+  "cpu_zero_bytes": 512,
+  "crc32": "12cb6026",
+  "slice_sha256": "167c468603c1e8c8c895aa4f906966da9151b278e42151ec759a641a023fc7ef",
+  "cases": {
+    "nominal": {
+      "status": "PASS_CPU_NATIVE_SD_FATFS_SEGMENT_SLICE",
+      "exit_code": 0,
+      "seconds": 106.656,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r2\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_fatfs",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_DDR_CRC_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "1d6cd4307e73ee1016d41106b6f1b1a8e2b904a4b7dbc4057cd991b3888219ba",
+      "metrics": {
+        "cycles": 5527162,
+        "sd_commands": 18,
+        "sectors": 6,
+        "sd_dma": 2,
+        "sd_done": 2,
+        "cpu_zero_words": 128,
+        "cpu_zero_stream_words": 1024,
+        "cpu_zero_commands": 128,
+        "cpu_reads": 1536,
+        "aw": 130,
+        "b": 130,
+        "ar": 1536
+      },
+      "marker": "CPU_FATFS_SEGMENT_DDR_CRC_PASS"
+    },
+    "bresp": {
+      "status": "PASS_CPU_NATIVE_SD_FATFS_SEGMENT_SLICE",
+      "exit_code": 0,
+      "seconds": 101.063,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r2\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_fatfs",
+        "+inject_bresp",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_BRESP_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "299d1a83ad768dfe4115d0b4cc8fcdfb5421bb1071d8fd707b6905db1c33201c",
+      "metrics": {
+        "cycles": 5357330,
+        "sd_commands": 16,
+        "sectors": 4,
+        "sd_dma": 1,
+        "sd_done": 1,
+        "cpu_zero_words": 0,
+        "cpu_zero_stream_words": 0,
+        "cpu_zero_commands": 0,
+        "cpu_reads": 0,
+        "aw": 1,
+        "b": 1,
+        "ar": 0
+      },
+      "marker": "CPU_FATFS_SEGMENT_BRESP_REJECT_PASS"
+    },
+    "zero_corrupt": {
+      "status": "PASS_CPU_NATIVE_SD_FATFS_SEGMENT_SLICE",
+      "exit_code": 0,
+      "seconds": 109.25,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r2\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_fatfs",
+        "+corrupt_zero",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_ZERO_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "fc54c34b174605632d1ab65ae15733770bfc1de013ad968dfaa04abc9ba1f809",
+      "metrics": {
+        "cycles": 5527051,
+        "sd_commands": 18,
+        "sectors": 6,
+        "sd_dma": 2,
+        "sd_done": 2,
+        "cpu_zero_words": 128,
+        "cpu_zero_stream_words": 1024,
+        "cpu_zero_commands": 128,
+        "cpu_reads": 1536,
+        "aw": 130,
+        "b": 130,
+        "ar": 1536
+      },
+      "marker": "CPU_FATFS_SEGMENT_ZERO_CRC_REJECT_PASS"
+    }
+  },
+  "firmware": {
+    "status": "BUILD_ONLY",
+    "bytes": 7992,
+    "elf_sha256": "13ed57ba93d8e7620acb9c9998aa13b775d5755cef70a5ac2c3c7263d4fef017",
+    "boot_sha256": "ee0c82fd4cfc2d9814e833d8f9a70985aed4c4aa88e89b1c7c665ee46a506b9f",
+    "linker_sha256": "50a13d0a8860a16ba132c53802619a37105984959f37a42eb5700c50b45bd7d9"
+  },
+  "full_model": "PENDING",
+  "board": "PENDING",
+  "address_contract": {
+    "c10_payload_offset": "0x4020600",
+    "cpu_uncached": "0x94020600",
+    "shared_dma_and_ddr_controller_address": "0x14020600",
+    "fixture_low20_index": "0x20600"
+  },
+  "prepared_address_label_correction": "Original PREPARED model_ddr_local field actually means C10 payload offset. It is NOT the DDR-controller address. Original manifest and SHA preserved; addresses used by RTL/tests were correct.",
+  "reproduce": "Recorded command arrays in each step JSON; stage prepare, build, compile, run --case nominal/bresp/zero_corrupt, archive with the same --revision. Completed directory immutable; use a new isolated directory for deliberate reproduction.",
+  "evidence_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\PREPARED.json": "254e044757e9b30488facebdf2325d789b7e56d7097eb8e92ca36dc468870665",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\FIRMWARE.json": "979f879a3e56ee4f316aad39f21c23e0cf62a0b46fcafb605b840b39a8fd657a",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\firmware.map": "1fff1a5a138f78b0ea263413eabd3d59b6c5510579f91f5dd4b0963bc89d2062",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\slice_config.h": "243cd2984a4a352b38666d3e451281dd3ae47fbc0d0a7e0ee58a189e7c5eaea0",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\expected.bin": "167c468603c1e8c8c895aa4f906966da9151b278e42151ec759a641a023fc7ef",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\expected.memh": "fc0a19fd4632ed171b1e1dd44c30d7fcbb5e5c2b79c9331048c94ea9d18e207a",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\card_slots.memh": "45d293dae27f297d86ec69d409003b1c73729133ac9ea0a27678bf4ac004075f",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\sd_fatfs_card_model.sv": "1241d1bf1df04f456ee4c8da0fe5158504f929f94b1773976000c279b87bc8dc",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\tb_sd_fatfs.sv": "eed714c7961bc601d896f861e128a9620b7ec36f33f48610e4ee94b8f8ad18ee",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\build.json": "062bfba6171d7d4fa7a990d88dd870367a550209590a7780cfb00f049a35f2f6",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\build.log": "f5c18e9c2de63af0a5ec1d89e8c4ddc9ce73b5a3f7a9fa917ee0674694704dab",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\objcopy.json": "4b2f54c647bdedda9c67668fa8a73abcdb5b463a438701ff546a1799e078a4f5",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\vlib.json": "b1294c0dbeafe3fd73bdde8b6a53d2d5a58ed173031bc4a1fc3bb3bfba562c07",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\vlib.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\compile.json": "26b95cc6eeaa1c0dad542fdf04ddefa0a6dee493f5bd2f94d3c7f0e0dd4c6831",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\compile.log": "85ca256f9e91f19c0b8a9efeb89f3e0e230f071c21c4fbd3d6a43db319fa4bc3",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\nominal.json": "ca73399bed662e084abd5898cca60d91dff37d85d2f9f3bd30a8520e0cd4c793",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\nominal.log": "1d6cd4307e73ee1016d41106b6f1b1a8e2b904a4b7dbc4057cd991b3888219ba",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\bresp.json": "9006e93580cc85cac3f925ac2ca9cc3804e7dfc8fb4141184b66919a0c2ffa82",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\bresp.log": "299d1a83ad768dfe4115d0b4cc8fcdfb5421bb1071d8fd707b6905db1c33201c",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\zero_corrupt.json": "4b201e0512f71e279815b38775a8caf35c487b4cecb3634a9be8bc9f36fbb337",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_CPU_FATFS_SLICE_20261030\\zero_corrupt.log": "fc54c34b174605632d1ab65ae15733770bfc1de013ad968dfaa04abc9ba1f809"
+  }
+}

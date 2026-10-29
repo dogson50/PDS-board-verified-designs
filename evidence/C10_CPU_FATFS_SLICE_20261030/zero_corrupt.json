@@ -1,0 +1,33 @@
+{
+  "status": "PASS_CPU_NATIVE_SD_FATFS_SEGMENT_SLICE",
+  "exit_code": 0,
+  "seconds": 109.25,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r2\\modelsim.ini",
+    "-onfinish",
+    "stop",
+    "work.tb_sd_fatfs",
+    "+corrupt_zero",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_ZERO_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "log_sha256": "fc54c34b174605632d1ab65ae15733770bfc1de013ad968dfaa04abc9ba1f809",
+  "metrics": {
+    "cycles": 5527051,
+    "sd_commands": 18,
+    "sectors": 6,
+    "sd_dma": 2,
+    "sd_done": 2,
+    "cpu_zero_words": 128,
+    "cpu_zero_stream_words": 1024,
+    "cpu_zero_commands": 128,
+    "cpu_reads": 1536,
+    "aw": 130,
+    "b": 130,
+    "ar": 1536
+  },
+  "marker": "CPU_FATFS_SEGMENT_ZERO_CRC_REJECT_PASS"
+}

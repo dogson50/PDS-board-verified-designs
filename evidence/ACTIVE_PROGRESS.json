@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-30T01:05:00+08:00",
+  "updated_at": "2026-10-30T01:15:34+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "DYNAMIC_FULL74_SEGMENTED_HOST_REARM_PASS_FOLDING_PAUSED_COVERAGE_FAIL",
+  "phase": "DYNAMIC_FULL74_CPU_FATFS_SD_SLICE_REARM_PASS_FOLDING_PAUSED_COVERAGE_FAIL",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -43,6 +43,8 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": null,
+  "cpu_fatfs_model_slice": {"status":"PASS_CPU_FATFS_NATIVE_SD_DDR_MODEL_SLICE_WITH_NEGATIVES","evidence":"evidence/C10_CPU_FATFS_SLICE_20261030/RESULT.json","logical_bytes":1536,"sd_data_bytes":1024,"cpu_zero_bytes":512,"fragmented_clusters":[4,6],"normal_seconds":106.656,"normal_cycles":5527162,"normal_aw_b_ar":[130,130,1536],"normal_cpu_zero_words":128,"normal_cpu_padded_stream_words":1024,"bresp_rejected":true,"zero_crc_rejected":true,"firmware_loaded_image_unchanged_after_tb_correction":true,"scope":"BAREMETAL_CPU125_REAL_FATFS_SD_PINS_SHARED_DMA_DDR_MODEL_NOT_FULL_MODEL_FREERTOS_NPU_OR_BOARD"},
+  "latest_prototype_cleanup": {"status":"PASS_WHITELIST_COUNTS_BYTES_ABSENCE_RETAINED_SHA","removed_files":40,"removed_logical_file_bytes":138866749,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json","prior_cleanup_not_counted_again":true},
   "folded_compute": {"status":"PAUSED_MODULE_PASS_FULL74_COVERAGE_FAIL_NO_SOC_QUALIFICATION","evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md","module":{"lut":25607,"ff":60337,"apm":259,"drm":0,"lutram":0},"module_deltas":{"lut":11456,"ff":23765,"apm":-256,"drm":0,"lutram":0},"directed_comparisons":416,"shadow_ff":27648,"production_rtl_changed":false,"physical_gain":"NOT_MEASURED","full74_r1":{"seconds":601.203,"op_numeric_checks":74,"full_pass":false,"failure":"retirement region1 mandatory coverage incomplete"},"bounded_probe":{"status":"FAIL_COVERAGE_PROBE","seconds":117.562,"ops":3,"region1_overlap":0,"write_stalls":917448,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/COVERAGE_PROBE_RESULT.json"},"next":"PAUSED_NO_RETRY_OR_SOC_PLACE_WITHOUT_NEW_DIRECTED_PROOF"},
   "frame_rearm": {"status":"PASS_ISOLATED_MODELSIM_AND_VERILATOR_NOT_ENDPOINT_INTEGRATED","evidence":"evidence/C10_FRAME_REARM_20261030/RESULT.json","successful_generations":3,"production_rtl_changed":false,"actual_two_frame_inference":"PENDING","timeout":"FAIL_CLOSED_REQUIRES_EXTERNAL_RECOVERY","ddr_weights_residency":"REQUIRES_NO_WRITE_AND_PER_FRAME_SCRATCH_PROOF"},
   "segmented_deployment": {"status":"PASS_REAL_FATFS_HOST_AND_RISCV_BUILD_NOT_BOARD", "evidence":"evidence/C10_SEGMENTED_DEPLOYMENT_20261029/RESULT.json", "logical_bytes":72378368,"logical_crc32":"ecb31740","sd_file_bytes":18342912,"zero_ddr_bytes":54035456,"segments":687,"fragment_boundaries":4478,"sd_backend_calls":8049,"data_and_zero_corruption_rejected":true,"app_bytes":140948,"full_model_cpu_sd_rtl":"PENDING","board":"PENDING"},
@@ -157,7 +159,8 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "CPU/FreeRTOS dual-input Full74 SIM_ONLY and SD512B weights->actual op0 Golden PASS; full-model physical SD/FatFs/DDR/BOARD still unqualified",
+    "CPU/FreeRTOS dual-input Full74 SIM_ONLY and SD512B weights->actual op0 Golden PASS; real CPU/FatFs/native-SD DATA/ZERO1536B slice and two negatives PASS, but full-model FreeRTOS/SD/DDR/BOARD still unqualified",
+    "Two-row APM feedback folding module APM-256 with LUT+11456/FF+23765; Full74 final retirement overlap coverage FAIL, one bounded prefix probe also FAIL; paused with no SoC/Place qualification. Three-generation rearm is isolated only, actual two-frame inference PENDING",
     "fanout128 old Route stopped at40min with28898unrouted/81734overused, not final Route PASS/FAIL. New serial-retire Place rejected: worst297.4->316.14percent, windows82/21->93/27 despite wirelength-12.231percent; no new Route",
     "Correct64KiB Boot INIT PASS. Physical DRM/APM396/290 sites unchanged after27579 synthesis FF removal; macro/operand/retirement communication remains a hypothesis requiring route-level net evidence, not proven by hierarchy share alone",
     "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
@@ -165,7 +168,7 @@
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "Folded Compute new Full74 final region1 overlap coverage incomplete despite all74 numeric markers; one strengthened legal DDR prefix probe also overlap0. All original assertions retained; candidate paused, not arithmetic/physical failure verdict. No SoC/Place/Route.",
-  "next_action": "Small CPU instructions + production FatFs + native SD controller + DATA/ZERO DDR reconstruction/uncached CRC test; preserve full-model HOST/BUILD and SIM_ONLY scopes. No Full74 or PDS retry for paused/rejected candidates.",
+  "next_action": "Preserve CPU/FatFs/native-SD fragmented DATA/ZERO slice PASS. Next architecture qualification needs a small directed retirement phase/lifetime proof for changed compute cadence, not another DDR/Full74 sweep; no SoC/Place until qualified. Full-model FreeRTOS SD load, actual endpoint two-frame ownership/reset and final Route/STA/bitstream/BOARD remain pending.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

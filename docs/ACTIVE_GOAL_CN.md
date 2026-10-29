@@ -1,8 +1,8 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 当前执行点：动态双输入通过，补CPU分段SD传输资格
+## 当前执行点：动态双输入及CPU分段SD片段通过，物理资格仍阻塞
 
-原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过，但尚无整模型CPU/SD RTL或实板装载。三代rearm仅隔离协调器通过，正式endpoint仍one-shot。下一项以小范围实际CPU+FatFs+SD控制器+DATA/ZERO DDR读回补齐传输资格。
+原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增裸机CPU125+真实FatFs+SD引脚+共享DMA/DDR的1536字节实际模型DATA/ZERO片段及BRESP/ZERO-CRC负向PASS。仍无整模型FreeRTOS/SD RTL或实板装载资格。三代rearm仅隔离协调器通过，正式endpoint仍one-shot，真实两帧/静态权重保持与scratch所有权待验证。
 
 serial-retirement物理REJECT不重试。唯一新增两行APM反馈Folding模块APM515→259，代价LUT+11456/FF+23765；新Full74虽完成74项数值检查，但最终重叠覆盖及唯一限时加强反压补测均FAIL，暂停，无整机综合/Place资格。不得放宽断言或扫描DDR参数重跑。冻结fanout128仍为较优物理参照而非可布通候选；CPU125/NPU50、完整74及全部外设不变。只有新功能/整机资源/同Seed Place真正改善才限时Route，不能用模块收益冒充物理结论。
 

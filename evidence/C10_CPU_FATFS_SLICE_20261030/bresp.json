@@ -1,0 +1,33 @@
+{
+  "status": "PASS_CPU_NATIVE_SD_FATFS_SEGMENT_SLICE",
+  "exit_code": 0,
+  "seconds": 101.063,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r2\\modelsim.ini",
+    "-onfinish",
+    "stop",
+    "work.tb_sd_fatfs",
+    "+inject_bresp",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_BRESP_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "log_sha256": "299d1a83ad768dfe4115d0b4cc8fcdfb5421bb1071d8fd707b6905db1c33201c",
+  "metrics": {
+    "cycles": 5357330,
+    "sd_commands": 16,
+    "sectors": 4,
+    "sd_dma": 1,
+    "sd_done": 1,
+    "cpu_zero_words": 0,
+    "cpu_zero_stream_words": 0,
+    "cpu_zero_commands": 0,
+    "cpu_reads": 0,
+    "aw": 1,
+    "b": 1,
+    "ar": 0
+  },
+  "marker": "CPU_FATFS_SEGMENT_BRESP_REJECT_PASS"
+}

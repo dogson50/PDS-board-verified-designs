@@ -4,6 +4,8 @@
 
 较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。新两行APM反馈Folding模块APM515→259，但LUT/FF增加，Full74最终重叠覆盖及唯一限时补测失败，已暂停，无整机/Place结果。保留全部失败证据，不重复已拒绝方案。
 
+新增[CPU/FatFs/SD分段模型片段](evidence/C10_CPU_FATFS_SLICE_20261030/SUMMARY_CN.md)已通过真实指令/SD控制器/共享DMA/DDR模型：1024字节真实权重跨非连续簇装载、512字节CPU清零、完整uncached CRC及两项故障拒绝。它仍是裸机1.5KiB传输资格，不是整模型FreeRTOS加载、NPU计算或实板通过。
+
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
 ## 冻结V1历史成果

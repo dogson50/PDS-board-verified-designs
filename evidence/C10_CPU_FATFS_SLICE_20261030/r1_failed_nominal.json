@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "seconds": 107.375,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\cpu_fatfs_slice_r1\\modelsim.ini",
+    "-onfinish",
+    "stop",
+    "work.tb_sd_fatfs",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/cpu_fatfs_slice_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FATFS_SEGMENT_DDR_CRC_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "log_sha256": "88f7c7a8917bc115bc0c5d95fcc1a29ce12f09a6b11ed839136e8d72e4c00d07"
+}

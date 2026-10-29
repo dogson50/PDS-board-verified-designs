@@ -10,7 +10,7 @@
 
 ## 生命周期与一致性
 
-`0x02800000..0x02aa3000`是每帧RGB888 Camera输入（2,764,800字节），已另导出CAMERA.BIN。`0x02aa3000..0x04000000`含scratch/panel（0x03000000），初始为零但运行后可变，不能当静态权重。`0x04000000..0x06d06800`是静态权重/Bias及填充，可在证明无写入、DMA已Fence及帧间reset后常驻DDR；片上prefetch/cache仍需重新建立。正式多帧尚未支持，不能据此跳过scratch的每帧初始化证明。
+以下均为 C10 payload 偏移，**不是 DDR 控制器地址**；加`0x10000000`才是控制器/共享DMA地址，加`0x90000000`是CPU uncached地址。`0x02800000..0x02aa3000`是每帧RGB888 Camera输入（2,764,800字节），已另导出CAMERA.BIN。`0x02aa3000..0x04000000`含scratch/panel（0x03000000），初始为零但运行后可变，不能当静态权重。`0x04000000..0x06d06800`是静态权重/Bias及填充，可在证明无写入、DMA已Fence及帧间reset后常驻DDR；片上prefetch/cache仍需重新建立。正式多帧尚未支持，不能据此跳过scratch的每帧初始化证明。
 
 当前loader只接受CPU `0x92800000..0x96d06800`，拒绝与显式cached窗口`0x98000000..0x9bffffff`相交。FatFs的f_read会在簇边界分割请求；验证覆盖真实链解析和DMA/PIO选择。`sdio_read_to_ddr`等待DMA DONE，先查ERROR；已有真实512B SD/共享DMA/BRESP/CRC RTL证据独立保存。Fence用于顺序，不推定Cache清理，视频缓存别名不得写入此payload区。
 
