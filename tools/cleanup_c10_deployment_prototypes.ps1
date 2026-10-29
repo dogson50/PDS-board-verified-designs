@@ -1,6 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74,[switch]$PayloadCrc)
 $ErrorActionPreference='Stop'
-if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
+if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent+[int]$PayloadCrc.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -49,6 +49,16 @@ if($FoldedFull74){
   if((Get-FileHash -LiteralPath (Join-Path $repo $pair[0]) -Algorithm SHA256).Hash.ToLower() -ne $pair[1]){throw 'Full74 archive identity'}
  }
 }
+if($PayloadCrc){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PAYLOAD_CRC.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_PAYLOAD_CRC.json'
+ $whitelist=@('deployment_r1/payload_crc_r1/freertos')
+ $archive=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $repo 'evidence/C10_PAYLOAD_CRC_20261030/RESULT.json') | ConvertFrom-Json
+ if($archive.status -ne 'PASS_CPU_CRC_OPTIMIZATION_NOT_FULL_MODEL_SD'){throw 'CPU CRC qualification missing'}
+ foreach($entry in $archive.evidence_sha256.PSObject.Properties){
+  if((Get-FileHash -LiteralPath (Join-Path $repo ('evidence/C10_PAYLOAD_CRC_20261030/'+$entry.Name)) -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'CRC archive identity mismatch'}
+ }
+}
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
 $retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
@@ -87,6 +97,17 @@ if($FoldedFull74){
   'folded_mac_feedback_r1/full74_local_consumer_r4/obj/sim',
   'folded_mac_feedback_r1/full74_local_consumer_r4/read_only_timeline/observe')
 }
+if($PayloadCrc){
+ $retained=@('deployment_r1/payload_crc_r1/PREPARED.json','deployment_r1/payload_crc_r1/baseline.json',
+  'deployment_r1/payload_crc_r1/candidate.json','deployment_r1/payload_crc_r1/corrupt.json',
+  'deployment_r1/payload_crc_r1/expected.bin','deployment_r1/payload_crc_r1/expected.memh',
+  'deployment_r1/payload_crc_r1/baseline.c','deployment_r1/payload_crc_r1/candidate.c',
+  'deployment_r1/payload_crc_r1/freertos/freertos_demo.elf',
+  'deployment_r1/payload_crc_r1/freertos/freertos_demo.app.bin',
+  'deployment_r1/payload_crc_r1/freertos/freertos_demo.bin',
+  'deployment_r1/payload_crc_r1/freertos/freertos_demo.map',
+  'deployment_r1/payload_crc_r1/freertos/C10_FIRMWARE_BUILD_RESULT.json')
+}
 if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0 -or $FoldedFull74){
  if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
@@ -110,7 +131,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($PayloadCrc){'payload_crc_r1[/\\]freertos|run_c10_payload_crc.py'}elseif($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
@@ -126,7 +147,10 @@ foreach($relative in $whitelist){
  $queue=New-Object 'Collections.Generic.Queue[string]';$queue.Enqueue($path)
  while($queue.Count){
   foreach($item in Get-ChildItem -LiteralPath $queue.Dequeue() -Force){
-   if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw "Linked descendant: $($item.FullName)"}
+   if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){
+    if($PayloadCrc -and !$item.PSIsContainer -and $item.Name -in @('riscv-none-elf-gcc.exe','riscv-none-elf-objcopy.exe')){continue}
+    throw "Linked descendant: $($item.FullName)"
+   }
    if($item.PSIsContainer){$queue.Enqueue($item.FullName);continue}
    if($item.Extension -notin @('.o','.a','.d','.gch')){continue}
    $handle=[IO.File]::Open($item.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None);$handle.Dispose()
