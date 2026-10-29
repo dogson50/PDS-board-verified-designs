@@ -1,0 +1,16 @@
+{
+  "status": "FAIL_FIRST_OBSERVER_WATCHDOG",
+  "candidate": "evidence/c10_freertos_sim_only_20261029_r4f",
+  "formal_rtl_modified": false,
+  "first_failure": {
+    "marker": "CPU74 stalled job=0 state=0 loaded_rows=0 free_before=0 ymax=-1 tile=0 base_y=0 base_x=0",
+    "source": "tb_graph74_freertos.sv:1217",
+    "meaning": "The legacy observer fired before C10 exposed a visible operation; this is a testbench watchdog failure, not a qualified C10 functional result."
+  },
+  "run_exit_code": 134,
+  "run_log": "evidence/c10_freertos_sim_only_20261029_r4f/run.log",
+  "run_log_sha256": "39010fDEBF53943A18609A283812F07A0DF4067454989B400E208000605E6CC6",
+  "qualification": "FAIL_DIAGNOSTIC_ONLY; no RTL, FreeRTOS, Golden, P&R, bitstream, or board claim",
+  "disposition": "RETAIN_FAILURE_EVIDENCE; r12e/r13/r17 supersede the observer for CPU Full74 SIM_ONLY execution",
+  "reproduction": "Reuse the recorded r4f sources.f and run.log; do not treat watchdog termination as graph74 PASS or as a physical implementation result."
+}
