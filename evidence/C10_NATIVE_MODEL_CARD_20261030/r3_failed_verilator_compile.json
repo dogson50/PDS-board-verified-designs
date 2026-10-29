@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "seconds": 0.656,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "verilator",
+    "--binary",
+    "--timing",
+    "--public-flat-rw",
+    "-Wno-fatal",
+    "-j",
+    "4",
+    "--top-module",
+    "tb_model_seek",
+    "-Mdir",
+    "/tmp/c10-native-full-card-20261030-r3-observer-obj",
+    "-o",
+    "sim",
+    "+incdir+/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc",
+    "-f",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/verilator_sources.f"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r3",
+  "log_sha256": "ce1e71e707d598ef5d3ba8c919cb35de72b7a6d205b3df9452e59c2d94d31cfc",
+  "markers": []
+}

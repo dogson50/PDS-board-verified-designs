@@ -1,0 +1,780 @@
+{
+  "status": "PASS_REAL_CPU_NATIVE_SD_FULL_MODEL_FILE_TWO_WINDOWS_WITH_NEGATIVES",
+  "scope": "Baremetal CPU125 real ff.c/diskio/sdio, native SD command/data/CRC7/CRC16 pins, file-backed complete18MB MODEL.SEG, two4KiB windows via shared DMA/DDR and uncached CPU CRC. Not full model DDR deployment, FreeRTOS, NPU, FatFs board, or BOARD.",
+  "cases": {
+    "nominal": {
+      "status": "PASS_CPU_NATIVE_SD_MODEL_FILE_WINDOW_NOT_FULL_DEPLOYMENT",
+      "exit_code": 0,
+      "seconds": 153.063,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\modelsim.ini",
+        "-L",
+        "frozen",
+        "-onfinish",
+        "stop",
+        "work.tb_model_seek",
+        "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/nominal/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_SEEK_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\nominal",
+      "log_sha256": "f8ccefdcba74978199e4aba8e7527f39354d727e8080f9d23e37332ce87deeec",
+      "markers": [
+        "CPU_FULL_MODEL_CARD_SEEK_PASS"
+      ],
+      "metrics": {
+        "cycles": 6931578,
+        "commands": 56,
+        "sectors": 54,
+        "sd_dma_starts": 3,
+        "sd_dma_done": 3,
+        "written_words": 2048,
+        "cpu_crc_reads": 2048,
+        "axi_aw": 16,
+        "axi_b": 16,
+        "axi_ar": 2048
+      }
+    },
+    "bresp": {
+      "status": "PASS_CPU_NATIVE_SD_MODEL_FILE_WINDOW_NOT_FULL_DEPLOYMENT",
+      "exit_code": 0,
+      "seconds": 110.297,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\modelsim.ini",
+        "-L",
+        "frozen",
+        "-onfinish",
+        "stop",
+        "work.tb_model_seek",
+        "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+        "+inject_bresp",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/bresp/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_BRESP_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\bresp",
+      "log_sha256": "8110864aa0cc461d1611ce8aafddf9483155ecfd065ac3a19305d48b691496d9",
+      "markers": [
+        "CPU_FULL_MODEL_CARD_BRESP_REJECT_PASS"
+      ],
+      "metrics": {
+        "cycles": 5702131,
+        "commands": 22,
+        "sectors": 17,
+        "sd_dma_starts": 1,
+        "sd_dma_done": 1,
+        "written_words": 1024,
+        "cpu_crc_reads": 0,
+        "axi_aw": 8,
+        "axi_b": 8,
+        "axi_ar": 0
+      }
+    },
+    "corrupt": {
+      "status": "PASS_CPU_NATIVE_SD_MODEL_FILE_WINDOW_NOT_FULL_DEPLOYMENT",
+      "exit_code": 0,
+      "seconds": 113.328,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\modelsim.ini",
+        "-L",
+        "frozen",
+        "-onfinish",
+        "stop",
+        "work.tb_model_seek",
+        "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+        "+corrupt",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/corrupt/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\corrupt",
+      "log_sha256": "f1d7ec00167e87ca00b320945d0839fe1eff76d0f9ce812f794f9a75268d91ea",
+      "markers": [
+        "CPU_FULL_MODEL_CARD_CRC_REJECT_PASS"
+      ],
+      "metrics": {
+        "cycles": 5767775,
+        "commands": 23,
+        "sectors": 17,
+        "sd_dma_starts": 1,
+        "sd_dma_done": 1,
+        "written_words": 1024,
+        "cpu_crc_reads": 1024,
+        "axi_aw": 8,
+        "axi_b": 8,
+        "axi_ar": 1024
+      }
+    }
+  },
+  "sample_bytes": 8192,
+  "complete_file_bytes": 18342912,
+  "card": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r1\\fat16.img",
+    "bytes": 67108864,
+    "sha256": "20e98578695e9b9de7426abfbdfff1131ead69d6ca2bea43931ca82aa3f43df6",
+    "file_bytes": 18342912,
+    "file_sha256": "8cbcaa957f1dd587ef6d115c99dfec93989d6439bc2e1277c2528b69890483cc",
+    "clusters": 4479,
+    "layout": "FAT16,8 sectors/cluster,4->6->8..., two identical FATs; image holes represent actual zero SD sectors, not omitted DDR ZERO initialization."
+  },
+  "firmware": {
+    "status": "BUILD_ONLY",
+    "bytes": 9808,
+    "sha256": {
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\firmware.elf": "03ea0444607675e00e01867f21cd1ae2b678de3a0594ad911f44d3797b80eb17",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\firmware.bin": "937bedcb8dcb2489a4b6c98f43baca180a2ff1dab8da23b4e00bb90eab7999fa",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\boot.memh": "25d2d7bcc622b9879620fecc9a8a1a13b2c2e2f8a46fdb99941c6a9dcb57e7f5",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\firmware.map": "02fea197fbce48342732f99acfc4ab027af0484f108b0d2c3c1d6eb5712608bd"
+    }
+  },
+  "full_model_ddr": "PENDING",
+  "freertos_sd": "PENDING",
+  "npu_of_this_firmware": "NOT_RUN",
+  "board": "PENDING",
+  "input_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\c10_payload.c": "5314c491cfae7b7c7524688686087902aa3fdf9e58d6631e7cdab8ab41da8131",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\c10_payload.h": "324589fde7de80a6952baf74265e2d4fcb442e9dc533cb0a896e001341c6b780",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\soc\\soc_address_map.h": "84fe15bbdd6ea3a2d29f3a45e67ba8ff0d1bbce3ab216aca922ac2e5b1f66974",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_sd_cpu\\fatfs_model_seek_main.c": "4c2964b2a65522fd89f214e91329d23a5e6f9de9f1adb7a022e78f61214a4df8",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_sd_cpu\\fatfs_start.S": "7f506af76fdf7e4b9a02c2b1e70de14420de8be66ed1100b773e20c0dabe5fb2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_sd_cpu\\fatfs_link.ld": "50a13d0a8860a16ba132c53802619a37105984959f37a42eb5700c50b45bd7d9",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\drivers\\sdio.c": "1f9fe92ee3508ad0cccff9c66068eab23614760e613c2f72d0a87c3a52c24c6a",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\fs\\fatfs\\ff.c": "cd849b935e2c41f294e1f5420754a61df92a96044fd885d0346cf33c4a755ef8",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\fs\\fatfs\\diskio.c": "18c5a7d81bc4cc6631c509c543fc6db0e297324920cc1ec3ffae7feecd5a4366",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\runtime\\memory.c": "cbd941393489bab30b46f5c4cba35dd76232bf20979503883bd0f472901f7c4f",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\fs\\fatfs\\ff.h": "d8a6671be75cc8ce2e4ebf79edd3bcc37a28676060a90de5d43604208464e3f9",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\fs\\fatfs\\ffconf.h": "a95bfe4fa3ced34cfbf8756f75e82981625e0dc2efa15fa35be4f5ea20c55cc7",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\include\\soc.h": "8ee69e1a7459722d0cd1acd27540cc427de41b884a195563a167155db361f36c",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\tb_model_seek.sv": "ef6b71111220174cc045f6b290b05fec0ca5d8c7c8732ecab3910d9559add248",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\sd_file_card_model.sv": "c3ae27dfd7a4ec56f03ab1fc7b66c041297bbcc0bbff37cc55c9dd1737eb3ee0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\expected.bin": "057bca31ed41f179883063f6be786ae060adf1693518c0579b89f2a6bbf365b6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\expected.memh": "e20394e05aa4f6426fa410332aecaba12252ca92a114dc7d043d90047f4f1c72",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\PREPARED.json": "543a351b256c397e5d5e2a89f6f6c24dbd1553d62661c59f79d3d636e56c1cf4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\compile.json": "5fdfe785ac8e51619471a92695befe5ea8fc83faf33b2b8a21d1819c22860425",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_payload_host\\test_crc32_readback.c": "5e0ee1daba9bbeb15ca1bd71c2ee87dbcd8ccfd5cdea283d8208dd749a4b7a69",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_sd_cpu\\crc32_main.c": "ac01bc28ed1c5802a8c7c23cac672bf2e186e6dff452e3f65a4e1c79436cd6cb",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_crc32_tail.sv": "1473f697afb7794b0940b55a83e5b1599d4985caa8b593a0af99bab59a992a21",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\baseline.c": "b7e712bcb5e607de0541f10e7298e065801946571d685395b0d5e234bcc8116b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\candidate.c": "5314c491cfae7b7c7524688686087902aa3fdf9e58d6631e7cdab8ab41da8131",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\crc_config.h": "039d652807e450ea0086c90dbaa6071b88b0996ef0d32126e3a5831aa7f578ee",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\expected.bin": "fce8b088924022a6c3ad81d1761501fd275456116455da955f2ec75c4297cd72",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\expected.memh": "4403b34b8b780b5880838ef940c3106b115b5064dd3e6967e2929ed686f6018b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\cdc\\axi32_async_cdc.v": "2bca7dfe422a87e3a0ce76e2f5a07658d952b271570bf9c83c1ae983447dcd85",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\cdc\\cpu_axi_quiesce_ctrl.v": "7e7df2de5d6ff5b19299c07ea388b757c065327e3e7c48fa94e73d609913b2bc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\cpu\\l2\\l2_axi_unified.v": "4de62ea3cd43b922d621305d6afc6e47d186db1dfdee65e30037b248c1affd48",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\cpu\\l2\\l2_cache_core.v": "75d42483409e34377665f1a422f78f29457cea5fd08f6f1b642b651bcb9a90e9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\cpu\\l2\\l2_line_axi_bridge.v": "49ae057d8d56aa1d4a31d8ca47ce8b5ec57fdf34143f36d50beacbac24572a8f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\d2el\\D2elAxiMerge.v": "25d7e00c6cb5bfc82279fac900ff0d8e49d904ae3cdcc3f6cfba491ebfa09c28",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\d2el\\D2elCpuAxi.sv": "5215c57ac7bcb50b7a457534ee49ee7c4d2d23fbb89e4ae30bf455815b3dfd79",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\d2el\\VexiiRiscv.v": "f23eba417800be32f4f0201f7618c06197e17edbee2c0edeb820e04ae3b8fd46",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\d2el\\d2el_axi64_l2_bridge.sv": "460bef0952a6f3250f99fe4c641327423417490c7fa014877020b75001400b7a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\d2el\\d2el_l2_maint_csr.sv": "cf3aebc70831f8fd8f0c2fd3ab04d48244854901da7e9cca7406cca4132c4687",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\Dmemory_subsystem.v": "9f2954ed1f75ca8a742dcccf6d0508f8a0562bf98c54ad736750f41884a61d00",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\Imemory_subsystem.v": "fa8b5e29c095f5fc27b5921949f1d71c0d513f585b25682395a92c36a1363c6e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\axi32_dma_axis_adapter.v": "a4fb948a896f18c7084ae395122fe9c63c29b1a9119fd8e1cde851111c02dea9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\axi32_loader_write_adapter.v": "461f9f81b13c2146d45ed6009e8ae8032fcfac025141ae98943782d992cb328e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\axi32_sync_drain_port.v": "91347eade3e6ca4b52e6991d0001e040018d5c640ba53148f02cd2492c07cc5e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\cpu_ddr_storage_subsystem.v": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_axi_addr_decoder.v": "1b04c55683e9b31130952a1b4731dff04be24e2f0d5b2ba1f602ef6882e1e71b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_axi_master_mux.v": "e4fecc3c85c3f08c1aaa8b065c81857696092da689a45636aff05666aa11fbf2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_synth_initialized_r1\\soc_boot_sram.v": "d4a2ad3b3686f58fcda9c283876e75cb45286df15f9a9864da2e8d0f5ef3d406",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_interconnect.v": "1aef3b2f3d409614e6d0bef92aea875e91e21dc383f1f97d1657fa4a7a31d113",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_peripheral_subsystem.v": "950bfe1f269f7b88b49ffabc26ceeb2882d7bbc8472a33f6d9ca92047d6b5615",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\soc_uart_axi.v": "5ac9190904d03ba6123bc19dd9e7bc855e4eff8b44dbb79968c00a6ba4416430",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\uart_loader.v": "ce08479761789570aef58c708be244c8ba2f15aa5a9631731a6f7273ffdfc5e1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\uart_remote_entry.v": "049bf07344d075b6f88b55b07b1843efdde82e4e2c183b8c4172aaac48468609",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\uart_rx_phy.v": "c15631e65c4f4be19f619c34a02adac60a6ff2d2fb8f675b6bdf1aa65c6141ca",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\uart_tx_arbiter.v": "3478c03dbe2f3062f3a53e25410af4b6a6c110f8b5a5e1fa1fe88c753ec6c647",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\uart\\uart_tx_phy.v": "70bcd7171d7e2e53982262d4e2c1d24bd6d0443bed799873b78d17c649266315",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_machine_timer.v": "b9968409aa0449eeefc41afa5b19bf0fdb13f7983eed88713d1d76777eaeb15e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_touch_irq.v": "f1448dd9c7443d00f2e980d4e5c46c630dbd6a0c01aae7008039fa6415fdc046",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_irq_controller.v": "2d77946a47ec97db3bf4cae0f18f815e36970dcc2b2491e60d00c69b3eebe3c2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\sd\\AXI2SD.v": "f7a2a8dc47e00beed8069323f074aaee82eac6b4ca376617214961591745619d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\sd\\sd_sectors_high.v": "45d57b6879319140749bd4c790694ae83bbb23d7a14fcf375c58f5c8a3e9fec2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\sd\\sdcmd_ctrl.v": "90788b8b00a9bd8362f097aebffd2d0f415e9275f489cabe388cb2de5ace80b1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\sd_dma_axis_writer.v": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\cdc\\axi_cdc_channel.v": "5fd4e93b43626ce86f6a29c3b1ae52e52ccf32a1c4441ff8c057de90a3354c54",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\ethernet\\async_fifo_gray.v": "3f0c6891a31caf85df91c2e1d581e1be9db50d3ea46d6ffc44609191fc8b7b88",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\tb_crc_cpu.sv": "b8bd8347bb4b3cd3fed2f5690575ca4565a9deb4054e1cc5747f9922b9a36842"
+  },
+  "evidence_sha256": {
+    ".gitattributes": "ffe82f3c5b968ed009c2577fa38f32c83be167799ee565d40a18e3440c57b342",
+    "bresp.json": "eba1125f15285dcd26bffbfff6708fd4868079cee3c13332a88009fcd4822efc",
+    "bresp.log": "8110864aa0cc461d1611ce8aafddf9483155ecfd065ac3a19305d48b691496d9",
+    "bresp_metrics.json": "e6e23cc981346a360bc8699c9d842b011bd1291973ed9ec8c40cee562c9bd7ef",
+    "bresp_qualification.done": "03393fe69af3fc087d4a029dd686bb994e86d07ac1ccfd1502addff5694f1ddb",
+    "compile.json": "6dd88330617a6404d422bae8db68566be6047eebfcd3218ea85251246371b371",
+    "compile.log": "51811519ab8a1b8c97e589090437be03bcdb6438a81df68dd2a7a5cef85c615b",
+    "corrupt.json": "d5afa190348ccfe4e4208255e3790806505175fc797850818afd3b5606a0b43e",
+    "corrupt.log": "f1d7ec00167e87ca00b320945d0839fe1eff76d0f9ce812f794f9a75268d91ea",
+    "corrupt_metrics.json": "9056a0dad578065cf01af30ea2a5ee1f61e31250c97642bff7f29d03db4ae1e1",
+    "corrupt_qualification.done": "1d83fe5a750ad530929cbbd92581987fd15c30c90525caa5dfbce0304b6d3b8e",
+    "fatfs_model_seek_main.c": "4c2964b2a65522fd89f214e91329d23a5e6f9de9f1adb7a022e78f61214a4df8",
+    "firmware.json": "0eb9ad67328d95d970b04b2b3574bde097d9fb9621ffb15c9e81204728599980",
+    "firmware.log": "4ebe1e586317d8495a4062903a6274b8b832d1cc83093b34e23be94ddb5048c0",
+    "firmware.map": "02fea197fbce48342732f99acfc4ab027af0484f108b0d2c3c1d6eb5712608bd",
+    "main.json": "27a35ff4c6a9476c9e2892fc0709761ede0954f97f7471ec70946a47d92122f3",
+    "main.log": "91c964a874dd7fa10f89fc222a92e173a901c7e7046a16cdbd3a834353f82dae",
+    "model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "nominal.json": "a9dcada2af216660e8ecf3681b82f0922971334685c4e2e71fa5dd34425ad1db",
+    "nominal.log": "f8ccefdcba74978199e4aba8e7527f39354d727e8080f9d23e37332ce87deeec",
+    "nominal_metrics.json": "4aee49b8de0218463853c7362d3ea967290e92f78372a9e4736606ef46b917f3",
+    "nominal_qualification.done": "ad17c43e8dd24d5d4a375d38ac265143a5d9cd7e2c6ef1e6f5d512b91a51a6ac",
+    "objcopy.json": "316c426f744c2965ae026e9619326c135ea981d222f8f29b57d93be6518ab5d2",
+    "objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "PREPARED.json": "9549fb8998d3146e8e4f228393d9b7acc70b62f1353a7ed941748e0a5d28f83a",
+    "r1_failed_compile.json": "d80b0d3c2bb29a6ddba1204ec3d987149418a1f56f24fc35e91ad791ab769f05",
+    "r1_failed_compile.log": "9812f86238ffef97981498496b25a8d9c08fb958881865b8ee8376dda635f235",
+    "r1_failed_firmware.json": "e1216663d23690711c804c6e8b9a001990587929d59f18f0ba2394190cb060ea",
+    "r1_failed_firmware.log": "961ee857c529e6ca8d5d70a6ae99981f395c4d134443f7bd62a1fcb3c5b345d4",
+    "r1_failed_firmware.map": "c3ea1bbd99b4b801d4697e04ed85f06702943cbff06e90db54acbbb927635ece",
+    "r1_failed_main.json": "092326cc480f92c776d392a8bc46263fe79a97504b4764db51e251003371a3c8",
+    "r1_failed_main.log": "91c964a874dd7fa10f89fc222a92e173a901c7e7046a16cdbd3a834353f82dae",
+    "r1_failed_model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "r1_failed_nominal.json": "ac5fdaa4820754a4fb9e82936cfe112f8c54cca4cd945150e48a49418f3e6d96",
+    "r1_failed_nominal.log": "734b8c8b747328bf3bacbdd2e4e74d9a9be2d0e45d5f8fde6b1d516fd4dfbd1d",
+    "r1_failed_objcopy.json": "0875a198f3349daa6e66f83a2759012d1295b51b69393649c03795f6dfc7dd88",
+    "r1_failed_objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r1_failed_PREPARED.json": "9c36c67d595de4e71c81cf6922a9249f7689c795ca192942885afa2b2ff1e8f2",
+    "r1_failed_sd_file_card_model.sv": "4148f31761e95d067725f2307b9f8bf7be8504961e25c7c7f0b440c90e03efc0",
+    "r1_failed_start.json": "8c20d5a94fe6f19fbba3b909e15c2a3b4151c6c7eeacaa846ba6481bbb80758a",
+    "r1_failed_start.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r1_failed_tb_model_seek.sv": "a27c84130ce69fa5351e9c63524bdeb00407e172c9f607f3aa2b6f01e0d2911a",
+    "r1_failed_vlib.json": "1ddd8f1c00cbf480f9ba00c5a60bafc1199f5a54c300d33b869d035436d9c4a8",
+    "r1_failed_vlib.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2_failed_compile.json": "4e6fae47637d7e2aecaa28eba4ea95fea28f34c03f74053014a0759281d2c3d6",
+    "r2_failed_compile.log": "9558d7bcee95aa284c82bcea68895209bfade27098cab588431fad85b18cb80a",
+    "r2_failed_firmware.json": "7873ee874c84f00bb2ac03956ec63158b78d4e1433503ce2a33b8390cd4b7757",
+    "r2_failed_firmware.log": "a617b24690ae7a4902a96470418d9160512a6032f5eb8fef9a25b52028c5335d",
+    "r2_failed_firmware.map": "47b05c56b9208c3cafd561c3038bfadb10b70f5fba34a1cdf8a6e0db925ff2b4",
+    "r2_failed_main.json": "9cc61db25c1906118e591cc946c0697882a4aa29e07623f27e5c2e99eb978914",
+    "r2_failed_main.log": "91c964a874dd7fa10f89fc222a92e173a901c7e7046a16cdbd3a834353f82dae",
+    "r2_failed_model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "r2_failed_nominal.json": "6c4b6f52023be656266795775b1dfce72127cd9cedf1075be484d9aad77c5ca9",
+    "r2_failed_nominal.log": "95e7cf84fa8fa75e6681ab0d9c28188c68d73e6d08b28e474e990c04ac06670f",
+    "r2_failed_objcopy.json": "15bf84e634e53b9af7392c9082423f942111e0db4316845ceae19a9fe9e81b74",
+    "r2_failed_objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r2_failed_PREPARED.json": "d4af7bd00bd9e5a68f7103d6346cc2262b92ce36e61f5721ff3b249915e9f7ac",
+    "r2_failed_sd_file_card_model.sv": "9c8f61260ba08767c20c411ea055b72c3129a3b3ddfb9b3c558019e679383953",
+    "r2_failed_start.json": "3f0544de78981a660b622f31b48f1928eda35bb55218ea44184b5dba41bf321c",
+    "r2_failed_start.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r2_failed_tb_model_seek.sv": "a27c84130ce69fa5351e9c63524bdeb00407e172c9f607f3aa2b6f01e0d2911a",
+    "r2_failed_vlib.json": "a5f65659f46a172de7c8fb82995cacf0ce0dfb0bd7f890bf680f5c2f9020a680",
+    "r2_failed_vlib.log": "eba23e45383c68d0141c401df71ddd6bcb10f68a129125e6426448690889f6a2",
+    "r3_failed_compile.json": "d2c5b83b1c928d01d995bcdad7bd3d026106df4080befba0484b258e91ba3cbf",
+    "r3_failed_compile.log": "8df15f5aeb9b962d27e6a68cd8b7eaa98d4a90f1ec83384bcef06a5e9b459878",
+    "r3_failed_firmware.json": "74f5163292050d21636584d376fcc216c5f50ff99a1dbd387bede4db62e2cba0",
+    "r3_failed_firmware.log": "81040c7940ce53862e0ffa8d1ac290b45b0120910fc33725b048165a8dd02455",
+    "r3_failed_firmware.map": "cde0e21d5c1e9339aa05fb78348ab9553e68d007694c8a54a8b296bf3bc3e0eb",
+    "r3_failed_main.json": "18ca5b96eb2a81c2ff9c9edc86a8776f379493ccb7beb8597ff5c8d67924df47",
+    "r3_failed_main.log": "91c964a874dd7fa10f89fc222a92e173a901c7e7046a16cdbd3a834353f82dae",
+    "r3_failed_model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "r3_failed_nominal.json": "fbef9565296551a5ed5341369e8207fcef845d91e7711abaccdb483e96c2098c",
+    "r3_failed_nominal.log": "784142bcb5b290830b1a07445452f1a13be9c0b1224ea34ce17d15202e6602f2",
+    "r3_failed_objcopy.json": "a6f3f8fdaa2b209f7c6a8bbe91b2fe2f2df83e63219fc92d557027ffe6b29ec8",
+    "r3_failed_objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r3_failed_OBSERVER.json": "0754782f204a91d426fc649802b7df21bc770658c702c03355e4cb83d7c8e1d9",
+    "r3_failed_PREPARED.json": "26a6fd60cbcccc302adfed6b3801ba25a0690db3ad7e0b369c8bc5595c5db8e1",
+    "r3_failed_sd_file_card_model.sv": "9c8f61260ba08767c20c411ea055b72c3129a3b3ddfb9b3c558019e679383953",
+    "r3_failed_start.json": "97523ae4ec56c635c20b474fb7c2f7256c79336058e76bc952520dec5471b3f6",
+    "r3_failed_start.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r3_failed_tb_model_seek.sv": "ef6b71111220174cc045f6b290b05fec0ca5d8c7c8732ecab3910d9559add248",
+    "r3_failed_tb_model_seek_observer.sv": "fc126a3f714012b9b4e6b26ee0a04ae43f8eaa3895b952fa0ccab79fa6c50a7c",
+    "r3_failed_tb_model_seek_observer_bound.sv": "d96991db459493dd8bb92248eb56a0f42f9ca15e89934dfcf172436b8d4a5ed7",
+    "r3_failed_VERILATOR_BOUND.json": "6c680b02ebb5605df334695ed6512eaa66bce9cd4b0211d871375e3d3cbe82fc",
+    "r3_failed_verilator_compile.json": "e26de59bc3ffd08d17595d92e4cd1565af54ca2075e894f4974a00c00ecb53ce",
+    "r3_failed_verilator_compile.log": "ce1e71e707d598ef5d3ba8c919cb35de72b7a6d205b3df9452e59c2d94d31cfc",
+    "r3_failed_verilator_compile_bound.json": "a6b539b407e8ac3867bd777e9aff46338469963136b2e622328c9dcd91947e9d",
+    "r3_failed_verilator_compile_bound.log": "f29cbd0a4a4d3ebc72594da9853650c4eca1bb3a2142f5898195419d1c57806c",
+    "r3_failed_verilator_nominal.json": "c61823a7fd66b5634adb79afed430662ca5204bf73f45f51302367296a760797",
+    "r3_failed_verilator_nominal.log": "3e607b7ca5fb484535c9dd44f259a14006c1148d13bb81612efc7a72b52ad491",
+    "r3_failed_verilator_sim_hash.json": "b4bccb5bf0547880525dfe4b09de43e548b6c3da4db8716ed5bf241062afb913",
+    "r3_failed_verilator_sim_hash.log": "effdb1ebd8fd9cd12212150151e7e2aa5f4c3928b5fa8129a46a7885b910b74f",
+    "r3_failed_verilator_sources.f": "39cb8944446193b5e3ac4462c53eedb999d2ba26b143bb66fe247cd9d8610b51",
+    "r3_failed_verilator_sources_bound.f": "d02f45dca8e2c21e6caefa8160f22cb6bbf998a6e066b77e4da353e448a43c6a",
+    "r3_failed_verilator_version.json": "59564ac4a3d2bf5730aebbd5f9d524134586d54c0ef4393f917fbb698c07d1ce",
+    "r3_failed_verilator_version.log": "bf158f423f99470ae4035b74173e8e24f472297fba5300e9cb347786d44bb12f",
+    "r3_failed_vlib.json": "b6f5e4d1aeb760599beba7e2f4e747c8f1461a93cdab0d845a7a692d4941175f",
+    "r3_failed_vlib.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r4_failed_compile.json": "94bdeb10dfb2c5a29429e5eed470a2e42babcb438c19145fb312ce2e8a793513",
+    "r4_failed_compile.log": "f3949d6fa505ef96906451174c2122398bfbe498b70f1970a74fbe456a4d9cad",
+    "r4_failed_firmware.json": "3ca729b6e6dcfcaae3666e3b0897cbf2dacfec26cc8960f95463e8fb4975eade",
+    "r4_failed_firmware.log": "771b039792a647c529b9425683b1a5081de91bff701cca1d4c93aefb2441f518",
+    "r4_failed_firmware.map": "08086619c6bb4d714c217d4231b3c6948bd8d5a5f167a51189929414422f287e",
+    "r4_failed_main.json": "b20e236b36ab7449e47c52d7ec9d625e71849b08d173201fa78bb12c9a2672c5",
+    "r4_failed_main.log": "91c964a874dd7fa10f89fc222a92e173a901c7e7046a16cdbd3a834353f82dae",
+    "r4_failed_model_seek_config.h": "8b5dd8455961698dd8d7132f545e97e8ad0999d015a39e60b90e7fbe5ff32184",
+    "r4_failed_nominal.json": "9c2ad2529b3df3449056cbeac57f49380e013144045f1cea5636b5fa4010dc96",
+    "r4_failed_nominal.log": "86f0a4290f16f9106637958158fc7489504fd843e0f28a9b10e2fc354fb69b72",
+    "r4_failed_objcopy.json": "761a940039ff2f8002eab6499462cad1f00d41dfb2c18f7208c7bee1ad2fb720",
+    "r4_failed_objcopy.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r4_failed_PREPARED.json": "34083c0b578f423ccef3f5d3118cc0d045bc915391cf5dc59aa797bc449c33de",
+    "r4_failed_sd_file_card_model.sv": "00f596adfd2d6a935152d00b3a2d7e4101918970a5a89a7f84a8cc97a6d3bedc",
+    "r4_failed_start.json": "b7727a7f6bf276271e84ba276adb3ac1e55655fe58e32a6c66e7cbdeefe78b4b",
+    "r4_failed_start.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "r4_failed_tb_model_seek.sv": "ef6b71111220174cc045f6b290b05fec0ca5d8c7c8732ecab3910d9559add248",
+    "r4_failed_vlib.json": "e608d6f0019b0b8e6931a82b468a3a752c615f322f2662959142932a697d9a1b",
+    "r4_failed_vlib.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run_c10_native_model_card.py": "d160a11d08b8a49d8ed887095d4549fd996c2f5082108c427babe6c11835e6f1",
+    "sd_file_card_model.sv": "c3ae27dfd7a4ec56f03ab1fc7b66c041297bbcc0bbff37cc55c9dd1737eb3ee0",
+    "start.json": "5483f6e048e2fd27a8992bab305e0136391d2017786b8db89dd18ef681453ced",
+    "start.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "tb_c10_model_seek_tail.sv": "567246f6666514b61a986c9600571153ee6c13bc695fdcf20dedbb700e27fa46",
+    "tb_model_seek.sv": "ef6b71111220174cc045f6b290b05fec0ca5d8c7c8732ecab3910d9559add248",
+    "vlib.json": "46200b3b441f0bcfcab35a1cc826cee7b40cb811573cc99a9393c96df57da121",
+    "vlib.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sd_command_traces": {
+    "nominal": [
+      {
+        "command": 0,
+        "argument": "00000000"
+      },
+      {
+        "command": 8,
+        "argument": "000001aa"
+      },
+      {
+        "command": 55,
+        "argument": "00000000"
+      },
+      {
+        "command": 41,
+        "argument": "40100000"
+      },
+      {
+        "command": 2,
+        "argument": "00000000"
+      },
+      {
+        "command": 3,
+        "argument": "00000000"
+      },
+      {
+        "command": 7,
+        "argument": "12340000"
+      },
+      {
+        "command": 55,
+        "argument": "12340000"
+      },
+      {
+        "command": 6,
+        "argument": "00000002"
+      },
+      {
+        "command": 6,
+        "argument": "00fffff1"
+      },
+      {
+        "command": 6,
+        "argument": "80fffff1"
+      },
+      {
+        "command": 16,
+        "argument": "00000200"
+      },
+      {
+        "command": 17,
+        "argument": "00000000"
+      },
+      {
+        "command": 17,
+        "argument": "00000081"
+      },
+      {
+        "command": 17,
+        "argument": "000000a1"
+      },
+      {
+        "command": 17,
+        "argument": "00000001"
+      },
+      {
+        "command": 17,
+        "argument": "00000002"
+      },
+      {
+        "command": 17,
+        "argument": "00000003"
+      },
+      {
+        "command": 17,
+        "argument": "00000004"
+      },
+      {
+        "command": 17,
+        "argument": "00000005"
+      },
+      {
+        "command": 17,
+        "argument": "00000006"
+      },
+      {
+        "command": 18,
+        "argument": "00002ae1"
+      },
+      {
+        "command": 12,
+        "argument": "00000000"
+      },
+      {
+        "command": 17,
+        "argument": "00000007"
+      },
+      {
+        "command": 17,
+        "argument": "00000008"
+      },
+      {
+        "command": 17,
+        "argument": "00000009"
+      },
+      {
+        "command": 17,
+        "argument": "0000000a"
+      },
+      {
+        "command": 17,
+        "argument": "0000000b"
+      },
+      {
+        "command": 17,
+        "argument": "0000000c"
+      },
+      {
+        "command": 17,
+        "argument": "0000000d"
+      },
+      {
+        "command": 17,
+        "argument": "0000000e"
+      },
+      {
+        "command": 17,
+        "argument": "0000000f"
+      },
+      {
+        "command": 17,
+        "argument": "00000010"
+      },
+      {
+        "command": 17,
+        "argument": "00000011"
+      },
+      {
+        "command": 17,
+        "argument": "00000012"
+      },
+      {
+        "command": 17,
+        "argument": "00000013"
+      },
+      {
+        "command": 17,
+        "argument": "00000014"
+      },
+      {
+        "command": 17,
+        "argument": "00000015"
+      },
+      {
+        "command": 17,
+        "argument": "00000016"
+      },
+      {
+        "command": 17,
+        "argument": "00000017"
+      },
+      {
+        "command": 17,
+        "argument": "00000018"
+      },
+      {
+        "command": 17,
+        "argument": "00000019"
+      },
+      {
+        "command": 17,
+        "argument": "0000001a"
+      },
+      {
+        "command": 17,
+        "argument": "0000001b"
+      },
+      {
+        "command": 17,
+        "argument": "0000001c"
+      },
+      {
+        "command": 17,
+        "argument": "0000001d"
+      },
+      {
+        "command": 17,
+        "argument": "0000001e"
+      },
+      {
+        "command": 17,
+        "argument": "0000001f"
+      },
+      {
+        "command": 17,
+        "argument": "00000020"
+      },
+      {
+        "command": 17,
+        "argument": "00000021"
+      },
+      {
+        "command": 17,
+        "argument": "00000022"
+      },
+      {
+        "command": 17,
+        "argument": "00000023"
+      },
+      {
+        "command": 18,
+        "argument": "00011883"
+      },
+      {
+        "command": 12,
+        "argument": "00000000"
+      },
+      {
+        "command": 18,
+        "argument": "00011891"
+      },
+      {
+        "command": 12,
+        "argument": "00000000"
+      }
+    ],
+    "bresp": [
+      {
+        "command": 0,
+        "argument": "00000000"
+      },
+      {
+        "command": 8,
+        "argument": "000001aa"
+      },
+      {
+        "command": 55,
+        "argument": "00000000"
+      },
+      {
+        "command": 41,
+        "argument": "40100000"
+      },
+      {
+        "command": 2,
+        "argument": "00000000"
+      },
+      {
+        "command": 3,
+        "argument": "00000000"
+      },
+      {
+        "command": 7,
+        "argument": "12340000"
+      },
+      {
+        "command": 55,
+        "argument": "12340000"
+      },
+      {
+        "command": 6,
+        "argument": "00000002"
+      },
+      {
+        "command": 6,
+        "argument": "00fffff1"
+      },
+      {
+        "command": 6,
+        "argument": "80fffff1"
+      },
+      {
+        "command": 16,
+        "argument": "00000200"
+      },
+      {
+        "command": 17,
+        "argument": "00000000"
+      },
+      {
+        "command": 17,
+        "argument": "00000081"
+      },
+      {
+        "command": 17,
+        "argument": "000000a1"
+      },
+      {
+        "command": 17,
+        "argument": "00000001"
+      },
+      {
+        "command": 17,
+        "argument": "00000002"
+      },
+      {
+        "command": 17,
+        "argument": "00000003"
+      },
+      {
+        "command": 17,
+        "argument": "00000004"
+      },
+      {
+        "command": 17,
+        "argument": "00000005"
+      },
+      {
+        "command": 17,
+        "argument": "00000006"
+      },
+      {
+        "command": 18,
+        "argument": "00002ae1"
+      }
+    ],
+    "corrupt": [
+      {
+        "command": 0,
+        "argument": "00000000"
+      },
+      {
+        "command": 8,
+        "argument": "000001aa"
+      },
+      {
+        "command": 55,
+        "argument": "00000000"
+      },
+      {
+        "command": 41,
+        "argument": "40100000"
+      },
+      {
+        "command": 2,
+        "argument": "00000000"
+      },
+      {
+        "command": 3,
+        "argument": "00000000"
+      },
+      {
+        "command": 7,
+        "argument": "12340000"
+      },
+      {
+        "command": 55,
+        "argument": "12340000"
+      },
+      {
+        "command": 6,
+        "argument": "00000002"
+      },
+      {
+        "command": 6,
+        "argument": "00fffff1"
+      },
+      {
+        "command": 6,
+        "argument": "80fffff1"
+      },
+      {
+        "command": 16,
+        "argument": "00000200"
+      },
+      {
+        "command": 17,
+        "argument": "00000000"
+      },
+      {
+        "command": 17,
+        "argument": "00000081"
+      },
+      {
+        "command": 17,
+        "argument": "000000a1"
+      },
+      {
+        "command": 17,
+        "argument": "00000001"
+      },
+      {
+        "command": 17,
+        "argument": "00000002"
+      },
+      {
+        "command": 17,
+        "argument": "00000003"
+      },
+      {
+        "command": 17,
+        "argument": "00000004"
+      },
+      {
+        "command": 17,
+        "argument": "00000005"
+      },
+      {
+        "command": 17,
+        "argument": "00000006"
+      },
+      {
+        "command": 18,
+        "argument": "00002ae1"
+      },
+      {
+        "command": 12,
+        "argument": "00000000"
+      }
+    ]
+  },
+  "cross_tool_comparison": null,
+  "verilator_nominal": null,
+  "reproduce": "py -3 tools/run_c10_native_model_card.py <prepare|build|run|archive> --revision r5; run --case nominal/bresp/corrupt. All completed steps immutable; card image is reused from r1 with SHA verification.",
+  "earlier_failures": {
+    "r1": "Card model lacked CMD18; actual controller correctly requested multi-block transfer. No production change.",
+    "r2": "Test monitor expected scalar+4 addresses at the32-byte-aligned physical DMA port. Production adapter line148 masks ffffffe0; corrected only monitor.",
+    "r3": "CPU CRC correctly rejected the tail. ModelSim and read-only Verilator observer both failed; first differing byte7168 was already wrong at SD receiver, before W2 and DDR. Card CMD12 stopped the next gap but not the in-flight stale block.",
+    "r3_observer_is_not_pass": true,
+    "r4": "Generation cancellation prototype did not compile: missing newline produced enddat_out. vlog exit0 was insufficient; runner now rejects ** Error as well. No simulation qualification.",
+    "r5": "Card-only generation token checked on each DAT edge cancels an old CMD18 transfer at CMD12. No production RTL, firmware, CRC or expected byte change.",
+    "r2_to_r5_loaded_firmware_identical": true,
+    "r2_firmware": {
+      "status": "BUILD_ONLY",
+      "bytes": 9808,
+      "sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\firmware.elf": "03ea0444607675e00e01867f21cd1ae2b678de3a0594ad911f44d3797b80eb17",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\firmware.bin": "937bedcb8dcb2489a4b6c98f43baca180a2ff1dab8da23b4e00bb90eab7999fa",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\boot.memh": "25d2d7bcc622b9879620fecc9a8a1a13b2c2e2f8a46fdb99941c6a9dcb57e7f5",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\firmware.map": "47b05c56b9208c3cafd561c3038bfadb10b70f5fba34a1cdf8a6e0db925ff2b4"
+      }
+    },
+    "r2_build_cwd": "Initial build subprocess cwd was r1; all source/output/ini paths were absolute and pointed to r2. vlib visited the already-existing failed r1 cache; first-failure sources/logs/ELF preserved. Driver now resolves default cwd at call time."
+  }
+}

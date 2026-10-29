@@ -1,5 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：真实CPU访问完整模型文件的跨簇窗口通过
+
+- CPU125执行正式FatFs/SDIO，经SD命令/数据引脚、共享DMA和DDR，对完整18,342,912B MODEL.SEG的实际权重区和尾部各读取4KiB；正常153.063秒、三次DMA、AW/B/AR=16/16/2048，CPU逐word读回CRC和全部8192B/guard/EOF通过。BRESP110.297秒、数据破坏113.328秒均被固件拒绝。同一9808B固件和已编译CPU/DDR库复用，非全模型/FreeRTOS/NPU/BOARD资格。
+- 首次尾部错误经ModelSim及Verilator观察定位为卡模型CMD12未取消在途旧块；只修测试卡模型generation取消，生产RTL/固件/CRC/Golden不改。r1～r4失败、r5三项结果与完整FAT镜像SHA全部保留，见`evidence/C10_NATIVE_MODEL_CARD_20261030/SUMMARY_CN.md`。完整72,378,368B装载仍须真实写入54,035,456B ZERO并全量CPU CRC，不能拼接旧SIM_ONLY Full74宣布通过；本轮无新物理候选或EDA。
+
 ## 2026-10-30：装载CRC真实CPU加速通过
 
 - 生产c10_payload仅将CRC改为对齐32bit实际uncached读回及1KiB查表：同CPU125/DDR下4KiB真实权重274426→65705周期、AXI AR4096→1024；实际CPU数据破坏仍拒绝。24项loader、独立oracle/边界、完整72,378,368B真实FatFs宿主逐字节及两负向通过，新FreeRTOS ELF/bundle构建和链接余量通过。没有新增整模型CPU/SD或Full74/BOARD资格；详见`evidence/C10_PAYLOAD_CRC_20261030/SUMMARY_CN.md`。

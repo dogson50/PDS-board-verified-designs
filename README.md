@@ -6,6 +6,8 @@
 
 新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
+[完整模型文件跨簇读取](evidence/C10_NATIVE_MODEL_CARD_20261030/SUMMARY_CN.md)新增真实CPU/FatFs/SD引脚/共享DMA/DDR的8KiB权重和尾部窗口验证，BRESP及CRC负向均拒绝；只修卡模型CMD12取消旧块。完整18.34MB文件镜像经过离线SHA核对，但RTL没有全量装载，72.38MB逻辑DDR及54.04MB ZERO初始化仍待验证。
+
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
 ## 冻结V1历史成果

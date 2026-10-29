@@ -1,0 +1,37 @@
+{
+  "status": "PASS_CPU_NATIVE_SD_MODEL_FILE_WINDOW_NOT_FULL_DEPLOYMENT",
+  "exit_code": 0,
+  "seconds": 113.328,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\modelsim.ini",
+    "-L",
+    "frozen",
+    "-onfinish",
+    "stop",
+    "work.tb_model_seek",
+    "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+corrupt",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/corrupt/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r5\\corrupt",
+  "log_sha256": "f1d7ec00167e87ca00b320945d0839fe1eff76d0f9ce812f794f9a75268d91ea",
+  "markers": [
+    "CPU_FULL_MODEL_CARD_CRC_REJECT_PASS"
+  ],
+  "metrics": {
+    "cycles": 5767775,
+    "commands": 23,
+    "sectors": 17,
+    "sd_dma_starts": 1,
+    "sd_dma_done": 1,
+    "written_words": 1024,
+    "cpu_crc_reads": 1024,
+    "axi_aw": 8,
+    "axi_b": 8,
+    "axi_ar": 1024
+  }
+}

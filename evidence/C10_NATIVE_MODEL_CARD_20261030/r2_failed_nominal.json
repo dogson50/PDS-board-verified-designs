@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "seconds": 111.781,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\modelsim.ini",
+    "-L",
+    "frozen",
+    "-onfinish",
+    "stop",
+    "work.tb_model_seek",
+    "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r2/nominal/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_SEEK_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r2\\nominal",
+  "log_sha256": "95e7cf84fa8fa75e6681ab0d9c28188c68d73e6d08b28e474e990c04ac06670f",
+  "markers": [
+    "CPU_FULL_MODEL_CARD_SEEK_PASS"
+  ]
+}

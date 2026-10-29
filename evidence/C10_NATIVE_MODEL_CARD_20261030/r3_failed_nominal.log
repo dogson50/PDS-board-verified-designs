@@ -1,0 +1,167 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\modelsim.ini -L frozen -onfinish stop work.tb_model_seek "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img" -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/nominal/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_SEEK_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 04:49:24 on Oct 30,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(139).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_wclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(140).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tuser'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(141).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tvalid'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(142).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_tlast'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(144).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W0_buf'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(147).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(180).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_wclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(181).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tuser'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(182).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tvalid'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(183).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_tlast'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(185).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_W3_buf'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(188).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(193).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0sync_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(194).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_rclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(195).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_tready'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(196).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R0_buf'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(204).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(208).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1sync_en'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(209).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_rclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(210).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_tready'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(211).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R1_buf'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(219).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'R3_read_start'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(238).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R3_rclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(240).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R3_tready'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(241).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'R4_read_start'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(250).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R4_rclk'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(252).
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2241) Connection width does not match width of port 'I_R4_tready'. The port definition is at: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(253).
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(204): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(204): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(227): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_strobe_fifo'.  Expected 12, found 11.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(227): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(204): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_fifo'.  Expected 12, found 11.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(204): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(227): (vopt-2685) [TFMPC] - Too few port connections for 'w0_ISPbuf_strobe_fifo'.  Expected 12, found 11.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\WFIFOdma_v1.v(227): (vopt-2718) [TFMPC] - Missing connection for port 'wrusedw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2685) [TFMPC] - Too few port connections for 'r0DMAbuf_fifo'.  Expected 12, found 10.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2685) [TFMPC] - Too few port connections for 'r0DMAbuf_fifo'.  Expected 12, found 10.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'afull'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\RFIFOdma_v1.v(201): (vopt-2718) [TFMPC] - Missing connection for port 'full_flag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(1070): (vopt-2685) [TFMPC] - Too few port connections for 'u_rfifo_dma_r2'.  Expected 22, found 21.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\input\project\imports\b044\ddr\DMA4DDR_ctrl_v1.v(1070): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_done'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2685) [TFMPC] - Too few port connections for 'u_ddr'.  Expected 164, found 154.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_frame_sequence_valid'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_R0_frame_sequence'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_W0_abort_done_toggle'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'I_W0_abort_toggle'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_bufn'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_state'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_input'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_full'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_flush'.
+# ** Warning: A:\PDS-D750-175-camera-touch\designs\v0.6.0-d750-175-camera-touch-integration\project\snapshot\npu\tests\shared_dma_fixture.sv(36): (vopt-2718) [TFMPC] - Missing connection for port 'O_diag_w0_done'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2685) [TFMPC] - Too few port connections for 'cpu'.  Expected 72, found 60.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_csda_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cscl_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cint_oe_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cint_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cres_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_d_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_rd_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_wr_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_dc_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_cs_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_res_o'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\native_full_card_r3\tb_model_seek.sv(127): (vopt-2718) [TFMPC] - Missing connection for port 'lcd_blk_o'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=68.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_model_seek(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/nominal/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_FULL_MODEL_CARD_SEEK_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# CPU_MODEL_SEEK_STAGE cycle=65745 marker=56000001 reads=0
+# SD_CARD_COMMAND time=1533548000 CMD0 arg=00000000
+# SD_CARD_COMMAND time=10977356000 CMD8 arg=000001aa
+# SD_CARD_COMMAND time=19131788000 CMD55 arg=00000000
+# SD_CARD_COMMAND time=24312524000 CMD41 arg=40100000
+# SD_CARD_COMMAND time=29493260000 CMD2 arg=00000000
+# SD_CARD_COMMAND time=34673996000 CMD3 arg=00000000
+# SD_CARD_COMMAND time=39854732000 CMD7 arg=12340000
+# SD_CARD_COMMAND time=41559436000 CMD55 arg=12340000
+# SD_CARD_COMMAND time=41630796000 CMD6 arg=00000002
+# SD_CARD_COMMAND time=41702156000 CMD6 arg=00fffff1
+# SD_CARD_COMMAND time=41800396000 CMD6 arg=80fffff1
+# SD_CARD_COMMAND time=41939596000 CMD16 arg=00000200
+# SD_CARD_COMMAND time=41989356000 CMD17 arg=00000000
+# SD_CARD_COMMAND time=42217676000 CMD17 arg=00000081
+# SD_CARD_COMMAND time=42442636000 CMD17 arg=000000a1
+# CPU_MODEL_SEEK_STAGE cycle=5329567 marker=56000002 reads=0
+# SD_CARD_COMMAND time=42665356000 CMD17 arg=00000001
+# SD_CARD_COMMAND time=42913356000 CMD17 arg=00000002
+# SD_CARD_COMMAND time=43161516000 CMD17 arg=00000003
+# SD_CARD_COMMAND time=43409516000 CMD17 arg=00000004
+# SD_CARD_COMMAND time=43657516000 CMD17 arg=00000005
+# SD_CARD_COMMAND time=43905036000 CMD17 arg=00000006
+# SD_CARD_COMMAND time=44134316000 CMD18 arg=00002ae1
+# CRC_DMA_LINE read=0 addr=14020600 words=8
+# CRC_DMA_LINE read=1 addr=14020600 words=8
+# CRC_DMA_LINE read=2 addr=14020600 words=8
+# CRC_DMA_LINE read=3 addr=14020600 words=8
+# CRC_DMA_LINE read=4 addr=14020600 words=8
+# CRC_DMA_LINE read=5 addr=14020600 words=8
+# CRC_DMA_LINE read=6 addr=14020600 words=8
+# CRC_DMA_LINE read=7 addr=14020600 words=8
+# SD_CARD_COMMAND time=45640396000 CMD12 arg=00000000
+# CPU_MODEL_SEEK_STAGE cycle=5767724 marker=56000003 reads=1024
+# SD_CARD_COMMAND time=46191756000 CMD17 arg=00000007
+# SD_CARD_COMMAND time=46439756000 CMD17 arg=00000008
+# SD_CARD_COMMAND time=46687596000 CMD17 arg=00000009
+# SD_CARD_COMMAND time=46935116000 CMD17 arg=0000000a
+# SD_CARD_COMMAND time=47182636000 CMD17 arg=0000000b
+# SD_CARD_COMMAND time=47430156000 CMD17 arg=0000000c
+# SD_CARD_COMMAND time=47677516000 CMD17 arg=0000000d
+# SD_CARD_COMMAND time=47925036000 CMD17 arg=0000000e
+# SD_CARD_COMMAND time=48172556000 CMD17 arg=0000000f
+# SD_CARD_COMMAND time=48419916000 CMD17 arg=00000010
+# SD_CARD_COMMAND time=48667436000 CMD17 arg=00000011
+# SD_CARD_COMMAND time=48914956000 CMD17 arg=00000012
+# SD_CARD_COMMAND time=49162476000 CMD17 arg=00000013
+# SD_CARD_COMMAND time=49409996000 CMD17 arg=00000014
+# SD_CARD_COMMAND time=49657516000 CMD17 arg=00000015
+# SD_CARD_COMMAND time=49905036000 CMD17 arg=00000016
+# SD_CARD_COMMAND time=50152556000 CMD17 arg=00000017
+# SD_CARD_COMMAND time=50400076000 CMD17 arg=00000018
+# SD_CARD_COMMAND time=50647596000 CMD17 arg=00000019
+# SD_CARD_COMMAND time=50895116000 CMD17 arg=0000001a
+# SD_CARD_COMMAND time=51142636000 CMD17 arg=0000001b
+# SD_CARD_COMMAND time=51390156000 CMD17 arg=0000001c
+# SD_CARD_COMMAND time=51637676000 CMD17 arg=0000001d
+# SD_CARD_COMMAND time=51885196000 CMD17 arg=0000001e
+# SD_CARD_COMMAND time=52132716000 CMD17 arg=0000001f
+# SD_CARD_COMMAND time=52380236000 CMD17 arg=00000020
+# SD_CARD_COMMAND time=52627756000 CMD17 arg=00000021
+# SD_CARD_COMMAND time=52875276000 CMD17 arg=00000022
+# SD_CARD_COMMAND time=53122796000 CMD17 arg=00000023
+# SD_CARD_COMMAND time=53371116000 CMD18 arg=00011883
+# SD_CARD_COMMAND time=54508556000 CMD12 arg=00000000
+# SD_CARD_COMMAND time=54555116000 CMD18 arg=00011891
+# SD_CARD_COMMAND time=54934156000 CMD12 arg=00000000
+# CPU_MODEL_SEEK_STAGE cycle=6928646 marker=bad05606 reads=2048
+# ** Fatal: Firmware fault bad05606
+#    Time: 55429404 ns  Scope: tb_model_seek File: A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/tb_model_seek.sv Line: 296
+# ** Note: $finish    : A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/tb_model_seek.sv(296)
+#    Time: 55429404 ns  Iteration: 1  Instance: /tb_model_seek
+couldn't open "A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/nominal/qualification.done": no such file or directory
+# Break at A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/tb_model_seek.sv line 296
+# 1
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# End time: 04:51:56 on Oct 30,2026, Elapsed time: 0:02:32
+# Errors: 1, Warnings: 68

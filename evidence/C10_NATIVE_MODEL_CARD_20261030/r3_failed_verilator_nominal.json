@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "exit_code": 6,
+  "seconds": 126.0,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r3/verilator_nominal",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "240s",
+    "/tmp/c10-native-full-card-20261030-r3-observer-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r3",
+  "log_sha256": "3e607b7ca5fb484535c9dd44f259a14006c1148d13bb81612efc7a72b52ad491",
+  "markers": [
+    "CPU_FULL_MODEL_CARD_SEEK_PASS"
+  ]
+}

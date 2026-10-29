@@ -1,0 +1,196 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+ .data          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+ .bss           0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+ .text          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .data          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .bss           0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_cpu_alias
+                0x00000000       0x80 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_dma_commands
+                0x00000000       0x2c /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_load_sd
+                0x00000000      0x18c /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_load_segments
+                0x00000000      0x304 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_load_file
+                0x00000000       0x2c /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.c10_payload_self_check
+                0x00000000        0x8 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text          0x00000000        0x0 /tmp/ccyO7u3i.o
+ .data          0x00000000        0x0 /tmp/ccyO7u3i.o
+ .bss           0x00000000        0x0 /tmp/ccyO7u3i.o
+ .text.sdio_card_status
+                0x00000000        0xc /tmp/ccyO7u3i.o
+ .text.sdio_data_status
+                0x00000000        0xc /tmp/ccyO7u3i.o
+ .text.sdio_card_type
+                0x00000000        0xc /tmp/ccyO7u3i.o
+ .text.sdio_status
+                0x00000000        0xc /tmp/ccyO7u3i.o
+ .text.sdio_wait_ready
+                0x00000000       0x48 /tmp/ccyO7u3i.o
+ .text          0x00000000        0x0 /tmp/ccCP7FTx.o
+ .data          0x00000000        0x0 /tmp/ccCP7FTx.o
+ .bss           0x00000000        0x0 /tmp/ccCP7FTx.o
+ .text.get_fileinfo.part.0.constprop.0.isra.0
+                0x00000000       0xd4 /tmp/ccCP7FTx.o
+ .text.f_opendir
+                0x00000000      0x110 /tmp/ccCP7FTx.o
+ .text.f_closedir
+                0x00000000       0x74 /tmp/ccCP7FTx.o
+ .text.f_readdir
+                0x00000000      0x190 /tmp/ccCP7FTx.o
+ .text.f_stat   0x00000000       0x94 /tmp/ccCP7FTx.o
+ .text.f_gets   0x00000000       0xb8 /tmp/ccCP7FTx.o
+ .text          0x00000000        0x0 /tmp/ccrigr5z.o
+ .data          0x00000000        0x0 /tmp/ccrigr5z.o
+ .bss           0x00000000        0x0 /tmp/ccrigr5z.o
+ .text.disk_write
+                0x00000000       0x10 /tmp/ccrigr5z.o
+ .text.disk_ioctl
+                0x00000000       0x74 /tmp/ccrigr5z.o
+ .text          0x00000000        0x0 /tmp/cc5yBblC.o
+ .data          0x00000000        0x0 /tmp/cc5yBblC.o
+ .bss           0x00000000        0x0 /tmp/cc5yBblC.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+LOAD /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+LOAD /tmp/ccyO7u3i.o
+LOAD /tmp/ccCP7FTx.o
+LOAD /tmp/ccrigr5z.o
+LOAD /tmp/cc5yBblC.o
+LOAD /usr/lib/gcc/riscv64-unknown-elf/13.2.0/rv32im/ilp32/libgcc.a
+                0x00002000                        . = 0x2000
+
+.text           0x00002000     0x2204
+ *(.text.start)
+ .text.start    0x00002000       0x64 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+                0x00002000                _start
+ *(.text*)
+ .text.c10_crc32_update.constprop.0
+                0x00002064       0xe0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .text.startup.main
+                0x00002144      0x2d4 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+                0x00002144                main
+ .text.sdio_init
+                0x00002418       0x38 /tmp/ccyO7u3i.o
+                0x00002418                sdio_init
+ .text.sdio_read
+                0x00002450      0x1d0 /tmp/ccyO7u3i.o
+                0x00002450                sdio_read
+ .text.sdio_read_to_ddr
+                0x00002620      0x174 /tmp/ccyO7u3i.o
+                0x00002620                sdio_read_to_ddr
+ .text.get_ldnumber
+                0x00002794       0x60 /tmp/ccCP7FTx.o
+ .text.validate
+                0x000027f4       0x80 /tmp/ccCP7FTx.o
+ .text.check_fs
+                0x00002874      0x21c /tmp/ccCP7FTx.o
+ .text.mount_volume.isra.0
+                0x00002a90      0x41c /tmp/ccCP7FTx.o
+ .text.get_fat.isra.0
+                0x00002eac      0x23c /tmp/ccCP7FTx.o
+ .text.dir_sdi.constprop.0
+                0x000030e8      0x120 /tmp/ccCP7FTx.o
+ .text.dir_next.constprop.0
+                0x00003208      0x150 /tmp/ccCP7FTx.o
+ .text.follow_path
+                0x00003358      0x3cc /tmp/ccCP7FTx.o
+ .text.f_mount  0x00003724       0xb0 /tmp/ccCP7FTx.o
+                0x00003724                f_mount
+ .text.f_open   0x000037d4      0x14c /tmp/ccCP7FTx.o
+                0x000037d4                f_open
+ .text.f_read   0x00003920      0x284 /tmp/ccCP7FTx.o
+                0x00003920                f_read
+ .text.f_close  0x00003ba4       0x74 /tmp/ccCP7FTx.o
+                0x00003ba4                f_close
+ .text.f_lseek  0x00003c18      0x408 /tmp/ccCP7FTx.o
+                0x00003c18                f_lseek
+ .text.disk_initialize
+                0x00004020       0x3c /tmp/ccrigr5z.o
+                0x00004020                disk_initialize
+ .text.disk_status
+                0x0000405c       0x18 /tmp/ccrigr5z.o
+                0x0000405c                disk_status
+ .text.disk_read
+                0x00004074       0xe4 /tmp/ccrigr5z.o
+                0x00004074                disk_read
+ .text.memset   0x00004158       0x20 /tmp/cc5yBblC.o
+                0x00004158                memset
+ .text.memcpy   0x00004178       0x24 /tmp/cc5yBblC.o
+                0x00004178                memcpy
+ .text.memcmp   0x0000419c       0x3c /tmp/cc5yBblC.o
+                0x0000419c                memcmp
+ .text.strchr   0x000041d8       0x2c /tmp/cc5yBblC.o
+                0x000041d8                strchr
+
+.rodata         0x00004204      0x448
+ *(.rodata*)
+ .rodata.main.str1.4
+                0x00004204       0x33 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+                                 0x15 (size before relaxing)
+ *fill*         0x00004237        0x1 
+ .rodata.c10_crc32_table
+                0x00004238      0x400 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .rodata.check_fs.str1.4
+                0x00004638        0x9 /tmp/ccCP7FTx.o
+ .rodata.follow_path.str1.4
+                0x00004638        0xf /tmp/ccCP7FTx.o
+ .rodata.CSWTCH.4
+                0x00004638       0x14 /tmp/ccrigr5z.o
+
+.rela.dyn       0x0000464c        0x0
+ .rela.text.start
+                0x0000464c        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+
+.data           0x0000464c        0x1
+ *(.data*)
+ .data.g_disk_status
+                0x0000464c        0x1 /tmp/ccrigr5z.o
+                0x00004650                        . = ALIGN (0x4)
+                0x00004650                        __bss_start = .
+
+.bss            0x00004650        0x8
+ *(.bss*)
+ .bss.Fsid      0x00004650        0x2 /tmp/ccCP7FTx.o
+ *fill*         0x00004652        0x2 
+ .bss.FatFs     0x00004654        0x4 /tmp/ccCP7FTx.o
+ *(COMMON)
+                0x00004658                        . = ALIGN (0x4)
+                0x00004658                        __bss_end = .
+                0x00000001                        ASSERT ((. < 0xd000), FatFs test image overlaps stack reserve)
+OUTPUT(/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/firmware.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x37
+ .riscv.attributes
+                0x00000000       0x35 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/start.o
+ .riscv.attributes
+                0x00000035       0x33 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+ .riscv.attributes
+                0x00000068       0x33 /tmp/ccyO7u3i.o
+ .riscv.attributes
+                0x0000009b       0x33 /tmp/ccCP7FTx.o
+ .riscv.attributes
+                0x000000ce       0x33 /tmp/ccrigr5z.o
+ .riscv.attributes
+                0x00000101       0x33 /tmp/cc5yBblC.o
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r5/main.o
+                                 0x23 (size before relaxing)
+ .comment       0x00000022       0x23 /tmp/ccyO7u3i.o
+ .comment       0x00000022       0x23 /tmp/ccCP7FTx.o
+ .comment       0x00000022       0x23 /tmp/ccrigr5z.o
+ .comment       0x00000022       0x23 /tmp/cc5yBblC.o
