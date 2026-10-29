@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-29：串行 retirement 唯一Place完成，物理REJECT
+## 2026-10-29：真实SD权重op0与两项故障注入完整PASS
+
+- 正常SD权重→CPU uncached CRC→C10实际op0 Golden 394.406秒PASS；新增BRESP 399.032秒、DDR数据破坏399.688秒均被真实CPU拒绝且NPU启动0。三项同一固件/可执行文件、原始SD引脚/共享DMA/DDR模型，日志与SHA见`evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json`。资格是512B裸机权重片段、其他资产SIM_ONLY，不是完整FatFs/FreeRTOS模型装载或BOARD。
+- 当前唯一重任务为双实际输入INFERENCE_RUN模拟器编译；之后复用同一可执行文件运行原图/零图。原图保留完整数值Golden，零图仅输入响应与协议资格；未经最终完成标记和真实结果差异比对不记PASS。
+- 串行retirement物理REJECT已本地提交`1bb2613`，不重Place、不Route、不追加第二个RTL候选。当前较优完整物理参照仍为fanout128，CPU125/NPU50/DRM392.5；Route/STA/bitstream/BOARD未通过。
+
+## 2026-10-29：串行 retirement 唯一Place完成，物理REJECT（历史执行点）
 
 - 同Seed5/decon1 Place 553.250秒PASS，正确Boot INIT及原CPU125/NPU50/Cache/外设不变。综合LUT102385/FF73140/DRM392.5/LUTRAM9521/APM569；Full74完整数值Golden通过，周期+5.7934%，DDR事务不变。
 - 线长2499214→2193534（-12.231%），但最坏拥塞297.40→316.14%、超100/200窗口82/21→93/27；实际DRM/APM占位396/290未减。CPU/NPU同域粗Setup略好，跨域及CPU→DDR Hold未通过。**REJECT，不Route、不重Place；正式RTL未替换。** 同坐标宏/FF及几何证据见`evidence/C10_SERIAL_RETIRE_20261029/SUMMARY_CN.md`。现有较优物理参照仍为fanout128，不能称为可布通候选。

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "case": "corrupt",
+  "seconds": 399.688,
+  "exit_code": 0,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_weight_operator",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "900s",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "./obj/sim",
+    "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/full74/boot.memh",
+    "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_weight_operator/app.memh",
+    "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+    "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+    "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+    "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+    "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+    "+corrupt_readback"
+  ],
+  "prepared_sha256": "b3fab87186cb2087a967eccf0d16cb19e75208709cd198477b6e7b40a424e7a2",
+  "executable_sha256": "89fe133db6a27d005777292c4acb3e8cdf6f949450f5e2689d1aae8b8faf7857",
+  "log_sha256": "8afbb839d179b08410983222f9c035481aefe2f843fc0f9d57382eea5ffdfdea",
+  "markers": [
+    "CPU_SD_WEIGHT_EXPECTED_CRC_PASS commands=13 sectors=1 SD_starts=1 SD_done=1 CPU_reads=512 NPU_starts=0 DDR_aw=1 DDR_b=1 raw0=0"
+  ],
+  "scope": "CPU_NATIVE_SD_512B_OP0_WEIGHTS_DDR_MODEL_ACTUAL_NPU; other model/camera/Bias SIM_ONLY; baremetal not FatFs/FreeRTOS fullpayload or BOARD"
+}

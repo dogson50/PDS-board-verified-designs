@@ -243,7 +243,10 @@ def archive():
     for name in ['nominal','nominal_r2','bresp_r2','corrupt_r2','compile_failure_r1','byte_read_failure_r1']:
         folder=ROOT/name
         if folder.exists():files.extend(p for p in folder.iterdir() if p.is_file())
-    result={'status':'PASS_CPU_SD_WEIGHT_OP0_WITH_TWO_NEGATIVES' if all(v['status']=='PASS' for v in cases.values())
+    all_pass=all(v['status']=='PASS' for v in cases.values())
+    failed=any(v['status'].startswith('FAIL') for v in cases.values())
+    result={'status':'PASS_CPU_SD_WEIGHT_OP0_WITH_TWO_NEGATIVES' if all_pass
+            else 'FAIL_RECORDED_CASE' if failed
             else 'NOMINAL_PASS_NEGATIVES_PENDING' if cases['nominal']['status']=='PASS' else 'INCOMPLETE',
         'scope':prepared['scope'],'cases':cases,'prepared_sha256':sha(ROOT/'PREPARED.json'),
         'payload_sha256':prepared['payload_sha256'],'payload_crc32':prepared['payload_crc32'],
@@ -253,7 +256,7 @@ def archive():
         'first_failure':prepared.get('first_execution_failure'),'formal_bindings':prepared.get('formal_byte_read_bindings'),
         'verilator_version':read(BASE/'RESULT.json')['verilator_version'],
         'artifacts':[{'path':str(p),'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(set(files))],
-        'reproduce':'py tools/run_c10_sd_weight_operator.py prepare; compile; bind_init_parameter after the retained tool limitation; compile; nominal; bind_formal_byte_read after retained stale-fixture trap; compile; nominal/bresp/corrupt. Existing experiment is immutable; stage scripts refuse repeats.'}
+        'reproduce':'Exact command arrays are recorded in COMPILE.json and nominal_r2/bresp_r2/corrupt_r2 RESULT.json. PREPARED.json binds the final formal byte-read sources and simulation-only initialization override. Earlier failed bindings remain separate; do not replay known failures. Existing experiment is immutable; stage scripts refuse repeats.'}
     write(EVIDENCE/'SD_WEIGHT_SUITE.json',result)
     for name in ['PREPARED.json','COMPILE.json']:
         shutil.copy2(ROOT/name,EVIDENCE/('SD_WEIGHT_'+name))
