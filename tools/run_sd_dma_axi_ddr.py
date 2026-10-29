@@ -27,6 +27,11 @@ def main():
     sources += [project / "snapshot/source/soc/sd_dma_axis_writer.v",
                 project / "snapshot/npu/tests/shared_dma_fixture.sv",
                 repo / "tests/tb_sd_dma_axi_ddr.sv"]
+    # Verilator 5.020 resolves hierarchical references before pruning the
+    # inactive controller generate branch. Include its real definitions too.
+    sources += [project / ("snapshot/source/sd/" + n) for n in
+                ("AXI2SD.v", "sd_sectors_high.v", "sdcmd_ctrl.v")]
+    sources.append(repo / "designs/v0.5.0-cpu-ethernet-hdmi-integrated/project/tests/sd_card_read_model.sv")
     data = args.payload.read_bytes()[:2048]
     payload_sha = hashlib.sha256(data).hexdigest()
     if len(data) != 2048 or payload_sha != "a7a0ff89196d7788ceb4f204840358c36c56b3131fb0cbadcdd146feeaa015da":

@@ -46,6 +46,12 @@ int c10_payload_cpu_alias(uint32_t offset, uint32_t bytes,
     if (cpu_end > (uint64_t)SOC_CPU_SHARED_LIMIT_ADDR + 1u) {
         return C10_PAYLOAD_BAD_RANGE;
     }
+    /* This loader has no cache maintenance API. A fence orders MMIO but
+       cannot make a DMA write coherent with the explicit cached window. */
+    if ((uint64_t)SOC_C10_CPU_ALIAS_BASE + offset <= SOC_DMA_CACHED_LIMIT_ADDR &&
+        cpu_end > SOC_DMA_CACHED_BASE_ADDR) {
+        return C10_PAYLOAD_BAD_RANGE;
+    }
     if (cpu_addr_out != (uint32_t *)0) {
         *cpu_addr_out = SOC_C10_CPU_ALIAS_BASE + offset;
     }

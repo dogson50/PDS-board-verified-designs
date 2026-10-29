@@ -1,0 +1,145 @@
+{
+  "scope": "RTL_SD_CONTROLLER_CARD_MODEL_AXI_DDR_MODEL_NOT_PHY_OR_BOARD",
+  "soc_clock_hz": 125000000,
+  "sd_data_clock_hz": 6250000,
+  "status": "PASS_RTL_SD_CONTROLLER_DDR_MODEL",
+  "payload_source": "A:\\PDS-D750-c10-payload-staging-20261029\\C10_GRAPH74_FEATURE.BIN",
+  "payload_sha256": "dc15994394374ed3e90d250afd6cc3d8f228c5ed9a7d03e94f28bc197e85c1fc",
+  "payload_bytes": 512,
+  "crc32": "4811590c",
+  "sources": {
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\soc\\sd_dma_axis_writer.v": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\AXI2SD.v": "f7a2a8dc47e00beed8069323f074aaee82eac6b4ca376617214961591745619d",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\sd_sectors_high.v": "45d57b6879319140749bd4c790694ae83bbb23d7a14fcf375c58f5c8a3e9fec2",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\sdcmd_ctrl.v": "90788b8b00a9bd8362f097aebffd2d0f415e9275f489cabe388cb2de5ace80b1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\sd_payload_card_model.sv": "5847cba6127a98dbf08da5b93458acdcf18b8cfef4dd072a3342cc13b12defe7",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_sd_dma_axi_ddr.sv": "d280204c0bb078327c20a2e834d6e5e8073daaba1c7fe9e7dc4d8b3c8debd2de"
+  },
+  "card_base_sha256": "79b41a1a9aef6d273ecbc0c316f6b1c47327c48093d930d70458d5038406ee69",
+  "steps": [
+    {
+      "name": "vlib",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "exit_code": 0,
+      "seconds": 0.063,
+      "passed": true
+    },
+    {
+      "name": "compile",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\modelsim.ini",
+        "-work",
+        "work",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\DMA4DDR_ctrl_v1.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\uiFDMA.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\WFIFOdma_v1.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\RFIFOdma_v1.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\sfifo.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\dma_stream_packer.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\uisetvbuf.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\WFIFO_VIDEO.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\imports\\b044\\ddr\\RFIFO_VIDEO.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\soc\\sd_dma_axis_writer.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\AXI2SD.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\sd_sectors_high.v",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\sd\\sdcmd_ctrl.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\sd_payload_card_model.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_sd_dma_axi_ddr.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 0.109,
+      "passed": true
+    },
+    {
+      "name": "nominal",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_dma_axi_ddr",
+        "-gWITH_SD=1",
+        "-gSD_EXPECTED_CRC=1209096460",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 4.5,
+      "passed": true
+    },
+    {
+      "name": "bresp",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_dma_axi_ddr",
+        "-gWITH_SD=1",
+        "-gSD_EXPECTED_CRC=1209096460",
+        "+inject_bresp",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 4.0,
+      "passed": true
+    },
+    {
+      "name": "corrupt",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_sd_dma_axi_ddr",
+        "-gWITH_SD=1",
+        "-gSD_EXPECTED_CRC=1209096460",
+        "+corrupt_readback",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 4.156,
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "bytes": 512,
+    "words": 128,
+    "crc32": "4811590c",
+    "cycles": 5272202,
+    "aw": 1,
+    "b": 1,
+    "ar": 1,
+    "w_beats": 16,
+    "r_beats": 16,
+    "source_stalls": 0,
+    "axi_w_stalls": 7,
+    "readback_stalls": 52,
+    "delayed_b_cycles": 37
+  }
+}

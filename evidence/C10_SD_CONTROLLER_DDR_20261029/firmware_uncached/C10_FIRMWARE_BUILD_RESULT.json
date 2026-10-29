@@ -1,0 +1,34 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "qualification": "RISC_V_FREERTOS_BUILD_ONLY; payload loader fix; no RTL or board claim",
+  "cpu_nominal_hz": 125000000,
+  "npu_nominal_hz": 50000000,
+  "graph74_descriptors": 74,
+  "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "c10_payload_source": "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+  "elf": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_controller_r5/firmware_uncached/freertos_demo.elf",
+    "bytes": 699796,
+    "sha256": "4f48d29c49ea54c3b2d9b9e6286f1792d363cdac5b5ceeaecf739e520ebbc7e4"
+  },
+  "app_bin": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_controller_r5/firmware_uncached/freertos_demo.app.bin",
+    "bytes": 133420,
+    "sha256": "346b1113ed1780329b611518fffef388f8103dc34ec5ae7918787f3496dbbf53"
+  },
+  "bundle": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/sd_controller_r5/firmware_uncached/freertos_demo.bin",
+    "bytes": 135028,
+    "sha256": "de626d08cf7dc27d692284115ec1edb4bc0df4146031706354072ed88ac8b689"
+  },
+  "payload_loader": "linked_with_target_fence_and_error_code_propagation",
+  "board_payload": "PENDING",
+  "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
+  "input_sha256": {
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c": "2747b236f7147f240e64aa5f7c5d38e654c6da358beaa1500b5030bebbd470f7",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/app/npu_service.c": "0aa30cccdac0dcbe55dc127ec728658552d7f18c5042b72cfc07c8d9172e7611",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/app/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6"
+  },
+  "reproduction": "C10_FIRMWARE_OUT=<new-directory> bash tests/c10_payload_host/build_firmware_wsl.sh"
+}

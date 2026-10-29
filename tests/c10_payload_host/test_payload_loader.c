@@ -161,6 +161,15 @@ int main(void)
                               512u, crc) == C10_PAYLOAD_BAD_RANGE &&
         dma_calls == 0u);
 
+    failures += expect("CACHED_DMA_REJECT",
+        c10_payload_load_sd(PAYLOAD_LBA, 0x08000000u, 512u, 1000u) == C10_PAYLOAD_BAD_RANGE &&
+        dma_calls == 0u);
+    failures += expect("CACHED_CROSSING_REJECT",
+        c10_payload_cpu_alias(0x07fffe00u, 1024u, NULL) == C10_PAYLOAD_BAD_RANGE);
+    failures += expect("UNCACHED_BOUNDARY_ACCEPT",
+        c10_payload_cpu_alias(0x07fffe00u, 512u, NULL) == C10_PAYLOAD_OK &&
+        c10_payload_cpu_alias(0x0c000000u, 512u, NULL) == C10_PAYLOAD_OK);
+
     printf("PAYLOAD_DMA_SUMMARY calls=%u sectors=%u first_lba=0x%08x last_dst=0x%08x\n",
            dma_calls, dma_sectors, dma_first_lba, dma_last_destination);
     printf("C10_PAYLOAD_HOST_RESULT=%s\n", failures == 0 ? "PASS" : "FAIL");

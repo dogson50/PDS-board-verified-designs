@@ -5,12 +5,16 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PACKAGE="${ROOT}/evidence/c10_firmware_build_20261029_r16/source"
 DEMO="${PACKAGE}/software/freertos_demo"
 FAT="${PACKAGE}/software/fatfs_cn"
-OUT="${ROOT}/evidence/c10_firmware_build_20261029_r17/source/software/freertos_demo/build"
+: "${C10_FIRMWARE_OUT:?Set C10_FIRMWARE_OUT to a new isolated output directory}"
+OUT="$(realpath -m -- "${C10_FIRMWARE_OUT}")"
 CC="${RISCV_CC:-riscv64-unknown-elf-gcc}"
 OBJCOPY="${RISCV_OBJCOPY:-riscv64-unknown-elf-objcopy}"
 
+if [[ -e "${OUT}" ]]; then
+  echo "Refusing to overwrite an existing firmware result: ${OUT}" >&2
+  exit 1
+fi
 mkdir -p "${OUT}"
-rm -f "${OUT}"/*.o "${OUT}"/*.elf "${OUT}"/*.bin "${OUT}"/*.map
 
 common=(
   -march=rv32im_zicsr -mabi=ilp32 -mno-relax -mno-save-restore
@@ -64,15 +68,17 @@ ln -sf "$(command -v "${OBJCOPY}")" "${OUT}/riscv-none-elf-objcopy.exe"
 python3 "${PACKAGE}/tools/package_firmware.py" "${OUT}" "${OUT}"
 
 sha256sum "${elf}" "${OUT}/freertos_demo.app.bin" "${OUT}/freertos_demo.bin" \
-  > "${ROOT}/evidence/c10_firmware_build_20261029_r17/SHA256SUMS"
-python3 - "${ROOT}" "${OUT}" <<'PY'
+  > "${OUT}/SHA256SUMS"
+python3 - "${ROOT}" "${OUT}" "${DEMO}" "${CC}" <<'PY'
 import hashlib
 import json
 import pathlib
 import sys
+import subprocess
 
 root = pathlib.Path(sys.argv[1])
 out = pathlib.Path(sys.argv[2])
+demo = pathlib.Path(sys.argv[3])
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -82,15 +88,19 @@ result = {
     "cpu_nominal_hz": 125000000,
     "npu_nominal_hz": 50000000,
     "graph74_descriptors": 74,
+    "toolchain": subprocess.check_output([sys.argv[4], "--version"], text=True).splitlines()[0],
     "c10_payload_source": str(root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c"),
     "elf": {"path": str(out / "freertos_demo.elf"), "bytes": (out / "freertos_demo.elf").stat().st_size, "sha256": sha(out / "freertos_demo.elf")},
     "app_bin": {"path": str(out / "freertos_demo.app.bin"), "bytes": (out / "freertos_demo.app.bin").stat().st_size, "sha256": sha(out / "freertos_demo.app.bin")},
     "bundle": {"path": str(out / "freertos_demo.bin"), "bytes": (out / "freertos_demo.bin").stat().st_size, "sha256": sha(out / "freertos_demo.bin")},
     "payload_loader": "linked_with_target_fence_and_error_code_propagation",
     "board_payload": "PENDING",
-    "sim_full74": "r13_SIM_ONLY_PRELOAD_remains_applicable_evidence",
-    "reproduction": "bash tests/c10_payload_host/build_firmware_wsl.sh"
+    "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
+    "input_sha256": {str(p): sha(p) for p in (
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+        demo / "app/npu_service.c", demo / "app/graph74.h", demo / "linker.ld")},
+    "reproduction": "C10_FIRMWARE_OUT=<new-directory> bash tests/c10_payload_host/build_firmware_wsl.sh"
 }
-(root / "evidence/c10_firmware_build_20261029_r17/C10_FIRMWARE_BUILD_RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
+(out / "C10_FIRMWARE_BUILD_RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result, indent=2))
 PY
