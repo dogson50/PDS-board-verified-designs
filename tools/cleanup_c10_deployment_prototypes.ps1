@@ -1,6 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74)
 $ErrorActionPreference='Stop'
-if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
+if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -32,6 +32,23 @@ if($FatFsActualOp0){
   if((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Archived evidence changed'}
  }
 }
+if($FoldedFull74){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FOLDED_FULL74.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_FOLDED_FULL74.json'
+ $whitelist=@('folded_mac_feedback_r1/full74_local_retirement_r5/obj')
+ $gate=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $root 'folded_mac_feedback_r1/FULL74_GATE.json') | ConvertFrom-Json
+ $resultPath=Join-Path $root 'folded_mac_feedback_r1/full74_local_retirement_r5/RESULT.json'
+ if($gate.status -ne 'PASS_NEW_FULL74_GOLDEN' -or
+    (Get-FileHash -LiteralPath $resultPath -Algorithm SHA256).Hash.ToLower() -ne $gate.result_sha256){throw 'Full74 gate identity'}
+ $result=Get-Content -Encoding UTF8 -Raw -LiteralPath $resultPath | ConvertFrom-Json
+ if($result.status -ne 'PASS_NEW_FULL74_GOLDEN'){throw 'Full74 not complete'}
+ foreach($pair in @(
+  @('evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/FULL74_RESULT.json',$gate.result_sha256),
+  @('evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/full74_run.log',$result.run.log_sha256),
+  @('evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/full74_PREPARED.json',$result.manifest_sha256))){
+  if((Get-FileHash -LiteralPath (Join-Path $repo $pair[0]) -Algorithm SHA256).Hash.ToLower() -ne $pair[1]){throw 'Full74 archive identity'}
+ }
+}
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
 $retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
@@ -58,7 +75,19 @@ if($FatFsActualOp0){
              'deployment_r1/fatfs_actual_op0_r2/boot.memh',
              'deployment_r1/fatfs_actual_op0_r2/app.memh')
 }
-if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0){
+if($FoldedFull74){
+ $retained=@('folded_mac_feedback_r1/FULL74_GATE.json',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/RESULT.json',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/PREPARED.json',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/run.json',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/compile.json',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/obj/sim',
+  'folded_mac_feedback_r1/full74_local_retirement_r5/boot.memh',
+  'folded_mac_feedback_r1/full74_local_consumer_r4/obj/Vtb_graph74__ALL.a',
+  'folded_mac_feedback_r1/full74_local_consumer_r4/obj/sim',
+  'folded_mac_feedback_r1/full74_local_consumer_r4/read_only_timeline/observe')
+}
+if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0 -or $FoldedFull74){
  if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
              'folded_mac_feedback_r1/retirement_protocol_r1/PREPARED.json',
@@ -81,7 +110,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
@@ -117,6 +146,7 @@ for($offset=0;$offset -lt $linux.Count;$offset+=64){
 }
 $bytes=[int64]0;foreach($row in $rows){$bytes+=$row.bytes}
 $snapshot=[ordered]@{status='AUDITED_NOT_DELETED';whitelist=$whitelist;source_commit=(git -C $repo rev-parse HEAD);
+ cleanup_script_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLower();
  planned_files=$rows.Count;planned_bytes=$bytes;files=$rows;retained=$protected;processes=$processes;wsl_fuser=$fuser;
  free_before=@(Get-Volume -DriveLetter A,C,D | Select-Object DriveLetter,SizeRemaining);
  reproduce='Exact selected experiment command arrays and source SHA remain in RESULT/PREPARED and compile.json. Generated C++, Makefiles, linked sim, inputs and all pass/fail logs remain. Failed models and read-only observer archives are excluded.';
