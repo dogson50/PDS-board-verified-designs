@@ -51,7 +51,10 @@ def byte_memh(binary: Path, output: Path, base: int) -> None:
 def patched_sources(run: Path, app_memh: Path, fetch_trace: bool = False,
                     timer_trace: bool = False, trap_trace: bool = False,
                     fast_timer: bool = False, task_trace: bool = False,
-                    c10_internal_diag: bool = False) -> Path:
+                    c10_internal_diag: bool = False,
+                    npu_job_source: Path | None = None,
+                    npu_fifo_source: Path | None = None,
+                    npu_upper_source: Path | None = None) -> Path:
     source_list = GOLDEN / "sim/work/c10_full74_20261028/sources.f"
     tb = GOLDEN / "sim/latest_c10/rtl_support/tb_graph74.sv"
     fixture = GOLDEN / "sim/latest_c10/rtl_support/shared_dma_fixture.sv"
@@ -476,6 +479,12 @@ def patched_sources(run: Path, app_memh: Path, fetch_trace: bool = False,
             lines.append(wsl_path(cpu_copy))
         elif line.endswith("/soc_peripheral_subsystem.v"):
             lines.append(wsl_path(peripherals_copy))
+        elif line.endswith("/p125_graph74_job.sv") and npu_job_source is not None:
+            lines.append(wsl_path(npu_job_source.resolve()))
+        elif line.endswith("/p125_stream_fifo.sv") and npu_fifo_source is not None:
+            lines.append(wsl_path(npu_fifo_source.resolve()))
+        elif line.endswith("/p125_upper_sppf_storage_pool.sv") and npu_upper_source is not None:
+            lines.append(wsl_path(npu_upper_source.resolve()))
         else:
             lines.append(line)
     # soc_machine_timer is a new production dependency and is intentionally
@@ -507,6 +516,12 @@ def main() -> int:
                         help="trace FreeRTOS tick/TCB globals in SIM_ONLY")
     parser.add_argument("--c10-internal-diag", action="store_true",
                         help="sample C10 start, engine and shared-DMA state in SIM_ONLY")
+    parser.add_argument("--npu-job-source", type=Path,
+                        help="isolated replacement for p125_graph74_job.sv; never changes formal source")
+    parser.add_argument("--npu-fifo-source", type=Path,
+                        help="isolated replacement for p125_stream_fifo.sv; never changes formal source")
+    parser.add_argument("--npu-upper-source", type=Path,
+                        help="isolated upper SPPF source; never changes formal source")
     args = parser.parse_args()
     app_bin = args.app_bin.resolve()
     run = args.run_dir.resolve()
@@ -520,7 +535,10 @@ def main() -> int:
     sources = patched_sources(run, app_memh, fetch_trace=args.fetch_trace,
                               timer_trace=args.timer_trace, trap_trace=args.trap_trace,
                               fast_timer=args.fast_timer, task_trace=args.task_trace,
-                              c10_internal_diag=args.c10_internal_diag)
+                              c10_internal_diag=args.c10_internal_diag,
+                              npu_job_source=args.npu_job_source,
+                              npu_fifo_source=args.npu_fifo_source,
+                              npu_upper_source=args.npu_upper_source)
     shutil.copy2(GOLDEN / "sim/work/c10_full74_20261028/firmware.memh", run / "boot.memh")
     shutil.copy2(GOLDEN / "bench/silu.mem", run / "silu.mem")
     (run / "rtl/post").mkdir(parents=True)
@@ -586,6 +604,18 @@ def main() -> int:
         "scope": "Fresh CPU instruction execution with new FreeRTOS ELF preloaded into shared AXI DDR model; formal UART loader bypassed only for SIM_ONLY.",
         "payload_manifest": "evidence/c10_ddr_payload_manifest_20261029/SIM_ONLY_PRELOAD_MANIFEST.json",
         "compile_log": "compile.log", "run_log": "run.log", "sources": "sources.f",
+        "rtl_overrides": {
+            "p125_graph74_job.sv": str(args.npu_job_source.resolve()) if args.npu_job_source else None,
+            "p125_stream_fifo.sv": str(args.npu_fifo_source.resolve()) if args.npu_fifo_source else None,
+            "p125_upper_sppf_storage_pool.sv": str(args.npu_upper_source.resolve()) if args.npu_upper_source else None,
+        },
+        "rtl_override_sha256": {
+            name: sha256(path.resolve()) for name, path in (
+                ("p125_graph74_job.sv", args.npu_job_source),
+                ("p125_stream_fifo.sv", args.npu_fifo_source),
+                ("p125_upper_sppf_storage_pool.sv", args.npu_upper_source),
+            ) if path is not None
+        },
         "pnr_sta": "PENDING", "bitstream": "NOT_STARTED", "board": "NOT_STARTED",
         "next_failure_hint": "Inspect firmware_marker and run.log; a timeout/failure does not qualify dynamic C10 Golden.",
     }

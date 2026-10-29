@@ -1,0 +1,42 @@
+{
+  "status": "PAUSED_NOT_QUALIFIED_FOR_FULL74_OR_SOC_SYNTHESIS",
+  "candidate": "A:/PDS-D750-p125-c10-uppersppf-lut16-20261029",
+  "baseline_sha256": "986256ba26f1bac00a8b5739e141a81673b3600d7c7d7213db8da0431c343472",
+  "candidate_sha256": "833d1e3f6d7ac08e0b91cbe82838824f53d5a5fcdb8a30e4607346bd92cea143",
+  "same_stimulus_tb_sha256": "6d1f3a16f6971d1c474542635918e13b8105c3c1030111d4031ca2a95f66c2b0",
+  "modelsim": {
+    "version": "2020.4",
+    "baseline": "PASS_DIRECTED_MODULE_ONLY",
+    "lut16": "PASS_DIRECTED_MODULE_ONLY",
+    "read_enable": "c00c0003",
+    "source_adapter": "Move the existing q declaration before its first reference in isolated simulation copies for BOTH sources; production RTL unchanged.",
+    "runner_metadata_correction": "Original baseline RUN_RESULT protocol_pass_marker=false checked stdout only. edge_trace.log contains the actual PASS; the original JSON is retained unchanged."
+  },
+  "verilator": {
+    "version": "5.020 Debian 5.020-1",
+    "baseline": "FAIL_DIRECTED_MIRROR_READ",
+    "lut16": "FAIL_DIRECTED_MIRROR_READ",
+    "no_dfg_baseline": "FAIL_SAME_ENABLE_SYMPTOM",
+    "minimal_generate_expression": "PASS",
+    "observed_enable": "c0000000 instead of c00c0003",
+    "localized_cause": "Generated read-enable predicates are assigned in __stl_sequent__TOP__0 (settle) and consumed in runtime combinational/clocked code. They do not update with the delayed TB mirror_re/history_re changes. ModelSim does update them. The reduced generate comparison alone passes.",
+    "remaining_uncertainty": "Exact full-module trigger for the Verilator scheduling discrepancy has not been isolated. DFG-only and bare-generate hypotheses are insufficient. No evidence justifies changing production RTL or declaring an RTL functional bug.",
+    "budget": "Stopped after one no-DFG comparison and one small generate reproducer; no further local debug loop."
+  },
+  "pds_module": {
+    "tool": "PDS 2025.2 ADS build 211867",
+    "device": "PG2L200H-6 FBB676",
+    "threads": 4,
+    "baseline": {"drm": 32, "lut_including_lutram": 3566, "lutram": 0, "ff": 213, "apm": 0, "seconds": 32.770},
+    "lut16": {"drm": 16, "lut_including_lutram": 15172, "lutram": 9216, "ff": 1365, "apm": 0, "seconds": 74.788},
+    "delta": {"drm": -16, "lut_including_lutram": 11606, "lutram": 9216, "ff": 1152},
+    "mapping": "bank0..15 distributed RAM; bank16..31 block RAM",
+    "timing": "UNQUALIFIED: standalone default 1 MHz request and unconstrained IO; synthesis Fmax is not SoC STA",
+    "soc_drm_saving": "UNMEASURED; module delta must not be added to SoC total"
+  },
+  "decision": "Do not run Full74, SoC synthesis or P&R for this candidate now. It preserves all 32 independent banks, adds substantial distributed RAM/routing, and has unresolved cross-tool qualification. Resume resource work with capacity/port/concurrency reduction rather than further RAM-type substitutions.",
+  "protected_rtl_changed": false,
+  "full74": "NOT_RUN_FOR_LUT16",
+  "soc_synthesis": "NOT_RUN_FOR_LUT16",
+  "pnr_sta_bitstream_board": "PENDING"
+}

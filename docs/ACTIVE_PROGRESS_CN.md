@@ -1,5 +1,17 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 11:32：SD AXI/DDR 闭环通过，暂停 Upper SPPF
+
+- CPU125/NPU50、正式 RTL/Cache/PLL/FDC 未改。r17 的 CPU/FreeRTOS SIM_ONLY Full74 继续作为冻结功能基准；本轮未重跑它，也未启动 P&R 或占板。
+- SD 新增真实链路：生产 `sd_dma_axis_writer` → `imports/b044/ddr` 的 W2/共享 DMA/AXI → 独立 DDR 行为模型 → R2 读回。实际 FEATURE payload 前 2048 字节（SHA256 `a7a0ff89196d7788ceb4f204840358c36c56b3131fb0cbadcdd146feeaa015da`），512 words、CRC32 `5a19e07e`、1524 周期、AW/B/AR 各4、W/R各64 beats 全部通过。另逐突发断言完整物理地址，防止稀疏 RAM 索引掩盖别名。证据：`evidence/C10_SD_AXI_DDR_20261029/RESULT.json`。
+- 覆盖 source stall 5、AXI W stall 137、读回 stall 206、延迟 B 148 周期。stream_done 在526周期、DMA done在787，只有后者对应全部B返回。BRESP注错被捕获；篡改DDR第17字节导致第4个word读回失败，负测试通过。r1/r2保留了测试平台错误脉冲采样及`$finish`分支继续执行的修复过程；未修改生产DMA。此结果仅为RTL/AXI/DDR模型PASS，真实SD控制器、SD卡、DDR PHY、实板均PENDING。
+- Upper SPPF：相同激励、相同SHA的testbench在ModelSim2020.4下baseline/lut16都PASS，边沿`s_re=c00c0003`、mirror数据正确。仅在两个隔离ModelSim副本前移已有q声明，正式RTL不动。Verilator5.020却输出`c0000000`；生成代码将动态读使能谓词放在settle函数中，关闭DFG仍异常，而无RAM/phase的最小generate表达式通过。已定位完整模块的工具调度差异，精确触发条件未定位，不能宣布RTL错误或跨工具等价。证据：`evidence/C10_UPPER_SPPF_SCREEN_20261029/DECISION.json`。
+- PDS同口径模块实测：baseline DRM32/LUT3566/LUTRAM0/FF213；lut16 DRM16/LUT15172/LUTRAM9216/FF1365；耗时32.770/74.788秒。LUT包含LUTRAM。模块释放16DRM，增加11606总LUT及1152FF，仍保留全部32逻辑Bank。独立综合默认1MHz/未约束IO，不具备整机时序资格。候选暂停，不做其Full74、整机综合或P&R；整机仍DRM410/415、LUT107620、LUTRAM13396、APM569，没有新的资源收敛结论。
+- join72正式淘汰：4.5DRM不变，LUT338→341；Full74到op22后240秒超时，仅记TIMEOUT，不是功能FAIL/PASS。源码、SHA和日志保留，不重跑。
+- 本轮17个已终结缓存目录在无活动构建、无链接的白名单检查后清理，生成C++/头文件/Makefile等先归档并逐项SHA核验；本地恢复ZIP共2444073字节。汇总脚本在删除后因PowerShell统计OrderedDictionary报错，目录/归档审计已恢复，但删除前逐文件字节清单未落盘。因此实际释放字节与文件总数明确未知，不沿用旧报告或推算精确值。已修正为删除前持久化清单。报告：`evidence/EXPERIMENT_CLEANUP_REPORT_20261029_STORAGE.json`。两个根目录临时PDS已SHA核验归档至join72的`archived-root-projects`。
+- 下一步主线转向减少真实容量/端口/并行资源，先证明mirror/retirement/runtime消费者同时存活和端口需求，扣除已有Phase共享，不继续RAM类型替换。SD下一门禁为真实控制器接入当前AXI/DDR测试。V1、CPU175（PID63304）、main、上游、r17与物理网表全部保留；禁止Push。
+- SD闭环及故障注入已形成本地提交`19716b7`，源码/测试/关键日志/实际2KiB输入和复现入口一并保留；没有Push。
+
 ## 2026-10-28：P125 C10 整合进行中
 
 - 用户已指定上游私有仓库 `dogson50/p125-npu-yolov8-d750`，固定正式main提交 `e0e73dcae506f75264b8a3015470fbe2234d2b66`；之前检查的公开NPU仓库不作为来源。
