@@ -16,6 +16,9 @@ enum c10_payload_result {
     C10_PAYLOAD_BAD_RANGE = -1,
     C10_PAYLOAD_BAD_ALIGNMENT = -2,
     C10_PAYLOAD_BAD_LBA = -3,
+    C10_PAYLOAD_FILE_ERROR = -4,
+    C10_PAYLOAD_SIZE_ERROR = -5,
+    C10_PAYLOAD_CRC_ERROR = -6,
 };
 
 /* Translate a C10 descriptor offset to the uncached CPU alias only after
@@ -31,6 +34,12 @@ uint32_t c10_payload_dma_commands(uint32_t bytes);
  * hash or a Golden result. */
 int c10_payload_load_sd(uint32_t lba, uint32_t offset, uint32_t bytes,
                         uint32_t timeout_polls);
+
+/* Load a dense, sector-aligned FAT file through the existing diskio/SD-DMA
+ * path. The caller must have mounted FatFs and provide the expected CRC32 of
+ * the file; no payload is accepted when size or CRC differs. */
+int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
+                          uint32_t expected_crc32);
 
 /* Validate the fixed feature/RGB/model address contract used by graph74. */
 int c10_payload_self_check(void);

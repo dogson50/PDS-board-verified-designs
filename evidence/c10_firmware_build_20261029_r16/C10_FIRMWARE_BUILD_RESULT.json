@@ -1,0 +1,40 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "cpu_nominal_hz": 125000000,
+  "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "app_address": "0x84300000",
+  "app_limit_bytes": 262144,
+  "app_bytes": 133420,
+  "app_sha256": "9a7da51ee3ff857a38e195926d308ff85041f382cb2b92764acea68be04c7b6c",
+  "loader_bytes": 1576,
+  "loader_sha256": "39bafeab7effbb61bdff877884b5facd805e438407bc2d0e1f0fe98c190a238a",
+  "bundle_bytes": 135028,
+  "bundle_sha256": "9c45d7c10d0f1c974ad9cc751159496a9d6d1c363a9ea0e0b2c72b3b5e687a36",
+  "bundle_format": "XSFWDDR1 staged UART loader + DDR application",
+  "load_address": "0x00002000",
+  "npu_enabled": true,
+  "graph74_descriptors": 74,
+  "dynamic_ddr_payload_loader": "API_LINKED_NOT_INVOKED",
+  "cache_maintenance_api": false,
+  "address_contract": {
+    "app_private_ddr": "0x84300000..0x8433ffff",
+    "task_private_ddr": "0x84200000..0x8420ffff",
+    "video_framebuffer": "0x80000000..0x83ffffff (existing V1 contract)",
+    "npu_graph_payload_offsets": "0x00400000..0x06d06800 (translated C10 payload windows)",
+    "npu_graph_payload_local": "0x10400000..0x16d06800",
+    "npu_graph_payload_cpu_uncached": "0x90400000..0x96d06800",
+    "overlap_domain": "translated physical DDR-local addresses",
+    "overlap": false,
+    "payload_map_self_check": "linked; runtime marker emitted by soc_npu_init",
+    "payload_api_symbol": "c10_payload_load_file at 0x843098dc (riscv64-unknown-elf-nm)",
+    "payload_api_entry_symbol": "soc_npu_payload_api_entry at 0x84320d88"
+  },
+  "files": {
+    "freertos_demo.elf": "190cccadafc11d4c1c2c6a43cd8553ff5327cfb4f74f982c1da72797eef33b16",
+    "freertos_demo.app.bin": "9a7da51ee3ff857a38e195926d308ff85041f382cb2b92764acea68be04c7b6c",
+    "ddr_loader.elf": "9de1426a405c0224a3c2491dbb7956fb0425b3ae8aae1cc27eda8f3c425c2063",
+    "ddr_loader.bin": "39bafeab7effbb61bdff877884b5facd805e438407bc2d0e1f0fe98c190a238a",
+    "freertos_demo.bin": "9c45d7c10d0f1c974ad9cc751159496a9d6d1c363a9ea0e0b2c72b3b5e687a36",
+    "freertos_demo.memh": "eef85bfa5adeb7ce8391adaa9525d11ab0933fad4bf00d23cb91eb675223ea48"
+  }
+}

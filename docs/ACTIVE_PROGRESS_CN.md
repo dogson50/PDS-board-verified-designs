@@ -144,3 +144,9 @@
 - 当前资源仍为 `DRM 410/415`、LUT `107620`、LUTRAM `13396`，没有合格的整机资源余量，因此没有启动 P&R。r13 的 420 个 Verilator obj 文件共 `227,447,460 B`，已结束且可重建，但本轮删除请求被系统安全策略拦截，缓存保留并列入待清理清单；r4f/r12e、Golden、V1、CPU175 和唯一 PDS 证据未动。
 - 下一步最高收益动作：把已编译的 SD payload API 接入明确的 FAT/LBA 文件装载流程，加入文件 SHA/CRC、成功/失败标记和 uncached fence，再做最小真实装载仿真；在板载 payload 通过前不生成 bitstream、不进入实板验收。
 
+## 2026-10-29 进展：FatFs payload 装载 API 已链接进固件
+
+- `c10_payload_load_file()` 已加入正式 C10 FreeRTOS 源码：通过 FatFs `f_open/f_read` 读取 sector-aligned dense 文件，目标固定为 CPU uncached shared alias；逐块执行 `fence iorw`，检查文件大小，计算 CRC32，读错、长度错或 CRC 错均返回失败。文件名、预期 CRC 和自动调用仍未配置，避免把缺少板载包误报为成功。
+- `soc_npu_init()` 保留该函数入口并输出 `SOC_C10_PAYLOAD_API_READY`，防止 `--gc-sections` 丢弃代码。r16 Ubuntu-A 构建 PASS，ELF `133,420 B`、app SHA256 `9a7da51ee3ff857a38e195926d308ff85041f382cb2b92764acea68be04c7b6c`、bundle SHA256 `9c45d7c10d0f1c974ad9cc751159496a9d6d1c363a9ea0e0b2c72b3b5e687a36`；`nm` 确认 `c10_payload_load_file` 符号位于 `0x843098dc`。证据：`evidence/c10_firmware_build_20261029_r16/C10_FIRMWARE_BUILD_RESULT.json`。
+- r16 仍是 `BUILD_PASS_NOT_BOARD_TESTED`；没有重复 r13 Full74，因为 r16 只增加未调用的装载代码和初始化标记，r13 的 Full74 证据不能升级为板载 payload PASS。下一步是生成真实 FAT 文件/LBA/CRC 清单并接入受控启动路径，再做最小装载联合仿真。
+

@@ -25,6 +25,7 @@
 volatile uint32_t soc_npu_irq_count;
 volatile uint32_t soc_npu_golden_count;
 volatile uint32_t soc_npu_fault;
+volatile uint32_t soc_npu_payload_api_entry;
 static volatile uint32_t last_status;
 
 static inline uint32_t npu_read(uint32_t offset)
@@ -93,6 +94,9 @@ void soc_npu_interrupt(void)
 
 void soc_npu_init(void)
 {
+    /* Keep the bounded FatFs loader reachable in the linked image while its
+     * file names and CRC manifest remain an explicit board configuration. */
+    soc_npu_payload_api_entry = (uint32_t)(uintptr_t)&c10_payload_load_file;
     /* This check proves only that the firmware's translated C10 payload
      * windows are internally consistent. It does not claim that SD files
      * have been loaded, nor that a board inference has run. */
@@ -103,6 +107,7 @@ void soc_npu_init(void)
         soc_npu_fault = 1u;
         console_puts("SOC_NPU_C10_ID_FAIL\r\n");
     } else {
+        console_puts("SOC_C10_PAYLOAD_API_READY\r\n");
         console_puts("SOC_C10_PAYLOAD_MAP_READY input=0x90400000 rgb=0x92400000 model=0x92800000\r\n");
         console_puts("SOC_NPU_C10_CONFIG_READY graph74=74\r\n");
     }

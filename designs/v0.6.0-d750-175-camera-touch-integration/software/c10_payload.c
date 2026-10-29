@@ -1,6 +1,21 @@
 #include "c10_payload.h"
 
+#include "ff.h"
 #include "sdio.h"
+
+static uint32_t c10_crc32_update(uint32_t crc, const uint8_t *data,
+                                 uint32_t bytes)
+{
+    uint32_t index;
+    for (index = 0u; index < bytes; ++index) {
+        uint32_t bit;
+        crc ^= data[index];
+        for (bit = 0u; bit < 8u; ++bit) {
+            crc = (crc >> 1) ^ ((0u - (crc & 1u)) & UINT32_C(0xedb88320));
+        }
+    }
+    return crc;
+}
 
 static int c10_payload_range_valid(uint32_t offset, uint32_t bytes)
 {
@@ -78,6 +93,55 @@ int c10_payload_load_sd(uint32_t lba, uint32_t offset, uint32_t bytes,
         sectors_left -= chunk;
     }
     return C10_PAYLOAD_OK;
+}
+
+int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
+                          uint32_t expected_crc32)
+{
+    FIL file;
+    uint32_t cpu_addr;
+    uint32_t remaining;
+    uint32_t crc = UINT32_C(0xffffffff);
+    FRESULT open_result;
+
+    if (path == (const char *)0 || bytes == 0u ||
+        c10_payload_cpu_alias(offset, bytes, &cpu_addr) != C10_PAYLOAD_OK) {
+        return C10_PAYLOAD_BAD_RANGE;
+    }
+    open_result = f_open(&file, path, FA_READ);
+    if (open_result != FR_OK) {
+        return C10_PAYLOAD_FILE_ERROR;
+    }
+    if ((uint64_t)f_size(&file) != (uint64_t)bytes) {
+        (void)f_close(&file);
+        return C10_PAYLOAD_SIZE_ERROR;
+    }
+
+    remaining = bytes;
+    while (remaining != 0u) {
+        UINT request = (UINT)(remaining > C10_PAYLOAD_CMD_BYTES ?
+                              C10_PAYLOAD_CMD_BYTES : remaining);
+        UINT received = 0u;
+        FRESULT read_result;
+
+        /* request is sector aligned and the destination is in the uncached
+         * shared window, so diskio can select the verified SD->DDR DMA path. */
+        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        read_result = f_read(&file, (void *)(uintptr_t)cpu_addr,
+                             request, &received);
+        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        if (read_result != FR_OK || received != request) {
+            (void)f_close(&file);
+            return C10_PAYLOAD_FILE_ERROR;
+        }
+        crc = c10_crc32_update(crc, (const uint8_t *)(uintptr_t)cpu_addr,
+                               (uint32_t)received);
+        cpu_addr += (uint32_t)received;
+        remaining -= (uint32_t)received;
+    }
+    (void)f_close(&file);
+    return (crc ^ UINT32_C(0xffffffff)) == expected_crc32 ?
+           C10_PAYLOAD_OK : C10_PAYLOAD_CRC_ERROR;
 }
 
 int c10_payload_self_check(void)

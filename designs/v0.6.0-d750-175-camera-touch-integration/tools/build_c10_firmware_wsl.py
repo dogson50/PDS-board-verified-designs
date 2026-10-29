@@ -155,7 +155,7 @@ def main() -> None:
         "bundle_format": "XSFWDDR1 staged UART loader + DDR application",
         "load_address": "0x00002000", "npu_enabled": True,
         "graph74_descriptors": 74,
-        "dynamic_ddr_payload_loader": "API_COMPILED_NOT_INVOKED",
+        "dynamic_ddr_payload_loader": "API_LINKED_NOT_INVOKED",
         "cache_maintenance_api": False,
         "address_contract": {
             "app_private_ddr": "0x84300000..0x8433ffff",
@@ -166,7 +166,7 @@ def main() -> None:
             "npu_graph_payload_cpu_uncached": "0x90400000..0x96d06800",
             "overlap_domain": "translated physical DDR-local addresses",
             "overlap": False,
-            "payload_map_self_check": "compiled; runtime marker emitted by soc_npu_init",
+            "payload_map_self_check": "linked; runtime marker emitted by soc_npu_init",
         },
         "files": {p.name: sha256(p) for p in (elf, app_bin, loader, loader_bin, bundle_path, memh)},
     }
