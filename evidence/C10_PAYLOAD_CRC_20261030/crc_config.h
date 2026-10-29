@@ -1,0 +1,1 @@
+#define CRC_EXPECTED UINT32_C(0x026d652f)

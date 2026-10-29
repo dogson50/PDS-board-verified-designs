@@ -1,0 +1,30 @@
+{
+  "status": "PASS_REAL_CPU_DDR_READBACK_NOT_SD",
+  "exit_code": 0,
+  "seconds": 13.953,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\modelsim.ini",
+    "-onfinish",
+    "stop",
+    "work.tb_crc_cpu",
+    "+expected_reads=4096",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/baseline/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_CRC32_READBACK_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1\\baseline",
+  "log_sha256": "3beedb14fef1ef30a3b3edf08c17829ce67022b92fae2189db5f07539ef3afe9",
+  "required_markers": [
+    "CPU_CRC32_READBACK_PASS"
+  ],
+  "metrics": {
+    "cycles": 340155,
+    "crc_cycles": 274426,
+    "reads": 4096,
+    "axi_ar": 4096,
+    "crc32": "026d652f",
+    "corrupt_rejected": 0
+  }
+}

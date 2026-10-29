@@ -1,0 +1,33 @@
+{
+  "status": "PASS_PROCESS_AND_MARKERS",
+  "exit_code": 0,
+  "seconds": 0.547,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-D_GNU_SOURCE",
+    "-DC10_PAYLOAD_HOST_TEST",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wl,--gc-sections",
+    "-I/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software",
+    "-I/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc",
+    "-I/mnt/a/PDS-D750-175-camera-touch/tests/c10_payload_host/include",
+    "-include",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/baseline.c",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/c10_payload_host/test_crc32_readback.c",
+    "-o",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/oracle_baseline"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\payload_crc_r1",
+  "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+  "required_markers": []
+}

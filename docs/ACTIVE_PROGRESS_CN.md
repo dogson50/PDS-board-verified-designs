@@ -1,5 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：装载CRC真实CPU加速通过
+
+- 生产c10_payload仅将CRC改为对齐32bit实际uncached读回及1KiB查表：同CPU125/DDR下4KiB真实权重274426→65705周期、AXI AR4096→1024；实际CPU数据破坏仍拒绝。24项loader、独立oracle/边界、完整72,378,368B真实FatFs宿主逐字节及两负向通过，新FreeRTOS ELF/bundle构建和链接余量通过。没有新增整模型CPU/SD或Full74/BOARD资格；详见`evidence/C10_PAYLOAD_CRC_20261030/SUMMARY_CN.md`。
+- 不追加已否证物理候选或EDA。下一项复用CPU/DDR编译库补文件后端完整SD卡容量，验证CPU通过真实SD引脚/FatFs读取完整MODEL.SEG的跨簇权重和尾部，不将小片段或宿主结果升级为全模型PASS。正式endpoint仍one-shot，完整两帧及Camera所有权PENDING。
+
 ## 2026-10-30：两行Folding唯一Place否证，停止物理投入
 
 - Seed5/decon1、相同约束，646.922秒Place PASS；最坏297.40→491.58%（恶化65.2925%）、超100/200窗口82/21→87/18、线长2499214→2771840（+10.9085%）。REJECT，不Route、不重Place；正式RTL未替换，fanout128仍为较优物理参照。完整功能/综合提交842ceb4、680de28及旧失败全部保留。

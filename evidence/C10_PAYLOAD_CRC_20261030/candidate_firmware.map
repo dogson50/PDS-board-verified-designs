@@ -1,0 +1,77 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccMLCnFn.o
+ .data          0x00000000        0x0 /tmp/ccMLCnFn.o
+ .bss           0x00000000        0x0 /tmp/ccMLCnFn.o
+ .text.c10_payload_cpu_alias
+                0x00000000       0x80 /tmp/ccMLCnFn.o
+ .text.c10_payload_dma_commands
+                0x00000000       0x2c /tmp/ccMLCnFn.o
+ .text.c10_payload_load_sd
+                0x00000000      0x18c /tmp/ccMLCnFn.o
+ .text.c10_payload_load_segments
+                0x00000000      0x30c /tmp/ccMLCnFn.o
+ .text.c10_payload_load_file
+                0x00000000       0x2c /tmp/ccMLCnFn.o
+ .text.c10_payload_self_check
+                0x00000000        0x8 /tmp/ccMLCnFn.o
+ .text          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
+ .data          0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
+ .bss           0x00000000        0x0 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccMLCnFn.o
+LOAD /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
+LOAD /usr/lib/gcc/riscv64-unknown-elf/13.2.0/rv32im/ilp32/libgcc.a
+                0x00002000                        . = 0x2000
+
+.text           0x00002000      0x1cc
+ *(.text.start)
+ .text.start    0x00002000       0x64 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
+                0x00002000                _start
+ *(.text*)
+ .text.c10_crc32_update.constprop.0
+                0x00002064       0xe0 /tmp/ccMLCnFn.o
+ .text.startup.main
+                0x00002144       0x88 /tmp/ccMLCnFn.o
+                0x00002144                main
+
+.rodata         0x000021cc      0x400
+ *(.rodata*)
+ .rodata.c10_crc32_table
+                0x000021cc      0x400 /tmp/ccMLCnFn.o
+
+.rela.dyn       0x000025cc        0x0
+ .rela.text.start
+                0x000025cc        0x0 /tmp/ccMLCnFn.o
+
+.data
+ *(.data*)
+                0x000025cc                        . = ALIGN (0x4)
+                0x000025cc                        __bss_start = .
+
+.bss
+ *(.bss*)
+ *(COMMON)
+                0x000025cc                        . = ALIGN (0x4)
+                0x000025cc                        __bss_end = .
+                0x00000001                        ASSERT ((. < 0xd000), FatFs test image overlaps stack reserve)
+OUTPUT(/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/candidate/firmware.elf elf32-littleriscv)
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 /tmp/ccMLCnFn.o
+                                 0x23 (size before relaxing)
+
+.riscv.attributes
+                0x00000000       0x37
+ .riscv.attributes
+                0x00000000       0x33 /tmp/ccMLCnFn.o
+ .riscv.attributes
+                0x00000033       0x35 /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/payload_crc_r1/start.o
