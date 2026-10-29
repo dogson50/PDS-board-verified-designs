@@ -22,7 +22,9 @@ def replace_once(path: Path, old: str, new: str) -> None:
     path.write_text(source.replace(old, new), encoding="utf-8")
 
 
-def prepare(output: Path, cpu_hz: int) -> None:
+def prepare(output: Path, cpu_hz: int, npu_start_delay_ms: int = 1000) -> None:
+    if npu_start_delay_ms < 0 or npu_start_delay_ms > 60000:
+        raise ValueError("NPU start delay must be between 0 and 60000 ms")
     historical = Path(__file__).resolve().parents[2] / "v0.5.0-d750-lcd-touch-freertos-o3"
     output.mkdir(parents=True, exist_ok=False)
     source = output / "source"
@@ -74,8 +76,14 @@ def prepare(output: Path, cpu_hz: int) -> None:
         ("当前显示版本NPU关闭", "NPU硬件另行实测"),
     ):
         replace_once(ui, old, new)
-    for name in ("npu_service.c", "npu_service.h", "graph74.h"):
+    for name in ("npu_service.c", "npu_service.h", "graph74.h", "c10_payload.c", "c10_payload.h"):
         shutil.copy2(Path(__file__).resolve().parents[1] / "software" / name, demo / "app" / name)
+    shutil.copy2(Path(__file__).resolve().parents[1] /
+                 "project/snapshot/source/soc/soc_address_map.h",
+                 demo / "app/soc_address_map.h")
+    replace_once(demo / "app/npu_service.c",
+                 "    vTaskDelay(pdMS_TO_TICKS(1000u));",
+                 f"    vTaskDelay(pdMS_TO_TICKS({npu_start_delay_ms}u));")
     for path in (demo / "app/main.c", demo / "app/gt911.c"):
         replace_once(path, '#include "benchmark_service.h"',
                      '#include "benchmark_service.h"\n#include "npu_service.h"')
@@ -85,7 +93,11 @@ def prepare(output: Path, cpu_hz: int) -> None:
                  "static StackType_t npu_stack[384] __attribute__((section(\".ddr_bss\"),aligned(16)));" )
     replace_once(main, "    set_trap_vector();", "    set_trap_vector();\n    soc_npu_init();")
     replace_once(main, '    console_puts("FREERTOS_SCHEDULER_START\\r\\n");',
-                 '    configASSERT(xTaskCreateStatic(soc_npu_task, "npu", 384u, NULL, 1u, npu_stack, &npu_tcb) != NULL);\n'
+                 '    /* C10 bring-up must not wait behind the SD/FatFs loader,\n'
+                 '     * which can legally poll a missing card for its bounded\n'
+                 '     * timeout. The NPU task still blocks for its startup delay\n'
+                 '     * and keeps all MMIO/DDR semantics unchanged. */\n'
+                 '    configASSERT(xTaskCreateStatic(soc_npu_task, "npu", 384u, NULL, 3u, npu_stack, &npu_tcb) != NULL);\n'
                  '    console_puts("FREERTOS_SCHEDULER_START\\r\\n");')
     replace_once(demo / "app/gt911.c",
                  "        if ((pending & ~(SOC_IRQ_TOUCH | SOC_IRQ_UART_RX)) != 0u) {",
@@ -94,6 +106,8 @@ def prepare(output: Path, cpu_hz: int) -> None:
     build = source / "tasks/build_freertos_demo.ps1"
     replace_once(build, '    (Join-Path $DemoRoot "app\\main.c"),',
                  '    (Join-Path $DemoRoot "app\\main.c"),\n    (Join-Path $DemoRoot "app\\npu_service.c"),')
+    replace_once(build, '    (Join-Path $DemoRoot "app\\npu_service.c"),',
+                 '    (Join-Path $DemoRoot "app\\npu_service.c"),\n    (Join-Path $DemoRoot "app\\c10_payload.c"),')
     replace_once(build, "cpu_config_hz = 170000000", f"cpu_config_hz = {cpu_hz}")
     replace_once(build, "npu_enabled = $false", "npu_enabled = $true")
     replace_once(build, 'intended_bitstream = "D750_LCD_TOUCH.sbit"',
@@ -101,6 +115,7 @@ def prepare(output: Path, cpu_hz: int) -> None:
     report = {
         "created_at": datetime.now().astimezone().isoformat(),
         "status": "PREPARED_NOT_BUILT", "cpu_nominal_hz": cpu_hz, "enable_npu": True,
+        "npu_start_delay_ms": npu_start_delay_ms,
         "scope": "Clock-matched LCD/GT911/FreeRTOS/CoreMark GUI; NPU arithmetic tested separately",
         "historical_source": str(historical), "historical_tree_modified": False,
         "hardware_verified": False, "github_push_allowed": False,
@@ -115,6 +130,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cpu-hz", type=int, default=150000000)
+    parser.add_argument("--npu-start-delay-ms", type=int, default=1000,
+                        help="startup delay for the NPU task; use a short value only for SIM_ONLY diagnostics")
     parser.add_argument("--prepared", action="store_true", help="build an existing frozen source package")
     parser.add_argument("--toolchain", type=Path)
     args = parser.parse_args()
@@ -122,10 +139,12 @@ def main() -> None:
         parser.error("GUI clock must be a positive whole MHz")
     output = args.output.resolve()
     if not args.prepared:
-        prepare(output, args.cpu_hz)
+        prepare(output, args.cpu_hz, args.npu_start_delay_ms)
     manifest = json.loads((output / "GUI_SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
     if manifest["cpu_nominal_hz"] != args.cpu_hz:
         raise ValueError("prepared GUI clock mismatch")
+    if manifest.get("npu_start_delay_ms", 1000) != args.npu_start_delay_ms:
+        raise ValueError("prepared NPU startup delay mismatch")
     for relative, record in manifest["files"].items():
         if digest(output / "source" / relative) != record["build_sha256"]:
             raise ValueError(f"frozen GUI input changed: {relative}")

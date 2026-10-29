@@ -46,6 +46,18 @@
 `define SOC_DMA_CACHED_BASE_ADDR  32'h98000000
 `define SOC_DMA_CACHED_LIMIT_ADDR 32'h9bffffff
 
+// C10 graph payload transport windows. Descriptors carry offsets; the
+// shared DMA translates them once to local DDR and the CPU uses the uncached
+// alias. These are address-contract constants, not a board-load claim.
+`define SOC_C10_FEATURE_OFFSET   32'h00400000
+`define SOC_C10_FEATURE_BYTES    32'h00640000
+`define SOC_C10_RGB_OFFSET       32'h02400000
+`define SOC_C10_RGB_BYTES        32'h0012c000
+`define SOC_C10_MODEL_OFFSET     32'h02800000
+`define SOC_C10_MODEL_END_OFFSET 32'h06d06800
+`define SOC_C10_LOCAL_BASE_ADDR  32'h10000000
+`define SOC_C10_CPU_ALIAS_BASE   32'h90000000
+
 // The CPU private cacheable window is deliberately separate from the shared
 // DMA/NPU window.  It can be changed by the cpu_subsystem parameters, but the
 // software-visible map remains one-to-one with physical DDR.

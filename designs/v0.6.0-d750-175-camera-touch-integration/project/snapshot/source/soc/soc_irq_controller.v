@@ -10,6 +10,10 @@
 // A clear of a pending bit also claims that source and pushes its priority on
 // the active-service stack. irq_eoi_i pops one stack level. While a source is
 // active, only a strictly higher-priority pending source can assert irq_o.
+// External inputs are level sources. Once software claims a still-high source,
+// suppress it until the input returns low; otherwise a correctly acknowledged
+// NPU ready indication would immediately re-pend on the next clock and starve
+// the RTOS task that is responsible for consuming that indication.
 // This permits software to re-enable MIE for nested interrupts without
 // repeatedly re-entering the same or a lower-priority source.
 `timescale 1ns/1ps
@@ -43,6 +47,7 @@ module soc_irq_controller #(
     localparam integer DEPTH_WIDTH = (NESTING_DEPTH < 2) ? 1 : $clog2(NESTING_DEPTH + 1);
 
     reg [IRQ_COUNT-1:0] pending_q;
+    reg [IRQ_COUNT-1:0] level_hold_q;
     reg [DEPTH_WIDTH-1:0] active_depth_q;
     reg [IRQ_ID_WIDTH-1:0] active_id_stack [0:NESTING_DEPTH-1];
     reg [PRIORITY_WIDTH-1:0] active_prio_stack [0:NESTING_DEPTH-1];
@@ -139,15 +144,20 @@ module soc_irq_controller #(
     always @(posedge clk_i or posedge rst_i) begin
         if (rst_i) begin
             pending_q      <= {IRQ_COUNT{1'b0}};
+            level_hold_q   <= {IRQ_COUNT{1'b0}};
             active_depth_q <= {DEPTH_WIDTH{1'b0}};
             for (k = 0; k < NESTING_DEPTH; k = k + 1) begin
                 active_id_stack[k]   <= {IRQ_ID_WIDTH{1'b0}};
                 active_prio_stack[k] <= {PRIORITY_WIDTH{1'b0}};
             end
         end else begin
-            // Set wins over clear, preserving a new event arriving while the
-            // CPU acknowledges an older instance of the same source.
-            pending_q <= (pending_q & ~irq_clear_i) | irq_i;
+            // A claimed level source is held off while it remains asserted.
+            // It is re-armed only after the source has gone low. This keeps
+            // a level IRQ from becoming an interrupt storm while preserving
+            // new events after the source is deasserted and asserted again.
+            level_hold_q <= (level_hold_q & irq_i) | (pending_q & irq_clear_i & irq_i);
+            pending_q <= (pending_q & ~irq_clear_i) |
+                         (irq_i & ~level_hold_q & ~irq_clear_i);
 
             if (eoi_active_r && claim_accept_w) begin
                 // Return from the current handler and enter a nested handler

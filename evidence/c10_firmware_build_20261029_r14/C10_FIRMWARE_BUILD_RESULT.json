@@ -1,0 +1,38 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "cpu_nominal_hz": 125000000,
+  "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "app_address": "0x84300000",
+  "app_limit_bytes": 262144,
+  "app_bytes": 132628,
+  "app_sha256": "a502c605d9a8d68682eebeed750b73462ecb31afed65a434bc3711938c73b62c",
+  "loader_bytes": 1576,
+  "loader_sha256": "1c88dd0c9e7a27f65169303a6bf5ed33d17e591c977e8544d3f82d01386abe0e",
+  "bundle_bytes": 134236,
+  "bundle_sha256": "8930fb1c8d9ff55b7de89f8f7e361ab60abde0a8af0167ac7103c78d2e95db67",
+  "bundle_format": "XSFWDDR1 staged UART loader + DDR application",
+  "load_address": "0x00002000",
+  "npu_enabled": true,
+  "graph74_descriptors": 74,
+  "dynamic_ddr_payload_loader": "API_COMPILED_NOT_INVOKED",
+  "cache_maintenance_api": false,
+  "address_contract": {
+    "app_private_ddr": "0x84300000..0x8433ffff",
+    "task_private_ddr": "0x84200000..0x8420ffff",
+    "video_framebuffer": "0x80000000..0x83ffffff (existing V1 contract)",
+    "npu_graph_payload_offsets": "0x00400000..0x06d06800 (translated C10 payload windows)",
+    "npu_graph_payload_local": "0x10400000..0x16d06800",
+    "npu_graph_payload_cpu_uncached": "0x90400000..0x96d06800",
+    "overlap_domain": "translated physical DDR-local addresses",
+    "overlap": false,
+    "payload_map_self_check": "compiled; runtime marker emitted by soc_npu_init"
+  },
+  "files": {
+    "freertos_demo.elf": "e74bc18d932d2bdfe018aa8f4d32709d03a49ebc7fb64d868b29579b096fb47b",
+    "freertos_demo.app.bin": "a502c605d9a8d68682eebeed750b73462ecb31afed65a434bc3711938c73b62c",
+    "ddr_loader.elf": "29fea58c150ada502d1256ef882690fb258318717c39ed82f1d1b077ce1b4e7f",
+    "ddr_loader.bin": "1c88dd0c9e7a27f65169303a6bf5ed33d17e591c977e8544d3f82d01386abe0e",
+    "freertos_demo.bin": "8930fb1c8d9ff55b7de89f8f7e361ab60abde0a8af0167ac7103c78d2e95db67",
+    "freertos_demo.memh": "dfa8d87cc2e2c4e08efbec3e9fb63d07afef948347a44b2662b67f250c6153ee"
+  }
+}

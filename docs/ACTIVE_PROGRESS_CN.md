@@ -125,3 +125,22 @@
 - 已完成隔离 `c10_feature_window_probe`，验证四 bank 1R1W 写/同步读、响应反压、Fence ACK、同址读写保护、非法 phase 和 reset；Verilator 5.020 输出 `C10_FEATURE_WINDOW_PROBE_PASS ...`。这只是协议原型，不接入正式 fabric，也没有产生整机资源、P&R 或 bitstream 资格；机器证据见 `evidence/C10_FEATURE_WINDOW_PROBE_20261029.json`。
 - 当前实测整机资源仍为基线 `DRM 410/415`（`abank4_hybrid2` 已拒绝，`408.5/415` 也没有足够布线余量），因此不启动长时间 P&R。下一项最高收益动作是补齐真实 DDR payload loader、Cache 维护和同源联合仿真；随后只对有实测资源余量的结构候选做一次整机快速综合。
 
+## 2026-10-29 进展：r4f 保留、r12e 完成 CPU 驱动 Full74 联合仿真
+
+- r4f 已结束并保留原始失败证据；首个故障是旧观察器在 C10 尚未产生可见提交时触发 stall watchdog，不修改正式 SoC RTL、FreeRTOS 或 Golden。当前没有在途仿真/P&R；受保护的 CPU175 PDS 进程 PID `63304` 未终止。
+- r4f 纳入的 machine timer/IRQ RTL 另有隔离 `SOC_IRQ_LEVEL_REARM_PASS` 单元证据（`evidence/soc_irq_level_unit_20261029_RESULT.json`）；它只证明 IRQ level/rearm 局部合同，不能替代完整 FreeRTOS/SoC 验证。
+- r12d 的 `op=1 got=a5 expected=07` 已定位为验收器顺序错误：同一条 FreeRTOS `0x91000000` 报告中，`check_visible(0)` 在检查 op0 快照后清空了共享 `0x17000000` 量化窗口，随后 op1 检查只能读到毒值。r12e 仅在 SIM_ONLY 观察器中延后该清理，正式 C10 RTL、地址语义、固件和 Golden 未改。
+- r12e 首先完成 `CPU74_OP_PASS op=0` 和 `op=1`，随后 `op=2..73` 全部通过；真实 CPU 指令执行、FreeRTOS timer/IRQ/Trap 保护、C10 MMIO 提交、共享 AXI DDR 读写和量化/激活检查均在同一仿真中执行。最终标记为 `PASS P125_CPU74`，`ops=74`、`conv=63`、`detections=4`、`raw32/quant/activated=15097600`。
+- r12e 事务与周期：CPU `5337056` 周期、硬件 `5334889` 周期、DDR `AW/B/AR=18410/18410/43440`、校验激活字节 `17555200`、预处理字节 `7782400`、`useful_products=4371456000`。完整证据为 `evidence/c10_freertos_sim_only_20261029_r12e/RESULT_CONTINUED.json`，详细运行日志为 `run_cont.log`。
+- 该 PASS 的范围严格是 `SIM_ONLY`：Golden 输入、模型和参考结果由仿真预加载，尚未证明板载 DDR payload 装载、Cache clean/invalidate、P&R/多角 STA、bitstream 或实板运行；因此 P2 的板载数据链路和 P3 仍为 `PENDING`。
+- 下一步最高收益动作：补齐合法的 C10 DDR payload transport 与 Cache/DMA 一致性路径，并用同一输入哈希做定向验证；在资源仍为 `DRM 410/415` 前不启动长时间 P&R。r4b/r4c/r4d/r4e/r4f 及 r12d/r12e 关键日志均先保留，清理只针对白名单确认可重建的终结缓存。
+
+## 2026-10-29 进展：r13 固件纳入 payload 合同并完成 CPU 驱动 Full74
+
+- 新增 `soc_address_map.h/.vh` 的 C10 payload 常量，以及 `software/c10_payload.c/.h`。API 对 C10 offset、512 B 对齐、1 GiB NPU 窗口、CPU uncached alias、LBA 溢出和 SD 8-sector 分段进行边界检查，并调用既有 `sdio_read_to_ddr()`；本轮没有放宽 UART loader，也没有修改 RTL 地址翻译。
+- 新建 `evidence/c10_firmware_build_20261029_r13`，Ubuntu-A `riscv64-unknown-elf-gcc 13.2.0` 构建 PASS：ELF `132,628 B`、loader `1,576 B`、XSFWDDR1 bundle `134,236 B`。应用 SHA256 为 `a502c605d9a8d68682eebeed750b73462ecb31afed65a434bc3711938c73b62c`，bundle SHA256 为 `8930fb1c8d9ff55b7de89f8f7e361ab60abde0a8af0167ac7103c78d2e95db67`。`dynamic_ddr_payload_loader` 仅标记为 `API_COMPILED_NOT_INVOKED`，不能当作板载装载 PASS。
+- r13 首轮包装器在 op22 附近达到 240 s 限时；复用已编译 `obj/sim` 延长执行后，CPU 指令驱动的 `74/74`、`63` 卷积、`4` 检测通过。最终 CPU `5,338,240` 周期、硬件 `5,336,001` 周期，DDR `AW/B/AR=18,412/18,412/43,444`，raw/quant/activated 均 `15,097,600`，证据为 `evidence/c10_freertos_sim_only_20261029_r13/RESULT_CONTINUED.json`。资格仍严格为 `SIM_ONLY_PRELOAD`，输入和模型由仿真 plusargs/DDR model 预加载。
+- r14 仅重建固件以确认 map header 条件定义修复了 `SOC_BOOT_LIMIT_ADDR` 重定义；ELF/app/bundle SHA 与 r13 相同，日志只剩既有 RWX LOAD segment 与 LTO 串行警告，没有未定义引用、重定位或链接错误。证据为 `evidence/c10_firmware_build_20261029_r14/C10_FIRMWARE_BUILD_RESULT.json`；未重复 r13 Full74。
+- 当前资源仍为 `DRM 410/415`、LUT `107620`、LUTRAM `13396`，没有合格的整机资源余量，因此没有启动 P&R。r13 的 420 个 Verilator obj 文件共 `227,447,460 B`，已结束且可重建，但本轮删除请求被系统安全策略拦截，缓存保留并列入待清理清单；r4f/r12e、Golden、V1、CPU175 和唯一 PDS 证据未动。
+- 下一步最高收益动作：把已编译的 SD payload API 接入明确的 FAT/LBA 文件装载流程，加入文件 SHA/CRC、成功/失败标记和 uncached fence，再做最小真实装载仿真；在板载 payload 通过前不生成 bitstream、不进入实板验收。
+

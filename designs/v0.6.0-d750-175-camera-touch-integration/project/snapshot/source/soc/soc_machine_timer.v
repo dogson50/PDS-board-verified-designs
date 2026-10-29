@@ -4,6 +4,10 @@
 // Use the RV32 sequence cmp.lo=-1, cmp.hi=new.hi, cmp.lo=new.lo.
 // MTIP is a level with two registered comparison stages; software never
 // clears mip. A changed compare is reflected within three clock edges.
+// The compare update is explicitly disarmed until the final low-word write.
+// Without this gate, the required low=-1/high/new-low sequence can expose a
+// transient high-word match and generate an interrupt before the new deadline
+// is installed.
 `timescale 1ns/1ps
 module soc_machine_timer (
     input wire clk_i, input wire rst_i, input wire [63:0] time_i,
@@ -15,6 +19,7 @@ module soc_machine_timer (
     output reg irq_o
 );
     reg [31:0] compare_lo_q, compare_hi_q;
+    reg compare_armed_q;
     reg low_ge_q, high_eq_q, high_gt_q;
     always @* begin
         wr_resp_o=2'b00;
@@ -33,16 +38,25 @@ module soc_machine_timer (
     always @(posedge clk_i) begin
         if(rst_i)begin
             compare_lo_q<=32'hffffffff;compare_hi_q<=32'hffffffff;
+            compare_armed_q<=1'b0;
             low_ge_q<=0;high_eq_q<=0;high_gt_q<=0;irq_o<=0;
         end else begin
             if(wr_valid_i && wr_resp_o==2'b00)begin
-                if(wr_addr_i==12'h008)compare_lo_q<=wr_data_i;
-                if(wr_addr_i==12'h00c)compare_hi_q<=wr_data_i;
+                // Any half of an RV32 compare update disarms the level. The
+                // final low-word write is the commit point for the pair.
+                if(wr_addr_i==12'h008)begin
+                    compare_lo_q<=wr_data_i;
+                    compare_armed_q<=wr_data_i!=32'hffffffff;
+                end
+                if(wr_addr_i==12'h00c)begin
+                    compare_hi_q<=wr_data_i;
+                    compare_armed_q<=1'b0;
+                end
             end
             low_ge_q<=time_i[31:0]>=compare_lo_q;
             high_eq_q<=time_i[63:32]==compare_hi_q;
             high_gt_q<=time_i[63:32]>compare_hi_q;
-            irq_o<=high_gt_q || (high_eq_q && low_ge_q);
+            irq_o<=compare_armed_q && (high_gt_q || (high_eq_q && low_ge_q));
         end
     end
 endmodule

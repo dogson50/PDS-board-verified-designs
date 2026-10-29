@@ -1,0 +1,51 @@
+{
+  "updated_at": "2026-10-29T08:32:00+08:00",
+  "status": "PASS_SIM_ONLY_FULL74",
+  "qualification": "SIM_ONLY_FREERTOS_APP_PRELOAD_NO_BOARD_TRANSPORT",
+  "continuation": true,
+  "continuation_reason": "The bounded wrapper stopped near op22 after a successful compile; the existing r13 obj/sim was reused without recompilation and completed the remaining graph.",
+  "formal_rtl_modified": false,
+  "app_bin": "evidence/c10_firmware_build_20261029_r13/source/software/freertos_demo/build/freertos_demo.app.bin",
+  "app_bin_sha256": "a502c605d9a8d68682eebeed750b73462ecb31afed65a434bc3711938c73b62c",
+  "app_private_memh_sha256": "85ebf4c396b992be4936f810a88f5ccc64d573af24eb8506c57735b33f25ff3c",
+  "tb_sha256": "7877d238d007652c968526d7e91300b852fbdb2d06bb8bb65483f4d552b7b857",
+  "sources_sha256": "1e8908e50c1ffc18feda2164a232ae4482eab3df7d56e335e18aacd36fadd21c",
+  "boot_memh_sha256": "024a6e74f779ed33e248fe5e3117a02edadf92849b9c14a1d2495e3d1530956d",
+  "full74": {
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "raw32": 15097600,
+    "quant": 15097600,
+    "activated": 15097600,
+    "cpu_cycles": 5338240,
+    "hardware_cycles": 5336001,
+    "useful_products": 4371456000,
+    "peak_products": 1024,
+    "ddr_aw": 18412,
+    "ddr_b": 18412,
+    "ddr_ar": 43444,
+    "activation_bytes": 17555200,
+    "preprocess_bytes": 7782400,
+    "verified_bytes": 17555200
+  },
+  "payload_scope": {
+    "input_source": "SIM_ONLY plusargs and shared DDR model preloads",
+    "model_source": "SIM_ONLY connected_model.hex preload",
+    "board_payload_loaded": false,
+    "dynamic_loader_api": "compiled but not invoked by this run",
+    "cache_policy": "uncached shared alias and fences in the loader API; runtime SD/hash validation pending"
+  },
+  "execution_capture": {
+    "bounded_run": "RESULT.json",
+    "bounded_run_exit_code": 124,
+    "reused_sim_command": "wsl.exe -d Ubuntu-A --cd /mnt/a/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r13 -- timeout 600 ./obj/sim +BOOT=... +APP_PRIVATE_MEMH=... +DATA=... +MODEL=... +RAW=... +QUANT=... +REFERENCE=...",
+    "completion_exit_code": 0,
+    "completion_output": "CPU74_OP_PASS op=0..73; PASS P125_CPU74 stress=0 cycles=5338240 hardware_cycles=5336001 ops=74 conv=63 detections=4 DDR_aw=18412 DDR_b=18412 DDR_ar=43444",
+    "raw_log_note": "The bounded run.log is retained; completion metrics were captured from the direct reused-simulator invocation to avoid recompiling."
+  },
+  "pnr_sta": "PENDING",
+  "bitstream": "NOT_STARTED",
+  "board": "NOT_STARTED",
+  "reproduction": "Reuse evidence/c10_freertos_sim_only_20261029_r13/obj/sim with the recorded plusargs after the bounded compile; no board transport is involved."
+}

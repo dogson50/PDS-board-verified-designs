@@ -4,6 +4,7 @@
 #include "soc.h"
 #include "npu_service.h"
 #include "graph74.h"
+#include "c10_payload.h"
 
 #define NPU_REG(offset) (*(volatile uint32_t *)(UINT32_C(0x10003000) + (offset)))
 #define C10_ID UINT32_C(0x50313700)
@@ -92,10 +93,17 @@ void soc_npu_interrupt(void)
 
 void soc_npu_init(void)
 {
-    if (npu_read(0x000) != C10_ID) {
+    /* This check proves only that the firmware's translated C10 payload
+     * windows are internally consistent. It does not claim that SD files
+     * have been loaded, nor that a board inference has run. */
+    if (c10_payload_self_check() != C10_PAYLOAD_OK) {
+        soc_npu_fault = 0x2001u;
+        console_puts("SOC_C10_PAYLOAD_MAP_FAIL\r\n");
+    } else if (npu_read(0x000) != C10_ID) {
         soc_npu_fault = 1u;
         console_puts("SOC_NPU_C10_ID_FAIL\r\n");
     } else {
+        console_puts("SOC_C10_PAYLOAD_MAP_READY input=0x90400000 rgb=0x92400000 model=0x92800000\r\n");
         console_puts("SOC_NPU_C10_CONFIG_READY graph74=74\r\n");
     }
 }
