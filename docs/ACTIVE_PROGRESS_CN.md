@@ -157,6 +157,8 @@
 - Full74 同源回归通过：`CPU74_OP_PASS op=0..73`、`ops=74`、`conv=63`、`detections=4`，CPU `5335458` 周期、硬件 `5333296` 周期，DDR `AW/B/AR=18406/18406/43447`，`verified_bytes=17555200`。证据：`evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json` 和 `run.log`。
 - 该结果严格标记为 `PASS_SIM_ONLY_FULL74`：图像、模型和参考结果仍由仿真 plusargs/共享 DDR preload 提供；FatFs/SD 动态装载、板载 DDR、P&R/STA、bitstream 和实板均保持 `PENDING`，不能升级为实板推理 PASS。
 - 本轮 payload staging 已生成 3 个连续文件的 LBA/CRC manifest（总 `80,160,768 B`、`19,571` 个 DMA 命令），证据为 `evidence/c10_ddr_payload_manifest_20261029_fat/FAT_PAYLOAD_MANIFEST.json`；尚未创建 FAT 镜像或执行 SD 控制器装载。
+- 对 staging 实体文件做了独立复核：三份源文件 SHA256、长度、CRC32、8-sector LBA 对齐/连续性、C10 offset 与 CPU uncached alias 均 PASS，证据为 `evidence/c10_ddr_payload_manifest_20261029_fat/STAGING_VERIFY_RESULT.json`。首次复核因 CRC 初值实现不一致得到 FAIL，修正验证器为生成器约定的 `zlib.crc32(data)` 后重测 PASS；这不是 payload 数据修改。
+- Ubuntu-A 当前没有 `mformat/mcopy/mkfs.fat`，因此尚未生成 FAT 镜像、挂载 FatFs 或执行 SD 控制器读回；该项仍为 `PENDING`。
 
 ## 2026-10-29 清理审计
 

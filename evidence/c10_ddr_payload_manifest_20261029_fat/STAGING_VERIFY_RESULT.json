@@ -1,0 +1,60 @@
+{
+  "schema": "c10-payload-staging-verify-v1",
+  "status": "PASS_STAGING_ONLY",
+  "qualification": "HOST_BYTES_SHA256_CRC_LBA_ALIGNMENT_ONLY; no FAT, SD, RTL, bitstream, or board claim",
+  "manifest": "evidence\\c10_ddr_payload_manifest_20261029_fat\\FAT_PAYLOAD_MANIFEST.json",
+  "staging_dir": "A:\\PDS-D750-c10-payload-staging-20261029",
+  "checks": [
+    {
+      "check": "source:ingress/feature.mem",
+      "expected": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+      "actual": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+      "pass": true
+    },
+    {
+      "check": "source:ingress/rgb.mem",
+      "expected": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+      "actual": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+      "pass": true
+    },
+    {
+      "check": "source:workload/connected_model.hex",
+      "expected": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+      "actual": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+      "pass": true
+    },
+    {
+      "check": "C10/FEATURE.BIN",
+      "staged_file": "A:\\PDS-D750-c10-payload-staging-20261029\\C10_GRAPH74_FEATURE.BIN",
+      "bytes": 6553600,
+      "sha256": "31469295f7d523bfd311d9d60cde2e14301f8827187b4a5c88b45c04c7dcd51f",
+      "crc32": "0x0af6699a",
+      "lba_start": 4096,
+      "lba_end_exclusive": 16896,
+      "pass": true
+    },
+    {
+      "check": "C10/RGB.BIN",
+      "staged_file": "A:\\PDS-D750-c10-payload-staging-20261029\\C10_GRAPH74_RGB.BIN",
+      "bytes": 1228800,
+      "sha256": "5a54cabeeb3b4670e30db7777c12344e26ab458c9340b8bcf74662b0a01263c0",
+      "crc32": "0x38d82e43",
+      "lba_start": 16896,
+      "lba_end_exclusive": 19296,
+      "pass": true
+    },
+    {
+      "check": "C10/MODEL.BIN",
+      "staged_file": "A:\\PDS-D750-c10-payload-staging-20261029\\C10_GRAPH74_MODEL.BIN",
+      "bytes": 72378368,
+      "sha256": "f3b54a80a6f1c29405c601aca384d027f5a8ad1470eed93a30f50200fbbaf145",
+      "crc32": "0xecb31740",
+      "lba_start": 19296,
+      "lba_end_exclusive": 160660,
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "board_transport": "PENDING",
+  "reproduction": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/verify_c10_payload_staging.py"
+}
