@@ -1,0 +1,61 @@
+{
+  "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+  "stage": "verilator",
+  "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv",
+  "sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+  "steps": [
+    {
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/candidate_vlt",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "8",
+        "--Mdir",
+        "obj",
+        "-o",
+        "sim",
+        "--top-module",
+        "tb_c10_single_mirror",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/p125_mirror_storage_pool.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/p125_feature_mirror_packets_external.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/p125_runtime_mirror_external.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_single_mirror.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 3.5
+    },
+    {
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/candidate_vlt",
+        "--",
+        "./obj/sim"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11
+    }
+  ],
+  "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_feature_mirror_packets_external.sv": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_runtime_mirror_external.sv": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_mirror.sv": "89c32e4da5cb10f17163dc28801b2344f3e89d9c0aef00e62d7ee30a5392de50"
+  },
+  "status": "PASS",
+  "markers": [
+    "\u0000C10_SINGLE_MIRROR_PORT_PASS prefix=2560,2560 generic=5120 stalls=2666 cycles=19938"
+  ]
+}

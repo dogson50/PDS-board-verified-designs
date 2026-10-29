@@ -1,0 +1,2934 @@
+{
+  "scope": "SIM_ONLY_AND_SYNTHESIS_NO_PLACEMENT_ROUTE_STA_BITSTREAM_BOARD",
+  "base_commit": "73b9d5a7307be84362818f53c9b12227b4642cac",
+  "candidates": {
+    "single_stripe_r1": {
+      "full74": {
+        "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+        "stage": "full74",
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\p125_graph74_frontend.sv",
+        "sha256": "b3f42a3264d6421d0aed7d7a472765c2aa78c07516b1f27c271737bfc029e40c",
+        "steps": [
+          {
+            "command": [
+              "wsl.exe",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_stripe_r1/full74_romfixed",
+              "--",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_stripe_r1/full74/obj/sim",
+              "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_stripe_r1/full74_romfixed/boot.memh",
+              "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/freertos_demo.app.private.memh",
+              "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+              "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+              "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+              "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+              "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+            ],
+            "exit_code": 0,
+            "seconds": 615.281
+          }
+        ],
+        "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "post_rom_sha256": {
+          "cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+          "cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+        },
+        "app_memh_sha256": "f616387f48e9d791ca14f568727739cd841cace8ac157bcbfc5fbd27d3e45392",
+        "filelist_sha256": "541b7467312d6306e9054e72f485cfbd6fb32786c33bb71b482b5e550299e58c",
+        "reused_executable": {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\full74\\obj\\sim",
+          "sha256": "8acfd4376d9fa5587b832159ee8f0cfef90e0dfb1ee91975bf3daf38dfd05010"
+        },
+        "status": "PASS",
+        "markers": [
+          "CPU74_OP_PASS op=0 cycles=803405 raw=1638400 products=44236800 DDR_aw=4339 DDR_b=4339 feed_ticks=43200 load_ticks=230400 first_feed=292441 last_feed=748270",
+          "CPU74_OP_PASS op=1 cycles=803405 raw=819200 products=117964800 DDR_aw=4339 DDR_b=4339 feed_ticks=115200 load_ticks=57600 first_feed=294560 last_feed=749250",
+          "CPU74_OP_PASS op=2 cycles=881612 raw=819200 products=26214400 DDR_aw=4859 DDR_b=4859 feed_ticks=25600 load_ticks=12800 first_feed=806542 last_feed=879577",
+          "CPU74_OP_PASS op=3 cycles=999996 raw=409600 products=58982400 DDR_aw=5119 DDR_b=5119 feed_ticks=57600 load_ticks=57600 first_feed=882802 last_feed=999054",
+          "CPU74_OP_PASS op=4 cycles=1118916 raw=409600 products=58982400 DDR_aw=5879 DDR_b=5879 feed_ticks=57600 load_ticks=57600 first_feed=1001460 last_feed=1117712",
+          "CPU74_OP_PASS op=5 cycles=1119185 raw=0 products=0 DDR_aw=5879 DDR_b=5879 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=6 cycles=1204652 raw=819200 products=39321600 DDR_aw=6399 DDR_b=6399 feed_ticks=38400 load_ticks=19200 first_feed=1121055 last_feed=1203031",
+          "CPU74_OP_PASS op=7 cycles=1376897 raw=409600 products=117964800 DDR_aw=6719 DDR_b=6719 feed_ticks=115200 load_ticks=28800 first_feed=1206917 last_feed=1375056",
+          "CPU74_OP_PASS op=8 cycles=1420870 raw=409600 products=26214400 DDR_aw=7059 DDR_b=7059 feed_ticks=25600 load_ticks=6400 first_feed=1378362 last_feed=1419035",
+          "CPU74_OP_PASS op=9 cycles=1533088 raw=204800 products=58982400 DDR_aw=7229 DDR_b=7229 feed_ticks=57600 load_ticks=28800 first_feed=1422687 last_feed=1532026",
+          "CPU74_OP_PASS op=10 cycles=1646239 raw=204800 products=58982400 DDR_aw=7658 DDR_b=7658 feed_ticks=57600 load_ticks=28800 first_feed=1535265 last_feed=1644604",
+          "CPU74_OP_PASS op=11 cycles=1646498 raw=0 products=0 DDR_aw=7658 DDR_b=7658 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=12 cycles=1758700 raw=204800 products=58982400 DDR_aw=7828 DDR_b=7828 feed_ticks=57600 load_ticks=28800 first_feed=1648269 last_feed=1757608",
+          "CPU74_OP_PASS op=13 cycles=1871840 raw=204800 products=58982400 DDR_aw=8287 DDR_b=8287 feed_ticks=57600 load_ticks=28800 first_feed=1760853 last_feed=1870192",
+          "CPU74_OP_PASS op=14 cycles=1872101 raw=0 products=0 DDR_aw=8287 DDR_b=8287 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=15 cycles=1954287 raw=409600 products=52428800 DDR_aw=8607 DDR_b=8607 feed_ticks=51200 load_ticks=12800 first_feed=1875300 last_feed=1952375",
+          "CPU74_OP_PASS op=16 cycles=2100879 raw=204800 products=117964800 DDR_aw=8857 DDR_b=8857 feed_ticks=115200 load_ticks=14400 first_feed=1957275 last_feed=2098658",
+          "CPU74_OP_PASS op=17 cycles=2137558 raw=204800 products=26214400 DDR_aw=9097 DDR_b=9097 feed_ticks=25600 load_ticks=3200 first_feed=2102727 last_feed=2135302",
+          "CPU74_OP_PASS op=18 cycles=2223944 raw=102400 products=58982400 DDR_aw=9222 DDR_b=9222 feed_ticks=57600 load_ticks=14400 first_feed=2139577 last_feed=2222760",
+          "CPU74_OP_PASS op=19 cycles=2312138 raw=102400 products=58982400 DDR_aw=9526 DDR_b=9526 feed_ticks=57600 load_ticks=14400 first_feed=2226800 last_feed=2309983",
+          "CPU74_OP_PASS op=20 cycles=2312303 raw=0 products=0 DDR_aw=9526 DDR_b=9526 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=21 cycles=2398799 raw=102400 products=58982400 DDR_aw=9646 DDR_b=9646 feed_ticks=57600 load_ticks=14400 first_feed=2314403 last_feed=2397586",
+          "CPU74_OP_PASS op=22 cycles=2486551 raw=102400 products=58982400 DDR_aw=9945 DDR_b=9945 feed_ticks=57600 load_ticks=14400 first_feed=2401202 last_feed=2484385",
+          "CPU74_OP_PASS op=23 cycles=2486811 raw=0 products=0 DDR_aw=9945 DDR_b=9945 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=24 cycles=2555608 raw=204800 products=52428800 DDR_aw=10195 DDR_b=10195 feed_ticks=51200 load_ticks=6400 first_feed=2489678 last_feed=2553341",
+          "CPU74_OP_PASS op=25 cycles=2709978 raw=102400 products=117964800 DDR_aw=10395 DDR_b=10395 feed_ticks=119808 load_ticks=7200 first_feed=2563549 last_feed=2707267",
+          "CPU74_OP_PASS op=26 cycles=2752169 raw=102400 products=26214400 DDR_aw=10595 DDR_b=10595 feed_ticks=26624 load_ticks=1600 first_feed=2713572 last_feed=2749525",
+          "CPU74_OP_PASS op=27 cycles=2828384 raw=51200 products=58982400 DDR_aw=10695 DDR_b=10695 feed_ticks=59904 load_ticks=7200 first_feed=2754873 last_feed=2826834",
+          "CPU74_OP_PASS op=28 cycles=2905475 raw=51200 products=58982400 DDR_aw=10885 DDR_b=10885 feed_ticks=59904 load_ticks=7200 first_feed=2831174 last_feed=2903135",
+          "CPU74_OP_PASS op=29 cycles=2905738 raw=0 products=0 DDR_aw=10885 DDR_b=10885 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=30 cycles=2955532 raw=102400 products=39321600 DDR_aw=11085 DDR_b=11085 feed_ticks=39936 load_ticks=2400 first_feed=2908282 last_feed=2952767",
+          "CPU74_OP_PASS op=31 cycles=3070148 raw=51200 products=13107200 DDR_aw=11577 DDR_b=11577 feed_ticks=13312 load_ticks=6400 first_feed=2992016 last_feed=3033372",
+          "CPU74_OP_PASS op=32 cycles=3070407 raw=0 products=0 DDR_aw=11577 DDR_b=11577 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=33 cycles=3070668 raw=0 products=0 DDR_aw=11577 DDR_b=11577 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=34 cycles=3070938 raw=0 products=0 DDR_aw=11577 DDR_b=11577 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=35 cycles=3079136 raw=102400 products=52428800 DDR_aw=11602 DDR_b=11602 feed_ticks=53248 load_ticks=12800 first_feed=3001959 last_feed=3062898",
+          "CPU74_OP_PASS op=36 cycles=3108777 raw=0 products=0 DDR_aw=11862 DDR_b=11862 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=37 cycles=3217963 raw=204800 products=78643200 DDR_aw=12102 DDR_b=12102 feed_ticks=76800 load_ticks=9600 first_feed=3115642 last_feed=3215822",
+          "CPU74_OP_PASS op=38 cycles=3304459 raw=102400 products=58982400 DDR_aw=12227 DDR_b=12227 feed_ticks=57600 load_ticks=14400 first_feed=3219981 last_feed=3303164",
+          "CPU74_OP_PASS op=39 cycles=3390653 raw=102400 products=58982400 DDR_aw=12347 DDR_b=12347 feed_ticks=57600 load_ticks=14400 first_feed=3306308 last_feed=3389491",
+          "CPU74_OP_PASS op=40 cycles=3443491 raw=204800 products=39321600 DDR_aw=12597 DDR_b=12597 feed_ticks=38400 load_ticks=4800 first_feed=3393171 last_feed=3441290",
+          "CPU74_OP_PASS op=41 cycles=3498751 raw=0 products=0 DDR_aw=12957 DDR_b=12957 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=42 cycles=3619064 raw=409600 products=78643200 DDR_aw=13297 DDR_b=13297 feed_ticks=76800 load_ticks=19200 first_feed=3503167 last_feed=3616986",
+          "CPU74_OP_PASS op=43 cycles=3731357 raw=204800 products=58982400 DDR_aw=13457 DDR_b=13457 feed_ticks=57600 load_ticks=28800 first_feed=3620881 last_feed=3730220",
+          "CPU74_OP_PASS op=44 cycles=3843259 raw=204800 products=58982400 DDR_aw=13627 DDR_b=13627 feed_ticks=57600 load_ticks=28800 first_feed=3732891 last_feed=3842230",
+          "CPU74_OP_PASS op=45 cycles=3905335 raw=409600 products=39321600 DDR_aw=13967 DDR_b=13967 feed_ticks=38400 load_ticks=9600 first_feed=3845575 last_feed=3903482",
+          "CPU74_OP_PASS op=46 cycles=3992821 raw=102400 products=58982400 DDR_aw=14092 DDR_b=14092 feed_ticks=57600 load_ticks=14400 first_feed=3908326 last_feed=3991509",
+          "CPU74_OP_PASS op=47 cycles=4045987 raw=204800 products=39321600 DDR_aw=14332 DDR_b=14332 feed_ticks=38400 load_ticks=4800 first_feed=3995670 last_feed=4043789",
+          "CPU74_OP_PASS op=48 cycles=4132442 raw=102400 products=58982400 DDR_aw=14457 DDR_b=14457 feed_ticks=57600 load_ticks=14400 first_feed=4048006 last_feed=4131189",
+          "CPU74_OP_PASS op=49 cycles=4218735 raw=102400 products=58982400 DDR_aw=14577 DDR_b=14577 feed_ticks=57600 load_ticks=14400 first_feed=4134256 last_feed=4217439",
+          "CPU74_OP_PASS op=50 cycles=4271810 raw=204800 products=39321600 DDR_aw=14827 DDR_b=14827 feed_ticks=38400 load_ticks=4800 first_feed=4221506 last_feed=4269625",
+          "CPU74_OP_PASS op=51 cycles=4348857 raw=51200 products=58982400 DDR_aw=14927 DDR_b=14927 feed_ticks=59904 load_ticks=7200 first_feed=4275377 last_feed=4347338",
+          "CPU74_OP_PASS op=52 cycles=4399302 raw=102400 products=39321600 DDR_aw=15127 DDR_b=15127 feed_ticks=39936 load_ticks=2400 first_feed=4352152 last_feed=4396637",
+          "CPU74_OP_PASS op=53 cycles=4475424 raw=51200 products=58982400 DDR_aw=15226 DDR_b=15226 feed_ticks=59904 load_ticks=7200 first_feed=4402006 last_feed=4473967",
+          "CPU74_OP_PASS op=54 cycles=4551365 raw=51200 products=58982400 DDR_aw=15327 DDR_b=15327 feed_ticks=59904 load_ticks=7200 first_feed=4477847 last_feed=4549808",
+          "CPU74_OP_PASS op=55 cycles=4601723 raw=102400 products=39321600 DDR_aw=15527 DDR_b=15527 feed_ticks=39936 load_ticks=2400 first_feed=4554624 last_feed=4599109",
+          "CPU74_OP_PASS op=56 cycles=4941270 raw=409600 products=235929600 DDR_aw=15867 DDR_b=15867 feed_ticks=230400 load_ticks=57600 first_feed=4605167 last_feed=4939450",
+          "CPU74_OP_PASS op=57 cycles=5280013 raw=409600 products=235929600 DDR_aw=16207 DDR_b=16207 feed_ticks=230400 load_ticks=57600 first_feed=4943816 last_feed=5278099",
+          "CPU74_OP_PASS op=58 cycles=5322834 raw=409600 products=26214400 DDR_aw=16387 DDR_b=16387 feed_ticks=25600 load_ticks=6400 first_feed=5281501 last_feed=5321832",
+          "CPU74_OP_PASS op=59 cycles=5721479 raw=512000 products=294912000 DDR_aw=16787 DDR_b=16787 feed_ticks=288000 load_ticks=57600 first_feed=5326790 last_feed=5718961",
+          "CPU74_OP_PASS op=60 cycles=6217274 raw=512000 products=368640000 DDR_aw=17212 DDR_b=17212 feed_ticks=360000 load_ticks=72000 first_feed=5725342 last_feed=6214857",
+          "CPU74_OP_PASS op=61 cycles=6286117 raw=512000 products=40960000 DDR_aw=17437 DDR_b=17437 feed_ticks=48000 load_ticks=8000 first_feed=6219354 last_feed=6284877",
+          "CPU74_OP_PASS op=62 cycles=6458686 raw=102400 products=117964800 DDR_aw=17562 DDR_b=17562 feed_ticks=115200 load_ticks=28800 first_feed=6291468 last_feed=6457339",
+          "CPU74_OP_PASS op=63 cycles=6545211 raw=102400 products=58982400 DDR_aw=17682 DDR_b=17682 feed_ticks=57600 load_ticks=14400 first_feed=6460890 last_feed=6544073",
+          "CPU74_OP_PASS op=64 cycles=6557018 raw=102400 products=6553600 DDR_aw=17747 DDR_b=17747 feed_ticks=6400 load_ticks=1600 first_feed=6546161 last_feed=6556192",
+          "CPU74_OP_PASS op=65 cycles=6757822 raw=128000 products=147456000 DDR_aw=17897 DDR_b=17897 feed_ticks=144000 load_ticks=28800 first_feed=6562268 last_feed=6756115",
+          "CPU74_OP_PASS op=66 cycles=6883711 raw=128000 products=92160000 DDR_aw=18053 DDR_b=18053 feed_ticks=90000 load_ticks=18000 first_feed=6760679 last_feed=6882094",
+          "CPU74_OP_PASS op=67 cycles=6902358 raw=128000 products=10240000 DDR_aw=18128 DDR_b=18128 feed_ticks=12000 load_ticks=2000 first_feed=6884893 last_feed=6901216",
+          "CPU74_OP_PASS op=68 cycles=6993128 raw=25600 products=58982400 DDR_aw=18177 DDR_b=18177 feed_ticks=59904 load_ticks=14400 first_feed=6908678 last_feed=6992259",
+          "CPU74_OP_PASS op=69 cycles=7016249 raw=25600 products=14745600 DDR_aw=18226 DDR_b=18226 feed_ticks=14976 load_ticks=3600 first_feed=6994391 last_feed=7015380",
+          "CPU74_OP_PASS op=70 cycles=7019875 raw=25600 products=1638400 DDR_aw=18250 DDR_b=18250 feed_ticks=1664 load_ticks=400 first_feed=7016721 last_feed=7019246",
+          "CPU74_OP_PASS op=71 cycles=7148971 raw=32000 products=73728000 DDR_aw=18312 DDR_b=18312 feed_ticks=89856 load_ticks=14400 first_feed=7034319 last_feed=7147930",
+          "CPU74_OP_PASS op=72 cycles=7189855 raw=32000 products=23040000 DDR_aw=18375 DDR_b=18375 feed_ticks=28080 load_ticks=4500 first_feed=7152119 last_feed=7188854",
+          "CPU74_OP_PASS op=73 cycles=7195297 raw=32000 products=2560000 DDR_aw=18406 DDR_b=18406 feed_ticks=3120 load_ticks=500 first_feed=7190420 last_feed=7194571",
+          "PASS P125_CPU74 stress=0 cycles=6921433 hardware_cycles=6919255 ops=74 conv=63 raw32=15097600 quant=15097600 activated=15097600 useful=4371456000 peak=1024 CPU_mhz=170 NPU_mhz=100 source_oracle_preloaded=0 arrays=1 DDR_aw=18406 DDR_b=18406 DDR_ar=43447 activation_bytes=17555200 preprocess_bytes=7782400 detections=4 verified_bytes=17555200 full74_function=1 resources_qualified=0"
+        ]
+      },
+      "modules": {
+        "baseline": {
+          "result": {
+            "scope": "FRONTEND_MODULE_ONLY_EXTERNAL_UPPER_1_CLK50_NO_SOC_PLACEMENT_STA_OR_BOARD",
+            "source": "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv",
+            "source_sha256": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+            "synthesis_copy_sha256": "cc151b902be4513ad4aafe3b0da10872ce16ecde8fa074f5cc5f332a3cc7299c",
+            "fdc_sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+            "max_threads": 4,
+            "exit_code": 0,
+            "seconds": 80.368
+          },
+          "netlist": {
+            "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_syn.vm",
+            "bytes": 16990710,
+            "sha256": "c882a117dd70ff468b1b6b29be533fbc690a92cb9b8be4d336a3b84b62f8f229"
+          },
+          "drm_primitives": {
+            "GTP_DRM36K_E1": 102
+          },
+          "drm_instances": [
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[0].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[1].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[2].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[3].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[4].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[5].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[6].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[7].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[8].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[9].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[10].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[11].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[12].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[13].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[14].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[15].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[16].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[17].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[18].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[19].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[20].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[21].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[22].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[23].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[24].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[25].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[26].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[27].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[28].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[29].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[30].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[31].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_7_bwe_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_7_bwe_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_3"
+            }
+          ],
+          "retained_local_physical_inputs": [
+            {
+              "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_syn.adf",
+              "bytes": 1202883,
+              "sha256": "516dc330b6edec8790b78d9fa78c4278fe2f591715038ca604af0ff4d8b6ad7c"
+            }
+          ],
+          "mapped_resources": {
+            "lut": 14612.0,
+            "lutram": 1152.0,
+            "ff": 3304.0,
+            "drm": 102.0,
+            "apm": 7.0
+          }
+        },
+        "candidate": {
+          "result": {
+            "scope": "FRONTEND_MODULE_ONLY_EXTERNAL_UPPER_1_CLK50_NO_SOC_PLACEMENT_STA_OR_BOARD",
+            "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\p125_graph74_frontend.sv",
+            "source_sha256": "b3f42a3264d6421d0aed7d7a472765c2aa78c07516b1f27c271737bfc029e40c",
+            "synthesis_copy_sha256": "79fc77bfc67d33eb7fe28a5589f702f591f119de3cbe9dad17a4825b03586227",
+            "fdc_sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+            "max_threads": 4,
+            "exit_code": 0,
+            "seconds": 74.856
+          },
+          "netlist": {
+            "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_syn.vm",
+            "bytes": 16997093,
+            "sha256": "9244116e16c60baeb50fc852050c8eff8fef7f387abaf3f0a1e56b877fc092fb"
+          },
+          "drm_primitives": {
+            "GTP_DRM36K_E1": 102
+          },
+          "drm_instances": [
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[0].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[1].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[2].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[3].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[4].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[5].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[6].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[7].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[8].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[9].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[10].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[11].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[12].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[13].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[14].original_rows.mem_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[15].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[16].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[17].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[18].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[19].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[20].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[21].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[22].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[23].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[24].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[25].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[26].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[27].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[28].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[29].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[30].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\abank[31].original_rows.mem_2_bwe_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].hi_7_bwe_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[0].lo_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].hi_7_bwe_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_4"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_5"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\paired_weight_pages[1].lo_6"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[4].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[5].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[6].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[7].lo_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].hi_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\shared_weight_pages[8].lo_3"
+            }
+          ],
+          "retained_local_physical_inputs": [
+            {
+              "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_syn.adf",
+              "bytes": 1203769,
+              "sha256": "d9f0a390841c1e7533b978f07a8f77d89fe6defa88fd2a58ec9bb16e0c5e144c"
+            }
+          ],
+          "mapped_resources": {
+            "lut": 14625.0,
+            "lutram": 1152.0,
+            "ff": 3304.0,
+            "drm": 102.0,
+            "apm": 7.0
+          }
+        }
+      }
+    },
+    "single_mirror_r1": {
+      "full74": {
+        "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+        "stage": "full74",
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv",
+        "sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+        "steps": [
+          {
+            "command": [
+              "wsl.exe",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/full74",
+              "--",
+              "verilator",
+              "--timing",
+              "--assert",
+              "-DPRINTF_COND=0",
+              "-Wno-fatal",
+              "--threads",
+              "1",
+              "-Uverilator",
+              "-GDDR_STRESS=0",
+              "--top-module",
+              "tb_graph74",
+              "--binary",
+              "-j",
+              "8",
+              "--output-split",
+              "12000",
+              "--output-split-cfuncs",
+              "200",
+              "-MAKEFLAGS",
+              "OPT_GLOBAL=-O2",
+              "--Mdir",
+              "obj",
+              "-o",
+              "sim",
+              "-f",
+              "sources.f",
+              "+incdir+/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/parent_selected/dataflow/P02_UPSTREAM/snapshot/source/cpu/core",
+              "+incdir+/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/parent_selected/dataflow/P02_UPSTREAM/snapshot/source/soc"
+            ],
+            "exit_code": 0,
+            "seconds": 91.375
+          },
+          {
+            "command": [
+              "wsl.exe",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/full74",
+              "--",
+              "./obj/sim",
+              "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/full74/boot.memh",
+              "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/freertos_demo.app.private.memh",
+              "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+              "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+              "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+              "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+              "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+            ],
+            "exit_code": 0,
+            "seconds": 532.563
+          }
+        ],
+        "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+        "overrides_sha256": {
+          "p125_mirror_storage_pool.sv": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+          "p125_feature_mirror_packets_external.sv": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1",
+          "p125_runtime_mirror_external.sv": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2"
+        },
+        "post_rom_sha256": {
+          "cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+          "cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+        },
+        "app_memh_sha256": "f616387f48e9d791ca14f568727739cd841cace8ac157bcbfc5fbd27d3e45392",
+        "filelist_sha256": "a54bfe4bbbad409b9b24720923231347f03828dc11013a84afc289987e9aafdb",
+        "status": "PASS",
+        "markers": [
+          "CPU74_OP_PASS op=0 cycles=818420 raw=1638400 products=44236800 DDR_aw=4292 DDR_b=4292 feed_ticks=43200 load_ticks=230400 first_feed=292441 last_feed=764525",
+          "CPU74_OP_PASS op=1 cycles=818420 raw=819200 products=117964800 DDR_aw=4292 DDR_b=4292 feed_ticks=115200 load_ticks=57600 first_feed=294560 last_feed=765505",
+          "CPU74_OP_PASS op=2 cycles=932213 raw=819200 products=26214400 DDR_aw=4812 DDR_b=4812 feed_ticks=25600 load_ticks=12800 first_feed=821400 last_feed=930561",
+          "CPU74_OP_PASS op=3 cycles=1004603 raw=409600 products=58982400 DDR_aw=5072 DDR_b=5072 feed_ticks=57600 load_ticks=57600 first_feed=933402 last_feed=1003657",
+          "CPU74_OP_PASS op=4 cycles=1107637 raw=409600 products=58982400 DDR_aw=5832 DDR_b=5832 feed_ticks=57600 load_ticks=57600 first_feed=1006069 last_feed=1106207",
+          "CPU74_OP_PASS op=5 cycles=1107905 raw=0 products=0 DDR_aw=5832 DDR_b=5832 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=6 cycles=1224924 raw=819200 products=39321600 DDR_aw=6352 DDR_b=6352 feed_ticks=38400 load_ticks=19200 first_feed=1109776 last_feed=1223291",
+          "CPU74_OP_PASS op=7 cycles=1356024 raw=409600 products=117964800 DDR_aw=6672 DDR_b=6672 feed_ticks=115200 load_ticks=28800 first_feed=1227191 last_feed=1354212",
+          "CPU74_OP_PASS op=8 cycles=1420532 raw=409600 products=26214400 DDR_aw=7012 DDR_b=7012 feed_ticks=25600 load_ticks=6400 first_feed=1357487 last_feed=1418722",
+          "CPU74_OP_PASS op=9 cycles=1484862 raw=204800 products=58982400 DDR_aw=7182 DDR_b=7182 feed_ticks=57600 load_ticks=28800 first_feed=1422348 last_feed=1483784",
+          "CPU74_OP_PASS op=10 cycles=1562578 raw=204800 products=58982400 DDR_aw=7611 DDR_b=7611 feed_ticks=57600 load_ticks=28800 first_feed=1487040 last_feed=1560938",
+          "CPU74_OP_PASS op=11 cycles=1562839 raw=0 products=0 DDR_aw=7611 DDR_b=7611 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=12 cycles=1627257 raw=204800 products=58982400 DDR_aw=7781 DDR_b=7781 feed_ticks=57600 load_ticks=28800 first_feed=1564610 last_feed=1626158",
+          "CPU74_OP_PASS op=13 cycles=1705432 raw=204800 products=58982400 DDR_aw=8240 DDR_b=8240 feed_ticks=57600 load_ticks=28800 first_feed=1629410 last_feed=1703784",
+          "CPU74_OP_PASS op=14 cycles=1705694 raw=0 products=0 DDR_aw=8240 DDR_b=8240 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=15 cycles=1792433 raw=409600 products=52428800 DDR_aw=8560 DDR_b=8560 feed_ticks=51200 load_ticks=12800 first_feed=1708893 last_feed=1790498",
+          "CPU74_OP_PASS op=16 cycles=1914014 raw=204800 products=117964800 DDR_aw=8810 DDR_b=8810 feed_ticks=115200 load_ticks=14400 first_feed=1795422 last_feed=1911815",
+          "CPU74_OP_PASS op=17 cycles=1954908 raw=204800 products=26214400 DDR_aw=9050 DDR_b=9050 feed_ticks=25600 load_ticks=3200 first_feed=1915861 last_feed=1952669",
+          "CPU74_OP_PASS op=18 cycles=2016276 raw=102400 products=58982400 DDR_aw=9175 DDR_b=9175 feed_ticks=57600 load_ticks=14400 first_feed=1956926 last_feed=2015119",
+          "CPU74_OP_PASS op=19 cycles=2079485 raw=102400 products=58982400 DDR_aw=9479 DDR_b=9479 feed_ticks=57600 load_ticks=14400 first_feed=2019134 last_feed=2077327",
+          "CPU74_OP_PASS op=20 cycles=2079652 raw=0 products=0 DDR_aw=9479 DDR_b=9479 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=21 cycles=2141167 raw=102400 products=58982400 DDR_aw=9599 DDR_b=9599 feed_ticks=57600 load_ticks=14400 first_feed=2081751 last_feed=2139944",
+          "CPU74_OP_PASS op=22 cycles=2203933 raw=102400 products=58982400 DDR_aw=9898 DDR_b=9898 feed_ticks=57600 load_ticks=14400 first_feed=2143567 last_feed=2201760",
+          "CPU74_OP_PASS op=23 cycles=2204194 raw=0 products=0 DDR_aw=9898 DDR_b=9898 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=24 cycles=2264108 raw=204800 products=52428800 DDR_aw=10148 DDR_b=10148 feed_ticks=51200 load_ticks=6400 first_feed=2207059 last_feed=2261829",
+          "CPU74_OP_PASS op=25 cycles=2408362 raw=102400 products=117964800 DDR_aw=10348 DDR_b=10348 feed_ticks=119808 load_ticks=7200 first_feed=2272044 last_feed=2405645",
+          "CPU74_OP_PASS op=26 cycles=2449739 raw=102400 products=26214400 DDR_aw=10548 DDR_b=10548 feed_ticks=26624 load_ticks=1600 first_feed=2411956 last_feed=2447092",
+          "CPU74_OP_PASS op=27 cycles=2514182 raw=51200 products=58982400 DDR_aw=10648 DDR_b=10648 feed_ticks=59904 load_ticks=7200 first_feed=2452442 last_feed=2512651",
+          "CPU74_OP_PASS op=28 cycles=2579565 raw=51200 products=58982400 DDR_aw=10838 DDR_b=10838 feed_ticks=59904 load_ticks=7200 first_feed=2516972 last_feed=2577181",
+          "CPU74_OP_PASS op=29 cycles=2579826 raw=0 products=0 DDR_aw=10838 DDR_b=10838 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=30 cycles=2625914 raw=102400 products=39321600 DDR_aw=11038 DDR_b=11038 feed_ticks=39936 load_ticks=2400 first_feed=2582371 last_feed=2623156",
+          "CPU74_OP_PASS op=31 cycles=2741669 raw=51200 products=13107200 DDR_aw=11532 DDR_b=11532 feed_ticks=13312 load_ticks=6400 first_feed=2662403 last_feed=2704889",
+          "CPU74_OP_PASS op=32 cycles=2741929 raw=0 products=0 DDR_aw=11532 DDR_b=11532 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=33 cycles=2742190 raw=0 products=0 DDR_aw=11532 DDR_b=11532 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=34 cycles=2742460 raw=0 products=0 DDR_aw=11532 DDR_b=11532 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=35 cycles=2750661 raw=102400 products=52428800 DDR_aw=11557 DDR_b=11557 feed_ticks=53248 load_ticks=12800 first_feed=2673476 last_feed=2734415",
+          "CPU74_OP_PASS op=36 cycles=2794877 raw=0 products=0 DDR_aw=11817 DDR_b=11817 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=37 cycles=2887314 raw=204800 products=78643200 DDR_aw=12057 DDR_b=12057 feed_ticks=76800 load_ticks=9600 first_feed=2801751 last_feed=2885170",
+          "CPU74_OP_PASS op=38 cycles=2948766 raw=102400 products=58982400 DDR_aw=12182 DDR_b=12182 feed_ticks=57600 load_ticks=14400 first_feed=2889330 last_feed=2947523",
+          "CPU74_OP_PASS op=39 cycles=3009950 raw=102400 products=58982400 DDR_aw=12302 DDR_b=12302 feed_ticks=57600 load_ticks=14400 first_feed=2950607 last_feed=3008800",
+          "CPU74_OP_PASS op=40 cycles=3060891 raw=204800 products=39321600 DDR_aw=12552 DDR_b=12552 feed_ticks=38400 load_ticks=4800 first_feed=3012635 last_feed=3058694",
+          "CPU74_OP_PASS op=41 cycles=3142205 raw=0 products=0 DDR_aw=12912 DDR_b=12912 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+          "CPU74_OP_PASS op=42 cycles=3254631 raw=409600 products=78643200 DDR_aw=13252 DDR_b=13252 feed_ticks=76800 load_ticks=19200 first_feed=3146619 last_feed=3252565",
+          "CPU74_OP_PASS op=43 cycles=3318702 raw=204800 products=58982400 DDR_aw=13412 DDR_b=13412 feed_ticks=57600 load_ticks=28800 first_feed=3256449 last_feed=3317561",
+          "CPU74_OP_PASS op=44 cycles=3382689 raw=204800 products=58982400 DDR_aw=13582 DDR_b=13582 feed_ticks=57600 load_ticks=28800 first_feed=3320236 last_feed=3381638",
+          "CPU74_OP_PASS op=45 cycles=3459210 raw=409600 products=39321600 DDR_aw=13922 DDR_b=13922 feed_ticks=38400 load_ticks=9600 first_feed=3385007 last_feed=3457380",
+          "CPU74_OP_PASS op=46 cycles=3521759 raw=102400 products=58982400 DDR_aw=14047 DDR_b=14047 feed_ticks=57600 load_ticks=14400 first_feed=3462200 last_feed=3520465",
+          "CPU74_OP_PASS op=47 cycles=3572395 raw=204800 products=39321600 DDR_aw=14287 DDR_b=14287 feed_ticks=38400 load_ticks=4800 first_feed=3524606 last_feed=3570197",
+          "CPU74_OP_PASS op=48 cycles=3633843 raw=102400 products=58982400 DDR_aw=14412 DDR_b=14412 feed_ticks=57600 load_ticks=14400 first_feed=3574413 last_feed=3632606",
+          "CPU74_OP_PASS op=49 cycles=3695152 raw=102400 products=58982400 DDR_aw=14532 DDR_b=14532 feed_ticks=57600 load_ticks=14400 first_feed=3635656 last_feed=3693849",
+          "CPU74_OP_PASS op=50 cycles=3746857 raw=204800 products=39321600 DDR_aw=14782 DDR_b=14782 feed_ticks=38400 load_ticks=4800 first_feed=3697922 last_feed=3744672",
+          "CPU74_OP_PASS op=51 cycles=3812157 raw=51200 products=58982400 DDR_aw=14882 DDR_b=14882 feed_ticks=59904 load_ticks=7200 first_feed=3750423 last_feed=3810632",
+          "CPU74_OP_PASS op=52 cycles=3859243 raw=102400 products=39321600 DDR_aw=15082 DDR_b=15082 feed_ticks=39936 load_ticks=2400 first_feed=3815452 last_feed=3856577",
+          "CPU74_OP_PASS op=53 cycles=3923603 raw=51200 products=58982400 DDR_aw=15181 DDR_b=15181 feed_ticks=59904 load_ticks=7200 first_feed=3861948 last_feed=3922157",
+          "CPU74_OP_PASS op=54 cycles=3987794 raw=51200 products=58982400 DDR_aw=15282 DDR_b=15282 feed_ticks=59904 load_ticks=7200 first_feed=3926027 last_feed=3986236",
+          "CPU74_OP_PASS op=55 cycles=4034505 raw=102400 products=39321600 DDR_aw=15482 DDR_b=15482 feed_ticks=39936 load_ticks=2400 first_feed=3991053 last_feed=4031886",
+          "CPU74_OP_PASS op=56 cycles=4272566 raw=409600 products=235929600 DDR_aw=15822 DDR_b=15822 feed_ticks=230400 load_ticks=57600 first_feed=4037949 last_feed=4270742",
+          "CPU74_OP_PASS op=57 cycles=4509817 raw=409600 products=235929600 DDR_aw=16162 DDR_b=16162 feed_ticks=230400 load_ticks=57600 first_feed=4275114 last_feed=4507907",
+          "CPU74_OP_PASS op=58 cycles=4556659 raw=409600 products=26214400 DDR_aw=16342 DDR_b=16342 feed_ticks=25600 load_ticks=6400 first_feed=4511306 last_feed=4555641",
+          "CPU74_OP_PASS op=59 cycles=4854115 raw=512000 products=294912000 DDR_aw=16742 DDR_b=16742 feed_ticks=288000 load_ticks=57600 first_feed=4560613 last_feed=4851606",
+          "CPU74_OP_PASS op=60 cycles=5223386 raw=512000 products=368640000 DDR_aw=17167 DDR_b=17167 feed_ticks=360000 load_ticks=72000 first_feed=4857976 last_feed=5220969",
+          "CPU74_OP_PASS op=61 cycles=5294456 raw=512000 products=40960000 DDR_aw=17392 DDR_b=17392 feed_ticks=48000 load_ticks=8000 first_feed=5225466 last_feed=5293205",
+          "CPU74_OP_PASS op=62 cycles=5416869 raw=102400 products=117964800 DDR_aw=17517 DDR_b=17517 feed_ticks=115200 load_ticks=28800 first_feed=5299807 last_feed=5415600",
+          "CPU74_OP_PASS op=63 cycles=5478434 raw=102400 products=58982400 DDR_aw=17637 DDR_b=17637 feed_ticks=57600 load_ticks=14400 first_feed=5419074 last_feed=5477267",
+          "CPU74_OP_PASS op=64 cycles=5490850 raw=102400 products=6553600 DDR_aw=17702 DDR_b=17702 feed_ticks=6400 load_ticks=1600 first_feed=5479545 last_feed=5490010",
+          "CPU74_OP_PASS op=65 cycles=5645413 raw=128000 products=147456000 DDR_aw=17852 DDR_b=17852 feed_ticks=144000 load_ticks=28800 first_feed=5498960 last_feed=5643703",
+          "CPU74_OP_PASS op=66 cycles=5740632 raw=128000 products=92160000 DDR_aw=18008 DDR_b=18008 feed_ticks=90000 load_ticks=18000 first_feed=5648271 last_feed=5739014",
+          "CPU74_OP_PASS op=67 cycles=5758668 raw=128000 products=10240000 DDR_aw=18083 DDR_b=18083 feed_ticks=12000 load_ticks=2000 first_feed=5741813 last_feed=5757489",
+          "CPU74_OP_PASS op=68 cycles=5825951 raw=25600 products=58982400 DDR_aw=18132 DDR_b=18132 feed_ticks=59904 load_ticks=14400 first_feed=5765016 last_feed=5825069",
+          "CPU74_OP_PASS op=69 cycles=5843217 raw=25600 products=14745600 DDR_aw=18181 DDR_b=18181 feed_ticks=14976 load_ticks=3600 first_feed=5827214 last_feed=5842339",
+          "CPU74_OP_PASS op=70 cycles=5846728 raw=25600 products=1638400 DDR_aw=18205 DDR_b=18205 feed_ticks=1664 load_ticks=400 first_feed=5843687 last_feed=5846102",
+          "CPU74_OP_PASS op=71 cycles=5952299 raw=32000 products=73728000 DDR_aw=18267 DDR_b=18267 feed_ticks=89856 load_ticks=14400 first_feed=5861172 last_feed=5951255",
+          "CPU74_OP_PASS op=72 cycles=5985842 raw=32000 products=23040000 DDR_aw=18330 DDR_b=18330 feed_ticks=28080 load_ticks=4500 first_feed=5955444 last_feed=5984840",
+          "CPU74_OP_PASS op=73 cycles=5990803 raw=32000 products=2560000 DDR_aw=18361 DDR_b=18361 feed_ticks=3120 load_ticks=500 first_feed=5986407 last_feed=5990084",
+          "PASS P125_CPU74 stress=0 cycles=5716916 hardware_cycles=5714759 ops=74 conv=63 raw32=15097600 quant=15097600 activated=15097600 useful=4371456000 peak=1024 CPU_mhz=170 NPU_mhz=100 source_oracle_preloaded=0 arrays=1 DDR_aw=18361 DDR_b=18361 DDR_ar=43447 activation_bytes=17555200 preprocess_bytes=7782400 detections=4 verified_bytes=17555200 full74_function=1 resources_qualified=0"
+        ]
+      },
+      "modules": {
+        "baseline": {
+          "result": {
+            "scope": "MODULE_SYNTHESIS_ONLY_CLK50_NO_SOC_PLACEMENT_STA_OR_BOARD",
+            "top": "p125_mirror_storage_pool",
+            "source": "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_mirror_storage_pool.sv",
+            "source_sha256": "eeb55ef0631942d06992b4592ed7557ec44e1f21d54a706b4e4d8dfffaf8137a",
+            "synthesis_copy_sha256": "eeb55ef0631942d06992b4592ed7557ec44e1f21d54a706b4e4d8dfffaf8137a",
+            "fdc_sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+            "max_threads": 4,
+            "exit_code": 0,
+            "seconds": 25.402,
+            "resources": {
+              "lut": 2260,
+              "lutram": 160,
+              "ff": 1069,
+              "drm": 20,
+              "apm": 0
+            },
+            "status": "PASS_MODULE_SYNTHESIS_ONLY"
+          },
+          "netlist": {
+            "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_syn.vm",
+            "bytes": 2905203,
+            "sha256": "dcf710a0de52946214ad68269fc1fed77ef03cc73688f9cb85ca942d720aa0a4"
+          },
+          "drm_primitives": {
+            "GTP_DRM36K_E1": 20
+          },
+          "drm_instances": [
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[2].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[2].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[2].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[2].mem_1"
+            }
+          ],
+          "retained_local_physical_inputs": [
+            {
+              "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_syn.adf",
+              "bytes": 212150,
+              "sha256": "1389b63eef07ee29a8712969acd476bf5643122de0225293c5138f195203e5b3"
+            }
+          ],
+          "mapped_resources": {
+            "lut": 2260.0,
+            "lutram": 160.0,
+            "ff": 1069.0,
+            "drm": 20.0,
+            "apm": 0.0
+          }
+        },
+        "candidate": {
+          "result": {
+            "scope": "MODULE_SYNTHESIS_ONLY_CLK50_NO_SOC_PLACEMENT_STA_OR_BOARD",
+            "top": "p125_mirror_storage_pool",
+            "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv",
+            "source_sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+            "synthesis_copy_sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+            "fdc_sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+            "max_threads": 4,
+            "exit_code": 0,
+            "seconds": 24.028,
+            "resources": {
+              "lut": 2083,
+              "lutram": 80,
+              "ff": 1063,
+              "drm": 12,
+              "apm": 0
+            },
+            "status": "PASS_MODULE_SYNTHESIS_ONLY"
+          },
+          "netlist": {
+            "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_syn.vm",
+            "bytes": 2491971,
+            "sha256": "e31020777e4c0374cbd32d32d0188340a98cbd8069e4e87e5931789ab5f157ea"
+          },
+          "drm_primitives": {
+            "GTP_DRM36K_E1": 12
+          },
+          "drm_instances": [
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[0].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[0].segments[1].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_1"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_2"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[0].mem_3"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_0"
+            },
+            {
+              "primitive": "GTP_DRM36K_E1",
+              "instance": "\\banks[1].segments[1].mem_1"
+            }
+          ],
+          "retained_local_physical_inputs": [
+            {
+              "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_syn.adf",
+              "bytes": 203986,
+              "sha256": "38a97d0f50eae984d0a9c40a09f76374634f44533d9df7fa0b6f78e81eb9aeeb"
+            }
+          ],
+          "mapped_resources": {
+            "lut": 2083.0,
+            "lutram": 80.0,
+            "ff": 1063.0,
+            "drm": 12.0,
+            "apm": 0.0
+          }
+        }
+      },
+      "soc": {
+        "status": "PASS_SYNTHESIS_ONLY",
+        "baseline": "A:/PDS-D750-p125-c10-integration-20261028",
+        "candidate": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1",
+        "cpu_hz": 125000000,
+        "npu_hz": 50000000,
+        "enable_npu": 1,
+        "cpu_cache_changed": false,
+        "max_threads": 16,
+        "hypothesis": "Single mirror slot deletes 8 module DRM without adding DDR bytes",
+        "exploratory_soc_drm_max": 395,
+        "pnr_authorized": false,
+        "inputs": [
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/hdmi_loop.v",
+            "sha256": "67cbf3dde8b1101ce3ec8ebbbced5dd298e0cc166d2592f37545c592f506141c"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/iic_dri.v",
+            "sha256": "5f60bc8bcac110f0125a278c332065d2594874c465ec961c603662f92c16b13e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ms72xx_ctl.v",
+            "sha256": "d23b8c1e9bfd133a71710ce75d53cf069fc5ae48eedea7db0c2b6112d3c4cc86"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ms7200_ctl.v",
+            "sha256": "501521c4cceecd48de5741d3116eb7062c93a70a606a386682e1d8756a494199"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ms7210_ctl.v",
+            "sha256": "c9b101e58f381ddf3c6d663d0003c18065302659424b8345022161413ccf09ae"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/DMA4DDR_ctrl_v1.v",
+            "sha256": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/dma_stream_packer.v",
+            "sha256": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/RFIFO_VIDEO.v",
+            "sha256": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/RFIFOdma_v1.v",
+            "sha256": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/sfifo.v",
+            "sha256": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/uiFDMA.v",
+            "sha256": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/uisetvbuf.v",
+            "sha256": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/WFIFO_VIDEO.v",
+            "sha256": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ddr/WFIFOdma_v1.v",
+            "sha256": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/colorbar2hdmi_ddr_test_125.sv",
+            "sha256": "3f4a725b106dffcd6d76e0ed9680dce6785b7d1d5e32a6ec356c8178fc3271e5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/colorbar_gen.sv",
+            "sha256": "2ed59e2d2288eaa1ee3f50c859bf52186bd6affae2105726560fa02ec18b65eb"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/hdmi_readout.sv",
+            "sha256": "7ef216286c7c4c75d9ea1dcb63afb2ac9772fdf3c13734590789e9a3ab65dd31"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/arp_cache.v",
+            "sha256": "2df96694fcab5103464d14891e80945e944877d532f454b17185de5b657be370"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/arp_mac_top.v",
+            "sha256": "a6258427b9371af0a079a8126f2b94a7a54740e54fab7cb066614861ec5a8899"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/arp_rx.v",
+            "sha256": "0f6794608dba6ee4b91d920548637a459c81e8f477ab6b6795dd4ad6b96833dc"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/arp_tx.v",
+            "sha256": "91372604a4d6ca14c032ced67ec7a1ad6e4aee711fcf5db584e9557c77a43d3f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/crc32_gen.v",
+            "sha256": "25750059802ace0c045883c432a2b2653a381c57cd9338b76037acc489519e3d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/icmp.v",
+            "sha256": "d4dff309810c5faef0e3066b4f70513649381234ceb1a577c4d4edfe2c1aca1f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/ip_layer.v",
+            "sha256": "ba26aa1fb1ea63c9ca97fb3011b0393b349f79e4ba3a6c6cae59ed9d3e68a0ab"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/ip_rx.v",
+            "sha256": "dabaca514e9fa40d95279030af13a141d4928ff1e02997bc600f1b06b8abf6fe"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/ip_tx.v",
+            "sha256": "04d711609e575421b181af12e3983c9bd59d41880a1d0ffe286e63a4e808bb17"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/ip_tx_mode.v",
+            "sha256": "6df5a3f4abdfe21afbd469e5dfcb1de0ac00e97a2e970f4efd81173dfcf827ed"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mac_layer.v",
+            "sha256": "5235abfa7add1afbdf687fa7ce57e024c2004ac16949181346a84c994962b3b4"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mac_rx.v",
+            "sha256": "730d1c4e615fec4f258e684832c69bce26f18ae906f5fc98678b2206ef4ef32b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mac_tx.v",
+            "sha256": "557793794bc35e7a94e644389b392e1b88359da07830612b1f411402ac1186de"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mac_tx_mode.v",
+            "sha256": "f9ca39b7addb4b95188069881d954e9789acca5b19a2b43c4a530c2eda028c1a"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/rgmii_interface.v",
+            "sha256": "9752e11d3d77e4d368ac91fe1e68fbe82ba0dba69b8965874cede4e4b30d0038"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/udp_ip_mac_top.v",
+            "sha256": "c9de0ccf13b4c25e4c07d79aa2785d61638c797a0c6e49b3b957d7ae6c26f759"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/udp_layer.v",
+            "sha256": "a42b762ca60fc6494ccc8d7c2c2c9d860f1137beb2f2f70452127ce280a8e27e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/udp_rx.v",
+            "sha256": "ad588b86e042e95d4f226af0ce3766e48aba2765b1529042d90a8b660a6d00cc"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/udp_tx.v",
+            "sha256": "b6f4897d10bd6a3ee77babb5e11f027bb41484318f8b1a4ad00c50b0c82a1455"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mdio_ctrl.v",
+            "sha256": "5bcc23c86f01f7f0386efb376335c785714ca8d6fd68ea450548214e5e496aa7"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/ethernet/mdio_master_driver.v",
+            "sha256": "1683135d5b76dd64bad7ceaebabba71efc737e1bf7411828140711de3124396e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/udp_shift_register/rtl/ipm_distributed_sdpram_v1_3_udp_shift_register.v",
+            "sha256": "1721239b6229d819d8c3245c9b2a71ccbcec70b1bedb8fd9664f9b95feb6149b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/udp_shift_register/rtl/ipm_distributed_shiftregister_v1_4_udp_shift_register.v",
+            "sha256": "4a11950090f36186f833f2d5bdbbcf6cd3d8ac4853f8e41fc40e8ff8741180d9"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/udp_shift_register/udp_shift_register.v",
+            "sha256": "c99169cc48f0b14ba340f291b6ad86bd69d966457b17b8a4c273d3c374fd86ff"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_alu.v",
+            "sha256": "e8628af2c5c5bc70f21e02652fbf056ae59aa7fb125f2a3fe9b21ef9814694e3"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_csr.v",
+            "sha256": "4d766ded1d239cf09e67e959f99476ef43e8166f3e4b83d95d591cc3f3490eb5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_csr_regfile.v",
+            "sha256": "7aae03c0ada8f8df36d68843b8e4c79e3aef0af77737d4f3ee0ec89b72b7c9f0"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_decode.v",
+            "sha256": "59f87deae5a8449b78eb710626ae35b266816471777d2c1d1d5a1e10c254007a"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_decoder.v",
+            "sha256": "47805ee880fdba67b735eb77da1259a48cdfc10d21757ada1cdbf6b18e07e481"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_defs.v",
+            "sha256": "dcfb61c19a3d12cd7e1fb419dcce2bac0a815c21f293593c033efd8b3d225292"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_divider.v",
+            "sha256": "5e73c61ce2aa6e82191f60590be460b7319c10e6714135bad6ecd0c00fb35e79"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_exec.v",
+            "sha256": "d7dc89865efbbc566167cf77d7c34bc3d5a24d174191f1c82bd905b66d5c4d3b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_fetch.v",
+            "sha256": "60eb6b9ab43ba4c25055ecd111a347cc07cfedcb798182234cec0af76dcb1727"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_frontend.v",
+            "sha256": "3d3bfac62cbd436782cdc2fbbd07c913ffdf4a51d7c1b3612054457c70767089"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_issue.v",
+            "sha256": "f3f4f94898b2cfb490ed30382a6ff1460d72f36f1c055810755c27ac2a73f10b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_lsu.v",
+            "sha256": "89a9476f4341af31efe3ea9e29eb4e04cd356475a9201ad1d6f38c897121c379"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_mmu.v",
+            "sha256": "d6de4ba3ee65db0d80146d85175f121524c099e636ade59cf58bb67469282c26"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_multiplier.v",
+            "sha256": "02e405ef2c8fd8c1ba67928bed6c7ca70a56b4843bd8e6baa4719ed0787d1d32"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_npc.v",
+            "sha256": "23a9a96768b765590a01789b51b87ab85e610c2e5e71508d67a4bface2f84678"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_pipe_ctrl.v",
+            "sha256": "26971e82903ec0a623d7004b60a4a664f09d724ed19b834fbbbfd1533f46b42b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_regfile.v",
+            "sha256": "340019fa256017b767ff26e0d46837e9fd029ee6a1a2dd26f262a2f2a6b0733d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_trace_sim.v",
+            "sha256": "95e61e552fbe41b8d6c15a4e9eead02e9f2614e631ef5a09d2acaa35f0af0f9e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_xilinx_2r1w.v",
+            "sha256": "0dc41745138d3b17eb84fe653afc895b073f3f8be1ff057bfdcfa6b03ce67a71"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/riscv_core.v",
+            "sha256": "916d6666df78c1f459f1e2d1103b7804a16fba3a503e0e3cccf61402f2313327"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_alu_predecode.v",
+            "sha256": "c3a196839b2213bb000ef752eadfe256ad6d67717a3416fa75d2d37d0ba252d1"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/core/biriscv_refill_predecode.v",
+            "sha256": "551a932bcb124c33ab9fe78ac047fe8b0fc28cd237e865ac86c466adfcbe5f9d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/dport_axi.v",
+            "sha256": "491b38cf4f7ed58b0f7ae8ec3a483b64dba9aebab1b35566073fdaae0f2c6961"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/dport_mux.v",
+            "sha256": "50cc336c2aebb092dc9cd5f4296019950891d2655d89bf0e6d95e27e82f21dc5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/riscv_tcm_top.v",
+            "sha256": "577e1848b5430255963e2c857fccc60b0452a511b930573abb0e90efae017e2f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/tcm_mem.v",
+            "sha256": "960e745a4c9ff4c48b7114070d90c54cd415e6a4cc8ab12dffb6100ae4b15504"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/tcm_mem_pmem.v",
+            "sha256": "171b6a903df5b76b98893acdbfd6c75e029a21ffce6f916789129bac08de51aa"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/tcm_axi/tcm_mem_ram.v",
+            "sha256": "17df5fcb4b68d20cad6987779a72b884161235e66791d1e46d0fee893e021a62"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache.v",
+            "sha256": "c4ed0bfc00867f7d0ec6b5c1ba7d2d8f25da086f9ae9c3273013b757f7b2ffed"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_axi.v",
+            "sha256": "f51f450a132e45fdf7172a9df8ee46a7600166563929127bbe606cc55e760cbd"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_axi_axi.v",
+            "sha256": "1d850c0787bde8d555f2a105da08bcb271f55b191554af9037004f2ea34cff55"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_core.v",
+            "sha256": "ff754a80626206cc80aae894efd2e2d67251e3c64199db5d05fce8aa5d21f738"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_core_data_ram.v",
+            "sha256": "52f079b6cd723c564bb44f8c2c34a6a15071d436f18c1f245cc3b6c92397656f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_core_tag_ram.v",
+            "sha256": "8a3c3035853c4a08312521c4f629aa49c3c3a6df43b47089d3f9f5abc5805b0f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_if_pmem.v",
+            "sha256": "d5688a8b2b2d75a93577787a3024fb8ef855584cc568f9d184ff7b1134a93113"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_mux.v",
+            "sha256": "57bdc75b6193c72634a320060f63addcb5e822834793af4d9946c5ff0a010fdb"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/dcache_pmem_mux.v",
+            "sha256": "4a388fe58034cc9d312f4277860643298208488e316170f8b427c70080509692"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/icache.v",
+            "sha256": "654546199594ad56e5522fecd40a79686e357aea7e3c390720663090ad0ba7f1"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/icache_data_ram.v",
+            "sha256": "e969418e52b6f469940e28afc44b366e766a1bc0a0499f3530a3312cf55dafb9"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/icache_tag_ram.v",
+            "sha256": "5de704043939714bdef4ca05171a92117398c24f5b3e3596b39c6ebf70abae6a"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cache_axi/riscv_top.v",
+            "sha256": "cae72f5867cbba6f84368c0f3c25910b170b27b6a711cf18c0511f6147c4a3ed"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/competition/competition_peripherals.v",
+            "sha256": "e13f2d41cd9bb7e1116fb6c4956e68989aef2462d57386a562d8906edda558e0"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/competition/competition_top.v",
+            "sha256": "36c93dd96a6d98c590f39ef12dc0571eefbb004e26741d1b5c09aca654977dfe"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/cpu_subsystem.v",
+            "sha256": "b0e812fe534b86d54157e9d41b455309347c81fd9627a84dc75d4aa9280be75c"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_interconnect.v",
+            "sha256": "1aef3b2f3d409614e6d0bef92aea875e91e21dc383f1f97d1657fa4a7a31d113"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_boot_sram.v",
+            "sha256": "5ed4807ab07c69ed930c7e219bb83d690306d75e5e521bdd49113fe68ba5376f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/Imemory_subsystem.v",
+            "sha256": "fa8b5e29c095f5fc27b5921949f1d71c0d513f585b25682395a92c36a1363c6e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/Dmemory_subsystem.v",
+            "sha256": "9f2954ed1f75ca8a742dcccf6d0508f8a0562bf98c54ad736750f41884a61d00"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/cpu_ddr_storage_subsystem.v",
+            "sha256": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/axi32_dma_axis_adapter.v",
+            "sha256": "a4fb948a896f18c7084ae395122fe9c63c29b1a9119fd8e1cde851111c02dea9"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_axi_addr_decoder.v",
+            "sha256": "1b04c55683e9b31130952a1b4731dff04be24e2f0d5b2ba1f602ef6882e1e71b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_axi_master_mux.v",
+            "sha256": "e4fecc3c85c3f08c1aaa8b065c81857696092da689a45636aff05666aa11fbf2"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/uart_rx_phy.v",
+            "sha256": "c15631e65c4f4be19f619c34a02adac60a6ff2d2fb8f675b6bdf1aa65c6141ca"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/uart_tx_phy.v",
+            "sha256": "70bcd7171d7e2e53982262d4e2c1d24bd6d0443bed799873b78d17c649266315"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/uart_tx_arbiter.v",
+            "sha256": "3478c03dbe2f3062f3a53e25410af4b6a6c110f8b5a5e1fa1fe88c753ec6c647"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/uart_remote_entry.v",
+            "sha256": "049bf07344d075b6f88b55b07b1843efdde82e4e2c183b8c4172aaac48468609"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/uart_loader.v",
+            "sha256": "ce08479761789570aef58c708be244c8ba2f15aa5a9631731a6f7273ffdfc5e1"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/uart/soc_uart_axi.v",
+            "sha256": "5ac9190904d03ba6123bc19dd9e7bc855e4eff8b44dbb79968c00a6ba4416430"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/axi32_loader_write_adapter.v",
+            "sha256": "461f9f81b13c2146d45ed6009e8ae8032fcfac025141ae98943782d992cb328e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_peripheral_subsystem.v",
+            "sha256": "950bfe1f269f7b88b49ffabc26ceeb2882d7bbc8472a33f6d9ca92047d6b5615"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/sd/sdcmd_ctrl.v",
+            "sha256": "90788b8b00a9bd8362f097aebffd2d0f415e9275f489cabe388cb2de5ace80b1"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/sd/sd_sectors_high.v",
+            "sha256": "45d57b6879319140749bd4c790694ae83bbb23d7a14fcf375c58f5c8a3e9fec2"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/sd/AXI2SD.v",
+            "sha256": "f7a2a8dc47e00beed8069323f074aaee82eac6b4ca376617214961591745619d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/sd_dma_axis_writer.v",
+            "sha256": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cdc/axi32_async_cdc.v",
+            "sha256": "2bca7dfe422a87e3a0ce76e2f5a07658d952b271570bf9c83c1ae983447dcd85"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cdc/cpu_axi_quiesce_ctrl.v",
+            "sha256": "7e7df2de5d6ff5b19299c07ea388b757c065327e3e7c48fa94e73d609913b2bc"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/axi32_sync_drain_port.v",
+            "sha256": "91347eade3e6ca4b52e6991d0001e040018d5c640ba53148f02cd2492c07cc5e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/l2/l2_cache_core.v",
+            "sha256": "75d42483409e34377665f1a422f78f29457cea5fd08f6f1b642b651bcb9a90e9"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/l2/l2_line_axi_bridge.v",
+            "sha256": "49ae057d8d56aa1d4a31d8ca47ce8b5ec57fdf34143f36d50beacbac24572a8f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/cpu/l2/l2_axi_unified.v",
+            "sha256": "4de62ea3cd43b922d621305d6afc6e47d186db1dfdee65e30037b248c1affd48"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/d750_125/cpu125_pll.v",
+            "sha256": "08266fad32bd30f10012dfc19cface31679e9695f132f5f7430aab20deb1662b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/integration/npu50_pll.v",
+            "sha256": "df64ae3b23e9b7b8a4d023005a168c1f4707bcb3f7a84a6762cf473712ba13bb"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/d2el/VexiiRiscv.v",
+            "sha256": "f23eba417800be32f4f0201f7618c06197e17edbee2c0edeb820e04ae3b8fd46"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/d2el/D2elAxiMerge.v",
+            "sha256": "25d7e00c6cb5bfc82279fac900ff0d8e49d904ae3cdcc3f6cfba491ebfa09c28"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/d2el/D2elCpuAxi.sv",
+            "sha256": "5215c57ac7bcb50b7a457534ee49ee7c4d2d23fbb89e4ae30bf455815b3dfd79"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/d2el/d2el_axi64_l2_bridge.sv",
+            "sha256": "460bef0952a6f3250f99fe4c641327423417490c7fa014877020b75001400b7a"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/d2el/d2el_l2_maint_csr.sv",
+            "sha256": "cf3aebc70831f8fd8f0c2fd3ab04d48244854901da7e9cca7406cca4132c4687"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_irq_controller.v",
+            "sha256": "2d77946a47ec97db3bf4cae0f18f815e36970dcc2b2491e60d00c69b3eebe3c2"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_touch_irq.v",
+            "sha256": "f1448dd9c7443d00f2e980d4e5c46c630dbd6a0c01aae7008039fa6415fdc046"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/source/soc/soc_machine_timer.v",
+            "sha256": "b9968409aa0449eeefc41afa5b19bf0fdb13f7983eed88713d1d76777eaeb15e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/pc_w0_admission.sv",
+            "sha256": "cd34ebd87d9918f8de29de4401e5435b342b62242ea27c870bab1d7987cd6f70"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/gmii_rx_stage.sv",
+            "sha256": "449e4d572f10a0333ffc2f87f151e6b6e7b2900ee2face985582f44d390aa501"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/gmii_fcs_monitor.v",
+            "sha256": "0803f58dfb09557d39e51ef235632a94c50c1bc577144c53c14707c6817f8b90"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/gmii_packet_slot_cdc.sv",
+            "sha256": "a0dae771c3cc7ae7fefab7553493b6d9f6f7695be953886b9485cd4244ba8666"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/gmii_mac_packet_filter.sv",
+            "sha256": "ee45cd7e9e8e51498a0e1055893491fb5249aabb41f59658104b06b88bd52fc7"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/pgl_rgmii_rx.v",
+            "sha256": "f157f075da7f521b2ae1fb654cfa632450fe55c9ceffcf4ed0a604ec557e4f83"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/pc_video_udp_rx.v",
+            "sha256": "58f83b82a098d95cdbe21bae8c84eb1d3b407a00a277606d3004b9e28dc22508"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/ethernet_r0_return.sv",
+            "sha256": "e39b132c4853424feb4c80c15a58c6b31748135153e73a01099925447fdfe6ea"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/ethernet_video_link.sv",
+            "sha256": "a3a4faf73f9ff68a96a994ce90a64f1cabba4bf1a092017489c9bfdc36a8b9da"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/r0_mirror_tap.sv",
+            "sha256": "1e9dec9798ef26046459064ecacf131757c933dfbe77a844ac4803be85edbbd8"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/pgl_rgmii_r0_mirror_tx.v",
+            "sha256": "8fd420ccdffb9c5d42f1856e2607c1ee86c6169854840c386b61167b9aa44b27"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/mdio_clause22_master.v",
+            "sha256": "74f907328c1a815661e85dadaa81879e635927665e1512f6b8f8df83103a065b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/rtl8211f_mdio_init.v",
+            "sha256": "e2152dfc65b6bed2c28ea2810b08f06b86c0a75efa8a223a40404ab72a2bc763"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/pll/pll.idf",
+            "sha256": "57f172bd9f854b5ae5d4cc5fbf5f54e52328e13eab630bba3203a170843de4b6"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/ddr3_bist/ddr3_bist.idf",
+            "sha256": "97c050615bd411bb428aa377a35100e24de1371dd39716b1e3bff9fb97f1d675"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/ref_clock/ref_clock.idf",
+            "sha256": "d2fabc0ac1761c395b973df6c3ec714fd5f3ebcdc47d85320d73ca13314bfa92"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/ipcore/icmp_rx_ram_8_256/icmp_rx_ram_8_256.idf",
+            "sha256": "ba79a7d6cc2045ea41eb35327fc5cdca7fdde0bc7c4eca96452fd37dfd03a21f"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/async_fifo_gray.sv",
+            "sha256": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/axi_cdc_channel.sv",
+            "sha256": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/bbl_mac2_s8_apm.sv",
+            "sha256": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/bbl_mac2_s8_exact.sv",
+            "sha256": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/bbl_npu_yolo_post_candidate.sv",
+            "sha256": "87c197380d70cc29719d6e33b641896e69d0638d57f5b1c170a9c4d93693affc"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/npu_mmio_cdc.sv",
+            "sha256": "31180d1854bb777f96288c8e4d15f900734a954b7c9459ab652480ec090bcf69"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_activation_mirror_packets.sv",
+            "sha256": "d22d2d0f59d8e537f87fc809896b29e2395282e1907bbc86bc8f6003c5126091"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_camera_reader.sv",
+            "sha256": "16c11916719118ed1b7e6d3e3a6fe6b66bb66256edd3a9578bfc96384cad7b34"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_dma_read128.sv",
+            "sha256": "8a68840fb6cb8dae4cea5646df823060f9129597dc6d5a7c9cd75a905d4c4e2e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/soc_synth/p125_feature_mirror_packets_external.sv",
+            "sha256": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_frozen_ingress.sv",
+            "sha256": "e3d11e41b8d505100daf12deae399a2d68f62c4386009e79056c7880755371cd"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_chain_app.sv",
+            "sha256": "b726edc90cf2a28ecb982235a0befdbbff28d95d6f1596f144f948fb618d50eb"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_cpu_endpoint.sv",
+            "sha256": "168c9982c2dc2171fda31b1761beb31b11959fb24995389bd285adf3ad28b170"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_ddr_view4.sv",
+            "sha256": "6bfeb41bfd9675053746e24221fb6ecd30eedf88e11ce733b7647fae42ae03c8"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_descriptor.sv",
+            "sha256": "231ccc6711e844a7febdda4250f3033412c4593875cb9966d07aed02ca53792b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_fabric.sv",
+            "sha256": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_frontend.sv",
+            "sha256": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_job.sv",
+            "sha256": "9b9015e50e8324d3e3f3d3a0cfd0a50eff7b524dd06d4413b2be7adb4cd16da5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_prefix_shared.sv",
+            "sha256": "3e9c718b7f15e669be52f7727f14262a076f01f3dce9693be2a6c3967e8e1170"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_retire.sv",
+            "sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_graph74_upsample.sv",
+            "sha256": "55151b4531dba1e81d8844452b5a9da7903f33bc50ce0dfc10c1d130201079c8"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_ingress_mirrors.sv",
+            "sha256": "36564c0b6392d9f593059e91b19f890f857f654632c138416d7e19f4501a9702"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_linear_copy.sv",
+            "sha256": "50d0b991d0432da9cfb957012e612cc342d2a9f9a42769977abc4fb467cc7053"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/soc_synth/p125_mirror_storage_pool.sv",
+            "sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_mirror_writeback.sv",
+            "sha256": "fa3084dc5368ffffae7c0dc71a57d97c0f0bc26443406206ce4542e72f749c36"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_native_write_mux.sv",
+            "sha256": "86b9b999dbbbf5d5f7c0c09585191755fa48fe19c97294b336cadd7bd610994d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_packet_merge.sv",
+            "sha256": "759b0313b6c77106b6c3dcdcd609acb3b0f58ca71ddd107386d5e58e469bf242"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_pool5_stream.sv",
+            "sha256": "085c51def907dc198f3d72dc249cfbfd9fa42d57f739bb9fb4c3cb3aaffcad4b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_post_stream.sv",
+            "sha256": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_prefix_weights.sv",
+            "sha256": "a6f58cbd299b8dd9e9c0173983074af2ec3b6b6a8bfa9fe6a5af95bbd873e07d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_quant_copy.sv",
+            "sha256": "88eaf4e9b78f22c3d5cfc11dd6e6b18d5603239a9dc4310927a3beaf61f0e58b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_raster_reader.sv",
+            "sha256": "757f6411ae568d2255bfe3a34aa345fcf2a2a95461c6cee0fc4519162aae8d51"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_residual_ddr.sv",
+            "sha256": "c751cfbdd104138f6376cd02e3efb791cdb78502d364f0de9afcc84ffd92c6d5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_retire_channels.sv",
+            "sha256": "d57e528d66c5ddba23d5e59d2bd90417cb3cee93bcc8342dc2ab152c136c39b5"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_retire_pixels.sv",
+            "sha256": "acd0537c65cef8b5018a43da339afb8fdda397408554b74b95c14ed673d9fac2"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_rgb_frontend.sv",
+            "sha256": "f95bd90f39750d3eded29be06515438cda38d44b30542cd7c8072262bc92459d"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_rgb_window.sv",
+            "sha256": "3a0a607b4956dec4fe8c93e90917dd353672f24bc5c87d375222b3d1ec3feb3b"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/experiments/single_mirror_r1/soc_synth/p125_runtime_mirror_external.sv",
+            "sha256": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_runtime_weights.sv",
+            "sha256": "8c212d5028fb929285bf4ea0d0c2bb7edc8287715d9d1c5470a1ce4dd0541909"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_shared_compute4.sv",
+            "sha256": "5370cf42b4e40d7cc1d05f72f0de1563d8f8fa87a5beea921a2433d63c2c9aa6"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_sppf_stream.sv",
+            "sha256": "09c2ae94772edbe94d62dca0bf0e086413d71c0419b5b57e278162f6739527df"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_stream_fifo.sv",
+            "sha256": "e7846f6fbbe13c5eb963df030fc155a5a9c3df296394fc94bea81c85d5fc7dc6"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_stream_read_mux.sv",
+            "sha256": "884c5945f3aca30eebfe0ab3c9691cca5c6596a3079208405871c904e0a5d6de"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_unified_tagged_read_engine.sv",
+            "sha256": "4aa65c57a42297a08fbe0de9d129748afe6a3cb699ce74c9e56092bb9eae2de4"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_upper_sppf_storage_pool.sv",
+            "sha256": "986256ba26f1bac00a8b5739e141a81673b3600d7c7d7213db8da0431c343472"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/p125_window_gather4.sv",
+            "sha256": "7fbcc54633a04121d4aac80f91fff7471871d88232eb2671a3a9915fbaec61cb"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/P125AdaptiveCompute.sv",
+            "sha256": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/post_dfl16_pipeline.sv",
+            "sha256": "98dda33ee30fb2ba537acb8fe3408970670ba8e214a6d0c75c05b55c16937377"
+          },
+          {
+            "kind": "design",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/snapshot/npu/p125_c10/post_tile_ram128.sv",
+            "sha256": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175"
+          },
+          {
+            "kind": "constraint",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/main150_npu_d_strict.fdc",
+            "sha256": "4ed199ded5a852c81a6b376f743066a60cee768ef0dfb716dd08ccaaa8898cd1"
+          },
+          {
+            "kind": "constraint",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/D635_GSHARE_DECONGESTION.fdc",
+            "sha256": "9d7de8f4fc928818156f6333c02ab1133042613943ceb42139947a1d415f29c0"
+          },
+          {
+            "kind": "constraint",
+            "path": "A:/PDS-D750-p125-c10-integration-20261028/input/project/lcd_touch_pins.fdc",
+            "sha256": "808bd59274f97d36a58c8424521d1e08be230df21ed247bdf74bba4d9cad1ed5"
+          }
+        ],
+        "input_tcl_sha256": "85bfa420c64ad2c8c7e4e4abe5aabebc07246cfb48c2a9d5df40f11065ef4a82",
+        "baseline_manifest_sha256": "5f9105af1e1ce5bd869dd6fd93d2b9197ba3ca87591724744e8f50ed897410bc",
+        "resources": {
+          "lut": 105424,
+          "lutram": 12004,
+          "ff": 100961,
+          "drm": 408.5,
+          "apm": 569
+        },
+        "exit_code": 0,
+        "seconds": 882.969
+      },
+      "soc_netlists_local": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+          "bytes": 10123404,
+          "sha256": "6fceed43c38393807913af19324831acb0d327f1574b8b681ed581421e4d311d"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.netlist",
+          "bytes": 46355143,
+          "sha256": "1212629ad408295a36d611173c675ebb3a83132cdd18eb081a6204e327676b3a"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+          "bytes": 129660890,
+          "sha256": "5c05515ad6a437f4bc9124c821e29112e31d4de82c600c7bf126682027745613"
+        }
+      ]
+    }
+  },
+  "archived": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\RESULT.json",
+      "bytes": 8389,
+      "sha256": "8393278b633679aa0e5c7dd7f0644d270788f2a656915e9a59f4911bdab82b7c",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\nominal.log",
+      "bytes": 18722,
+      "sha256": "126b083055db10c6d6c8f7db3ddd4fdaeeea24666db284c44275933914a3645c",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\nominal.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\bresp.log",
+      "bytes": 2221,
+      "sha256": "6e95075b60e996a121484fff1e8a0aa48e33af9c4c8dcc4c9262522d0e14c139",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\bresp.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\corrupt.log",
+      "bytes": 2380,
+      "sha256": "4f4d9c58983b9b4c717aeb74b3f93102038abef2bf6325c3e91124763cc8146c",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\corrupt.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\compile.log",
+      "bytes": 2727,
+      "sha256": "9d7bbc9e429712f52efd40243b3ee9a3b30b604adde03315f803bd75b54ff7a3",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\metrics.json",
+      "bytes": 187,
+      "sha256": "e4f7778a1b9aff9bb929abdbb49aa2cd9d3436b5d95b335533a9e2966ae9ef8a",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\metrics.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\payload.bin",
+      "bytes": 512,
+      "sha256": "dc15994394374ed3e90d250afd6cc3d8f228c5ed9a7d03e94f28bc197e85c1fc",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\payload.bin"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\feature_512_bytes.memh",
+      "bytes": 2048,
+      "sha256": "7c704c141dbea6edeb67aa6dbc3792f704f21aa29e476e54cfbebd5bfe03d603",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\feature_512_bytes.memh"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\sd_payload_card_model.sv",
+      "bytes": 3151,
+      "sha256": "5847cba6127a98dbf08da5b93458acdcf18b8cfef4dd072a3342cc13b12defe7",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\sd_payload_card_model.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\loader_host\\RESULT.json",
+      "bytes": 893,
+      "sha256": "f4619a490a25321bcec2f83016236fe7e8fc43373aa8e25399dff1a740cad943",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\loader_host\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\loader_host\\run.log",
+      "bytes": 474,
+      "sha256": "da7682866f5163170dd29c00f70455d085c76fe5c87fe6156e574d81fc0fd8dc",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\loader_host\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\loader_host\\SHA256SUMS",
+      "bytes": 490,
+      "sha256": "439d65e37344b6e86a49f2216a2501baba6c59f5bb7e529b89370c9662c6821d",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\loader_host\\SHA256SUMS"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\C10_FIRMWARE_BUILD_RESULT.json",
+      "bytes": 2242,
+      "sha256": "4254fb7cda3f52126ce57fca12c38a54d1bc09d6d929916ecec34355898c02b8",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\C10_FIRMWARE_BUILD_RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\SHA256SUMS",
+      "bytes": 535,
+      "sha256": "4dc9579e7f712197cc2a4d6ef7985f71ef68dcaad6ac1bb2acaf179935c453fc",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\SHA256SUMS"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\freertos_demo.elf",
+      "bytes": 699796,
+      "sha256": "4f48d29c49ea54c3b2d9b9e6286f1792d363cdac5b5ceeaecf739e520ebbc7e4",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\freertos_demo.elf"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\freertos_demo.app.bin",
+      "bytes": 133420,
+      "sha256": "346b1113ed1780329b611518fffef388f8103dc34ec5ae7918787f3496dbbf53",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\freertos_demo.app.bin"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\freertos_demo.bin",
+      "bytes": 135028,
+      "sha256": "de626d08cf7dc27d692284115ec1edb4bc0df4146031706354072ed88ac8b689",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\freertos_demo.bin"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_controller_r5\\firmware_uncached\\freertos_demo.map",
+      "bytes": 99725,
+      "sha256": "c1420a1f9dd2f99ab2af6e111d3788ed622cda3ac9b5b8487dacba6523f9793c",
+      "archive": "evidence\\C10_SD_CONTROLLER_DDR_20261029\\firmware_uncached\\freertos_demo.map"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\CANDIDATE.json",
+      "bytes": 846,
+      "sha256": "9da319f118f45429ec38513e52d7439cbe7c2758d88f121ef31563c3838132a3",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\CANDIDATE.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\p125_graph74_frontend.sv",
+      "bytes": 25851,
+      "sha256": "b3f42a3264d6421d0aed7d7a472765c2aa78c07516b1f27c271737bfc029e40c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\p125_graph74_frontend.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\RESULT.json",
+      "bytes": 2711,
+      "sha256": "adeb7681bb7f93b99535b1d70aa19751ee03a294c8583c42594b8568509ac9d8",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_ms3\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\compile.log",
+      "bytes": 7444,
+      "sha256": "defccd0d98f1858a6e227b7254b974b6076d2f106ca0f2aa3e690d98aaa68f39",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_ms3\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\run.log",
+      "bytes": 8469,
+      "sha256": "f31cb2389908b22ec09ca2084cd5a1dc5b4169f2dc6ea676993320c242ce6f02",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_ms3\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_ms\\RESULT.json",
+      "bytes": 2699,
+      "sha256": "38d308e52c3d6835cd1eabe5da8f9f7ff80c105725f2e573bcdb4fcc7027a154",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_ms\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_ms\\compile.log",
+      "bytes": 7444,
+      "sha256": "8c44efdf45cd5b6fedf0d697605b0974da47188bf789a36f556efc2681da4e7a",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_ms\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_ms\\run.log",
+      "bytes": 8471,
+      "sha256": "44c93d0c91a115ce1d4ff9960fff9df47d83b3779eeb3500562e1bda9c3b38c1",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_ms\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_vlt\\RESULT.json",
+      "bytes": 2405,
+      "sha256": "490bfd333ab18d8ddbc96b3f162400a6b3bdb149a73be430577c7250866a28fc",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_vlt\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_vlt\\compile.log",
+      "bytes": 23836,
+      "sha256": "54dab8b74b3b8b99e96e1fee2deacf52bd37d31e3e49610084bf64617a8041db",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_vlt\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_vlt\\run.log",
+      "bytes": 557,
+      "sha256": "7d5b772b6ef0a23961514a80f2cbbc723f5eca17f127eb8afe786c6cb72d51f8",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_vlt\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_vlt2\\RESULT.json",
+      "bytes": 2391,
+      "sha256": "b8706c66b24a48c0515dd3b80fd06bdb96f57fa410c73c2d5f64a255f3730c50",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_vlt2\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_vlt2\\compile.log",
+      "bytes": 27479,
+      "sha256": "ae16d4fdda7c0996ba8dc82fcdbe819242c90d807201848dff03610113d6db13",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_vlt2\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_vlt2\\run.log",
+      "bytes": 559,
+      "sha256": "f5e31b1ab4b6371d60798e412f01e3911ab19bd59f7a35e5243c8599c1c391b2",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_vlt2\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\full74_romfixed\\RESULT.json",
+      "bytes": 14580,
+      "sha256": "39a2a7617383c33ab995cb67454fb236bc0c7a20f5e0dc24fd4bb85b473a503f",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\full74_romfixed\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\full74_romfixed\\run.log",
+      "bytes": 154210,
+      "sha256": "c78c9ee3c661b5572cca7829abf8ee2c4866643354e779d48b45c8816a6d4757",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\full74_romfixed\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\full74_romfixed\\sources.f",
+      "bytes": 11826,
+      "sha256": "541b7467312d6306e9054e72f485cfbd6fb32786c33bb71b482b5e550299e58c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\full74_romfixed\\sources.f"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\RESULT.json",
+      "bytes": 575,
+      "sha256": "4705c9e3f6449088e86a970394a4513d4cccc6b5a66a8969998f735ed861509d",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\run.tcl",
+      "bytes": 1043,
+      "sha256": "c49b43de86eea2e0e21ca22503c5138b5f1fe8e47ba2c9a19aed91b798bd9767",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\run.tcl"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\frontend.fdc",
+      "bytes": 57,
+      "sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\frontend.fdc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\pds.log",
+      "bytes": 3897410,
+      "sha256": "9ea709e7aaca30987097aabda9e1d8e4d4b76cb688971c69225d3d20eaaaa597",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\pds.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend.snr",
+      "bytes": 74247,
+      "sha256": "657f2f67775d69a44677c1470df0a0c8114e99fdd60c7fd6fafab8549bcaeb09",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\p125_graph74_frontend.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_exception.snr",
+      "bytes": 4744,
+      "sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\p125_graph74_frontend_exception.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\apm_drm_hrm_lutram_utilization.log",
+      "bytes": 109005,
+      "sha256": "e850a3d00250a44f696fe31a3bf0a56b45db56cb351fd28b570170e8e7a529c9",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\baseline_synth\\apm_drm_hrm_lutram_utilization.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\RESULT.json",
+      "bytes": 568,
+      "sha256": "d0261154f3bfc91e845cd1f9517cb1d7ebab17d0a402d3d9f19cffc6e79d68d5",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\run.tcl",
+      "bytes": 1046,
+      "sha256": "51f5a6d49f9ac68ab6d267dc29c1e91b2570e08f0ce9759223fc5a79d22a479e",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\run.tcl"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\frontend.fdc",
+      "bytes": 57,
+      "sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\frontend.fdc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\pds.log",
+      "bytes": 4021826,
+      "sha256": "89502df173b9f5693ce31b21e61869200c51e5bdf05a70d1a09d630530074b1a",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\pds.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend.snr",
+      "bytes": 73659,
+      "sha256": "dbe7f7101738a8693df1d4a487e2c8bd6a1d712f221aab853c8f222e01ec3541",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\p125_graph74_frontend.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_exception.snr",
+      "bytes": 4744,
+      "sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\p125_graph74_frontend_exception.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\apm_drm_hrm_lutram_utilization.log",
+      "bytes": 109005,
+      "sha256": "e45de86c2ae551f01e323aebb8be96086d9749437d61bf29412a7f9d0b4a88a1",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_stripe_r1\\candidate_synth\\apm_drm_hrm_lutram_utilization.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\CANDIDATE.json",
+      "bytes": 1548,
+      "sha256": "85c86bb3d91fa037285a4cf1ab249904901a98f36491e052ba6de80c079090ae",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\CANDIDATE.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_feature_mirror_packets_external.sv",
+      "bytes": 3226,
+      "sha256": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\p125_feature_mirror_packets_external.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv",
+      "bytes": 5073,
+      "sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\p125_mirror_storage_pool.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_runtime_mirror_external.sv",
+      "bytes": 7442,
+      "sha256": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\p125_runtime_mirror_external.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_ms\\RESULT.json",
+      "bytes": 2859,
+      "sha256": "32a88a4feef3ad60507dfa2975d23e8ef5205909f8b92e6e9993606e4009a583",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_ms\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_ms\\compile.log",
+      "bytes": 1691,
+      "sha256": "0a83fc7068988a65d1017475419492014b3c4bb39560f7e9e76e9145ae1ce523",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_ms\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_ms\\run.log",
+      "bytes": 2280,
+      "sha256": "7ff11fc6e394c0adf3c85898aa7f7f14e560488d97674108a998bc55021f6556",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_ms\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\RESULT.json",
+      "bytes": 2820,
+      "sha256": "a4358da603f81bc62d21c1b003871e020d50476a02c4c9dc23afd3ffc3c6bd53",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_ms\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\compile.log",
+      "bytes": 1686,
+      "sha256": "e27b8220533bc1db923ba8dc4e297c4480ad7e2bd8fb0c67ccc54dd6cdccc63c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_ms\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\run.log",
+      "bytes": 2284,
+      "sha256": "606e7cc5a56d62db9b245f91b8cc1773422fd513c0abdf6d8948a77db3c00880",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_ms\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_vlt\\RESULT.json",
+      "bytes": 2562,
+      "sha256": "271e12310ca4db4d50c2e7dfc20b8db34a1f4a694527314c56d57c24f3a914fa",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_vlt\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_vlt\\compile.log",
+      "bytes": 13082,
+      "sha256": "f3a197edf2b881ab7dcfd0add2fed5fe2eb4eaffa5b9c559b87650a7da85c121",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_vlt\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_vlt\\run.log",
+      "bytes": 300,
+      "sha256": "8dc07d9241c240af0fe8c5a79218d8f6c01250aacee54b6159ada0cfa87918b1",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_vlt\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_vlt\\RESULT.json",
+      "bytes": 2518,
+      "sha256": "fce127e1f6cd341b0b79bc1bbee8e99d47c6899eab734f7a68b40446880fb1f5",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_vlt\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_vlt\\compile.log",
+      "bytes": 11932,
+      "sha256": "990bec86467f00a27d9c08247fb1ed57ea5014189e625cb0dae2bb867fcd0e49",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_vlt\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_vlt\\run.log",
+      "bytes": 300,
+      "sha256": "f2e04b5299f1de1800ffe792c0625516a588562e6ff5e1fababc74f2337656f2",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_vlt\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\full74\\RESULT.json",
+      "bytes": 15710,
+      "sha256": "6fad63f1c5286d5864957cb1246f36a9c7f5d67e9a2ba146faf20c94c27dfa3e",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\full74\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\full74\\compile.log",
+      "bytes": 537998,
+      "sha256": "e93e17e255f0c248d7c574517dc32db63cc464d33ef3c733dd35db86946434d2",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\full74\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\full74\\run.log",
+      "bytes": 165556,
+      "sha256": "8b3a09f6af538e75d80b076c8900a0fb1530caff3cf4a655105fec465a92af8b",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\full74\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\full74\\sources.f",
+      "bytes": 11780,
+      "sha256": "a54bfe4bbbad409b9b24720923231347f03828dc11013a84afc289987e9aafdb",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\full74\\sources.f"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\RESULT.json",
+      "bytes": 872,
+      "sha256": "b6629e20ebc5977ab701798b6f832735b21c0987995c2a1715358e9c2c763d8f",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\run.tcl",
+      "bytes": 927,
+      "sha256": "2f5825e18602cc62d3f4849646190772d53c67836134c8f2ba70f225223c218f",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\run.tcl"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\frontend.fdc",
+      "bytes": 57,
+      "sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\frontend.fdc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\pds.log",
+      "bytes": 645884,
+      "sha256": "5c1fba44d2a19412185653a8db56ddd85e7d51a71672afa7eaa0b115467f55f7",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\pds.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool.snr",
+      "bytes": 62410,
+      "sha256": "370676f3595ef1e3ed8a47d69aba60dd817ad0ecf2c6ebb004d363301c5a4c53",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\p125_mirror_storage_pool.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_exception.snr",
+      "bytes": 4744,
+      "sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\p125_mirror_storage_pool_exception.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\baseline_synth\\prj_tasks\\syn_1\\synthesize\\apm_drm_hrm_lutram_utilization.log",
+      "bytes": 13710,
+      "sha256": "1a743a637045efa83c4d89f30f049504cced59517bf2bbe1e6b2fba76d6b460d",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\baseline_synth\\apm_drm_hrm_lutram_utilization.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\RESULT.json",
+      "bytes": 864,
+      "sha256": "36ad6c078ca7685335bf190b346aebad10e18832856fff465498365b21aed601",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\run.tcl",
+      "bytes": 930,
+      "sha256": "bfad11d5ba3102ffec47809c279e110fc13541568baabbb058d902da64d4e2cc",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\run.tcl"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\frontend.fdc",
+      "bytes": 57,
+      "sha256": "99cbe994029e43deb8338337dcc26fa159d5d6504c42d5e2e1e98af5c5ed0a0c",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\frontend.fdc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\pds.log",
+      "bytes": 643262,
+      "sha256": "af4e28f74239e9b8f30fe9f2e33bff09945a91288f4334a8849cec10bb908d24",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\pds.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool.snr",
+      "bytes": 61430,
+      "sha256": "16689c5ed1234c24fbf8066621d23a91dd093910beb7faa4446bc315706e8fd9",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\p125_mirror_storage_pool.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\p125_mirror_storage_pool_exception.snr",
+      "bytes": 4744,
+      "sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\p125_mirror_storage_pool_exception.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_synth\\prj_tasks\\syn_1\\synthesize\\apm_drm_hrm_lutram_utilization.log",
+      "bytes": 9505,
+      "sha256": "f53f2edeba22db91423d8ae85599d4e57c3b500d4b962c1f6ec80cdb3c53ce0d",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\candidate_synth\\apm_drm_hrm_lutram_utilization.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\RESULT.json",
+      "bytes": 62513,
+      "sha256": "7130dc8cc91b16ebed25ce6a3b214581a549141ec7909fbd945f2bc32e7acf09",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\run.tcl",
+      "bytes": 25897,
+      "sha256": "85bfa420c64ad2c8c7e4e4abe5aabebc07246cfb48c2a9d5df40f11065ef4a82",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\run.tcl"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\pds.log",
+      "bytes": 17407968,
+      "sha256": "e0888a2ed14267b81607d9f6658fd6cd8f9f20f0e95ec5265714e2f1a3e56800",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\pds.log.gz",
+      "encoding": "gzip",
+      "archive_bytes": 308889,
+      "archive_sha256": "490b2fa7b4487068dccf25169f86dd2b07fa04adf28a2e3069d1e934973b6b19"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration.snr",
+      "bytes": 242843781,
+      "sha256": "9017d98681b4e67a384a4793d33db4fee3b9791a99fdc70a3a8274e219a92bcc",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\d750_b044_lcd_touch_integration.snr.gz",
+      "encoding": "gzip",
+      "archive_bytes": 2683636,
+      "archive_sha256": "f073df840091963f0b0726c21c82ff33001c5b4117a3accefd59dcc504b938df"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_exception.snr",
+      "bytes": 41098081,
+      "sha256": "919ab784d1145197eb3361d50a795fb10aeafcbe144ad709a2747669c361f589",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\d750_b044_lcd_touch_integration_exception.snr.gz",
+      "encoding": "gzip",
+      "archive_bytes": 449581,
+      "archive_sha256": "0ae57bcfe72cfa18b435147edf8db13a2761f0b0356753878afdf8405ccd6f11"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\apm_drm_hrm_lutram_utilization.log",
+      "bytes": 945965,
+      "sha256": "a2cd3f8ae439afb282145fb09950e5092d92717df6031fdeeced77f9202b1226",
+      "archive": "evidence\\C10_CAPACITY_PORTS_20261029\\single_mirror_r1\\soc_synth\\apm_drm_hrm_lutram_utilization.log"
+    }
+  ],
+  "reproduction": "Use each archived RESULT command with a new output directory; candidate generators remain in experiments/c10_single_*"
+}

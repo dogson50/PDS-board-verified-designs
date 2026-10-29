@@ -1,0 +1,34 @@
+{
+  "status": "UNVERIFIED_CANDIDATE",
+  "source_hashes": {
+    "p125_feature_mirror_packets_external.sv": {
+      "baseline_sha256": "9935218201aa6a1fde8cf5c6f106c5d20cb0cea03824e4b86866a78d86a9aabd",
+      "candidate_sha256": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1"
+    },
+    "p125_runtime_mirror_external.sv": {
+      "baseline_sha256": "577fbcaa071e2f795f540c18746a7f12a0445538696aa6a628c96b4e0d5ab3f9",
+      "candidate_sha256": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2"
+    },
+    "p125_mirror_storage_pool.sv": {
+      "baseline_sha256": "eeb55ef0631942d06992b4592ed7557ec44e1f21d54a706b4e4d8dfffaf8137a",
+      "candidate_sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502"
+    }
+  },
+  "hypothesis": "Remove second four-row mirror slot in every phase, keep two banks/paired reads and both prefix/chain clients",
+  "physical_segments_removed_per_bank": "second 1024x128 plus 512x128 replaced by one 256x128 segment",
+  "logical_payload_bits_removed": 327680,
+  "estimated_drm36k_delta_width_aware": -8,
+  "ddr_bytes_delta_expected": 0,
+  "new_protocol": "next stripe may fill only after previous stripe read is captured; DDR output queues and final B Fence unchanged",
+  "reject_if": [
+    "cross-tool port mismatch",
+    "Full74 mismatch or deadlock",
+    "no actual module DRM reduction",
+    "whole-SoC repack cancels benefit"
+  ],
+  "budget_seconds": {
+    "directed": 90,
+    "full74": 900,
+    "module_synthesis": 180
+  }
+}

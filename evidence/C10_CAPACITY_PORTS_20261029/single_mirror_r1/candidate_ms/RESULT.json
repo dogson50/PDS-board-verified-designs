@@ -1,0 +1,60 @@
+{
+  "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+  "stage": "modelsim",
+  "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv",
+  "sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+  "steps": [
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "exit_code": 0,
+      "seconds": 0.046
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\modelsim.ini",
+        "-work",
+        "work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\model_source.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_feature_mirror_packets_external.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_runtime_mirror_external.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_mirror.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 0.063
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\candidate_ms\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_single_mirror",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 1.437
+    }
+  ],
+  "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_mirror_storage_pool.sv": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_feature_mirror_packets_external.sv": "2936f4828bf7d796fa4bade255ec5eb511653fd961d2545619210a396adf3df1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\p125_runtime_mirror_external.sv": "1136920f25514a46e4e10d5364054eb3c06de54edcd3f595f330f6bdc4db54c2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_mirror.sv": "89c32e4da5cb10f17163dc28801b2344f3e89d9c0aef00e62d7ee30a5392de50"
+  },
+  "modelsim_transform": "Move two forward declarations only; same transformation on baseline/candidate",
+  "model_source_sha256": "973f75496bf91c2cd5fb0480ffcfe491535745c196ebd28f276ac07c9a884502",
+  "status": "PASS",
+  "markers": [
+    "# C10_SINGLE_MIRROR_PORT_PASS prefix=2560,2560 generic=5120 stalls=2666 cycles=19938"
+  ]
+}

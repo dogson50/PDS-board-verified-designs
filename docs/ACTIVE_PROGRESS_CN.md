@@ -1,5 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 12:28：SD 控制器闭环通过，单 Stripe 容量候选验证中
+
+- 实际FEATURE前512字节，SHA256 `dc15994394374ed3e90d250afd6cc3d8f228c5ed9a7d03e94f28bc197e85c1fc`，经独立卡模型CMD/DAT引脚、正式`sd_sectors_high`、`AXI2SD`及FIFO、生产writer、共享DMA4DDR/AXI进入DDR模型，再R2读回，CRC32 `4811590c`通过。13条SD命令、1扇区、AW/B/AR各1；BRESP故障由控制器CSR捕获，DDR第17字节篡改被读回检查检出。仅`RTL_SD_CONTROLLER_DDR_MODEL`，不是SD卡/PHY/实板PASS。测试平台原2ms预算不足以覆盖真实慢时钟初始化，后改100ms；扇区计数等独立卡最后tail边沿再采样。生产RTL未改。
+- 既有2KiB writer闭环因测试平台变化重跑通过，仍512words/1524周期/CRC `5a19e07e`及两项负测试。Verilator5.020在裁剪inactive generate前解析层级名，runner现加入真实SD模块定义，没有伪造stub。
+- 权重并发审计：generic预取双槽与chain双Context、Packet Queue已有同池复用；chain仍需1024+4096权重words，另四Packet页保持独立1R1W。仅关闭预取不能直接删除这些物理页，不实施无收益的Context删除。
+- 隔离候选`experiments/single_stripe_r1`仅串行化generic A填充/读取，chain两个Context及双Stripe保留。32组lower A从512×72降为256×72，逻辑容量减少589824bit；紫光IP规则在宽度>36时仍选择36K，不能提前声称实际释放16DRM。相同端口测试在ModelSim2020.4与Verilator5.020中原版/候选均通过，28命令/15136次输入，含K2304、native K144、双Context chain及反压；原版23906周期，候选26104周期。该测试不含真实MAC输出。
+- 候选CPU/FreeRTOS Full74运行中，复用r13平台及r17固件；首次隔离运行漏复制post两份ROM，已保存日志并停止，补ROM后复用同源程序，不重复编译。不将缺ROM运行称为RTL失败。随后才做PDS模块综合；若72bit端口使实际DRM无收益，立即淘汰，不做整机综合或P&R。
+- 当前整机仍DRM410/415、LUT107620、LUTRAM13396、APM569；CPU125/NPU50及正式RTL/PLL/FDC/Cache未改。V1、CPU175、main、上游、r17保留，禁止Push/上板。
+
 ## 2026-10-29 11:32：SD AXI/DDR 闭环通过，暂停 Upper SPPF
 
 - CPU125/NPU50、正式 RTL/Cache/PLL/FDC 未改。r17 的 CPU/FreeRTOS SIM_ONLY Full74 继续作为冻结功能基准；本轮未重跑它，也未启动 P&R 或占板。
@@ -176,4 +185,13 @@
 
 - r2/r3/r4b/r4c/r4d/r4e/r4f 及相关诊断目录均已登记状态、日志 SHA 和复现入口；r4f、r13/r17 当前证据和所有 Golden 输入保留。保护的 CPU175 PDS 进程 PID `63304` 未终止。
 - 本轮对白名单中的已终结、可重建 Verilator `obj` 做了安全清理：删除 `36` 个目录、释放 `8,174,680,657 B`（约 `7.613 GiB`）。原始日志、失败原因、RESULT、源码/输入 SHA、r4f、r13 和 r17 目录均保留；完整清单记录在 `evidence/EXPERIMENT_CLEANUP_REPORT_20261029.json`。
+
+# 2026-10-29 快速资源收敛：Mirror止损，成对A物理Bank筛选
+
+- Mirror单槽原Full74在532.563秒内完成，74/63/4及17,555,200字节Golden通过。此前op48日志停顿来自stdio缓冲，未重启。其功能测试继承r13 CPU/UI170、NPU100，不能作为CPU125/NPU50资格。
+- Mirror模块20→12 DRM、LUT2260→2083；唯一整机综合882.969秒完成：DRM410→408.5、LUT107620→105424、LUTRAM13396→12004、APM569。综合仍有真实时序违例，不是STA PASS，不进入Placement/Route。
+- 实际VM实例枚举显示：mirror -8 DRM，被CPU +2、A-bank +1、shared-weight +2、RGB +1、fabric +0.5抵消，净-1.5。原始网表/ADF保留，逐实例证据见`evidence/C10_CAPACITY_PORTS_20261029/MIRROR_MAPPING_DELTA.json`。停止Mirror单独路线，不重复综合。
+- 新方案把32个256×72虚拟A行真正合成16个512×72物理Bank，compact读写分两拍，native两行18bit配对；保留双Context、全部权重/Packet端口及完整算子。隔离原型PDS实测32→16 DRM，LUT849→1348，尚非整机收益。
+- frontend首版定向测试定位到odd行在第二拍误用提前更新的carry；只改隔离生成器，将carry延后到odd-half边沿更新。rev2 ModelSim/Verilator同激励均PASS：28 commands、15136 accepted、5058 stalls、44797 cycles；实际frontend模块PDS正在筛选，未通过资源门禁不运行Full74。
+- SD真实控制器512B→DMA→DDR模型成果冻结，本轮不扩展文件系统。不Push、不占板，不修改V1/CPU175/main/上游。
 

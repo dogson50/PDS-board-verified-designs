@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T11:32:00+08:00",
+  "updated_at": "2026-10-29T13:00:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "SD_AXI_DDR_CRC_PASS_UPPER_LUT16_PAUSED_RESOURCE_GATE_BLOCKED",
+  "phase": "PAIRED_A_MODULE_86_DRM_PASS_FULL74_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -29,6 +29,7 @@
     "full74_evidence": "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json",
     "firmware_compatibility": "R17_ELF_BUNDLE_PASS_CPU_FREERTOS_SIM_ONLY_FULL74_BOARD_PAYLOAD_PENDING",
     "sd_writer_axi_ddr_readback": "PASS_RTL_AXI_DDR_MODEL_NOT_SD_CONTROLLER_OR_BOARD",
+    "sd_controller_axi_ddr_readback": "PASS_512B_NATIVE_SD_CARD_MODEL_NOT_BOARD",
     "cdc_io_review": "PENDING",
     "pnr_multicorner_sta": "PENDING_POST64_STOPPED_UNROUTED",
     "bitstream": "PENDING",
@@ -36,15 +37,39 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": null,
+  "active_run": {
+    "kind": "PAIRED_A_FRONTEND_CPU_FREERTOS_SIM_ONLY_FULL74",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2/full74",
+    "do_not_restart": true
+  },
+  "experiment_policy": {
+    "order": ["MODULE_FUNCTION", "MODULE_SYNTHESIS", "FULL74", "SOC_SYNTHESIS", "PLACEMENT", "CONTROLLED_ROUTE"],
+    "exploratory_soc_drm_max": 395,
+    "max_heavy_tasks": 1,
+    "full74_budget_seconds": 900,
+    "sd_controller_512b": "FROZEN_PASS_NO_FILESYSTEM_EXPANSION"
+  },
+  "latest_sd_controller": {
+    "status": "PASS_RTL_SD_CONTROLLER_DDR_MODEL",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_controller_r5",
+    "payload_bytes": 512,
+    "payload_sha256": "dc15994394374ed3e90d250afd6cc3d8f228c5ed9a7d03e94f28bc197e85c1fc",
+    "crc32": "4811590c",
+    "native_commands": 13,
+    "sectors": 1,
+    "axi_aw_b_ar": [1,1,1],
+    "bresp_error_propagation": "PASS",
+    "readback_corruption_detection": "PASS_EXPECTED_FATAL_WORD4",
+    "board": "PENDING"
+  },
   "current_blockers": [
-    "Full74 CPU/FreeRTOS SIM_ONLY r17 is PASS; real SD-controller/card payload loading and board DDR remain PENDING",
-    "SoC DRM410/415 still lacks credible P&R margin; join72 rejected and lut16 paused before Full74/SoC synthesis",
+    "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
+    "Mirror SoC synthesis reduced DRM410 to408.5/415 only; no Placement/Route qualification. Paired physical A banks are under module resource screening",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Upper SPPF passes identical ModelSim stimulus for both sources; Verilator full-module enable scheduling differs even without DFG. Minimal generate passes. Candidate paused. Cleanup byte summary failed after removal; path/archive audit recovered, byte totals explicitly unknown.",
-  "next_action": "Prioritize storage capacity/port/concurrency reduction. Prove mirror/retirement/runtime simultaneous lifetimes and ports before implementation. Extend passing SD writer/W2 AXI/DDR/R2 test to real SD controller separately. No join72 rerun, lut16 Full74/SoC synthesis or P&R at DRM410/415.",
+  "last_failure": "A single-stripe function PASS but zero physical DRM gain (102 remains 102), +29.7% cycles: rejected before SoC synthesis. Upper-SPPF cross-tool discrepancy remains isolated and rejected from the active pipeline.",
+  "next_action": "Finish the unique bounded paired-A Full74; module mapped DRM102 to86 is confirmed. Only if Full74 passes, run one CPU125/NPU50 whole-SoC synthesis. No Placement until actual margin and timing/CDC review. SD512B frozen; archive and whitelist-clean completed caches.",
   "latest_sd_axi_ddr": {
     "status": "PASS_RTL_AXI_DDR_MODEL",
     "evidence": "evidence/C10_SD_AXI_DDR_20261029/RESULT.json",
@@ -52,7 +77,7 @@
     "axi_aw_b_ar": [4,4,4], "axi_write_read_beats": [64,64],
     "bresp_error_detection": "PASS",
     "readback_corruption_detection": "PASS_EXPECTED_FAILURE_WORD4",
-    "sd_controller": "PENDING", "board": "PENDING"
+    "sd_controller": "SEPARATE_512B_PASS_RTL_CARD_DDR_MODEL", "board": "PENDING"
   },
   "latest_storage_cleanup": {
     "evidence": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_STORAGE.json",
@@ -61,6 +86,49 @@
     "note": "No invented byte/file totals. Generated sources archived and SHA-verified before bounded cache removal; summary arithmetic failed and audit was recovered."
   },
   "architecture_screen": {
+    "single_a_stripe": {
+      "status": "REJECTED_ZERO_PHYSICAL_DRM_GAIN",
+      "module_drm_baseline_candidate": [102,102],
+      "module_lut_baseline_candidate": [14612,14625],
+      "full74": "PASS_SIM_ONLY_CPU170_NPU100_NOT_TARGET_CLOCK_QUALIFICATION",
+      "cycles_baseline_candidate": [5335458,6921433],
+      "soc_synthesis": "NOT_RUN_REJECTED"
+    },
+    "single_mirror_slot": {
+      "status": "REJECTED_STANDALONE_INSUFFICIENT_SOC_DRM_MARGIN",
+      "module_drm_baseline_candidate": [20,12],
+      "module_lut_baseline_candidate": [2260,2083],
+      "module_lutram_baseline_candidate": [160,80],
+      "full74": "PASS_SIM_ONLY_CPU170_NPU100_NOT_TARGET_CLOCK_QUALIFICATION",
+      "ops": 74, "conv": 63, "detections": 4,
+      "cycles_baseline_candidate": [5335458,5716916],
+      "candidate_ddr_aw_b_ar": [18361,18361,43447],
+      "verified_bytes": 17555200,
+      "full74_run_seconds": 532.563,
+      "soc_synthesis": {"status": "PASS_SYNTHESIS_ONLY_NOT_STA", "seconds": 882.969,
+        "drm": 408.5, "lut": 105424, "lutram": 12004, "ff": 100961, "apm": 569,
+        "evidence": "evidence/C10_CAPACITY_PORTS_20261029/single_mirror_r1/soc_synth/RESULT.json"},
+      "mapping_delta": {"mirror": -8, "VexiiRiscv": 2, "frontend_A": 1,
+        "shared_weight_pages": 2, "RGB_frontend": 1, "fabric": 0.5, "net": -1.5,
+        "evidence": "evidence/C10_CAPACITY_PORTS_20261029/MIRROR_MAPPING_DELTA.json"},
+      "pnr_allowed": false,
+      "placement_route_sta_bitstream_board": "PENDING"
+    },
+    "paired_a_frontend": {
+      "status": "MODULE_SYNTHESIS_86_DRM_PASS_FULL74_RUNNING",
+      "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2",
+      "source_sha256": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a",
+      "prototype_drm": [32,16], "prototype_lut": [849,1348],
+      "integrated_directed": {"modelsim": "PASS", "verilator": "PASS", "commands": 28,
+        "accepted": 15136, "stalls": 5058, "cycles": 44797},
+      "first_revision": "FAIL_COMPACT_ODD_ROW_CARRY_UPDATED_BEFORE_SECOND_HALF; isolated generator delays carry update to odd-half edge",
+      "module_synthesis": {"seconds": 75.811, "drm": 86, "lut": 16223, "lutram": 1152,
+        "ff": 4467, "apm": 7, "estimated_fmax_mhz": 111.5573,
+        "synthesis_setup_ns": 11.036, "synthesis_hold_ns": 0.642,
+        "primitive_enumeration": "86_DRM36_EQUALS_REPORT", "physical_sta": "PENDING"},
+      "full74": "RUNNING_900_SECOND_BUDGET_INHERITED_CPU170_NPU100_SIM_ONLY",
+      "soc_synthesis": "NOT_RUN"
+    },
     "join72": {
       "status": "REJECTED_ZERO_DRM_GAIN_NO_FURTHER_FULL74_OR_SOC_SYNTHESIS",
       "evidence": "evidence/C10_JOIN72_SCREEN_20261029/DECISION.json",

@@ -1,0 +1,4353 @@
+{
+  "scope": "ACTUAL_SYNTHESIS_NETLIST_PRIMITIVE_ENUMERATION_NOT_PHYSICAL_LOCATION",
+  "baseline": {
+    "netlist": "A:\\PDS-D750-p125-c10-integration-20261028\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+    "netlist_sha256": "65eabcf72fbb7e382c8d6b14e21dc43dc10d30d54dafb52c1a34f8aa43dfcfe3",
+    "report_sha256": "dd8c3e10e853e4977c0adf8400572c90e0ae9b361d31fa2ac2d0c60a9a52cc28",
+    "drm_equivalent": 410.0,
+    "primitive_counts": {
+      "GTP_DRM36K_E1": 398,
+      "GTP_DRM18K_E1": 24
+    },
+    "groups": {
+      "p125_stream_fifo_block_2": 8,
+      "p125_stream_fifo_block_3": 4,
+      "p125_feature_storage_pool": 30.0,
+      "p125_stream_fifo_block": 4.5,
+      "p125_residual_ddr": 2,
+      "p125_graph74_upsample": 4,
+      "p125_mirror_storage_pool": 20,
+      "p125_stream_fifo_block_1": 4.5,
+      "p125_rgb_frontend": 1,
+      "p125_retirement_storage_pool": 8,
+      "p125_graph74_frontend/abank": 31,
+      "p125_graph74_frontend/paired_weight_pages": 30,
+      "p125_graph74_frontend/shared_weight_pages": 30,
+      "p125_upper_sppf_storage_pool": 32,
+      "post_record_sdp_block_unq8": 1,
+      "post_record_sdp_block_unq6": 3,
+      "post_record_sdp_block": 3,
+      "soc_boot_sram": 80,
+      "RamSyncMwMux": 4.0,
+      "VexiiRiscv": 24.5,
+      "l2_cache_core": 31.0,
+      "AXI2SD": 1,
+      "soc_uart_loader": 0.5,
+      "sfifo_2_unq8": 3,
+      "sfifo_2_unq6": 4,
+      "sfifo_3": 4,
+      "sfifo_unq4": 4,
+      "sfifo_1_unq4": 0.5,
+      "sfifo": 4,
+      "sfifo_1": 0.5,
+      "gmii_packet_slot_cdc": 16.5,
+      "gmii_mac_packet_filter": 16,
+      "ms7210_ctl": 0.5
+    },
+    "instances": [
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_residual_ddr",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_residual_ddr",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[2].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[2].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[2].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[2].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_rgb_frontend",
+        "name": "bm0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[0].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[2].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[4].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[6].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[0].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[2].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[4].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[6].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[0].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[1].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[2].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[4].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[5].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[6].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[7].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[8].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[9].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[10].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[11].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[12].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[13].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[14].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[15].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[16].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[17].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[18].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[19].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[20].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[21].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[22].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[23].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[24].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[25].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[26].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[27].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[28].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[29].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[30].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[31].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_7_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_7_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[0].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[1].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[2].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[3].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[4].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[5].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[6].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[7].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[8].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[9].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[10].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[11].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[12].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[13].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[14].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[15].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[16].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[17].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[18].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[19].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[20].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[21].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[22].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[23].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[24].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[25].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[26].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[27].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[28].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[29].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[30].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[31].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq8",
+        "name": "mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_16",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_17",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_16",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_0",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_1",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_3",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_6",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_8",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol0_1_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "CsrRamPlugin_logic_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_0_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_1_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_2_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_3_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_plru_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_ways_0_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_ways_2_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_0_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_1_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_2_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_3_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_shared_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_ways_0_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_ways_2_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_7_bwe_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_8_bwe_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "tag0_1_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "tag0_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "AXI2SD",
+        "name": "fifo_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_uart_loader",
+        "name": "staging_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_1_unq4",
+        "name": "mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_1",
+        "name": "mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "descriptor_ram",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_0_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_0_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_1_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_1_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_2_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_2_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_3_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_3_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_4_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_4_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_5_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_5_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_6_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_6_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_7_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_7_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_0_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_0_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_1_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_1_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_2_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_2_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_3_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_3_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_4_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_4_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_5_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_5_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_6_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_6_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_7_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_7_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "ms7210_ctl",
+        "name": "N390_2_concat_2",
+        "primitive": "GTP_DRM18K_E1"
+      }
+    ]
+  },
+  "candidate": {
+    "netlist": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_mirror_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+    "netlist_sha256": "5c05515ad6a437f4bc9124c821e29112e31d4de82c600c7bf126682027745613",
+    "report_sha256": "9017d98681b4e67a384a4793d33db4fee3b9791a99fdc70a3a8274e219a92bcc",
+    "drm_equivalent": 408.5,
+    "primitive_counts": {
+      "GTP_DRM36K_E1": 396,
+      "GTP_DRM18K_E1": 25
+    },
+    "groups": {
+      "p125_stream_fifo_block_2": 8,
+      "p125_stream_fifo_block_3": 4,
+      "p125_feature_storage_pool": 30.0,
+      "p125_stream_fifo_block": 4.5,
+      "p125_residual_ddr": 2,
+      "p125_graph74_upsample": 4,
+      "p125_mirror_storage_pool": 12,
+      "p125_stream_fifo_block_1": 4.5,
+      "p125_rgb_frontend": 2,
+      "p125_retirement_storage_pool": 8,
+      "p125_graph74_frontend/abank": 32,
+      "p125_graph74_frontend/paired_weight_pages": 30,
+      "p125_graph74_frontend/shared_weight_pages": 32,
+      "p125_upper_sppf_storage_pool": 32,
+      "p125_graph74_fabric": 0.5,
+      "post_record_sdp_block_unq8": 1,
+      "post_record_sdp_block_unq6": 3,
+      "post_record_sdp_block": 3,
+      "soc_boot_sram": 80,
+      "RamSyncMwMux": 4.0,
+      "VexiiRiscv": 26.5,
+      "l2_cache_core": 31.0,
+      "AXI2SD": 1,
+      "soc_uart_loader": 0.5,
+      "sfifo_2_unq8": 3,
+      "sfifo_2_unq6": 4,
+      "sfifo_3": 4,
+      "sfifo_unq4": 4,
+      "sfifo_1_unq4": 0.5,
+      "sfifo": 4,
+      "sfifo_1": 0.5,
+      "gmii_packet_slot_cdc": 16.5,
+      "gmii_mac_packet_filter": 16,
+      "ms7210_ctl": 0.5
+    },
+    "instances": [
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_2",
+        "name": "mem_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_3",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[0].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[1].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[2].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_feature_storage_pool",
+        "name": "\\bank[3].mem_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block",
+        "name": "mem_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_residual_ddr",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_residual_ddr",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_upsample",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[0].segments[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[0].mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_mirror_storage_pool",
+        "name": "\\banks[1].segments[1].mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_stream_fifo_block_1",
+        "name": "mem_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "p125_rgb_frontend",
+        "name": "bm0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_rgb_frontend",
+        "name": "bm0_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[0].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[2].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[4].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[0].paired_bank[6].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[0].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[2].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[4].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_retirement_storage_pool",
+        "name": "\\regions[1].paired_bank[6].payload_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[0].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[1].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[2].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[3].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[4].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[5].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[6].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[7].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[8].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[9].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[10].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[11].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[12].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[13].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[14].original_rows.mem_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[15].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[16].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[17].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[18].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[19].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[20].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[21].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[22].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[23].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[24].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[25].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[26].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[27].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[28].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[29].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[30].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\abank[31].original_rows.mem_2_bwe_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].hi_7_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[0].lo_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].hi_7_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\paired_weight_pages[1].lo_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[4].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].hi_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[5].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[6].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[7].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].hi_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_frontend",
+        "name": "\\shared_weight_pages[8].lo_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[0].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[1].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[2].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[3].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[4].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[5].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[6].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[7].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[8].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[9].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[10].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[11].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[12].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[13].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[14].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[15].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[16].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[17].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[18].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[19].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[20].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[21].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[22].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[23].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[24].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[25].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[26].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[27].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[28].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[29].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[30].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_upper_sppf_storage_pool",
+        "name": "\\physical_bank[31].mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "p125_graph74_fabric",
+        "name": "pf_next_op",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq8",
+        "name": "mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block_unq6",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "post_record_sdp_block",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_1_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_2_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_16",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_d_17",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_1_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_9",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_10",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_11",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_12",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_13",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_14",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_15",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_boot_sram",
+        "name": "mem_i_16",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_0",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_1",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_3",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_4",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_6",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_7",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "RamSyncMwMux",
+        "name": "ram_8",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol0_1_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "BtbPlugin_logic_mem_symbol1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "CsrRamPlugin_logic_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_0_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_1_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_2_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_banks_3_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_plru_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_ways_0_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "FetchL1Plugin_logic_ways_2_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_0_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_1_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_2_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_banks_3_mem_symbol0_bwe_8",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_shared_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_ways_0_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_ways_2_mem_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuL1Plugin_logic_writeback_victimBuffer",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "LsuPlugin_logic_storeBuffer_ops_mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_0_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "VexiiRiscv",
+        "name": "d2el_gshare_bank_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_1_7_bwe_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data0_8_bwe_2",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_4",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_5",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_6",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "data1_7",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "tag0_1_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "l2_cache_core",
+        "name": "tag0_bwe_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "AXI2SD",
+        "name": "fifo_mem",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "soc_uart_loader",
+        "name": "staging_mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq8",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_2_unq6",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_3",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_unq4",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_1_unq4",
+        "name": "mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_0",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_1",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_2",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo",
+        "name": "mem_3",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "sfifo_1",
+        "name": "mem",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "descriptor_ram",
+        "primitive": "GTP_DRM18K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_0_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_0_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_1_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_1_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_2_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_2_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_3_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_3_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_4_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_4_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_5_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_5_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_6_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_6_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_7_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_packet_slot_cdc",
+        "name": "packet_ram_7_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_0_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_0_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_1_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_1_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_2_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_2_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_3_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_3_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_4_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_4_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_5_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_5_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_6_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_6_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_7_lower",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "gmii_mac_packet_filter",
+        "name": "packet_ram_7_upper",
+        "primitive": "GTP_DRM36K_E1"
+      },
+      {
+        "module": "ms7210_ctl",
+        "name": "N390_2_concat_2",
+        "primitive": "GTP_DRM18K_E1"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "module_or_storage": "VexiiRiscv",
+      "baseline_drm": 24.5,
+      "candidate_drm": 26.5,
+      "delta": 2.0
+    },
+    {
+      "module_or_storage": "p125_graph74_fabric",
+      "baseline_drm": 0,
+      "candidate_drm": 0.5,
+      "delta": 0.5
+    },
+    {
+      "module_or_storage": "p125_graph74_frontend/abank",
+      "baseline_drm": 31,
+      "candidate_drm": 32,
+      "delta": 1
+    },
+    {
+      "module_or_storage": "p125_graph74_frontend/shared_weight_pages",
+      "baseline_drm": 30,
+      "candidate_drm": 32,
+      "delta": 2
+    },
+    {
+      "module_or_storage": "p125_mirror_storage_pool",
+      "baseline_drm": 20,
+      "candidate_drm": 12,
+      "delta": -8
+    },
+    {
+      "module_or_storage": "p125_rgb_frontend",
+      "baseline_drm": 1,
+      "candidate_drm": 2,
+      "delta": 1
+    }
+  ],
+  "net_delta": -1.5,
+  "sum_check": "PASS_PRIMITIVE_ENUMERATION_EQUALS_EACH_MAPPED_REPORT"
+}

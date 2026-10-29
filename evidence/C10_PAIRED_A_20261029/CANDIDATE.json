@@ -1,0 +1,36 @@
+{
+  "qualification": "UNVERIFIED_INTEGRATED_FRONTEND_CANDIDATE",
+  "hypothesis": "Replace 32 lower A RAM instances by 16 paired banks; serialize compact access and hold weights until both A halves return",
+  "base_source_sha256": "b3f42a3264d6421d0aed7d7a472765c2aa78c07516b1f27c271737bfc029e40c",
+  "candidate_sha256": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a",
+  "preserved": [
+    "two chain contexts",
+    "all weight/packet ports and pages",
+    "all operators",
+    "upper pool",
+    "native byte enables"
+  ],
+  "expected_module_drm": [
+    102,
+    86
+  ],
+  "ddr_byte_delta_expected": 0,
+  "cost": "compact packing two phases; feed request cadence at least two cycles; measured Full74 cycles pending",
+  "reject_if": [
+    "cross-tool mismatch",
+    "module mapping not reduced",
+    "Full74 mismatch or deadlock",
+    "no material whole-SoC margin"
+  ],
+  "gate_order": [
+    "module function",
+    "module PDS",
+    "Full74",
+    "one SoC synthesis"
+  ],
+  "budgets_seconds": {
+    "directed": 90,
+    "module_synthesis": 180,
+    "Full74": 900
+  }
+}

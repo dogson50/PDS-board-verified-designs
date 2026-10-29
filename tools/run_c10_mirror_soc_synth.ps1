@@ -1,0 +1,88 @@
+param(
+  [Parameter(Mandatory=$true)][string]$Candidate,
+  [Parameter(Mandatory=$true)][string]$OutDir,
+  [ValidateSet('Mirror','PairedA')][string]$Variant='Mirror'
+)
+$ErrorActionPreference='Stop'
+$repo=Split-Path $PSScriptRoot -Parent
+$baseline='A:/PDS-D750-p125-c10-integration-20261028'
+$candidatePath=[IO.Path]::GetFullPath($Candidate)
+$out=[IO.Path]::GetFullPath($OutDir)
+if(Test-Path -LiteralPath $out){throw 'Use a fresh output directory'}
+if((git -C $repo branch --show-current) -ne 'feat/d750-soc-p125-c10-integration'){throw 'Wrong branch'}
+$full74=Get-Content -Raw -Encoding UTF8 (Join-Path $candidatePath 'full74/RESULT.json') | ConvertFrom-Json
+$moduleDir=if($Variant -eq 'Mirror'){'candidate_synth'}else{'module_synth'}
+$expectedDrm=if($Variant -eq 'Mirror'){12}else{86}
+$module=Get-Content -Raw -Encoding UTF8 (Join-Path $candidatePath "$moduleDir/RESULT.json") | ConvertFrom-Json
+if($full74.status -ne 'PASS' -or $module.status -ne 'PASS_MODULE_SYNTHESIS_ONLY' -or $module.resources.drm -ne $expectedDrm){
+  throw 'Functional/resource gate not met'
+}
+$fullLog=[IO.File]::ReadAllText((Join-Path $candidatePath 'full74/run.log'))
+if($fullLog -notmatch 'PASS P125_CPU74.*ops=74 conv=63.*source_oracle_preloaded=0.*detections=4 verified_bytes=17555200 full74_function=1'){
+  throw 'Complete non-oracle Full74 marker missing'
+}
+$manifest=Get-Content -Raw (Join-Path $candidatePath 'CANDIDATE.json') | ConvertFrom-Json
+$utf8=New-Object Text.UTF8Encoding($false)
+New-Item -ItemType Directory -Path $out | Out-Null
+$tcl=[IO.File]::ReadAllText(($baseline+'/synth.tcl'))
+$tcl=$tcl.Replace($baseline+'/SOC125_P125_C10.pds',($out+'/capacity_soc.pds').Replace('\','/'))
+$inputs=New-Object Collections.Generic.List[object]
+$replacements=if($Variant -eq 'Mirror'){@($manifest.source_hashes.PSObject.Properties.Name)}else{@('p125_graph74_frontend.sv')}
+foreach($name in $replacements){
+  $original=$baseline+'/input/project/snapshot/npu/p125_c10/'+$name
+  $replacement=Join-Path $candidatePath $name
+  if($Variant -eq 'Mirror' -and (Get-FileHash $original).Hash.ToLower() -ne $manifest.source_hashes.$name.baseline_sha256){throw "Baseline source changed: $name"}
+  $hash=(Get-FileHash $replacement).Hash.ToLower()
+  $expectedHash=if($Variant -eq 'Mirror'){$manifest.source_hashes.$name.candidate_sha256}else{$manifest.candidate_sha256}
+  if($hash -ne $expectedHash -or $hash -ne $full74.overrides_sha256.$name){throw "Candidate source changed: $name"}
+  if($Variant -eq 'PairedA' -and $module.source_sha256 -ne $hash){throw 'Module source differs from Full74'}
+  $local=Join-Path $out $name
+  Copy-Item -LiteralPath $replacement -Destination $local
+  if(!$tcl.Contains($original)){throw "Missing synthesis source: $name"}
+  $tcl=$tcl.Replace($original,$local.Replace('\','/'))
+}
+# Reuse frozen baseline sources and constraints; replace only verified candidate files.
+foreach($match in [regex]::Matches($tcl,'(?m)^add_(design|constraint) \{([^}]+)\}')){
+  $path=$match.Groups[2].Value
+  $inputs.Add([ordered]@{kind=$match.Groups[1].Value;path=$path;sha256=(Get-FileHash -LiteralPath $path).Hash.ToLower()})
+}
+Copy-Item -LiteralPath ($baseline+'/silu.mem') -Destination $out
+New-Item -ItemType Directory -Path (Join-Path $out 'rtl/post') | Out-Null
+foreach($name in @('cy_exp.mem','cy_sigmoid.mem')){
+  Copy-Item -LiteralPath (Join-Path $repo "third_party/p125-npu/rtl/p125_npu_c10_20261028/post/$name") -Destination (Join-Path $out 'rtl/post')
+}
+$script=Join-Path $out 'run.tcl'
+[IO.File]::WriteAllText($script,$tcl,$utf8)
+$record=[ordered]@{
+  status='RUNNING_SYNTHESIS_ONLY';baseline=$baseline;candidate=$candidatePath;
+  cpu_hz=125000000;npu_hz=50000000;enable_npu=1;cpu_cache_changed=$false;
+  max_threads=16;variant=$Variant;
+  hypothesis=$(if($Variant -eq 'Mirror'){'Single mirror slot deletes 8 module DRM'}else{'32 physical A rows paired into16 banks; compact accesses serialized; module102 to86 DRM'});
+  exploratory_soc_drm_max=395;pnr_authorized=$false;inputs=$inputs;
+  input_tcl_sha256=(Get-FileHash $script).Hash.ToLower();
+  baseline_manifest_sha256=(Get-FileHash ($baseline+'/INPUT_MANIFEST.json')).Hash.ToLower()
+}
+$resultPath=Join-Path $out 'RESULT.json'
+[IO.File]::WriteAllText($resultPath,($record|ConvertTo-Json -Depth 10),$utf8)
+$timer=[Diagnostics.Stopwatch]::StartNew()
+Push-Location $out
+try{
+  $ErrorActionPreference='Continue'
+  & 'A:/pango/PDS_2025.2-ads/bin/pds_shell.exe' -file $script *> pds.log
+  $code=$LASTEXITCODE
+}finally{Pop-Location;$timer.Stop();$ErrorActionPreference='Stop'}
+$log=[IO.File]::ReadAllText((Join-Path $out 'pds.log'))
+$resources=[ordered]@{}
+foreach($entry in @(@('lut','Total LUTs:\s+(\d+)'),@('lutram','LUTs as dram:\s+(\d+)'),
+                   @('ff','Total Registers:\s+(\d+)'),@('drm','Total DRMs =\s+([\d.]+)'),
+                   @('apm','Total APMs =\s+([\d.]+)'))){
+  $matches=[regex]::Matches($log,$entry[1])
+  if($matches.Count){$resources[$entry[0]]=[double]$matches[$matches.Count-1].Groups[1].Value}
+}
+$record.resources=$resources
+$record.exit_code=$code
+$record.seconds=[math]::Round($timer.Elapsed.TotalSeconds,3)
+$record.status=if($code -eq 0 -and $resources.Count -eq 5 -and $log -notmatch 'Memory alloc failed|Program Error Out'){'PASS_SYNTHESIS_ONLY'}else{'FAIL_OR_INCOMPLETE'}
+[IO.File]::WriteAllText($resultPath,($record|ConvertTo-Json -Depth 10),$utf8)
+[pscustomobject]$record|Select-Object status,resources,seconds,exit_code|ConvertTo-Json -Depth 5
+exit $code

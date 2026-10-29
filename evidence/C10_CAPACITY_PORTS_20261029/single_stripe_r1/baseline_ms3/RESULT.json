@@ -1,0 +1,60 @@
+{
+  "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+  "stage": "modelsim",
+  "source": "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv",
+  "sha256": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+  "steps": [
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "exit_code": 0,
+      "seconds": 0.046
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\modelsim.ini",
+        "-work",
+        "work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\model_source.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_stripe.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 0.094
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\single_stripe_r1\\baseline_ms3\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_single_stripe",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 2.125
+    }
+  ],
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_stripe.sv": "f55bcd986414f58ae48dffe8fb1248b127b154d17ed1b76767f5557e707be019"
+  },
+  "modelsim_transform": "Move two forward declarations only; same transformation on baseline/candidate",
+  "model_source_sha256": "fc9fb642eaca27a27d9bb98ada4d3b5981feee06d6d49a6470aaaf9d9a6a03ed",
+  "status": "PASS",
+  "markers": [
+    "# SINGLE_STRIPE_JOB_PASS job=0 native=0 chain=0 commands=2 accepted=4608 cycles=8508",
+    "# SINGLE_STRIPE_JOB_PASS job=1 native=1 chain=0 commands=4 accepted=4896 cycles=9061",
+    "# SINGLE_STRIPE_JOB_PASS job=2 native=0 chain=1 commands=28 accepted=15136 cycles=23906",
+    "# C10_SINGLE_STRIPE_PORT_PASS jobs=3 commands=28 accepted=15136 stalls=6050 cycles=23906"
+  ]
+}
