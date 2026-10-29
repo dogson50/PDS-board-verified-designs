@@ -1,5 +1,11 @@
 # D750 当前生效规则
 
+## 2026-10-29 最新执行点：serial retirement物理止损
+
+- 串行retirement模块/Full74/整机综合PASS，但唯一Seed5/decon1 Place最坏297.40→316.14%、超100/200窗口82/21→93/27，线长虽降12.231%仍REJECT；不重Place、不Route、不将FF减少冒充宏密度改善。正式RTL未替换，保留fanout128物理参照与全部数据库。
+- 本轮不追加第二个架构候选。先完成SD首层权重正常/两负向的CPU/SD/DDR/C10闭环和已准备的双实际输入INFERENCE_RUN；未通过项按实际状态记录。原图有独立数值Golden，零图仅输入响应/协议验证，不冒充数值Golden或BOARD。
+- 已清理的562个文件仅为serial_retire已结束ModelSim/Verilator缓存，保留可执行文件/生成源/全部PDS及原始失败。其他保护和本地提交限制继续生效。
+
 ## 2026-10-29 当前任务覆盖：模型装载与架构/PPA收敛
 
 - 最新用户附件授权约4–6小时连续研发：P0真实SD/DDR模型装载、CPU执行及GOLDEN_TEST/INFERENCE_RUN分离；同步建立Compute Tile/累加状态/通信与带宽模型，最多一个有证据支持的RTL候选。保护全部既有基线，禁止重试Operand Groups及DMA one-hot owner。

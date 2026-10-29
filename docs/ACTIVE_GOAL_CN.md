@@ -1,5 +1,9 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
+## 当前执行点：物理候选否证，推进真实输入闭环
+
+唯一serial-retirement候选已完成全部前级与同Seed Place：FF明显减少、线长降低，但最坏拥塞及超限窗口恶化，正式REJECT，不Route或追加架构试验。冻结fanout128仍为较优物理参照而非可布通候选。下一步完成真实SD权重的两项负向验证及原图/零图CPU固件驱动的实际后处理读回；保留SIM_ONLY/RTL_DDR_MODEL/Place/STA/BOARD边界。后续架构必须解决实际APM/DRM宏占位和跨区通信，不能再仅凭FF或逻辑数量下降推进。
+
 ## 最新覆盖：完整模型装载、动态结果与物理收敛
 
 依据用户本轮附件，先将已有c10_payload装载器接入真实应用，校验全部输入/权重/常量的地址、CRC及所有权，分离GOLDEN_TEST与INFERENCE_RUN，推进CPU→装载→C10→真实后处理输出。并行开展轻量Compute Tile/累加状态/带宽模型，最多一个隔离RTL候选。旧SIM_ONLY或V1资格不能继承为实板推理。

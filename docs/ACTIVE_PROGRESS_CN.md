@@ -1,6 +1,13 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-29：真实SD首层权重→CPU CRC→C10 op0通过
+## 2026-10-29：串行 retirement 唯一Place完成，物理REJECT
+
+- 同Seed5/decon1 Place 553.250秒PASS，正确Boot INIT及原CPU125/NPU50/Cache/外设不变。综合LUT102385/FF73140/DRM392.5/LUTRAM9521/APM569；Full74完整数值Golden通过，周期+5.7934%，DDR事务不变。
+- 线长2499214→2193534（-12.231%），但最坏拥塞297.40→316.14%、超100/200窗口82/21→93/27；实际DRM/APM占位396/290未减。CPU/NPU同域粗Setup略好，跨域及CPU→DDR Hold未通过。**REJECT，不Route、不重Place；正式RTL未替换。** 同坐标宏/FF及几何证据见`evidence/C10_SERIAL_RETIRE_20261029/SUMMARY_CN.md`。现有较优物理参照仍为fanout128，不能称为可布通候选。
+- P0继续同一SD权重可执行文件的BRESP/数据破坏两项负向验证；正常512B首层权重→CPU CRC→实际op0的1638400输出Golden已通过。随后执行已准备的INFERENCE_RUN原图/零图两输入测试，不继承旧固件PASS，不启动第二架构候选。
+- 完成白名单清理562个缓存文件、446473942字节；逐文件SHA/删除清单/字节与保留证据SHA核验通过。原始成功/失败日志、生成C++/Makefile、模拟器及全部PDS数据保留，详见`evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json`。
+
+## 2026-10-29：真实SD首层权重→CPU CRC→C10 op0通过（历史执行点）
 
 - 新增RTL_DDR_MODEL闭环394.406秒PASS：CPU执行现有sdio/c10_payload驱动，13条原生SD命令、1扇区/1次W2 DMA，将512B首层权重写入DDR-local0x14000000；CPU uncached0x94000000读取512字节并验证CRC后才启动C10，实际NPU AXI权重读取已观测，op0全部1638400个输出通过独立Golden。权重目标启动前毒化，其他摄像头/Bias/权重仍明确SIM_ONLY预加载；裸机单算子不是FatFs/FreeRTOS全模型或实板。
 - 首次执行在CPU LBU0x94000000因旧仿真decoder/adapter仅支持word而Trap；正式综合及已通过SD测试早已支持byte。第二轮仅绑定这两个已验证正式文件，未修改正式RTL、地址或Trap语义。首次FAIL及最终PASS源SHA和日志保留在`deployment_r1/sd_weight_operator`，Git入口`evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json`。BRESP/破坏数据仍PENDING，不能提前标记整个suite通过。
