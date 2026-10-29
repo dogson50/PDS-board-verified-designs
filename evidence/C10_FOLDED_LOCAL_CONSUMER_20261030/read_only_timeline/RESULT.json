@@ -1,0 +1,70 @@
+{
+  "status": "OBSERVATION_COMPLETE_NOT_FUNCTIONAL_PASS",
+  "steps": [
+    {
+      "name": "link",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-O2",
+        "-std=c++20",
+        "-fcoroutines",
+        "-I/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/c10_folded_local_observe.cpp",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/obj/Vtb_graph74__ALL.a",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/obj/verilated.o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/obj/verilated_timing.o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/read_only_timeline/observe"
+      ],
+      "seconds": 4.094,
+      "exit_code": 0,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "name": "observe",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "100s",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/read_only_timeline/observe",
+        "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_consumer_r4/boot.memh",
+        "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+        "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+        "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+        "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+        "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+        "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+      ],
+      "seconds": 53.125,
+      "exit_code": 0,
+      "log_sha256": "48517e051cf9d8eaef179abc72d4d2a59eab5de0fd9352fc5a0d8593cd137a33"
+    }
+  ],
+  "source_sha256": "330778774042879043e0ad9822498d7bef59ed74cadf845e1bcf48f6a3d2d39d",
+  "protected_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\obj\\sim": "190fd1ab002afba6e3dc596c9effc3885c24ed5b6b5f617ca584f19cf8dff3d4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\probe.log": "9c448561cf33555d598706d4247556851cbf63ea981cf987b3bbb05326dc5efb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\obj\\Vtb_graph74__ALL.a": "32e8f1b041c2ec66ddd258db57baf6d4020653596ae0c8971c507aca10324f18",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\obj\\verilated.o": "129fee4f74e5b1d129655f319f6f88c64a312969ecd5b1ab7e19bddaed257c3b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\obj\\verilated_timing.o": "d97e71e778bfd0c58496024abfba0bd58971daeeded69bfb8a6f3bdbe2f04585",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_local_consumer_r4\\obj\\verilated_threads.o": "463fdbbf13c9fce944deb4d63103af14d7e2dc06cd5151a9fcb7f305a05cef5d"
+  },
+  "manifest_sha256": "05ac2c8057c15e02dde1ebfb50276e367125a5039486e11b870090be29a8f4fe",
+  "full74_qualified": false
+}

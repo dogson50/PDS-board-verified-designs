@@ -1,5 +1,16 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：两行Folding新Full74最终PASS，取得整机综合资格
+
+- 592.343秒完成74/74、63卷积、4检测、各15,097,600个RAW/quant/activation及17,555,200字节DDR输出验证，全部原端口/生命周期/覆盖断言通过；region1 overlap=31。硬件9,393,234周期，相对基线5,336,941增加76.0041%；AW/B/AR=18430/18430/43533，不要求事务数量伪造为旧值。CPU/UI170、NPU100仅为此功能仿真时钟，不是目标CPU125/NPU50 STA。
+- 前缀和完整回归复用同一可执行文件；新增有限SIM_ONLY消费者延迟仅补可达覆盖，不进入物理网表。正式RTL、Golden、固件、旧失败及fanout128不动。现在只获得一次同源整机综合资格，尚无新的整机资源、Place或Route；详见`evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md`。
+
+## 2026-10-30：实际Folding前缀覆盖通过（此前执行点）
+
+- 仅阻塞output1包流的前缀88.734秒FAIL：51200包及op0～op2数值正确，但region1 overlap=0。复用同一失败编译库的只读观察53.125秒定位：两个retirement Bank已满，Tile41读完后231个NPU周期才开始Tile42写；失败及源码均保留。
+- 根据实测间隔，仅在隔离SIM_ONLY消费者处双向门控valid/ready，将Tile41像素保持到Tile42真实写入；信用42<41+2不阻塞生产者。296周期有限延迟后，86.110秒前缀PASS，51200包与实际重叠覆盖通过；全部原断言保留。复用该可执行文件的一次1200秒Full74正在执行，未宣称完整PASS或整机资格。CPU/UI170、NPU100仅为该功能仿真时钟，目标仍CPU125/NPU50。
+- 证据`evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030`，入口`py -3 tools/run_c10_folded_local_consumer.py <stage> --retirement-trigger`。正式RTL、Golden、固件及fanout128物理参照不改；完整回归通过后才允许唯一同源整机综合/同Seed Place。
+
 ## 2026-10-30：真实CPU/FatFs/SD装载接实际C10 op0通过
 
 - 新联合模型完成CPU/UI125、NPU50裸机指令→生产FatFs/c10_payload→原生SD引脚→共享DMA/DDR→1536字节uncached CRC→真实op0全量Golden→CPU输出CRC，179.125秒/6614386周期。文件跨非连续簇4→6，18条命令/6扇区，实际1024字节DATA+512字节ZERO；AW/B/AR=4211/4211/4719，全部1,638,400个RAW/quant/activation及DDR输出通过。Bias/其余模型/Camera仍SIM_ONLY，非整模型SD/FreeRTOS Full74/BOARD。

@@ -1,0 +1,22 @@
+--- frozen
++++ local_latency
+@@ -1161,6 +1161,19 @@
+  GTP_GRS GRS_INST(.GRS_N(1'b1));
+  always@(posedge clk)if(rst_n&&ep.engine.shared.compute.fold_wait&&ep.engine.shared.compute.fire)
+   $fatal(1,"folded compute accepted consecutive inputs");
++
++ initial begin
++  wait(cpu_reports>=3);@(negedge clk);
++  $display("LOCAL_CONSUMER_PROBE overlap=%0d packets=%0d hold=%0d",
++   bank_pair_monitor.overlap[1],ep.engine.prefix01.diagnostic_packets,
++   ep.engine.prefix01.diagnostic_ticks);
++  if(!ep.engine.prefix01.diagnostic_released||ep.engine.prefix01.diagnostic_pause||
++     bank_pair_monitor.overlap[1]==0||ep.engine.prefix01.diagnostic_packets!=51200)
++   $fatal(1,"local actual-prefix coverage/packet count incomplete");
++  if($test$plusargs("LOCAL_PREFIX_ONLY"))begin
++   $display("LOCAL_CONSUMER_PREFIX_PASS_NOT_FULL74");$finish;
++  end
++ end
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];
+  reg[31:0]gold_raw[0:15097599];reg[7:0]gold_quant[0:13887999],gold_act[0:24108799];

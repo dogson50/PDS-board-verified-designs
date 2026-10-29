@@ -37,6 +37,15 @@ def main():
         target=out/row['relative_path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(row['path'],target)
         if sha(target)!=row['sha256']:raise RuntimeError('ROM copy identity')
         roms.append(dict(row,path=str(target)))
+    # A tool-native timeout can preserve the candidate and stop its own flow;
+    # a Python timeout alone leaves a PDS child running with incomplete status.
+    for action, minutes in [('compile',6),('synthesize',24)]:
+        wait='wait_on_tasks [get_tasks syn_1] -to_action '+action
+        if template.count(wait)!=1:raise RuntimeError('synthesis wait anchor ambiguity')
+        bounded=('if {[catch {'+wait+' -timeout '+str(minutes)+'} message]} {\n'
+            ' puts "C10_SYNTH_BUDGET_STOP action='+action+' message=$message"\n'
+            ' catch {stop_flow -all}\n save_project\n exit 2\n}')
+        template=template.replace(wait,bounded)
     script=out/'run.tcl';script.write_text(template)
     record={'status':'RUNNING_SYNTHESIS_ONLY','variant':'TWO_ROW_APM_Z_FEEDBACK_FOLDING',
         'cpu_hz':125000000,'npu_hz':50000000,'enable_npu':1,'boot_image_bound':True,
@@ -44,13 +53,13 @@ def main():
         'rom_inputs':roms,'resources_baseline':baseline['resources'],'full74_counts':full['counts'],
         'full74_result_sha256':sha(full_path),'full74_directory':full['qualified_directory'],'module_result_sha256':sha(OUT/'SYNTHESIS.json'),
         'script_sha256':sha(script),'route_allowed':False,
-        'stop_rule':'One synthesis1800s; any invalid INIT, extraDRM, APM>313, LUT>120000 or FF>140000 rejects before Place.'}
+        'stop_rule':'One synthesis: native compile6min/synthesize24min waits then stop_flow in isolated project; any invalid INIT, extraDRM, APM>313, LUT>120000 or FF>140000 rejects before Place.'}
     write(out/'RESULT.json',record)
     start=time.monotonic()
     with (out/'pds.log').open('wb') as stream:
         process=subprocess.Popen([str(PDS),'-file',str(script)],cwd=out,stdout=stream,stderr=subprocess.STDOUT)
         record['pid']=process.pid;write(out/'RESULT.json',record)
-        code=process.wait(timeout=1800)
+        code=process.wait(timeout=1920)
     text=(out/'pds.log').read_text(errors='replace');resources={}
     for key,pattern in [('lut',r'Total LUTs:\s+(\d+)'),('lutram',r'LUTs as dram:\s+(\d+)'),('ff',r'Total Registers:\s+(\d+)'),('drm',r'Total DRMs =\s+([\d.]+)'),('apm',r'Total APMs =\s+([\d.]+)')]:
         values=re.findall(pattern,text)

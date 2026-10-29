@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL_ACTUAL_PREFIX_NOT_FULL74",
+  "exit_code": 0,
+  "seconds": 86.11,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_retirement_r5",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "200s",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "./obj/sim",
+    "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_local_retirement_r5/boot.memh",
+    "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+    "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+    "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+    "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+    "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+    "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+    "+LOCAL_PREFIX_ONLY"
+  ],
+  "log_sha256": "e9fa8f267cb50ea582d3a6ab3d4da0098ca41bdfd459dd58b058d5c5f9f9220b",
+  "scope": "CPU/FreeRTOS instructions + shared DMA/DDR, SIM_ONLY model preload; CPU/UI170 NPU100 simulation, not CPU125/NPU50 STA or BOARD. Isolated SIM_ONLY consumer-latency instrument; production prefix unchanged.",
+  "full74_qualified": false,
+  "soc_place_qualified": false
+}

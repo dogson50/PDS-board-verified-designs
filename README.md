@@ -2,7 +2,7 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。真实CPU/FreeRTOS动态双输入Full74已通过SIM_ONLY验证：原图完整Golden/4检测，全零图0检测且仅具输入响应资格。新增[真实CPU/FatFs/SD装载到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)通过1536字节DATA/ZERO重建、CPU CRC、首层全部数值Golden及BRESP/CRC故障拒绝。完整模型分段装载仍仅HOST FatFs/固件构建通过，尚非完整模型SD RTL或实板资格。
 
-较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。新两行APM反馈Folding模块APM515→259，但LUT/FF增加，Full74最终覆盖失败。新增retirement/mirror功能验证与Verilator可见性对照通过，但唯一因果背压前缀55.765秒在条带边界止损，候选仍暂停，无整机/Place结果。详见[停止决定与原始信号](evidence/C10_FOLDED_CONSUMER_PRESSURE_20261030/SUMMARY_CN.md)。保留全部失败证据，不重复已拒绝方案。
+较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。新[两行APM反馈Folding](evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md)已通过保留全部原断言的新Full74：74/63/4、region1 overlap31、硬件周期增加76.00%。模块APM515→259，但LUT/FF增加；现在取得一次同源整机综合资格，尚无整机/Place收益。全部旧覆盖FAIL与只读时序证据保留，不重复被拒绝方案。
 
 新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
