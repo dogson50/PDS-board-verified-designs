@@ -1,8 +1,8 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 当前执行点：动态双输入及CPU分段SD片段通过，物理资格仍阻塞
+## 当前执行点：动态双输入及CPU/FatFs/SD到实际首层通过，物理资格仍阻塞
 
-原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；裸机CPU125+真实FatFs+SD引脚+共享DMA/DDR的1536字节实际模型DATA/ZERO片段及BRESP/ZERO-CRC负向PASS。新增实际endpoint两代op0/op1通过全部数值Golden，CPU/Cache/DDR不复位，静态权重CRC保持；仅裸机、两算子及验证专用supervisor，非正式重入API。正式endpoint仍one-shot；完整两帧FreeRTOS、scratch所有权与整模型SD装载/实板资格待验证。优先将现有FatFs实际SD装载接到真实C10算子，不重复已通过测试。
+原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增CPU125执行真实FatFs/SD引脚/共享DMA的1536字节首层DATA/ZERO装载后，实际C10 op0全量Golden和CPU输出CRC通过；BRESP/ZERO破坏均阻止启动。仅裸机/局部载入，其余模型及Camera预加载，不能合成为整模型FreeRTOS SD PASS。实际endpoint两代op0/op1也已通过Golden及静态权重保持；仅验证专用supervisor，非正式重入API。正式endpoint仍one-shot；完整两帧FreeRTOS、scratch所有权与整模型SD装载/实板资格待验证，不重复已通过测试。
 
 serial-retirement物理REJECT不重试。唯一新增两行APM反馈Folding模块APM515→259，代价LUT+11456/FF+23765；新Full74虽完成74项数值检查，但最终重叠覆盖及限时补测均FAIL，无整机综合/Place资格。独立retirement节奏及同源可见性控制mirror测试通过，原工具差异保留。只读观察已定位唯一DDR背压前缀的上游依赖：全写hold使预处理mirror/ingress阻断新输入行，op1在tile20静默；延长不能达成双槽覆盖，停止该激励，Folding继续PAUSED，不放宽断言或扫描参数。冻结fanout128仍为较优物理参照而非可布通候选；CPU125/NPU50、完整74及全部外设不变。只有新功能/整机资源/同Seed Place真正改善才限时Route，不能用模块收益冒充物理结论。
 

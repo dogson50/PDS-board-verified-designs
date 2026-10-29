@@ -1,10 +1,10 @@
 # D750 + P125 C10 SoC
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。真实CPU/FreeRTOS动态双输入Full74已通过SIM_ONLY验证：原图完整Golden/4检测，全零图0检测且仅具输入响应资格。512B真实SD权重→DDR→CPU CRC→op0及BRESP/CRC负向通过；完整模型分段装载仅HOST FatFs/固件构建通过，尚未取得完整模型SD RTL或实板资格。连续帧rearm仅隔离协议通过，正式endpoint仍one-shot。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。真实CPU/FreeRTOS动态双输入Full74已通过SIM_ONLY验证：原图完整Golden/4检测，全零图0检测且仅具输入响应资格。新增[真实CPU/FatFs/SD装载到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)通过1536字节DATA/ZERO重建、CPU CRC、首层全部数值Golden及BRESP/CRC故障拒绝。完整模型分段装载仍仅HOST FatFs/固件构建通过，尚非完整模型SD RTL或实板资格。
 
 较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。新两行APM反馈Folding模块APM515→259，但LUT/FF增加，Full74最终覆盖失败。新增retirement/mirror功能验证与Verilator可见性对照通过，但唯一因果背压前缀55.765秒在条带边界止损，候选仍暂停，无整机/Place结果。详见[停止决定与原始信号](evidence/C10_FOLDED_CONSUMER_PRESSURE_20261030/SUMMARY_CN.md)。保留全部失败证据，不重复已拒绝方案。
 
-新增[CPU/FatFs/SD分段模型片段](evidence/C10_CPU_FATFS_SLICE_20261030/SUMMARY_CN.md)已通过真实指令/SD控制器/共享DMA/DDR模型：1024字节真实权重跨非连续簇装载、512字节CPU清零、完整uncached CRC及两项故障拒绝。它仍是裸机1.5KiB传输资格，不是整模型FreeRTOS加载、NPU计算或实板通过。
+新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 

@@ -1,6 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0)
 $ErrorActionPreference='Stop'
-if($RetirementCadence -and $ActualPrefixRearm){throw 'Select exactly one experiment group'}
+if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -22,6 +22,16 @@ if($ActualPrefixRearm){
   if((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Archived evidence changed'}
  }
 }
+if($FatFsActualOp0){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FATFS_OP0.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_FATFS_OP0.json'
+ $whitelist=@('deployment_r1/fatfs_actual_op0_r2/obj')
+ $archive=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $repo 'evidence/C10_FATFS_ACTUAL_OP0_20261030/RESULT.json') | ConvertFrom-Json
+ if($archive.status -ne 'PASS_CPU_FATFS_NATIVE_SD_DDR_ACTUAL_OP0_WITH_NEGATIVES'){throw 'FatFs actual-op evidence not archived'}
+ foreach($entry in $archive.archived_sha256.PSObject.Properties){
+  if((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Archived evidence changed'}
+ }
+}
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
 $retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
@@ -37,7 +47,18 @@ if($ActualPrefixRearm){
              'deployment_r1/actual_prefix_rearm_r1/obj/Vtb_graph74__ALL.a',
              'deployment_r1/actual_prefix_rearm_r1/observe_first')
 }
-if($RetirementCadence -or $ActualPrefixRearm){
+if($FatFsActualOp0){
+ $retained=@('deployment_r1/fatfs_actual_op0_r2/PREPARED.json',
+             'deployment_r1/fatfs_actual_op0_r2/compile.json',
+             'deployment_r1/fatfs_actual_op0_r2/nominal.json',
+             'deployment_r1/fatfs_actual_op0_r2/bresp.json',
+             'deployment_r1/fatfs_actual_op0_r2/zero_corrupt.json',
+             'deployment_r1/fatfs_actual_op0_r2/obj/sim',
+             'deployment_r1/fatfs_actual_op0_r2/private_monitor_failure/sim',
+             'deployment_r1/fatfs_actual_op0_r2/boot.memh',
+             'deployment_r1/fatfs_actual_op0_r2/app.memh')
+}
+if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0){
  if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
              'folded_mac_feedback_r1/retirement_protocol_r1/PREPARED.json',
@@ -60,7 +81,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){

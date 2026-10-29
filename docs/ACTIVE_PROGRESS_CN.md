@@ -1,5 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：真实CPU/FatFs/SD装载接实际C10 op0通过
+
+- 新联合模型完成CPU/UI125、NPU50裸机指令→生产FatFs/c10_payload→原生SD引脚→共享DMA/DDR→1536字节uncached CRC→真实op0全量Golden→CPU输出CRC，179.125秒/6614386周期。文件跨非连续簇4→6，18条命令/6扇区，实际1024字节DATA+512字节ZERO；AW/B/AR=4211/4211/4719，全部1,638,400个RAW/quant/activation及DDR输出通过。Bias/其余模型/Camera仍SIM_ONLY，非整模型SD/FreeRTOS Full74/BOARD。
+- 同一固件/模型BRESP143.719秒与已清零DDR破坏146.078秒均被拒绝，NPU启动0。首次elaborate诊断变量错误和首次执行监控误判私有取指04300000均保留；仅修正测试监控分类，未改正式RTL、地址、Golden或异常响应。源码、ELF/ROM/SHA、失败可执行文件及命令见`evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md`。
+- 三用例结束归档后仅清理r2的246个obj，176,434,930逻辑字节，逐文件删除/计数/字节/保留SHA一致。与此前rearm清理合计本次492文件、352,688,802逻辑字节；两个清理窗口A盘可用空间净增352,813,056字节（卷净变化含文件系统等影响，不等同文件长度），不重复计入更早清理。报告`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FATFS_OP0.json`。无在途重任务，CPU175 GUI PID63304保留，无新EDA/Route。
+- 当前交付判断REQUIRES_ARCHITECTURE_CHANGE：物理参照仍392.5DRM/569APM，Place297.40%，旧Route中止。两行Folding仍PAUSED，不能将74个数值markers替代最终覆盖PASS；不再延长已定位的全写hold激励。下一门禁为完整模型SD/FreeRTOS及完整两帧所有权，物理候选须先解决可达覆盖证明，再谈同源整机/Place/Route；旧成功与失败均复用。
+
 ## 2026-10-30：实际CPU两代op0/op1重入通过，背压前缀根因已定位
 
 - CPU125/NPU50实际endpoint两代op0/op1通过，79.156秒；每代2,457,600个RAW/quant/activation与DDR全量Golden，CPU读取16word输出CRC，最终AW/B/AR=8562/8562/6898。CPU/Cache/DDR不复位，endpoint双域在MMIO/DMA排空后复位；47,212,544字节静态权重CRC保持bf804191且无AW覆盖。仅裸机、同原图、两算子、SIM_ONLY及验证专用GPIO supervisor，非FreeRTOS两帧74或正式rearm API。首次参考遗漏6,553,600字节预处理前缀的失败与修正均保留，见`evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md`。
