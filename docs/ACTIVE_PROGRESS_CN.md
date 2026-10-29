@@ -1,5 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29：真实装载接入，串行 retirement 通过模块门禁
+
+- 串行retirement新Full74已PASS，当前唯一重任务为 `serial_retire_r1/soc_synth_initialized` 整机综合。三模式定向对照416个结果逐位一致，含K1/2/33/2304、signed24溢出、背压、半途及阻塞输出复位。PDS模块101秒：FF36572→8915、LUT14151→13949、DRM0/APM515不变；删除shadow快照而保留APM累加状态，以禁止下一命令覆盖来换取27,657个FF净收益。整机收益、Place/Route均尚未证明。
+- 新Full74保持全部74项数值Golden、四个检测和DDR AW/B/AR18440/18440/43533；硬件5336941→5646131周期（+5.7934%），运行519.203秒。首轮最终FAIL只因旧测试强制region1出现读写重叠；隔离修订改为该region必须零重叠，保留所有物理端口/数据/Phase/Fence断言，并新增输出存活期间禁止新命令/feed。旧FAIL与测试差异均保留，详见 `evidence/C10_SERIAL_RETIRE_20261029/FULL74_COMPARISON.json`。
+- 当前源码构建的首份新固件已取得独立SIM_ONLY Full74 PASS：533.781秒、74/63/4、4371456000 products、硬件5336941周期、DDR AW/B/AR18440/18440/43533。它使用CPU/UI170、NPU100仿真时钟和DDR预加载，不是CPU125/NPU50物理、SD传输或板级资格。镜像身份和适用源码在 `evidence/C10_DEPLOYMENT_20261029/GOLDEN_SIM_RESULT.json`。
+- 修复构建脚本曾固定引用r16旧npu_service的问题；现直接编译本分支服务，并在构建目录对冻结storage任务添加装载回调。GOLDEN_TEST/INFERENCE_RUN分离，真实输出解码、CRC未就绪禁止提交、错误/超时、one-shot拒绝均有单元测试；后者是假MMIO资格，不能冒充动态RTL。两输入CPU/RTL测试准备中。
+- 新装载合同只加载MODEL.BIN：72378368字节，含5930704字节rawcamera/权重/Bias记录及66447664字节必需零洞。FEATURE/RGB是RTL输出/验证参考，已移出正式装载列表；现有DDR模型先毒化这两区，Full74再证明真实生成。原三文件及原始Golden保留，不沿用旧FAT镜像的LBA声明。
+- 现有较优物理参照仍为fanout128的392.5 DRM、APM569，297.40%拥塞；没有新增Place/Route/STA/bitstream/BOARD。最新任务授权仅在新候选完整功能、整机资源及同Seed Place明显改善后，最多一次45–60分钟Route；下文旧“不授权新Route”仅作历史。
+
 ## 2026-10-29：共享DMA唯一候选在模块阶段REJECT
 
 - 新增真实模块实验：one-hot写owner在CPU/SD/NPU并发、W背压、RRESP/BRESP注错、Fence和reset下与原版相同，38命令/161648检查PASS。实际SoC参数模块PDS：DRM25→25、LUT3976→4122、FF5575→5596、LUTRAM16/APM0不变；28.344/27.812秒。数据cone少一级但primitive399→512，Setup +1.132→+1.104ns，**REJECT**；没有新增Full74/整机综合/Place/Route，正式RTL未替换。

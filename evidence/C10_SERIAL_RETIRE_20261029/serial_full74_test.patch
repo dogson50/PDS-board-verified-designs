@@ -1,0 +1,23 @@
+--- frozen_full74
++++ serial_full74
+@@ -1158,6 +1158,11 @@
+    end
+   end
+  end
++ // Serial scheduling removes only region1 simultaneous read/write coverage.
++ // Keep every per-port/data/mask/phase assertion; prove the new ownership rule.
++ always@(posedge clk)if(rst_n&&ep.engine.shared.compute.shadowValid&&
++   (ep.engine.shared.compute.fire||ep.engine.shared.compute.io_cmdReady))
++    $fatal(1,"serial retirement accepted new accumulator owner");
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];
+  reg[31:0]gold_raw[0:15097599];reg[7:0]gold_quant[0:13887999],gold_act[0:24108799];
+@@ -2471,7 +2476,7 @@
+  end
+  task report;
+   for(integer b=0;b<2;b++)begin
+-   if(low_writes[b]==0||high_writes[b]==0||reads[b]==0||holds[b]==0||checks[b]==0||overlap[b]==0)
++   if(low_writes[b]==0||high_writes[b]==0||reads[b]==0||holds[b]==0||checks[b]==0||(b==0&&overlap[b]==0)||(b==1&&overlap[b]!=0))
+     $fatal(1,"paired retirement region coverage incomplete region=%0d",b);
+    $display("GOAL80_RETIRE_BANK_PAIRS region=%0d lwrites=%0d hwrites=%0d reads=%0d held=%0d checks=%0d overlap=%0d max_wa=%0d max_ra=%0d",b,low_writes[b],high_writes[b],reads[b],holds[b],checks[b],overlap[b],max_wa[b],max_ra[b]);
+    for(integer m=0;m<4;m++)begin

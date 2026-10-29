@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--reuse-obj", type=Path, help="Reuse a successful same-source Full74 compile only")
     ap.add_argument("--kind", choices=["a", "mirror", "paired-a"], default="a")
     ap.add_argument("--rtl-override", type=Path, action="append", default=[])
+    ap.add_argument("--app-private-memh", type=Path, help="Explicit current firmware; default preserves frozen r17")
     args = ap.parse_args()
     if args.kind == "paired-a" and args.stage == "full74":
         raise RuntimeError("paired A is a port prototype, not an integrated C10 frontend")
@@ -94,8 +95,9 @@ def main():
                   "paired-a": "C10_PAIRED_A_PORT_PASS"}[args.kind]
     else:
         old = REPO / "evidence/c10_freertos_sim_only_20261029_r13"
-        app = REPO / "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/freertos_demo.app.private.memh"
+        app = args.app_private_memh or REPO / "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/freertos_demo.app.private.memh"
         if not app.is_file():
+            if args.app_private_memh: raise RuntimeError("explicit application preload missing")
             app = REPO / "evidence/c10_freertos_sim_only_20261029_r17/freertos_demo.app.private.memh"
         if not app.is_file():
             raise RuntimeError("r17 private preload missing")

@@ -1,0 +1,57 @@
+{
+  "status": "PASS_TRANSACTION_EQUIVALENT_NOT_CYCLE_EXACT",
+  "stages": [
+    {
+      "stage": "vlib",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 0.422,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\serial_retire_r1\\directed_r4\\modelsim.ini",
+        "+define+VERILATOR",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\serial_retire_r1\\baseline.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\serial_retire_r1\\P125AdaptiveCompute.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\serial_retire_r1\\directed_r4\\tb.sv"
+      ],
+      "log_sha256": "243abba63fc97b4c14f61931ca3e85ccd0e1bb663c9a801bbf2b2dfee9cfeab7"
+    },
+    {
+      "stage": "simulate",
+      "exit_code": 0,
+      "seconds": 10.14,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\serial_retire_r1\\directed_r4\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_serial_retire",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/serial_retire_r1/directed_r4/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {SERIAL_RETIRE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "18017d346db1d2f25b81e10e17864dd34ad8856c38e96276556cbe20a4eae133"
+    }
+  ],
+  "candidate_sha256": "5ee3555d7da0fdfc890d5401b2dc401ec2fc5a37767654132fcadddef18b6007",
+  "testbench_sha256": "511295754a22f910500aa422f5a6a0eecfb3977be398973f76fcf80360df19a8",
+  "scope": "All3modes,K1/2/33/2304,partial shapes,signed24 overflow,independent backpressure,reset midfeed and blocked output; frozen graph74 accumulate/defer premise retained.",
+  "markers": [
+    "# SERIAL_RETIRE_PASS comparisons=416 commands=15/15 outputs=416/416 feeds=7283/7283 stalls=246/258 suite_cycles=9127/9464"
+  ],
+  "mac_model": "PRODUCTION_BEHAVIORAL_APM_NOT_VENDOR_PRIMITIVE"
+}
