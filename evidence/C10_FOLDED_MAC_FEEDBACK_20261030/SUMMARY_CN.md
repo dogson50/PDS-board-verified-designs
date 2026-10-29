@@ -2,6 +2,8 @@
 
 当前结论：**PAUSED，模块功能/综合通过，Full74最终覆盖FAIL，唯一加强反压前缀补测仍FAIL。无整机综合或Place资格。** 唯一新候选；不是已拒绝的 Operand Groups 或串行 retirement，正式 RTL 未替换。
 
+新增有限诊断：独立retirement在144/288受控间隔下跨工具PASS，消费端背压可触发重叠；正式mirror/存储池链ModelSim通过，Verilator在canonical写束即失配，采样与-O0对照仍FAIL。保留全部原断言，暂停，不用该局部结果绕过Full74失败。新证据与只读已编译模型观察见`../C10_RETIREMENT_MIRROR_20261030/SUMMARY_CN.md`。
+
 ## 已验证
 
 | 完整 Compute 模块 | fanout128 基线 | Folding | 变化 |

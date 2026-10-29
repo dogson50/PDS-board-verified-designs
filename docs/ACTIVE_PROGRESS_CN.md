@@ -1,5 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：retirement节奏证明通过，正式mirror链跨工具差异暂停
+
+- 新独立retirement定向测试在ModelSim/Verilator逐场景计数完全一致：204800输出、四场景，较慢生产且自由消费时overlap=0，有限消费背压时overlap=31。原物理Bank数据/冲突/端口监控不改；另覆盖无效mask与reset。仅修正TB同negedge取计数的1拍竞态，所有早期失败源码和日志保留。
+- 接入正式H160/W160/G2 mirror及正式存储池后，ModelSim四场景204800输出/204800包通过，有限背压overlap=32；Verilator首像素失败，移位记分采样和唯一-O0对照均未解决。复用失败对象的只读harness证明输入非零而写RAM前canonical wd已为0；没有修改RTL、Golden或断言，不宣称编译器/RTL最终根因。详见`evidence/C10_RETIREMENT_MIRROR_20261030/SUMMARY_CN.md`。
+- Folding继续PAUSED，无Full74/整机综合/Place资格；未启动新Full74/PDS/Route，不以局部覆盖替代旧Full74 FAIL。下一项为最小动态输入/静态canonical写束跨工具复现，不扫描DDR参数。原图/零图SIM_ONLY、真实CPU/FatFs/SD片段及隔离rearm既有资格保持；整模型实传/实际两帧/物理交付仍PENDING。
+- 白名单仅清理已结束的独立retirement两套Verilator对象：68文件、281607107逻辑字节，删除清单/计数/字节/删除后不存在及保留SHA均核对通过。mirror故障对象、生成C++、链接库/可执行文件及全部PDS/Git/Golden保留；不重复计算此前清理。见`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_RETIREMENT.json`。
+
 ## 2026-10-30：新增真实CPU/FatFs/SD分段模型片段PASS
 
 - 裸机CPU125执行生产FatFs/c10_payload，真实SD引脚跨非连续簇4→6，装入1024字节模型权重并实际清零后续512字节；1536次uncached读回CRC、完整字节及边界保护通过。106.656秒、5527162周期、18命令/6扇区、两次SD DMA、AXI AW/B/AR130/130/1536。BRESP101.063秒及ZERO破坏109.250秒均由真实固件拒绝。证据`evidence/C10_CPU_FATFS_SLICE_20261030/SUMMARY_CN.md`。

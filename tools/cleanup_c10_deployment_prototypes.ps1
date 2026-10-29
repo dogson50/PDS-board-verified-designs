@@ -1,21 +1,44 @@
-param([switch]$Execute)
+param([switch]$Execute,[switch]$RetirementCadence)
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
 $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_PROTOTYPES.json'
-if(Test-Path -LiteralPath $report){throw 'Completed cleanup is immutable'}
 $whitelist=@('deployment_r1/frame_rearm_r1/verilator/obj','folded_mac_feedback_r1/directed_r3/verilator/obj')
+if($RetirementCadence){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_RETIREMENT.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_RETIREMENT.json'
+ $whitelist=@('folded_mac_feedback_r1/retirement_protocol_r1/verilator/obj',
+              'folded_mac_feedback_r1/retirement_protocol_r1/verilator_r2/obj')
+}
+if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
-foreach($relative in @('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
+$retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
  'folded_mac_feedback_r1/DIRECTED.json','folded_mac_feedback_r1/SYNTHESIS.json',
- 'folded_mac_feedback_r1/directed_r3/verilator/obj/sim','folded_mac_feedback_r1/directed_r3/INPUTS.json')){
+ 'folded_mac_feedback_r1/directed_r3/verilator/obj/sim','folded_mac_feedback_r1/directed_r3/INPUTS.json')
+if($RetirementCadence){
+ $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
+             'folded_mac_feedback_r1/retirement_protocol_r1/PREPARED.json',
+             'folded_mac_feedback_r1/retirement_protocol_r1/verilator/obj/sim',
+             'folded_mac_feedback_r1/retirement_protocol_r1/verilator_r2/obj/sim',
+             'folded_mac_feedback_r1/retirement_mirror_r1/RESULT.json',
+             'folded_mac_feedback_r1/retirement_mirror_r1/verilator_r2/obj/Vtb_c10_retirement_mirror__ALL.a')
+ foreach($relative in $whitelist){
+  foreach($item in Get-ChildItem -LiteralPath (Join-Path $root $relative) -File){
+   if($item.Extension -in @('.cpp','.h','.mk') -or $item.Name -eq 'Makefile'){
+    $retained+=$item.FullName.Substring($root.Length+1)
+   }
+  }
+ }
+}
+foreach($relative in $retained){
  $path=Join-Path $root $relative
  $item=Get-Item -LiteralPath $path
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-if($processes | Where-Object {$_.CommandLine -match 'frame_rearm_r1|directed_r3'}){throw 'Selected completed prototype is in use'}
+$inUsePattern=if($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
  $path=[IO.Path]::GetFullPath((Join-Path $root $relative))
@@ -52,7 +75,7 @@ $bytes=[int64]0;foreach($row in $rows){$bytes+=$row.bytes}
 $snapshot=[ordered]@{status='AUDITED_NOT_DELETED';whitelist=$whitelist;source_commit=(git -C $repo rev-parse HEAD);
  planned_files=$rows.Count;planned_bytes=$bytes;files=$rows;retained=$protected;processes=$processes;wsl_fuser=$fuser;
  free_before=@(Get-Volume -DriveLetter A,C,D | Select-Object DriveLetter,SizeRemaining);
- reproduce='Recorded unchanged Verilator command arrays in frame_rearm_r1/RESULT.json and folded_mac_feedback_r1/DIRECTED.json. Generated C++, Makefiles, linked sim, inputs, logs and SHA remain.';
+ reproduce='Exact selected experiment command arrays and source SHA remain in RESULT/PREPARED and compile.json. Generated C++, Makefiles, linked sim, inputs and all pass/fail logs remain. Retirement cleanup excludes every actual mirror-chain model/object and its read-only observer archive.';
  protected_scope=@('Running full74 and every dependency untouched','All PDS VM/ADF/SNR/CGS/constraints/INIT','All pass/fail source and logs','Golden/V1/CPU175/main/Git/Codex/board')}
 if(!$Execute){[pscustomobject]$snapshot | Select-Object planned_files,planned_bytes,whitelist | ConvertTo-Json;exit}
 if(Test-Path -LiteralPath $journal){throw 'Existing preremoval journal must be audited'}

@@ -1,0 +1,165 @@
+{
+  "status": "PASS_PREFIX_RETIREMENT_CADENCE_AND_BACKPRESSURE_NOT_FULL74",
+  "scope": "Actual prefix-op1 retirement PIXELS25600 MODE1 and actual paired pool; synthetic legal source cadence144/288 and consumer backpressure, no Compute/DDR/CPU/NPU Full74 qualification.",
+  "tools": {
+    "modelsim": {
+      "run": {
+        "status": "PASS",
+        "seconds": 4.609,
+        "exit_code": 0,
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-batch",
+          "-modelsimini",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\modelsim_r4\\modelsim.ini",
+          "-onfinish",
+          "stop",
+          "work.tb_c10_retirement_cadence",
+          "-do",
+          "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_protocol_r1/modelsim_r4/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {RETIREMENT_CADENCE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+        ],
+        "log_sha256": "43d16df380f7c7ffa5b11ded16809c05f168e7a0f28b38e366fd55aa94d9947a"
+      },
+      "cases": [
+        {
+          "gap": 144,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 90288,
+          "checks": 141488,
+          "stalls": 0
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 205344,
+          "checks": 256544,
+          "stalls": 0
+        },
+        {
+          "gap": 144,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 31,
+          "hold": 90288,
+          "checks": 141488,
+          "stalls": 145
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 31,
+          "hold": 205344,
+          "checks": 256544,
+          "stalls": 289
+        }
+      ]
+    },
+    "verilator": {
+      "run": {
+        "status": "PASS",
+        "seconds": 0.969,
+        "exit_code": 0,
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--cd",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_protocol_r1/verilator_r2",
+          "--",
+          "./obj/sim"
+        ],
+        "log_sha256": "2afe21c69700b3bdc2b4d8343384bb431e8aa66aeae37cf2091990a69b0aad27"
+      },
+      "cases": [
+        {
+          "gap": 144,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 90288,
+          "checks": 141488,
+          "stalls": 0
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 205344,
+          "checks": 256544,
+          "stalls": 0
+        },
+        {
+          "gap": 144,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 31,
+          "hold": 90288,
+          "checks": 141488,
+          "stalls": 145
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "accepted": 25600,
+          "overlap": 31,
+          "hold": 205344,
+          "checks": 256544,
+          "stalls": 289
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_retire_pixels.sv": "acd0537c65cef8b5018a43da339afb8fdda397408554b74b95c14ed673d9fac2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\pool.sv": "1175f565ff310fb3e61a4a26536e57a3b94f6e103922f796c266d306f25997bd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\monitor.sv": "1aea5f8784cd57c548e3c37a4e38cee0ef02f150eeef36d8b723ebeedf8c4dc2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_retirement_cadence.sv": "781be58eb5d0b908555c556521884494be4fbb13c11d6aec96f06b239251f53b"
+  },
+  "original_assertions_unchanged": true,
+  "original_full74_result": "FAIL_COVERAGE_RETAINED",
+  "soc_synthesis_qualified": false,
+  "place_route_qualified": false,
+  "preserved_earlier_failures_sha256": {
+    "modelsim\\compile.json": "3c5ebcb7679c15a58eb854ec304941b00c46ed9eb0b3ee146a4d65c254516248",
+    "modelsim\\library.json": "3a01f398dee633f7e70f1cc07dadffbecdd73427d269077a16941254f8407f5f",
+    "modelsim\\compile.log": "146a597ff4353e86332bd1726d18c41e129e9cb34b76a8c168b08ffabea832fb",
+    "modelsim\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modelsim_r2\\compile.json": "e6c7f39cc742202a5cb39a518720af3ab9d1e5c8ecc8d0c3de8cdc0092e30c7b",
+    "modelsim_r2\\library.json": "5a772c51c629632e2da1928ea6e6e359c596bbd1c78117525f4412d12c9d6c19",
+    "modelsim_r2\\simulate.json": "81fa930d8ae23b47811d6b965ec40df49f60ce39e4844785c5ada79b255bc99d",
+    "modelsim_r2\\compile.log": "5751c4afa9193d9b55f25767d7cbfcd3bccea99b52b36a32abecda03c42206cc",
+    "modelsim_r2\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modelsim_r2\\simulate.log": "50e47a318fd4460518bf44a876921adf44c1363cdd92e5e3a21917e1333f661f",
+    "modelsim_r3\\compile.json": "681c60bf938a9c22909b6b0b1356636d3bb2f67f6d5def36d35e4405dc20466f",
+    "modelsim_r3\\library.json": "a52b5befa3b47f749ab3c8fff2fedc6e2ea288099dfeff73b7559f70cf3b2df4",
+    "modelsim_r3\\simulate.json": "7974c6c3631074ceff3c5513ecab7166578aa93d26be4ac49c6daa1c0c359cc4",
+    "modelsim_r3\\compile.log": "a97952f708c3db67776290da1bb3e5a23c41e7b0eeaa7b846664d79754ae6461",
+    "modelsim_r3\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modelsim_r3\\simulate.log": "0a839fff9554efb658e3c2bfa4177be59e624f41c2889e81c6c7ba2926af10c8",
+    "verilator\\compile.json": "32d370c915a906d0b38ccd8bbbae3366cf807c24a5be379098b97ccbeec58699",
+    "verilator\\simulate.json": "cc3b69a6073b15086930a95da9e96baa82426b7926e10f45991325c6c5632e1f",
+    "verilator\\compile.log": "5ccf72bac9b61b397a355ef343c39cb72ee4952763aa0d3ef706f66e850e4d09",
+    "verilator\\simulate.log": "52e3de8ab8a63590020528c45408678186e19fc0f2642f24f6f6d054efbffcf7",
+    "failed_compile_tb.sv": "a069118b7d17d2c9ba5288c5f1fa6792d9f7f034d7a33a76a0e4fd60f5ac2507",
+    "failed_metric_tb.sv": "3886f33069242d27fd4c3d710cb60dccc54686509c62290c7e83c6810c910455",
+    "failed_reset_tb.sv": "1c3ff46c1fda4a33edd7c7e626e0ab6acfe8a768b00957191de0b567b125ef6b",
+    "PREPARED_before_metric_sample_fix.json": "e9297444901df8c3e0d9ac0a021b00fc1c1e3fd13376e69e464eaeffe2929407",
+    "PREPARED_before_reset_order_fix.json": "49807ff93fb6ce05cd29ff418b89403234ffdd52a2c6cd86a455d9e5e9030262",
+    "PREPARED_before_tb_compile_fix.json": "bb69e524d8bf507ff1ccfcf2af6da7fe087265c0d7f506ea35bb78f1c64ec9ff"
+  },
+  "decision": "Retirement overlap remains legal under slower producer cadence when its actual consumer is held. DDR-average stalls were not proof that this exact interface was stalled. No global gate bypass."
+}

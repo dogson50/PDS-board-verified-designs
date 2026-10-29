@@ -1,0 +1,173 @@
+{
+  "status": "PAUSED_CROSS_TOOL_FIRST_PIXEL_MISMATCH",
+  "scope": "Unmodified production retirement PIXELS25600 MODE1, actual mirror H160/W160/G2, actual retirement/mirror storage; synthetic source cadence144/288, legal finite packet-output hold. No Compute/CPU/DDR/Full74/physical qualification.",
+  "tools": {
+    "modelsim": {
+      "run": {
+        "status": "PASS",
+        "seconds": 6.047,
+        "exit_code": 0,
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-batch",
+          "-modelsimini",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\modelsim_r2\\modelsim.ini",
+          "-onfinish",
+          "stop",
+          "work.tb_c10_retirement_mirror",
+          "-do",
+          "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/modelsim_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {RETIREMENT_MIRROR_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+        ],
+        "log_sha256": "00076851bd0e0bfc1087843bdc3c83aafc22c752471a55aa8ade7f323d11b4ec"
+      },
+      "cases": [
+        {
+          "gap": 144,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "packets": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 92850,
+          "checks": 144050,
+          "stalls": 0,
+          "packet_stalls": 0,
+          "first_block": 0,
+          "release": 0
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 0,
+          "outputs": 51200,
+          "packets": 51200,
+          "accepted": 25600,
+          "overlap": 0,
+          "hold": 207906,
+          "checks": 259106,
+          "stalls": 0,
+          "packet_stalls": 0,
+          "first_block": 0,
+          "release": 0
+        },
+        {
+          "gap": 144,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "packets": 51200,
+          "accepted": 25600,
+          "overlap": 32,
+          "hold": 95296,
+          "checks": 146496,
+          "stalls": 2703,
+          "packet_stalls": 3795,
+          "first_block": 410927,
+          "release": 411072
+        },
+        {
+          "gap": 288,
+          "consumer_hold": 1,
+          "outputs": 51200,
+          "packets": 51200,
+          "accepted": 25600,
+          "overlap": 32,
+          "hold": 210208,
+          "checks": 261408,
+          "stalls": 2847,
+          "packet_stalls": 6963,
+          "first_block": 563509,
+          "release": 563798
+        }
+      ]
+    },
+    "verilator": {
+      "run": {
+        "status": "FAIL",
+        "seconds": 0.329,
+        "exit_code": 134,
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--cd",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/verilator_r2",
+          "--",
+          "./obj/sim"
+        ],
+        "log_sha256": "2793de1bc27e39f1db25b140745cb517fc5329180de08ae4b56476ea42c12384"
+      },
+      "cases": []
+    }
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_retire_pixels.sv": "acd0537c65cef8b5018a43da339afb8fdda397408554b74b95c14ed673d9fac2",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_feature_mirror_packets_external.sv": "9935218201aa6a1fde8cf5c6f106c5d20cb0cea03824e4b86866a78d86a9aabd",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_mirror_storage_pool.sv": "eeb55ef0631942d06992b4592ed7557ec44e1f21d54a706b4e4d8dfffaf8137a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\pool.sv": "1175f565ff310fb3e61a4a26536e57a3b94f6e103922f796c266d306f25997bd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\monitor.sv": "1aea5f8784cd57c548e3c37a4e38cee0ef02f150eeef36d8b723ebeedf8c4dc2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_retirement_mirror.sv": "56451cead678a7381ac8b7d45183d33d9aa416c1038cbc727e09bb2e9afe0126"
+  },
+  "original_full74_failure_retained": true,
+  "earlier_sources_logs_sha256": {
+    "modelsim\\compile.json": "cc5deafbf02b38df8096ac08f06a93efcaec9372cc6f01281207f6fe9d1895f1",
+    "modelsim\\library.json": "729a96188130b8177317ab8f3d7e8a680703ca20306ec9940967488fd1c91aa2",
+    "modelsim\\simulate.json": "9e6d66ac60bf753819064fe1d58d07eafe14fd2d5456f0bd2d4263854d6fb850",
+    "modelsim\\compile.log": "b216d242600a07f9475dc04d5e834394edc684d62d9fd3667b07dd71ba3513b7",
+    "modelsim\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "modelsim\\simulate.log": "19b41b5dd2a0774e3f159a63a78e2088638ca7ee8efb70748bf01186106b8889",
+    "verilator\\compile.json": "192b0f11fb1471a5b57b08d98e3edbbd46625d84f5c564556c6e63a90160af31",
+    "verilator\\simulate.json": "404758fafc03e6295b821729beccaa403c0baf747fa637591817422bb85e70c9",
+    "verilator\\compile.log": "7764ef9092a53a25aca1c599f231f64d13f5631ed7772e091f62493ccd9711fd",
+    "verilator\\simulate.log": "5e8512593706ce418af4e93f7d9b3c6d44d64b6987eb833e6c887a56125d2314",
+    "failed_posedge_scoreboard_tb.sv": "5583da8e295f0ea1b19c7fd45b0f2cc7b4acfdaa724dc59475b2961c6f6d96b8",
+    "PREPARED_before_sampling_fix.json": "f3c4a7fe02dd15a481c4a59973c7d2f6c320d8b3cf408800a81ab8373f7cdc9f"
+  },
+  "full74_soc_place_qualified": false,
+  "tools_versions": {
+    "verilator": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\rN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\r\u0000\n\u0000Verilator 5.020 2024-01-01 rev (Debian 5.020-1)\n",
+    "modelsim": "Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020\r\n"
+  },
+  "verilator_noopt": {
+    "status": "FAIL",
+    "seconds": 0.313,
+    "exit_code": 134,
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/verilator_noopt",
+      "--",
+      "./obj/sim"
+    ],
+    "log_sha256": "2793de1bc27e39f1db25b140745cb517fc5329180de08ae4b56476ea42c12384"
+  },
+  "generated_model_external_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror.cpp": "73041c47a9b406a9b6442a3bd99778b8c64db186fc777624bd15259026a30075",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror.h": "a7a3c01d8be4e9e48e07e135d4345afd481cd3ce9157593eeb7c058f9e8889ab",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__ALL.a": "ede6add31b3b3e736d68272b81f93408acb392bec37cbc6c1a1d2d284fa2b322",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__ConstPool_0.cpp": "0cb1f60a03133c5f2a42e8fdfd8ef4aa82720460a0f42bffd4b16e45cafa237c",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__main.cpp": "509b188b91c4c29a71ebfa7b4d8e3f00b8722415c31e83ac9a8a63bb382f5797",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__pch.h": "1ef41fd665b90bbb75d64a1210c830404d24b30e59a52b63cbb0de0f89c3c4ed",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__Syms.cpp": "dfe2d3f41f46adcae9652427fd732a8330762d81bb2c3738f2d0cf1cb88c8b9a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror__Syms.h": "761289bfe1db05e3773c65362cf7c0472705501e0ef7ad318917ad428f9d0af1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root.h": "d04b57aad4712678e9d4907310f3ff84e8b734c37aae7db39b8334123cbaa202",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_ha685b21b__0.cpp": "e477ba87a5e88fe2803a2051d3aee3d964d641412405d7e04c280ff923dc247f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_ha685b21b__0__Slow.cpp": "63583c8ec014a691da92b93bbf009e58828f0f8d5566b6d0055deb5beca73af7",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_ha685b21b__1.cpp": "388dee4c08aa6b5d7aed47be502a0573b01ccef56c118d8f1666f9d9b2bc4228",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_hc7387104__0.cpp": "fb15b9f391dde9eff66784fa48223bcd65612fa90c6e1dfc3ee371146e674eff",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_hc7387104__0__Slow.cpp": "4c746484c08fdebefbfb6f5f2fa3792ee8f6f6fb3c8e6ff864cab63279db8aa2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__DepSet_hc7387104__1.cpp": "97efd4f55d48bada5f5c723259105d6104ed9889744b5873e091408552e17c46",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_mirror_r1\\verilator_r2\\obj\\Vtb_c10_retirement_mirror___024root__Slow.cpp": "85156204e2f7eeaa275098b8f8c966b98229221c7903148a13a3e33849fe66f0"
+  },
+  "read_only_observer": {
+    "status": "OBSERVATION_ONLY_NOT_TEST_PASS",
+    "source_sha256": "5057516aacb76cac4ccda13ab41997e246dd880b7a7cbeaf9e49056c4bb451da",
+    "log": "verilator_observe_write.log",
+    "input_first_qword": "4d42372c21160b00",
+    "canonical_wd0": "0000000000000000",
+    "first_fault": "Correct source quant/activation with active physical write enables, but canonical write bundle remains zero before RAM. Read data and first pixel therefore zero; scoreboard edge change and-O0 do not fix it.",
+    "generated_code": "canonical wd[0] assignment observed only in settle function of retained generated C++; unresolved dependency/sensitivity issue. Production RTL error versus compiler/context issue not conclusively classified."
+  },
+  "failure_scope": "ModelSim actual-chain four cases PASS; Verilator first-pixel data FAIL at both scoreboard edges and-O0. Read-only harness reuses the same failed compiled RTL archive and stops before the known fatal; its process success is not a protocol or data PASS.",
+  "decision": "Pause after the bounded sampling diagnostic. Preserve generated C++, linked executables and exact reproducer. No Full74/SoC synthesis/Place/Route or changed production RTL. Actual-chain overlap is ModelSim-only evidence, not cross-tool qualification."
+}

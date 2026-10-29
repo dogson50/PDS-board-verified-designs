@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_NOT_PASS",
+  "source_sha256": {
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_retire_pixels.sv": "acd0537c65cef8b5018a43da339afb8fdda397408554b74b95c14ed673d9fac2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\pool.sv": "1175f565ff310fb3e61a4a26536e57a3b94f6e103922f796c266d306f25997bd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\monitor.sv": "1aea5f8784cd57c548e3c37a4e38cee0ef02f150eeef36d8b723ebeedf8c4dc2",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_retirement_cadence.sv": "3886f33069242d27fd4c3d710cb60dccc54686509c62290c7e83c6810c910455"
+  },
+  "original_fabric_sha256": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e",
+  "original_tb_sha256": "7877d238d007652c968526d7e91300b852fbdb2d06bb8bb65483f4d552b7b857",
+  "silu_sha256": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+  "scope": "Actual prefix-op1 retirement PIXELS25600 MODE1 and actual paired pool; synthetic legal source cadence144/288 and consumer backpressure, no Compute/DDR/CPU/NPU Full74 qualification.",
+  "assertions": "Original bank-pair runtime data/physical ports/collision/hold checks unchanged. Global Full74 report is not called because this test covers phase0 region1 only; explicit local coverage is required. Original Full74 assertions/results remain unchanged.",
+  "budget": "At most120s per tool stage,1.2M clocks overall; no PDS or Full74 initiated.",
+  "first_compile_failure": "ModelSim2020.4 rejected mixed packed-array net declaration assignment; split declarations only. Failed source/log retained.",
+  "reset_negative_tb_fix": "Keep expected-error observation open until reset has actually cleared sticky protocol_error; all four cadence cases already passed. No DUT or data assertion change."
+}

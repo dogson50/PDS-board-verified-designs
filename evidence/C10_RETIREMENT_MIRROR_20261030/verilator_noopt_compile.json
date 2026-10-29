@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "seconds": 49.031,
+  "exit_code": 0,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "verilator",
+    "--binary",
+    "--timing",
+    "-Wno-fatal",
+    "-O0",
+    "--top-module",
+    "tb_c10_retirement_mirror",
+    "-j",
+    "4",
+    "--Mdir",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/verilator_noopt/obj",
+    "-o",
+    "sim",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/work/c10_full74_20261028/rtl/p125_npu_c10_20261028/p125_retire_pixels.sv",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/work/c10_full74_20261028/rtl/p125_npu_c10_20261028/p125_feature_mirror_packets_external.sv",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/work/c10_full74_20261028/rtl/p125_npu_c10_20261028/p125_mirror_storage_pool.sv",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/pool.sv",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_mirror_r1/monitor.sv",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_retirement_mirror.sv"
+  ],
+  "log_sha256": "707be97e2a7c93e213a95243dd27cb78901da135db0a018db30517e00454a757"
+}

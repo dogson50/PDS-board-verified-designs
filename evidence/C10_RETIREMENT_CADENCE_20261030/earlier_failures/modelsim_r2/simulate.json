@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "seconds": 4.625,
+  "exit_code": 1,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\retirement_protocol_r1\\modelsim_r2\\modelsim.ini",
+    "-onfinish",
+    "stop",
+    "work.tb_c10_retirement_cadence",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/retirement_protocol_r1/modelsim_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {RETIREMENT_CADENCE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "log_sha256": "50e47a318fd4460518bf44a876921adf44c1363cdd92e5e3a21917e1333f661f"
+}
