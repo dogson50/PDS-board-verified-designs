@@ -38,6 +38,12 @@ def main():
     for path in root.glob('*.sv'):
         copy(path, path.name)
     copy(root / 'CANDIDATE.json', 'CANDIDATE.json')
+    if (root / 'DECISION.json').exists():
+        copy(root / 'DECISION.json', 'DECISION.json')
+    for name in ('p125_graph74_frontend.sv', 'modelsim/RESULT.json', 'modelsim/run.log'):
+        path = root.parent / name
+        if path.exists():
+            copy(path, Path('first_revision_failure') / name)
     results = {}
     for stage in ('modelsim', 'verilator', 'module_synth', 'full74', 'soc_synth'):
         run = root / stage

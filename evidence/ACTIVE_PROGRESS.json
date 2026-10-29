@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T13:00:00+08:00",
+  "updated_at": "2026-10-29T13:36:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "PAIRED_A_MODULE_86_DRM_PASS_FULL74_RUNNING",
+  "phase": "BOOT_READ_PORT_FULL74_PASS_UNIQUE_CPU125_NPU50_SOC_SYNTHESIS_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -13,11 +13,11 @@
     "variant": "c10_geometry_precompute",
     "production_rtl_rom_hashes": "PASS_52_FILES"
   },
-  "target": {"cpu_hz": 125000000, "stage_one_cpu_fallback_hz": 100000000,
+  "target": {"cpu_hz": 125000000, "stage_one_cpu_fallback_hz": null,
              "performance_restore_targets_hz": [150000000, 175000000],
              "npu_hz": 50000000, "enable_npu": 1,
              "cpu_cache_changed": false, "r0_diagnostic_return": false,
-             "frequency_policy": "FUNCTION_FIRST_CPU125_THEN_CPU100_DIAGNOSTIC_PERFORMANCE_STAGE2_CPU150_CPU175"},
+             "frequency_policy": "CPU125_NPU50_FULL_SOC_CURRENT_BASELINE_PERFORMANCE_STAGE2_CPU150_CPU175_NPU100"},
   "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
   "checks": {
     "soc_synthesis": "PASS_SYNTHESIS_ONLY",
@@ -26,7 +26,7 @@
     "mac_dma_modelsim": "PASS_DIRECTED",
     "endpoint_verilator": "PASS_DIRECTED_SIM_COPY",
     "full74_with_soc_dma": "PASS_CPU_FREERTOS_SIM_ONLY_FULL74",
-    "full74_evidence": "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json",
+    "full74_evidence": "evidence/C10_BOOT_READ_PORTS_20261029/full74/RESULT.json",
     "firmware_compatibility": "R17_ELF_BUNDLE_PASS_CPU_FREERTOS_SIM_ONLY_FULL74_BOARD_PAYLOAD_PENDING",
     "sd_writer_axi_ddr_readback": "PASS_RTL_AXI_DDR_MODEL_NOT_SD_CONTROLLER_OR_BOARD",
     "sd_controller_axi_ddr_readback": "PASS_512B_NATIVE_SD_CARD_MODEL_NOT_BOARD",
@@ -38,8 +38,8 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": {
-    "kind": "PAIRED_A_FRONTEND_CPU_FREERTOS_SIM_ONLY_FULL74",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2/full74",
+    "kind": "BOOT_READ_PORT_CPU125_NPU50_SOC_SYNTHESIS",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth",
     "do_not_restart": true
   },
   "experiment_policy": {
@@ -69,7 +69,7 @@
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "A single-stripe function PASS but zero physical DRM gain (102 remains 102), +29.7% cycles: rejected before SoC synthesis. Upper-SPPF cross-tool discrepancy remains isolated and rejected from the active pipeline.",
-  "next_action": "Finish the unique bounded paired-A Full74; module mapped DRM102 to86 is confirmed. Only if Full74 passes, run one CPU125/NPU50 whole-SoC synthesis. No Placement until actual margin and timing/CDC review. SD512B frozen; archive and whitelist-clean completed caches.",
+  "next_action": "Finish unique CPU125/NPU50 Boot read-port SoC synthesis; Full74 PASS with identical cycles and DDR transactions. Only if actual DRM margin, LUT costs and timing/CDC structure permit, consider one Placement diagnosis. Paired-A paused, SD512B frozen; cleanup694 files528910956 bytes completed.",
   "latest_sd_axi_ddr": {
     "status": "PASS_RTL_AXI_DDR_MODEL",
     "evidence": "evidence/C10_SD_AXI_DDR_20261029/RESULT.json",
@@ -84,6 +84,12 @@
     "removed_directories": 17, "recovery_zip_bytes": 2444073, "released_bytes": null,
     "status": "REMOVAL_CONFIRMED_SIZE_AUDIT_INCOMPLETE",
     "note": "No invented byte/file totals. Generated sources archived and SHA-verified before bounded cache removal; summary arithmetic failed and audit was recovered."
+  },
+  "latest_capacity_cleanup": {
+    "status": "COMPLETED_INDEPENDENT_COUNT_BYTES_ABSENCE_PASS",
+    "evidence": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_CAPACITY.json",
+    "removed_files": 694, "removed_file_bytes": 528910956,
+    "retained": "All sim executables; Mirror/paired/Boot candidates and physical databases; r17; Golden; V1; CPU175; Git/Codex"
   },
   "architecture_screen": {
     "single_a_stripe": {
@@ -115,7 +121,7 @@
       "placement_route_sta_bitstream_board": "PENDING"
     },
     "paired_a_frontend": {
-      "status": "MODULE_SYNTHESIS_86_DRM_PASS_FULL74_RUNNING",
+      "status": "PAUSED_FULL74_900_SECOND_BUDGET_STOP_NOT_FUNCTIONAL_FAIL",
       "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2",
       "source_sha256": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a",
       "prototype_drm": [32,16], "prototype_lut": [849,1348],
@@ -126,8 +132,27 @@
         "ff": 4467, "apm": 7, "estimated_fmax_mhz": 111.5573,
         "synthesis_setup_ns": 11.036, "synthesis_hold_ns": 0.642,
         "primitive_enumeration": "86_DRM36_EQUALS_REPORT", "physical_sta": "PENDING"},
-      "full74": "RUNNING_900_SECOND_BUDGET_INHERITED_CPU170_NPU100_SIM_ONLY",
+      "full74": "TIMEOUT900_EXIT124_900.016_SECONDS_OP45_COMPLETE_OP46_TRUNCATED_NO_GOLDEN_FAILURE_OBSERVED",
       "soc_synthesis": "NOT_RUN"
+    },
+    "boot_read_ports": {
+      "status": "FULL74_PASS_MODULE_80_TO48_DRM_UNIQUE_SOC_SYNTHESIS_RUNNING",
+      "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1",
+      "hypothesis": "Coalesce mutually exclusive AR/next-beat read ports, retain independent merge read and mirrored writes; no CPU Cache/capacity/AXI latency change",
+      "formal_baseline_drm": 80, "potential_candidate_drm": 48,
+      "source_sha256": "d4a2ad3b3686f58fcda9c283876e75cb45286df15f9a9864da2e8d0f5ef3d406",
+      "modelsim": "PASS", "verilator": "PASS", "read_words": 578, "write_words": 148,
+      "strengthened_directed": {"modelsim": "PASS", "verilator": "PASS", "read_words": 580,
+        "write_words": 149, "partial_data_change": "PASS", "same_address_pre_write_word": "PASS"},
+      "merge_read_overlap_cycles": 11,
+      "module_synthesis": {"drm": [80,48], "lut": [454,360], "lutram": [18,18], "ff": [267,198],
+        "apm": [0,0], "seconds": [13.362,9.726], "candidate_estimated_fmax_mhz": 312.0125,
+        "candidate_setup_hold_ns": [4.795,0.488], "physical_sta": "PENDING"},
+      "full74": {"status": "PASS_SIM_ONLY_CPU_FREERTOS", "seconds": 484.14,
+        "ops": 74, "conv": 63, "detections": 4, "cpu_cycles": 5335458, "hardware_cycles": 5333296,
+        "ddr_aw_b_ar": [18406,18406,43447], "verified_bytes": 17555200,
+        "cycle_and_ddr_delta_vs_r17": 0, "clock_scope": "INHERITED_CPU_UI170_NPU100_NOT_TARGET_CLOCK_QUALIFICATION"},
+      "soc_synthesis": "RUNNING_UNIQUE_CPU125_NPU50_SOURCE_ONLY_REPLACEMENT"
     },
     "join72": {
       "status": "REJECTED_ZERO_DRM_GAIN_NO_FURTHER_FULL74_OR_SOC_SYNTHESIS",
@@ -184,8 +209,8 @@
     "pnr_allowed": false
   },
   "latest_full74": {
-    "status": "PASS_CPU_FREERTOS_SIM_ONLY_FULL74_R17",
-    "evidence": "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json",
+    "status": "PASS_CPU_FREERTOS_SIM_ONLY_FULL74_BOOT_READ_PORTS",
+    "evidence": "evidence/C10_BOOT_READ_PORTS_20261029/full74/RESULT.json",
     "ops": 74,
     "conv": 63,
     "detections": 4,
@@ -366,7 +391,7 @@
     "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
     "phase_fence_static_guards": "PASS",
     "abankhybrid2_decision": "REJECTED_FOR_PNR",
-    "next_candidate": "CAPACITY_PORT_CONCURRENCY_SCREEN_MIRROR_RETIREMENT_RUNTIME_NOT_RAM_TYPE_SWAP_OR_REJECTED_FEATURE_SPILL",
+    "next_candidate": "BOOT_READ_PORT_COALESCING_FULL74_MODULE_PASS_SOC_MAPPING_RUNNING",
     "existing_weight_packet_overlay": "ALREADY_PRESENT_FORMAL_RTL_NO_NEW_DRM_CLAIM",
     "resource_budget": {
       "baseline_drm_equivalent": 410.0,

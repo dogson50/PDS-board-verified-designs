@@ -10,7 +10,8 @@
 | feature四个1920×128 | 四个独立1R1W窗口；最大Context实际需要1920词 | 无合法端口/生命周期证明不能删Bank | 缩深度/spill已拒绝，停止 |
 | mirror两Bank、每Bank2560×128及mode | prefix两个客户端并发、generic成对读，phase之间已有复用；第二四行槽只用于预取下一Stripe | 保留两个读Bank，删除第二槽；每Bank从1024+1024+512改为1024+256 | 模块20→12 DRM，Full74周期+7.15%；整机410→408.5，仅净减1.5，停止单独路线，不Placement/Route |
 | retirement两区 | 输出lane/mesh选择与retire credit耦合，phase已共享 | 未证明消费者生命周期前不删 | 当前不是已取得收益，禁止与mirror容量重复相加 |
-| 新成对 A 物理Bank | 普通72-bit两行分两拍读取/写入；Native每行有效18-bit，成对放在同一36-bit部分 | 32个256×72虚拟行落在16个512×72物理Bank | 已接入隔离frontend并通过双工具端口验证；模块102→86 DRM、LUT14612→16223，综合估算Fmax111.5573MHz。Full74在运行；不宣称16 DRM整机收益或STA PASS |
+| 新成对 A 物理Bank | 普通72-bit两行分两拍读取/写入；Native每行有效18-bit，成对放在同一36-bit部分 | 32个256×72虚拟行落在16个512×72物理Bank | 双工具端口PASS；模块102→86 DRM、LUT14612→16223。Full74达900秒上限未完成，暂停；不做整机综合，不宣称16 DRM整机收益或STA PASS |
+| Boot SRAM重复读端口 | I侧AR/next-beat互斥，D侧AR/next-beat互斥；D侧merge读可与正常读并发，必须保留 | 同一64KiB逻辑地址窗原被推断为5份镜像；合并互斥读地址，保留I读、D读与merge三个真正物理读口 | 模块80→48 DRM、LUT454→360，双工具逐周期/异值字节写/同址旧值PASS。Full74全部Golden、5335458 CPU周期和DDR事务与r17一致；当前唯一整机综合在运行，不把模块-32当整机收益 |
 
 ## 器件与物理证据
 
@@ -26,5 +27,7 @@
 3. 只有完整Full74、实际整机资源余量与合法约束均具备，才做一次Placement诊断；拥塞无改善不Route，不扫Seed。
 
 Mirror整机VM证据表明回收的8 DRM被其他层级重映射抵消6.5（CPU2、A1、B2、RGB1、fabric0.5）。成对A必须再次通过整机门禁，不能把模块-16与Mirror-8直接相加。首版compact奇行失败根因是两拍pack期间carry提前更新；rev2将更新延后至odd-half边沿，ModelSim/Verilator同激励15136次握手通过，未修改上游或Golden。
+
+成对A Full74在900秒预算到期停止，op46日志被截断，没有完整PASS或功能错误结论；暂停，不做整机综合。当前优先推进Boot读端口合并，适用正式SoC的ADDR_WIDTH16/DATA_WIDTH32配置；未减少64KiB容量、CPU Cache或合法地址范围，不添加访存周期，也不增加DDR字节。新物理映射的Boot初始化绑定仍须在bitstream前单独复核，不能套用V1 RAM实例名。
 
 复现入口：`experiments/c10_single_mirror/prepare.py`、`tools/run_c10_single_stripe.py`、`tools/run_c10_frontend_synth.ps1`、`tools/run_c10_mirror_soc_synth.ps1`。原始模块网表保留于本地实验目录，精选报告与SHA存入`evidence/C10_CAPACITY_PORTS_20261029`。

@@ -188,6 +188,14 @@
 
 # 2026-10-29 快速资源收敛：Mirror止损，成对A物理Bank筛选
 
+- Boot端口候选Full74于484.14秒通过：74/63/4、17,555,200字节Golden，CPU5335458/硬件5333296周期，DDR AW/B/AR18406/18406/43447，均与r17一致。仍为CPU/UI170、NPU100功能模型资格，不是目标物理时钟验收。唯一CPU125/NPU50整机快速综合已启动，仅替换`soc_boot_sram.v`，没有混入Mirror或成对A候选。
+- 后续加强的低成本定向测试把部分写数据改为异值，并在真正写RAM的边沿同时提交I/D同址读；ModelSim/Verilator均PASS，149写/580读，确认原有旧值语义。保存两版TB原始SHA；未改RTL，不重复Full74。当前仅对正式64KiB/32bit配置给出资格；新RAM实例的Boot初始化必须在bitstream前重新核对。
+
+- 成对A rev2 Full74于900.016秒达到预算退出，完整记录op0..45，op46 PASS行因缓冲在退出时被截断；没有Golden错误证据，也没有完整PASS。Linux仿真PID1165867已不存在。封存源码、编译对象和日志，不立即重跑，不进入整机综合。
+- 转向真实综合网表显示的Boot SRAM端口复制：原64KiB逻辑容量因I侧AR/next读、D侧AR/next读及merge读被推断为5份16-DRM镜像。隔离候选仅合并互斥AR/next读地址，保留真正独立merge读和镜像写，不改容量、CPU Cache、MMIO、DDR流量及AXI延迟。
+- Boot定向ModelSim/Verilator逐周期一致，148写/578读、11个merge与读并发周期、字节写、W先于AW、末地址、非法地址、反压和Reset均通过。模块PDS实测80→48 DRM、LUT454→360、LUTRAM18不变、FF267→198，耗时13.362/9.726秒。候选估算Fmax312.0125MHz，仅模块综合资格。正在运行唯一一次同源SIM_ONLY Full74，未通过前不做整机综合。
+- 白名单清理已完成：694个可重建缓存文件，释放528,910,956字节。独立复核文件数量、字节求和与删除路径不存在均PASS；保留所有sim可执行文件、Mirror/paired当前候选、PDS物理数据库、r17、Golden、V1和CPU175。报告`evidence/EXPERIMENT_CLEANUP_REPORT_20261029_CAPACITY.json`。
+
 - Mirror单槽原Full74在532.563秒内完成，74/63/4及17,555,200字节Golden通过。此前op48日志停顿来自stdio缓冲，未重启。其功能测试继承r13 CPU/UI170、NPU100，不能作为CPU125/NPU50资格。
 - Mirror模块20→12 DRM、LUT2260→2083；唯一整机综合882.969秒完成：DRM410→408.5、LUT107620→105424、LUTRAM13396→12004、APM569。综合仍有真实时序违例，不是STA PASS，不进入Placement/Route。
 - 实际VM实例枚举显示：mirror -8 DRM，被CPU +2、A-bank +1、shared-weight +2、RGB +1、fabric +0.5抵消，净-1.5。原始网表/ADF保留，逐实例证据见`evidence/C10_CAPACITY_PORTS_20261029/MIRROR_MAPPING_DELTA.json`。停止Mirror单独路线，不重复综合。

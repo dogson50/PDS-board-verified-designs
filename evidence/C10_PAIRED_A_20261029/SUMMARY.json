@@ -1,6 +1,6 @@
 {
   "qualification": "ISOLATED_CANDIDATE_NOT_PLACEMENT_ROUTE_STA_BITSTREAM_BOARD",
-  "git_head": "73b9d5a7307be84362818f53c9b12227b4642cac",
+  "git_head": "44065ce80d6bae65feef4a676a8e5c0a2fb3436d",
   "candidate": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2",
   "results": {
     "modelsim": {
@@ -508,6 +508,696 @@
           "sha256": "4a5b20825584ff322ecbdc761822cb3ccba626f6c0fd66682c48fd6ad344bf49"
         }
       ]
+    },
+    "full74": {
+      "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+      "stage": "full74",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\p125_graph74_frontend.sv",
+      "sha256": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a",
+      "steps": [
+        {
+          "command": [
+            "wsl.exe",
+            "-d",
+            "Ubuntu-A",
+            "--cd",
+            "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2/full74",
+            "--",
+            "verilator",
+            "--timing",
+            "--assert",
+            "-DPRINTF_COND=0",
+            "-Wno-fatal",
+            "--threads",
+            "1",
+            "-Uverilator",
+            "-GDDR_STRESS=0",
+            "--top-module",
+            "tb_graph74",
+            "--binary",
+            "-j",
+            "8",
+            "--output-split",
+            "12000",
+            "--output-split-cfuncs",
+            "200",
+            "-MAKEFLAGS",
+            "OPT_GLOBAL=-O2",
+            "--Mdir",
+            "obj",
+            "-o",
+            "sim",
+            "-f",
+            "sources.f",
+            "+incdir+/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/parent_selected/dataflow/P02_UPSTREAM/snapshot/source/cpu/core",
+            "+incdir+/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/parent_selected/dataflow/P02_UPSTREAM/snapshot/source/soc"
+          ],
+          "exit_code": 0,
+          "seconds": 81.375
+        },
+        {
+          "command": [
+            "wsl.exe",
+            "-d",
+            "Ubuntu-A",
+            "--cd",
+            "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2/full74",
+            "--",
+            "./obj/sim",
+            "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/paired_a_frontend_r1/rev2/full74/boot.memh",
+            "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/freertos_demo.app.private.memh",
+            "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+            "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+            "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+            "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+            "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+          ],
+          "exit_code": 124,
+          "seconds": 900.016
+        }
+      ],
+      "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "overrides_sha256": {
+        "p125_graph74_frontend.sv": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a"
+      },
+      "post_rom_sha256": {
+        "cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+        "cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8"
+      },
+      "app_memh_sha256": "f616387f48e9d791ca14f568727739cd841cace8ac157bcbfc5fbd27d3e45392",
+      "filelist_sha256": "ed2b312b924c47fb1cc5b33b9c45229bad5367337cef39a182254f104a1f3cd3",
+      "status": "FAIL_OR_TIMEOUT",
+      "markers": [
+        "CPU74_OP_PASS op=0 cycles=806856 raw=1638400 products=44236800 DDR_aw=4334 DDR_b=4334 feed_ticks=43200 load_ticks=230400 first_feed=292441 last_feed=751273",
+        "CPU74_OP_PASS op=1 cycles=806856 raw=819200 products=117964800 DDR_aw=4334 DDR_b=4334 feed_ticks=115200 load_ticks=57600 first_feed=294689 last_feed=753101",
+        "CPU74_OP_PASS op=2 cycles=917033 raw=819200 products=26214400 DDR_aw=4854 DDR_b=4854 feed_ticks=25600 load_ticks=12800 first_feed=809834 last_feed=915364",
+        "CPU74_OP_PASS op=3 cycles=1093004 raw=409600 products=58982400 DDR_aw=5114 DDR_b=5114 feed_ticks=57600 load_ticks=57600 first_feed=918226 last_feed=1092077",
+        "CPU74_OP_PASS op=4 cycles=1269405 raw=409600 products=58982400 DDR_aw=5874 DDR_b=5874 feed_ticks=57600 load_ticks=57600 first_feed=1094469 last_feed=1268320",
+        "CPU74_OP_PASS op=5 cycles=1269675 raw=0 products=0 DDR_aw=5874 DDR_b=5874 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=6 cycles=1429867 raw=819200 products=39321600 DDR_aw=6394 DDR_b=6394 feed_ticks=38400 load_ticks=19200 first_feed=1271548 last_feed=1428255",
+        "CPU74_OP_PASS op=7 cycles=1768498 raw=409600 products=117964800 DDR_aw=6714 DDR_b=6714 feed_ticks=115200 load_ticks=28800 first_feed=1432392 last_feed=1766674",
+        "CPU74_OP_PASS op=8 cycles=1850456 raw=409600 products=26214400 DDR_aw=7054 DDR_b=7054 feed_ticks=25600 load_ticks=6400 first_feed=1769980 last_feed=1848646",
+        "CPU74_OP_PASS op=9 cycles=2071492 raw=204800 products=58982400 DDR_aw=7224 DDR_b=7224 feed_ticks=57600 load_ticks=28800 first_feed=1852531 last_feed=2070413",
+        "CPU74_OP_PASS op=10 cycles=2293443 raw=204800 products=58982400 DDR_aw=7653 DDR_b=7653 feed_ticks=57600 load_ticks=28800 first_feed=2073926 last_feed=2291808",
+        "CPU74_OP_PASS op=11 cycles=2293704 raw=0 products=0 DDR_aw=7653 DDR_b=7653 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=12 cycles=2514711 raw=204800 products=58982400 DDR_aw=7823 DDR_b=7823 feed_ticks=57600 load_ticks=28800 first_feed=2295732 last_feed=2513614",
+        "CPU74_OP_PASS op=13 cycles=2736636 raw=204800 products=58982400 DDR_aw=8282 DDR_b=8282 feed_ticks=57600 load_ticks=28800 first_feed=2517120 last_feed=2735002",
+        "CPU74_OP_PASS op=14 cycles=2736898 raw=0 products=0 DDR_aw=8282 DDR_b=8282 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=15 cycles=2894281 raw=409600 products=52428800 DDR_aw=8602 DDR_b=8602 feed_ticks=51200 load_ticks=12800 first_feed=2740191 last_feed=2892345",
+        "CPU74_OP_PASS op=16 cycles=3181672 raw=204800 products=117964800 DDR_aw=8852 DDR_b=8852 feed_ticks=115200 load_ticks=14400 first_feed=2897783 last_feed=3179453",
+        "CPU74_OP_PASS op=17 cycles=3249917 raw=204800 products=26214400 DDR_aw=9092 DDR_b=9092 feed_ticks=25600 load_ticks=3200 first_feed=3183600 last_feed=3247654",
+        "CPU74_OP_PASS op=18 cycles=3419496 raw=102400 products=58982400 DDR_aw=9217 DDR_b=9217 feed_ticks=57600 load_ticks=14400 first_feed=3252448 last_feed=3418318",
+        "CPU74_OP_PASS op=19 cycles=3590907 raw=102400 products=58982400 DDR_aw=9521 DDR_b=9521 feed_ticks=57600 load_ticks=14400 first_feed=3422865 last_feed=3588735",
+        "CPU74_OP_PASS op=20 cycles=3591071 raw=0 products=0 DDR_aw=9521 DDR_b=9521 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=21 cycles=3760768 raw=102400 products=58982400 DDR_aw=9641 DDR_b=9641 feed_ticks=57600 load_ticks=14400 first_feed=3593684 last_feed=3759554",
+        "CPU74_OP_PASS op=22 cycles=3931731 raw=102400 products=58982400 DDR_aw=9940 DDR_b=9940 feed_ticks=57600 load_ticks=14400 first_feed=3763681 last_feed=3929551",
+        "CPU74_OP_PASS op=23 cycles=3931989 raw=0 products=0 DDR_aw=9940 DDR_b=9940 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=24 cycles=4063549 raw=204800 products=52428800 DDR_aw=10190 DDR_b=10190 feed_ticks=51200 load_ticks=6400 first_feed=3935060 last_feed=4061290",
+        "CPU74_OP_PASS op=25 cycles=4341464 raw=102400 products=117964800 DDR_aw=10390 DDR_b=10390 feed_ticks=119808 load_ticks=7200 first_feed=4072517 last_feed=4338733",
+        "CPU74_OP_PASS op=26 cycles=4411152 raw=102400 products=26214400 DDR_aw=10590 DDR_b=10590 feed_ticks=26624 load_ticks=1600 first_feed=4345261 last_feed=4408516",
+        "CPU74_OP_PASS op=27 cycles=4560066 raw=51200 products=58982400 DDR_aw=10690 DDR_b=10690 feed_ticks=59904 load_ticks=7200 first_feed=4414882 last_feed=4558522",
+        "CPU74_OP_PASS op=28 cycles=4709912 raw=51200 products=58982400 DDR_aw=10880 DDR_b=10880 feed_ticks=59904 load_ticks=7200 first_feed=4563882 last_feed=4707522",
+        "CPU74_OP_PASS op=29 cycles=4710174 raw=0 products=0 DDR_aw=10880 DDR_b=10880 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=30 cycles=4804167 raw=102400 products=39321600 DDR_aw=11080 DDR_b=11080 feed_ticks=39936 load_ticks=2400 first_feed=4713021 last_feed=4801397",
+        "CPU74_OP_PASS op=31 cycles=4985995 raw=51200 products=13107200 DDR_aw=11554 DDR_b=11554 feed_ticks=13312 load_ticks=6400 first_feed=4840658 last_feed=4920014",
+        "CPU74_OP_PASS op=32 cycles=4986254 raw=0 products=0 DDR_aw=11554 DDR_b=11554 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=33 cycles=4986516 raw=0 products=0 DDR_aw=11554 DDR_b=11554 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=34 cycles=4986784 raw=0 products=0 DDR_aw=11554 DDR_b=11554 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=35 cycles=4994985 raw=102400 products=52428800 DDR_aw=11579 DDR_b=11579 feed_ticks=53248 load_ticks=12800 first_feed=4858144 last_feed=4978724",
+        "CPU74_OP_PASS op=36 cycles=5024639 raw=0 products=0 DDR_aw=11839 DDR_b=11839 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=37 cycles=5226327 raw=204800 products=78643200 DDR_aw=12079 DDR_b=12079 feed_ticks=76800 load_ticks=9600 first_feed=5031816 last_feed=5224202",
+        "CPU74_OP_PASS op=38 cycles=5395998 raw=102400 products=58982400 DDR_aw=12204 DDR_b=12204 feed_ticks=57600 load_ticks=14400 first_feed=5228858 last_feed=5394728",
+        "CPU74_OP_PASS op=39 cycles=5565371 raw=102400 products=58982400 DDR_aw=12324 DDR_b=12324 feed_ticks=57600 load_ticks=14400 first_feed=5398352 last_feed=5564222",
+        "CPU74_OP_PASS op=40 cycles=5665393 raw=204800 products=39321600 DDR_aw=12574 DDR_b=12574 feed_ticks=38400 load_ticks=4800 first_feed=5568047 last_feed=5663189",
+        "CPU74_OP_PASS op=41 cycles=5720635 raw=0 products=0 DDR_aw=12934 DDR_b=12934 feed_ticks=0 load_ticks=0 first_feed=-1 last_feed=-1",
+        "CPU74_OP_PASS op=42 cycles=5952927 raw=409600 products=78643200 DDR_aw=13274 DDR_b=13274 feed_ticks=76800 load_ticks=19200 first_feed=5725207 last_feed=5950849",
+        "CPU74_OP_PASS op=43 cycles=6174020 raw=204800 products=58982400 DDR_aw=13434 DDR_b=13434 feed_ticks=57600 load_ticks=28800 first_feed=5955000 last_feed=6172882",
+        "CPU74_OP_PASS op=44 cycles=6394740 raw=204800 products=58982400 DDR_aw=13604 DDR_b=13604 feed_ticks=57600 load_ticks=28800 first_feed=6175810 last_feed=6393692",
+        "CPU74_OP_PASS op=45 cycles=6512774 raw=409600 products=39321600 DDR_aw=13944 DDR_b=13944 feed_ticks=38400 load_ticks=9600 first_feed=6397115 last_feed=6510933",
+        "CPU74_OP_PASS op=46 cycles=6683443 raw=102400 products=58982400 DDR_aw=14069 DDR_b=14069 feed_ticks=57600 load_ticks=14400 first_feed=6516275 last_feed=66"
+      ],
+      "resolved_rtl_inputs": [
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_prefix01.sv",
+          "bytes": 14003,
+          "sha256": "b9a8005710e080e49f5f6bbc09c39a0fd5839c63b05d67abe71a71dde0307a75"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_shared_compute.sv",
+          "bytes": 3055,
+          "sha256": "a27f7c4698f822b0a84b01a79efcd26d7861e98b7f37b9d329b71a9a425f3d86"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_rgb_frontend.sv",
+          "bytes": 7556,
+          "sha256": "f95bd90f39750d3eded29be06515438cda38d44b30542cd7c8072262bc92459d"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_conv_frontend.sv",
+          "bytes": 6953,
+          "sha256": "03b41529c262cafb8442fe7d1a419f5a3ac933fa75a429a725c0155d2a6cab11"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_retire_pixels.sv",
+          "bytes": 4415,
+          "sha256": "acd0537c65cef8b5018a43da339afb8fdda397408554b74b95c14ed673d9fac2"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_read_arbiter.sv",
+          "bytes": 1481,
+          "sha256": "d67491a189fa037a0bfca612f4e9ecb092207004a385765b032fc44982146b16"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_prefix_weights.sv",
+          "bytes": 3765,
+          "sha256": "a6f58cbd299b8dd9e9c0173983074af2ec3b6b6a8bfa9fe6a5af95bbd873e07d"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_feature_mirror_packets.sv",
+          "bytes": 2962,
+          "sha256": "fffa60d4159efa75887ad5e059d4acd81d8a6d17c31987822fd93d6d6c5ebb64"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_packet_merge.sv",
+          "bytes": 6148,
+          "sha256": "759b0313b6c77106b6c3dcdcd609acb3b0f58ca71ddd107386d5e58e469bf242"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_quant_copy.sv",
+          "bytes": 3309,
+          "sha256": "88eaf4e9b78f22c3d5cfc11dd6e6b18d5603239a9dc4310927a3beaf61f0e58b"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_frozen_ingress.sv",
+          "bytes": 2226,
+          "sha256": "e3d11e41b8d505100daf12deae399a2d68f62c4386009e79056c7880755371cd"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_rgb_window.sv",
+          "bytes": 6750,
+          "sha256": "3a0a607b4956dec4fe8c93e90917dd353672f24bc5c87d375222b3d1ec3feb3b"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_window_gather4.sv",
+          "bytes": 12706,
+          "sha256": "7fbcc54633a04121d4aac80f91fff7471871d88232eb2671a3a9915fbaec61cb"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv",
+          "bytes": 5407,
+          "sha256": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\P125AdaptiveCompute.sv",
+          "bytes": 1390694,
+          "sha256": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_stream_fifo.sv",
+          "bytes": 5307,
+          "sha256": "e7846f6fbbe13c5eb963df030fc155a5a9c3df296394fc94bea81c85d5fc7dc6"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_mirror_writeback.sv",
+          "bytes": 5074,
+          "sha256": "fa3084dc5368ffffae7c0dc71a57d97c0f0bc26443406206ce4542e72f749c36"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_ingress_mirrors.sv",
+          "bytes": 10160,
+          "sha256": "36564c0b6392d9f593059e91b19f890f857f654632c138416d7e19f4501a9702"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_camera_reader.sv",
+          "bytes": 3538,
+          "sha256": "16c11916719118ed1b7e6d3e3a6fe6b66bb66256edd3a9578bfc96384cad7b34"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+          "bytes": 2992,
+          "sha256": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+          "bytes": 1820,
+          "sha256": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_prefix01_ddr_fabric.sv",
+          "bytes": 14000,
+          "sha256": "3477ca1e76db30e4332b4ebd289fcb2fc2427afb844c4f7bd997a9a550f622b6"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_dma_read128.sv",
+          "bytes": 2629,
+          "sha256": "8a68840fb6cb8dae4cea5646df823060f9129597dc6d5a7c9cd75a905d4c4e2e"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_native_read_mux.sv",
+          "bytes": 1520,
+          "sha256": "a38b1718827ac2ebda0d3fd87093ba00f757eed6362c085afbaaaa86729b974b"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_raster_reader.sv",
+          "bytes": 10578,
+          "sha256": "757f6411ae568d2255bfe3a34aa345fcf2a2a95461c6cee0fc4519162aae8d51"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_runtime_weights.sv",
+          "bytes": 6419,
+          "sha256": "8c212d5028fb929285bf4ea0d0c2bb7edc8287715d9d1c5470a1ce4dd0541909"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_stream_read_mux.sv",
+          "bytes": 1940,
+          "sha256": "884c5945f3aca30eebfe0ab3c9691cca5c6596a3079208405871c904e0a5d6de"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_activation_mirror_packets.sv",
+          "bytes": 4281,
+          "sha256": "d22d2d0f59d8e537f87fc809896b29e2395282e1907bbc86bc8f6003c5126091"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_native_write_mux.sv",
+          "bytes": 1686,
+          "sha256": "86b9b999dbbbf5d5f7c0c09585191755fa48fe19c97294b336cadd7bd610994d"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_runtime_frontend.sv",
+          "bytes": 9448,
+          "sha256": "513e08e3723a359a0df71e9a9e104156d8b340dfcdba0c5039c4a114713c2720"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_shared_compute4.sv",
+          "bytes": 3303,
+          "sha256": "5370cf42b4e40d7cc1d05f72f0de1563d8f8fa87a5beea921a2433d63c2c9aa6"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_stripe_frontend.sv",
+          "bytes": 6784,
+          "sha256": "e5ec0da9a9c14d5851c2bda607118f4beb15d2478f24a73cfe93e48565067dc1"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_retire_channels.sv",
+          "bytes": 5102,
+          "sha256": "d57e528d66c5ddba23d5e59d2bd90417cb3cee93bcc8342dc2ab152c136c39b5"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_sppf_stream.sv",
+          "bytes": 6159,
+          "sha256": "09c2ae94772edbe94d62dca0bf0e086413d71c0419b5b57e278162f6739527df"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_pool5_stream.sv",
+          "bytes": 3995,
+          "sha256": "085c51def907dc198f3d72dc249cfbfd9fa42d57f739bb9fb4c3cb3aaffcad4b"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\npu_shared_dma.sv",
+          "bytes": 24336,
+          "sha256": "6df2b6c5a759e5e6cebb0fc035d8513e10e2505bcf200a682190b14630ceed79"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\axi_cdc_channel.sv",
+          "bytes": 3145,
+          "sha256": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\async_fifo_gray.sv",
+          "bytes": 3957,
+          "sha256": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\shared_dma_fixture_app_preload.sv",
+          "bytes": 9980,
+          "sha256": "eab1ebcdd415fdce4063752afa267a0f7613d37812702c9f9572c1a3e3fb1c93"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\DMA4DDR_ctrl_v1.sv",
+          "bytes": 70079,
+          "sha256": "ef0c650d5139301e14f9bcf7a7bcd0ba0c0ccbdf7205b0059314ef17dfeab130"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uiFDMA.sv",
+          "bytes": 23162,
+          "sha256": "e04b9fee6108ef17031ec9e4671a7dd449e975a27e456048954146f715f17c42"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\WFIFO_VIDEO.v",
+          "bytes": 7613,
+          "sha256": "c18ffc6c8dc63e95ed1e30854f54792742872d179fb213e60af787d5f55cb3ba"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\RFIFO_VIDEO.v",
+          "bytes": 7202,
+          "sha256": "88b555647445faca0df815b7c7591975a86539de8192ea6331af7c393b06845c"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\WFIFOdma_v1.v",
+          "bytes": 9428,
+          "sha256": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\RFIFOdma_v1.v",
+          "bytes": 7739,
+          "sha256": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\sfifo.v",
+          "bytes": 12860,
+          "sha256": "3089f3d2b332da615b20199c9622f4232864f0c0c0ab22fc9ecc1defaa3df6eb"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\dma_stream_packer.v",
+          "bytes": 2359,
+          "sha256": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\dma_stream_unpacker.sv",
+          "bytes": 1900,
+          "sha256": "e8ad5dc4743cf12c88e8c39b6948cf06c3722ec06a603f3acf59453c903a27be"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_runtime_window4.sv",
+          "bytes": 6403,
+          "sha256": "aba0a90ae416a64df38d39bee5c0af75eebf6c9bce131e648953dfa548b7356e"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_ddr_view_window4.sv",
+          "bytes": 9223,
+          "sha256": "1774de73263e063068a190c1fee64972ca552a1085a970383d60b280478a82a8"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_runtime_retire.sv",
+          "bytes": 3995,
+          "sha256": "119f30685373b2bab917eb8b2c5c8487a10ef2ae37ca2b176f23121b38240a48"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_runtime_mirror.sv",
+          "bytes": 4380,
+          "sha256": "310411ad2892f8565375b039b83a48ca950d12868de4693edeea4e4d3ce3e416"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_residual_ddr.sv",
+          "bytes": 15566,
+          "sha256": "c751cfbdd104138f6376cd02e3efb791cdb78502d364f0de9afcc84ffd92c6d5"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_linear_copy.sv",
+          "bytes": 1996,
+          "sha256": "50d0b991d0432da9cfb957012e612cc342d2a9f9a42769977abc4fb467cc7053"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_graph_streams.sv",
+          "bytes": 5306,
+          "sha256": "3cbaa0d6e9776038b104b8904cfd79a047fb09a664ef55c0a64b8ffbf6b259c2"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_feature_mirror_packets_external.sv",
+          "bytes": 3244,
+          "sha256": "9935218201aa6a1fde8cf5c6f106c5d20cb0cea03824e4b86866a78d86a9aabd"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_runtime_mirror_external.sv",
+          "bytes": 7387,
+          "sha256": "577fbcaa071e2f795f540c18746a7f12a0445538696aa6a628c96b4e0d5ab3f9"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_mirror_storage_pool.sv",
+          "bytes": 5073,
+          "sha256": "eeb55ef0631942d06992b4592ed7557ec44e1f21d54a706b4e4d8dfffaf8137a"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\p125_runtime_frontend_compact.sv",
+          "bytes": 10329,
+          "sha256": "9c2b1bd7f24d97a31c90361c972a21e3f92c9ad655988e632b2cd0a325052255"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\npu_mmio_cdc.sv",
+          "bytes": 2170,
+          "sha256": "31180d1854bb777f96288c8e4d15f900734a954b7c9459ab652480ec090bcf69"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\axi32_async_cdc.v",
+          "bytes": 13042,
+          "sha256": "2bca7dfe422a87e3a0ce76e2f5a07658d952b271570bf9c83c1ae983447dcd85"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\cpu_axi_quiesce_ctrl.v",
+          "bytes": 11739,
+          "sha256": "8edc312fe100847729430bec88ed348731b1ef1625df72147909eb26a8f9d530"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\l2_axi_unified.v",
+          "bytes": 35613,
+          "sha256": "e86fe4345403e2e255c6cb373bc3707403ecc18fd5a512821348e647ea21d534"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\l2_cache_core.v",
+          "bytes": 31897,
+          "sha256": "3c868f8ade87cd9afe38bc4368b3949c38d4239974c0eaa0f5644c40642dd8f3"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\l2_line_axi_bridge.v",
+          "bytes": 6054,
+          "sha256": "49ae057d8d56aa1d4a31d8ca47ce8b5ec57fdf34143f36d50beacbac24572a8f"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\D2elAxiMerge.v",
+          "bytes": 75155,
+          "sha256": "75164b1fb7e16a9ac21f074ce3259ab6b6c0ddc6ed9dde6dcaa1ebc9e4586234"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\D2elCpuAxi.sv",
+          "bytes": 22028,
+          "sha256": "c40a49542275ceeaa6c4ba1f25b21379693bf745ca05a48d5d3ac09a71dba5e3"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\VexiiRiscv_freertos.v",
+          "bytes": 2105642,
+          "sha256": "16462b5ef33ccabc85ec442369eb123f240f6179e655d3a59e4d13e70cef6529"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\d2el_axi64_l2_bridge.sv",
+          "bytes": 7325,
+          "sha256": "460bef0952a6f3250f99fe4c641327423417490c7fa014877020b75001400b7a"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\d2el_l2_maint_csr.sv",
+          "bytes": 4203,
+          "sha256": "cf3aebc70831f8fd8f0c2fd3ab04d48244854901da7e9cca7406cca4132c4687"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\AXI2SD.v",
+          "bytes": 25931,
+          "sha256": "4dc514ae4fb72366f4372fb036c72aa8ce3832f4d0ac82780d35048ae7a193d7"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\sd_sectors_high.v",
+          "bytes": 26700,
+          "sha256": "e0c98f5c743b4d3029dd26331397bde3d73a1f70c5bcbcb3a46e76c7bf53c61f"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\sdcmd_ctrl.v",
+          "bytes": 10713,
+          "sha256": "d5edf0950da03c2273f51f3743d0561762e70e95cdb70dfee6f0f500f6ca3dac"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\Dmemory_subsystem.v",
+          "bytes": 12488,
+          "sha256": "9f2954ed1f75ca8a742dcccf6d0508f8a0562bf98c54ad736750f41884a61d00"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\Imemory_subsystem.v",
+          "bytes": 6878,
+          "sha256": "fa8b5e29c095f5fc27b5921949f1d71c0d513f585b25682395a92c36a1363c6e"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\axi32_dma_axis_adapter.v",
+          "bytes": 16330,
+          "sha256": "0b2b7996adbbe312e81f7afb33ef4b9a12e7d1108d4684fb36523dffca68c4e2"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\axi32_loader_write_adapter.v",
+          "bytes": 3955,
+          "sha256": "461f9f81b13c2146d45ed6009e8ae8032fcfac025141ae98943782d992cb328e"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\axi32_sync_drain_port.v",
+          "bytes": 10498,
+          "sha256": "91347eade3e6ca4b52e6991d0001e040018d5c640ba53148f02cd2492c07cc5e"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\cpu_ddr_storage_subsystem_freertos.v",
+          "bytes": 69119,
+          "sha256": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\sd_dma_axis_writer.v",
+          "bytes": 6822,
+          "sha256": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\soc_axi_addr_decoder.v",
+          "bytes": 4425,
+          "sha256": "6cbbf07d1426719faf1a21cf25ca61cbb3dda9d777ce8dd9aa2aa48024e997a1"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\soc_axi_master_mux.v",
+          "bytes": 12749,
+          "sha256": "e4fecc3c85c3f08c1aaa8b065c81857696092da689a45636aff05666aa11fbf2"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\soc_boot_sram.v",
+          "bytes": 12694,
+          "sha256": "e0fd27800c34107bec084aa8660cbcb2c02aae2b5430456f0129e3830ebba1ce"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\soc_interconnect.v",
+          "bytes": 10839,
+          "sha256": "1aef3b2f3d409614e6d0bef92aea875e91e21dc383f1f97d1657fa4a7a31d113"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\soc_peripheral_subsystem_freertos.v",
+          "bytes": 32082,
+          "sha256": "950bfe1f269f7b88b49ffabc26ceeb2882d7bbc8472a33f6d9ca92047d6b5615"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\soc_uart_axi.v",
+          "bytes": 4618,
+          "sha256": "5ac9190904d03ba6123bc19dd9e7bc855e4eff8b44dbb79968c00a6ba4416430"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uart_loader.v",
+          "bytes": 22951,
+          "sha256": "75afc0261f14e3673262733869b12f626cc7050a820c00322564e494b3d096b4"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uart_remote_entry.v",
+          "bytes": 6650,
+          "sha256": "049bf07344d075b6f88b55b07b1843efdde82e4e2c183b8c4172aaac48468609"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uart_rx_phy.v",
+          "bytes": 4969,
+          "sha256": "c15631e65c4f4be19f619c34a02adac60a6ff2d2fb8f675b6bdf1aa65c6141ca"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uart_tx_arbiter.v",
+          "bytes": 1689,
+          "sha256": "3478c03dbe2f3062f3a53e25410af4b6a6c110f8b5a5e1fa1fe88c753ec6c647"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\uart_tx_phy.v",
+          "bytes": 2060,
+          "sha256": "70bcd7171d7e2e53982262d4e2c1d24bd6d0443bed799873b78d17c649266315"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_chain_app.sv",
+          "bytes": 12236,
+          "sha256": "b726edc90cf2a28ecb982235a0befdbbff28d95d6f1596f144f948fb618d50eb"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_cpu_endpoint.sv",
+          "bytes": 9552,
+          "sha256": "168c9982c2dc2171fda31b1761beb31b11959fb24995389bd285adf3ad28b170"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_ddr_view4.sv",
+          "bytes": 23347,
+          "sha256": "6bfeb41bfd9675053746e24221fb6ecd30eedf88e11ce733b7647fae42ae03c8"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_descriptor.sv",
+          "bytes": 31382,
+          "sha256": "231ccc6711e844a7febdda4250f3033412c4593875cb9966d07aed02ca53792b"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_fabric.sv",
+          "bytes": 65629,
+          "sha256": "13f754a22b30a417a96a1ac57de95861c9a64cc3aa1a4ad8c14efdd3c9fa4b7e"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\p125_graph74_frontend.sv",
+          "bytes": 26954,
+          "sha256": "ccb12872361b8a913ade99dd7956409d82c0fa8321b2be8f43b59a1e7de1760a"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_job.sv",
+          "bytes": 26500,
+          "sha256": "9b9015e50e8324d3e3f3d3a0cfd0a50eff7b524dd06d4413b2be7adb4cd16da5"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_prefix_shared.sv",
+          "bytes": 20085,
+          "sha256": "3e9c718b7f15e669be52f7727f14262a076f01f3dce9693be2a6c3967e8e1170"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_retire.sv",
+          "bytes": 6448,
+          "sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_graph74_upsample.sv",
+          "bytes": 2959,
+          "sha256": "55151b4531dba1e81d8844452b5a9da7903f33bc50ce0dfc10c1d130201079c8"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\bbl_npu_yolo_post_candidate.sv",
+          "bytes": 50619,
+          "sha256": "cdac7275e58c5abad338bebfba4ef227fb0a136500f4c39a11d6497817ea1a30"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\post_class_argmax80.sv",
+          "bytes": 2357,
+          "sha256": "60d717274832b53a4ddf6028e32b325343f614b490ffcc23ed64467bb918d711"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\latest_c10\\rtl_support\\post_dfl16_balanced.sv",
+          "bytes": 2161,
+          "sha256": "433bdc0ae0c3363af5ec4816c55f9433412742c3d440d8cb23207fe63877801c"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\post_dfl16_pipeline.sv",
+          "bytes": 4658,
+          "sha256": "98dda33ee30fb2ba537acb8fe3408970670ba8e214a6d0c75c05b55c16937377"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\post_tile_ram128.sv",
+          "bytes": 620,
+          "sha256": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\tb_graph74_freertos.sv",
+          "bytes": 114356,
+          "sha256": "7877d238d007652c968526d7e91300b852fbdb2d06bb8bb65483f4d552b7b857"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_unified_tagged_read_engine.sv",
+          "bytes": 26178,
+          "sha256": "4aa65c57a42297a08fbe0de9d129748afe6a3cb699ce74c9e56092bb9eae2de4"
+        },
+        {
+          "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\work\\c10_full74_20261028\\rtl\\p125_npu_c10_20261028\\p125_upper_sppf_storage_pool.sv",
+          "bytes": 5357,
+          "sha256": "986256ba26f1bac00a8b5739e141a81673b3600d7c7d7213db8da0431c343472"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\soc_machine_timer.v",
+          "bytes": 2740,
+          "sha256": "179ed529638170e8916e21fffdec86e2b023d9d7f10976f170af2ac762a9bc12"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\soc_touch_irq.v",
+          "bytes": 1585,
+          "sha256": "f1448dd9c7443d00f2e980d4e5c46c630dbd6a0c01aae7008039fa6415fdc046"
+        },
+        {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\c10_freertos_sim_only_20261029_r13\\soc_irq_controller.v",
+          "bytes": 8011,
+          "sha256": "d6287e4e9f567dfdd4d741ef2cd6e10af7b3720017b9c463613dce81e30eb892"
+        }
+      ]
     }
   },
   "archived": [
@@ -522,6 +1212,30 @@
       "bytes": 1123,
       "sha256": "47c33eefb831137151cd14413bb9db009797710c93922a75fda5ab660e37cc09",
       "archive": "evidence\\C10_PAIRED_A_20261029\\CANDIDATE.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\DECISION.json",
+      "bytes": 886,
+      "sha256": "cf54efff35eb6ae58a438fcada6c27cbefc808261460bfbda110026390ba4c0c",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\DECISION.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\p125_graph74_frontend.sv",
+      "bytes": 26943,
+      "sha256": "67fc6c13beb564e81d8673c6594d9281980e34ea4a371ce541e25804fee4a8c0",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\first_revision_failure\\p125_graph74_frontend.sv"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\modelsim\\RESULT.json",
+      "bytes": 2409,
+      "sha256": "5efd8ebc87b5ce23d7029a0ef160c91eb23cf71b9759e019c20be1c9b5234d20",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\first_revision_failure\\modelsim\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\modelsim\\run.log",
+      "bytes": 8315,
+      "sha256": "ba9d18eed9dce3ee4452432e03c2afc929b75bb60d0ea81aad673dbe3d568bca",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\first_revision_failure\\modelsim\\run.log"
     },
     {
       "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\modelsim\\RESULT.json",
@@ -606,6 +1320,30 @@
       "bytes": 4744,
       "sha256": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
       "archive": "evidence\\C10_PAIRED_A_20261029\\module_synth\\p125_graph74_frontend_exception.snr"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\full74\\RESULT.json",
+      "bytes": 10620,
+      "sha256": "16f3214bdefcda43cfe739b7694f1cb4dd4bb7627a49d233f9a26bd8f526c3a8",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\full74\\RESULT.json"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\full74\\run.log",
+      "bytes": 8324,
+      "sha256": "f455385bf52369a3ff74079893452d0554a38119e1478321463b1f5225896c67",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\full74\\run.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\full74\\compile.log",
+      "bytes": 551307,
+      "sha256": "d44839eaffe491c9a087defa75e8a31dbc410d8ceb8b8dbc63255509f83ff956",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\full74\\compile.log"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\rev2\\full74\\sources.f",
+      "bytes": 11835,
+      "sha256": "ed2b312b924c47fb1cc5b33b9c45229bad5367337cef39a182254f104a1f3cd3",
+      "archive": "evidence\\C10_PAIRED_A_20261029\\full74\\sources.f"
     }
   ],
   "preserved": [

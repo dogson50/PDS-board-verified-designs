@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$Source,
   [Parameter(Mandatory=$true)][string]$OutDir,
-  [ValidateSet('p125_graph74_frontend','p125_mirror_storage_pool','paired_a_store')]
+  [ValidateSet('p125_graph74_frontend','p125_mirror_storage_pool','paired_a_store','soc_boot_sram')]
   [string]$Top='p125_graph74_frontend'
 )
 $ErrorActionPreference='Stop'
@@ -19,8 +19,12 @@ $local=Join-Path $out ($Top+'.sv')
 [IO.File]::WriteAllText($local,$text,(New-Object Text.UTF8Encoding($false)))
 $rtl=Join-Path $repo 'third_party/p125-npu/rtl/p125_npu_c10_20261028'
 Copy-Item -LiteralPath (Join-Path $rtl 'silu.mem') -Destination $out
+if($Top -eq 'soc_boot_sram'){
+  Copy-Item -LiteralPath (Join-Path (Split-Path $original -Parent) 'soc_address_map.vh') -Destination $out
+}
 $fdc=Join-Path $out 'frontend.fdc'
-[IO.File]::WriteAllText($fdc,'create_clock -name npu_clk_50 -period 20 [get_ports clk]'+"`n")
+$clockLine=if($Top -eq 'soc_boot_sram'){'create_clock -name cpu_clk_125 -period 8 [get_ports clk_i]'}else{'create_clock -name npu_clk_50 -period 20 [get_ports clk]'}
+[IO.File]::WriteAllText($fdc,$clockLine+"`n")
 $project=($out+'/frontend.pds').Replace('\','/')
 $src=$local.Replace('\','/')
 $post=($rtl+'/p125_post_stream.sv').Replace('\','/')
@@ -51,7 +55,7 @@ try {
   $code=$LASTEXITCODE
 } finally {Pop-Location;$sw.Stop();$ErrorActionPreference='Stop'}
 $result=[ordered]@{
-  scope='MODULE_SYNTHESIS_ONLY_CLK50_NO_SOC_PLACEMENT_STA_OR_BOARD';top=$Top;
+  scope='MODULE_SYNTHESIS_ONLY_NO_SOC_PLACEMENT_STA_OR_BOARD';top=$Top;clock_constraint=$clockLine;
   source=$original;source_sha256=(Get-FileHash -LiteralPath $original -Algorithm SHA256).Hash.ToLower();
   synthesis_copy_sha256=(Get-FileHash -LiteralPath $local -Algorithm SHA256).Hash.ToLower();
   fdc_sha256=(Get-FileHash -LiteralPath $fdc -Algorithm SHA256).Hash.ToLower();

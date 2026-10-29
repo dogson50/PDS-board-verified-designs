@@ -1,0 +1,18 @@
+{
+  "scope": "ISOLATED_UNVERIFIED_BOOT_READ_PORT_CANDIDATE_NOT_CPU_CACHE_CHANGE",
+  "source": "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_boot_sram.v",
+  "baseline_sha256": "5ed4807ab07c69ed930c7e219bb83d690306d75e5e521bdd49113fe68ba5376f",
+  "candidate_sha256": "d4a2ad3b3686f58fcda9c283876e75cb45286df15f9a9864da2e8d0f5ef3d406",
+  "address_header_sha256": "3cb37cc275598e2d9806f71733b028c4ad41a9a189a25e68a71a37d3d554d30f",
+  "hypothesis": "Coalesce mutually exclusive AR/next-beat read ports; retain independent merge read, mirrored writes, 64KiB capacity and AXI timing",
+  "formal_soc_baseline_drm": 80,
+  "potential_drm": 48,
+  "expected_ddr_delta_bytes": 0,
+  "expected_cpu_axi_latency_delta_cycles": 0,
+  "gate": "cycle-exact differential and data scoreboard, then module PDS before any Full74",
+  "reject_if": [
+    "any AXI/data mismatch",
+    "no real DRM reduction",
+    "critical-path regression"
+  ]
+}

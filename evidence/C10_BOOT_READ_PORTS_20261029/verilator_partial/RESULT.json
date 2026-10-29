@@ -1,0 +1,57 @@
+{
+  "qualification": "ISOLATED_BOOT_AXI_CYCLE_EXACT_NOT_SOC_OR_BOARD",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_boot_sram_base.v": "6bc7e257427d6fae30a1e717e9ac5cb5dcae3ca702496cb5daaa8e0319eb0526",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_boot_sram.v": "d4a2ad3b3686f58fcda9c283876e75cb45286df15f9a9864da2e8d0f5ef3d406",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_boot_read_ports.sv": "96365feb64e2ce47b862140318fc52ba8de118704077eb7493dc6f7f33ce5164",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_address_map.vh": "3cb37cc275598e2d9806f71733b028c4ad41a9a189a25e68a71a37d3d554d30f"
+  },
+  "steps": [
+    {
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/verilator_partial",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "4",
+        "--top-module",
+        "tb_c10_boot_read_ports",
+        "--Mdir",
+        "obj",
+        "-o",
+        "sim",
+        "+incdir+/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_boot_sram_base.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_boot_sram.v",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_boot_read_ports.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 53.234
+    },
+    {
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/verilator_partial",
+        "--",
+        "./obj/sim"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11
+    }
+  ],
+  "status": "PASS",
+  "markers": [
+    "\u0000C10_BOOT_READ_PORTS_PASS cycles=1335 writes=149 read_words=580 overlap=11 capacity=65536 latency_delta=0 partial_data_change=PASS same_address_old_word=PASS"
+  ]
+}

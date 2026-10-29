@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$Candidate,
   [Parameter(Mandatory=$true)][string]$OutDir,
-  [ValidateSet('Mirror','PairedA')][string]$Variant='Mirror'
+  [ValidateSet('Mirror','PairedA','BootPorts')][string]$Variant='Mirror'
 )
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
@@ -11,8 +11,8 @@ $out=[IO.Path]::GetFullPath($OutDir)
 if(Test-Path -LiteralPath $out){throw 'Use a fresh output directory'}
 if((git -C $repo branch --show-current) -ne 'feat/d750-soc-p125-c10-integration'){throw 'Wrong branch'}
 $full74=Get-Content -Raw -Encoding UTF8 (Join-Path $candidatePath 'full74/RESULT.json') | ConvertFrom-Json
-$moduleDir=if($Variant -eq 'Mirror'){'candidate_synth'}else{'module_synth'}
-$expectedDrm=if($Variant -eq 'Mirror'){12}else{86}
+$moduleDir=if($Variant -eq 'PairedA'){'module_synth'}else{'candidate_synth'}
+$expectedDrm=if($Variant -eq 'Mirror'){12}elseif($Variant -eq 'PairedA'){86}else{48}
 $module=Get-Content -Raw -Encoding UTF8 (Join-Path $candidatePath "$moduleDir/RESULT.json") | ConvertFrom-Json
 if($full74.status -ne 'PASS' -or $module.status -ne 'PASS_MODULE_SYNTHESIS_ONLY' -or $module.resources.drm -ne $expectedDrm){
   throw 'Functional/resource gate not met'
@@ -27,15 +27,16 @@ New-Item -ItemType Directory -Path $out | Out-Null
 $tcl=[IO.File]::ReadAllText(($baseline+'/synth.tcl'))
 $tcl=$tcl.Replace($baseline+'/SOC125_P125_C10.pds',($out+'/capacity_soc.pds').Replace('\','/'))
 $inputs=New-Object Collections.Generic.List[object]
-$replacements=if($Variant -eq 'Mirror'){@($manifest.source_hashes.PSObject.Properties.Name)}else{@('p125_graph74_frontend.sv')}
+$replacements=if($Variant -eq 'Mirror'){@($manifest.source_hashes.PSObject.Properties.Name)}elseif($Variant -eq 'PairedA'){@('p125_graph74_frontend.sv')}else{@('soc_boot_sram.v')}
 foreach($name in $replacements){
-  $original=$baseline+'/input/project/snapshot/npu/p125_c10/'+$name
+  $original=if($Variant -eq 'BootPorts'){$baseline+'/input/project/snapshot/source/soc/'+$name}else{$baseline+'/input/project/snapshot/npu/p125_c10/'+$name}
   $replacement=Join-Path $candidatePath $name
   if($Variant -eq 'Mirror' -and (Get-FileHash $original).Hash.ToLower() -ne $manifest.source_hashes.$name.baseline_sha256){throw "Baseline source changed: $name"}
   $hash=(Get-FileHash $replacement).Hash.ToLower()
   $expectedHash=if($Variant -eq 'Mirror'){$manifest.source_hashes.$name.candidate_sha256}else{$manifest.candidate_sha256}
   if($hash -ne $expectedHash -or $hash -ne $full74.overrides_sha256.$name){throw "Candidate source changed: $name"}
-  if($Variant -eq 'PairedA' -and $module.source_sha256 -ne $hash){throw 'Module source differs from Full74'}
+  if($Variant -ne 'Mirror' -and $module.source_sha256 -ne $hash){throw 'Module source differs from Full74'}
+  if($Variant -eq 'BootPorts' -and (Get-FileHash $original).Hash.ToLower() -ne $manifest.baseline_sha256){throw 'Boot baseline source changed'}
   $local=Join-Path $out $name
   Copy-Item -LiteralPath $replacement -Destination $local
   if(!$tcl.Contains($original)){throw "Missing synthesis source: $name"}
@@ -57,7 +58,7 @@ $record=[ordered]@{
   status='RUNNING_SYNTHESIS_ONLY';baseline=$baseline;candidate=$candidatePath;
   cpu_hz=125000000;npu_hz=50000000;enable_npu=1;cpu_cache_changed=$false;
   max_threads=16;variant=$Variant;
-  hypothesis=$(if($Variant -eq 'Mirror'){'Single mirror slot deletes 8 module DRM'}else{'32 physical A rows paired into16 banks; compact accesses serialized; module102 to86 DRM'});
+  hypothesis=$(if($Variant -eq 'Mirror'){'Single mirror slot deletes8 module DRM'}elseif($Variant -eq 'PairedA'){'32 physical A rows paired into16 banks; compact accesses serialized; module102 to86 DRM'}else{'Coalesce mutually exclusive Boot read addresses; preserve64KiB andAXI latency; module80 to48 DRM; CPU Cache unchanged'});
   exploratory_soc_drm_max=395;pnr_authorized=$false;inputs=$inputs;
   input_tcl_sha256=(Get-FileHash $script).Hash.ToLower();
   baseline_manifest_sha256=(Get-FileHash ($baseline+'/INPUT_MANIFEST.json')).Hash.ToLower()

@@ -1,0 +1,56 @@
+{
+  "qualification": "ISOLATED_CANDIDATE_NO_PHYSICAL_OR_BOARD_PASS",
+  "stage": "modelsim",
+  "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\p125_graph74_frontend.sv",
+  "sha256": "67fc6c13beb564e81d8673c6594d9281980e34ea4a371ce541e25804fee4a8c0",
+  "steps": [
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "exit_code": 0,
+      "seconds": 0.031
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\modelsim\\modelsim.ini",
+        "-work",
+        "work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\modelsim\\model_source.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_stripe.sv"
+      ],
+      "exit_code": 0,
+      "seconds": 0.078
+    },
+    {
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\modelsim\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_single_stripe",
+        "-do",
+        "onerror {quit -code 1}; run -all; quit -code 0"
+      ],
+      "exit_code": 0,
+      "seconds": 1.563
+    }
+  ],
+  "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\paired_a_frontend_r1\\p125_graph74_frontend.sv": "67fc6c13beb564e81d8673c6594d9281980e34ea4a371ce541e25804fee4a8c0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_single_stripe.sv": "f55bcd986414f58ae48dffe8fb1248b127b154d17ed1b76767f5557e707be019"
+  },
+  "modelsim_transform": "Move two forward declarations only; same transformation on baseline/candidate",
+  "model_source_sha256": "e8b8854f82409f949a3fb38cb36f756bfc2d9cc8dfdd38a67a9ab10783d78d2b",
+  "status": "FAIL_OR_TIMEOUT",
+  "markers": []
+}

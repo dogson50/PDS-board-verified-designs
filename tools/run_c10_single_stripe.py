@@ -123,24 +123,35 @@ def main():
             "--threads", "1", "-Uverilator", "-GDDR_STRESS=0", "--top-module", "tb_graph74", "--binary",
             "-j", "8", "--output-split", "12000", "--output-split-cfuncs", "200", "-MAKEFLAGS", "OPT_GLOBAL=-O2",
             "--Mdir", "obj", "-o", "sim", "-f", "sources.f"] + ["+incdir+" + linux(p) for p in includes]
-        cmd = prefix + ["./obj/sim", "+BOOT=" + linux(out / "boot.memh"), "+APP_PRIVATE_MEMH=" + linux(app),
+        cmd = prefix + ["timeout", "--signal=TERM", "--kill-after=5s", "900s", "stdbuf", "-oL", "-eL",
+            "./obj/sim", "+BOOT=" + linux(out / "boot.memh"), "+APP_PRIVATE_MEMH=" + linux(app),
             "+DATA=" + linux(golden / "deps/ingress"), "+MODEL=" + linux(golden / "deps/workload/connected_model.hex"),
             "+RAW=" + linux(golden / "deps/workload/full_raw_int32.bin"),
             "+QUANT=" + linux(golden / "deps/workload/full_quant_reference.bin"),
             "+REFERENCE=" + linux(golden / "deps/workload/connected_reference.bin")]
         result["app_memh_sha256"] = sha(app)
         result["filelist_sha256"] = sha(out / "sources.f")
-        steps = [(compile_cmd, "compile", 300), (cmd, "run", 900)]
+        result["resolved_rtl_inputs_sha256"] = {}
+        for line in lines:
+            if line.startswith('/mnt/'):
+                path = Path(line[5].upper() + ':' + line[6:])
+                result["resolved_rtl_inputs_sha256"][line] = sha(path)
+        result["clock_qualification"] = "Inherited r13 CPU/UI170,NPU100 functional SIM_ONLY; not CPU125/NPU50 physical qualification"
+        result["simulation_budget_seconds"] = 900
+        # Linux timeout owns termination; the outer Windows wait includes its cleanup grace.
+        steps = [(compile_cmd, "compile", 300), (cmd, "run", 915)]
         if args.reuse_obj:
             previous = json.loads((args.reuse_obj.parent / "RESULT.json").read_text())
             if previous["sha256"] != result["sha256"] or previous["filelist_sha256"] != result["filelist_sha256"]:
                 raise RuntimeError("reuse source/filelist mismatch")
+            if previous.get("resolved_rtl_inputs_sha256") != result["resolved_rtl_inputs_sha256"]:
+                raise RuntimeError("reuse resolved RTL content mismatch or missing compile manifest")
             if previous["steps"][0]["exit_code"] != 0:
                 raise RuntimeError("reuse compile was not successful")
             executable = args.reuse_obj.resolve() / "sim"
             result["reused_executable"] = {"path": str(executable), "sha256": sha(executable)}
-            cmd[len(prefix)] = linux(executable)
-            steps = [(cmd, "run", 900)]
+            cmd[cmd.index('./obj/sim', len(prefix))] = linux(executable)
+            steps = [(cmd, "run", 915)]
         marker = "PASS P125_CPU74"
     for cmd, name, budget in steps:
         entry = run(cmd, out, name, budget)
