@@ -1,0 +1,98 @@
+{
+  "status": "PASS_ISOLATED_TWO_CLOCK_COORDINATOR_NOT_ENDPOINT_INTEGRATED",
+  "scope": "3 successful handshake generations, staged DMA/MMIO/IRQ/NPU drain, timeout/no-reset safety, unconsumed result rejection; no real C10 computation, DDR preservation or multiframe inference claim",
+  "steps": [
+    {
+      "name": "modelsim/library",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "modelsim/compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\frame_rearm_r1\\modelsim\\modelsim.ini",
+        "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_frame_rearm.sv",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_frame_rearm.sv"
+      ],
+      "log_sha256": "654ec30ad2526c5d45de6c63e1f874099a6a3068ff97364e7b13f1906acff354"
+    },
+    {
+      "name": "modelsim/simulate",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.36,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\frame_rearm_r1\\modelsim\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_frame_rearm",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/frame_rearm_r1/modelsim/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_REARM_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "98b4bd65009afbd3a875492f04cdc7c52de97fff44347d3e701765bda171a598"
+    },
+    {
+      "name": "verilator/compile",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.203,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "-Wno-fatal",
+        "--top-module",
+        "tb_c10_frame_rearm",
+        "-j",
+        "4",
+        "--Mdir",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/frame_rearm_r1/verilator/obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/rtl/c10_frame_rearm.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_frame_rearm.sv"
+      ],
+      "log_sha256": "ae3d7cc8596780f03a9abe6ac6a36c3ef91064e6dba0761c71a02b0edc58d6b2"
+    },
+    {
+      "name": "verilator/simulate",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.093,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "bash",
+        "-lc",
+        "cd /mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/frame_rearm_r1/verilator && ./obj/sim"
+      ],
+      "log_sha256": "fbde52e3ef03db9a03802377556d796b141b6e71e1238418e89692eab7ac73d3"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_frame_rearm.sv": "91f4968b9e224bac2a7be40e56460e5530112fbc71e3ee1fbd7bc7288d20e068",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_frame_rearm.sv": "aa88498c710cd80e0845ac4853b55cf9d5eb047e30913d7df63c133dc9f4dbdc"
+  },
+  "production_rtl_changed": false
+}

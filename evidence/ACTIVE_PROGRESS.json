@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-30T00:20:00+08:00",
+  "updated_at": "2026-10-30T00:30:13+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "DYNAMIC_FULL74_AND_SEGMENTED_FATFS_HOST_PASS_REARM_COMPUTE_PROTOTYPE",
@@ -43,6 +43,7 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": null,
+  "frame_rearm": {"status":"PASS_ISOLATED_MODELSIM_AND_VERILATOR_NOT_ENDPOINT_INTEGRATED","evidence":"evidence/C10_FRAME_REARM_20261030/RESULT.json","successful_generations":3,"production_rtl_changed":false,"actual_two_frame_inference":"PENDING","timeout":"FAIL_CLOSED_REQUIRES_EXTERNAL_RECOVERY","ddr_weights_residency":"REQUIRES_NO_WRITE_AND_PER_FRAME_SCRATCH_PROOF"},
   "segmented_deployment": {"status":"PASS_REAL_FATFS_HOST_AND_RISCV_BUILD_NOT_BOARD", "evidence":"evidence/C10_SEGMENTED_DEPLOYMENT_20261029/RESULT.json", "logical_bytes":72378368,"logical_crc32":"ecb31740","sd_file_bytes":18342912,"zero_ddr_bytes":54035456,"segments":687,"fragment_boundaries":4478,"sd_backend_calls":8049,"data_and_zero_corruption_rejected":true,"app_bytes":140948,"full_model_cpu_sd_rtl":"PENDING","board":"PENDING"},
   "dynamic_two_inputs": {"status":"PASS_TWO_INPUT_CPU_RESPONSE_SIM_ONLY", "evidence":"evidence/C10_DEPLOYMENT_20261029/DYNAMIC_SUITE.json", "ops_each":74,"conv_each":63,"detections":[4,0],"hardware_cycles":[5335906,5335743],"seconds":[512.188,493.125],"cpu_detection_words":[24,0],"checksum":[579111,738701],"numeric_golden":{"original":true,"zero":false},"sd_full_model":false,"board":false},
   "sd_weight_operator": {"status":"PASS_CPU_SD_WEIGHT_OP0_WITH_TWO_NEGATIVES", "seconds":394.406,"bytes":512,"sd_commands":13,"sectors":1,"w2_commands":1,"cpu_uncached_readbacks":512,"npu_starts":1,"raw_op0_golden_values":1638400,"ddr_aw_b":[4138,4138],"native_weight_axi_reads":1,"negatives":{"bresp":{"status":"PASS_FIRMWARE_REJECTS","seconds":399.032,"cpu_reads":0,"npu_starts":0,"aw_b":[1,1]},"corrupt":{"status":"PASS_FIRMWARE_CRC_REJECTS","seconds":399.688,"cpu_reads":512,"npu_starts":0,"aw_b":[1,1]}},"first_failure":"STALE_SIM_DECODER_ADAPTER_REJECTED_CPU_BYTE_READ; production bindings reused without RTL edit","scope":"BAREMETAL_REAL_SD_PINS_DDR_MODEL_OP0_OTHER_ASSETS_SIM_ONLY_CPU_UI170_NPU100_NOT_BOARD", "evidence":"evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json"},
