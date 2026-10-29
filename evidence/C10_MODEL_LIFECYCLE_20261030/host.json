@@ -1,0 +1,26 @@
+{
+  "status": "PASS_PROCESS_AND_MARKERS",
+  "exit_code": 0,
+  "seconds": 25.5,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/model_lifecycle_r1/model_parts",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segmented_r2/C10/MODEL.SEG",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\model_lifecycle_r1",
+  "log_sha256": "4158a442dcfd6ab2b7fc0c3bc8e016ac4ba6f6ac1f988cabe93c704b261afe49",
+  "markers": [
+    "mode=nominal result=0 expected=0",
+    "mode=data_corruption result=-6 expected=-6",
+    "mode=zero_hole_corruption result=-6 expected=-6",
+    "WINDOW_STATIC_WEIGHTS result=0 crc=bf804191 untouched_camera_scratch=PASS",
+    "WINDOW_LIFECYCLE_DDR_BYTES=72378368 expected=72378368",
+    "C10_MODEL_PARTS_BAD_KIND_WEIGHTS_CAMERA_CRC_REJECT=PASS",
+    "C10_SEGMENT_WINDOW_REAL_FATFS_HOST=PASS NOT_RTL_NOT_BOARD",
+    "C10_SEGMENT_REAL_FATFS_HOST=PASS NOT_RTL_NOT_BOARD"
+  ]
+}

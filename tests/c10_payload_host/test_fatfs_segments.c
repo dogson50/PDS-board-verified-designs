@@ -145,10 +145,28 @@ static uint32_t reference_crc(FILE *source, uint32_t offset, uint32_t bytes)
     return crc ^ ~0u;
 }
 
+static int load_part(enum c10_payload_model_part part, uint32_t crc)
+{
+    const char *path = "0:/C10/MODEL.SEG";
+#ifdef C10_MODEL_PART_TEST
+    (void)crc;
+    return c10_payload_load_model_part(path, part);
+#else
+    if (part == C10_PAYLOAD_WEIGHTS)
+        return c10_payload_load_segments_window(path, 2764800u, compact_bytes,
+            0x04000000u, 47212544u, crc, c10_model_segments + 2, C10_MODEL_SEGMENT_COUNT - 2u);
+    if (part == C10_PAYLOAD_CAMERA)
+        return c10_payload_load_segments_window(path, 0u, compact_bytes,
+            0x02800000u, 2764800u, crc, c10_model_segments, 1u);
+    const struct c10_payload_segment zero = {22401024u, C10_PAYLOAD_ZERO};
+    return c10_payload_load_segments_window(path, 0u, compact_bytes,
+            0x02aa3000u, 22401024u, crc, &zero, 1u);
+#endif
+}
+
 static int window_lifecycle(FILE *dense)
 {
     const uint32_t camera = 2764800u, scratch = 22401024u, weights = 47212544u;
-    const struct c10_payload_segment zero = {22401024u, C10_PAYLOAD_ZERO};
     uint8_t buffer[4096];
     uint8_t *destination = (uint8_t *)(uintptr_t)0x92800000u;
     int failed = 0;
@@ -159,20 +177,16 @@ static int window_lifecycle(FILE *dense)
     memset(destination, 0xa5, LOGICAL_BYTES);
     FATFS fs;
     if (f_mount(&fs, "0:", 1) != FR_OK) return 1;
-    int result = c10_payload_load_segments_window("0:/C10/MODEL.SEG", camera, compact_bytes,
-        0x04000000u, weights, crc_weights, c10_model_segments + 2, C10_MODEL_SEGMENT_COUNT - 2u);
+    int result = load_part(C10_PAYLOAD_WEIGHTS, crc_weights);
     for (uint32_t i = 0; i < camera + scratch; ++i)
         if (destination[i] != 0xa5) { failed = 1; break; }
     failed |= result != C10_PAYLOAD_OK;
     printf("WINDOW_STATIC_WEIGHTS result=%d crc=%08x untouched_camera_scratch=%s\n",
         result, crc_weights, failed ? "FAIL" : "PASS");
-    failed |= c10_payload_load_segments_window("0:/C10/MODEL.SEG", 0u, compact_bytes,
-        0x02800000u, camera, crc_camera, c10_model_segments, 1u) != C10_PAYLOAD_OK;
-    failed |= c10_payload_load_segments_window("0:/C10/MODEL.SEG", 0u, compact_bytes,
-        0x02aa3000u, scratch, crc_scratch, &zero, 1u) != C10_PAYLOAD_OK;
+    failed |= load_part(C10_PAYLOAD_CAMERA, crc_camera) != C10_PAYLOAD_OK;
+    failed |= load_part(C10_PAYLOAD_SCRATCH, crc_scratch) != C10_PAYLOAD_OK;
     /* A later camera load owns only its input span; model and scratch stay. */
-    failed |= c10_payload_load_segments_window("0:/C10/MODEL.SEG", 0u, compact_bytes,
-        0x02800000u, camera, crc_camera, c10_model_segments, 1u) != C10_PAYLOAD_OK;
+    failed |= load_part(C10_PAYLOAD_CAMERA, crc_camera) != C10_PAYLOAD_OK;
     if (fseek(dense, 0, SEEK_SET) != 0) return 1;
     uint32_t checked = 0;
     while (checked < LOGICAL_BYTES) {
@@ -184,8 +198,18 @@ static int window_lifecycle(FILE *dense)
         checked += n;
     }
     failed |= checked != LOGICAL_BYTES;
-    f_mount(NULL, "0:", 0);
     printf("WINDOW_LIFECYCLE_DDR_BYTES=%u expected=%u\n", checked, LOGICAL_BYTES);
+#ifdef C10_MODEL_PART_TEST
+    uint32_t before = dma_calls;
+    failed |= c10_payload_load_model_part("0:/C10/MODEL.SEG", (enum c10_payload_model_part)99)
+              != C10_PAYLOAD_BAD_SEGMENTS || dma_calls != before;
+    inject_corruption = 1; injected = 0;
+    failed |= load_part(C10_PAYLOAD_WEIGHTS, crc_weights) != C10_PAYLOAD_CRC_ERROR;
+    injected = 0;
+    failed |= load_part(C10_PAYLOAD_CAMERA, crc_camera) != C10_PAYLOAD_CRC_ERROR;
+    printf("C10_MODEL_PARTS_BAD_KIND_WEIGHTS_CAMERA_CRC_REJECT=%s\n", failed ? "FAIL" : "PASS");
+#endif
+    f_mount(NULL, "0:", 0);
     printf("C10_SEGMENT_WINDOW_REAL_FATFS_HOST=%s NOT_RTL_NOT_BOARD\n", failed ? "FAIL" : "PASS");
     return failed;
 }

@@ -2,7 +2,7 @@
 
 ## 当前执行点：动态双输入、实际首层及完整文件跨簇窗口通过，物理资格仍阻塞
 
-最新正式地址DATA/ZERO窗口已通过：CPU125/FatFs/SD/共享DMA对MODEL.SEG有界seek，在0x04000000展开133632B，实际清零130560B并CPU全量读回CRC；BRESP及ZERO破坏均拒绝。32项loader、全72.38MB实际FatFs宿主生命周期及新FreeRTOS构建通过；仍不是整模型CPU/SD或新镜像Full74。证据`../evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md`。接下来将静态权重/Camera/scratch窗口用于应用所有权，保持正式endpoint one-shot边界，不省略真实初始化、不重跑旧PASS或被拒物理方案。
+最新正式地址DATA/ZERO窗口已通过并提交392885f：CPU125/FatFs/SD/共享DMA在0x04000000展开133632B，实际清零130560B并CPU全量读回CRC；BRESP及ZERO破坏均拒绝。生产npu_service随后接入权重/Camera/scratch固定分区，使用同一c10_payload入口；全72.38MB实际FatFs宿主生命周期/负向及新142484B FreeRTOS构建通过，仍不是整模型CPU/SD或新镜像Full74。见`../evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md`。后续补全量实际软件执行与正式两帧所有权，保持endpoint one-shot边界，不省略真实初始化、不重跑旧PASS或被拒物理方案。
 
 真实CPU125/FatFs/SD现在也通过完整18,342,912B MODEL.SEG的权重/尾部两个4KiB窗口、跨簇与EOF及BRESP/CRC负向。卡模型CMD18/CMD12旧块取消错误已定位并修复，生产RTL及加载固件不改；证据`../evidence/C10_NATIVE_MODEL_CARD_20261030/SUMMARY_CN.md`。这只增加RTL_DDR_MODEL窗口资格，不是完整72MB装载；54,035,456B ZERO仍需真实初始化和读回。复用现有c10_payload及编译缓存，不重复旧Full74或被拒物理方案。
 

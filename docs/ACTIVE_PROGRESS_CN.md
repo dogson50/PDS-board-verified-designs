@@ -1,5 +1,11 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：生产固件接入静态权重/Camera/scratch分区
+
+- npu_service实际调用复用c10_payload的三个固定模型窗口：47,212,544B权重只在首次成功时装载，2,764,800B SD初始图与22,401,024B真实ZERO scratch分别CRC后才开放推理。正式execution_started/one-shot防护保留，未新增rearm或实时Camera API；生成表/分区CRC由冻结MODEL.BIN复现，未重建大文件。
+- 同生产入口的实际FatFs宿主25.500秒逐字节覆盖72,378,368B，权重装载不碰帧区、再次Camera更新不碰权重/scratch，非法分区/权重CRC/Camera CRC拒绝；通用32项0.579秒PASS。新FreeRTOS构建12.765秒，App142484B、余116608B，ELF/bundle/SHA和链接边界通过；仅HOST/BUILD，新镜像完整CPU/SD/Full74仍PENDING。证据`evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md`。
+- 真实RTL正式地址DATA/ZERO窗口已提交392885f；当轮7个814480B对象清理及保留SHA核对PASS。当前分区阶段仅另7个benchmark对象列入白名单，完整卡镜像、编译库、RTL/软件/Golden/物理数据库保留。无新EDA/Route，物理参照及全部被拒结论不变。
+
 ## 2026-10-30：正式权重地址DATA/ZERO窗口通过
 
 - CPU125/FatFs/真实SD引脚/共享DMA/DDR在正式权重地址展开133632B（3072B SD DATA＋130560B实际ZERO），202.218秒/10434192周期，CPU读回33408word CRC34a13157，AW/B/AR32646/32646/33408。BRESP106.984秒及清零后数据破坏201.375秒均被真实固件拒绝，不改RTL/Golden。完整18.34MB MODEL.SEG经有界seek读取，非重定位样本；只获得局部RTL_DDR_MODEL资格，不是整模型/FreeRTOS/NPU/BOARD。

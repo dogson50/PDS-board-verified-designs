@@ -5,7 +5,6 @@
 #include "npu_service.h"
 #include "graph74.h"
 #include "c10_payload.h"
-#include "c10_model_segments.h"
 
 #define NPU_REG(offset) (*(volatile uint32_t *)(UINT32_C(0x10003000) + (offset)))
 #define C10_ID UINT32_C(0x50313700)
@@ -39,6 +38,7 @@ static volatile uint32_t last_status;
 volatile uint32_t soc_npu_payload_state;
 struct c10_result soc_npu_result __attribute__((section(".ddr_bss"),aligned(16)));
 static uint32_t execution_started;
+static uint32_t weights_ready;
 
 static inline uint32_t npu_read(uint32_t offset)
 {
@@ -141,11 +141,18 @@ void soc_npu_load_payload(void)
     if (execution_started || soc_npu_payload_state == PAYLOAD_READY) return;
     soc_npu_payload_state = PAYLOAD_PENDING;
     {
-        /* Includes the initial rawcamera and all required zero bytes.
-         * No feature/RGB reference outputs are loaded. */
-        int error = c10_payload_load_segments("C10/MODEL.SEG", SOC_C10_MODEL_OFFSET,
-                SOC_C10_MODEL_END_OFFSET - SOC_C10_MODEL_OFFSET,
-                C10_MODEL_LOGICAL_CRC, c10_model_segments, C10_MODEL_SEGMENT_COUNT);
+        /* Static weights stay resident. Frame preparation owns Camera and
+         * scratch only; the one-shot guard above still requires RTL rearm
+         * before any future frame API can release this memory to software. */
+        int error = C10_PAYLOAD_OK;
+        if (!weights_ready) {
+            error = c10_payload_load_model_part("C10/MODEL.SEG", C10_PAYLOAD_WEIGHTS);
+            if (!error) weights_ready = 1u;
+        }
+        if (!error)
+            error = c10_payload_load_model_part("C10/MODEL.SEG", C10_PAYLOAD_CAMERA);
+        if (!error)
+            error = c10_payload_load_model_part("C10/MODEL.SEG", C10_PAYLOAD_SCRATCH);
         if (error) {
             soc_npu_fault = UINT32_C(0x2110) | (uint32_t)(-error & 15);
             soc_npu_payload_state = PAYLOAD_FAILED;

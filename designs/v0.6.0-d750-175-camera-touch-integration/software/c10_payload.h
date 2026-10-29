@@ -69,6 +69,17 @@ int c10_payload_load_segments_window(const char *path,
                              const struct c10_payload_segment *segments,
                              uint32_t segment_count);
 
+enum c10_payload_model_part {
+    C10_PAYLOAD_WEIGHTS,
+    C10_PAYLOAD_CAMERA,
+    C10_PAYLOAD_SCRATCH
+};
+
+/* Fixed, generated model windows with independent physical DDR CRC checks.
+ * Caller must own DDR and keep C10 idle; this does not drain or rearm it. */
+int c10_payload_load_model_part(const char *path,
+                                enum c10_payload_model_part part);
+
 /* Validate the fixed feature/RGB/model address contract used by graph74. */
 int c10_payload_self_check(void);
 

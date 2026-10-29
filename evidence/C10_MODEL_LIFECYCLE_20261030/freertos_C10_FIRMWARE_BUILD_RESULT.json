@@ -1,0 +1,40 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "qualification": "RISC_V_FREERTOS_BUILD_ONLY; current service and storage load hook; no RTL or board claim",
+  "run_mode": "INFERENCE_RUN",
+  "sim_only_preloaded": false,
+  "cpu_nominal_hz": 125000000,
+  "npu_nominal_hz": 50000000,
+  "graph74_descriptors": 74,
+  "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+  "c10_payload_source": "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+  "elf": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/model_lifecycle_r1/freertos/freertos_demo.elf",
+    "bytes": 720704,
+    "sha256": "1d385c64002ce3f486b01a5c9d1dedde5940dda52f9b70cdd4b933f00b1fc422"
+  },
+  "app_bin": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/model_lifecycle_r1/freertos/freertos_demo.app.bin",
+    "bytes": 142484,
+    "sha256": "d5e01886426beb103db3f0dfced3aae3ee3667ba50ee8e8f01bd0cad347a8286"
+  },
+  "bundle": {
+    "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/model_lifecycle_r1/freertos/freertos_demo.bin",
+    "bytes": 144092,
+    "sha256": "506ea579b5f71ef97da7fa3df3caa3b6c1a024f04d3127ef68e9a8ae3d763c4e"
+  },
+  "payload_loader": "called_by_storage_task_unless_explicit_SIM_ONLY; task waits for full CRC readiness",
+  "board_payload": "PENDING",
+  "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
+  "input_sha256": {
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c": "0c12ab9f9e0d27ad895a59067c7ca186a7f466d66cea603e3cbb7f7fb7208149",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.h": "3e2b0c73b24418cfcc7eb0628020115d1d4bb17d207654b432ebadab76878e73",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_model_segments.h": "463aaa3a894dc566303d7c8e4a0ef80b6cf6472369f6c50d7806c187e06d0501",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c": "30015c7701725a9309feb2e319ec7802b08ebc96e660afec9480c93d8484a4da",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h": "2d12ae5bc3a78b7747c56e45a9149e723dedec111041486c3b4183d8ad9c970a",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/model_lifecycle_r1/freertos/storage_service.c": "c35fcb8455090a5313c527c1ea7bf4158070ef9647dd0fd5258b13a7fa9b48ec",
+    "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6"
+  },
+  "reproduction": "C10_FIRMWARE_OUT=<new-directory> bash tests/c10_payload_host/build_firmware_wsl.sh"
+}

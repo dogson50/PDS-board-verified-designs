@@ -1,7 +1,13 @@
 #include "c10_payload.h"
+#include "c10_model_segments.h"
 
 #include "ff.h"
 #include "sdio.h"
+
+_Static_assert(C10_MODEL_CAMERA_BYTES + C10_MODEL_SCRATCH_BYTES + C10_MODEL_WEIGHTS_BYTES ==
+               SOC_C10_MODEL_END_OFFSET - SOC_C10_MODEL_OFFSET, "model extent mismatch");
+_Static_assert(sizeof(c10_model_segments) / sizeof(c10_model_segments[0]) ==
+               C10_MODEL_SEGMENT_COUNT && C10_MODEL_SEGMENT_COUNT > 2u, "model segment count");
 
 #ifdef C10_PAYLOAD_HOST_TEST
 #define C10_PAYLOAD_FENCE() __asm__ volatile("" ::: "memory")
@@ -316,6 +322,39 @@ int c10_payload_load_segments_window(const char *path,
 {
     return c10_payload_load_segments_from(path, offset, bytes, expected_crc32,
                  segments, segment_count, 1, file_offset, file_total_bytes);
+}
+
+int c10_payload_load_model_part(const char *path,
+                                enum c10_payload_model_part part)
+{
+    uint32_t file_offset = 0u, offset, bytes, crc, first, count;
+    if (c10_model_segments[0].kind != C10_PAYLOAD_DATA ||
+        c10_model_segments[0].bytes != C10_MODEL_CAMERA_BYTES ||
+        c10_model_segments[1].kind != C10_PAYLOAD_ZERO ||
+        c10_model_segments[1].bytes != C10_MODEL_SCRATCH_BYTES)
+        return C10_PAYLOAD_BAD_SEGMENTS;
+    switch (part) {
+    case C10_PAYLOAD_WEIGHTS:
+        file_offset = C10_MODEL_CAMERA_BYTES;
+        offset = SOC_C10_MODEL_OFFSET + C10_MODEL_CAMERA_BYTES + C10_MODEL_SCRATCH_BYTES;
+        bytes = C10_MODEL_WEIGHTS_BYTES; crc = C10_MODEL_WEIGHTS_CRC;
+        first = 2u; count = C10_MODEL_SEGMENT_COUNT - 2u;
+        break;
+    case C10_PAYLOAD_CAMERA:
+        offset = SOC_C10_MODEL_OFFSET;
+        bytes = C10_MODEL_CAMERA_BYTES; crc = C10_MODEL_CAMERA_CRC;
+        first = 0u; count = 1u;
+        break;
+    case C10_PAYLOAD_SCRATCH:
+        offset = SOC_C10_MODEL_OFFSET + C10_MODEL_CAMERA_BYTES;
+        bytes = C10_MODEL_SCRATCH_BYTES; crc = C10_MODEL_SCRATCH_CRC;
+        first = 1u; count = 1u;
+        break;
+    default:
+        return C10_PAYLOAD_BAD_SEGMENTS;
+    }
+    return c10_payload_load_segments_window(path, file_offset, C10_MODEL_COMPACT_BYTES,
+                offset, bytes, crc, c10_model_segments + first, count);
 }
 
 int c10_payload_self_check(void)

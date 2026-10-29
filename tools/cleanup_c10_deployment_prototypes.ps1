@@ -1,6 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74,[switch]$PayloadCrc,[switch]$NativeModelCard,[switch]$SegmentWindow)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74,[switch]$PayloadCrc,[switch]$NativeModelCard,[switch]$SegmentWindow,[switch]$ModelLifecycle)
 $ErrorActionPreference='Stop'
-if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent+[int]$PayloadCrc.IsPresent+[int]$NativeModelCard.IsPresent+[int]$SegmentWindow.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
+if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent+[int]$PayloadCrc.IsPresent+[int]$NativeModelCard.IsPresent+[int]$SegmentWindow.IsPresent+[int]$ModelLifecycle.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -78,6 +78,16 @@ if($SegmentWindow){
  if($archive.status -ne 'PASS_CPU_SD_ORIGINAL_ADDRESS_DATA_ZERO_WINDOW_WITH_NEGATIVES'){throw 'Segment window suite not archived'}
  foreach($entry in $archive.evidence_sha256.PSObject.Properties){
   if((Get-FileHash -LiteralPath (Join-Path $repo ('evidence/C10_SEGMENT_WINDOW_20261030/'+$entry.Name)) -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Segment archive identity mismatch'}
+ }
+}
+if($ModelLifecycle){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_MODEL_LIFECYCLE.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_MODEL_LIFECYCLE.json'
+ $whitelist=@('deployment_r1/model_lifecycle_r1/freertos')
+ $archive=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $repo 'evidence/C10_MODEL_LIFECYCLE_20261030/RESULT.json') | ConvertFrom-Json
+ if($archive.status -ne 'PASS_MODEL_PARTS_REAL_FATFS_HOST_AND_FREERTOS_BUILD_ONLY'){throw 'Model lifecycle suite not archived'}
+ foreach($entry in $archive.evidence_sha256.PSObject.Properties){
+  if((Get-FileHash -LiteralPath (Join-Path $repo ('evidence/C10_MODEL_LIFECYCLE_20261030/'+$entry.Name)) -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Model lifecycle archive identity mismatch'}
  }
 }
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
@@ -165,6 +175,20 @@ if($SegmentWindow){
   $retained+='deployment_r1/segment_window_r1/'+$case+'/metrics.json'
  }
 }
+if($ModelLifecycle){
+ $retained=@('deployment_r1/model_lifecycle_r1/PREPARED.json',
+             'deployment_r1/model_lifecycle_r1/model_parts',
+             'deployment_r1/model_lifecycle_r1/host.json',
+             'deployment_r1/model_lifecycle_r1/host.log',
+             'deployment_r1/model_lifecycle_r1/unit/run.log',
+             'deployment_r1/model_lifecycle_r1/unit/c10_payload_host_test',
+             'deployment_r1/model_lifecycle_r1/freertos/freertos_demo.elf',
+             'deployment_r1/model_lifecycle_r1/freertos/freertos_demo.app.bin',
+             'deployment_r1/model_lifecycle_r1/freertos/freertos_demo.bin',
+             'deployment_r1/model_lifecycle_r1/freertos/freertos_demo.map',
+             'deployment_r1/model_lifecycle_r1/freertos/C10_FIRMWARE_BUILD_RESULT.json',
+             'deployment_r1/model_lifecycle_r1/freertos/storage_service.c')
+}
 if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0 -or $FoldedFull74){
  if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
@@ -188,7 +212,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($SegmentWindow){'segment_window_r1|run_c10_segment_window.py'}elseif($NativeModelCard){'native_full_card|run_c10_native_model_card.py'}elseif($PayloadCrc){'payload_crc_r1[/\\]freertos|run_c10_payload_crc.py'}elseif($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($ModelLifecycle){'model_lifecycle_r1|run_c10_model_lifecycle.py'}elseif($SegmentWindow){'segment_window_r1|run_c10_segment_window.py'}elseif($NativeModelCard){'native_full_card|run_c10_native_model_card.py'}elseif($PayloadCrc){'payload_crc_r1[/\\]freertos|run_c10_payload_crc.py'}elseif($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
@@ -205,7 +229,7 @@ foreach($relative in $whitelist){
  while($queue.Count){
   foreach($item in Get-ChildItem -LiteralPath $queue.Dequeue() -Force){
    if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){
-    if(($PayloadCrc -or $SegmentWindow) -and !$item.PSIsContainer -and $item.Name -in @('riscv-none-elf-gcc.exe','riscv-none-elf-objcopy.exe')){continue}
+    if(($PayloadCrc -or $SegmentWindow -or $ModelLifecycle) -and !$item.PSIsContainer -and $item.Name -in @('riscv-none-elf-gcc.exe','riscv-none-elf-objcopy.exe')){continue}
     throw "Linked descendant: $($item.FullName)"
    }
    if($item.PSIsContainer){if(!$NativeModelCard){$queue.Enqueue($item.FullName)};continue}

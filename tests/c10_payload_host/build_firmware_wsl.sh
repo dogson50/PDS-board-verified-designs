@@ -117,6 +117,8 @@ result = {
     "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
     "input_sha256": {str(p): sha(p) for p in (
         root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.h",
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_model_segments.h",
         root / "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c",
         root / "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h",
         root / "designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h",

@@ -6,7 +6,7 @@
 
 新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
-[正式地址分段装载窗口](evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md)新增真实CPU125/FatFs/SD引脚/共享DMA/DDR的133632B DATA/ZERO展开、全量CPU CRC及BRESP/ZERO破坏拒绝；其中130560B实际清零。全72.38MB静态权重/Camera/scratch生命周期已通过实际FatFs宿主验证，新FreeRTOS构建通过；完整模型CPU/SD装载、正式两帧和实板资格仍待验证。此前完整文件跨簇与尾部证据继续保留。
+[正式地址分段装载窗口](evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md)新增真实CPU125/FatFs/SD引脚/共享DMA/DDR的133632B DATA/ZERO展开、全量CPU CRC及BRESP/ZERO破坏拒绝；其中130560B实际清零。[生产固件分区装载](evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md)已接入静态权重/SD初始图/scratch，同入口全72.38MB实际FatFs宿主逐字节和新142484B FreeRTOS构建通过；完整模型CPU/SD、正式两帧和实板资格仍待验证。此前成功/失败全部保留。
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
