@@ -1,0 +1,209 @@
+{
+  "status": "NOMINAL_PASS_NEGATIVES_PENDING",
+  "scope": "CPU_NATIVE_SD_512B_OP0_WEIGHTS_DDR_MODEL_ACTUAL_NPU; other model/camera/Bias SIM_ONLY; baremetal not FatFs/FreeRTOS fullpayload or BOARD",
+  "cases": {
+    "nominal": {
+      "status": "PASS",
+      "seconds": 394.406,
+      "exit_code": 0,
+      "markers": [
+        "CPU_SD_WEIGHT_ACTUAL_OP0_GOLDEN_PASS commands=13 sectors=1 SD_starts=1 SD_done=1 CPU_reads=512 NPU_starts=1 DDR_aw=4138 DDR_b=4138 raw0=1638400"
+      ],
+      "log_sha256": "ed395adc65c9229cdf8a2654152e56bb5d79c6392a23af03e7ba90e2026995b5"
+    },
+    "bresp": {
+      "status": "PENDING"
+    },
+    "corrupt": {
+      "status": "PENDING"
+    }
+  },
+  "prepared_sha256": "b3fab87186cb2087a967eccf0d16cb19e75208709cd198477b6e7b40a424e7a2",
+  "payload_sha256": "f40babec24cbf4b1c68da3cf973894698acf17d59c3d556ddeb8262ab624686b",
+  "payload_crc32": "c3b97bf3",
+  "descriptor_offset": "0x04000000",
+  "cpu_alias": "0x94000000",
+  "ddr_local": "0x14000000",
+  "clocks": "SIM_ONLY_CPU_UI170_NPU100; not CPU125_NPU50 physical timing qualification",
+  "other_assets": "Camera, Bias and remaining weights explicitly SIM_ONLY preloaded; the 512B SD target is poisoned before CPU starts.",
+  "first_failure": {
+    "result": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\nominal\\RESULT.json",
+    "result_sha256": "3ce09a3305733223af889794bcf1907e27618f05281976d377819f09a1f59a6e",
+    "reason": "CPU LBU94000000 correctly trapped: stale simulation decoder/adapter only admit word accesses. Bind exactly the already-synthesized production byte-read implementations; no production RTL edit."
+  },
+  "formal_bindings": [
+    {
+      "name": "soc_axi_addr_decoder.v",
+      "old": "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/latest_c10/rtl_support/soc_axi_addr_decoder.v",
+      "old_sha256": "6cbbf07d1426719faf1a21cf25ca61cbb3dda9d777ce8dd9aa2aa48024e997a1",
+      "formal": "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\soc_axi_addr_decoder.v",
+      "formal_sha256": "1b04c55683e9b31130952a1b4731dff04be24e2f0d5b2ba1f602ef6882e1e71b"
+    },
+    {
+      "name": "axi32_dma_axis_adapter.v",
+      "old": "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/latest_c10/rtl_support/axi32_dma_axis_adapter.v",
+      "old_sha256": "0b2b7996adbbe312e81f7afb33ef4b9a12e7d1108d4684fb36523dffca68c4e2",
+      "formal": "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\snapshot\\source\\soc\\axi32_dma_axis_adapter.v",
+      "formal_sha256": "a4fb948a896f18c7084ae395122fe9c63c29b1a9119fd8e1cde851111c02dea9"
+    }
+  ],
+  "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\app.bin",
+      "sha256": "c7b5f5d60616b5d36f92cc102baaab2559bc69898a1774d317597c71af225242",
+      "bytes": 1576
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\app.elf",
+      "sha256": "3397565b81fffeb121f4e7de841e55f190ea52c370a856f205becc882bdf6206",
+      "bytes": 6612
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\app.memh",
+      "sha256": "ed4e9390596efc7dd165e95113fd97b8f16f3cb0df226f08aae3c9d9e1f0c397",
+      "bytes": 6315
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\AXI2SD_init80.v",
+      "sha256": "4be5fe4749a2be2fd6806139eb2e34d382ecd9e83b1d69fb7a0e16e27a57ac6e",
+      "bytes": 25928
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\boot.memh",
+      "sha256": "024a6e74f779ed33e248fe5e3117a02edadf92849b9c14a1d2495e3d1530956d",
+      "bytes": 147456
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\byte_read_failure_r1\\COMPILE.json",
+      "sha256": "8b5929b28a665da44553e28daa1b9dd705574cd22f9669b03860d08453bf9396",
+      "bytes": 1222
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\byte_read_failure_r1\\compile.log",
+      "sha256": "fb90a25fb286caa1c9dd62030f91456d7de51a1fab99286e649a1a4be1c625f3",
+      "bytes": 541860
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\byte_read_failure_r1\\PREPARED.json",
+      "sha256": "5f3cee5ec34476c424e3448b9bd9eac95e2d0b9912551231d1edca30fbbcd833",
+      "bytes": 23208
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\byte_read_failure_r1\\sources.f",
+      "sha256": "1b906ff908812f5d8ce0ebb98bd7e9f9d09545e98d3fbfba9222a13fe07c206c",
+      "bytes": 12007
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\byte_read_failure_r1\\tb_graph74_freertos.sv",
+      "sha256": "b407fb71e78a3ea04225de33e65fdbfcfd54b34ad489e9b3b2b392b0339d2d06",
+      "bytes": 108964
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\COMPILE.json",
+      "sha256": "2408e6bbfbae94b507f21154c8eefe68477cb0dd57f9ab2dd5ea1383c06bf583",
+      "bytes": 1223
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\compile_failure_r1\\COMPILE.json",
+      "sha256": "35e599ffc5a957ab82661c9dc7c4ee06da74665ab12a9003878d3c6bfd79de9c",
+      "bytes": 1159
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\compile_failure_r1\\compile.log",
+      "sha256": "6f8c1dd160d37663e4faa23dbd0a07e6b3fb79cb5203249a12a35dc4ac4b20da",
+      "bytes": 942
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\compile_failure_r1\\PREPARED.json",
+      "sha256": "b8bc159026135dad219af1708f7b45e850febbaa209df5ea707e65f31a0d3619",
+      "bytes": 22635
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\compile_failure_r1\\sources.f",
+      "sha256": "4ab73c215e27f8c19c3d1c3a6cdc6eebeb97f8928f2c54fb727c261ad8ae682f",
+      "bytes": 11979
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\compile_failure_r1\\tb_graph74_freertos.sv",
+      "sha256": "75476bac1aeb829dbf032a10847bfbd1489bc3228e86ad210c8d2b0e4332d110",
+      "bytes": 109021
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\link.ld",
+      "sha256": "b62124329c93926e5604a76fe0da00dc155db3a2563770298d34e7faf5c43bb8",
+      "bytes": 206
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\nominal\\RESULT.json",
+      "sha256": "3ce09a3305733223af889794bcf1907e27618f05281976d377819f09a1f59a6e",
+      "bytes": 1549
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\nominal\\run.log",
+      "sha256": "9d9d4dfd354bb77588bb40f02554bfc54b0975bf932e5c103c52c7a5091dda3b",
+      "bytes": 1956
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\nominal_r2\\RESULT.json",
+      "sha256": "fc8554f3179682b96a832fcdd76e37b2fadc135bd4bbf2ce2448c7d85e6e47cc",
+      "bytes": 1704
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\nominal_r2\\run.log",
+      "sha256": "ed395adc65c9229cdf8a2654152e56bb5d79c6392a23af03e7ba90e2026995b5",
+      "bytes": 2327
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\obj\\sim",
+      "sha256": "89fe133db6a27d005777292c4acb3e8cdf6f949450f5e2689d1aae8b8faf7857",
+      "bytes": 4271984
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\payload_config.h",
+      "sha256": "dc877321a1f8bff14602be35e71b774fb7d7c6e084491012ff6f6fd74dbe19dc",
+      "bytes": 61
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\PREPARED.json",
+      "sha256": "b3fab87186cb2087a967eccf0d16cb19e75208709cd198477b6e7b40a424e7a2",
+      "bytes": 24690
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\sd_card_model.sv",
+      "sha256": "b77fc87deec46e071a0e01b4f60ce0bebc04493f056d53b69c0aceb11db18964",
+      "bytes": 3142
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\silu.mem",
+      "sha256": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+      "bytes": 1024
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\sources.f",
+      "sha256": "7d9a600886da87402a326fe4bdb9143b9ed76fb351517cce101d3c551346f890",
+      "bytes": 12027
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\start.S",
+      "sha256": "0ad1513706495c445184753f772bf4f119e0d3bba38a1a6d593b39fca1317e5d",
+      "bytes": 218
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\tb_graph74_freertos.sv",
+      "sha256": "af7f2108792bb759a9fa9db1bf2ced723db5e797cbff8c83baee0b28a11a0ee4",
+      "bytes": 109699
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\weight_bytes.memh",
+      "sha256": "6d99e015696fbc840c7ee44750f6420a23e8d299fe1a5b0c9307bd222200677b",
+      "bytes": 2048
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_weight_operator\\weights.bin",
+      "sha256": "f40babec24cbf4b1c68da3cf973894698acf17d59c3d556ddeb8262ab624686b",
+      "bytes": 512
+    }
+  ],
+  "reproduce": "py tools/run_c10_sd_weight_operator.py prepare; compile; bind_init_parameter after the retained tool limitation; compile; nominal; bind_formal_byte_read after retained stale-fixture trap; compile; nominal/bresp/corrupt. Existing experiment is immutable; stage scripts refuse repeats."
+}

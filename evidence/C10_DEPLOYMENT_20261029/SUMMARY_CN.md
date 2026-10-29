@@ -2,6 +2,8 @@
 
 ## 已取得的证据
 
+- **真实512B权重→CPU CRC→实际op0通过**：394.406秒，13条SD命令/1扇区/1次W2 DMA，目标DDR-local0x14000000启动前毒化；CPU从uncached0x94000000读取512字节校验后才启动C10，NPU实际AXI读该权重区，1638400个op0输出全量Golden通过。模型其余输入/Bias/权重仍SIM_ONLY预加载，裸机单算子、CPU/UI170/NPU100，不是FatFs/FreeRTOS全模型装载或实板。见`SD_WEIGHT_SUITE.json`；错误BRESP/破坏数据两项尚未运行。
+- 首次Verilator编译因多级defparam不支持，改用隔离INIT_PRECLOCKS=80默认参数；首次CPU执行因旧仿真decoder/adapter拒绝byte而Trap。两次失败均保留，最终仅绑定已在正式综合和原SD测试使用的byte-read模块，生产RTL/地址/Trap未修改。实际源码/ELF/输入/日志SHA及复现命令保留在SD_WEIGHT_PREPARED/COMPILE与外部RESULT中。
 - 74×22描述符逐字匹配正式C10 graph；模型为YOLOv8n、Ultralytics8.0.196。源文件、量化、每层权重/Bias及DDR生产者/消费者见 `DATA_CONTRACT.json`。
 - 打包 `MODEL.BIN` 72,378,368字节：rawcamera/权重/Bias有效记录5,930,704字节，必需零洞66,447,664字节真实初始化。SHA256 `f3b54a80a6f1c29405c601aca384d027f5a8ad1470eed93a30f50200fbbaf145`、CRC32 `ecb31740`。输出文件在外部 `deployment_r1/sd_model_only/C10`，不是已写入SD卡或DDR的证明。
 - FEATURE/RGB为RTL预处理输出，正式装载不再读取这两份参考。DDR模型在启动前毒化输出区，Full74逐字节验证实际生成；参考值不进入DUT可读DDR。MODEL地址0x02800000→CPU uncached 0x92800000→DDR-local 0x12800000，长度经现有地址检查器验证；结束0x96d06800，避开0x98000000开始的共享cached别名。文件包不分配实际FatFs LBA。

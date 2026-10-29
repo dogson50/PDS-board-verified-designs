@@ -1,0 +1,195 @@
+--- frozen_full74
++++ sd_weight_op0
+@@ -790,7 +790,7 @@
+         .CPU_ASYNC_CLOCK(0),
+          .CPU_REGISTER_I_READ_RESP(1), .CPU_REGISTER_D_READ_RESP(1), .CPU_REGISTER_D_WRITE_RESP(1), .CPU_SYNC_DRAIN_HALT(1),
+         .UART_CLOCK_HZ(170_000_000), .SD_CLOCK_HZ(170_000_000),
+-        .SD_DATA_CLK_HZ(50_000_000), .SD_IO_PIPELINE(1),
++        .SD_DATA_CLK_HZ(6_250_000), .SD_IO_PIPELINE(0),
+         .CPU_SUPPORT_LOAD_BYPASS(1), .CPU_SUPPORT_MUL_BYPASS(1),
+         .CPU_SUPPORT_MUL_E1_BYPASS(0), .CPU_REGISTER_MEM_COMPLETE(1),
+         .CPU_EXTRA_DECODE_STAGE(1), .CPU_USE_PARTIAL_MULTIPLIER(1),
+@@ -825,9 +825,9 @@
+ .cpu_timer_intr_i(1'b0),
+ .uart_rxd_i(1'b1),
+ .uart_txd_o(),
+-.sdclk_o(),
+-.sdcmd_io(),
+-.sddat_io(),
++.sdclk_o(sd_clk),
++.sdcmd_io(sd_cmd),
++.sddat_io(sd_dat),
+ .led_bus_value_o(),
+ .led_bus_override_o(),
+ .dma_w2_addr_base_o(dma_w2_addr_base_o),
+@@ -893,7 +893,7 @@
+  assign nw_take_i=nw_take;assign nw_done_i=nw_done;assign nw_error_i=nw_error;assign nw_pending_b_i=nw_pending;
+  assign dma_r3_tvalid_i=0;assign dma_r3_tdata_i=0;assign dma_r3_tlast_i=0;
+  shared_dma_fixture #(.DELAY(DDR_STRESS?113:37),.READ_LATENCY(DDR_STRESS?19:7),.STALL(1)) ddr(
+-  .clk(ui_clk),.rst_n,.inject_read_error(1'b0),.inject_write_error(1'b0),.cpu_error(1'b0),
++  .clk(ui_clk),.rst_n,.inject_read_error(1'b0),.inject_write_error(inject_bresp),.cpu_error(1'b0),
+   .c1_addr(dma_w1_addr_base_o),.c1_words(dma_w1_filesize_o),.c1_start(dma_w1_write_start_o),.c1_valid(dma_w1_tvalid_o),.c1_data(dma_w1_tdata_o),.c1_strb(dma_w1_tstrb_o),.c1_ready(dma_w1_tready_i),.c1_done(dma_w1_done_i),.c1_error(dma_w1_error_i),
+   .c2_addr(dma_w2_addr_base_o),.c2_words(dma_w2_filesize_o),.c2_start(dma_w2_write_start_o),.c2_valid(dma_w2_tvalid_o),.c2_data(dma_w2_tdata_o),.c2_strb(dma_w2_tstrb_o),.c2_ready(dma_w2_tready_i),.c2_done(dma_w2_done_i),.c2_error(dma_w2_error_i),
+   .cr_addr(dma_r2_addr_base_o),.cr_words(dma_r2_filesize_o),.cr_start(dma_r2_read_start_o),.cr_ready(dma_r2_tready_o),.cr_data(dma_r2_tdata_i),.cr_valid(dma_r2_tvalid_i),.cr_last(dma_r2_tlast_i),
+@@ -1158,6 +1158,54 @@
+    end
+   end
+  end
++ tri1 sd_cmd;tri1[3:0]sd_dat;wire sd_clk;
++ bit inject_bresp,corrupt_readback;initial begin inject_bresp=$test$plusargs("inject_bresp");corrupt_readback=$test$plusargs("corrupt_readback");end
++ wire[31:0]card_commands,card_sectors;
++ sd_card_read_model card(.clk(sd_clk),.rst_n(rst_n),.cmd(sd_cmd),.dat(sd_dat),.commands(card_commands),.sectors(card_sectors));
++ reg[7:0]sd_expected[0:511];initial $readmemh("weight_bytes.memh",sd_expected);
++ integer sd_starts=0,sd_done=0,cpu_readbacks=0,npu_starts=0,weight_axi_reads=0;
++ reg[31:0]previous_sd_marker=0;
++ reg[31:0]sd_marker=0;bit corrupted=0;
++ task automatic sd_finish(input string marker);
++  $display("%s commands=%0d sectors=%0d SD_starts=%0d SD_done=%0d CPU_reads=%0d NPU_starts=%0d DDR_aw=%0d DDR_b=%0d raw0=%0d",marker,card_commands,card_sectors,sd_starts,sd_done,cpu_readbacks,npu_starts,ddr.aw_count,ddr.b_count,raw_counts[0]);
++  $finish;
++ endtask
++ always@(posedge ui_clk)if(rst_n)begin
++  if(sd_marker!=previous_sd_marker)begin $display("CPU_SD_WEIGHT_STAGE marker=%h SD_done=%0d CPU_reads=%0d NPU_starts=%0d",sd_marker,sd_done,cpu_readbacks,npu_starts);previous_sd_marker=sd_marker;end
++  if(cpu.c_d_arvalid&&cpu.c_d_arready&&cpu.c_d_araddr[31:20]==12'h940&&cpu_readbacks<4)
++   $display("CPU_WEIGHT_AR addr=%h size=%0d len=%0d",cpu.c_d_araddr,cpu.c_d_arsize,cpu.c_d_arlen);
++  if(npu_starts&&ddr.arvalid&&ddr.arready&&ddr.araddr>=30'h14000000&&ddr.araddr<30'h14000200)weight_axi_reads++;
++  if(cpu.u_peripherals.wr_complete&&!cpu.u_peripherals.wr_internal_done_r&&cpu.u_peripherals.wr_target_r==2&&cpu.u_peripherals.wr_addr_r==32'h10002000)
++   sd_marker=cpu.u_peripherals.wr_wdata_r;
++  if(dma_w2_write_start_o)begin
++   sd_starts++;
++   if(dma_w2_addr_base_o!==32'h14000000||dma_w2_filesize_o!=128)$fatal(1,"incorrect SD weight address");
++  end
++  if(dma_w2_done_i)begin
++   sd_done++;
++   if(ddr.b_count+int'(ddr.bvalid&&ddr.bready)!=ddr.aw_count)$fatal(1,"SD done before B");
++   if(!inject_bresp)for(integer i=0;i<512;i++)if(ddr.mem['h04000000+i]!==sd_expected[i])$fatal(1,"weight SD/DDR byte mismatch %0d",i);
++   if(corrupt_readback&&!corrupted)begin ddr.mem['h04000011]^=1;corrupted=1;end
++  end
++  if(dma_r2_read_start_o&&dma_r2_addr_base_o>=32'h14000000&&dma_r2_addr_base_o<32'h14000200)cpu_readbacks++;
++  if(npu_wr_valid_o&&npu_wr_ready_i&&npu_wr_addr_o==8&&npu_wr_data_o==1)begin
++   npu_starts++;
++   if(sd_done!=1||cpu_readbacks!=512||inject_bresp||corrupt_readback)$fatal(1,"NPU started before legal SD payload CRC");
++  end
++  if(inject_bresp&&sd_marker==32'hbad00005)begin
++   if(npu_starts||sd_done!=1||cpu_readbacks)$fatal(1,"vacuous SD BRESP failure");
++   sd_finish("CPU_SD_WEIGHT_EXPECTED_BRESP_PASS");
++  end else if(corrupt_readback&&sd_marker==32'hbad00006)begin
++   if(npu_starts||!corrupted||cpu_readbacks!=512)$fatal(1,"vacuous SD CRC failure");
++   sd_finish("CPU_SD_WEIGHT_EXPECTED_CRC_PASS");
++  end else if(sd_marker[31:16]==16'hbad0)$fatal(1,"SD weight firmware failure %h",sd_marker);
++  if(sd_marker==32'h600d5200)begin
++   if(inject_bresp||corrupt_readback||sd_done!=1||sd_starts!=1||card_sectors!=1||cpu_readbacks!=512||npu_starts!=1||raw_counts[0]!=1638400||weight_axi_reads==0||protocol_error)$fatal(1,"incomplete CPU/SD/C10 exercise");
++   $display("CPU_SD_LOADED_WEIGHT_NPU_AXI_READS count=%0d",weight_axi_reads);
++   check_visible(0);
++   sd_finish("CPU_SD_WEIGHT_ACTUAL_OP0_GOLDEN_PASS");
++  end
++ end
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];
+  reg[31:0]gold_raw[0:15097599];reg[7:0]gold_quant[0:13887999],gold_act[0:24108799];
+@@ -1254,7 +1302,8 @@
+     if(ep.report_o[31:20]==12'hbad)$fatal(1,"CPU74 firmware failure %h state=%0d job=%0d products=%0d visible=%b op=%0d",ep.report_o,ep.engine.state,ep.engine.job_op,useful_products,ep.gvisible,ep.gop);
+     if(ep.report_o[31:24]==8'h91)begin
+      if(cpu_reports==0)begin
+-      check_visible(0);
++      $display("CPU_SD_LOADED_WEIGHT_NPU_AXI_READS count=%0d",weight_axi_reads);
++   check_visible(0);
+       $display("CPU74_OP_PASS op=0 cycles=%0d raw=%0d products=%0d DDR_aw=%0d DDR_b=%0d feed_ticks=%0d load_ticks=%0d first_feed=%0d last_feed=%0d",cycle,raw_counts[0],expected_products[0],ddr.aw_count,ddr.b_count,feed_ticks[0],load_ticks[0],first_feed[0],last_feed[0]);
+       check_visible(1);
+       $display("CPU74_OP_PASS op=1 cycles=%0d raw=%0d products=%0d DDR_aw=%0d DDR_b=%0d feed_ticks=%0d load_ticks=%0d first_feed=%0d last_feed=%0d",cycle,raw_counts[1],expected_products[1],ddr.aw_count,ddr.b_count,feed_ticks[1],load_ticks[1],first_feed[1],last_feed[1]);
+@@ -2116,93 +2165,13 @@
+   destinations[73]=35630080;
+   expected_products[73]=2560000;
+   for(integer i=0;i<74;i++)begin raw_counts[i]=0;first_feed[i]=-1;last_feed[i]=-1;feed_ticks[i]=0;load_ticks[i]=0;end
+-  #0.001;for(integer i=0;i<1638400;i++)ddr.mem['h07000000+i]=8'ha5;
++  #0.001;for(integer i=0;i<512;i++)ddr.mem['h04000000+i]=8'h5a;
++  for(integer i=0;i<1638400;i++)ddr.mem['h07000000+i]=8'ha5;
+   for(integer i=0;i<819200;i++)ddr.mem['h07190000+i]=8'ha5;
+   for(integer i=0;i<51200;i++)ddr.mem['h07300000+i]=8'ha5;
+   for(integer i=0;i<102400;i++)ddr.mem['h07310000+i]=8'ha5;
+   repeat(30)@(negedge ui_clk);rst_n=1;
+-  wait(ep.report_o==32'h600dcafe);@(negedge clk);
+-  if(cpu_reports!=74||total_raw!=15097600||useful_products!=64'd4371456000||peak!=1024||ep.phase1_o!=74||{ep.phase4_o,ep.phase2_o}!=64'd4371456000||nw_pending||ddr.aw_count!=ddr.b_count)$fatal(1,"CPU74 whole accounting reports=%0d raw=%0d products=%0d peak=%0d",cpu_reports,total_raw,useful_products,peak);
+-  if(!ep.post_done||ep.post.position_count_r!=8400||ep.post.total_candidates_r!=28||ep.post.nms_kept_r!=4||ep.post.nms_pairs_r!=41||ep.post.nms_signature_r!=1797171503||ep.post.checksum_r!=579111)$fatal(1,"real postprocessing accounting failed");
+-  if(ep.post.det_record(0)!=={32'd7294,8'd0,16'd57723,32'd444,32'd267,32'd271,32'd200})$fatal(1,"post detection 0 failed");
+-  if(ep.post.det_record(1)!=={32'd7217,8'd0,16'd42687,32'd424,32'd300,32'd273,32'd260})$fatal(1,"post detection 1 failed");
+-  if(ep.post.det_record(2)!=={32'd8210,8'd5,16'd38840,32'd384,32'd455,32'd216,32'd194})$fatal(1,"post detection 2 failed");
+-  if(ep.post.det_record(3)!=={32'd7347,8'd0,16'd34813,32'd429,32'd455,32'd281,32'd410})$fatal(1,"post detection 3 failed");
+-  if(first_feed[1]<0||first_feed[1]>=last_retire0||feed0_load1==0||feed1_load0==0||first_feed[35]<0||first_feed[35]>=last_retire31)$fatal(1,"CPU74 real cross-operator overlap lost");
+-  if(goal80_post_feed_overlap==0||goal80_head_commands[0]!=3600||goal80_head_commands[1]!=900||goal80_head_commands[2]!=225)
+-   $fatal(1,"early post overlap/ordered command coverage failed");
+-  $display("GOAL80_POST_OVERLAP feed_overlap=%0d head_wait=%0d head0_commands=%0d head1_commands=%0d head2_commands=%0d",goal80_post_feed_overlap,goal80_post_wait_head,goal80_head_commands[0],goal80_head_commands[1],goal80_head_commands[2]);
+-  if(goal80_post_data_feed==0||goal80_post_point_feed==0)
+-   $fatal(1,"post productive work did not overlap actual MAC inputs");
+-  $display("GOAL80_POST_PRODUCTIVE_OVERLAP DDR_data_and_feed=%0d point_work_and_feed=%0d busy_includes_wait=1",goal80_post_data_feed,goal80_post_point_feed);
+-  if(weight_blocks_live||weight_blocks_multi==0)
+-   $fatal(1,"bounded weight descriptors incomplete or never exercised");
+-  $display("GOAL80_WEIGHT_BLOCKS commands=%0d native=%0d payload=%0d blocks=%0d multiple=%0d",
+-   weight_blocks_commands,weight_blocks_native,weight_blocks_payload,weight_blocks_total,weight_blocks_multi);
+-  if(sw_score_owner!=-1||sw_score_fenced)$fatal(1,"mirror transaction remains at final CPU window");
+-  for(integer p=0;p<3;p++)begin
+-   if(sw_packets[p]==0||sw_fences[p]==0||sw_fences[p]!=sw_acks[p])
+-    $fatal(1,"mirror phase was not exercised or retained a Fence");
+-   $display("GOAL80_SHARED_WRITER phase=%0d packets=%0d fences=%0d acks=%0d",p,sw_packets[p],sw_fences[p],sw_acks[p]);
+-  end
+-  for(integer b=0;b<4;b++)begin
+-   if(bp_count[b]!=0||bp_accepts[b]==0||bp_accepts[b]!=bp_outputs[b]||
+-      bp_writes[b]<128||bp_reads[b]!=bp_writes[b])
+-    $fatal(1,"external FIFO final coverage/empty invariant failed");
+-   $display("GOAL80_PACKET_BPAGE queue=%0d accepted=%0d output=%0d writes=%0d reads=%0d stalls=%0d",
+-     b+1,bp_accepts[b],bp_outputs[b],bp_writes[b],bp_reads[b],bp_stalls[b]);
+-  end
+-  if(pf_starts==0||pf_hits!=pf_starts||pf_completions!=pf_starts||
+-     pf_feed_overlap==0||pf_watch_active||ep.engine.pf_valid||ep.engine.pf_loading||pf_slot_seen!=3)
+-   $fatal(1,"prefetch full74 coverage/drain incomplete starts=%0d hits=%0d done=%0d overlap=%0d slots=%b",
+-    pf_starts,pf_hits,pf_completions,pf_feed_overlap,pf_slot_seen);
+-  $display("GOAL80_NEXT_WEIGHTS starts=%0d hits=%0d completions=%0d weight_beats=%0d bias_words=%0d data_and_feed=%0d slots=%0d",
+-   pf_starts,pf_hits,pf_completions,pf_weight_beats,pf_bias_words,pf_feed_overlap,pf_slot_seen);
+-  if(class_stream_points!=8400)$fatal(1,"class stream point coverage incomplete");
+-  $display("GOAL80_CLASS_STREAM points=%0d",class_stream_points);
+-  bank_pair_monitor.report();
+-  begin
+-   if(!shared_post_directed_done)$fatal(1,"directed shared post did not finish");
+-   if(shared_post_owner_changes==0)$fatal(1,"shared post owner switching untested");
+-   for(integer owner=0;owner<2;owner++)begin
+-    if(shared_post_accept[owner]==0||shared_post_refill[owner]==0)
+-     $fatal(1,"shared post coverage incomplete owner=%0d",owner);
+-    $display("GOAL80_SHARED_POST owner=%0d accepts=%0d stalls=%0d refills=%0d",
+-     owner,shared_post_accept[owner],shared_post_stall[owner],shared_post_refill[owner]);
+-   end
+-   $display("GOAL80_SHARED_POST_OWNER_CHANGES count=%0d",shared_post_owner_changes);
+-  end
+-  if(perf1_runs!=22||perf1_early==0||perf1_checks==0)$fatal(1,"perf1 coverage missing");
+-  $display("PERF1_PIECE_READY runs=%0d early_quads=%0d checked_quads=%0d",perf1_runs,perf1_early,perf1_checks);
+-  if(perf2_accepted!=102400||perf2_consumed[0]!=102400||perf2_consumed[1]!=102400||perf2_refills==0)
+-   $fatal(1,"perf2 integrated fork coverage missing");
+-  $display("PERF2_FORK_REFILL inputs=%0d sink0=%0d sink1=%0d refills=%0d",perf2_accepted,perf2_consumed[0],perf2_consumed[1],perf2_refills);
+-  if(perf3_commands!=800||perf3_feeds!=115200)$fatal(1,"perf3 adaptive integration coverage missing");
+-  $display("PERF3_M64_N16 commands=%0d feed_ticks=%0d extra_A_bits=%0d",perf3_commands,perf3_feeds,73728);
+-  if(arch11_commands!=1250||arch11_feeds!=882000)$fatal(1,"arch11 adaptive integration coverage missing commands=%0d feeds=%0d",arch11_commands,arch11_feeds);
+-  $display("ARCH11_MESH80 commands=%0d feed_ticks=%0d upper_A_bits=%0d",arch11_commands,arch11_feeds,589824);
+-  $display("ARCH14_PAIR reads=%0d writes=%0d simultaneous_rw=%0d stalls=%0d",arch14_pair_reads,arch14_pair_writes,arch14_pair_rw,arch14_pair_stalls);
+-  if(arch16_overlap_grants==0||arch16_payload_overlap==0)$fatal(1,"arch16 actual overlap not exercised");
+-  $display("ARCH16_OVERLAP grants=%0d dual_owner=%0d payload=%0d read_during_B=%0d",arch16_overlap_grants,arch16_dual_owner,arch16_payload_overlap,arch16_R_during_B);
+-  if(arch18_write_side_grants==0)$fatal(1,"arch18 reverse companion not exercised");
+-  $display("ARCH18_DUPLEX write_side_grants=%0d",arch18_write_side_grants);
+-  arch17_report();
+-  if(arch19_early_read_done==0||arch19_max_reads_in_write<2)$fatal(1,"arch19 early completion/reissue not exercised");
+-  $display("ARCH19_READ_COMPLETION early=%0d regrants=%0d max_reads_per_write=%0d",arch19_early_read_done,arch19_read_regrants,arch19_max_reads_in_write);
+-  if(arch20_early_write_done==0)$fatal(1,"arch20 independent write completion not exercised");
+-  $display("ARCH20_WRITE_COMPLETION early=%0d max_writes_per_read=%0d",arch20_early_write_done,arch20_max_writes_in_read);
+-  arch21_report();
+-  $display("ARCH22_URGENCY bonus=%0d normal=%0d",arch22_bonus,arch22_normal);
+-  goal80_ready_report();
+-  attr_report();
+-  $display("CPU74_REAL_OVERLAP first0=%0d first1=%0d last_retire0=%0d first31=%0d first35=%0d last_retire31=%0d feed0_load1=%0d feed1_load0=%0d feed0_retire1=%0d feed1_retire0=%0d feed31_load35=%0d feed35_load31=%0d feed31_retire35=%0d feed35_retire31=%0d",first_feed[0],first_feed[1],last_retire0,first_feed[31],first_feed[35],last_retire31,feed0_load1,feed1_load0,feed0_retire1,feed1_retire0,feed31_load35,feed35_load31,feed31_retire35,feed35_retire31);
+-  if(ep.post.area290_dfl_point_count!=8400||ep.post.area290_dfl_result_count!=33600)
+-   $fatal(1,"AREA290 shared DFL workload incomplete");
+-  $display("AREA290_DFL_SHARING pipelines=1 points=%0d results=%0d min_ready_slack=%0d",ep.post.area290_dfl_point_count,ep.post.area290_dfl_result_count,ep.post.area290_dfl_min_slack);
+-  $display("BRAM250_SPPF_HIGHWATER d0=%0d d1=%0d d2=%0d d3=%0d",bram250_sppf_peak[0],bram250_sppf_peak[1],bram250_sppf_peak[2],bram250_sppf_peak[3]);
+-  arch37_lifetime_report();
+-  $display("PASS P125_CPU74 stress=%0d cycles=%0d hardware_cycles=%0d ops=74 conv=63 raw32=%0d quant=%0d activated=%0d useful=%0d peak=%0d CPU_mhz=170 NPU_mhz=100 source_oracle_preloaded=0 arrays=1 DDR_aw=%0d DDR_b=%0d DDR_ar=%0d activation_bytes=17555200 preprocess_bytes=7782400 detections=4 verified_bytes=17555200 full74_function=1 resources_qualified=0",DDR_STRESS,ep.phase0_o,ep.phase3_o,total_raw,total_raw,total_raw,useful_products,peak,ddr.aw_count,ddr.b_count,ddr.ar_count);
+-  $finish;
++  wait(1'b0);
+  end
+  initial begin #2000000000;$fatal(1,"CPU74 timeout reports=%0d job=%0d state=%0d raw=%0d products=%0d",cpu_reports,ep.engine.job_op,ep.engine.state,total_raw,useful_products);end
+  // Verification-only dynamic lifetime and paired-word feasibility observer.

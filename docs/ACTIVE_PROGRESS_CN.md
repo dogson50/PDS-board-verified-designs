@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-29：串行 retirement 整机综合与实际 Boot INIT 通过
+## 2026-10-29：真实SD首层权重→CPU CRC→C10 op0通过
+
+- 新增RTL_DDR_MODEL闭环394.406秒PASS：CPU执行现有sdio/c10_payload驱动，13条原生SD命令、1扇区/1次W2 DMA，将512B首层权重写入DDR-local0x14000000；CPU uncached0x94000000读取512字节并验证CRC后才启动C10，实际NPU AXI权重读取已观测，op0全部1638400个输出通过独立Golden。权重目标启动前毒化，其他摄像头/Bias/权重仍明确SIM_ONLY预加载；裸机单算子不是FatFs/FreeRTOS全模型或实板。
+- 首次执行在CPU LBU0x94000000因旧仿真decoder/adapter仅支持word而Trap；正式综合及已通过SD测试早已支持byte。第二轮仅绑定这两个已验证正式文件，未修改正式RTL、地址或Trap语义。首次FAIL及最终PASS源SHA和日志保留在`deployment_r1/sd_weight_operator`，Git入口`evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json`。BRESP/破坏数据仍PENDING，不能提前标记整个suite通过。
+- 当前唯一重任务是串行retirement的Seed5/decon1 Device Map→Place：复用正确INIT的原SYN ADF，不重综合、不启动Route。资源仍LUT102385/FF73140/DRM392.5/LUTRAM9521/APM569，只有真实Place对照才能判定去留。
+
+## 2026-10-29：串行 retirement 整机综合与实际 Boot INIT 通过（历史执行点）
 
 - 唯一整机综合808.344秒完成：LUT102385（+67）、FF73140（-27579）、DRM392.5/LUTRAM9521/APM569不变；实际shadow FF为0，逐层RAM实例增减为0。原CPU125/NPU50、ENABLE_NPU=1、Cache/PLL/FDC/全部外设保持同源。48个Boot RAM的13354个有效word、写位线及14bit地址静态解码通过，非仅文件存在。
 - 综合估算CPU125/NPU50同域Setup为+0.785/+8.643ns；仍有RGMII跨域Setup、CPU→DDR Hold等未解决项，不等于STA PASS。实际收益是减少计算快照/控制/时钟通信，尚无Place收益，不能称为可布通候选。下一步仅允许一次Seed5/decon1 Place对照，不重跑综合。
