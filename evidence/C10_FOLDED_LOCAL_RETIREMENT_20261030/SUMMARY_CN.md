@@ -1,6 +1,6 @@
 # 两行 Folding 完整功能门禁
 
-**Full74与整机综合PASS，唯一同Seed Place执行中；尚非Route或STA PASS。** 唯一两行APM Z反馈候选未再改动；正式RTL未替换。功能仿真为CPU/UI170、NPU100，物理目标为CPU125/NPU50。
+**Full74与整机综合PASS；唯一同Seed Place物理恶化，候选REJECT，不Route。** 最坏297.40→491.58%、线长+10.9085%、超100窗口82→87；正式RTL未替换，全部成功/失败证据保留。最终裁决见`../C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。功能仿真为CPU/UI170、NPU100，物理目标为CPU125/NPU50。
 
 | 项目 | 实测 |
 | --- | ---: |
@@ -30,6 +30,6 @@ r5仅在隔离验证环境双向门控像素消费者valid/ready：Tile41保持�
 
 综合网表Boot INIT核对13,354个有效字、I/D数据lane及14bit有序地址，通过`BOOT_INIT_AUDIT.json`；入口0x2000和末尾0xf0a4实际非零内容匹配，64KiB逻辑容量不缩减。该审计不替代CPU完整读响应/板级验证。
 
-唯一Seed5/decon1 Place已启动，同约束、无Seed扫描。尚无新的拥塞结论；无系统性拥塞/线长/时序收益即REJECT，不Route。静态权重/Camera仍SIM_ONLY，不能转称整模型SD或实板PASS。当前仅清理已结束r5的262个可重建对象、180,635,411逻辑字节；可执行文件/生成源/r4失败及PDS全保留，见`../EXPERIMENT_CLEANUP_REPORT_20261030_FOLDED_FULL74.json`。
+唯一Seed5/decon1 Place已完成，同约束、无Seed扫描。全局物理恶化后REJECT，不重Place、不Route。静态权重/Camera仍SIM_ONLY，不能转称整模型SD或实板PASS。当前仅清理已结束r5的262个可重建对象、180,635,411逻辑字节；可执行文件/生成源/r4失败及PDS全保留，见`../EXPERIMENT_CLEANUP_REPORT_20261030_FOLDED_FULL74.json`。
 
 复现入口：`py -3 tools/run_c10_folded_local_consumer.py <prepare|compile|probe|run> --retirement-trigger`。已有目录拒绝覆盖，不重跑不变PASS。PREPARED.json保存RTL/固件/数据/ROM SHA及命令，FULL74_RESULT.json及full74_run.log为最终结果；外部可执行文件、生成源和数据库位于`experiments/folded_mac_feedback_r1/full74_local_retirement_r5`。

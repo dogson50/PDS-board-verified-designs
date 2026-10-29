@@ -4,7 +4,7 @@
 
 原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增CPU125执行真实FatFs/SD引脚/共享DMA的1536字节首层DATA/ZERO装载后，实际C10 op0全量Golden和CPU输出CRC通过；BRESP/ZERO破坏均阻止启动。仅裸机/局部载入，其余模型及Camera预加载，不能合成为整模型FreeRTOS SD PASS。实际endpoint两代op0/op1也已通过Golden及静态权重保持；仅验证专用supervisor，非正式重入API。正式endpoint仍one-shot；完整两帧FreeRTOS、scratch所有权与整模型SD装载/实板资格待验证，不重复已通过测试。
 
-serial-retirement物理REJECT不重试。唯一两行APM反馈Folding已通过新Full74全部原断言，region1 overlap31，硬件周期增加76.0041%，旧FAIL保留。整机PDS892.266秒通过：LUT113698、FF124171、DRM392.5、LUTRAM9521、APM313，实际减少256APM但增加LUT/FF，RAM层级无变化；Boot实际INIT/地址lane核对通过。当前唯一Seed5/decon1 Place执行中，尚无物理收益或Route资格。使用原生产prefix、CPU125/NPU50与完整外设；全局/局部拥塞和时序系统性改善后才限时Route。冻结fanout128仍是较优物理参照，不能用APM减少冒充可布通。
+serial-retirement及两行APM反馈Folding均已物理REJECT，不重试。Folding新Full74全部原断言通过，整机LUT113698/FF124171/DRM392.5/LUTRAM9521/APM313、正确Boot INIT通过，但唯一Seed5/decon1 Place646.922秒后最坏297.40→491.58%、线长+10.9085%、超100窗口82→87；CPU/NPU同域Setup及CPU→DDR Hold部分恶化，并新增复位Removal粗估违例。不Route，正式RTL未替换。继续冻结fanout128物理参照，优先补整模型真实SD/FreeRTOS与正式重入/Camera所有权；后续架构须减少累加状态及互连代价，不能重复靠减APM或FF选型。证据见`../evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。
 
 ## 最新覆盖：完整模型装载、动态结果与物理收敛
 

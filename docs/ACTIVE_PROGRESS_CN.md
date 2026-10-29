@@ -1,6 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-30：Folding整机综合及正确INIT通过，唯一Place执行中
+## 2026-10-30：两行Folding唯一Place否证，停止物理投入
+
+- Seed5/decon1、相同约束，646.922秒Place PASS；最坏297.40→491.58%（恶化65.2925%）、超100/200窗口82/21→87/18、线长2499214→2771840（+10.9085%）。REJECT，不Route、不重Place；正式RTL未替换，fanout128仍为较优物理参照。完整功能/综合提交842ceb4、680de28及旧失败全部保留。
+- 综合APM569→313，但物理APM网格290→160、DRM网格396→395，CLMA24483→25756、CLMS7785→8372；净增LUT/FF和反馈MUX没有换来系统性布线余量。旧Window11相同坐标已定位Compute FF111→418，新最坏区域27→217。数值为已定位叶FF子集，不把替换单元全部FF算作净新增；重叠窗口不求和。
+- Place粗估CPU/NPU同域Setup+0.591/+1.399→+0.445/+0.984ns，CPU→DDR fast Hold-1.687→-1.827ns，CPU→NPU reset Removal新增-0.502ns。NPU最差同域为post shift_q→retirement payload DB，互连粗估16.029/18.822ns；不是最终Router延迟或唯一拥塞根因证明。不改CDC/时序例外。
+- 只读物理导出240秒超时，原失败保留；五份PCF命令已完成，16份时序XML完整解析并SHA核对，仅离线恢复，未重新调用PDS。SYN/placed ADF匹配，原项目导出前SHA未落盘的限制明确记录，不冒称干净工具退出或STA PASS。位置、路径、原始CGS/PLR/ADF/日志及复现入口见`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。
+- 真实动态双输入、FatFs/SD首层与两代op0/op1成果复用；完整模型SD/FreeRTOS、正式多帧API、Camera/scratch/ISR所有权仍PENDING。当前没有Route/STA/bitstream/BOARD候选，不追加无收益EDA。清理仍仅本轮已审计262个obj/180635411逻辑字节，全部PDS与失败证据保留。
+
+## 2026-10-30：Folding整机综合及正确INIT通过（此前执行点）
 
 - 整机PDS892.266秒：LUT113698（+11380）、FF124171（+23452）、DRM392.5/LUTRAM9521不变、APM313（-256）。实际RAM层级变化0组，未出现A-bank式补偿映射。综合网表13,354个Boot有效字、I/D数据lane与14bit地址顺序通过，包括0x2000和0xf0a4；CPU Cache和全部正式外设输入SHA保持。
 - 综合估计CPU125/NPU50同域Setup为+0.592/+8.994ns，DDR/IO Hold等仍有估计违例，非真实STA。当前唯一Seed5/decon1 Place已开始，尚无新拥塞或Route资格。证据`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json`、BOOT_INIT_AUDIT.json、SOC_RAM_MAPPING.json、SOC_TIMING.json。

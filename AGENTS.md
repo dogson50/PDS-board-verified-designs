@@ -1,5 +1,11 @@
 # D750 当前生效规则
 
+## 2026-10-30 最新覆盖：两行反馈Folding物理止损
+
+- 两行APM Z反馈Folding新Full74及整机综合/Boot INIT通过，但唯一Seed5/decon1 Place最坏297.40→491.58%、线长+10.9085%、超100窗口82→87，明确REJECT；不重Place、不Route、不扫描参数，不以APM569→313冒充物理收益。
+- 正式RTL未替换，继续保留fanout128的392.5 DRM物理参照及全部成功/失败数据库。位置与粗延迟路径证据见`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`；只读导出240秒超时按失败保留，已有完整PCF/XML仅离线校验解析，不记为干净工具退出或STA PASS。
+- 动态双输入Full74为SIM_ONLY；CPU/FatFs/真实SD到实际op0仅1536B DATA/ZERO资格。整模型SD/FreeRTOS、正式重入与两帧/Camera所有权仍待验证。后续先推进真实部署缺口，不追加无证据EDA；其余保护和本地提交限制不变。
+
 ## 2026-10-29 最新覆盖：动态双输入、分段部署与连续帧
 
 - serial retirement已REJECT，不重试。完成当前原图/零图真实CPU双输入测试，原图保留全部数值Golden，零图仅输入响应与协议资格。

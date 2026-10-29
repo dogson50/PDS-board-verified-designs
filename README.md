@@ -2,7 +2,7 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。真实CPU/FreeRTOS动态双输入Full74已通过SIM_ONLY验证：原图完整Golden/4检测，全零图0检测且仅具输入响应资格。新增[真实CPU/FatFs/SD装载到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)通过1536字节DATA/ZERO重建、CPU CRC、首层全部数值Golden及BRESP/CRC故障拒绝。完整模型分段装载仍仅HOST FatFs/固件构建通过，尚非完整模型SD RTL或实板资格。
 
-较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。新[两行APM反馈Folding](evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md)通过全部原断言的新Full74：74/63/4、region1 overlap31、硬件周期增加76.00%；整机综合实测APM569→313，DRM392.5不变，LUT113698、FF124171、LUTRAM9521，Boot实际INIT通过。唯一同Seed Place执行中，尚无物理收益结论；全部旧失败保留。
+较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)虽通过新Full74及整机综合/Boot INIT、APM569→313，但唯一同Seed Place最坏297.40%→491.58%、线长+10.91%、超100窗口82→87，已REJECT，不Route、不重试。正式RTL未替换，完整功能与全部成功/失败证据保留。
 
 新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
