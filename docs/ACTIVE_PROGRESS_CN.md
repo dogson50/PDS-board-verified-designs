@@ -1,5 +1,11 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：实际CPU两代op0/op1重入通过，背压前缀根因已定位
+
+- CPU125/NPU50实际endpoint两代op0/op1通过，79.156秒；每代2,457,600个RAW/quant/activation与DDR全量Golden，CPU读取16word输出CRC，最终AW/B/AR=8562/8562/6898。CPU/Cache/DDR不复位，endpoint双域在MMIO/DMA排空后复位；47,212,544字节静态权重CRC保持bf804191且无AW覆盖。仅裸机、同原图、两算子、SIM_ONLY及验证专用GPIO supervisor，非FreeRTOS两帧74或正式rearm API。首次参考遗漏6,553,600字节预处理前缀的失败与修正均保留，见`evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md`。
+- 复用Folding失败archive的只读观察4.313秒链接、56.031秒运行，五次采样确认全DDR写hold→op0/预处理mirror满→ingress pending消费者不齐→window1缺输入行→op1 tile20静默。停止该激励，不延长/扫参数，不把仿真背压链当物理唯一根因；Folding保持PAUSED，无新EDA资格。
+- 仅清理成功rearm r2的246个可重建obj文件，176,253,872逻辑字节；保留生成源、sim、r1失败archive/observer、全部输入日志和PDS，清单/计数/字节/保留SHA一致。报告`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_ACTUAL_REARM.json`。下一项为FatFs实际SD装载接真实C10算子，不重复旧PASS。
+
 ## 2026-10-30：唯一因果前缀55.765秒止损，无新EDA资格
 
 - 同源可见性控制解决了隔离canonical依赖问题，但不替代旧Full74覆盖失败。唯一新前缀编译78.157秒，op1 tile8起一次合法DDR写背压，50000UI周期后按预设fatal停止：fill/read tile20/20，源valid/ready0/1，retirement输出0/1，mirror仅01槽就绪、fill/read stripe1/0，NW/NR请求均0。未形成预期真实双槽饱和，不能延长或盲扫参数。

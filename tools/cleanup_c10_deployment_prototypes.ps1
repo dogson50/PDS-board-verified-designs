@@ -1,5 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm)
 $ErrorActionPreference='Stop'
+if($RetirementCadence -and $ActualPrefixRearm){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -11,18 +12,40 @@ if($RetirementCadence){
  $whitelist=@('folded_mac_feedback_r1/retirement_protocol_r1/verilator/obj',
               'folded_mac_feedback_r1/retirement_protocol_r1/verilator_r2/obj')
 }
+if($ActualPrefixRearm){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_ACTUAL_REARM.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_ACTUAL_REARM.json'
+ $whitelist=@('deployment_r1/actual_prefix_rearm_r2/obj')
+ $archive=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $repo 'evidence/C10_ACTUAL_PREFIX_REARM_20261030/ARCHIVE.json') | ConvertFrom-Json
+ if($archive.status -ne 'PASS_ARCHIVE_IDENTITY_CHECK_NOT_NEW_SIMULATION'){throw 'Rearm evidence not archived'}
+ foreach($entry in $archive.archived_sha256.PSObject.Properties){
+  if((Get-FileHash -LiteralPath $entry.Name -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Archived evidence changed'}
+ }
+}
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
 $retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
  'folded_mac_feedback_r1/DIRECTED.json','folded_mac_feedback_r1/SYNTHESIS.json',
  'folded_mac_feedback_r1/directed_r3/verilator/obj/sim','folded_mac_feedback_r1/directed_r3/INPUTS.json')
-if($RetirementCadence){
+if($ActualPrefixRearm){
+ $retained=@('deployment_r1/actual_prefix_rearm_r2/RESULT.json',
+             'deployment_r1/actual_prefix_rearm_r2/PREPARED.json',
+             'deployment_r1/actual_prefix_rearm_r2/compile.json',
+             'deployment_r1/actual_prefix_rearm_r2/obj/sim',
+             'deployment_r1/actual_prefix_rearm_r2/boot.memh',
+             'deployment_r1/actual_prefix_rearm_r2/app.memh',
+             'deployment_r1/actual_prefix_rearm_r1/obj/Vtb_graph74__ALL.a',
+             'deployment_r1/actual_prefix_rearm_r1/observe_first')
+}
+if($RetirementCadence -or $ActualPrefixRearm){
+ if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
              'folded_mac_feedback_r1/retirement_protocol_r1/PREPARED.json',
              'folded_mac_feedback_r1/retirement_protocol_r1/verilator/obj/sim',
              'folded_mac_feedback_r1/retirement_protocol_r1/verilator_r2/obj/sim',
              'folded_mac_feedback_r1/retirement_mirror_r1/RESULT.json',
              'folded_mac_feedback_r1/retirement_mirror_r1/verilator_r2/obj/Vtb_c10_retirement_mirror__ALL.a')
+ }
  foreach($relative in $whitelist){
   foreach($item in Get-ChildItem -LiteralPath (Join-Path $root $relative) -File){
    if($item.Extension -in @('.cpp','.h','.mk') -or $item.Name -eq 'Makefile'){
@@ -37,7 +60,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
@@ -75,7 +98,7 @@ $bytes=[int64]0;foreach($row in $rows){$bytes+=$row.bytes}
 $snapshot=[ordered]@{status='AUDITED_NOT_DELETED';whitelist=$whitelist;source_commit=(git -C $repo rev-parse HEAD);
  planned_files=$rows.Count;planned_bytes=$bytes;files=$rows;retained=$protected;processes=$processes;wsl_fuser=$fuser;
  free_before=@(Get-Volume -DriveLetter A,C,D | Select-Object DriveLetter,SizeRemaining);
- reproduce='Exact selected experiment command arrays and source SHA remain in RESULT/PREPARED and compile.json. Generated C++, Makefiles, linked sim, inputs and all pass/fail logs remain. Retirement cleanup excludes every actual mirror-chain model/object and its read-only observer archive.';
+ reproduce='Exact selected experiment command arrays and source SHA remain in RESULT/PREPARED and compile.json. Generated C++, Makefiles, linked sim, inputs and all pass/fail logs remain. Failed models and read-only observer archives are excluded.';
  protected_scope=@('Running full74 and every dependency untouched','All PDS VM/ADF/SNR/CGS/constraints/INIT','All pass/fail source and logs','Golden/V1/CPU175/main/Git/Codex/board')}
 if(!$Execute){[pscustomobject]$snapshot | Select-Object planned_files,planned_bytes,whitelist | ConvertTo-Json;exit}
 if(Test-Path -LiteralPath $journal){throw 'Existing preremoval journal must be audited'}

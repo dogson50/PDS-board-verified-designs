@@ -1,0 +1,2 @@
+#define REARM_WEIGHT_CRC 0xc3b97bf3u
+#define REARM_OUTPUT_CRC 0x2132c370u

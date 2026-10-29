@@ -1,0 +1,72 @@
+{
+  "status": "OBSERVATION_COMPLETE_NOT_FUNCTIONAL_PASS",
+  "steps": [
+    {
+      "name": "link",
+      "exit_code": 0,
+      "seconds": 4.313,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-O2",
+        "-std=c++20",
+        "-fcoroutines",
+        "-I/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/c10_folded_dependency_observe.cpp",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/obj/Vtb_graph74__ALL.a",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/obj/verilated.o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/obj/verilated_timing.o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/dependency_observer/observe"
+      ],
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "name": "observe",
+      "exit_code": 0,
+      "seconds": 56.031,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "100s",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/dependency_observer/observe",
+        "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/boot.memh",
+        "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+        "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+        "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+        "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+        "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+        "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+      ],
+      "log_sha256": "ecbdc4adc9c04bf118be11c04b78a01dc2d62bf2e79a8e8e95f7e8ab2a4de9fd"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_folded_dependency_observe.cpp": "c8c71cfb12ef15f22694934f3cc0b15d7a08a9cbbc9374edecbbd0b3385bc600"
+  },
+  "retained_dependencies_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\obj\\sim": "678b47cb11afb5ecaf0764787bed3f87076ef1670e2b5e626b20ac24f0e2f0e0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\probe.log": "6070be75f9418ef56ea7dc006f01c1f68cf9937d69d7b34acc3003e017649afa",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\obj\\Vtb_graph74__ALL.a": "033b9c9b2fdc2e863169de478d039b8d84d666f8333da4b34fa8bef86e082fa5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\obj\\verilated.o": "129fee4f74e5b1d129655f319f6f88c64a312969ecd5b1ab7e19bddaed257c3b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\obj\\verilated_timing.o": "d97e71e778bfd0c58496024abfba0bd58971daeeded69bfb8a6f3bdbe2f04585",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\full74_consumer_pressure_r3\\obj\\verilated_threads.o": "463fdbbf13c9fce944deb4d63103af14d7e2dc06cd5151a9fcb7f305a05cef5d"
+  },
+  "original_manifest_sha256": "7881402fdb065beb3f96d84cbc92724115a2a56377b1d870ec9dab4eca12fab2",
+  "scope": "Read-only linked harness, same failed compiled RTL and stimulus. Stops20UI clocks before original fatal. No Full74/SoC/Place qualification."
+}

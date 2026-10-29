@@ -1,0 +1,38 @@
+{
+  "status": "PASS_CPU_ACTUAL_PREFIX_TWO_GENERATIONS_NOT_FULL74",
+  "exit_code": 0,
+  "seconds": 79.156,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/actual_prefix_rearm_r2",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "400s",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "./obj/sim",
+    "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/actual_prefix_rearm_r2/boot.memh",
+    "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/actual_prefix_rearm_r2/app.memh",
+    "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+    "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+    "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+    "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+    "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+  ],
+  "log_sha256": "cac700bfbb538d8323ae54ec9304d772b87b815c3058c16faae598615fee3808",
+  "scope": "Baremetal real CPU125/NPU50 clocks; original endpoint two op0/op1 generations with numeric Golden and retained shared DDR. SIM_ONLY input/model, verification-only GPIO supervisor request. Not FreeRTOS/Full74/multiframe camera/production rearm/BOARD.",
+  "prepared_sha256": "a3e125956c0571b7877145801e5279b60d966046c95d5e488527a41cd1a0b916",
+  "final_markers": [
+    "ACTUAL_PREFIX_FRAME_GOLDEN frame=0 ops=2 raw=2457600 cpu_output_reads=16",
+    "ACTUAL_ENDPOINT_RESET aw=4281 b=4281 ar=3460 MMIO=0/0 cpu_reset=0 ddr_reset=0",
+    "ACTUAL_ENDPOINT_REARM generation=1 weights_crc=bf804191",
+    "ACTUAL_PREFIX_FRAME_GOLDEN frame=1 ops=2 raw=2457600 cpu_output_reads=32",
+    "C10_CPU_ACTUAL_PREFIX_REARM_PASS frames=2 ops_each=2 starts=2 rearms=1 weight_crc=bf804191 aw=8562 b=8562 ar=6898 SIM_ONLY=1 NOT_FULL74=1"
+  ]
+}
