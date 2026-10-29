@@ -1,0 +1,27 @@
+{
+  "status": "BUILD_PASS_NOT_BOARD_TESTED",
+  "qualification": "RISC_V_FREERTOS_BUILD_ONLY; payload loader fix; no RTL or board claim",
+  "cpu_nominal_hz": 125000000,
+  "npu_nominal_hz": 50000000,
+  "graph74_descriptors": 74,
+  "c10_payload_source": "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+  "elf": {
+    "path": "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r17/source/software/freertos_demo/build/freertos_demo.elf",
+    "bytes": 699868,
+    "sha256": "b5d5429715a8d58ac2dbe458b418e0a0e3b4b18745bfd9acf8982152ea495ef3"
+  },
+  "app_bin": {
+    "path": "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r17/source/software/freertos_demo/build/freertos_demo.app.bin",
+    "bytes": 133420,
+    "sha256": "f052866013d5c45d0da453cde5da71743d0fffd17617e232fec835a99d52d250"
+  },
+  "bundle": {
+    "path": "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r17/source/software/freertos_demo/build/freertos_demo.bin",
+    "bytes": 135028,
+    "sha256": "e9fc91045e91b2e0bc20d78f31bf0c95ec805651d3f670486067be721e21128c"
+  },
+  "payload_loader": "linked_with_target_fence_and_error_code_propagation",
+  "board_payload": "PENDING",
+  "sim_full74": "r13_SIM_ONLY_PRELOAD_remains_applicable_evidence",
+  "reproduction": "bash tests/c10_payload_host/build_firmware_wsl.sh"
+}

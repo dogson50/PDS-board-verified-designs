@@ -3,6 +3,12 @@
 #include "ff.h"
 #include "sdio.h"
 
+#ifdef C10_PAYLOAD_HOST_TEST
+#define C10_PAYLOAD_FENCE() __asm__ volatile("" ::: "memory")
+#else
+#define C10_PAYLOAD_FENCE() __asm__ volatile("fence iorw, iorw" ::: "memory")
+#endif
+
 static uint32_t c10_crc32_update(uint32_t crc, const uint8_t *data,
                                  uint32_t bytes)
 {
@@ -81,10 +87,10 @@ int c10_payload_load_sd(uint32_t lba, uint32_t offset, uint32_t bytes,
         if (current_lba > UINT32_MAX - chunk) {
             return C10_PAYLOAD_BAD_LBA;
         }
-        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        C10_PAYLOAD_FENCE();
         result = sdio_read_to_ddr(current_lba, chunk, current_cpu,
                                   timeout_polls);
-        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        C10_PAYLOAD_FENCE();
         if (result != 0) {
             return result;
         }
@@ -103,10 +109,14 @@ int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
     uint32_t remaining;
     uint32_t crc = UINT32_C(0xffffffff);
     FRESULT open_result;
+    int address_result;
 
-    if (path == (const char *)0 || bytes == 0u ||
-        c10_payload_cpu_alias(offset, bytes, &cpu_addr) != C10_PAYLOAD_OK) {
+    if (path == (const char *)0 || bytes == 0u) {
         return C10_PAYLOAD_BAD_RANGE;
+    }
+    address_result = c10_payload_cpu_alias(offset, bytes, &cpu_addr);
+    if (address_result != C10_PAYLOAD_OK) {
+        return address_result;
     }
     open_result = f_open(&file, path, FA_READ);
     if (open_result != FR_OK) {
@@ -126,10 +136,10 @@ int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
 
         /* request is sector aligned and the destination is in the uncached
          * shared window, so diskio can select the verified SD->DDR DMA path. */
-        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        C10_PAYLOAD_FENCE();
         read_result = f_read(&file, (void *)(uintptr_t)cpu_addr,
                              request, &received);
-        __asm__ volatile("fence iorw, iorw" ::: "memory");
+        C10_PAYLOAD_FENCE();
         if (read_result != FR_OK || received != request) {
             (void)f_close(&file);
             return C10_PAYLOAD_FILE_ERROR;

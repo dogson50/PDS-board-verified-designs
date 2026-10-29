@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-10-29T09:15:00+08:00",
+  "status": "PASS_SIM_ONLY_FULL74",
+  "qualification": "CPU_INSTRUCTION_EXECUTION_WITH_R17_FIRMWARE; SIM_ONLY_PRELOAD_NO_BOARD_TRANSPORT",
+  "formal_rtl_modified": false,
+  "reuse": {
+    "verilator_object": "evidence/c10_freertos_sim_only_20261029_r13/obj/sim",
+    "sim_sha256": "1cff7dab15a8bd121783b3321ee542bea3a10681a6b8b2eee88f79dfcbda8756",
+    "compile": "REUSED_NO_RECOMPILE",
+    "path_correction_runs": [
+      "evidence/c10_freertos_sim_only_20261029_r17_reuse/run.log",
+      "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/run_bounds_error.log"
+    ]
+  },
+  "firmware": {
+    "build_evidence": "evidence/c10_firmware_build_20261029_r17/C10_FIRMWARE_BUILD_RESULT.json",
+    "app_bin": "evidence/c10_firmware_build_20261029_r17/source/software/freertos_demo/build/freertos_demo.app.bin",
+    "app_bin_sha256": "f052866013d5c45d0da453cde5da71743d0fffd17617e232fec835a99d52d250",
+    "app_private_memh_sha256": "f616387f48e9d791ca14f568727739cd841cace8ac157bcbfc5fbd27d3e45392",
+    "app_preload_address": "0x00300000"
+  },
+  "boot_and_mmio": {
+    "cpu_mmio_markers": "PASS_CPU_MMIO_READ_WRITE",
+    "unexpected_trap": false,
+    "first_operator": 0,
+    "last_operator": 73
+  },
+  "full74": {
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "cpu_cycles": 5335458,
+    "hardware_cycles": 5333296,
+    "ddr_aw": 18406,
+    "ddr_b": 18406,
+    "ddr_ar": 43447,
+    "raw32": 15097600,
+    "quant": 15097600,
+    "activated": 15097600,
+    "useful_products": 4371456000,
+    "peak_products": 1024,
+    "verified_bytes": 17555200,
+    "golden_marker": "PASS P125_CPU74 ... full74_function=1"
+  },
+  "payload_scope": {
+    "input_source": "SIM_ONLY plusargs and shared DDR model preload",
+    "model_source": "SIM_ONLY connected_model.hex preload",
+    "board_payload_loaded": false,
+    "dynamic_loader_invoked": false,
+    "cache_policy": "uncached shared alias and fence API compiled; board SD/hash validation pending"
+  },
+  "run_log": "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/run.log",
+  "run_log_sha256": "6b2051ae8133ebd08e7bdcbcb57ccee22f2e2e3e36bd27f0b2e9751f1683ad1c",
+  "boot_memh_sha256": "024a6e74f779ed33e248fe5e3117a02edadf92849b9c14a1d2495e3d1530956d",
+  "pnr_sta": "PENDING",
+  "bitstream": "PENDING",
+  "board": "PENDING",
+  "reproduction": "Reuse evidence/c10_freertos_sim_only_20261029_r13/obj/sim with the recorded plusargs and r17 app preload; no board transport is involved."
+}

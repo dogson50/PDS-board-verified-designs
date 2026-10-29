@@ -150,3 +150,16 @@
 - `soc_npu_init()` 保留该函数入口并输出 `SOC_C10_PAYLOAD_API_READY`，防止 `--gc-sections` 丢弃代码。r16 Ubuntu-A 构建 PASS，ELF `133,420 B`、app SHA256 `9a7da51ee3ff857a38e195926d308ff85041f382cb2b92764acea68be04c7b6c`、bundle SHA256 `9c45d7c10d0f1c974ad9cc751159496a9d6d1c363a9ea0e0b2c72b3b5e687a36`；`nm` 确认 `c10_payload_load_file` 符号位于 `0x843098dc`。证据：`evidence/c10_firmware_build_20261029_r16/C10_FIRMWARE_BUILD_RESULT.json`。
 - r16 仍是 `BUILD_PASS_NOT_BOARD_TESTED`；没有重复 r13 Full74，因为 r16 只增加未调用的装载代码和初始化标记，r13 的 Full74 证据不能升级为板载 payload PASS。下一步是生成真实 FAT 文件/LBA/CRC 清单并接入受控启动路径，再做最小装载联合仿真。
 
+## 2026-10-29 进展：r17 固件与 CPU 指令驱动 Full74 回归
+
+- r17 RISC-V FreeRTOS 构建继续通过：ELF `699868 B`，应用 `133420 B`，XSFWDDR1 bundle `135028 B`。应用 SHA256 为 `f052866013d5c45d0da453cde5da71743d0fffd17617e232fec835a99d52d250`，bundle SHA256 为 `e9fc91045e91b2e0bc20d78f31bf0c95ec805651d3f670486067be721e21128c`。构建证据：`evidence/c10_firmware_build_20261029_r17/C10_FIRMWARE_BUILD_RESULT.json`。
+- 直接复用 r13 已编译的 `obj/sim`，只替换 r17 应用 preload，避免重复 Verilator 编译。修正一次路径拼接和一次 preload 地址错误后，r17 已从 CPU 指令入口启动，日志出现真实 `CPU_MMIO_READ/WRITE`，无意外 Trap。
+- Full74 同源回归通过：`CPU74_OP_PASS op=0..73`、`ops=74`、`conv=63`、`detections=4`，CPU `5335458` 周期、硬件 `5333296` 周期，DDR `AW/B/AR=18406/18406/43447`，`verified_bytes=17555200`。证据：`evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json` 和 `run.log`。
+- 该结果严格标记为 `PASS_SIM_ONLY_FULL74`：图像、模型和参考结果仍由仿真 plusargs/共享 DDR preload 提供；FatFs/SD 动态装载、板载 DDR、P&R/STA、bitstream 和实板均保持 `PENDING`，不能升级为实板推理 PASS。
+- 本轮 payload staging 已生成 3 个连续文件的 LBA/CRC manifest（总 `80,160,768 B`、`19,571` 个 DMA 命令），证据为 `evidence/c10_ddr_payload_manifest_20261029_fat/FAT_PAYLOAD_MANIFEST.json`；尚未创建 FAT 镜像或执行 SD 控制器装载。
+
+## 2026-10-29 清理审计
+
+- r2/r3/r4b/r4c/r4d/r4e/r4f 及相关诊断目录均已登记状态、日志 SHA 和复现入口；r4f、r13/r17 当前证据和所有 Golden 输入保留。保护的 CPU175 PDS 进程 PID `63304` 未终止。
+- 本轮对白名单中的已终结、可重建 Verilator `obj` 做了安全清理：删除 `36` 个目录、释放 `8,174,680,657 B`（约 `7.613 GiB`）。原始日志、失败原因、RESULT、源码/输入 SHA、r4f、r13 和 r17 目录均保留；完整清单记录在 `evidence/EXPERIMENT_CLEANUP_REPORT_20261029.json`。
+

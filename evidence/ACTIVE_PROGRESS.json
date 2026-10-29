@@ -37,8 +37,8 @@
   },
   "active_run": null,
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "r13 bounded wrapper reached its 240 s limit near op22 without an RTL or firmware failure; the already-built simulator was reused and completed all 74 ops. Board payload loading remains unexecuted.",
-  "next_action": "Generate and audit the FAT file/LBA/CRC manifest, then invoke the linked bounded SD payload API in a controlled startup path and run the smallest real-load joint simulation. Keep full74 SIM_ONLY separate from board qualification; do not start P&R at 410/415 DRM.",
+  "last_failure": "r17 reuse first failed only because of a duplicated WSL path and then an incorrect preload address; both runner errors are retained, corrected r17 completed Full74. Board payload loading remains unexecuted.",
+  "next_action": "Complete the smallest SD/FAT payload API joint simulation using the recorded LBA/CRC manifest; keep r17 Full74 SIM_ONLY separate from board qualification. Do not start P&R at DRM 410/415.",
   "architecture_screen": {
     "feature640": {
       "status": "REJECTED",
@@ -176,6 +176,62 @@
     "payload_api_symbol": "0x843098dc",
     "board_payload": "PENDING",
     "full74": "r13 PASS remains the applicable functional evidence; r16 adds uncalled loader code"
+  },
+  "latest_r17_firmware_build": {
+    "status": "BUILD_PASS_NOT_BOARD_TESTED",
+    "evidence": "evidence/c10_firmware_build_20261029_r17/C10_FIRMWARE_BUILD_RESULT.json",
+    "elf_bytes": 699868,
+    "app_bytes": 133420,
+    "bundle_bytes": 135028,
+    "app_sha256": "f052866013d5c45d0da453cde5da71743d0fffd17617e232fec835a99d52d250",
+    "bundle_sha256": "e9fc91045e91b2e0bc20d78f31bf0c95ec805651d3f670486067be721e21128c",
+    "payload_api": "LINKED_WITH_FENCE_AND_ERROR_CODE_PROPAGATION",
+    "board_payload": "PENDING",
+    "sim_full74": "r17 reuse evidence below"
+  },
+  "latest_r17_firmware_sim": {
+    "status": "PASS_SIM_ONLY_FULL74",
+    "evidence": "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected/RESULT.json",
+    "sim_object": "evidence/c10_freertos_sim_only_20261029_r13/obj/sim",
+    "sim_sha256": "1cff7dab15a8bd121783b3321ee542bea3a10681a6b8b2eee88f79dfcbda8756",
+    "app_private_memh_sha256": "f616387f48e9d791ca14f568727739cd841cace8ac157bcbfc5fbd27d3e45392",
+    "boot_and_mmio": "PASS_CPU_INSTRUCTION_BOOT_AND_MMIO",
+    "unexpected_trap": false,
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "cpu_cycles": 5335458,
+    "hardware_cycles": 5333296,
+    "ddr_aw_b_ar": [18406, 18406, 43447],
+    "verified_bytes": 17555200,
+    "payload_scope": "SIM_ONLY_PRELOAD; board SD/FAT payload not loaded",
+    "pnr_sta": "PENDING",
+    "bitstream": "PENDING",
+    "board": "PENDING"
+  },
+  "latest_payload_host_regression": {
+    "status": "PASS_HOST_LOADER_CONTRACT",
+    "evidence": "evidence/c10_payload_host_20261029/RESULT.json",
+    "scope": "bounded loader, CRC, length, alignment, window and SD DMA command checks; no board transport"
+  },
+  "latest_payload_manifest": {
+    "status": "PASS_AS_MANIFEST_ONLY",
+    "evidence": "evidence/c10_ddr_payload_manifest_20261029_fat/FAT_PAYLOAD_MANIFEST.json",
+    "staging": "A:/PDS-D750-c10-payload-staging-20261029",
+    "payload_bytes": 80160768,
+    "dma_commands": 19571,
+    "fat_image": "NOT_CREATED",
+    "sd_controller": "PENDING"
+  },
+  "cleanup_audit_20261029": {
+    "status": "COMPLETED_WHITELIST_OBJ_CLEANUP",
+    "evidence": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029.json",
+    "removed_count": 36,
+    "removed_obj_bytes": 8174680657,
+    "removed_obj_gib": 7.613,
+    "r4f": "RETAINED",
+    "r13_r17": "RETAINED",
+    "protected_cpu175_pid": 63304
   },
   "r4f_irq_timer_unit": {
     "status": "PASS_UNIT_ONLY",

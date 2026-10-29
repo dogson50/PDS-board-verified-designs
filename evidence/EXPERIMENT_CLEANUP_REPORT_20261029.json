@@ -1,144 +1,1100 @@
 {
-  "updated_at": "2026-10-29T08:34:00+08:00",
-  "scope": "Whitelist-only Verilator object-cache cleanup after r12e/r13 Full74 SIM_ONLY evidence",
-  "worktree": "A:/PDS-D750-175-camera-touch",
-  "active_process_check": "PASS_NO_TARGET_SIMULATOR_RUNNING",
-  "protected_not_touched": [
-    "A:/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r4f",
-    "A:/PDS-D750-175-camera-touch/evidence/c10_freertos_sim_only_20261029_r12e/obj",
-    "PID 63304 CPU175 PDS task",
-    "frozen V1, CPU175 physical baseline, main, Golden inputs and Codex session history"
-  ],
-  "recorded_versions": [
-    {
-      "id": "r2",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "op13 RAW/quant/activation mismatch",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r2/run.log",
-      "tb_sha256": "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r2 --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r3",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "DDR address outside full-model window 04300000",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r3/run.log",
-      "tb_sha256": "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r3 --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r4b",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "CPU committed trap",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r4b/run.log",
-      "tb_sha256": "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r4b --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r4c",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "compile/run evidence retained in RESULT.json; no obj cache present",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r4c/run.log",
-      "tb_sha256": "305aa3b5d4f673c3ad50eb6cf549012229aed4b58870dbeb034a71cc75ac2123",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r4c --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r4d",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "CPU committed trap at the old timer/MMIO integration stage",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r4d/run.log",
-      "tb_sha256": "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r4d --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r4e",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "compile/run evidence retained in RESULT.json; no obj cache present",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r4e/run.log",
-      "tb_sha256": "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r4e --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r4f",
-      "status": "PENDING_OR_FAIL_PROTECTED",
-      "first_failure": "stalled before C10 submit; preserved as required",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r4f/run.log",
-      "tb_sha256": "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r4f --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r11b",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "CPU-visible quant op0 got 07 expected 7f; observer timing issue",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r11b/run.log",
-      "tb_sha256": "2b65ce86f4072ae4d538590ccc88fd3316565262b1c174735758d825c5f7933f",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r11b --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r12c",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "old report sequence expected op1 but observed 0x91000002",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r12c/run.log",
-      "tb_sha256": "a92fd387171992db67fdc1bcc7b4a329ffae33c0f20a7450e15c376abbf7db08",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r12c --jobs 16 --timeout 180"
-    },
-    {
-      "id": "r12d",
-      "status": "PENDING_OR_FAIL",
-      "first_failure": "observer cleared shared quant window before op1 check: got a5 expected 07",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r12d/run.log",
-      "tb_sha256": "ffc5cd1e7eeeb81f5275ff57a5bf6c2d9b0251f55a47d54534a30c82562e4b37",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r12d --jobs 16 --timeout 240"
-    },
-    {
-      "id": "r12e",
-      "status": "PASS_SIM_ONLY_FULL74",
-      "first_failure": null,
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r12e/run_cont.log",
-      "tb_sha256": "339324829f9769768e5ce0158443f90c58edee514fefdcf0cb41e2808d90a639",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --run-dir evidence/c10_freertos_sim_only_20261029_r12e --jobs 16 --timeout 240; resume existing obj/sim with the recorded run_cont command",
-      "full74_evidence": "evidence/c10_freertos_sim_only_20261029_r12e/RESULT_CONTINUED.json"
-    },
-    {
-      "id": "r13",
-      "status": "PASS_SIM_ONLY_FULL74",
-      "first_failure": "bounded wrapper timeout near op22; reused simulator completed",
-      "failure_log": "evidence/c10_freertos_sim_only_20261029_r13/run.log",
-      "tb_sha256": "7877d238d007652c968526d7e91300b852fbdb2d06bb8bb65483f4d552b7b857",
-      "repro_command": "py -3 designs/v0.6.0-d750-175-camera-touch-integration/tools/run_c10_freertos_sim_only.py --app-bin evidence/c10_firmware_build_20261029_r13/source/software/freertos_demo/build/freertos_demo.app.bin --run-dir evidence/c10_freertos_sim_only_20261029_r13 --jobs 16 --timeout 240; reuse obj/sim with the recorded 600-second command",
-      "full74_evidence": "evidence/c10_freertos_sim_only_20261029_r13/RESULT_CONTINUED.json"
-    }
-  ],
-  "removed": {
-    "objects": [
-      "evidence/c10_freertos_sim_only_20261029_r2/obj",
-      "evidence/c10_freertos_sim_only_20261029_r3/obj",
-      "evidence/c10_freertos_sim_only_20261029_r4b/obj",
-      "evidence/c10_freertos_sim_only_20261029_r4d/obj",
-      "evidence/c10_freertos_sim_only_20261029_r11b/obj",
-      "evidence/c10_freertos_sim_only_20261029_r12c/obj",
-      "evidence/c10_freertos_sim_only_20261029_r12d/obj"
-    ],
-    "estimated_reclaimed_bytes_from_recorded_sizes": 1588697498,
-    "estimated_reclaimed_mib": 1515.1,
-    "estimated_reclaimed_gib": 1.480
-  },
-  "retained": [
-    "All RESULT.json, run.log, compile.log, copied testbench/source manifests, failure evidence and SHA records for audited versions",
-    "r4f complete directory and object cache",
-    "r12e complete directory and object cache for the latest successful SIM_ONLY run",
-    "r13 complete evidence and source package; obj cache 420 files/227447460 bytes retained because scoped recursive deletion was blocked by system safety policy",
-    "original Golden inputs, formal C10 RTL, V1, CPU175 and PDS evidence"
-  ],
-  "not_deleted": [
-    "r4c/obj and r4e/obj were already absent",
-    "No PDS database, bitstream, Golden input, formal RTL, Git history or worktree was deleted",
-    "r13/obj deletion was attempted only after process and reparse-point checks, then rejected by the execution safety policy; no partial deletion occurred"
-  ],
-  "pending_cleanup": {
-    "path": "evidence/c10_freertos_sim_only_20261029_r13/obj",
-    "bytes": 227447460,
-    "reason": "rebuildable cache; retain until an approved scoped deletion route is available",
-    "released_this_update_bytes": 0
-  }
+    "report":  "EXPERIMENT_CLEANUP_REPORT",
+    "updated_at":  "2026-10-29T09:24:53.9361666+08:00",
+    "worktree":  "A:\\PDS-D750-175-camera-touch",
+    "policy":  "Whitelist-only; retain logs, RESULT, source/input hashes and protected r4f/r13/r17; no git clean or broad archive deletion",
+    "removed_count":  36,
+    "skipped_count":  52,
+    "removed_obj_bytes":  8174680657,
+    "removed_obj_gib":  7.613,
+    "firmware_rebuildable_removed":  [
+                                         {
+                                             "path":  "evidence\\c10_firmware_build_20261029_r17\\source\\software\\freertos_demo\\build\\riscv-none-elf-gcc.exe",
+                                             "bytes":  0,
+                                             "sha256":  "ZERO_BYTES"
+                                         },
+                                         {
+                                             "path":  "evidence\\c10_firmware_build_20261029_r17\\source\\software\\freertos_demo\\build\\riscv-none-elf-objcopy.exe",
+                                             "bytes":  0,
+                                             "sha256":  "ZERO_BYTES"
+                                         }
+                                     ],
+    "firmware_rebuildable_removed_bytes":  0,
+    "protected_paths":  [
+                            "evidence/c10_freertos_sim_only_20261029_r4f",
+                            "evidence/c10_freertos_sim_only_20261029_r13",
+                            "evidence/c10_freertos_sim_only_20261029_r17_reuse_corrected",
+                            "evidence/c10_firmware_build_20261029_r17",
+                            "A:/PDS-D750-c10-golden-inputs-20261028",
+                            "A:/PDS-D750-lab-20261020/real175-seed2-decon0-route-h20-10"
+                        ],
+    "removed":  [
+
+                ],
+    "skipped":  [
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r10",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r10\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "34fa506ee7d6eba410518edb010784e2f9f0871ea8a87238b2882a4699d9991e",
+                                              "tb_graph74_freertos.sv":  "30354798d7516215231a24e252f3598112cd54c4398570511c8290257df8de26",
+                                              "compile.log":  "6ddaa02551ebecc8141bacd2c82ed419fc6d1ed36f4554ac44d0ca6f51efbeb2"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r11",
+                        "status":  "NO_RESULT",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r11\\RESULT.json",
+                        "run_log_sha256":  "",
+                        "source_hashes":  {
+
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r11b",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r11b\\RESULT.json",
+                        "run_log_sha256":  "f7b88a2a67b019ed25406da43e4fef753a7df27d6fb4d98ba9c3a02c6d369118",
+                        "source_hashes":  {
+                                              "sources.f":  "d822f9887881d07be134ecc5115491cb1e20ba37799a5ebb44e09f39200432c3",
+                                              "tb_graph74_freertos.sv":  "2b65ce86f4072ae4d538590ccc88fd3316565262b1c174735758d825c5f7933f",
+                                              "compile.log":  "91750628164deec2dd391f21e09123f71dc28a5d02b60e81260e29ab3652a0e4"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r12",
+                        "status":  "NO_RESULT",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r12\\RESULT.json",
+                        "run_log_sha256":  "",
+                        "source_hashes":  {
+
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r12c",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r12c\\RESULT.json",
+                        "run_log_sha256":  "29750d676529302044e81e8a8c0147189550f1fc402f2f74d2e393c76ab03bb4",
+                        "source_hashes":  {
+                                              "sources.f":  "f3af20cfffafb68277dbd04ecba4ed67da341e0f3af907c3effa838abbb2386b",
+                                              "tb_graph74_freertos.sv":  "a92fd387171992db67fdc1bcc7b4a329ffae33c0f20a7450e15c376abbf7db08",
+                                              "compile.log":  "956070e0cec6d4cb02109034a55328c6ad2adf228211314ca1ccb8cdab8ef466"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r12d",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r12d\\RESULT.json",
+                        "run_log_sha256":  "40c2e44548f419f1b30f8823debd01fbd11b924330fb3a54cff52db6f460c6a0",
+                        "source_hashes":  {
+                                              "sources.f":  "55216c99bdf925a1a0e8a97a58600c5faea2030d0c09018e658270dbdc0f61d5",
+                                              "tb_graph74_freertos.sv":  "ffc5cd1e7eeeb81f5275ff57a5bf6c2d9b0251f55a47d54534a30c82562e4b37",
+                                              "compile.log":  "ac12c0fc9fe0e274be860fb0288aeeff4eb51165986f81664676713bbbe62a16"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r12e",
+                        "status":  "PASS_SIM_ONLY_FULL74",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r12e\\RESULT_CONTINUED.json",
+                        "run_log_sha256":  "fc3d9de80dcf3a12de6aa5cc753a9a200e185b5f5ac6144ab927fdacbfb5e1b8",
+                        "source_hashes":  {
+                                              "sources.f":  "558bba931d320fde9a13dc08da48a2e8e8fa9b802aef0550159c4a5350a30dab",
+                                              "tb_graph74_freertos.sv":  "339324829f9769768e5ce0158443f90c58edee514fefdcf0cb41e2808d90a639",
+                                              "compile.log":  "d4e1261e7185bf08a097ec61243423298efa2ff3f2bb45a355d8a41940de9a04"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r13",
+                        "status":  "PASS_SIM_ONLY_FULL74",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r13\\RESULT_CONTINUED.json",
+                        "run_log_sha256":  "6562a84820b1cfaa0d59dc4ee0be1c8fd135ad6f4b1948f9581cbacc8598c9bd",
+                        "source_hashes":  {
+                                              "sources.f":  "1e8908e50c1ffc18feda2164a232ae4482eab3df7d56e335e18aacd36fadd21c",
+                                              "tb_graph74_freertos.sv":  "7877d238d007652c968526d7e91300b852fbdb2d06bb8bb65483f4d552b7b857",
+                                              "compile.log":  "39b01eb748b2f7db69da391a39466754c170c3078d49a88e9b6dcebc6184b2a7"
+                                          },
+                        "reproduction":  "Reuse evidence/c10_freertos_sim_only_20261029_r13/obj/sim with the recorded plusargs after the bounded compile; no board transport is involved.",
+                        "obj_bytes_before":  227447460,
+                        "reparse_points":  0,
+                        "protected":  true,
+                        "action":  "RETAINED_NO_OBJ"
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r17_reuse",
+                        "status":  "NO_RESULT",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r17_reuse\\RESULT.json",
+                        "run_log_sha256":  "8096a9f15ae6284918a2323afd73ac0582f883ff59bd1d4f73c8025bae0c2c08",
+                        "source_hashes":  {
+
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  true,
+                        "action":  "RETAINED_NO_OBJ"
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r17_reuse_corrected",
+                        "status":  "PASS_SIM_ONLY_FULL74",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r17_reuse_corrected\\RESULT.json",
+                        "run_log_sha256":  "6b2051ae8133ebd08e7bdcbcb57ccee22f2e2e3e36bd27f0b2e9751f1683ad1c",
+                        "source_hashes":  {
+
+                                          },
+                        "reproduction":  "Reuse evidence/c10_freertos_sim_only_20261029_r13/obj/sim with the recorded plusargs and r17 app preload; no board transport is involved.",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  true,
+                        "action":  "RETAINED_NO_OBJ"
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r2",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r2\\RESULT.json",
+                        "run_log_sha256":  "a09bf597baa1650f7d37b374929231188f5f3e4879b1e9266a8ca6b855ede19d",
+                        "source_hashes":  {
+                                              "sources.f":  "1cf1df993e60a4c3c6361d006eac0cc3b034121a84dfbc77b950e31571ef60e0",
+                                              "tb_graph74_freertos.sv":  "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
+                                              "compile.log":  "317292114820975d91e092a2484a7b771edb5c60f378812e1a30e35ba5eefcdd"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r3",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r3\\RESULT.json",
+                        "run_log_sha256":  "51fab9a4b48b4701cc27e5dd821bc384c73ba0c49f918d1f57b2318fca3f59dc",
+                        "source_hashes":  {
+                                              "sources.f":  "ec4994172e92fa7aec6dc33fde6709d1180c4443944a045eff9a54b31cc776b5",
+                                              "tb_graph74_freertos.sv":  "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
+                                              "compile.log":  "a6d6ec07df3689a9139519e3c1adf25936bdd4320b130e4762ea21b6c3d819d4"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4",
+                        "status":  "NO_RESULT",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4\\RESULT.json",
+                        "run_log_sha256":  "",
+                        "source_hashes":  {
+
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4aa",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4aa\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "3741aaff0d10ce3960df73d8496ac53a462a1ffe9311c61fa529f3eef85362a7",
+                                              "tb_graph74_freertos.sv":  "86ff6db0cd15697d329091d04209f7d1233a24c1faab391995a87a33fe12fede",
+                                              "compile.log":  "55835ca61923236936abea91f79111a02d64905f58590bc5c451056174cb5dba"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4ab",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4ab\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "36568a7c90391a71b4482af5db0b1b1f7ebeed3088537f08b2e333d9b3514c0d",
+                                              "tb_graph74_freertos.sv":  "2b02e36834de5147b0852f4cea86633a8e4d98ea33dea59b48e7006b43bc7d12",
+                                              "compile.log":  "87d8432eb077a9e3816e5e62a691864ab3e7304142452e51814317232480e20e"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4b",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4b\\RESULT.json",
+                        "run_log_sha256":  "6425ed3da7f73c42653157f7070c82f28c1832e39e327b7714bb8271de2b7262",
+                        "source_hashes":  {
+                                              "sources.f":  "c336d1a4e03c7a6556766cbd065231165a533d50e3edc9b233fbe80879f84372",
+                                              "tb_graph74_freertos.sv":  "b010c16d0714562980217c5006df081a0d1f7048fa798718a490622bdadf7113",
+                                              "compile.log":  "51d8ebfe806bb48a5ed39e4ddddcb73bf58e70b98200406fbd92e323c8ff5c32"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4c",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4c\\RESULT.json",
+                        "run_log_sha256":  "",
+                        "source_hashes":  {
+                                              "sources.f":  "8e722a70c10d914d13df139f9b4c7f685ac54fc81cd9cab88c7f8b3eec8435ef",
+                                              "tb_graph74_freertos.sv":  "305aa3b5d4f673c3ad50eb6cf549012229aed4b58870dbeb034a71cc75ac2123",
+                                              "compile.log":  "26aa98d6b8b97493254af46fa2eeb9a4148da4a7716e1ae4162cea160b46de44"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4d",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4d\\RESULT.json",
+                        "run_log_sha256":  "320a16190a3439ebef37899b919efb59bf97144ce452a560a2baee1d23aa368f",
+                        "source_hashes":  {
+                                              "sources.f":  "df305be9f7788a0fb462f9373044147b4e7da5c3f2ab32ac6670cc2414423e99",
+                                              "tb_graph74_freertos.sv":  "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
+                                              "compile.log":  "a5cc7497c2829d3daf051bb97d35aef94b48e49f5195d095c85bc4908f7a845c"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4e",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4e\\RESULT.json",
+                        "run_log_sha256":  "",
+                        "source_hashes":  {
+                                              "sources.f":  "fe50a2abf32c9e0fc557c55dc602838ed6c482861e6f482f950463573f06d3d6",
+                                              "tb_graph74_freertos.sv":  "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
+                                              "compile.log":  "a6efd4342f38e1244d5bb5ff83b4d220d949bd8728edee7ff02d400523d4caa5"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4f",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4f\\RESULT.json",
+                        "run_log_sha256":  "39010fdebf53943a18609a283812f07a0df4067454989b400e208000605e6cc6",
+                        "source_hashes":  {
+                                              "sources.f":  "cc8380589496986d595c63f71379a34fb1a453df8e8500a4fa51f1e9b0b36773",
+                                              "tb_graph74_freertos.sv":  "780c470d450b75329ecd312a470c22a6672b387b0cb0cd070d06c9ea1ab1d7c4",
+                                              "compile.log":  "bb46f6c6e1b9d1767b2f34d819b146694761ff8cda6fe9696b1402b9304364b4"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  227183246,
+                        "reparse_points":  0,
+                        "protected":  true,
+                        "action":  "RETAINED_NO_OBJ"
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4fasttimer",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4fasttimer\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "65750ab83d0524cbd25df9014930a62fd8c4ac4310393bf9f0f1ddcf569f8c16",
+                                              "tb_graph74_freertos.sv":  "b411b7f883d16b4ee8ff29af4d206683486350a15c442c4bbf1fde501fa93470",
+                                              "compile.log":  "28426265b6f0cd397efa0ba80b3c878a9d0e4665185c7cf44df3fe2521b9f8a3"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4g",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4g\\RESULT.json",
+                        "run_log_sha256":  "9d9922d891cfc172b84173837d40adada0e5e930c708990059707015d52bba25",
+                        "source_hashes":  {
+                                              "sources.f":  "0d0a87ebcc0b6155be27102d634c843fe80a4a387e0fa1de37f1292f55de2c56",
+                                              "tb_graph74_freertos.sv":  "5364c45904856b73c1efff9f1e54d232c74f283e412507a3b0de77fd1fb76c07",
+                                              "compile.log":  "75387b56105756937633157e76a244939523748ddb2ba1742ab2127744a05536"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4h",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4h\\RESULT.json",
+                        "run_log_sha256":  "277ff91fd652ce0c9711febba6c95d186112bf471177d96ace3cd1b42802252e",
+                        "source_hashes":  {
+                                              "sources.f":  "5cf9c85a2a3566071f4d71b752feed7dd5f33dae1330db9380e988c0f1ed50bd",
+                                              "tb_graph74_freertos.sv":  "c8ef36f35c3856586615858c3dfa5f2dc16ed7de3d730019af77ddbefe5de3af",
+                                              "compile.log":  "136e41d42df5ce017661338d95254b04b72f1e2d1122e514fd95a55e242c37d5"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4i",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4i\\RESULT.json",
+                        "run_log_sha256":  "e67808bfdb4b072f2d0c0458366cb54264b63fe4e911f6b414bd38f1d6454da2",
+                        "source_hashes":  {
+                                              "sources.f":  "cc15ef6389481f0d4a6f976ae370862e6ea0f01c8381c1eee46594b106865770",
+                                              "tb_graph74_freertos.sv":  "07941319ef44f28d55d78232d3f25586a3211bc7114403df498e9b8bbe8df94e",
+                                              "compile.log":  "ba2f9d9f4d0d941a72313dfc0f76ba63dd1c57b4b51b6f84a99fba559c573977"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4j",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4j\\RESULT.json",
+                        "run_log_sha256":  "bbde7ae6533e1589aff9da4b52c8e35a20eddcadf2062b0535b7fe938ccec2a1",
+                        "source_hashes":  {
+                                              "sources.f":  "cb5d62f0558d083d75acb274b13492ccda82700c68cf19d1fca31cad10162574",
+                                              "tb_graph74_freertos.sv":  "8a1499fa039d09ecb113fda1d5222075396f4449eced0f8daea7a97764d99b5d",
+                                              "compile.log":  "5d3fce0d9a72949c8f23559fe9c7f1e11081c6bc215b615d79bc39bb86e8f62f"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4k",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4k\\RESULT.json",
+                        "run_log_sha256":  "e54e1378df20758a888718f73aefc45d4c52f79d3552c9ebc5cc38153f03799d",
+                        "source_hashes":  {
+                                              "sources.f":  "ce3dade49a91ad08c063e5d4bb8c2e0b1250259677702964dfe1f21d719dc9c7",
+                                              "tb_graph74_freertos.sv":  "5f3e81f38da4dab07491e1367c2d5a1c5ff9f0c88ed49c0ab25106615b3f84a5",
+                                              "compile.log":  "9ad744ddecb0eaa4fdc064600f2a7b54501f7735d043ad9423903fb8c59fec84"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4l",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4l\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "ead558094a2f3b55f04ff3b3ed8200c916de8dc024118819e8fd00626a7054dc",
+                                              "tb_graph74_freertos.sv":  "32b8d6b3d1cf5327b440a7561ef693435995a43b8571cd885a5cbb6a3f8f3091",
+                                              "compile.log":  "02c318c4eba13c4bbc91cda8c69bb8ff9ce6cae06fad73cc3046d677cdbac569"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4m",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4m\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "5521889f367a61dd1766d7d1ce8164e0b5141bc8b9887dff81be46824b075f91",
+                                              "tb_graph74_freertos.sv":  "474c0d76ed2a474c43533f619d02eb64203d7af11cb8bba9171d27d4da287b1d",
+                                              "compile.log":  "c476cd64d26ec35922864a53494a97aa6eb869724a8169e09a17fded3fc42630"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4n",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4n\\RESULT.json",
+                        "run_log_sha256":  "a9754aa88b511c4802be738abd2daf565ffd534ac113c95456a0cf01da06e9a0",
+                        "source_hashes":  {
+                                              "sources.f":  "86c5122acde197d64cf54fa8f45dced29ae034eacbde8610c83850932a13f2de",
+                                              "tb_graph74_freertos.sv":  "474c0d76ed2a474c43533f619d02eb64203d7af11cb8bba9171d27d4da287b1d",
+                                              "compile.log":  "279a027531294b4b28a45b34b036ef36c0914285bb5711e927ee4a90c0e6fc66"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4o",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4o\\RESULT.json",
+                        "run_log_sha256":  "19a2c0182071eb36b917361eda215a882859e020dfb3735e124fcd76d20769db",
+                        "source_hashes":  {
+                                              "sources.f":  "5b476143de0f49d1c7653dfe1ec5685c28e5268873d2cbaba9ddff9886c6d08a",
+                                              "tb_graph74_freertos.sv":  "a9184b458e708612c208e81103dbe79d5bff685cb38661968b72c0175a26f058",
+                                              "compile.log":  "c4dd1e433a050ebce3438efd919fbd60724d1f55cc5387ddac44534f15a7bdd3"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4p",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4p\\RESULT.json",
+                        "run_log_sha256":  "bd610613b0a9a1c84d0c2a58a05c0223a62657e6657a30d0ad443459eee0ba86",
+                        "source_hashes":  {
+                                              "sources.f":  "f9b282a0d6f5192cb0deb13500e134435950552a407d86cad7db0b9413284bb3",
+                                              "tb_graph74_freertos.sv":  "5cb3e81f5d948154674c17b3cf894dd63cab4b0ee7c50d5be78c33be788946d4",
+                                              "compile.log":  "3d375333fe1ae02ae425868d7e421f2f001a1c5833c1d1eafe3ef70a98b84870"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4q",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4q\\RESULT.json",
+                        "run_log_sha256":  "7125f7da0df5757fb6bad8c49f332e53f40750d825c52a4ff5876ea04931d103",
+                        "source_hashes":  {
+                                              "sources.f":  "b04bd5646e9c3f0ebc0a1d8119e273923ff40875f88c2621bb89626d6f16e6ee",
+                                              "tb_graph74_freertos.sv":  "c382c5e4f49df852c5ea2803c5f045285f4679b7b477b66542a2a887b4da2ea3",
+                                              "compile.log":  "3526c633b3f4b9be842ede500a7766997f83dc3a5a620195bdae8cca21738c4b"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4r",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4r\\RESULT.json",
+                        "run_log_sha256":  "17b7bca8d68afc55e066fb564fad43cc83c02452796419eac781aa369a8ebd17",
+                        "source_hashes":  {
+                                              "sources.f":  "3940ca2669d38fc39aed538d0ded410ea16caf8b93d01e4777a3f02015c99fc2",
+                                              "tb_graph74_freertos.sv":  "838488bcf2b740e2a7d2a46aec6567bf70e90c371dca15dceec3c0e1332dcb3e",
+                                              "compile.log":  "032b3d8c5e6ce34d25a3c40276aab39729c7c1948756d8feb231123ebda87a8b"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4s",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4s\\RESULT.json",
+                        "run_log_sha256":  "307553e07214606435739485dce9c4c556086b445227c905ad745dec3ffc40b8",
+                        "source_hashes":  {
+                                              "sources.f":  "936856d5fa018bfabad656108cf0d46b685c829052bda8f05dbae7cb4ab1b707",
+                                              "tb_graph74_freertos.sv":  "28ae1090e520ca19bf02a3b42606ec60f46beddc707588687d7608253dd30867",
+                                              "compile.log":  "e76f632d6ed982e765898ef497632b936bd6b3aea7d3238993a466b507c96ece"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4t",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4t\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "6d1a3cef14fc7e9d7ead4fc6552b49615a8839115d319626da2572e56f5a52d7",
+                                              "tb_graph74_freertos.sv":  "28ae1090e520ca19bf02a3b42606ec60f46beddc707588687d7608253dd30867",
+                                              "compile.log":  "5d35175a7417bf0145c6f65c6d1be2a4629c844416d44e51f189a72f43023f52"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4tasktrace",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4tasktrace\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "d9c63712091cfff513cf3e2b93435a384b8af9b86aaa5c2f89125c1ed90e6f4a",
+                                              "tb_graph74_freertos.sv":  "8cf0aef6109e4029e7ae4e6ba59bc2db2ed2c487f1f6634217ff50c954528fbf",
+                                              "compile.log":  "6b4d2ca49c734a06b447810fe77a1cd35694d7c31fe5b9c920b6e8bb53e2277a"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4timerfix",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4timerfix\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "53c49a376261ebc448ffe8777e5eee63ebbeef4d375dd818ddee3a10ded1075b",
+                                              "tb_graph74_freertos.sv":  "bc1128ab94cb946b9cf4d183f49b214df2435cab14af653e464abc5442af0783",
+                                              "compile.log":  "db22259d54870ff92096deb180392fcb2bd5b2c1ae76b68639b8f4b01d79e5e1"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4trace",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4trace\\RESULT.json",
+                        "run_log_sha256":  "2ad337a62e1a2aabf0d52148383364b8e9b59e00bd9a76c392e3773bba203245",
+                        "source_hashes":  {
+                                              "sources.f":  "65cfe58958ad7cbc11d34fb08af5499e52874c59485e801dfeb5eb6754f0ca2f",
+                                              "tb_graph74_freertos.sv":  "b248a6097e6d8d74f91049e5e8a47747676d908330dc3d659cc97e6d786b91e7",
+                                              "compile.log":  "487d1e81e1c02c327703a1fe5efc19b95b3e9a71024d5b3a45d5144990932301"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4trapdiag",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4trapdiag\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "0eeb978c941d102d9a343ea84171c1b1ed873d6452c895643dc2f81e3884598f",
+                                              "tb_graph74_freertos.sv":  "afbe5a40804ff4a4d51d54742c9272a3213735750614f233d44e4520331d9977",
+                                              "compile.log":  "1d5988e44bf3285c2809a31b5b364ded6a850c1f6a5a698451bb348cf1a9faae"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4trapdiag2",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4trapdiag2\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "16065ed72cf8edb3424943ead0f619a7c1dab50c24e3528a7feafedee49f78cb",
+                                              "tb_graph74_freertos.sv":  "4ec0172650acdc05c123ca8651f1cc4bb5a3b7ed29a3f6749df84735d2c8bd7c",
+                                              "compile.log":  "799240a64f3ce319d4b4cabf1c55ab22b7eab5a27353de265381233cb07eb335"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4u",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4u\\RESULT.json",
+                        "run_log_sha256":  "26669b7cc64826f6211b4d06f154678c01ccf24345de1051a395f07f63dae84c",
+                        "source_hashes":  {
+                                              "sources.f":  "195852477280aa9536458347c0c75c28ff5e5d0d450195bc5184e864692b84f8",
+                                              "tb_graph74_freertos.sv":  "2d7711fbffa64eb88836095529e2561840394a790555b348b805702fb741a51c",
+                                              "compile.log":  "6d6ad22a2ea9126a51350ce7cada9e3c2420535ea2fbd59db516070319c655c0"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4uartwd",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4uartwd\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "23fb27b4e144857d58e56b38ac152671fa7bd3e4624d1c0d448892553f23bb5b",
+                                              "tb_graph74_freertos.sv":  "44679d2bdafa764dc987125f28fbba38a1666d0aa98413f179b75de6cc370fb6",
+                                              "compile.log":  "1e9f0f2ccb56eac14ed8bffe774aea7560ebdd4297d1df879da6428eb6c35c22"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4v",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4v\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "df09bdb19cb927e109e6ad075abd50bf7b6fe066c4fc38103fd47c57035846e1",
+                                              "tb_graph74_freertos.sv":  "167f8c3fde1da6a6da6b0739fcee9cdf287e73adba87ae886c611f952e95e7cc",
+                                              "compile.log":  "c186cf32d6dde45eb388dbdd33afea0fd341c5b57e4c9666a96354e424d8cd4d"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4w",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4w\\RESULT.json",
+                        "run_log_sha256":  "c059585c879c1780c32a9ca0c3e28a1b030891e70b530132e2ec7497ce26754b",
+                        "source_hashes":  {
+                                              "sources.f":  "b894fe00e58cc0169872e1146ac6304b29033f19fcce49ef65cd04b43102b9e0",
+                                              "tb_graph74_freertos.sv":  "167f8c3fde1da6a6da6b0739fcee9cdf287e73adba87ae886c611f952e95e7cc",
+                                              "compile.log":  "c260472e55c53ecccb26852a36fa06707d222c13e5e1bc9f052fcefbaa152f69"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4x",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4x\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "1adda594bdc200979cd3256e46d9bb5d9aab695ceed32c312a66632c3886e36f",
+                                              "tb_graph74_freertos.sv":  "486ac04c671aefcbd2e9f8e46737ee3a56609f22d86b397895d28afe0dd1817f",
+                                              "compile.log":  "4d5b6e409db62382b57f1829852d1ee67cf367e061f86bc054564c2b35a65a27"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4y",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4y\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "ede202c007c39d9a4315a6195900d371aecb284deb1deb361022b7bed106afcc",
+                                              "tb_graph74_freertos.sv":  "ee1642d8b10bc7e4ea2abf585093d85e67948615125495cec35a2014ae8b2ac6",
+                                              "compile.log":  "0cb1e2d9382c9abea109fd6ffd8743ae7500689a9f9cd94c87f4c28e20e7a423"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r4z",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r4z\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "d1584c78ddfb3956add22db64d0048155932f19b6fa5fc0f632a1a8dd3e61b54",
+                                              "tb_graph74_freertos.sv":  "7d4d674531e2416093444f4d6936a2b329a54312ac79ba3f1f01ed68afa36f22",
+                                              "compile.log":  "6ea3fc8252227c407d51e9f295151703a57f0c9b195aa160127feb8b21507cc2"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r5",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r5\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "f6cb7efc58d554958ab689dcd17b40ae0bdeb38df1044c0b98c427c925bf34be",
+                                              "tb_graph74_freertos.sv":  "44679d2bdafa764dc987125f28fbba38a1666d0aa98413f179b75de6cc370fb6",
+                                              "compile.log":  "64b59f1ce8b17f61c54e5e0f2a797a3d36265bf1d9f10d217a8f99febc1d9c68"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r6",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r6\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "4f62beb0cc87e071badb2bb058b11746fecb910fc5f22b64b1a1e86cf7f90391",
+                                              "tb_graph74_freertos.sv":  "8cf0aef6109e4029e7ae4e6ba59bc2db2ed2c487f1f6634217ff50c954528fbf",
+                                              "compile.log":  "d1ba08eb041d0da9ddddc2afba898356d83e6aa52ed251f2967e048522fe6b05"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r7",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r7\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "a2e6fea2bb9618295366b7a65d131d56bafc9ccde3fcf47362d3ff9130efb5bd",
+                                              "tb_graph74_freertos.sv":  "8cf0aef6109e4029e7ae4e6ba59bc2db2ed2c487f1f6634217ff50c954528fbf",
+                                              "compile.log":  "6ec71d42a24962ca6f55eead72153592ebcc24cef86dc4cbb54676d8444c7812"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r8",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r8\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "e568e5793eea6b865091b6c959df5b7ca73371ba4f36a92b069a03a22670295f",
+                                              "tb_graph74_freertos.sv":  "4ff5a26fdff7611731a486eb2abd322cdb77f4fdc96018365d1e38a21513e2ec",
+                                              "compile.log":  "8c5e214bf86a48a323c942f853f97ed7f49771513189bca783e5478a656a2baa"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    },
+                    {
+                        "name":  "c10_freertos_sim_only_20261029_r9",
+                        "status":  "PENDING_OR_FAIL",
+                        "result":  "evidence\\c10_freertos_sim_only_20261029_r9\\RESULT.json",
+                        "run_log_sha256":  "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+                        "source_hashes":  {
+                                              "sources.f":  "b3cdaf22326a65b8d1331ec576e11786657f3c2b59a913e1ec2d7eefa91313ba",
+                                              "tb_graph74_freertos.sv":  "825b0725dca076f30ce4e985a51b36e1abc7e460f08b90620aba6d959b8faf31",
+                                              "compile.log":  "32cc74bd59aea8fa0b459c18c684b8175ec27ebee8a12a752761b41eb3030985"
+                                          },
+                        "reproduction":  "",
+                        "obj_bytes_before":  0,
+                        "reparse_points":  0,
+                        "protected":  false,
+                        "action":  "NO_OBJ",
+                        "obj_bytes_after":  0
+                    }
+                ],
+    "notes":  [
+                  "36 terminated candidate obj directories removed in the first whitelist pass; cumulative bytes are preserved above",
+                  "r4f was not modified",
+                  "r13 obj/sim was retained because r17 reuse depends on it",
+                  "r2/r3/r4b/r4d/r4e logs and results were retained",
+                  "no P\u0026R, bitstream, board or protected CPU175 files were deleted"
+              ],
+    "historical_removed":  [
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r10",
+                                   "obj_bytes_before":  227048594,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r12e",
+                                   "obj_bytes_before":  227302791,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4aa",
+                                   "obj_bytes_before":  227211645,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4ab",
+                                   "obj_bytes_before":  227194608,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4fasttimer",
+                                   "obj_bytes_before":  227073636,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4g",
+                                   "obj_bytes_before":  227183219,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4h",
+                                   "obj_bytes_before":  226968389,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4i",
+                                   "obj_bytes_before":  226969328,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4j",
+                                   "obj_bytes_before":  226969486,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4k",
+                                   "obj_bytes_before":  226969998,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4l",
+                                   "obj_bytes_before":  226968549,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4m",
+                                   "obj_bytes_before":  226811413,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4n",
+                                   "obj_bytes_before":  226811340,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4o",
+                                   "obj_bytes_before":  226980619,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4p",
+                                   "obj_bytes_before":  226984816,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4q",
+                                   "obj_bytes_before":  226975751,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4r",
+                                   "obj_bytes_before":  226981743,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4s",
+                                   "obj_bytes_before":  226987200,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4t",
+                                   "obj_bytes_before":  226987211,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4tasktrace",
+                                   "obj_bytes_before":  227232389,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4timerfix",
+                                   "obj_bytes_before":  227224649,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4trace",
+                                   "obj_bytes_before":  227224638,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4trapdiag",
+                                   "obj_bytes_before":  227236903,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4trapdiag2",
+                                   "obj_bytes_before":  227073785,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4u",
+                                   "obj_bytes_before":  227010289,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4uartwd",
+                                   "obj_bytes_before":  227223349,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4v",
+                                   "obj_bytes_before":  227007994,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4w",
+                                   "obj_bytes_before":  227008097,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4x",
+                                   "obj_bytes_before":  227068941,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4y",
+                                   "obj_bytes_before":  227038994,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r4z",
+                                   "obj_bytes_before":  227000992,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r5",
+                                   "obj_bytes_before":  227216888,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r6",
+                                   "obj_bytes_before":  227223779,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r7",
+                                   "obj_bytes_before":  227223716,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r8",
+                                   "obj_bytes_before":  227242868,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               },
+                               {
+                                   "name":  "c10_freertos_sim_only_20261029_r9",
+                                   "obj_bytes_before":  227042050,
+                                   "action":  "REMOVED_REBUILDABLE_OBJ"
+                               }
+                           ],
+    "latest_run":  {
+                       "removed_count":  0,
+                       "skipped_count":  52,
+                       "firmware_rebuildable_removed_bytes":  0
+                   }
 }

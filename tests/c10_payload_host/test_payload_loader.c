@@ -1,0 +1,169 @@
+#define _GNU_SOURCE
+
+#include <errno.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mman.h>
+
+#include "c10_payload.h"
+#include "ff.h"
+#include "sdio.h"
+
+enum {
+    PAYLOAD_BYTES = 8192,
+    PAYLOAD_OFFSET = 0x00400000u,
+    PAYLOAD_LBA = 0x00002000u,
+    HOST_MAP_BYTES = 0x00800000u
+};
+
+static uint8_t file_data[PAYLOAD_BYTES];
+static uint32_t file_size_bytes;
+static uint32_t dma_calls;
+static uint32_t dma_sectors;
+static uint32_t dma_first_lba;
+static uint32_t dma_last_destination;
+
+static uint32_t crc32_update(uint32_t crc, const uint8_t *data, uint32_t bytes)
+{
+    for (uint32_t i = 0; i < bytes; ++i) {
+        crc ^= data[i];
+        for (uint32_t bit = 0; bit < 8u; ++bit)
+            crc = (crc >> 1) ^ ((0u - (crc & 1u)) & 0xedb88320u);
+    }
+    return crc;
+}
+
+FRESULT f_open(FIL *file, const char *path, uint8_t mode)
+{
+    (void)mode;
+    if (file == NULL || path == NULL || strcmp(path, "C10/GRAPH74.BIN") != 0)
+        return FR_NO_FILE;
+    file->position = 0u;
+    return FR_OK;
+}
+
+FSIZE_t f_size(const FIL *file)
+{
+    (void)file;
+    return file_size_bytes;
+}
+
+FRESULT f_read(FIL *file, void *buffer, UINT bytes, UINT *read_bytes)
+{
+    uint32_t destination = (uint32_t)(uintptr_t)buffer;
+    uint32_t sectors = (uint32_t)bytes / C10_PAYLOAD_SECTOR_BYTES;
+    if (file == NULL || read_bytes == NULL || bytes == 0u ||
+        (bytes % C10_PAYLOAD_SECTOR_BYTES) != 0u ||
+        file->position + bytes > file_size_bytes)
+        return FR_DISK_ERR;
+    if (sdio_read_to_ddr(PAYLOAD_LBA + file->position / 512u, sectors,
+                         destination, 1000u) != 0)
+        return FR_DISK_ERR;
+    file->position += bytes;
+    *read_bytes = bytes;
+    return FR_OK;
+}
+
+FRESULT f_close(FIL *file)
+{
+    (void)file;
+    return FR_OK;
+}
+
+int sdio_read_to_ddr(uint32_t lba, uint32_t sector_count,
+                     uint32_t dst_addr, uint32_t timeout_polls)
+{
+    uint32_t source_offset;
+    (void)timeout_polls;
+    if (sector_count == 0u || sector_count > 8u || dst_addr < 0x90000000u ||
+        dst_addr > 0x9fffffffU || (dst_addr & 3u) != 0u)
+        return 4;
+    if (lba < PAYLOAD_LBA || lba - PAYLOAD_LBA + sector_count > PAYLOAD_BYTES / 512u)
+        return 4;
+    source_offset = (lba - PAYLOAD_LBA) * 512u;
+    memcpy((void *)(uintptr_t)dst_addr, file_data + source_offset,
+           sector_count * 512u);
+    if (dma_calls == 0u)
+        dma_first_lba = lba;
+    ++dma_calls;
+    dma_sectors += sector_count;
+    dma_last_destination = dst_addr;
+    return 0;
+}
+
+static void reset_fixture(uint32_t size)
+{
+    file_size_bytes = size;
+    dma_calls = 0u;
+    dma_sectors = 0u;
+    dma_first_lba = 0u;
+    dma_last_destination = 0u;
+    for (uint32_t i = 0; i < PAYLOAD_BYTES; ++i)
+        file_data[i] = (uint8_t)((i * 37u + 11u) ^ (i >> 3));
+    memset((void *)(uintptr_t)(0x90000000u + PAYLOAD_OFFSET), 0,
+           PAYLOAD_BYTES);
+}
+
+static int expect(const char *name, int condition)
+{
+    printf("PAYLOAD_TEST_%s=%s\n", name, condition ? "PASS" : "FAIL");
+    return condition ? 0 : 1;
+}
+
+int main(void)
+{
+    void *mapped;
+    int failures = 0;
+    uint32_t crc;
+    uint8_t *destination = (uint8_t *)(uintptr_t)(0x90000000u + PAYLOAD_OFFSET);
+
+    mapped = mmap((void *)(uintptr_t)0x90000000u, HOST_MAP_BYTES,
+                  PROT_READ | PROT_WRITE,
+                  MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    if (mapped == MAP_FAILED) {
+        fprintf(stderr, "fixed DDR mapping failed: errno=%d\n", errno);
+        return 2;
+    }
+
+    failures += expect("SELF_CHECK", c10_payload_self_check() == C10_PAYLOAD_OK);
+
+    reset_fixture(PAYLOAD_BYTES);
+    crc = crc32_update(0xffffffffu, file_data, PAYLOAD_BYTES) ^ 0xffffffffu;
+    failures += expect("GOOD_LOAD",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_OK);
+    failures += expect("GOOD_BYTES", memcmp(destination, file_data, PAYLOAD_BYTES) == 0);
+    failures += expect("GOOD_DMA_CHUNKS",
+        dma_calls == 2u && dma_sectors == 16u && dma_first_lba == PAYLOAD_LBA &&
+        dma_last_destination == 0x90401000u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    failures += expect("CRC_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc ^ 1u) == C10_PAYLOAD_CRC_ERROR);
+
+    reset_fixture(PAYLOAD_BYTES - 512u);
+    failures += expect("SIZE_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_SIZE_ERROR &&
+        dma_calls == 0u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    failures += expect("ALIGNMENT_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET + 1u,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_BAD_ALIGNMENT &&
+        dma_calls == 0u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    failures += expect("WINDOW_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", 0x10000000u,
+                              512u, crc) == C10_PAYLOAD_BAD_RANGE &&
+        dma_calls == 0u);
+
+    printf("PAYLOAD_DMA_SUMMARY calls=%u sectors=%u first_lba=0x%08x last_dst=0x%08x\n",
+           dma_calls, dma_sectors, dma_first_lba, dma_last_destination);
+    printf("C10_PAYLOAD_HOST_RESULT=%s\n", failures == 0 ? "PASS" : "FAIL");
+    munmap(mapped, HOST_MAP_BYTES);
+    return failures == 0 ? 0 : 1;
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "c10-fat-payload-lba-crc-v1",
+  "status": "STAGED_CONTIGUOUS_PAYLOAD_NO_FAT_IMAGE",
+  "qualification": "SOURCE_PACKED_AND_CRC_CHECKED; no SD card, FAT mount, RTL, bitstream, or board claim",
+  "generated_from": {
+    "golden_root": "/mnt/a/PDS-D750-c10-golden-inputs-20261028",
+    "feature_source_sha256": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+    "rgb_source_sha256": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+    "model_source_sha256": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9"
+  },
+  "packing_semantics": {
+    "readmemh_word_bytes_little_endian": true,
+    "model_sparse_holes_zero_filled": true,
+    "model_first_offset": "0x02800000",
+    "model_end_exclusive": "0x06d06800",
+    "model_populated_bytes": 5930704,
+    "model_zero_fill_bytes": 66447664
+  },
+  "lba_policy": {
+    "first_lba": 4096,
+    "contiguous_file_layout": true,
+    "eight_sector_alignment": true,
+    "fat_allocation": "NOT_CREATED; lba values are reproducible placement inputs for a future FAT image"
+  },
+  "files": [
+    {
+      "fat_path": "C10/FEATURE.BIN",
+      "role": "prepared_quantized_input",
+      "staged_file": "/mnt/a/PDS-D750-c10-payload-staging-20261029/C10_GRAPH74_FEATURE.BIN",
+      "source": "ingress/feature.mem",
+      "source_sha256": "fd4fd2efee9d922a4acf6f5b3349c44039d48bee629c8ca1d26a003e93ef4305",
+      "payload_sha256": "31469295f7d523bfd311d9d60cde2e14301f8827187b4a5c88b45c04c7dcd51f",
+      "payload_crc32": "0x0af6699a",
+      "c10_offset": "0x00400000",
+      "cpu_uncached_destination": "0x90400000",
+      "ddr_local_destination": "0x10400000",
+      "bytes": 6553600,
+      "sectors": 12800,
+      "lba_start": 4096,
+      "lba_end_exclusive": 16896,
+      "dma_commands": 1600,
+      "max_sectors_per_command": 8,
+      "alignment": 512
+    },
+    {
+      "fat_path": "C10/RGB.BIN",
+      "role": "resized_rgb_ingress",
+      "staged_file": "/mnt/a/PDS-D750-c10-payload-staging-20261029/C10_GRAPH74_RGB.BIN",
+      "source": "ingress/rgb.mem",
+      "source_sha256": "a9bc03e64458bd8ee524a75b7562fd6d5c31c6e58034753532f3066910b3a9cd",
+      "payload_sha256": "5a54cabeeb3b4670e30db7777c12344e26ab458c9340b8bcf74662b0a01263c0",
+      "payload_crc32": "0x38d82e43",
+      "c10_offset": "0x02400000",
+      "cpu_uncached_destination": "0x92400000",
+      "ddr_local_destination": "0x12400000",
+      "bytes": 1228800,
+      "sectors": 2400,
+      "lba_start": 16896,
+      "lba_end_exclusive": 19296,
+      "dma_commands": 300,
+      "max_sectors_per_command": 8,
+      "alignment": 512
+    },
+    {
+      "fat_path": "C10/MODEL.BIN",
+      "role": "camera_raw_weights_bias_dense",
+      "staged_file": "/mnt/a/PDS-D750-c10-payload-staging-20261029/C10_GRAPH74_MODEL.BIN",
+      "source": "workload/connected_model.hex",
+      "source_sha256": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+      "payload_sha256": "f3b54a80a6f1c29405c601aca384d027f5a8ad1470eed93a30f50200fbbaf145",
+      "payload_crc32": "0xecb31740",
+      "c10_offset": "0x02800000",
+      "cpu_uncached_destination": "0x92800000",
+      "ddr_local_destination": "0x12800000",
+      "bytes": 72378368,
+      "sectors": 141364,
+      "lba_start": 19296,
+      "lba_end_exclusive": 160660,
+      "dma_commands": 17671,
+      "max_sectors_per_command": 8,
+      "alignment": 512
+    }
+  ],
+  "runtime_contract": {
+    "loader": "c10_payload_load_file(path, c10_offset, bytes, expected_crc32)",
+    "destination": "0x90000000 + c10_offset",
+    "chunk_limit": "8 sectors per sdio_read_to_ddr command",
+    "required_before_mmio_submit": [
+      "all file sizes verified",
+      "CRC32 verified",
+      "fence iorw",
+      "C10 MMIO submit"
+    ]
+  },
+  "board_transport": {
+    "status": "PENDING",
+    "reason": "No verified FAT image has been created and no SD controller has executed this map on hardware."
+  },
+  "reproduction": "python designs/v0.6.0-d750-175-camera-touch-integration/tools/build_c10_fat_payload_manifest.py --golden-root A:/PDS-D750-c10-golden-inputs-20261028 --staging-dir A:/PDS-D750-c10-payload-staging-20261029 --manifest evidence/c10_ddr_payload_manifest_20261029_fat"
+}
