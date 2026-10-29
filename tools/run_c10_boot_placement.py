@@ -1,0 +1,145 @@
+"""Reuse the qualified SYN ADF for one bounded placement, without Route."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+PDS = Path('A:/pango/PDS_2025.2-ads/bin/pds_shell.exe')
+REPO = Path(__file__).resolve().parents[1]
+ROOT = Path('A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1')
+TOP = 'd750_b044_lcd_touch_integration'
+
+
+def sha(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+
+
+def states(project):
+    return {node.get('title'): node.find('state').get('value')
+            for node in ET.parse(project).iter('action')
+            if node.find('state') is not None}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--stage', choices=['both', 'dev_map', 'place'], default='both')
+    args = ap.parse_args()
+    branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip()
+    if branch != 'feat/d750-soc-p125-c10-integration':
+        raise RuntimeError('wrong branch')
+    synth = ROOT / 'soc_synth'
+    result = read(synth / 'RESULT.json')
+    full = read(ROOT / 'full74/RESULT.json')
+    mapping = read(REPO / 'evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json')
+    if (result['status'] != 'PASS_SYNTHESIS_ONLY' or full['status'] != 'PASS'
+            or result['resources']['drm'] > 395
+            or mapping['candidate']['drm_equivalent'] != result['resources']['drm']):
+        raise RuntimeError('functional/resource gate not met')
+    for row in result['inputs']:
+        if sha(Path(row['path'])) != row['sha256']:
+            raise RuntimeError('synthesis input changed: ' + row['path'])
+    project = synth / 'capacity_soc.pds'
+    adf = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.adf'
+    syn_sha = sha(adf)
+    if sha(ROOT / 'soc_boot_sram.v') != full['overrides_sha256']['soc_boot_sram.v']:
+        raise RuntimeError('Full74 source changed')
+    pnr = synth / 'prj_tasks/pnr_1'
+    out = ROOT / 'placement_r1'
+    if args.stage != 'place':
+        if out.exists() or pnr.exists():
+            raise RuntimeError('refusing to repeat physical experiment')
+        out.mkdir()
+        shutil.copy2(project, out / 'synthesis_project_before_placement.pds')
+    elif not out.exists() or states(project).get('Device Map') != 'OK':
+        raise RuntimeError('placement resume requires a completed device map')
+    record_path = out / 'RESULT.json'
+    record = read(record_path) if record_path.exists() else {
+        'scope': 'PLACEMENT_DIAGNOSTIC_NOT_ROUTE_STA_BITSTREAM_BOARD',
+        'status': 'RUNNING', 'cpu_hz': 125000000, 'npu_hz': 50000000,
+        'resources_synthesis': result['resources'], 'syn_adf': str(adf),
+        'syn_adf_sha256': syn_sha, 'synthesis_result_sha256': sha(synth / 'RESULT.json'),
+        'full74_result_sha256': sha(ROOT / 'full74/RESULT.json'),
+        'mapping_sha256': sha(REPO / 'evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json'),
+        'seed': 5, 'seed_sweep': False, 'constraints_changed': False,
+        'route_authorized_by_this_script': False, 'stages': {},
+        'stop_method': 'PDS wait_on_tasks timeout then native stop_flow -all in candidate project only',
+    }
+    stages = ['dev_map', 'place'] if args.stage == 'both' else [args.stage]
+    for stage in stages:
+        if stage in record['stages']:
+            raise RuntimeError('refusing to repeat stage: ' + stage)
+        budget = 6 if stage == 'dev_map' else 15
+        script = out / f'{stage}.tcl'
+        common = f'''open_project {{{project.as_posix()}}}
+set_option max_threads 16
+set_option -options {{input_db_file {{{adf.as_posix()}}} override_pcf true}} [get_actions dev_map -of_objects [get_tasks pnr_1]]
+set_option -options {{strategy 0}} [get_tasks pnr_1]
+set_option -options {{gplace_seed 5 gplace_times 1 saved_outcome 1 parallel 1 generate_bitstream false}} [get_actions pnr -of_objects [get_tasks pnr_1]]
+set_option -options {{mode normal plc_decongestion 1 refineplacement_iteration 50 dispose_dram_prior Disable dispose_carrychain_prior Disable optimize_dp_recovery true optimize_rp_recovery true planning_before_place Enable}} [get_actions place -of_objects [get_tasks pnr_1]]
+set started [clock seconds]
+launch_tasks [get_tasks pnr_1] -to_action {stage}
+set wait_code [catch {{wait_on_tasks [get_tasks pnr_1] -to_action {stage} -timeout {budget}}} wait_message]
+puts "DIAGNOSTIC_WAIT stage={stage} code=$wait_code elapsed=[expr {{[clock seconds]-$started}}] message=$wait_message"
+set stop_code [catch {{stop_flow -all}} stop_message]
+puts "DIAGNOSTIC_STOP code=$stop_code message=$stop_message"
+save_project
+exit
+'''
+        script.write_text(common, encoding='utf-8')
+        record['active_stage'] = stage
+        write(record_path, record)
+        started = time.monotonic()
+        print(f'START {stage} budget_minutes={budget} syn_adf={syn_sha}', flush=True)
+        log = out / f'{stage}.log'
+        with log.open('wb') as stream:
+            process = subprocess.Popen([str(PDS), '-file', str(script)], cwd=out,
+                                       stdout=stream, stderr=subprocess.STDOUT)
+            record['pds_pid'] = process.pid
+            write(record_path, record)
+            code = process.wait()
+        current = states(project)
+        title = 'Device Map' if stage == 'dev_map' else 'Place'
+        text = log.read_text(errors='replace')
+        passed = code == 0 and current.get(title) == 'OK'
+        if sha(adf) != syn_sha:
+            raise RuntimeError('SYN database unexpectedly changed')
+        record['stages'][stage] = {
+            'status': 'PASS_' + stage.upper() + '_ONLY' if passed else 'FAIL_OR_BUDGET_STOP_NOT_ROUTE_FAIL',
+            'seconds': round(time.monotonic() - started, 3), 'exit_code': code,
+            'budget_minutes': budget, 'project_action_state': current.get(title),
+            'log_sha256': sha(log), 'script_sha256': sha(script),
+            'unexpected_synthesis': bool('Executing : synthesize' in text or 'Action synthesize:' in text),
+        }
+        record['status'] = record['stages'][stage]['status']
+        record['active_stage'] = None
+        record['pds_pid'] = None
+        write(record_path, record)
+        print(json.dumps(record['stages'][stage]), flush=True)
+        if not passed or record['stages'][stage]['unexpected_synthesis']:
+            raise SystemExit(1)
+    placed = pnr / f'place_route/{TOP}_plc.adf'
+    if placed.exists():
+        record['placed_adf'] = {'path': str(placed), 'sha256': sha(placed), 'bytes': placed.stat().st_size}
+        write(record_path, record)
+    print('COMPLETE_NO_ROUTE_OR_BITSTREAM', flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T13:36:00+08:00",
+  "updated_at": "2026-10-29T14:28:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "BOOT_READ_PORT_FULL74_PASS_UNIQUE_CPU125_NPU50_SOC_SYNTHESIS_RUNNING",
+  "phase": "BOOT_READ_PORT_DRM392_5_PLACEMENT_PASS_HIGH_CONGESTION_INIT_FIX_SYNTHESIS_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -18,11 +18,14 @@
              "npu_hz": 50000000, "enable_npu": 1,
              "cpu_cache_changed": false, "r0_diagnostic_return": false,
              "frequency_policy": "CPU125_NPU50_FULL_SOC_CURRENT_BASELINE_PERFORMANCE_STAGE2_CPU150_CPU175_NPU100"},
-  "candidate": "A:/PDS-D750-p125-c10-integration-20261028",
+  "candidate": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth",
+  "frozen_comparison_baseline": "A:/PDS-D750-p125-c10-integration-20261028",
   "checks": {
-    "soc_synthesis": "PASS_SYNTHESIS_ONLY",
-    "synthesis_resources": {"lut": "107620/159800", "lutram": "13396/39500", "ff": "101026/319600", "drm": "410/415", "apm": "569/740"},
-    "synthesis_fmax": {"soc_clk_125_mhz": 140.5086, "npu_clk_50_mhz": 86.3782},
+    "soc_synthesis": "PASS_RESOURCE_MAPPING_ONLY_BOOT_INITIALIZATION_FAIL",
+    "synthesis_resources": {"lut": "102128/159800", "lutram": "9521/39500", "ff": "100499/319600", "drm": "392.5/415", "apm": "569/740"},
+    "synthesis_fmax": {"soc_clk_125_mhz": 139.334, "npu_clk_50_mhz": 86.9112, "scope": "SYNTHESIS_ESTIMATE_NOT_STA_PASS"},
+    "boot_init": "FAIL_MISSING_RELATIVE_BOOT_IMAGE_IN_SYNTHESIS_LOG_BITSTREAM_BLOCKED",
+    "placement": "PASS_DIAGNOSTIC_622_719_SECONDS_HIGH_CONGESTION_NO_ROUTE",
     "mac_dma_modelsim": "PASS_DIRECTED",
     "endpoint_verilator": "PASS_DIRECTED_SIM_COPY",
     "full74_with_soc_dma": "PASS_CPU_FREERTOS_SIM_ONLY_FULL74",
@@ -38,8 +41,9 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": {
-    "kind": "BOOT_READ_PORT_CPU125_NPU50_SOC_SYNTHESIS",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth",
+    "kind": "BOOT_READ_PORT_CPU125_NPU50_INITIALIZATION_BINDING_FIX_SYNTHESIS",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth_initialized_r1",
+    "exec_session": 10429,
     "do_not_restart": true
   },
   "experiment_policy": {
@@ -64,12 +68,14 @@
   },
   "current_blockers": [
     "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
-    "Mirror SoC synthesis reduced DRM410 to408.5/415 only; no Placement/Route qualification. Paired physical A banks are under module resource screening",
+    "Boot read-port SoC synthesis is392.5/415; Placement completed but worst estimated congestion338.68percent and66 windows over100percent, so no Route",
+    "Boot mapped INIT is all zero versus159343 one-bits in source; initialization-only binding fix synthesis running, prior layout retained for diagnosis",
+    "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "A single-stripe function PASS but zero physical DRM gain (102 remains 102), +29.7% cycles: rejected before SoC synthesis. Upper-SPPF cross-tool discrepancy remains isolated and rejected from the active pipeline.",
-  "next_action": "Finish unique CPU125/NPU50 Boot read-port SoC synthesis; Full74 PASS with identical cycles and DDR transactions. Only if actual DRM margin, LUT costs and timing/CDC structure permit, consider one Placement diagnosis. Paired-A paused, SD512B frozen; cleanup694 files528910956 bytes completed.",
+  "next_action": "Complete the initialization-only CPU125/NPU50 synthesis, recheck mapped Boot/NPU ROM and real resources. No Route for the338.68percent congestion layout. Use actual macro hotspots for next structural/physical decision; no repeat Full74 for unchanged logic, no board or Push.",
   "latest_sd_axi_ddr": {
     "status": "PASS_RTL_AXI_DDR_MODEL",
     "evidence": "evidence/C10_SD_AXI_DDR_20261029/RESULT.json",
@@ -136,7 +142,7 @@
       "soc_synthesis": "NOT_RUN"
     },
     "boot_read_ports": {
-      "status": "FULL74_PASS_MODULE_80_TO48_DRM_UNIQUE_SOC_SYNTHESIS_RUNNING",
+      "status": "FULL74_PASS_DRM392_5_PLACEMENT_PASS_HIGH_CONGESTION_INIT_FIX_RUNNING",
       "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1",
       "hypothesis": "Coalesce mutually exclusive AR/next-beat read ports, retain independent merge read and mirrored writes; no CPU Cache/capacity/AXI latency change",
       "formal_baseline_drm": 80, "potential_candidate_drm": 48,
@@ -152,7 +158,21 @@
         "ops": 74, "conv": 63, "detections": 4, "cpu_cycles": 5335458, "hardware_cycles": 5333296,
         "ddr_aw_b_ar": [18406,18406,43447], "verified_bytes": 17555200,
         "cycle_and_ddr_delta_vs_r17": 0, "clock_scope": "INHERITED_CPU_UI170_NPU100_NOT_TARGET_CLOCK_QUALIFICATION"},
-      "soc_synthesis": "RUNNING_UNIQUE_CPU125_NPU50_SOURCE_ONLY_REPLACEMENT"
+      "soc_synthesis": {"status": "PASS_SYNTHESIS_ONLY_NOT_STA", "seconds": 868.033,
+        "drm": 392.5, "lut": 102128, "lutram": 9521, "ff": 100499, "apm": 569,
+        "evidence": "evidence/C10_BOOT_READ_PORTS_20261029/soc_synth/RESULT.json",
+        "netlist_delta": {"boot": -32, "VexiiRiscv": 2, "frontend_A": 1,
+          "shared_weight_pages": 10, "RGB_frontend": 1, "fabric": 0.5, "net": -17.5},
+        "mapping_evidence": "evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json",
+        "timing_evidence": "evidence/C10_BOOT_READ_PORTS_20261029/SYNTHESIS_TIMING.json"},
+      "initialization": "FAIL_MISSING_BOOT_IMAGE_RELATIVE_PATH_BITSTREAM_BLOCKED",
+      "placement": {"status": "PASS_PLACEMENT_DIAGNOSIS_NOT_ROUTE_STA", "seconds": 622.719,
+        "budget_minutes": 15, "worst_congestion_percent": 338.68,
+        "baseline_worst_congestion_percent": 367.36, "windows_over_100_percent": 66,
+        "evidence": "evidence/C10_BOOT_READ_PORTS_20261029/placement_r1/RESULT.json",
+        "congestion_evidence": "evidence/C10_BOOT_READ_PORTS_20261029/PLACEMENT_CONGESTION.json",
+        "route_decision": "NOT_STARTED_HIGH_CONGESTION_AND_INIT_FAIL"},
+      "initialization_fix": "RUNNING_SOURCE_IDENTICAL_ONLY_BOOT_MEMORY_FILE_BINDING_CORRECTED"
     },
     "join72": {
       "status": "REJECTED_ZERO_DRM_GAIN_NO_FURTHER_FULL74_OR_SOC_SYNTHESIS",
@@ -391,7 +411,7 @@
     "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
     "phase_fence_static_guards": "PASS",
     "abankhybrid2_decision": "REJECTED_FOR_PNR",
-    "next_candidate": "BOOT_READ_PORT_COALESCING_FULL74_MODULE_PASS_SOC_MAPPING_RUNNING",
+    "next_candidate": "BOOT_READ_PORT_COALESCING_INITIALIZATION_FIX_SYNTHESIS_THEN_MACRO_CONGESTION_DECISION",
     "existing_weight_packet_overlay": "ALREADY_PRESENT_FORMAL_RTL_NO_NEW_DRM_CLAIM",
     "resource_budget": {
       "baseline_drm_equivalent": 410.0,

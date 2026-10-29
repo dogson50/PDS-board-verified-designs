@@ -1,5 +1,22 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 14:28：Placement完成但不Route，修复已证实的Boot初始化缺失
+
+- 原SYN ADF的唯一Placement在622.719秒完成，峰值6032MB；没有重跑综合。布局后最差拥塞估计338.68%（原始367.36%）、66个窗口超过100%（原始62个），局部DRM/APM均100%；主要热点是shared/compute、runtime、prefix01和CPU相邻区域。资源减少已成立，但这份布局不进入Route，不能称可布通或STA PASS。
+- 初始化静态审计得到48个Boot DRM全部INIT为零，原始Boot文件有13354个有效word、159343个1-bit。因而缺失文件不能当作普通警告忽略；保留原资源和布局证据，启动一次只修正Boot文件绑定的CPU125/NPU50综合，RTL/PLL/FDC/Cache/74算子均未修改。
+- 新任务位于`experiments/boot_read_ports_r1/soc_synth_initialized_r1`，复现：`tools/run_c10_mirror_soc_synth.ps1 -Candidate A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1 -OutDir A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth_initialized_r1 -Variant BootPorts -BindBootImage`。输出目录只能新建，不重复运行同一目录。
+- 修复后的脚本记录Boot/silu/post表SHA，并将任何`Cannot open specified data file`判为失败；最终还要核验映射INIT内容，不能凭文件存在宣布初始化PASS。旧Full74功能结果复用，不因资源报告而重复高负载仿真。
+- Device Map的工具动作PASS与包装器退出1分开保留；原因是已完成后stop_flow报“未运行”。新包装器捕获该返回并正常保存项目；Place退出0且状态OK。未启动Route/STA/bitstream/板测。原VM/ADF、r17、V1、CPU175和原始Golden均保留。
+
+## 2026-10-29 14:14：Boot 读端口合并整机 DRM392.5，进入唯一 Placement 诊断
+
+- 唯一 CPU125/NPU50 整机综合完成，耗时868.033秒、综合峰值11465MB：DRM392.5/415、LUT102128、LUTRAM9521、FF100499、APM569。相对原始410/107620/13396基线，净减17.5 DRM、5492 LUT、3875 LUTRAM，首次达到本轮DRM≤395探索门槛。
+- 实际VM实例与资源报告逐项求和一致：Boot80→48，CPU+2、A+1、shared_weight_pages+10、RGB+1、fabric+0.5，抵消14.5 DRM。不能将模块-32写成整机-32。证据见`evidence/C10_BOOT_READ_PORTS_20261029/SOC_MAPPING_DELTA.json`。
+- 复用原SYN ADF进行一次限时Placement；Device Map实际88秒完成且项目状态OK，包装脚本因对已结束流程调用stop_flow而退出1，保留原日志并修复包装器，不重跑映射。Placement预算15分钟、单Seed5、无自动Route/bitstream，不修改PLL/FDC或CPU Cache。
+- 综合不是STA PASS：CPU同域Setup+0.823ns、NPU同域+8.494ns；仍有RGMII↔ref Setup违例和CPU→DDR Hold -4.204ns等，需要按实际CDC结构分类并完成物理STA。
+- 新增初始化阻塞：综合明确报告`Cannot open specified data file 'snapshot/source/soc/boot_image.memh'`两次。当前资源/Placement诊断保留，但禁止生成交付bitstream；必须重新绑定并核验所有Boot物理镜像和NPU ROM。Full74仍为SIM_ONLY预加载资格，不能覆盖初始化缺失。
+- Full74已PASS（484.14秒、74/63/4，周期和DDR事务与r17一致），不重复。Mirror已止损、paired-A900秒预算暂停、SD控制器512B冻结。只本地提交，不Push、不碰V1/CPU175/main、不占板。
+
 ## 2026-10-29 12:28：SD 控制器闭环通过，单 Stripe 容量候选验证中
 
 - 实际FEATURE前512字节，SHA256 `dc15994394374ed3e90d250afd6cc3d8f228c5ed9a7d03e94f28bc197e85c1fc`，经独立卡模型CMD/DAT引脚、正式`sd_sectors_high`、`AXI2SD`及FIFO、生产writer、共享DMA4DDR/AXI进入DDR模型，再R2读回，CRC32 `4811590c`通过。13条SD命令、1扇区、AW/B/AR各1；BRESP故障由控制器CSR捕获，DDR第17字节篡改被读回检查检出。仅`RTL_SD_CONTROLLER_DDR_MODEL`，不是SD卡/PHY/实板PASS。测试平台原2ms预算不足以覆盖真实慢时钟初始化，后改100ms；扇区计数等独立卡最后tail边沿再采样。生产RTL未改。

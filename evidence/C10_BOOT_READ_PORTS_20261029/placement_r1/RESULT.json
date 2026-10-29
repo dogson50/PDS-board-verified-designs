@@ -1,0 +1,52 @@
+{
+  "scope": "PLACEMENT_DIAGNOSTIC_NOT_ROUTE_STA_BITSTREAM_BOARD",
+  "status": "PASS_PLACE_ONLY",
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "resources_synthesis": {
+    "lut": 102128,
+    "lutram": 9521,
+    "ff": 100499,
+    "drm": 392.5,
+    "apm": 569
+  },
+  "syn_adf": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_synth\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+  "syn_adf_sha256": "e399f706379b0a940191fe8f2322a2d16587a89de96c8c37c7c4e7f61542d58e",
+  "synthesis_result_sha256": "dd60ed196e705561299494748ad9fd46c92573e3629ca23775309d7aa4825f7c",
+  "full74_result_sha256": "08da6630f473a8545d55c0d66c73e90bf7fd85029b0db07e15137823d270b54c",
+  "mapping_sha256": "c53fdb872cd976729ee85752ae1d2f657a24731989ca702c678911171c4b7707",
+  "seed": 5,
+  "seed_sweep": false,
+  "constraints_changed": false,
+  "route_authorized_by_this_script": false,
+  "stages": {
+    "dev_map": {
+      "status": "FAIL_OR_BUDGET_STOP_NOT_ROUTE_FAIL",
+      "seconds": 89.765,
+      "exit_code": 1,
+      "budget_minutes": 6,
+      "project_action_state": "OK",
+      "log_sha256": "7feba681db3308e4d96da8362f439365bb71589cdddcec8cc3ac81bee3e07865",
+      "script_sha256": "69ba49b9e5d13adfae56923ebe9d3e38d1fa206d3230d209eeb57203d621dc5b",
+      "unexpected_synthesis": false
+    },
+    "place": {
+      "status": "PASS_PLACE_ONLY",
+      "seconds": 622.719,
+      "exit_code": 0,
+      "budget_minutes": 15,
+      "project_action_state": "OK",
+      "log_sha256": "33ba6f591c825c946ad6db3903912e32bc66943b84262dc4a0cb157e0c275c2a",
+      "script_sha256": "81b9ac549eb29c9925ee72222a1c8f35d91b714773ce5d0b1942ad953e5d94a1",
+      "unexpected_synthesis": false
+    }
+  },
+  "stop_method": "PDS wait_on_tasks timeout then native stop_flow -all in candidate project only",
+  "active_stage": null,
+  "pds_pid": null,
+  "placed_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\boot_read_ports_r1\\soc_synth\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+    "sha256": "38ca8582ac9d156399ca88fc387de3b1f65ae40b5890482bfa026beabf5b075c",
+    "bytes": 10144093
+  }
+}

@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory=$true)][string]$Candidate,
   [Parameter(Mandatory=$true)][string]$OutDir,
-  [ValidateSet('Mirror','PairedA','BootPorts')][string]$Variant='Mirror'
+  [ValidateSet('Mirror','PairedA','BootPorts')][string]$Variant='Mirror',
+  [switch]$BindBootImage
 )
 $ErrorActionPreference='Stop'
 $repo=Split-Path $PSScriptRoot -Parent
@@ -52,12 +53,27 @@ New-Item -ItemType Directory -Path (Join-Path $out 'rtl/post') | Out-Null
 foreach($name in @('cy_exp.mem','cy_sigmoid.mem')){
   Copy-Item -LiteralPath (Join-Path $repo "third_party/p125-npu/rtl/p125_npu_c10_20261028/post/$name") -Destination (Join-Path $out 'rtl/post')
 }
+$romInputs=New-Object Collections.Generic.List[object]
+foreach($relative in @('silu.mem','rtl/post/cy_exp.mem','rtl/post/cy_sigmoid.mem')){
+  $path=Join-Path $out $relative
+  $romInputs.Add([ordered]@{relative_path=$relative;path=$path;sha256=(Get-FileHash -LiteralPath $path).Hash.ToLower()})
+}
+if($BindBootImage){
+  $bootSource=Join-Path $baseline 'input/project/snapshot/source/soc/boot_image.memh'
+  $bootTarget=Join-Path $out 'snapshot/source/soc/boot_image.memh'
+  New-Item -ItemType Directory -Path (Split-Path $bootTarget -Parent) | Out-Null
+  Copy-Item -LiteralPath $bootSource -Destination $bootTarget
+  $bootHash=(Get-FileHash -LiteralPath $bootSource).Hash.ToLower()
+  if((Get-FileHash -LiteralPath $bootTarget).Hash.ToLower() -ne $bootHash){throw 'Boot image copy mismatch'}
+  $romInputs.Add([ordered]@{relative_path='snapshot/source/soc/boot_image.memh';path=$bootTarget;source=$bootSource;sha256=$bootHash})
+}
 $script=Join-Path $out 'run.tcl'
 [IO.File]::WriteAllText($script,$tcl,$utf8)
 $record=[ordered]@{
   status='RUNNING_SYNTHESIS_ONLY';baseline=$baseline;candidate=$candidatePath;
   cpu_hz=125000000;npu_hz=50000000;enable_npu=1;cpu_cache_changed=$false;
   max_threads=16;variant=$Variant;
+  boot_image_bound=[bool]$BindBootImage;rom_inputs=$romInputs;
   hypothesis=$(if($Variant -eq 'Mirror'){'Single mirror slot deletes8 module DRM'}elseif($Variant -eq 'PairedA'){'32 physical A rows paired into16 banks; compact accesses serialized; module102 to86 DRM'}else{'Coalesce mutually exclusive Boot read addresses; preserve64KiB andAXI latency; module80 to48 DRM; CPU Cache unchanged'});
   exploratory_soc_drm_max=395;pnr_authorized=$false;inputs=$inputs;
   input_tcl_sha256=(Get-FileHash $script).Hash.ToLower();
@@ -83,7 +99,10 @@ foreach($entry in @(@('lut','Total LUTs:\s+(\d+)'),@('lutram','LUTs as dram:\s+(
 $record.resources=$resources
 $record.exit_code=$code
 $record.seconds=[math]::Round($timer.Elapsed.TotalSeconds,3)
-$record.status=if($code -eq 0 -and $resources.Count -eq 5 -and $log -notmatch 'Memory alloc failed|Program Error Out'){'PASS_SYNTHESIS_ONLY'}else{'FAIL_OR_INCOMPLETE'}
+$initErrors=@([regex]::Matches($log,'(?m)^.*Cannot open specified data file.*$') | ForEach-Object {$_.Value.Trim()})
+$record.initialization_errors=$initErrors
+$record.initialization_status=if($initErrors.Count){'FAIL_MISSING_DATA_FILE'}elseif($BindBootImage){'FILES_BOUND_MAPPED_INIT_AUDIT_PENDING'}else{'NOT_AUDITED'}
+$record.status=if($code -eq 0 -and $resources.Count -eq 5 -and $log -notmatch 'Memory alloc failed|Program Error Out' -and !$initErrors.Count){'PASS_SYNTHESIS_ONLY'}else{'FAIL_OR_INCOMPLETE'}
 [IO.File]::WriteAllText($resultPath,($record|ConvertTo-Json -Depth 10),$utf8)
 [pscustomobject]$record|Select-Object status,resources,seconds,exit_code|ConvertTo-Json -Depth 5
 exit $code
