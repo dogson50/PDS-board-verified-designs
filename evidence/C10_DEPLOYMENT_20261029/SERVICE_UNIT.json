@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "HOST_UNIT_FAKE_MMIO_NOT_RTL_DYNAMIC_INFERENCE_NOT_BOARD",
+  "cases": [
+    {
+      "case": "GOLDEN_TEST",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=0 status=PASS starts=1 completed=1 payload=1"
+    },
+    {
+      "case": "CRC_BLOCKS_START",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=1 status=PASS starts=0 completed=0 payload=1"
+    },
+    {
+      "case": "HARDWARE_STATUS_ERROR",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=2 status=PASS starts=1 completed=0 payload=1"
+    },
+    {
+      "case": "TIMEOUT",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=3 status=PASS starts=1 completed=0 payload=1"
+    },
+    {
+      "case": "INFERENCE_NON_GOLDEN_RESULTS",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=4 status=PASS starts=1 completed=1 payload=1"
+    },
+    {
+      "case": "GOLDEN_REJECTS_NON_GOLDEN",
+      "exit_code": 0,
+      "stdout": "C10_SERVICE_UNIT case=5 status=PASS starts=1 completed=0 payload=1"
+    }
+  ],
+  "transform": "Only MMIO access functions/fences replaced with host callbacks; remaining service compiled unchanged",
+  "sha256": {
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c": "f678c405893bb2b2488824941804dda334fe4d15672fceb41903027231df163e",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h": "2d12ae5bc3a78b7747c56e45a9149e723dedec111041486c3b4183d8ad9c970a",
+    "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/c10_payload_host/test_npu_modes.c": "d1845705232e0b5687517345e683454f386812fd16e21939f3657684a933f9a4",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/service_unit_r2/npu_service_host.c": "59c0528aa3d6ec19aeef7261ff5b96d815d46d329bd7bd3ff17c045e586699b9",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/service_unit_r2/test": "be3de711feb7b8c5a68e58c3016ee7581eda507ad0c9a4da36b9eabda67e35f6"
+  }
+}

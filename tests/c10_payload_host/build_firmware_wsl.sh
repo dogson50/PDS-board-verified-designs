@@ -15,14 +15,31 @@ if [[ -e "${OUT}" ]]; then
   exit 1
 fi
 mkdir -p "${OUT}"
+MODE="${C10_RUN_MODE:-GOLDEN_TEST}"
+PRELOAD="${C10_SIM_ONLY_PRELOADED:-0}"
+[[ "${MODE}" == GOLDEN_TEST || "${MODE}" == INFERENCE_RUN ]] || exit 2
+[[ "${PRELOAD}" == 0 || "${PRELOAD}" == 1 ]] || exit 2
+SW="${ROOT}/designs/v0.6.0-d750-175-camera-touch-integration/software"
+# Keep the frozen UI snapshot unchanged. All filesystem access stays in its
+# existing storage task; only add the C10 load hook at its completion boundary.
+python3 - "${DEMO}/app/storage_service.c" "${OUT}/storage_service.c" <<'PY'
+import pathlib, sys
+text = pathlib.Path(sys.argv[1]).read_text()
+assert text.count('#include "storage_service.h"') == 1
+assert text.count('\ndone:\n') == 1
+text = text.replace('#include "storage_service.h"', '#include "storage_service.h"\n#include "npu_service.h"')
+text = text.replace('\ndone:\n', '\ndone:\n    soc_npu_load_payload();\n')
+pathlib.Path(sys.argv[2]).write_text(text)
+PY
 
 common=(
   -march=rv32im_zicsr -mabi=ilp32 -mno-relax -mno-save-restore
   -ffreestanding -fno-builtin -fno-pic -fno-pie -msmall-data-limit=0
   -O3 -flto -g -Wall -Wextra -ffunction-sections -fdata-sections -fno-common
+  -DC10_RUN_MODE="${MODE}" -DC10_SIM_ONLY_PRELOADED="${PRELOAD}"
   -nostdlib -nostartfiles -nodefaultlibs
   -include "${DEMO}/FreeRTOSConfig.h"
-  -I "${DEMO}" -I "${DEMO}/include" -I "${DEMO}/app"
+  -I "${SW}" -I "${DEMO}" -I "${DEMO}/include" -I "${DEMO}/app"
   -I "${DEMO}/benchmark" -I "${DEMO}/benchmark/coremark"
   -I "${FAT}/drivers" -I "${FAT}/include" -I "${FAT}/fs/fatfs" -I "${DEMO}/port"
   -I "${DEMO}/FreeRTOS-Kernel/include" -I "${DEMO}/FreeRTOS-Kernel/portable/GCC/RISC-V"
@@ -34,9 +51,9 @@ common=(
 
 system_sources=(
   "${DEMO}/startup/start.S" "${DEMO}/app/main.c" "${DEMO}/app/console.c"
-  "${DEMO}/app/gt911.c" "${DEMO}/app/lcd_service.c" "${DEMO}/app/storage_service.c"
+  "${DEMO}/app/gt911.c" "${DEMO}/app/lcd_service.c" "${OUT}/storage_service.c"
   "${DEMO}/app/xingshu_ui.c" "${DEMO}/app/benchmark_service.c"
-  "${DEMO}/app/npu_service.c"
+  "${SW}/npu_service.c"
   "${ROOT}/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c"
   "${FAT}/drivers/sdio.c" "${FAT}/runtime/memory.c" "${FAT}/fs/fatfs/diskio.c"
   "${FAT}/fs/fatfs/ff.c" "${FAT}/fs/fatfs/ffsystem.c"
@@ -69,7 +86,7 @@ python3 "${PACKAGE}/tools/package_firmware.py" "${OUT}" "${OUT}"
 
 sha256sum "${elf}" "${OUT}/freertos_demo.app.bin" "${OUT}/freertos_demo.bin" \
   > "${OUT}/SHA256SUMS"
-python3 - "${ROOT}" "${OUT}" "${DEMO}" "${CC}" <<'PY'
+python3 - "${ROOT}" "${OUT}" "${DEMO}" "${CC}" "${MODE}" "${PRELOAD}" <<'PY'
 import hashlib
 import json
 import pathlib
@@ -84,7 +101,9 @@ def sha(path):
 
 result = {
     "status": "BUILD_PASS_NOT_BOARD_TESTED",
-    "qualification": "RISC_V_FREERTOS_BUILD_ONLY; payload loader fix; no RTL or board claim",
+    "qualification": "RISC_V_FREERTOS_BUILD_ONLY; current service and storage load hook; no RTL or board claim",
+    "run_mode": sys.argv[5],
+    "sim_only_preloaded": sys.argv[6] == "1",
     "cpu_nominal_hz": 125000000,
     "npu_nominal_hz": 50000000,
     "graph74_descriptors": 74,
@@ -93,12 +112,15 @@ result = {
     "elf": {"path": str(out / "freertos_demo.elf"), "bytes": (out / "freertos_demo.elf").stat().st_size, "sha256": sha(out / "freertos_demo.elf")},
     "app_bin": {"path": str(out / "freertos_demo.app.bin"), "bytes": (out / "freertos_demo.app.bin").stat().st_size, "sha256": sha(out / "freertos_demo.app.bin")},
     "bundle": {"path": str(out / "freertos_demo.bin"), "bytes": (out / "freertos_demo.bin").stat().st_size, "sha256": sha(out / "freertos_demo.bin")},
-    "payload_loader": "linked_with_target_fence_and_error_code_propagation",
+    "payload_loader": "called_by_storage_task_unless_explicit_SIM_ONLY; task waits for full CRC readiness",
     "board_payload": "PENDING",
     "sim_full74": "PENDING_FOR_THIS_BINARY; frozen r17 is separate evidence",
     "input_sha256": {str(p): sha(p) for p in (
         root / "designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
-        demo / "app/npu_service.c", demo / "app/graph74.h", demo / "linker.ld")},
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c",
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h",
+        root / "designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h",
+        out / "storage_service.c", demo / "linker.ld")},
     "reproduction": "C10_FIRMWARE_OUT=<new-directory> bash tests/c10_payload_host/build_firmware_wsl.sh"
 }
 (out / "C10_FIRMWARE_BUILD_RESULT.json").write_text(json.dumps(result, indent=2) + "\n")

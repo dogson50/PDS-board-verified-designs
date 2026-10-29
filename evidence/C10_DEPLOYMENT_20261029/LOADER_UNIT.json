@@ -1,0 +1,11 @@
+{
+  "schema": "c10-payload-host-loader-v1",
+  "status": "PASS",
+  "qualification": "SIM_ONLY_LOADER_AND_SD_DMA_BACKEND; no RTL or board claim",
+  "source": "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c",
+  "test": "/mnt/a/PDS-D750-175-camera-touch/tests/c10_payload_host/test_payload_loader.c",
+  "binary": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/loader_unit_r2/c10_payload_host_test",
+  "reproduction": "bash tests/c10_payload_host/run.sh",
+  "cases": ["SELF_CHECK", "GOOD_LOAD", "GOOD_BYTES", "GOOD_DMA_CHUNKS", "CRC_REJECT", "SIZE_REJECT", "MISSING_FILE_REJECT", "SHORT_READ_REJECT", "FILE_BACKEND_ERROR_REJECT", "DMA_TIMEOUT_REJECT", "DMA_BACKEND_TIMEOUT_PROPAGATES", "ALIGNMENT_REJECT", "WINDOW_REJECT", "CACHED_DMA_REJECT", "CACHED_CROSSING_REJECT", "UNCACHED_BOUNDARY_ACCEPT", "OVERFLOW_REJECT"],
+  "note": "The good path exercises formal c10_payload.c with a fixed uncached DDR alias and a fake FatFs f_read -> sdio_read_to_ddr backend."
+}

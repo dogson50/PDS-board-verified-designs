@@ -1,0 +1,45 @@
+{
+  "status": "PASS_PACKED_BYTES_SHA_CRC_ONLY_NOT_TRANSFER",
+  "scope": "DENSE_FILES_REQUIRED_ZERO_HOLES_RETAINED_NO_REFERENCE_OUTPUTS_LOADED",
+  "files": [
+    {
+      "fat_path": "C10/MODEL.BIN",
+      "role": "camera_raw_weights_bias_dense",
+      "source": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_model.hex",
+      "source_sha256": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+      "payload_sha256": "f3b54a80a6f1c29405c601aca384d027f5a8ad1470eed93a30f50200fbbaf145",
+      "payload_crc32": "0xecb31740",
+      "c10_offset": "0x02800000",
+      "cpu_uncached_destination": "0x92800000",
+      "ddr_local_destination": "0x12800000",
+      "bytes": 72378368,
+      "sectors": 141364,
+      "dma_commands": 17671,
+      "max_sectors_per_command": 8,
+      "alignment": 512,
+      "file": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\sd_model_only\\C10\\MODEL.BIN",
+      "populated_bytes": 5930704,
+      "initialized_zero_hole_bytes": 66447664
+    }
+  ],
+  "bytes": 72378368,
+  "reference_files_excluded": [
+    "feature.mem",
+    "rgb.mem",
+    "connected_reference.bin",
+    "full_raw_int32.bin",
+    "full_quant_reference.bin",
+    "pairs.mem"
+  ],
+  "output_initialization_proof": {
+    "source": "sim/latest_c10/rtl_support/shared_dma_fixture.sv",
+    "sha256": "8c0e85d043232ed058345b2a8c8177a45a2af1d577eae403b6d5a6321845e003",
+    "poisoned_output_ranges": [
+      "0x00400000..0x00a3ffff",
+      "0x00b00000..0x023fffff",
+      "0x02400000..0x0252bfff"
+    ],
+    "full74_evidence": "evidence/C10_DEPLOYMENT_20261029/GOLDEN_SIM_RESULT.json"
+  },
+  "fat_lba_assignment": "NOT_ASSIGNED_BY_FILE_PACKAGER; FatFs resolves actual clusters; historical three-file image LBA fields are inapplicable"
+}

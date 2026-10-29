@@ -1,5 +1,11 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
+## 最新覆盖：完整模型装载、动态结果与物理收敛
+
+依据用户本轮附件，先将已有c10_payload装载器接入真实应用，校验全部输入/权重/常量的地址、CRC及所有权，分离GOLDEN_TEST与INFERENCE_RUN，推进CPU→装载→C10→真实后处理输出。并行开展轻量Compute Tile/累加状态/带宽模型，最多一个隔离RTL候选。旧SIM_ONLY或V1资格不能继承为实板推理。
+
+通过模块功能、模块综合、新Full74、整机综合后才做一次同Seed Place；明显物理收益成立时，本轮新增最多一次45–60分钟Route授权，覆盖下方旧禁令。探索DRM≤385，保护CPU125/NPU50与完整外设，不扫Seed、不重试两项已拒绝候选。后续才恢复CPU150/175和NPU100。不Push、不合并main、不Tag、不占板。
+
 ## 最新执行范围：DMA候选止损，转计算区通信与宏密度
 
 Operand Groups以1d5942d收尾并REJECT。本轮唯一one-hot DMA写owner原型定向协议PASS，但实际SoC配置模块DRM25不变、LUT+146、FF+21、Setup略退，已REJECT；不运行新Full74、整机综合、Place或Route。正式RTL未改。结果见`evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md`。

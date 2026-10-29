@@ -1,5 +1,13 @@
 # D750 当前生效规则
 
+## 2026-10-29 当前任务覆盖：模型装载与架构/PPA收敛
+
+- 最新用户附件授权约4–6小时连续研发：P0真实SD/DDR模型装载、CPU执行及GOLDEN_TEST/INFERENCE_RUN分离；同步建立Compute Tile/累加状态/通信与带宽模型，最多一个有证据支持的RTL候选。保护全部既有基线，禁止重试Operand Groups及DMA one-hot owner。
+- 顺序：定向功能/故障注入→模块PDS→新Full74→一次整机综合→同Seed同约束一次Place。CPU125/NPU50、NPU=1、Cache/全部外设/74算子不变；DRM≤385为探索目标，不能冒充实测收益。
+- 覆盖下方旧“不授权新Route”：新候选通过所有前级且有明确系统性物理收益后，授权最多一次45–60分钟Route，每10分钟记录，停滞/不可恢复错误保全证据后停止。不得直接重跑旧fanout128、Seed Sweep或以低频掩盖Hold/CDC/IO。未获Route资格不启动。
+- 软件装载、动态输入测试不得无限后延。SIM_ONLY预加载、RTL_DDR_MODEL、SYNTHESIS、PLACE、ROUTE、STA、BITSTREAM、BOARD分别记录。原endpoint是否可重复推理必须实际核查。
+- 只本地Conventional Commit；不Push/main合并/Tag/删成功版本/上板，保留CPU175 GUI PID63304。白名单清理先归档、SHA和占用检查。
+
 ## 2026-10-29 当前覆盖：共享DMA候选已REJECT
 
 - Operand Groups已REJECT并本地提交1d5942d；保留全部成功/失败证据，禁止重试该方案。

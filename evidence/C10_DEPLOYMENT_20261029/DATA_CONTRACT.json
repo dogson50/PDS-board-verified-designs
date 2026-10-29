@@ -1,0 +1,2621 @@
+{
+  "status": "PASS_ALL_74_DESCRIPTOR_WORDS_MATCH_UPSTREAM_GRAPH",
+  "input_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_graph.json": "872747282403df1ad27063f6e2f43a41f1202a974a5c8c6c3aebd942555c0377",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\ingress\\IDENTITY.json": "345ed6aab0d348edcd69a7e70ad6713d87af4a018069436a3be76d4f304945dc"
+  },
+  "model": {
+    "model": "YOLOv8n",
+    "ultralytics": "8.0.196",
+    "model_sha256": "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95",
+    "input_sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+    "input_contract": {
+      "camera_shape": [
+        720,
+        1280,
+        3
+      ],
+      "camera_addr": 41943040,
+      "resize_shape": [
+        360,
+        640
+      ],
+      "pad_top": 140,
+      "resize_in_frame": true,
+      "source": "bus.jpg",
+      "letterbox": [
+        640,
+        640
+      ],
+      "q_scale": "1/128",
+      "prepared_input_preloaded": false,
+      "raw_input_addr": 37748736,
+      "raw_input_bytes": 1228800,
+      "raw_input_stride": 1920,
+      "input_addr": 4194304,
+      "input_bytes": 6553600
+    },
+    "quantization": {
+      "activation_scale": "1/8",
+      "weight_scale": "2^weight_exp (per layer)",
+      "bias_q": "round(fused_bias*2^(input_exp+weight_exp))+2^(shift-1)",
+      "requant": "shift=input_exp+weight_exp-3; floor shift with folded nearest/+infinity offset; int8 saturation",
+      "silu": "uint8 two-complement index table; golden uses direct SiLU mathematics",
+      "input_exp": 7,
+      "activation_exp": 3
+    },
+    "memory": {
+      "mem_bytes": 134217728,
+      "feature_end": 35662336,
+      "weight_base": 67108864,
+      "bias_base": 114294784,
+      "bias_end": 114320960,
+      "panel": 50331648
+    }
+  },
+  "ops": [
+    {
+      "op": 0,
+      "name": "top0",
+      "kind": 1,
+      "m": 102400,
+      "n": 16,
+      "k": 27,
+      "products": 44236800,
+      "source_offsets": [
+        4194304
+      ],
+      "destination": 18088192,
+      "bytes": 1638400,
+      "cpu_destination": 2434007296,
+      "ddr_local_destination": 286523648,
+      "producer": 0,
+      "consumers": [
+        1
+      ],
+      "last_graph_consumer": 1,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 67108864,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": 432
+      },
+      "bias": {
+        "base": 114294784,
+        "bytes": 64,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 1,
+      "name": "top1",
+      "kind": 1,
+      "m": 25600,
+      "n": 32,
+      "k": 144,
+      "products": 117964800,
+      "source_offsets": [
+        18088192
+      ],
+      "destination": 19726848,
+      "bytes": 819200,
+      "cpu_destination": 2435645952,
+      "ddr_local_destination": 288162304,
+      "producer": 1,
+      "consumers": [
+        2
+      ],
+      "last_graph_consumer": 2,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 67239936,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114295040,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 2,
+      "name": "top2.cv1",
+      "kind": 1,
+      "m": 25600,
+      "n": 32,
+      "k": 32,
+      "products": 26214400,
+      "source_offsets": [
+        19726848
+      ],
+      "destination": 20546304,
+      "bytes": 819200,
+      "cpu_destination": 2436465408,
+      "ddr_local_destination": 288981760,
+      "producer": 2,
+      "consumers": [
+        3,
+        6
+      ],
+      "last_graph_consumer": 6,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 67502080,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114295296,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 3,
+      "name": "top2.b0.cv1",
+      "kind": 1,
+      "m": 25600,
+      "n": 16,
+      "k": 144,
+      "products": 58982400,
+      "source_offsets": [
+        20546304
+      ],
+      "destination": 21365760,
+      "bytes": 409600,
+      "cpu_destination": 2437284864,
+      "ddr_local_destination": 289801216,
+      "producer": 3,
+      "consumers": [
+        4
+      ],
+      "last_graph_consumer": 4,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 67764224,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114295552,
+        "bytes": 64,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 4,
+      "name": "top2.b0.cv2",
+      "kind": 1,
+      "m": 25600,
+      "n": 16,
+      "k": 144,
+      "products": 58982400,
+      "source_offsets": [
+        21365760
+      ],
+      "destination": 21775616,
+      "bytes": 409600,
+      "cpu_destination": 2437694720,
+      "ddr_local_destination": 290211072,
+      "producer": 4,
+      "consumers": [
+        5
+      ],
+      "last_graph_consumer": 5,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 67895296,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114295808,
+        "bytes": 64,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 5,
+      "name": "top2.b0.add",
+      "kind": 2,
+      "m": 25600,
+      "n": 16,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        20955904
+      ],
+      "destination": 22185472,
+      "bytes": 409600,
+      "cpu_destination": 2438104576,
+      "ddr_local_destination": 290620928,
+      "producer": 5,
+      "consumers": [
+        6
+      ],
+      "last_graph_consumer": 6,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 6,
+      "name": "top2.cv2",
+      "kind": 1,
+      "m": 25600,
+      "n": 32,
+      "k": 48,
+      "products": 39321600,
+      "source_offsets": [
+        20546304,
+        20546304,
+        22185472
+      ],
+      "destination": 22595328,
+      "bytes": 819200,
+      "cpu_destination": 2438514432,
+      "ddr_local_destination": 291030784,
+      "producer": 6,
+      "consumers": [
+        7
+      ],
+      "last_graph_consumer": 7,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 68026368,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114296064,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 7,
+      "name": "top3",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 288,
+      "products": 117964800,
+      "source_offsets": [
+        22595328
+      ],
+      "destination": 23414784,
+      "bytes": 409600,
+      "cpu_destination": 2439333888,
+      "ddr_local_destination": 291850240,
+      "producer": 7,
+      "consumers": [
+        8
+      ],
+      "last_graph_consumer": 8,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 68288512,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114296320,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 8,
+      "name": "top4.cv1",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 64,
+      "products": 26214400,
+      "source_offsets": [
+        23414784
+      ],
+      "destination": 23824640,
+      "bytes": 409600,
+      "cpu_destination": 2439743744,
+      "ddr_local_destination": 292260096,
+      "producer": 8,
+      "consumers": [
+        9,
+        15
+      ],
+      "last_graph_consumer": 15,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 68812800,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114296576,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 9,
+      "name": "top4.b0.cv1",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        23824640
+      ],
+      "destination": 24234496,
+      "bytes": 204800,
+      "cpu_destination": 2440153600,
+      "ddr_local_destination": 292669952,
+      "producer": 9,
+      "consumers": [
+        10
+      ],
+      "last_graph_consumer": 10,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 69337088,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114296832,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 10,
+      "name": "top4.b0.cv2",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        24234496
+      ],
+      "destination": 24439552,
+      "bytes": 204800,
+      "cpu_destination": 2440358656,
+      "ddr_local_destination": 292875008,
+      "producer": 10,
+      "consumers": [
+        11
+      ],
+      "last_graph_consumer": 11,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 69599232,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114297088,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 11,
+      "name": "top4.b0.add",
+      "kind": 2,
+      "m": 6400,
+      "n": 32,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        24029440
+      ],
+      "destination": 24644608,
+      "bytes": 204800,
+      "cpu_destination": 2440563712,
+      "ddr_local_destination": 293080064,
+      "producer": 11,
+      "consumers": [
+        12,
+        14,
+        15
+      ],
+      "last_graph_consumer": 15,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 12,
+      "name": "top4.b1.cv1",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        24644608
+      ],
+      "destination": 24849664,
+      "bytes": 204800,
+      "cpu_destination": 2440768768,
+      "ddr_local_destination": 293285120,
+      "producer": 12,
+      "consumers": [
+        13
+      ],
+      "last_graph_consumer": 13,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 69861376,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114297344,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 13,
+      "name": "top4.b1.cv2",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        24849664
+      ],
+      "destination": 25054720,
+      "bytes": 204800,
+      "cpu_destination": 2440973824,
+      "ddr_local_destination": 293490176,
+      "producer": 13,
+      "consumers": [
+        14
+      ],
+      "last_graph_consumer": 14,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 70123520,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114297600,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 14,
+      "name": "top4.b1.add",
+      "kind": 2,
+      "m": 6400,
+      "n": 32,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        24644608
+      ],
+      "destination": 25259776,
+      "bytes": 204800,
+      "cpu_destination": 2441178880,
+      "ddr_local_destination": 293695232,
+      "producer": 14,
+      "consumers": [
+        15
+      ],
+      "last_graph_consumer": 15,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 15,
+      "name": "top4.cv2",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 128,
+      "products": 52428800,
+      "source_offsets": [
+        23824640,
+        23824640,
+        24644608,
+        25259776
+      ],
+      "destination": 25464832,
+      "bytes": 409600,
+      "cpu_destination": 2441383936,
+      "ddr_local_destination": 293900288,
+      "producer": 15,
+      "consumers": [
+        16,
+        42
+      ],
+      "last_graph_consumer": 42,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 70385664,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114297856,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 16,
+      "name": "top5",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 576,
+      "products": 117964800,
+      "source_offsets": [
+        25464832
+      ],
+      "destination": 25874688,
+      "bytes": 204800,
+      "cpu_destination": 2441793792,
+      "ddr_local_destination": 294310144,
+      "producer": 16,
+      "consumers": [
+        17
+      ],
+      "last_graph_consumer": 17,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 70909952,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114298112,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 17,
+      "name": "top6.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 128,
+      "products": 26214400,
+      "source_offsets": [
+        25874688
+      ],
+      "destination": 26079744,
+      "bytes": 204800,
+      "cpu_destination": 2441998848,
+      "ddr_local_destination": 294515200,
+      "producer": 17,
+      "consumers": [
+        18,
+        24
+      ],
+      "last_graph_consumer": 24,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 71958528,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114298624,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 18,
+      "name": "top6.b0.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        26079744
+      ],
+      "destination": 26284800,
+      "bytes": 102400,
+      "cpu_destination": 2442203904,
+      "ddr_local_destination": 294720256,
+      "producer": 18,
+      "consumers": [
+        19
+      ],
+      "last_graph_consumer": 19,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 73007104,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114299136,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 19,
+      "name": "top6.b0.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        26284800
+      ],
+      "destination": 26387456,
+      "bytes": 102400,
+      "cpu_destination": 2442306560,
+      "ddr_local_destination": 294822912,
+      "producer": 19,
+      "consumers": [
+        20
+      ],
+      "last_graph_consumer": 20,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 73531392,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114299392,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 20,
+      "name": "top6.b0.add",
+      "kind": 2,
+      "m": 1600,
+      "n": 64,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        26182144
+      ],
+      "destination": 26490112,
+      "bytes": 102400,
+      "cpu_destination": 2442409216,
+      "ddr_local_destination": 294925568,
+      "producer": 20,
+      "consumers": [
+        21,
+        23,
+        24
+      ],
+      "last_graph_consumer": 24,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 21,
+      "name": "top6.b1.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        26490112
+      ],
+      "destination": 26592768,
+      "bytes": 102400,
+      "cpu_destination": 2442511872,
+      "ddr_local_destination": 295028224,
+      "producer": 21,
+      "consumers": [
+        22
+      ],
+      "last_graph_consumer": 22,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 74055680,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114299648,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 22,
+      "name": "top6.b1.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        26592768
+      ],
+      "destination": 26695424,
+      "bytes": 102400,
+      "cpu_destination": 2442614528,
+      "ddr_local_destination": 295130880,
+      "producer": 22,
+      "consumers": [
+        23
+      ],
+      "last_graph_consumer": 23,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 74579968,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114299904,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 23,
+      "name": "top6.b1.add",
+      "kind": 2,
+      "m": 1600,
+      "n": 64,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        26490112
+      ],
+      "destination": 26798080,
+      "bytes": 102400,
+      "cpu_destination": 2442717184,
+      "ddr_local_destination": 295233536,
+      "producer": 23,
+      "consumers": [
+        24
+      ],
+      "last_graph_consumer": 24,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 24,
+      "name": "top6.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 256,
+      "products": 52428800,
+      "source_offsets": [
+        26079744,
+        26079744,
+        26490112,
+        26798080
+      ],
+      "destination": 26900736,
+      "bytes": 204800,
+      "cpu_destination": 2442819840,
+      "ddr_local_destination": 295336192,
+      "producer": 24,
+      "consumers": [
+        25,
+        37
+      ],
+      "last_graph_consumer": 37,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 75104256,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114300160,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 25,
+      "name": "top7",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 1152,
+      "products": 117964800,
+      "source_offsets": [
+        26900736
+      ],
+      "destination": 27105792,
+      "bytes": 102400,
+      "cpu_destination": 2443024896,
+      "ddr_local_destination": 295541248,
+      "producer": 25,
+      "consumers": [
+        26
+      ],
+      "last_graph_consumer": 26,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 76152832,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114300672,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 26,
+      "name": "top8.cv1",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 256,
+      "products": 26214400,
+      "source_offsets": [
+        27105792
+      ],
+      "destination": 27208448,
+      "bytes": 102400,
+      "cpu_destination": 2443127552,
+      "ddr_local_destination": 295643904,
+      "producer": 26,
+      "consumers": [
+        27,
+        30
+      ],
+      "last_graph_consumer": 30,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 78249984,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114301696,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 27,
+      "name": "top8.b0.cv1",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 1152,
+      "products": 58982400,
+      "source_offsets": [
+        27208448
+      ],
+      "destination": 27311104,
+      "bytes": 51200,
+      "cpu_destination": 2443230208,
+      "ddr_local_destination": 295746560,
+      "producer": 27,
+      "consumers": [
+        28
+      ],
+      "last_graph_consumer": 28,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 80347136,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114302720,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 28,
+      "name": "top8.b0.cv2",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 1152,
+      "products": 58982400,
+      "source_offsets": [
+        27311104
+      ],
+      "destination": 27362560,
+      "bytes": 51200,
+      "cpu_destination": 2443281664,
+      "ddr_local_destination": 295798016,
+      "producer": 28,
+      "consumers": [
+        29
+      ],
+      "last_graph_consumer": 29,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 81395712,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114303232,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 29,
+      "name": "top8.b0.add",
+      "kind": 2,
+      "m": 400,
+      "n": 128,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        27259648
+      ],
+      "destination": 27414016,
+      "bytes": 51200,
+      "cpu_destination": 2443333120,
+      "ddr_local_destination": 295849472,
+      "producer": 29,
+      "consumers": [
+        30
+      ],
+      "last_graph_consumer": 30,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 30,
+      "name": "top8.cv2",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 384,
+      "products": 39321600,
+      "source_offsets": [
+        27208448,
+        27208448,
+        27414016
+      ],
+      "destination": 27465472,
+      "bytes": 102400,
+      "cpu_destination": 2443384576,
+      "ddr_local_destination": 295900928,
+      "producer": 30,
+      "consumers": [
+        31
+      ],
+      "last_graph_consumer": 31,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 82444288,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114303744,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 31,
+      "name": "top9.cv1",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 256,
+      "products": 13107200,
+      "source_offsets": [
+        27465472
+      ],
+      "destination": 27568128,
+      "bytes": 51200,
+      "cpu_destination": 2443487232,
+      "ddr_local_destination": 296003584,
+      "producer": 31,
+      "consumers": [
+        32,
+        35
+      ],
+      "last_graph_consumer": 35,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 84541440,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114304768,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 32,
+      "name": "top9.pool0",
+      "kind": 3,
+      "m": 400,
+      "n": 128,
+      "k": 3200,
+      "products": 0,
+      "source_offsets": [
+        27568128
+      ],
+      "destination": 27619584,
+      "bytes": 51200,
+      "cpu_destination": 2443538688,
+      "ddr_local_destination": 296055040,
+      "producer": 32,
+      "consumers": [
+        33,
+        35
+      ],
+      "last_graph_consumer": 35,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 33,
+      "name": "top9.pool1",
+      "kind": 3,
+      "m": 400,
+      "n": 128,
+      "k": 3200,
+      "products": 0,
+      "source_offsets": [
+        27619584
+      ],
+      "destination": 27671040,
+      "bytes": 51200,
+      "cpu_destination": 2443590144,
+      "ddr_local_destination": 296106496,
+      "producer": 33,
+      "consumers": [
+        34,
+        35
+      ],
+      "last_graph_consumer": 35,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 34,
+      "name": "top9.pool2",
+      "kind": 3,
+      "m": 400,
+      "n": 128,
+      "k": 3200,
+      "products": 0,
+      "source_offsets": [
+        27671040
+      ],
+      "destination": 27722496,
+      "bytes": 51200,
+      "cpu_destination": 2443641600,
+      "ddr_local_destination": 296157952,
+      "producer": 34,
+      "consumers": [
+        35
+      ],
+      "last_graph_consumer": 35,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 35,
+      "name": "top9.cv2",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 512,
+      "products": 52428800,
+      "source_offsets": [
+        27568128,
+        27619584,
+        27671040,
+        27722496
+      ],
+      "destination": 27773952,
+      "bytes": 102400,
+      "cpu_destination": 2443693056,
+      "ddr_local_destination": 296209408,
+      "producer": 35,
+      "consumers": [
+        36,
+        52
+      ],
+      "last_graph_consumer": 52,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 85590016,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114305280,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 36,
+      "name": "top10.up",
+      "kind": 4,
+      "m": 1600,
+      "n": 256,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        27773952
+      ],
+      "destination": 27876608,
+      "bytes": 409600,
+      "cpu_destination": 2443795712,
+      "ddr_local_destination": 296312064,
+      "producer": 36,
+      "consumers": [
+        37
+      ],
+      "last_graph_consumer": 37,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 37,
+      "name": "top12.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 384,
+      "products": 78643200,
+      "source_offsets": [
+        27876608,
+        26900736
+      ],
+      "destination": 28286464,
+      "bytes": 204800,
+      "cpu_destination": 2444205568,
+      "ddr_local_destination": 296721920,
+      "producer": 37,
+      "consumers": [
+        38,
+        40
+      ],
+      "last_graph_consumer": 40,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 87687168,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114306304,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 38,
+      "name": "top12.b0.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        28286464
+      ],
+      "destination": 28491520,
+      "bytes": 102400,
+      "cpu_destination": 2444410624,
+      "ddr_local_destination": 296926976,
+      "producer": 38,
+      "consumers": [
+        39
+      ],
+      "last_graph_consumer": 39,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 88735744,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114306816,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 39,
+      "name": "top12.b0.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        28491520
+      ],
+      "destination": 28594176,
+      "bytes": 102400,
+      "cpu_destination": 2444513280,
+      "ddr_local_destination": 297029632,
+      "producer": 39,
+      "consumers": [
+        40
+      ],
+      "last_graph_consumer": 40,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 89260032,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114307072,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 40,
+      "name": "top12.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 192,
+      "products": 39321600,
+      "source_offsets": [
+        28286464,
+        28286464,
+        28594176
+      ],
+      "destination": 28696832,
+      "bytes": 204800,
+      "cpu_destination": 2444615936,
+      "ddr_local_destination": 297132288,
+      "producer": 40,
+      "consumers": [
+        41,
+        47
+      ],
+      "last_graph_consumer": 47,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 89784320,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114307328,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 41,
+      "name": "top13.up",
+      "kind": 4,
+      "m": 6400,
+      "n": 128,
+      "k": 0,
+      "products": 0,
+      "source_offsets": [
+        28696832
+      ],
+      "destination": 28901888,
+      "bytes": 819200,
+      "cpu_destination": 2444820992,
+      "ddr_local_destination": 297337344,
+      "producer": 41,
+      "consumers": [
+        42
+      ],
+      "last_graph_consumer": 42,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff"
+    },
+    {
+      "op": 42,
+      "name": "top15.cv1",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 192,
+      "products": 78643200,
+      "source_offsets": [
+        28901888,
+        25464832
+      ],
+      "destination": 29721344,
+      "bytes": 409600,
+      "cpu_destination": 2445640448,
+      "ddr_local_destination": 298156800,
+      "producer": 42,
+      "consumers": [
+        43,
+        45
+      ],
+      "last_graph_consumer": 45,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 90832896,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114307840,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 43,
+      "name": "top15.b0.cv1",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        29721344
+      ],
+      "destination": 30131200,
+      "bytes": 204800,
+      "cpu_destination": 2446050304,
+      "ddr_local_destination": 298566656,
+      "producer": 43,
+      "consumers": [
+        44
+      ],
+      "last_graph_consumer": 44,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 91357184,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114308096,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 44,
+      "name": "top15.b0.cv2",
+      "kind": 1,
+      "m": 6400,
+      "n": 32,
+      "k": 288,
+      "products": 58982400,
+      "source_offsets": [
+        30131200
+      ],
+      "destination": 30336256,
+      "bytes": 204800,
+      "cpu_destination": 2446255360,
+      "ddr_local_destination": 298771712,
+      "producer": 44,
+      "consumers": [
+        45
+      ],
+      "last_graph_consumer": 45,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 91619328,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114308352,
+        "bytes": 128,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 45,
+      "name": "top15.cv2",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 96,
+      "products": 39321600,
+      "source_offsets": [
+        29721344,
+        29721344,
+        30336256
+      ],
+      "destination": 30541312,
+      "bytes": 409600,
+      "cpu_destination": 2446460416,
+      "ddr_local_destination": 298976768,
+      "producer": 45,
+      "consumers": [
+        46,
+        56,
+        59
+      ],
+      "last_graph_consumer": 59,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 91881472,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114308608,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 46,
+      "name": "top16",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        30541312
+      ],
+      "destination": 30951168,
+      "bytes": 102400,
+      "cpu_destination": 2446870272,
+      "ddr_local_destination": 299386624,
+      "producer": 46,
+      "consumers": [
+        47
+      ],
+      "last_graph_consumer": 47,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 92405760,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114308864,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 47,
+      "name": "top18.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 192,
+      "products": 39321600,
+      "source_offsets": [
+        30951168,
+        28696832
+      ],
+      "destination": 31053824,
+      "bytes": 204800,
+      "cpu_destination": 2446972928,
+      "ddr_local_destination": 299489280,
+      "producer": 47,
+      "consumers": [
+        48,
+        50
+      ],
+      "last_graph_consumer": 50,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 92930048,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114309120,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 48,
+      "name": "top18.b0.cv1",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        31053824
+      ],
+      "destination": 31258880,
+      "bytes": 102400,
+      "cpu_destination": 2447177984,
+      "ddr_local_destination": 299694336,
+      "producer": 48,
+      "consumers": [
+        49
+      ],
+      "last_graph_consumer": 49,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 93978624,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114309632,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 49,
+      "name": "top18.b0.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        31258880
+      ],
+      "destination": 31361536,
+      "bytes": 102400,
+      "cpu_destination": 2447280640,
+      "ddr_local_destination": 299796992,
+      "producer": 49,
+      "consumers": [
+        50
+      ],
+      "last_graph_consumer": 50,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 94502912,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114309888,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 50,
+      "name": "top18.cv2",
+      "kind": 1,
+      "m": 1600,
+      "n": 128,
+      "k": 192,
+      "products": 39321600,
+      "source_offsets": [
+        31053824,
+        31053824,
+        31361536
+      ],
+      "destination": 31464192,
+      "bytes": 204800,
+      "cpu_destination": 2447383296,
+      "ddr_local_destination": 299899648,
+      "producer": 50,
+      "consumers": [
+        51,
+        62,
+        65
+      ],
+      "last_graph_consumer": 65,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 95027200,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114310144,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 51,
+      "name": "top19",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 1152,
+      "products": 58982400,
+      "source_offsets": [
+        31464192
+      ],
+      "destination": 31669248,
+      "bytes": 51200,
+      "cpu_destination": 2447588352,
+      "ddr_local_destination": 300104704,
+      "producer": 51,
+      "consumers": [
+        52
+      ],
+      "last_graph_consumer": 52,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 96075776,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114310656,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 52,
+      "name": "top21.cv1",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 384,
+      "products": 39321600,
+      "source_offsets": [
+        31669248,
+        27773952
+      ],
+      "destination": 31720704,
+      "bytes": 102400,
+      "cpu_destination": 2447639808,
+      "ddr_local_destination": 300156160,
+      "producer": 52,
+      "consumers": [
+        53,
+        55
+      ],
+      "last_graph_consumer": 55,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 97124352,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114311168,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 53,
+      "name": "top21.b0.cv1",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 1152,
+      "products": 58982400,
+      "source_offsets": [
+        31720704
+      ],
+      "destination": 31823360,
+      "bytes": 51200,
+      "cpu_destination": 2447742464,
+      "ddr_local_destination": 300258816,
+      "producer": 53,
+      "consumers": [
+        54
+      ],
+      "last_graph_consumer": 54,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 99221504,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114312192,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 54,
+      "name": "top21.b0.cv2",
+      "kind": 1,
+      "m": 400,
+      "n": 128,
+      "k": 1152,
+      "products": 58982400,
+      "source_offsets": [
+        31823360
+      ],
+      "destination": 31874816,
+      "bytes": 51200,
+      "cpu_destination": 2447793920,
+      "ddr_local_destination": 300310272,
+      "producer": 54,
+      "consumers": [
+        55
+      ],
+      "last_graph_consumer": 55,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 100270080,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114312704,
+        "bytes": 512,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 55,
+      "name": "top21.cv2",
+      "kind": 1,
+      "m": 400,
+      "n": 256,
+      "k": 384,
+      "products": 39321600,
+      "source_offsets": [
+        31720704,
+        31720704,
+        31874816
+      ],
+      "destination": 31926272,
+      "bytes": 102400,
+      "cpu_destination": 2447845376,
+      "ddr_local_destination": 300361728,
+      "producer": 55,
+      "consumers": [
+        68,
+        71
+      ],
+      "last_graph_consumer": 71,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 101318656,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114313216,
+        "bytes": 1024,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 56,
+      "name": "d0.box0",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 576,
+      "products": 235929600,
+      "source_offsets": [
+        30541312
+      ],
+      "destination": 32028928,
+      "bytes": 409600,
+      "cpu_destination": 2447948032,
+      "ddr_local_destination": 300464384,
+      "producer": 56,
+      "consumers": [
+        57
+      ],
+      "last_graph_consumer": 57,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 103415808,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114314240,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 57,
+      "name": "d0.box1",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 576,
+      "products": 235929600,
+      "source_offsets": [
+        32028928
+      ],
+      "destination": 32438784,
+      "bytes": 409600,
+      "cpu_destination": 2448357888,
+      "ddr_local_destination": 300874240,
+      "producer": 57,
+      "consumers": [
+        58
+      ],
+      "last_graph_consumer": 58,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 103940096,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114314496,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 58,
+      "name": "d0.box",
+      "kind": 1,
+      "m": 6400,
+      "n": 64,
+      "k": 64,
+      "products": 26214400,
+      "source_offsets": [
+        32438784
+      ],
+      "destination": 32848640,
+      "bytes": 409600,
+      "cpu_destination": 2448767744,
+      "ddr_local_destination": 301284096,
+      "producer": 58,
+      "consumers": [],
+      "last_graph_consumer": 58,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 104464384,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114314752,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 59,
+      "name": "d0.cls0",
+      "kind": 1,
+      "m": 6400,
+      "n": 80,
+      "k": 576,
+      "products": 294912000,
+      "source_offsets": [
+        30541312
+      ],
+      "destination": 33258496,
+      "bytes": 512000,
+      "cpu_destination": 2449177600,
+      "ddr_local_destination": 301693952,
+      "producer": 59,
+      "consumers": [
+        60
+      ],
+      "last_graph_consumer": 60,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 104988672,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114315008,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 60,
+      "name": "d0.cls1",
+      "kind": 1,
+      "m": 6400,
+      "n": 80,
+      "k": 720,
+      "products": 368640000,
+      "source_offsets": [
+        33258496
+      ],
+      "destination": 33770752,
+      "bytes": 512000,
+      "cpu_destination": 2449689856,
+      "ddr_local_destination": 302206208,
+      "producer": 60,
+      "consumers": [
+        61
+      ],
+      "last_graph_consumer": 61,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 105644032,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114315520,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 61,
+      "name": "d0.cls",
+      "kind": 1,
+      "m": 6400,
+      "n": 80,
+      "k": 80,
+      "products": 40960000,
+      "source_offsets": [
+        33770752
+      ],
+      "destination": 34283008,
+      "bytes": 512000,
+      "cpu_destination": 2450202112,
+      "ddr_local_destination": 302718464,
+      "producer": 61,
+      "consumers": [],
+      "last_graph_consumer": 61,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 106299392,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114316032,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 62,
+      "name": "d1.box0",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 1152,
+      "products": 117964800,
+      "source_offsets": [
+        31464192
+      ],
+      "destination": 34795264,
+      "bytes": 102400,
+      "cpu_destination": 2450714368,
+      "ddr_local_destination": 303230720,
+      "producer": 62,
+      "consumers": [
+        63
+      ],
+      "last_graph_consumer": 63,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 106954752,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114316544,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 63,
+      "name": "d1.box1",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 576,
+      "products": 58982400,
+      "source_offsets": [
+        34795264
+      ],
+      "destination": 34897920,
+      "bytes": 102400,
+      "cpu_destination": 2450817024,
+      "ddr_local_destination": 303333376,
+      "producer": 63,
+      "consumers": [
+        64
+      ],
+      "last_graph_consumer": 64,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 107479040,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114316800,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 64,
+      "name": "d1.box",
+      "kind": 1,
+      "m": 1600,
+      "n": 64,
+      "k": 64,
+      "products": 6553600,
+      "source_offsets": [
+        34897920
+      ],
+      "destination": 35000576,
+      "bytes": 102400,
+      "cpu_destination": 2450919680,
+      "ddr_local_destination": 303436032,
+      "producer": 64,
+      "consumers": [],
+      "last_graph_consumer": 64,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 108003328,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114317056,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 65,
+      "name": "d1.cls0",
+      "kind": 1,
+      "m": 1600,
+      "n": 80,
+      "k": 1152,
+      "products": 147456000,
+      "source_offsets": [
+        31464192
+      ],
+      "destination": 35103232,
+      "bytes": 128000,
+      "cpu_destination": 2451022336,
+      "ddr_local_destination": 303538688,
+      "producer": 65,
+      "consumers": [
+        66
+      ],
+      "last_graph_consumer": 66,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 108527616,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114317312,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 66,
+      "name": "d1.cls1",
+      "kind": 1,
+      "m": 1600,
+      "n": 80,
+      "k": 720,
+      "products": 92160000,
+      "source_offsets": [
+        35103232
+      ],
+      "destination": 35231488,
+      "bytes": 128000,
+      "cpu_destination": 2451150592,
+      "ddr_local_destination": 303666944,
+      "producer": 66,
+      "consumers": [
+        67
+      ],
+      "last_graph_consumer": 67,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 109182976,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114317824,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 67,
+      "name": "d1.cls",
+      "kind": 1,
+      "m": 1600,
+      "n": 80,
+      "k": 80,
+      "products": 10240000,
+      "source_offsets": [
+        35231488
+      ],
+      "destination": 35359744,
+      "bytes": 128000,
+      "cpu_destination": 2451278848,
+      "ddr_local_destination": 303795200,
+      "producer": 67,
+      "consumers": [],
+      "last_graph_consumer": 67,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 109838336,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114318336,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 68,
+      "name": "d2.box0",
+      "kind": 1,
+      "m": 400,
+      "n": 64,
+      "k": 2304,
+      "products": 58982400,
+      "source_offsets": [
+        31926272
+      ],
+      "destination": 35488000,
+      "bytes": 25600,
+      "cpu_destination": 2451407104,
+      "ddr_local_destination": 303923456,
+      "producer": 68,
+      "consumers": [
+        69
+      ],
+      "last_graph_consumer": 69,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 110493696,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114318848,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 69,
+      "name": "d2.box1",
+      "kind": 1,
+      "m": 400,
+      "n": 64,
+      "k": 576,
+      "products": 14745600,
+      "source_offsets": [
+        35488000
+      ],
+      "destination": 35513856,
+      "bytes": 25600,
+      "cpu_destination": 2451432960,
+      "ddr_local_destination": 303949312,
+      "producer": 69,
+      "consumers": [
+        70
+      ],
+      "last_graph_consumer": 70,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 111017984,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114319104,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 70,
+      "name": "d2.box",
+      "kind": 1,
+      "m": 400,
+      "n": 64,
+      "k": 64,
+      "products": 1638400,
+      "source_offsets": [
+        35513856
+      ],
+      "destination": 35539712,
+      "bytes": 25600,
+      "cpu_destination": 2451458816,
+      "ddr_local_destination": 303975168,
+      "producer": 70,
+      "consumers": [],
+      "last_graph_consumer": 70,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 111542272,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114319360,
+        "bytes": 256,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 71,
+      "name": "d2.cls0",
+      "kind": 1,
+      "m": 400,
+      "n": 80,
+      "k": 2304,
+      "products": 73728000,
+      "source_offsets": [
+        31926272
+      ],
+      "destination": 35565568,
+      "bytes": 32000,
+      "cpu_destination": 2451484672,
+      "ddr_local_destination": 304001024,
+      "producer": 71,
+      "consumers": [
+        72
+      ],
+      "last_graph_consumer": 72,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 112066560,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114319616,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 72,
+      "name": "d2.cls1",
+      "kind": 1,
+      "m": 400,
+      "n": 80,
+      "k": 720,
+      "products": 23040000,
+      "source_offsets": [
+        35565568
+      ],
+      "destination": 35597824,
+      "bytes": 32000,
+      "cpu_destination": 2451516928,
+      "ddr_local_destination": 304033280,
+      "producer": 72,
+      "consumers": [
+        73
+      ],
+      "last_graph_consumer": 73,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 112721920,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 2304,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114320128,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    },
+    {
+      "op": 73,
+      "name": "d2.cls",
+      "kind": 1,
+      "m": 400,
+      "n": 80,
+      "k": 80,
+      "products": 2560000,
+      "source_offsets": [
+        35597824
+      ],
+      "destination": 35630080,
+      "bytes": 32000,
+      "cpu_destination": 2451549184,
+      "ddr_local_destination": 304065536,
+      "producer": 73,
+      "consumers": [],
+      "last_graph_consumer": 73,
+      "source_file": "PRODUCED_BY_RTL_NOT_REFERENCE_PRELOAD",
+      "cache": "UNCACHED_ALIAS_OUTSIDE_0x98000000_0x9bffffff",
+      "weight_layout": {
+        "base": 113377280,
+        "oc16_stride": 131072,
+        "ic16_stride": 4096,
+        "bytes_per_block": 256,
+        "prefix_op0_special_contiguous_bytes": null
+      },
+      "bias": {
+        "base": 114320640,
+        "bytes": 320,
+        "format": "signed_INT32_folded_rounding"
+      },
+      "parameter_source": "workload/connected_model.hex; dense zero holes initialized"
+    }
+  ],
+  "total_mac_products": 4371456000,
+  "post_output_contract": "x1,y1,x2,y2,packed_class_score,anchor; max64 records",
+  "hardware_rearm": "ENDPOINT_STARTED_STICKY_UNTIL_NPU_RESET; sequential frames not yet supported",
+  "lifecycle_scope": "GRAPH_LEVEL_DDR_LIFETIMES_NOT_ONCHIP_CONTEXT_OR_PREFETCH_PROOF"
+}

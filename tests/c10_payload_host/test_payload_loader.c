@@ -23,6 +23,9 @@ static uint32_t dma_calls;
 static uint32_t dma_sectors;
 static uint32_t dma_first_lba;
 static uint32_t dma_last_destination;
+static int backend_error;
+static int short_read;
+static uint32_t close_calls;
 
 static uint32_t crc32_update(uint32_t crc, const uint8_t *data, uint32_t bytes)
 {
@@ -61,13 +64,14 @@ FRESULT f_read(FIL *file, void *buffer, UINT bytes, UINT *read_bytes)
                          destination, 1000u) != 0)
         return FR_DISK_ERR;
     file->position += bytes;
-    *read_bytes = bytes;
+    *read_bytes = short_read ? bytes - 1u : bytes;
     return FR_OK;
 }
 
 FRESULT f_close(FIL *file)
 {
     (void)file;
+    ++close_calls;
     return FR_OK;
 }
 
@@ -75,7 +79,8 @@ int sdio_read_to_ddr(uint32_t lba, uint32_t sector_count,
                      uint32_t dst_addr, uint32_t timeout_polls)
 {
     uint32_t source_offset;
-    (void)timeout_polls;
+    if (timeout_polls == 0u) return 5;
+    if (backend_error) return backend_error;
     if (sector_count == 0u || sector_count > 8u || dst_addr < 0x90000000u ||
         dst_addr > 0x9fffffffU || (dst_addr & 3u) != 0u)
         return 4;
@@ -99,6 +104,9 @@ static void reset_fixture(uint32_t size)
     dma_sectors = 0u;
     dma_first_lba = 0u;
     dma_last_destination = 0u;
+    backend_error = 0;
+    short_read = 0;
+    close_calls = 0u;
     for (uint32_t i = 0; i < PAYLOAD_BYTES; ++i)
         file_data[i] = (uint8_t)((i * 37u + 11u) ^ (i >> 3));
     memset((void *)(uintptr_t)(0x90000000u + PAYLOAD_OFFSET), 0,
@@ -150,6 +158,35 @@ int main(void)
         dma_calls == 0u);
 
     reset_fixture(PAYLOAD_BYTES);
+    failures += expect("MISSING_FILE_REJECT",
+        c10_payload_load_file("C10/MISSING.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_FILE_ERROR &&
+        dma_calls == 0u && close_calls == 0u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    short_read = 1;
+    failures += expect("SHORT_READ_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_FILE_ERROR &&
+        dma_calls == 1u && close_calls == 1u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    backend_error = 5;
+    failures += expect("FILE_BACKEND_ERROR_REJECT",
+        c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
+                              PAYLOAD_BYTES, crc) == C10_PAYLOAD_FILE_ERROR &&
+        dma_calls == 0u && close_calls == 1u);
+
+    reset_fixture(PAYLOAD_BYTES);
+    failures += expect("DMA_TIMEOUT_REJECT",
+        c10_payload_load_sd(PAYLOAD_LBA, PAYLOAD_OFFSET,
+                            PAYLOAD_BYTES, 0u) == C10_PAYLOAD_BAD_RANGE && dma_calls == 0u);
+    backend_error = 5;
+    failures += expect("DMA_BACKEND_TIMEOUT_PROPAGATES",
+        c10_payload_load_sd(PAYLOAD_LBA, PAYLOAD_OFFSET,
+                            PAYLOAD_BYTES, 1000u) == 5 && dma_calls == 0u);
+
+    reset_fixture(PAYLOAD_BYTES);
     failures += expect("ALIGNMENT_REJECT",
         c10_payload_load_file("C10/GRAPH74.BIN", PAYLOAD_OFFSET + 1u,
                               PAYLOAD_BYTES, crc) == C10_PAYLOAD_BAD_ALIGNMENT &&
@@ -169,6 +206,8 @@ int main(void)
     failures += expect("UNCACHED_BOUNDARY_ACCEPT",
         c10_payload_cpu_alias(0x07fffe00u, 512u, NULL) == C10_PAYLOAD_OK &&
         c10_payload_cpu_alias(0x0c000000u, 512u, NULL) == C10_PAYLOAD_OK);
+    failures += expect("OVERFLOW_REJECT",
+        c10_payload_cpu_alias(0xfffffe00u, 1024u, NULL) == C10_PAYLOAD_BAD_RANGE);
 
     printf("PAYLOAD_DMA_SUMMARY calls=%u sectors=%u first_lba=0x%08x last_dst=0x%08x\n",
            dma_calls, dma_sectors, dma_first_lba, dma_last_destination);
