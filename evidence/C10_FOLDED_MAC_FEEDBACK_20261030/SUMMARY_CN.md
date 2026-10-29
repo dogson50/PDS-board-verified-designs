@@ -1,6 +1,6 @@
 # 两行 APM Z 反馈 Folding
 
-当前结论：**新Full74最终PASS，取得一次整机综合资格，物理收益待验证。** 通过只读实际时序定位及有限SIM_ONLY像素消费者延迟，全部原数值/端口/覆盖断言不改，region1 overlap31；592.343秒、9,393,234硬件周期（+76.0041%）、74/63/4。详见`../C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md`。下文PAUSED和FAIL是保留的此前过程，不回写旧RESULT。唯一候选，正式RTL未替换，无新Place/Route资格。
+当前结论：**新Full74及整机综合/Boot INIT通过，唯一同Seed Place执行中，物理收益待验证。** 整机LUT113698、FF124171、DRM392.5、LUTRAM9521、APM313（-256），RAM层级无变化。新Full74全部原数值/端口/覆盖断言不改，region1 overlap31；592.343秒、9,393,234硬件周期（+76.0041%）、74/63/4。详见`../C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md`。下文PAUSED和FAIL是保留的此前过程，不回写旧RESULT。唯一候选，正式RTL未替换，尚无Route资格。
 
 新增有限诊断：独立retirement在144/288受控间隔下跨工具PASS。正式mirror链的Verilator写束差异已缩为110ns最小复现，同源仅加信号可见性控制后功能/端口通过，原失败保留。但唯一因果DDR背压前缀55.765秒在tile20/单mirror槽按50000UI周期上限停止，仍未覆盖实际重叠；继续暂停，不启动新Full74/EDA。原断言和Golden不改，详见`../C10_FOLDED_CONSUMER_PRESSURE_20261030/SUMMARY_CN.md`与`../C10_RETIREMENT_MIRROR_20261030/SUMMARY_CN.md`。
 

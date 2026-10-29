@@ -1,6 +1,13 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-30：两行Folding新Full74最终PASS，取得整机综合资格
+## 2026-10-30：Folding整机综合及正确INIT通过，唯一Place执行中
+
+- 整机PDS892.266秒：LUT113698（+11380）、FF124171（+23452）、DRM392.5/LUTRAM9521不变、APM313（-256）。实际RAM层级变化0组，未出现A-bank式补偿映射。综合网表13,354个Boot有效字、I/D数据lane与14bit地址顺序通过，包括0x2000和0xf0a4；CPU Cache和全部正式外设输入SHA保持。
+- 综合估计CPU125/NPU50同域Setup为+0.592/+8.994ns，DDR/IO Hold等仍有估计违例，非真实STA。当前唯一Seed5/decon1 Place已开始，尚无新拥塞或Route资格。证据`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json`、BOOT_INIT_AUDIT.json、SOC_RAM_MAPPING.json、SOC_TIMING.json。
+- 新旧Full74 ARCH17窗口写40,198,400B、读25,025,088B相同，AR43533相同；AW/B18440→18430，未用固定事务数伪造结果。仅此NPU状态窗口，不是全系统并发带宽证明。
+- 白名单仅删除已结束r5的262个obj、180,635,411逻辑字节，计数/删除清单/字节/不存在/保留SHA一致；r4失败库/observer、r5可执行文件与生成源、全部PDS保留。清理提交ed4ade3，报告`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FOLDED_FULL74.json`。功能里程碑842ceb4。
+
+## 2026-10-30：两行Folding新Full74最终PASS（此前执行点）
 
 - 592.343秒完成74/74、63卷积、4检测、各15,097,600个RAW/quant/activation及17,555,200字节DDR输出验证，全部原端口/生命周期/覆盖断言通过；region1 overlap=31。硬件9,393,234周期，相对基线5,336,941增加76.0041%；AW/B/AR=18430/18430/43533，不要求事务数量伪造为旧值。CPU/UI170、NPU100仅为此功能仿真时钟，不是目标CPU125/NPU50 STA。
 - 前缀和完整回归复用同一可执行文件；新增有限SIM_ONLY消费者延迟仅补可达覆盖，不进入物理网表。正式RTL、Golden、固件、旧失败及fanout128不动。现在只获得一次同源整机综合资格，尚无新的整机资源、Place或Route；详见`evidence/C10_FOLDED_LOCAL_RETIREMENT_20261030/SUMMARY_CN.md`。

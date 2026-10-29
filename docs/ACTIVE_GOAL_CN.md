@@ -4,7 +4,7 @@
 
 原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增CPU125执行真实FatFs/SD引脚/共享DMA的1536字节首层DATA/ZERO装载后，实际C10 op0全量Golden和CPU输出CRC通过；BRESP/ZERO破坏均阻止启动。仅裸机/局部载入，其余模型及Camera预加载，不能合成为整模型FreeRTOS SD PASS。实际endpoint两代op0/op1也已通过Golden及静态权重保持；仅验证专用supervisor，非正式重入API。正式endpoint仍one-shot；完整两帧FreeRTOS、scratch所有权与整模型SD装载/实板资格待验证，不重复已通过测试。
 
-serial-retirement物理REJECT不重试。唯一两行APM反馈Folding模块APM515→259，代价LUT+11456/FF+23765；现已用实际前缀时序定位231周期生产/消费间隔，通过有限SIM_ONLY像素背压获得region1 overlap31，并在592.343秒通过全部原断言的新Full74。74/63/4及各15,097,600个数值检查完整，硬件周期增加76.0041%，不继承或覆盖旧FAIL。取得一次同源整机综合资格，尚无新增整机资源或物理收益。综合使用原生产prefix、正确Boot INIT、CPU125/NPU50和完整外设；合格后唯一同Seed Place，系统性改善后才限时Route。冻结fanout128仍是较优物理参照，不能用模块APM减少冒充可布通。
+serial-retirement物理REJECT不重试。唯一两行APM反馈Folding已通过新Full74全部原断言，region1 overlap31，硬件周期增加76.0041%，旧FAIL保留。整机PDS892.266秒通过：LUT113698、FF124171、DRM392.5、LUTRAM9521、APM313，实际减少256APM但增加LUT/FF，RAM层级无变化；Boot实际INIT/地址lane核对通过。当前唯一Seed5/decon1 Place执行中，尚无物理收益或Route资格。使用原生产prefix、CPU125/NPU50与完整外设；全局/局部拥塞和时序系统性改善后才限时Route。冻结fanout128仍是较优物理参照，不能用APM减少冒充可布通。
 
 ## 最新覆盖：完整模型装载、动态结果与物理收敛
 
