@@ -36,8 +36,26 @@ def prepare():
     text=original.replace(anchor," GTP_GRS GRS_INST(.GRS_N(1'b1));\n"+
         ' always@(posedge clk)if(rst_n&&ep.engine.shared.compute.fold_wait&&ep.engine.shared.compute.fire)\n'+
         '  $fatal(1,"folded compute accepted consecutive inputs");\n'+anchor)
+    stressed=FULL.name=='full74_stress_r2'
+    if stressed:
+        failed=read(ROOT/'full74/RESULT.json')
+        failed_text=(ROOT/'full74/run.log').read_text(errors='replace')
+        if failed['status']!='FAIL_FULL74' or failed['ops']!=list(range(74)) or 'paired retirement region coverage incomplete region=1' not in failed_text:
+            raise RuntimeError('only the diagnosed original coverage gap permits this stimulus')
+        # Strengthen legal DDR stimulus; never alter any original assertion.
+        diagnostic='''
+ initial if($test$plusargs("COVERAGE_PROBE_ONLY"))begin
+  wait(cpu_reports>=3);@(negedge clk);
+  $display("RETIRE_PROBE region1_low=%0d high=%0d read=%0d hold=%0d check=%0d overlap=%0d write_stalls=%0d",
+   bank_pair_monitor.low_writes[1],bank_pair_monitor.high_writes[1],bank_pair_monitor.reads[1],bank_pair_monitor.holds[1],bank_pair_monitor.checks[1],bank_pair_monitor.overlap[1],ddr.extra_stall_cycles);
+  if(bank_pair_monitor.overlap[1]==0||ddr.extra_stall_cycles==0)$fatal(1,"targeted retirement overlap still not exercised");
+  $display("FOLDED_RETIRE_COVERAGE_PROBE_PASS_NOT_FULL74");$finish;
+ end
+'''
+        text=text.replace(anchor,diagnostic+anchor)
     target=FULL/'tb_graph74_freertos.sv';target.write_text(text)
-    (EVIDENCE/'full74_test.patch').write_text(''.join(difflib.unified_diff(original.splitlines(True),text.splitlines(True),fromfile='frozen_golden_tb',tofile='folded_golden_tb')))
+    patch_name='full74_STRESS_R2_test.patch' if stressed else 'full74_test.patch'
+    (EVIDENCE/patch_name).write_text(''.join(difflib.unified_diff(original.splitlines(True),text.splitlines(True),fromfile='frozen_golden_tb',tofile='folded_golden_tb')))
     lines=(BASE/'sources.f').read_text().splitlines()
     counts={'compute':0,'test':0}
     for i,line in enumerate(lines):
@@ -45,6 +63,14 @@ def prepare():
             lines[i]=wsl(OUT/'P125AdaptiveCompute.sv');counts['compute']+=1
         elif line.endswith('/tb_graph74_freertos.sv'):
             lines[i]=wsl(target);counts['test']+=1
+        elif stressed and line.endswith('/shared_dma_fixture_app_preload.sv'):
+            fixture=windows(line).read_text()
+            old='wready<=wactive&&(!STALL||cycles%4!=1);'
+            if fixture.count(old)!=1:raise RuntimeError('DDR backpressure anchor changed')
+            new='wready<=wactive&&(!STALL||cycles%4!=1)&&(wcpu||cycles%2048>=1024);\n   if(wactive&&!wcpu&&cycles%2048<1024)extra_stall_cycles<=extra_stall_cycles+1;'
+            fixture=fixture.replace(old,new).replace('integer cycles=0,','integer extra_stall_cycles=0;integer cycles=0,',1)
+            local_fixture=FULL/'shared_dma_fixture_app_preload.sv';local_fixture.write_text(fixture)
+            lines[i]=wsl(local_fixture)
     if counts!={'compute':1,'test':1}:raise RuntimeError('source replacement ambiguity')
     lines.extend([wsl(CELL),wsl(VENDOR),wsl(VENDOR.parent/'GTP_GRS.v')])
     (FULL/'sources.f').write_text('\n'.join(lines)+'\n')
@@ -78,6 +104,7 @@ def prepare():
         'assertions':'All original numerical, port/lifecycle/phase/coverage/post-record assertions unchanged; added GRS vendor model binding and feed-spacing assertion.',
         'budget':'Compile360s, run1200s; fatal/timeout/nonzero exit/missing all74 final marker are FAIL. No extension without a new diagnosed issue.',
         'physical_products':'io_products remains logical accepted-packet accounting (1024 per accepted virtual packet); real folded hardware peak is512 products/cycle, not1024.'}
+    if stressed:manifest['stronger_stimulus']='NPU-only WREADY blocked1024/2048 UI cycles; CPU writes exempt. Actual AXI valid/stability/response protocol unchanged. All original assertions retained, prefix-only probe required before Full74.'
     write(FULL/'PREPARED.json',manifest)
     print('PREPARED_FOLDED_FULL74_NO_GOLDEN_ASSERTION_CHANGED',flush=True)
 
@@ -92,13 +119,18 @@ def verify_inputs():
 
 def execute(stage):
     manifest=verify_inputs()
-    if stage=='run':
+    if stage in ['run','probe']:
         compiled=read(FULL/'compile.json')
         if compiled['status']!='PASS_PROCESS_ONLY' or compiled['sim_sha256']!=sha(FULL/'obj/sim'):
             raise RuntimeError('compiled executable identity')
     path=FULL/(stage+'.log')
     if path.exists():raise RuntimeError('no blind repeated '+stage)
-    command=manifest['compile_command' if stage=='compile' else 'runtime_command']
+    command=manifest['compile_command' if stage=='compile' else 'runtime_command'][:]
+    if stage=='probe':
+        if FULL.name!='full74_stress_r2':raise RuntimeError('probe belongs to diagnosed stimulus only')
+        command[command.index('1200s')]='200s';command.append('+COVERAGE_PROBE_ONLY')
+    if stage=='run' and FULL.name=='full74_stress_r2' and read(FULL/'probe.json')['status']!='PASS_PREFIX_COVERAGE_NOT_FULL74':
+        raise RuntimeError('no expensive full run before the missing coverage is demonstrated')
     start=time.monotonic()
     with path.open('wb') as stream:
         try:code=subprocess.run(command,cwd=FULL,stdout=stream,stderr=subprocess.STDOUT,timeout=360 if stage=='compile' else 1220).returncode
@@ -107,10 +139,14 @@ def execute(stage):
         'exit_code':code,'seconds':round(time.monotonic()-start,3),'command':command,'log_sha256':sha(path),
         'prepared_sha256':sha(FULL/'PREPARED.json')}
     if stage=='compile' and code==0:record['sim_sha256']=sha(FULL/'obj/sim')
+    if stage=='probe':
+        if code==0 and 'FOLDED_RETIRE_COVERAGE_PROBE_PASS_NOT_FULL74' in path.read_text(errors='replace'):
+            record['status']='PASS_PREFIX_COVERAGE_NOT_FULL74'
+        else:record['status']='FAIL_COVERAGE_PROBE'
     write(FULL/(stage+'.json'),record)
     if stage=='run':archive()
     print(json.dumps({k:record[k] for k in ['status','seconds','exit_code']}),flush=True)
-    if code!=0:raise RuntimeError('folded Full74 '+stage+' failed')
+    if code!=0 or record['status'].startswith('FAIL'):raise RuntimeError('folded Full74 '+stage+' failed')
 
 
 def archive():
@@ -130,13 +166,37 @@ def archive():
         'actual_peak_products_per_cycle':512,'logical_products_accounting_preserved':True,
         'scope':manifest['scope'],'numeric_assertions_unchanged':True,
         'hardware_cycle_increase_percent':round((counts['hardware_cycles']/old['hardware_cycles']-1)*100,4) if passed else None}
-    write(FULL/'RESULT.json',record);write(EVIDENCE/'FULL74_RESULT.json',record)
-    for name in ['PREPARED.json','compile.log','run.log']:shutil.copy2(FULL/name,EVIDENCE/('full74_'+name))
+    write(FULL/'RESULT.json',record)
+    suffix='_STRESS_R2' if FULL.name=='full74_stress_r2' else ''
+    write(EVIDENCE/('FULL74'+suffix+'_RESULT.json'),record)
+    for name in ['PREPARED.json','compile.log','run.log']:shutil.copy2(FULL/name,EVIDENCE/('full74'+suffix+'_'+name))
+    if passed:write(ROOT/'FULL74_GATE.json',dict(record,qualified_directory=str(FULL),result_sha256=sha(FULL/'RESULT.json')))
     print(json.dumps({k:record[k] for k in ['status','counts','hardware_cycle_increase_percent']}),flush=True)
     if not passed:raise RuntimeError('Full74 qualification failed: preserve first failure, no SoC synthesis')
 
 
+def archive_probe():
+    if FULL.name!='full74_stress_r2':raise RuntimeError('diagnosed probe only')
+    manifest=verify_inputs();probe=read(FULL/'probe.json')
+    text=(FULL/'probe.log').read_text(errors='replace')
+    matches=re.findall(r'RETIRE_PROBE region1_low=(\d+) high=(\d+) read=(\d+) hold=(\d+) check=(\d+) overlap=(\d+) write_stalls=(\d+)',text)
+    if len(matches)!=1 or probe['status']!='FAIL_COVERAGE_PROBE':
+        raise RuntimeError('unexpected probe outcome; inspect before archiving')
+    metrics=dict(zip(['low','high','read','hold','check','overlap','write_stalls'],map(int,matches[0])))
+    record={'status':'PAUSED_NOT_QUALIFIED_FULL74','probe':probe,'metrics':metrics,
+        'original_assertions_unchanged':True,'golden_unchanged':True,
+        'numeric_prefix_ops':[int(v) for v in re.findall(r'CPU74_OP_PASS op=(\d+)',text)],
+        'candidate_sha256':manifest['candidate_sha256'],'cell_sha256':manifest['cell_sha256'],
+        'decision':'Finite strengthened-stimulus probe did not exercise required region1 overlap; no new Full74/SoC/Place/Route. Not an arithmetic or physical failure verdict.',
+        'reproduce':'Use exact recorded probe command and source hashes; preserve failed coverage, do not weaken assertions.'}
+    write(EVIDENCE/'COVERAGE_PROBE_RESULT.json',record)
+    for name in ['PREPARED.json','probe.json','probe.log','compile.json','compile.log']:
+        shutil.copy2(FULL/name,EVIDENCE/('full74_STRESS_R2_'+name))
+    print(json.dumps(record),flush=True)
+
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('stage',choices=['prepare','compile','run','archive']);args=ap.parse_args()
-    if args.stage in ['compile','run']:execute(args.stage)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('stage',choices=['prepare','compile','run','probe','archive','archive_probe']);ap.add_argument('--stress',action='store_true');args=ap.parse_args()
+    if args.stress:FULL=ROOT/'full74_stress_r2'
+    if args.stage in ['compile','run','probe']:execute(args.stage)
     else:globals()[args.stage]()

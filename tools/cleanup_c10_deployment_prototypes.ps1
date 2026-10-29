@@ -1,0 +1,75 @@
+param([switch]$Execute)
+$ErrorActionPreference='Stop'
+$repo=Split-Path $PSScriptRoot -Parent
+$root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
+$report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
+$journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_PROTOTYPES.json'
+if(Test-Path -LiteralPath $report){throw 'Completed cleanup is immutable'}
+$whitelist=@('deployment_r1/frame_rearm_r1/verilator/obj','folded_mac_feedback_r1/directed_r3/verilator/obj')
+$protected=New-Object Collections.Generic.List[object]
+foreach($relative in @('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
+ 'folded_mac_feedback_r1/DIRECTED.json','folded_mac_feedback_r1/SYNTHESIS.json',
+ 'folded_mac_feedback_r1/directed_r3/verilator/obj/sim','folded_mac_feedback_r1/directed_r3/INPUTS.json')){
+ $path=Join-Path $root $relative
+ $item=Get-Item -LiteralPath $path
+ $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
+}
+$processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
+if($processes | Where-Object {$_.CommandLine -match 'frame_rearm_r1|directed_r3'}){throw 'Selected completed prototype is in use'}
+$rows=New-Object Collections.Generic.List[object]
+foreach($relative in $whitelist){
+ $path=[IO.Path]::GetFullPath((Join-Path $root $relative))
+ if(!$path.StartsWith($root+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Outside experiment root'}
+ $ancestor=$path
+ while($ancestor){
+  if((Get-Item -LiteralPath $ancestor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint){throw "Linked ancestor: $ancestor"}
+  $parent=Split-Path $ancestor -Parent
+  if($parent -eq $ancestor){break}
+  $ancestor=$parent
+ }
+ $queue=New-Object 'Collections.Generic.Queue[string]';$queue.Enqueue($path)
+ while($queue.Count){
+  foreach($item in Get-ChildItem -LiteralPath $queue.Dequeue() -Force){
+   if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw "Linked descendant: $($item.FullName)"}
+   if($item.PSIsContainer){$queue.Enqueue($item.FullName);continue}
+   if($item.Extension -notin @('.o','.a','.d','.gch')){continue}
+   $handle=[IO.File]::Open($item.FullName,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None);$handle.Dispose()
+   $rows.Add([ordered]@{path=$item.FullName;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLower();removed=$false})
+  }
+ }
+}
+$fuser=New-Object Collections.Generic.List[object]
+$linux=@($rows | ForEach-Object {'/mnt/a/'+$_.path.Substring(3).Replace('\','/')})
+for($offset=0;$offset -lt $linux.Count;$offset+=64){
+ $chunk=@($linux[$offset..([Math]::Min($offset+63,$linux.Count-1))])
+ $saved=$ErrorActionPreference
+ try{$ErrorActionPreference='Continue';$output=@(& wsl.exe -d Ubuntu-A -- fuser -s -- @chunk 2>&1 | ForEach-Object {"$_"});$code=$LASTEXITCODE}
+ finally{$ErrorActionPreference=$saved}
+ $fuser.Add([ordered]@{offset=$offset;files=$chunk.Count;exit_code=$code;output=$output})
+ if($code -ne 1){throw 'WSL did not confirm all selected files unused'}
+}
+$bytes=[int64]0;foreach($row in $rows){$bytes+=$row.bytes}
+$snapshot=[ordered]@{status='AUDITED_NOT_DELETED';whitelist=$whitelist;source_commit=(git -C $repo rev-parse HEAD);
+ planned_files=$rows.Count;planned_bytes=$bytes;files=$rows;retained=$protected;processes=$processes;wsl_fuser=$fuser;
+ free_before=@(Get-Volume -DriveLetter A,C,D | Select-Object DriveLetter,SizeRemaining);
+ reproduce='Recorded unchanged Verilator command arrays in frame_rearm_r1/RESULT.json and folded_mac_feedback_r1/DIRECTED.json. Generated C++, Makefiles, linked sim, inputs, logs and SHA remain.';
+ protected_scope=@('Running full74 and every dependency untouched','All PDS VM/ADF/SNR/CGS/constraints/INIT','All pass/fail source and logs','Golden/V1/CPU175/main/Git/Codex/board')}
+if(!$Execute){[pscustomobject]$snapshot | Select-Object planned_files,planned_bytes,whitelist | ConvertTo-Json;exit}
+if(Test-Path -LiteralPath $journal){throw 'Existing preremoval journal must be audited'}
+$utf8=New-Object Text.UTF8Encoding($false)
+[IO.File]::WriteAllText($journal,($snapshot | ConvertTo-Json -Depth 12),$utf8)
+$count=0;$removed=[int64]0
+foreach($row in $rows){
+ if((Get-FileHash -LiteralPath $row.path -Algorithm SHA256).Hash.ToLower() -ne $row.sha256){throw 'File changed after audit'}
+ Remove-Item -LiteralPath $row.path
+ if(Test-Path -LiteralPath $row.path){throw 'Removal not confirmed'}
+ $row.removed=$true;$count++;$removed+=$row.bytes
+}
+foreach($row in $protected){if((Get-FileHash -LiteralPath $row.path -Algorithm SHA256).Hash.ToLower() -ne $row.sha256){throw 'Retained evidence changed'}}
+if($count -ne $rows.Count -or $removed -ne $bytes){throw 'Count/byte accounting mismatch'}
+$snapshot.status='PASS_WHITELIST_COUNTS_BYTES_ABSENCE_AND_RETAINED_SHA'
+$snapshot.removed_files=$count;$snapshot.removed_file_bytes=$removed
+$snapshot.free_after=@(Get-Volume -DriveLetter A,C,D | Select-Object DriveLetter,SizeRemaining)
+$snapshot.space_note='Exact logical removed lengths; volume deltas also include unrelated ongoing writes and are not equated.'
+[IO.File]::WriteAllText($report,($snapshot | ConvertTo-Json -Depth 12),$utf8)
+[pscustomobject]$snapshot | Select-Object status,removed_files,removed_file_bytes | ConvertTo-Json

@@ -12,7 +12,9 @@ from compare_c10_capacity_mapping import parse
 
 
 def main():
-    full=read(ROOT/'full74/RESULT.json');module=read(OUT/'SYNTHESIS.json')
+    full=read(ROOT/'FULL74_GATE.json');module=read(OUT/'SYNTHESIS.json')
+    full_path=Path(full['qualified_directory'])/'RESULT.json'
+    if sha(full_path)!=full['result_sha256']:raise RuntimeError('qualified Full74 identity')
     if (full['status']!='PASS_NEW_FULL74_GOLDEN' or module['status']!='PASS_MODULE_MAPPING_ELIGIBLE_FULL74'
             or full['candidate_sha256']!=sha(OUT/'P125AdaptiveCompute.sv')
             or module['candidate_sha256']!=full['candidate_sha256']
@@ -40,7 +42,7 @@ def main():
         'cpu_hz':125000000,'npu_hz':50000000,'enable_npu':1,'boot_image_bound':True,
         'inputs':[{'kind':kind,'path':path,'sha256':sha(Path(path))} for kind,path in re.findall(r'(?m)^add_(design|constraint) \{([^}]+)\}',template)],
         'rom_inputs':roms,'resources_baseline':baseline['resources'],'full74_counts':full['counts'],
-        'full74_result_sha256':sha(ROOT/'full74/RESULT.json'),'module_result_sha256':sha(OUT/'SYNTHESIS.json'),
+        'full74_result_sha256':sha(full_path),'full74_directory':full['qualified_directory'],'module_result_sha256':sha(OUT/'SYNTHESIS.json'),
         'script_sha256':sha(script),'route_allowed':False,
         'stop_rule':'One synthesis1800s; any invalid INIT, extraDRM, APM>313, LUT>120000 or FF>140000 rejects before Place.'}
     write(out/'RESULT.json',record)

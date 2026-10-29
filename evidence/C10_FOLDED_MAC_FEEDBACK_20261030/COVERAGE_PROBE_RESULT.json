@@ -1,0 +1,54 @@
+{
+  "status": "PAUSED_NOT_QUALIFIED_FULL74",
+  "probe": {
+    "status": "FAIL_COVERAGE_PROBE",
+    "exit_code": 6,
+    "seconds": 117.562,
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_stress_r2",
+      "--",
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "200s",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "./obj/sim",
+      "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_stress_r2/boot.memh",
+      "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+      "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+      "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+      "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+      "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+      "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+      "+COVERAGE_PROBE_ONLY"
+    ],
+    "log_sha256": "df7db2fc713657d865dc12040b2082570c25c36e940958380876174552b8b18e",
+    "prepared_sha256": "0a4482f237b3505a5a347543c9986102692897195d20e3546a5c4dc0ee0253ae"
+  },
+  "metrics": {
+    "low": 19200,
+    "high": 19200,
+    "read": 76800,
+    "hold": 1026205,
+    "check": 1103004,
+    "overlap": 0,
+    "write_stalls": 917448
+  },
+  "original_assertions_unchanged": true,
+  "golden_unchanged": true,
+  "numeric_prefix_ops": [
+    0,
+    1,
+    2
+  ],
+  "candidate_sha256": "699038bf5f6fd70425c81c745e0daa7cb2006354fd9f44a06683fe4852bceb29",
+  "cell_sha256": "c57f088e9b96ad9345a6ff1182d52fa155b3c27e40ebce2ef6db6e9e9341de37",
+  "decision": "Finite strengthened-stimulus probe did not exercise required region1 overlap; no new Full74/SoC/Place/Route. Not an arithmetic or physical failure verdict.",
+  "reproduce": "Use exact recorded probe command and source hashes; preserve failed coverage, do not weaken assertions."
+}

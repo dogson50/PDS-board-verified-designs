@@ -1,0 +1,20 @@
+--- frozen_golden_tb
++++ folded_golden_tb
+@@ -1157,6 +1157,17 @@
+     if(ep.engine.f_m_valid[0]&&ep.engine.f_m_ready[0])feed35_retire31++;
+    end
+   end
++ end
++ GTP_GRS GRS_INST(.GRS_N(1'b1));
++ always@(posedge clk)if(rst_n&&ep.engine.shared.compute.fold_wait&&ep.engine.shared.compute.fire)
++  $fatal(1,"folded compute accepted consecutive inputs");
++
++ initial if($test$plusargs("COVERAGE_PROBE_ONLY"))begin
++  wait(cpu_reports>=3);@(negedge clk);
++  $display("RETIRE_PROBE region1_low=%0d high=%0d read=%0d hold=%0d check=%0d overlap=%0d write_stalls=%0d",
++   bank_pair_monitor.low_writes[1],bank_pair_monitor.high_writes[1],bank_pair_monitor.reads[1],bank_pair_monitor.holds[1],bank_pair_monitor.checks[1],bank_pair_monitor.overlap[1],ddr.extra_stall_cycles);
++  if(bank_pair_monitor.overlap[1]==0||ddr.extra_stall_cycles==0)$fatal(1,"targeted retirement overlap still not exercised");
++  $display("FOLDED_RETIRE_COVERAGE_PROBE_PASS_NOT_FULL74");$finish;
+  end
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];

@@ -1,0 +1,31 @@
+{
+  "status": "FAIL_COVERAGE_PROBE",
+  "exit_code": 6,
+  "seconds": 117.562,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_stress_r2",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "200s",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "./obj/sim",
+    "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_stress_r2/boot.memh",
+    "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+    "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+    "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+    "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+    "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+    "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+    "+COVERAGE_PROBE_ONLY"
+  ],
+  "log_sha256": "df7db2fc713657d865dc12040b2082570c25c36e940958380876174552b8b18e",
+  "prepared_sha256": "0a4482f237b3505a5a347543c9986102692897195d20e3546a5c4dc0ee0253ae"
+}

@@ -1,6 +1,6 @@
 # 两行 APM Z 反馈 Folding
 
-当前结论：**模块功能及资源筛选 KEEP，尚未取得整机物理资格。** 唯一新候选；不是已拒绝的 Operand Groups 或串行 retirement，正式 RTL 未替换。
+当前结论：**PAUSED，模块功能/综合通过，Full74最终覆盖FAIL，唯一加强反压前缀补测仍FAIL。无整机综合或Place资格。** 唯一新候选；不是已拒绝的 Operand Groups 或串行 retirement，正式 RTL 未替换。
 
 ## 已验证
 
@@ -15,7 +15,9 @@
 PDS 2025.2、PG2L200H-6、NPU50 约束、8线程；综合130.672秒。综合估计 Setup +10.761ns、slow Hold +0.619ns，不是物理 STA。实际综合网表、SNR SHA 见 ARCHITECTURE_MODEL.json；不能将模块差值相加冒充整机综合。
 
 - 单元 ModelSim/Verilator 均使用实际厂商 APM 模型，56次对照，覆盖 K1/2/33/2304、正负溢出、continuation及中途复位。
-- 完整 Compute ModelSim 416个输出事务、15条命令逐bit与正式基线相同；三种模式、部分形状、独立反压、输出阻塞和复位均通过。套件周期9127→17875。Full74使用实际厂商APM模型；编译81秒，当前执行中，不能继承旧Full74。
+- 完整 Compute ModelSim 416个输出事务、15条命令逐bit与正式基线相同；三种模式、部分形状、独立反压、输出阻塞和复位均通过。套件周期9127→17875。Full74使用实际厂商APM模型；编译81秒、运行601.203秒后最终覆盖FAIL，不继承旧Full74。
+- 原始74个op数值检查、63卷积/4检测及实际post记录检查、AW/B配平已执行通过；最终retirement region1要求读写重叠的覆盖未满足，未到最终PASS。不把这些中间结果升级为Full74 PASS。首轮全部源码/SHA/FAIL日志不变。
+- 唯一补测改变DDR行为模型的合法反压：只对NPU写通道周期性阻塞WREADY（1024/2048个UI周期，CPU写不受影响），不改DUT/Golden/任何原断言。117.562秒完成前3项数值检查，region1低/高写19200/19200、读76800、hold1026205、check1103004、写阻塞917448，但overlap仍0，明确FAIL并暂停。未运行第二次Full74，不再扫DDR参数或放宽断言。见COVERAGE_PROBE_RESULT.json及原始日志。
 - 首轮 GRS 模型加载、canonical观察器解码及完整模块声明顺序失败均保留。canonical 先逐bit比较，再用生产 exact_retire_decode 对独立 signed32 oracle，不改 DUT/Golden。
 
 ## 原理与代价

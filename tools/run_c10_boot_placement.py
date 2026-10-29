@@ -59,7 +59,8 @@ def main():
     if candidate_root not in (ROOT, capture_root, operand_root, serial_root, folded_root) or synth.parent != candidate_root or out.parent != candidate_root:
         raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
-    full_path = ((serial_root / 'full74_r2/RESULT.json') if candidate_root == serial_root else
+    full_path = ((Path(result['full74_directory']) / 'RESULT.json') if candidate_root == folded_root else
+                 (serial_root / 'full74_r2/RESULT.json') if candidate_root == serial_root else
                  (candidate_root if candidate_root in (operand_root, folded_root) else ROOT) / 'full74/RESULT.json')
     full = read(full_path)
     mapping = read(args.mapping)
@@ -134,7 +135,7 @@ def main():
     adf = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.adf'
     syn_sha = sha(adf)
     if candidate_root == folded_root:
-        manifest = read(folded_root / 'full74/PREPARED.json')
+        manifest = read(full_path.parent / 'PREPARED.json')
         boot_sources = [(p, digest) for p, digest in manifest['rtl_inputs_sha256'].items() if p.endswith('soc_boot_sram.v')]
         if len(boot_sources) != 1 or sha(ROOT / 'soc_boot_sram.v') != boot_sources[0][1]:
             raise RuntimeError('Folded Full74 Boot source changed')

@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-30：连续帧协调器隔离验证通过
+## 2026-10-30：Folding有限验证暂停，保留覆盖失败
+
+- 模块APM515→259，代价LUT+11456/FF+23765；首轮新Full74在601.203秒完成74项数值及4检测检查后，最终region1重叠覆盖FAIL。唯一加强反压前缀117.562秒仍overlap=0，保留原断言和Golden，暂停候选，不进行整机综合/Place/Route；不是算术错误或物理REJECT结论。详见`evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md`。
+- 动态双输入SIM_ONLY通过、分段全模型HOST/BUILD通过、三代rearm隔离验证通过；实际完整模型CPU/FatFs/SD传输和真正连续帧推理仍未通过。当前无重型任务；下一项为小范围CPU+真实FatFs+原生SD+分段DDR读回验证。
+- 本阶段白名单删除40个已结束原型编译缓存，逻辑长度138866749字节；删除清单/字节/保留SHA核验一致。原始Full74失败缓存及全部物理数据库保留，CPU175 GUI PID63304不动。见`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json`。
+
+## 2026-10-30：连续帧协调器隔离验证通过（此前执行点）
 
 - ModelSim/Verilator 双工具通过3代UI125/NPU50 drain/reset/release握手，覆盖DMA/MMIO/IRQ/NPU缺失、未消费结果和超时拒绝；正式endpoint未修改，实际两帧推理仍PENDING。权重常驻还须证明静态区无写及scratch每帧初始化，故障状态要求外部恢复。见`evidence/C10_FRAME_REARM_20261030/SUMMARY_CN.md`。
 - 唯一计算候选是两行共享APM、Z反馈恢复虚拟累加状态；无K重放RAM，保留全部shadow和输出合同。完整Compute模块ModelSim定向416个输出对照通过，模块PDS进行中；尚无新Full74/整机/Place资格，不继承旧PASS。冻结fanout128物理参照不变。
