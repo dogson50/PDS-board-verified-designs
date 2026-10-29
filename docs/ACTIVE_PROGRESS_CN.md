@@ -1,5 +1,11 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29：Operand分组新Full74通过，进入唯一整机综合
+
+- 新编译97.953秒，运行560.141秒，Full74完整PASS；74/63/4、全部74项逐算子标记及最终标记与Boot端口合并基准逐字一致，run.log SHA也相同。硬件5333296周期、CPU5335458周期、DDR AW/B/AR=18406/18406/43447、17555200字节验证不变；没有额外DDR流量或计算周期。
+- 这是使用r17真实CPU/FreeRTOS固件和共享DMA的SIM_ONLY功能资格，继承测试时钟CPU/UI170、NPU100，不能当CPU125/NPU50物理或实板验收。证据`evidence/C10_OPERAND_GROUPS_20261029/FULL74_COMPARISON.json`。
+- 当前唯一重任务为`operand_groups_r1/soc_synth_initialized`：CPU125/NPU50、正确INIT/原Cache/全部外设/PLL/FDC，唯一替换Compute文件，原数据库不变。不自动Route；实际分组、资源和Boot INIT复核后才允许同Seed一次Place。
+
 ## 2026-10-29 18:00：诊断Route按预算中止，唯一Operand分组候选通过模块筛选
 
 - CPU125/NPU50完整fanout128候选：LUT102318、FF100719、LUTRAM9521、DRM392.5等效、APM569。唯一诊断Route从原placed ADF直接运行2408.844秒，无综合/Map/Place重复；时钟网络布通，普通网络221133条，第38轮仍28898未布线、81734处过用。10/20/30分钟分别剩72264/51402/37336条，虽持续改善但未接近布通，按40分钟预算主动停止。不是自然Route FAIL或PASS，无最终STA/bitstream/BOARD。原VM/SYN ADF/placed ADF哈希不变。

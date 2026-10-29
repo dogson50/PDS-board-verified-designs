@@ -53,10 +53,12 @@ def main():
     out = args.out_dir.resolve()
     candidate_root = args.candidate_root.resolve()
     capture_root = ROOT.parent / 'capture_fanout_r1'
-    if candidate_root not in (ROOT, capture_root) or synth.parent != candidate_root or out.parent != candidate_root:
+    operand_root = ROOT.parent / 'operand_groups_r1'
+    if candidate_root not in (ROOT, capture_root, operand_root) or synth.parent != candidate_root or out.parent != candidate_root:
         raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
-    full = read(ROOT / 'full74/RESULT.json')
+    full_path = (operand_root if candidate_root == operand_root else ROOT) / 'full74/RESULT.json'
+    full = read(full_path)
     mapping = read(args.mapping)
     init = read(args.init_audit)
     vm = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.vm'
@@ -76,6 +78,16 @@ def main():
                 or control['status'] != 'PASS_CONTROL_4STATE_59049_CASES'
                 or result.get('variant') != 'CAPTURE_ENABLE_LOCAL_FANOUT128'):
             raise RuntimeError('local capture mapping/control gate not met')
+    if candidate_root == operand_root:
+        module = read(operand_root / 'module_synth/RESULT.json')
+        compute = synth / 'P125AdaptiveCompute.sv'
+        if (result.get('variant') != 'B_OPERAND_FOUR_ROW_GROUPS'
+                or not result.get('mapping_gate') or not module.get('mapping_gate')
+                or result['new_mapped_b_registers'] < 1536
+                or result['resources']['apm'] != 569
+                or result['full74_result_sha256'] != sha(full_path)
+                or full['sha256'] != sha(compute)):
+            raise RuntimeError('same-source Operand Full74/mapping gate not met')
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])
@@ -104,7 +116,7 @@ def main():
         'status': 'RUNNING', 'cpu_hz': 125000000, 'npu_hz': 50000000,
         'resources_synthesis': result['resources'], 'syn_adf': str(adf),
         'syn_adf_sha256': syn_sha, 'synthesis_result_sha256': sha(synth / 'RESULT.json'),
-        'full74_result_sha256': sha(ROOT / 'full74/RESULT.json'),
+        'full74_result_sha256': sha(full_path),
         'mapping_sha256': sha(args.mapping), 'init_audit_sha256': sha(args.init_audit),
         'boot_init_scope': init['status'],
         'seed': 5, 'seed_sweep': False, 'constraints_changed': False,

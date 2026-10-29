@@ -187,6 +187,33 @@ exit
     print(json.dumps(record), flush=True)
 
 
+def archive_full74():
+    full = read(ROOT / 'full74/RESULT.json')
+    baseline_log = (ROOT.parent / 'boot_read_ports_r1/full74/run.log').read_text(errors='replace')
+    log = (ROOT / 'full74/run.log').read_text(errors='replace')
+    trace = re.findall(r'^CPU74_OP_PASS .+$', log, re.M)
+    baseline_trace = re.findall(r'^CPU74_OP_PASS .+$', baseline_log, re.M)
+    final = re.search(r'^PASS P125_CPU74 .+$', log, re.M)
+    baseline_final = re.search(r'^PASS P125_CPU74 .+$', baseline_log, re.M)
+    passed = (full['status'] == 'PASS' and full['sha256'] == sha(ROOT / 'P125AdaptiveCompute.sv')
+              and len(trace) == 74 and trace == baseline_trace
+              and final is not None and baseline_final is not None
+              and final.group() == baseline_final.group())
+    comparison = {'status': 'PASS_SAME_FULL74_CYCLES_DDR_RESULTS' if passed else 'FAIL_OR_DIAGNOSE_FULL74_DIFFERENCE',
+                  'scope': full['clock_qualification'], 'operation_trace_count': len(trace),
+                  'all_operation_markers_equal': trace == baseline_trace,
+                  'final_marker_equal': bool(final and baseline_final and final.group() == baseline_final.group()),
+                  'final_marker': final.group() if final else None,
+                  'candidate_log_sha256': sha(ROOT / 'full74/run.log'),
+                  'baseline_log_sha256': sha(ROOT.parent / 'boot_read_ports_r1/full74/run.log'),
+                  'candidate_result_sha256': sha(ROOT / 'full74/RESULT.json')}
+    for name in ('RESULT.json', 'run.log'):
+        shutil.copy2(ROOT / 'full74' / name, EVIDENCE / ('FULL74_' + name))
+    write(EVIDENCE / 'FULL74_COMPARISON.json', comparison)
+    print(json.dumps(comparison), flush=True)
+    return passed
+
+
 def soc_synth():
     base = ROOT.parent / 'capture_fanout_r1/soc_synth_initialized'
     baseline = read(base / 'RESULT.json')
@@ -194,6 +221,8 @@ def soc_synth():
     full = read(ROOT / 'full74/RESULT.json')
     candidate = ROOT / 'P125AdaptiveCompute.sv'
     manifest = read(ROOT / 'CANDIDATE.json')
+    if not archive_full74():
+        raise RuntimeError('Full74 cycle/data/DDR comparison failed')
     log = (ROOT / 'full74/run.log').read_text(errors='replace')
     final = re.search(r'^PASS P125_CPU74 (.+)$', log, re.M)
     counts = dict(re.findall(r'(\w+)=(\d+)', final.group(1))) if final else {}
@@ -297,6 +326,7 @@ if __name__ == '__main__':
     parser.add_argument('--simulate', action='store_true')
     parser.add_argument('--synth', action='store_true')
     parser.add_argument('--soc-synth', action='store_true')
+    parser.add_argument('--archive-full74', action='store_true')
     parser.add_argument('--refresh-testbench', action='store_true')
     parser.add_argument('--archive', action='store_true')
     args = parser.parse_args()
@@ -318,6 +348,8 @@ if __name__ == '__main__':
         synth()
     if args.soc_synth:
         raise SystemExit(soc_synth())
+    if args.archive_full74:
+        raise SystemExit(0 if archive_full74() else 1)
     if args.archive:
         before=BASE.read_text().splitlines(keepends=True)
         after=(ROOT/'P125AdaptiveCompute.sv').read_text().splitlines(keepends=True)

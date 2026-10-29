@@ -2,7 +2,7 @@
   "updated_at": "2026-10-29T18:00:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "CPU_SD_512B_PASS_ROUTE_DIAGNOSTIC_STOPPED_OPERAND_MODULE_PASS_FULL74_RUNNING",
+  "phase": "CPU_SD_512B_PASS_ROUTE_STOPPED_OPERAND_FULL74_PASS_SOC_SYNTHESIS_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -41,10 +41,9 @@
     "user_field_acceptance": "PENDING"
   },
   "active_run": {
-    "stage": "OPERAND_GROUPS_NEW_FULL74_SIM_ONLY_NOT_PHYSICAL_PASS",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/full74",
-    "budget_seconds": 900,
-    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json"
+    "stage": "OPERAND_GROUPS_SINGLE_SOC_SYNTHESIS_NOT_PHYSICAL_PASS",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/soc_synth_initialized",
+    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/FULL74_COMPARISON.json"
   },
   "latest_diagnostic_route": {
     "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
@@ -61,12 +60,19 @@
     "sta_bitstream_board": "PENDING"
   },
   "latest_operand_groups": {
-    "status": "MODULE_PASS_NEW_FULL74_RUNNING_NOT_SOC_OR_PHYSICAL_PASS",
+    "status": "MODULE_AND_NEW_FULL74_PASS_SOC_SYNTHESIS_RUNNING",
     "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json",
     "module_resources": {"lut": 14267, "ff": 38108, "lutram": 0, "drm": 0, "apm": 515},
     "module_deltas": {"lut": 116, "ff": 1536, "lutram": 0, "drm": 0, "apm": 0},
     "new_mapped_b_registers": 1536,
     "directed": "PASS_CYCLE_EXACT_DATA_BACKPRESSURE_RESET",
+    "full74": {"status": "PASS_NEW_CPU_FREERTOS_SIM_ONLY",
+      "evidence": "evidence/C10_OPERAND_GROUPS_20261029/FULL74_COMPARISON.json",
+      "compile_seconds": 97.953, "run_seconds": 560.141,
+      "ops": 74, "conv": 63, "detections": 4, "hardware_cycles": 5333296,
+      "ddr_aw_b_ar": [18406,18406,43447], "verified_bytes": 17555200,
+      "all_operation_markers_and_final_equal_baseline": true,
+      "clock_scope": "SIM_ONLY_CPU_UI170_NPU100_NOT_CPU125_NPU50_PHYSICAL"},
     "physical_gain": "PENDING_WHOLE_SOC_SYNTHESIS_AND_SAME_SEED_PLACE"
   },
   "latest_cpu_sd": {
@@ -108,7 +114,7 @@
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "Diagnostic Route intentionally stopped at2408.844seconds,28898unrouted/81734overused. Not a natural Route failure or STA result.",
-  "next_action": "Finish new Operand-group Full74; if PASS, one isolated wholeSoC synthesis and INIT audit, then one same-seed Place comparison. No Route retry, seed sweep, board or Push.",
+  "next_action": "Finish sole Operand-group wholeSoC synthesis, inspect actual FF groups/RAM and INIT; if qualified one same-seed Place comparison. No Route retry, seed sweep, board or Push.",
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",

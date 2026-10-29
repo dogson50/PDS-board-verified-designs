@@ -8,7 +8,7 @@ CPU指令驱动生产SD软件，经原生SD控制器/卡引脚模型、共享DMA
 
 Router原始pre-route估算WNS/TNS为-963/-5589、WHS/THS为-1797/-2227397，单位保留工具原值，不能当最终多角STA。此次中断未导出具体blocked-net名单；不能从窗口模块占比捏造网络根因。原始拥塞与阶段、输入SHA、停止过程见[RESULT](RESULT.json)、[实际Tcl](actual_route.tcl)、[Router日志](run_route.log)、[控制台中断审计](CONSOLE_INTERRUPT.json)。`wait_on_tasks`超时返回0、`stop_flow`未停止worker的实际过程全部保留，最终仅对核对过的独立worker控制台发Ctrl+C；CPU175 GUI PID63304保留。
 
-目前首选处理远距离B Operand分发：已定位1024/1536条Operand→APM边，几何P95为958，而27648条APM→shadow边P95为238；位置覆盖不完整且不是布线路长。唯一四行分组同沿寄存器候选增加1536FF、116LUT，模块DRM0/APM515不变、定向周期精确一致，新Full74进行中。四mesh同时有效，未证明可直接2:1 Folding。见[连线证据](../C10_PHYSICAL_ARCHITECTURE_20261029/CONNECTIVITY.json)及[模块映射](../C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json)。模块映射不代表整机物理收益。
+目前首选处理远距离B Operand分发：已定位1024/1536条Operand→APM边，几何P95为958，而27648条APM→shadow边P95为238；位置覆盖不完整且不是布线路长。唯一四行分组同沿寄存器候选增加1536FF、116LUT，模块DRM0/APM515不变、定向周期精确一致，新Full74已PASS且全部算子/周期/DDR与基准相同，整机综合进行中。四mesh同时有效，未证明可直接2:1 Folding。见[连线证据](../C10_PHYSICAL_ARCHITECTURE_20261029/CONNECTIVITY.json)及[候选结果](../C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md)。模块映射不代表整机物理收益。
 
 下一步仅按新Full74→一次整机综合/INIT审计→同Seed一次Place检验该候选；本轮Route授权已用完，不重复Route。完整payload/FatFs、真实SD卡/DDR PHY、摄像头预处理和真实NPU检测画框仍待验证。没有Route/完整STA前不生成交付bitstream，不上板、不Push。
 
