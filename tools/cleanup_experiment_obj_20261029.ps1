@@ -2,6 +2,21 @@ $ErrorActionPreference = 'Stop'
 
 $root = (Get-Location).Path
 $evidence = Join-Path $root 'evidence'
+$reportPath = Join-Path $evidence 'EXPERIMENT_CLEANUP_REPORT_20261029.json'
+$priorReport = $null
+if (Test-Path $reportPath) {
+    try { $priorReport = Get-Content -Raw $reportPath | ConvertFrom-Json }
+    catch { $priorReport = $null }
+}
+$priorRemovedCount = if ($priorReport) { [int]$priorReport.removed_count } else { 0 }
+$priorRemovedBytes = if ($priorReport) { [int64]$priorReport.removed_obj_bytes } else { 0 }
+$priorFirmwareBytes = if ($priorReport) { [int64]$priorReport.firmware_rebuildable_removed_bytes } else { 0 }
+$priorHistorical = if ($priorReport -and $priorReport.historical_removed) {
+    @($priorReport.historical_removed)
+} else { @() }
+$priorFirmware = if ($priorReport -and $priorReport.firmware_rebuildable_removed) {
+    @($priorReport.firmware_rebuildable_removed)
+} else { @() }
 $protectedNames = @(
     'c10_freertos_sim_only_20261029_r4f',
     'c10_freertos_sim_only_20261029_r13',
@@ -106,17 +121,19 @@ if (Test-Path $firmwareBuild) {
 
 $removedBytes = [int64](($removed | Measure-Object obj_bytes_before -Sum).Sum)
 $firmwareRemovedBytes = [int64](($firmwareRemoved | Measure-Object bytes -Sum).Sum)
+$firmwareRebuildableBytes = $priorFirmwareBytes + $firmwareRemovedBytes
 $report = [ordered]@{
     report = 'EXPERIMENT_CLEANUP_REPORT'
     updated_at = (Get-Date).ToString('o')
     worktree = $root
     policy = 'Whitelist-only; retain logs, RESULT, source/input hashes and protected r4f/r13/r17; no git clean or broad archive deletion'
-    removed_count = $removed.Count
+    removed_count = $priorRemovedCount + $removed.Count
     skipped_count = $skipped.Count
-    removed_obj_bytes = $removedBytes
-    removed_obj_gib = [math]::Round($removedBytes / 1GB, 3)
-    firmware_rebuildable_removed = $firmwareRemoved
-    firmware_rebuildable_removed_bytes = $firmwareRemovedBytes
+    removed_obj_bytes = $priorRemovedBytes + $removedBytes
+    removed_obj_gib = [math]::Round(($priorRemovedBytes + $removedBytes) / 1GB, 3)
+    historical_removed = @($priorHistorical + $removed)
+    firmware_rebuildable_removed = @($priorFirmware + $firmwareRemoved)
+    firmware_rebuildable_removed_bytes = $firmwareRebuildableBytes
     protected_paths = @(
         'evidence/c10_freertos_sim_only_20261029_r4f',
         'evidence/c10_freertos_sim_only_20261029_r13',
@@ -126,6 +143,12 @@ $report = [ordered]@{
         'A:/PDS-D750-lab-20261020/real175-seed2-decon0-route-h20-10'
     )
     removed = $removed
+    latest_run = [ordered]@{
+        removed_count = $removed.Count
+        skipped_count = $skipped.Count
+        obj_bytes = $removedBytes
+        firmware_rebuildable_removed_bytes = $firmwareRemovedBytes
+    }
     skipped = $skipped
     notes = @(
         'r4f was not modified',
@@ -137,7 +160,7 @@ $report = [ordered]@{
 
 $json = $report | ConvertTo-Json -Depth 12
 [IO.File]::WriteAllText(
-    (Join-Path $evidence 'EXPERIMENT_CLEANUP_REPORT_20261029.json'),
+    $reportPath,
     $json,
     [Text.UTF8Encoding]::new($false)
 )
