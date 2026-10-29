@@ -54,10 +54,12 @@ def main():
     candidate_root = args.candidate_root.resolve()
     capture_root = ROOT.parent / 'capture_fanout_r1'
     operand_root = ROOT.parent / 'operand_groups_r1'
-    if candidate_root not in (ROOT, capture_root, operand_root) or synth.parent != candidate_root or out.parent != candidate_root:
+    serial_root = ROOT.parent / 'serial_retire_r1'
+    if candidate_root not in (ROOT, capture_root, operand_root, serial_root) or synth.parent != candidate_root or out.parent != candidate_root:
         raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
-    full_path = (operand_root if candidate_root == operand_root else ROOT) / 'full74/RESULT.json'
+    full_path = ((serial_root / 'full74_r2/RESULT.json') if candidate_root == serial_root else
+                 (operand_root if candidate_root == operand_root else ROOT) / 'full74/RESULT.json')
     full = read(full_path)
     mapping = read(args.mapping)
     init = read(args.init_audit)
@@ -90,6 +92,19 @@ def main():
                 or result['full74_result_sha256'] != sha(full_path)
                 or full['sha256'] != sha(compute)):
             raise RuntimeError('same-source Operand Full74/mapping gate not met')
+    if candidate_root == serial_root:
+        module = read(serial_root / 'module_synth/RESULT.json')
+        compute = synth / 'P125AdaptiveCompute.sv'
+        directed = read(REPO / 'evidence/C10_SERIAL_RETIRE_20261029/DIRECTED.json')
+        if (result.get('variant') != 'SERIAL_DRAINED_ACCUMULATOR_RETIREMENT'
+                or not result.get('mapping_gate') or result.get('mapped_shadow_ff') != 0
+                or module['status'] != 'PASS_MODULE_MAPPING_ELIGIBLE_FULL74'
+                or not directed['status'].startswith('PASS_') or directed['candidate_sha256'] != sha(compute)
+                or result['resources']['drm'] > 392.5 or result['resources']['apm'] != 569
+                or result['deltas']['ff'] > -25000
+                or result['full74_result_sha256'] != sha(full_path) or full['sha256'] != sha(compute)
+                or full['overrides_sha256']['tb_graph74_freertos.sv'] != sha(serial_root / 'serial_full74_test/tb_graph74_freertos.sv')):
+            raise RuntimeError('same-source serial retirement functional/mapping gate not met')
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])

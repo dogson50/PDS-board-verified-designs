@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T22:19:00+08:00",
+  "updated_at": "2026-10-29T22:46:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "SERIAL_RETIRE_FULL74_PASS_SINGLE_SOC_SYNTHESIS_RUNNING_DEPLOYMENT_AND_DYNAMIC_INPUT_VALIDATION",
+  "phase": "SERIAL_RETIRE_SOC_SYNTHESIS_INIT_PASS_SD_WEIGHT_OPERATOR_COMPILATION",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -42,10 +42,10 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {"kind":"SOC_SYNTHESIS", "directory":"A:/PDS-D750-p125-c10-integration-20261028/experiments/serial_retire_r1/soc_synth_initialized", "candidate":"SERIAL_DRAINED_ACCUMULATOR_RETIREMENT", "budget_seconds":1800},
+  "active_run": {"kind":"VERILATOR_RUN", "directory":"A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_weight_operator/nominal", "scope":"REAL_SD_512B_WEIGHTS_ACTUAL_OP0_OTHER_ASSETS_SIM_ONLY", "budget_seconds":900},
   "current_authorization": {"new_candidate_route_only_after_function_synthesis_place_gain":true,"max_new_routes":1,"route_budget_minutes":[45,60],"repeat_old_route_or_seed_sweep":false,"board":false},
   "latest_deployment": {"evidence":"evidence/C10_DEPLOYMENT_20261029", "first_current_service_firmware":"PASS_NEW_FIRMWARE_SIM_ONLY_FULL74", "ops":74,"convolutions":63,"detections":4,"hardware_cycles":5336941,"ddr_aw_b_ar":[18440,18440,43533],"sim_clocks_mhz":{"cpu_ui":170,"npu":100},"sd_model_file_bytes":72378368,"reference_feature_rgb_loaded":false,"sd_fatfs_full_model_transfer":"PENDING", "two_actual_input_rtl_runs":"PENDING", "endpoint_rearm":"ONE_SHOT_UNTIL_RESET", "board":"PENDING"},
-  "latest_serial_retire": {"candidate_sha256":"5ee3555d7da0fdfc890d5401b2dc401ec2fc5a37767654132fcadddef18b6007", "status":"FULL74_PASS_SOC_SYNTHESIS_RUNNING", "directed":"PASS_416_TRANSACTION_EQUIVALENT_OUTPUTS_ALL3_MODES_K1_TO2304_RESET_BACKPRESSURE", "module":{"lut":13949,"ff":8915,"drm":0,"apm":515,"lutram":0},"module_delta":{"lut":-202,"ff":-27657,"drm":0,"apm":0,"lutram":0},"full74":{"status":"PASS_NUMERIC_GOLDEN_SERIAL_LIFETIME", "hardware_cycles":5646131,"cycle_delta_percent":5.7934,"ddr_aw_b_ar":[18440,18440,43533],"original_final_coverage_fail_preserved":true},"soc_gain":"NOT_YET_MEASURED", "evidence":"evidence/C10_SERIAL_RETIRE_20261029"},
+  "latest_serial_retire": {"candidate_sha256":"5ee3555d7da0fdfc890d5401b2dc401ec2fc5a37767654132fcadddef18b6007", "status":"SOC_SYNTHESIS_INIT_PASS_PLACE_PENDING", "directed":"PASS_416_TRANSACTION_EQUIVALENT_OUTPUTS_ALL3_MODES_K1_TO2304_RESET_BACKPRESSURE", "module":{"lut":13949,"ff":8915,"drm":0,"apm":515,"lutram":0},"module_delta":{"lut":-202,"ff":-27657,"drm":0,"apm":0,"lutram":0},"full74":{"status":"PASS_NUMERIC_GOLDEN_SERIAL_LIFETIME", "hardware_cycles":5646131,"cycle_delta_percent":5.7934,"ddr_aw_b_ar":[18440,18440,43533],"original_final_coverage_fail_preserved":true},"soc":{"seconds":808.344,"lut":102385,"ff":73140,"drm":392.5,"lutram":9521,"apm":569,"ff_delta":-27579,"lut_delta":67,"mapped_shadow_ff":0,"boot_init":"PASS_STATIC_USED_WORDS_LANES_ADDRESSES","ram_hierarchy_changes":0,"same_domain_setup_estimate_ns":{"cpu125":0.785,"npu50":8.643}}, "physical_gain":"NOT_YET_MEASURED", "evidence":"evidence/C10_SERIAL_RETIRE_20261029"},
   "latest_dma_owner": {
     "status": "REJECTED_NO_MODULE_RESOURCE_TIMING_NET_GAIN",
     "evidence": "evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md",

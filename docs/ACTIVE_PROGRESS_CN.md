@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-29：真实装载接入，串行 retirement 通过模块门禁
+## 2026-10-29：串行 retirement 整机综合与实际 Boot INIT 通过
+
+- 唯一整机综合808.344秒完成：LUT102385（+67）、FF73140（-27579）、DRM392.5/LUTRAM9521/APM569不变；实际shadow FF为0，逐层RAM实例增减为0。原CPU125/NPU50、ENABLE_NPU=1、Cache/PLL/FDC/全部外设保持同源。48个Boot RAM的13354个有效word、写位线及14bit地址静态解码通过，非仅文件存在。
+- 综合估算CPU125/NPU50同域Setup为+0.785/+8.643ns；仍有RGMII跨域Setup、CPU→DDR Hold等未解决项，不等于STA PASS。实际收益是减少计算快照/控制/时钟通信，尚无Place收益，不能称为可布通候选。下一步仅允许一次Seed5/decon1 Place对照，不重跑综合。
+- P0先推进真实512B首层权重的CPU→SD卡引脚→控制器→共享DMA→DDR→CPU CRC→实际op0 Golden。首次Verilator编译因不支持多级defparam失败，保留`deployment_r1/sd_weight_operator/compile_failure_r1`；隔离复制仅把INIT_PRECLOCKS默认64000改80以绑定既定测试参数，生产RTL和SD协议不变。修复后76.750秒编译通过，正在原生SD初始化，尚未执行PASS。
+
+## 2026-10-29：真实装载接入，串行 retirement 通过模块门禁（历史执行点）
 
 - 串行retirement新Full74已PASS，当前唯一重任务为 `serial_retire_r1/soc_synth_initialized` 整机综合。三模式定向对照416个结果逐位一致，含K1/2/33/2304、signed24溢出、背压、半途及阻塞输出复位。PDS模块101秒：FF36572→8915、LUT14151→13949、DRM0/APM515不变；删除shadow快照而保留APM累加状态，以禁止下一命令覆盖来换取27,657个FF净收益。整机收益、Place/Route均尚未证明。
 - 新Full74保持全部74项数值Golden、四个检测和DDR AW/B/AR18440/18440/43533；硬件5336941→5646131周期（+5.7934%），运行519.203秒。首轮最终FAIL只因旧测试强制region1出现读写重叠；隔离修订改为该region必须零重叠，保留所有物理端口/数据/Phase/Fence断言，并新增输出存活期间禁止新命令/feed。旧FAIL与测试差异均保留，详见 `evidence/C10_SERIAL_RETIRE_20261029/FULL74_COMPARISON.json`。
