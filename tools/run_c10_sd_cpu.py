@@ -160,8 +160,22 @@ def main():
     ap.add_argument('--prepare', action='store_true')
     ap.add_argument('--run', action='store_true')
     ap.add_argument('--refresh-fixture', action='store_true')
+    ap.add_argument('--archive-result', action='store_true')
     args = ap.parse_args()
     out = ROOT
+    if args.archive_result:
+        record=json.loads((out/'RESULT.json').read_text())
+        latest=record['steps'][-5:]
+        if ([row['name'] for row in latest]!=['vlib','compile','nominal','bresp','corrupt']
+                or any(row['exit_code']!=0 or not row['passed'] for row in latest)
+                or record['status']!='PASS_CPU_SD_RAW_LBA_DDR_MODEL_CRC_WITH_TWO_NEGATIVES'):
+            raise RuntimeError('latest strict qualification is incomplete')
+        record['historical_steps_not_latest_qualification']=record.get('historical_steps_not_latest_qualification',[])+record['steps'][:-5]
+        record['steps']=latest
+        record['latest_qualification_scope']='Only these five steps establish current PASS; earlier attempts are retained separately.'
+        write(out/'RESULT.json',record)
+        write(EVIDENCE/'RESULT.json',record)
+        return
     if args.prepare:
         out.mkdir(exist_ok=False)
         data = (REPO/'evidence/C10_SD_CONTROLLER_DDR_20261029/payload.bin').read_bytes()

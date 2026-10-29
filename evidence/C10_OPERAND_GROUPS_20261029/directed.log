@@ -1,0 +1,31 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\operand_groups_r1\directed\modelsim.ini -onfinish stop work.tb_c10_operand_groups -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/directed/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {OPERAND_GROUPS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 17:28:47 on Oct 29,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_c10_operand_groups(fast)
+# Loading work.P125AdaptiveComputeRef(fast)
+# Loading work.P125AdaptiveCompute(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/directed/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {OPERAND_GROUPS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# OPERAND_GROUPS_PASS cycles=9673 commands=17 feeds=7384 outputs=512 stalls=293 overlap=0
+# ** Note: $finish    : A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/tb_operand_groups.sv(292)
+#    Time: 193460 ns  Iteration: 1  Instance: /tb_c10_operand_groups
+# Break at A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/tb_operand_groups.sv line 292
+# 0
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# quit -code 0
+# End time: 17:29:03 on Oct 29,2026, Elapsed time: 0:00:16
+# Errors: 0, Warnings: 0

@@ -1,5 +1,20 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-29 18:00：诊断Route按预算中止，唯一Operand分组候选通过模块筛选
+
+- CPU125/NPU50完整fanout128候选：LUT102318、FF100719、LUTRAM9521、DRM392.5等效、APM569。唯一诊断Route从原placed ADF直接运行2408.844秒，无综合/Map/Place重复；时钟网络布通，普通网络221133条，第38轮仍28898未布线、81734处过用。10/20/30分钟分别剩72264/51402/37336条，虽持续改善但未接近布通，按40分钟预算主动停止。不是自然Route FAIL或PASS，无最终STA/bitstream/BOARD。原VM/SYN ADF/placed ADF哈希不变。
+- 工具`wait_on_tasks`超时仅警告且Tcl返回0，`stop_flow`未停止worker；先保存原日志/项目/拥塞数据，再核对独立控制台，仅向本次worker发Ctrl+C，CPU175 GUI PID63304未动。`Flow-0189`属于主动中断后果。完整实际脚本和控制证据见`evidence/C10_DIAGNOSTIC_ROUTE_20261029/RESULT.json`，不以框架退出码冒充自然路由失败。
+- 真实几何连线中Operand→APM已定位1024/1536条边，P95距离958；APM→27648 shadow P95为238。B分发比局部shadow边更值得优先处理，但几何距离不是已布线路长或具体阻塞网因果。未证明四mesh有一半空闲，故不直接砍半APM。
+- 唯一隔离B Operand四行分组候选：定向测试17命令、9673周期、512结果及反压/reset逐周期一致；模块PDS123.563秒，LUT14151→14267、FF36572→38108、DRM0/APM515不变，1536新增FF均保留。正在执行新Full74，不能继承旧计算PASS或预先宣称物理改善；若通过才一次整机综合和同Seed5/decon1 Place，不再Route。
+- CPU→SD→DDR512B三项PASS及退出门禁已本地提交`c17a469`；资格仍为raw-LBA/RTL_DDR_MODEL，不是FreeRTOS/FatFs/完整payload/SD驱动C10或实板。已审计清理4个结束的ModelSim库、97文件、202752720字节，逐文件SHA与删除清单一致；物理数据库/Golden/原始失败/固件保留。详见本轮Summary与清理报告。下方按时间保存历史状态，不代表当前在途任务。
+
+## 2026-10-29 17:13：CPU原生SD装载闭环通过，启动唯一诊断Route
+
+- 新增CPU指令→生产`sdio.c`/`c10_payload_load_sd`→AXI2SD/native SD卡模型→共享DMA→DDR模型→CPU uncached逐字节CRC闭环：512B、LBA`0x123`、CPU地址`0x90400000`、DDR-local`0x10400000`，CRC`4811590c`。正常测试5307908周期，13条SD命令、1扇区、1次AW/B、512次CPU读回；BRESP注错及第17字节破坏均由真实软件拒绝。严格退出语义重跑三项均exit0且有独立完成标记；另4项退出门禁覆盖正常、fatal、缺标记、超时，异常均exit1。
+- 初始阻塞属于测试平台绑定：r17私有应用复位CPU不适用于Boot测试，现绑定未修改的正式综合源集；32bit标记在真实CSR写入握手观测。测试专用`INIT_PRECLOCKS=80`替代板级64000，其余原生SD命令、数据、CRC未绕过；初始化仍约524万CPU周期。此资格是CPU/raw-LBA/RTL_DDR_MODEL，非FreeRTOS任务、FatFs、80MB、SD驱动C10推理或BOARD。
+- 证据及复现：`evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md`。旧失败保留于外部实验`sd_cpu_payload_r1/diagnostics`，冻结V1驱动/loader未改。
+- 最新用户授权覆盖此前20%Place门槛：正确INIT的fanout128候选已于17:13在`capture_fanout_r1/diagnostic_route_r1`从相同placed ADF直接启动一次Route；硬预算40分钟，按实际进展原生停止，不重新综合/Place、不改Seed/约束。资源仍LUT102318、FF100719、LUTRAM9521、DRM392.5、APM569；Route/STA/bitstream/BOARD结果尚未取得。CPU175 GUI PID63304保持。
+
 ## 2026-10-29 16:04：N34513唯一物理对照完成，局部改善不足以进入Route
 
 - CPU125/NPU50、392.5 DRM正确INIT基线保持；本轮局部候选整机LUT102318（+190）、LUTRAM9521、APM569，RAM逐层级变化为0。N34513的27648个shadow CE从单驱动变为217驱动、每路最多128负载，Device Map仍保留复制，没有改运算、存储或周期合同。

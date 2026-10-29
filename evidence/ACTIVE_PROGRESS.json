@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T16:04:00+08:00",
+  "updated_at": "2026-10-29T18:00:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "N34513_PHYSICAL_COMPARISON_COMPLETE_PARTIAL_GAIN_GATE_NOT_MET_NO_ROUTE",
+  "phase": "CPU_SD_512B_PASS_ROUTE_DIAGNOSTIC_STOPPED_OPERAND_MODULE_PASS_FULL74_RUNNING",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -40,7 +40,45 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": null,
+  "active_run": {
+    "stage": "OPERAND_GROUPS_NEW_FULL74_SIM_ONLY_NOT_PHYSICAL_PASS",
+    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/full74",
+    "budget_seconds": 900,
+    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json"
+  },
+  "latest_diagnostic_route": {
+    "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
+    "evidence": "evidence/C10_DIAGNOSTIC_ROUTE_20261029/RESULT.json",
+    "seconds": 2408.844, "iteration": 38, "total_nets": 221133,
+    "unrouted": 28898, "overused": 81734,
+    "clock_route": "ZERO_UNROUTED_NOT_FULL_ROUTE_PASS",
+    "protected_source_hashes_unchanged": true,
+    "pre_route_timing_raw": {"wns": -963, "tns": -5589, "whs": -1797, "ths": -2227397,
+      "scope": "TOOL_RAW_UNITS_NOT_FINAL_MULTICORNER_STA"},
+    "individual_blocked_net_names": "NOT_EXPORTED_BY_INTERRUPTED_RUN",
+    "stop_method": "SNAPSHOT_THEN_CTRL_C_VERIFIED_ISOLATED_WORKER_CONSOLE",
+    "route_retry_authorized": false,
+    "sta_bitstream_board": "PENDING"
+  },
+  "latest_operand_groups": {
+    "status": "MODULE_PASS_NEW_FULL74_RUNNING_NOT_SOC_OR_PHYSICAL_PASS",
+    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json",
+    "module_resources": {"lut": 14267, "ff": 38108, "lutram": 0, "drm": 0, "apm": 515},
+    "module_deltas": {"lut": 116, "ff": 1536, "lutram": 0, "drm": 0, "apm": 0},
+    "new_mapped_b_registers": 1536,
+    "directed": "PASS_CYCLE_EXACT_DATA_BACKPRESSURE_RESET",
+    "physical_gain": "PENDING_WHOLE_SOC_SYNTHESIS_AND_SAME_SEED_PLACE"
+  },
+  "latest_cpu_sd": {
+    "status": "PASS_CPU_SD_RAW_LBA_DDR_MODEL_CRC_WITH_TWO_NEGATIVES",
+    "evidence": "evidence/C10_SD_CPU_PAYLOAD_20261029/RESULT.json",
+    "bytes": 512, "crc32": "4811590c", "cpu_cycles": 5307908,
+    "commands": 13, "sectors": 1, "cpu_readbacks": 512,
+    "bresp_negative": "PASS_FIRMWARE_REJECTS", "corruption_negative": "PASS_FIRMWARE_CRC_REJECTS",
+    "simulator_exit_gate": "PASS_NORMAL_FATAL_MISSING_MARKER_TIMEOUT",
+    "simulation_acceleration": "SD_INIT_PRECLOCKS_80_VS_HARDWARE64000",
+    "freertos_fatfs_full_payload_c10_board": "PENDING_NOT_CLAIMED"
+  },
   "experiment_policy": {
     "order": ["MODULE_FUNCTION", "MODULE_SYNTHESIS", "FULL74", "SOC_SYNTHESIS", "PLACEMENT", "CONTROLLED_ROUTE"],
     "exploratory_soc_drm_max": 395,
@@ -63,14 +101,14 @@
   },
   "current_blockers": [
     "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
-    "Preserved baseline is392.5DRM/338.68percent congestion. N34513 fanout128 candidate remains392.5DRM, worst297.40percent with82 windows over100percent: physical improvement gate not met, no Route",
+    "fanout128 diagnostic Route stopped at40min with28898unrouted/81734overused; no Route PASS. Single authorized Route used, no retry. Operand groups module passes, wholeSoC physical improvement unproven",
     "Boot lane/address/INIT r2 audit passes with explicit replicated-flop proof; retain initial checker FAIL. Worst new window is shared DMA55percent/compute26percent/chain_writer17percent with local DRM/APM100percent",
     "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "N34513 fanout optimization is mapped correctly but sole placement comparison improves worst congestion only12.1885percent to297.40percent and overlimit windows66to82; no Route. This is a physical screening rejection, not functional or Route failure.",
-  "next_action": "Preserve initialized392.5DRM baseline and isolated fanout128 evidence. No further placement parameter sweep or blind Route. Next inexpensive work is read-only attribution of actual shared-DMA/compute/chain_writer hotspot and port/connectivity demand before proposing any new physical run. No Full74 rebuild, board or Push.",
+  "last_failure": "Diagnostic Route intentionally stopped at2408.844seconds,28898unrouted/81734overused. Not a natural Route failure or STA result.",
+  "next_action": "Finish new Operand-group Full74; if PASS, one isolated wholeSoC synthesis and INIT audit, then one same-seed Place comparison. No Route retry, seed sweep, board or Push.",
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",
@@ -78,7 +116,7 @@
     "placed_coarse_regions": 9,
     "module_seconds": [118.719,114.343,112.797],
     "inverse_attribute": "REJECTED_NO_FANOUT_IMPROVEMENT",
-    "positive_attribute": "PASS_MAPPING_INIT_PLACEMENT_PHYSICAL_GATE_NOT_MET_NO_ROUTE",
+    "positive_attribute": "PASS_MAPPING_INIT_PLACE_DIAGNOSTIC_ROUTE_STOPPED_NOT_PASS",
     "module_lut_baseline_positive": [13924,14151],
     "module_ff_baseline_positive": [36563,36572],
     "module_drm_apm_unchanged": [0,515],
@@ -102,8 +140,9 @@
       "worst_congestion_percent": [338.68,297.4], "reduction_percent": 12.188497,
       "windows_over_100_percent": [66,82], "wire_length_raw": [2668819,2499214],
       "placer_wns_tns_candidate_raw": [-1240,-7322], "route_allowed": false,
+      "route_authorization": "USER_SINGLE_ISOLATED_DIAGNOSTIC_40MIN_NOT_PRODUCTION_PASS",
       "evidence": "evidence/C10_CAPTURE_FANOUT_20261029/PLACEMENT_COMPARISON.json"},
-    "placement_route_sta_bitstream_board": "PLACEMENT_COMPLETE_ROUTE_NOT_STARTED_STA_BITSTREAM_BOARD_PENDING"
+    "placement_route_sta_bitstream_board": "PLACEMENT_COMPLETE_DIAGNOSTIC_ROUTE_STOPPED_STA_BITSTREAM_BOARD_PENDING"
   },
   "latest_decon3": {
     "status": "REJECTED_CONGESTION_WORSE_NOT_ROUTE_FAIL",

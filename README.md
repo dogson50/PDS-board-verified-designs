@@ -1,8 +1,14 @@
 # D750 完整 SoC V1
 
-当前独立封存分支：`feat/d750-soc125-host-yunet-v1`。本版已通过真实 FPGA 测试，用户现场确认 HDMI 实时视频、动态人脸框、连续画面和 LCD/GT911 触摸操作正常。`main` 保留原正式版本，本分支不合入 main，不创建 Tag/Release。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。CPU/FreeRTOS驱动完整74算子已通过SIM_ONLY Golden；新增CPU→原生SD控制器→共享DMA→DDR模型512B CRC及两项故障注入通过。当前完整候选DRM392.5/415，已Place，正在进行唯一一次限时诊断Route；尚无新Route/STA/bitstream/实板资格。
 
-**人脸检测及画框由 Windows 主机 YuNet 完成；FPGA NPU 执行独立真实计算，尚不是板载 NPU 人脸识别。** 本轮仅封存 V1，不启动 V2。
+入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [CPU/SD/DDR证据与复现](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
+
+## 冻结V1历史成果
+
+独立封存分支：`feat/d750-soc125-host-yunet-v1`。V1已通过真实 FPGA 测试，用户现场确认 HDMI 实时视频、动态人脸框、连续画面和 LCD/GT911 触摸操作正常。`main`保留原正式版本，不合并、不创建Tag/Release。
+
+**V1人脸检测及画框由 Windows 主机 YuNet 完成；FPGA NPU 执行独立真实计算，尚不是板载 NPU 人脸识别。** 以下为冻结V1成果，不能转作C10新候选实板资格。
 
 ## 配置与实测
 

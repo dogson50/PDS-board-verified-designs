@@ -1,0 +1,54 @@
+{
+  "status": "PASS_CYCLE_EXACT_B_OPERAND_AND_COMPUTE_DIRECTED_NOT_FULL74",
+  "stages": [
+    {
+      "stage": "vlib",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\directed\\modelsim.ini",
+        "+define+VERILATOR",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\baseline.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\P125AdaptiveCompute.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\tb_operand_groups.sv"
+      ],
+      "log_sha256": "22849f7c4d481a6a73e3f817c8442642e35d600977ce612f10130b3854575c38"
+    },
+    {
+      "stage": "simulate",
+      "exit_code": 0,
+      "seconds": 15.86,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\directed\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_operand_groups",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/directed/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {OPERAND_GROUPS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "2a76951af7f4a49363657d89e29d8be6b87488201ef7ae997037283e41709618"
+    }
+  ],
+  "candidate_sha256": "90468f9d5b83df31eb68400b6036afa2a6b54e414eb28757f4a5f11dabc9ecc2",
+  "tb_sha256": "a411fae5bbddf621cd74e2db85d485b67ab85fe8c353e009f4d56b752817c606",
+  "mac_model": "PRODUCTION_SIGNED_BEHAVIORAL_APM_PATH_NOT_VENDOR_PRIMITIVE",
+  "scope": "all3modes,K1to2304,output stalls,overlap,reset; formal frozen graph74 prohibits accumulate/defer; no new Full74 qualification"
+}

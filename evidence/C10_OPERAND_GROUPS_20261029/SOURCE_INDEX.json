@@ -1,0 +1,18 @@
+{
+  "directory": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1",
+  "source_commit": "c17a4692b1d8881900e79b5d9c3920ac96fa406a",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\capture_fanout_r1\\soc_synth_initialized\\P125AdaptiveCompute.sv": "356cb5a2d27123e9c17b4c12be53ab80f30015f31383d393ed5d55337559f5f7",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\P125AdaptiveCompute.sv": "90468f9d5b83df31eb68400b6036afa2a6b54e414eb28757f4a5f11dabc9ecc2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\operand_groups_r1\\tb_operand_groups.sv": "a411fae5bbddf621cd74e2db85d485b67ab85fe8c353e009f4d56b752817c606",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0"
+  },
+  "generator_sha256": "ea67d38a0cef63f5b296dbfa28df9a984090f33a80a7a0a578712d2b98d38332",
+  "first_failure": "directed_rejected_outside_frozen_defer_contract/simulate.log",
+  "first_failure_reason": "Test requested accumulate/defer prohibited by the unchanged frozen graph74 assertion; test corrected, RTL/Golden not changed.",
+  "reproduction": [
+    "py -3 tools/run_c10_operand_groups.py --prepare --simulate",
+    "py -3 tools/run_c10_operand_groups.py --synth --archive"
+  ]
+}
