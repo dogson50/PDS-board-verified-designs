@@ -4,6 +4,7 @@
 
 - CPU125执行正式FatFs/SDIO，经SD命令/数据引脚、共享DMA和DDR，对完整18,342,912B MODEL.SEG的实际权重区和尾部各读取4KiB；正常153.063秒、三次DMA、AW/B/AR=16/16/2048，CPU逐word读回CRC和全部8192B/guard/EOF通过。BRESP110.297秒、数据破坏113.328秒均被固件拒绝。同一9808B固件和已编译CPU/DDR库复用，非全模型/FreeRTOS/NPU/BOARD资格。
 - 首次尾部错误经ModelSim及Verilator观察定位为卡模型CMD12未取消在途旧块；只修测试卡模型generation取消，生产RTL/固件/CRC/Golden不改。r1～r4失败、r5三项结果与完整FAT镜像SHA全部保留，见`evidence/C10_NATIVE_MODEL_CARD_20261030/SUMMARY_CN.md`。完整72,378,368B装载仍须真实写入54,035,456B ZERO并全量CPU CRC，不能拼接旧SIM_ONLY Full74宣布通过；本轮无新物理候选或EDA。
+- 里程碑本地提交8e19700。白名单只清理r1～r5顶层10个start/main.o，共51,600逻辑字节；A盘窗口净增53,248B。删除清单、计数、字节、文件不存在及57项保留SHA独立复核通过，报告`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_NATIVE_CARD.json`。所有ModelSim共享库、r3失败Verilator对象/可执行文件、FAT镜像、固件、源码和成功/失败记录保留，不清理可复用库以制造释放量。
 
 ## 2026-10-30：装载CRC真实CPU加速通过
 
