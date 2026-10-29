@@ -1,0 +1,26 @@
+{
+  "status": "RETAIN_PHYSICAL_EVIDENCE_NO_NEW_DELETION",
+  "scope": "OPERAND_GROUPS_SINGLE_PLACE_AND_READONLY_PHYSICAL_REVIEW",
+  "removed_files": 0,
+  "removed_file_bytes": 0,
+  "removed_paths": [],
+  "retained": [
+    "operand_groups_r1 source, Full74 executable/results and Golden references",
+    "all baseline/candidate synthesis and placed ADF, VM, SNR, DMR, PLR, CGS and logs",
+    "physical_review PCF and placed coarse-timing report databases",
+    "fanout128 diagnostic Route interruption evidence",
+    "V1, CPU175, main, Touch, upstream C10 and Git/Codex history"
+  ],
+  "prior_cleanup_reaudit": [
+    {"report": "EXPERIMENT_CLEANUP_REPORT_20261029_DELIVERY.json", "declared_files": 97, "audited_files": 97, "declared_bytes": 202752720, "audited_bytes": 202752720, "paths_still_present": 0},
+    {"report": "EXPERIMENT_CLEANUP_REPORT_20261029_OPERAND.json", "declared_files": 274, "audited_files": 274, "declared_bytes": 183520327, "audited_bytes": 183520327, "paths_still_present": 0}
+  ],
+  "prior_total_files": 371,
+  "prior_total_bytes": 386273047,
+  "prior_bytes_counted_as_new_savings": false,
+  "volume_free_before_review_bytes": {"A": 235417419776, "C": 46276509696, "D": 81471361024},
+  "volume_free_at_audit_bytes": {"A": 234681307136, "C": 46255194112, "D": 81832878080},
+  "volume_delta_is_cleanup_savings": false,
+  "protected_cpu175_pid": 63304,
+  "note": "Read-only PDS reports create reproducible caches, but these caches currently contain required physical evidence and are retained. No recursive deletion or traversal across links."
+}

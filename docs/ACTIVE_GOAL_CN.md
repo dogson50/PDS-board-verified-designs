@@ -1,6 +1,12 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 2026-10-29 快速收敛要求（覆盖旧实验顺序）
+## 当前执行点：Operand Groups撤下，聚焦共享DMA互连
+
+CPU125/NPU50、ENABLE_NPU=1、完整74算子及全部原外设不变。Operand Groups唯一Seed5/decon1 Place已完成，全局最坏拥塞297.40%→460.32%、估计线长2499214→2658536；撤下该隔离候选，保留Full74/资源/原始物理证据。正式RTL未替换，继续以fanout128作为现有较优物理参照，原正确Boot INIT的392.5 DRM基线保持冻结。
+
+本轮不再Seed Sweep、Place或Route；下方旧Route授权已执行完毕，不是新的许可。下一项仅优先定位共享DMA的256bit写数据选择及32bit掩码与Compute/Chain Writer交界的实际负载、距离和握手，之后再决定局部架构实验。最短交付顺序为：改善共享互连→同源功能/资源及一次Place资格→获准的受控Route→真实多角STA/CDC/IO→同源bitstream→授权板测。真实SD/FreeRTOS完整payload与摄像头预处理/检测框路径仍须补齐，不能用SIM_ONLY替代。
+
+## 2026-10-29 历史执行要求（本轮已完成，非新增授权）
 
 最新授权：先完成CPU指令→生产SD驱动→真实SD控制器→共享DMA/DDR模型→CPU uncached CRC的512B正常、BRESP、破坏数据测试；严格记录退出码与FAIL。随后对正确INIT的fanout128已Place候选做一次40分钟上限诊断Route，不再以20%拥塞改善作为绝对禁令。不重跑综合/Place，不扫Seed；连续两段10分钟改善不足1%且未布线>1000或不可恢复错误时原生停止，保存中止证据。结合真实Router选择唯一结构改造；不Push、不占板。
 

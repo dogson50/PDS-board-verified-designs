@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-29T18:30:00+08:00",
+  "updated_at": "2026-10-29T18:58:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "CPU_SD_512B_PASS_ROUTE_STOPPED_OPERAND_SOC_INIT_PASS_SINGLE_PLACE_RUNNING",
+  "phase": "OPERAND_GROUPS_REJECTED_AFTER_SINGLE_PLACE_DMA_INTERCONNECT_NEXT_NO_ROUTE_AUTHORIZATION",
   "github_push_allowed": false,
   "main_merge_allowed": false,
   "tag_release_allowed": false,
@@ -18,14 +18,16 @@
              "npu_hz": 50000000, "enable_npu": 1,
              "cpu_cache_changed": false, "r0_diagnostic_return": false,
              "frequency_policy": "CPU125_NPU50_FULL_SOC_CURRENT_BASELINE_PERFORMANCE_STAGE2_CPU150_CPU175_NPU100"},
-  "candidate": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth_initialized_r1",
+  "candidate": "A:/PDS-D750-p125-c10-integration-20261028/experiments/capture_fanout_r1/soc_synth_initialized",
+  "candidate_scope": "BEST_EXISTING_PHYSICAL_REFERENCE_NOT_ROUTE_QUALIFIED",
+  "frozen_correct_init_candidate": "A:/PDS-D750-p125-c10-integration-20261028/experiments/boot_read_ports_r1/soc_synth_initialized_r1",
   "frozen_comparison_baseline": "A:/PDS-D750-p125-c10-integration-20261028",
   "checks": {
-    "soc_synthesis": "PASS_SYNTHESIS_ONLY_INITIALIZED_R1_906_222_SECONDS",
-    "synthesis_resources": {"lut": "102128/159800", "lutram": "9521/39500", "ff": "100499/319600", "drm": "392.5/415", "apm": "569/740"},
-    "synthesis_fmax": {"soc_clk_125_mhz": 139.334, "npu_clk_50_mhz": 86.9112, "scope": "SYNTHESIS_ESTIMATE_NOT_STA_PASS"},
+    "soc_synthesis": "PASS_SYNTHESIS_ONLY_FANOUT128_828_281_SECONDS",
+    "synthesis_resources": {"lut": "102318/159800", "lutram": "9521/39500", "ff": "100719/319600", "drm": "392.5/415", "apm": "569/740"},
+    "synthesis_timing": {"cpu_same_domain_setup_ns": 0.789, "npu_same_domain_setup_ns": 8.496, "scope": "SYNTHESIS_ESTIMATE_NOT_STA_PASS"},
     "boot_init": "PASS_STATIC_13354_USED_WORD_INIT_PLANES_48_DRM_NOT_CONNECTIVITY_OR_BOARD",
-    "placement": "PASS_INITIALIZED_R1_607_047_SECONDS_CONGESTION338_68_PERCENT_66_OVERLIMIT_NO_ROUTE",
+    "placement": "PASS_PLACE_ONLY_FANOUT128_297_40_PERCENT_82_OVERLIMIT_NOT_ROUTE_QUALIFIED",
     "mac_dma_modelsim": "PASS_DIRECTED",
     "endpoint_verilator": "PASS_DIRECTED_SIM_COPY",
     "full74_with_soc_dma": "PASS_CPU_FREERTOS_SIM_ONLY_FULL74",
@@ -34,18 +36,13 @@
     "sd_writer_axi_ddr_readback": "PASS_RTL_AXI_DDR_MODEL_NOT_SD_CONTROLLER_OR_BOARD",
     "sd_controller_axi_ddr_readback": "PASS_512B_NATIVE_SD_CARD_MODEL_NOT_BOARD",
     "cdc_io_review": "PENDING",
-    "pnr_multicorner_sta": "PENDING_INITIALIZED_BASELINE_NO_ROUTE",
+    "pnr_multicorner_sta": "PENDING_DIAGNOSTIC_ROUTE_STOPPED_NOT_FINAL_FAIL_OR_PASS",
     "bitstream": "PENDING",
     "board_cpu_ddr_coremark_npu": "PENDING",
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {
-    "stage": "OPERAND_GROUPS_SINGLE_SAME_SEED_PLACE_NOT_ROUTE_OR_STA",
-    "directory": "A:/PDS-D750-p125-c10-integration-20261028/experiments/operand_groups_r1/placement_r1",
-    "budget_seconds": 900,
-    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/SOC_SYNTHESIS.json"
-  },
+  "active_run": null,
   "latest_diagnostic_route": {
     "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
     "evidence": "evidence/C10_DIAGNOSTIC_ROUTE_20261029/RESULT.json",
@@ -61,8 +58,10 @@
     "sta_bitstream_board": "PENDING"
   },
   "latest_operand_groups": {
-    "status": "MODULE_FULL74_SOC_SYNTHESIS_INIT_PASS_SINGLE_PLACE_RUNNING",
-    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/MODULE_SYNTHESIS.json",
+    "status": "REJECTED_GLOBAL_CONGESTION_AND_WIRE_LENGTH_REGRESSION",
+    "evidence": "evidence/C10_OPERAND_GROUPS_20261029/PLACEMENT_COMPARISON.json",
+    "selected": false,
+    "rollback": "ISOLATED_CANDIDATE_DESELECTED_FORMAL_RTL_NEVER_REPLACED_ALL_EVIDENCE_RETAINED",
     "module_resources": {"lut": 14267, "ff": 38108, "lutram": 0, "drm": 0, "apm": 515},
     "module_deltas": {"lut": 116, "ff": 1536, "lutram": 0, "drm": 0, "apm": 0},
     "new_mapped_b_registers": 1536,
@@ -79,7 +78,29 @@
     "soc_same_domain_setup_estimate_ns": {"cpu125": 0.755, "npu50": 8.499},
     "soc_b_pair_ports": {"ports": 1024, "drivers": 256, "max_load": 4, "mismatches": 0},
     "boot_init": "PASS_STATIC_13354_WORDS_48_RAM_LANES_ADDRESSES",
-    "physical_gain": "PENDING_SAME_SEED_PLACE_COMPARISON"
+    "physical_gain": {
+      "place_seconds": 632.125, "seed": 5, "decongestion": 1,
+      "parent_candidate_worst_percent": [297.4,460.32],
+      "parent_candidate_windows_over100": [82,74],
+      "parent_candidate_windows_over200": [21,19],
+      "parent_candidate_wirelength_raw": [2499214,2658536],
+      "parent_candidate_placer_wns_raw": [-1240,-1240],
+      "parent_candidate_placer_tns_raw": [-7322,-6837],
+      "matched_b0_b1_edges_each": 352,
+      "parent_candidate_b0_p95_geometry": [988,471],
+      "parent_candidate_b1_p95_geometry": [988,399],
+      "located_new_group_ff": 1536,
+      "net_physical_benefit": false,
+      "route": "NOT_RUN_NOT_AUTHORIZED"
+    },
+    "placed_coarse_timing": {
+      "evidence": "evidence/C10_OPERAND_GROUPS_20261029/PLACED_TIMING.json",
+      "parent_candidate_cpu_setup_ns": [0.591,0.799],
+      "parent_candidate_npu_setup_ns": [1.399,0.956],
+      "parent_candidate_phy0rxc_refclk_setup_ns": [-0.891,-0.891],
+      "parent_candidate_cpu_ddr_fast_hold_ns": [-1.687,-1.832],
+      "scope": "PLACED_COARSE_DELAY_NOT_ROUTED_STA"
+    }
   },
   "latest_cpu_sd": {
     "status": "PASS_CPU_SD_RAW_LBA_DDR_MODEL_CRC_WITH_TWO_NEGATIVES",
@@ -113,14 +134,14 @@
   },
   "current_blockers": [
     "r17 CPU/FreeRTOS SIM_ONLY Full74 is frozen PASS; 512B native SD controller/card model to DDR is now PASS, physical card/DDR PHY and board remain PENDING",
-    "fanout128 diagnostic Route stopped at40min with28898unrouted/81734overused; no Route PASS. Single authorized Route used, no retry. Operand groups module passes, wholeSoC physical improvement unproven",
+    "fanout128 diagnostic Route stopped at40min with28898unrouted/81734overused; no Route PASS. Single authorized Route used, no retry. Operand Groups rejected after sole Place: worst297.4->460.32percent and wirelength+6.37percent",
     "Boot lane/address/INIT r2 audit passes with explicit replicated-flop proof; retain initial checker FAIL. Worst new window is shared DMA55percent/compute26percent/chain_writer17percent with local DRM/APM100percent",
     "Synthesis estimates still show CDC/RGMII and DDR Hold violations; not physical STA PASS",
     "No new qualified P&R/multicorner STA, bitstream, board NPU or dynamic camera inference result"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Diagnostic Route intentionally stopped at2408.844seconds,28898unrouted/81734overused. Not a natural Route failure or STA result.",
-  "next_action": "Finish sole Operand-group same-seed Place; compare all congestion windows, wire length, paths and matched operand geometry. Decide keep/reject without another Route. No seed sweep, board or Push.",
+  "last_failure": "Operand Groups REJECT after same Seed5/decon1 Place: B-port geometry improves but global worst460.32percent, wirelength2658536, NPU setup estimate deteriorates; not a Route failure.",
+  "next_action": "Use existing fanout128 mapped/placed evidence to isolate256bit shared DMA write-data mux,32bit strobes and Compute/ChainWriter boundary; prove ownership,take,BRESP,Fence/reset before a single local prototype. No additional Place/Route,seed sweep,board or Push in this round.",
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",
     "formal_soc_net": "g_npu.u_npu_endpoint/engine/shared/compute/N34513",
@@ -521,7 +542,7 @@
     "evidence": "evidence/C10_ARCHITECTURE_DECISION_20261028.json",
     "phase_fence_static_guards": "PASS",
     "abankhybrid2_decision": "REJECTED_FOR_PNR",
-    "next_candidate": "PRESERVE392_5DRM_N34513_LOCAL_PHYSICAL_TEST_COMPLETE_NO_MORE_PARAMETER_SWEEPS",
+    "next_candidate": "OPERAND_GROUPS_REJECTED_PRESERVE392_5DRM_REFERENCE_SHARED_DMA_DATA_SELECTION_INTERCONNECT_NEXT",
     "existing_weight_packet_overlay": "ALREADY_PRESENT_FORMAL_RTL_NO_NEW_DRM_CLAIM",
     "resource_budget": {
       "baseline_drm_equivalent": 410.0,

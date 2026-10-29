@@ -1,6 +1,13 @@
 # D750 当前生效规则
 
-## 2026-10-29 快速收敛覆盖规则
+## 2026-10-29 当前收尾覆盖：Operand Groups唯一Place
+
+- 本轮仅完成已有Operand Groups的Seed5/decon1 Place比较及KEEP/REJECT，不追加Seed、布局参数或Route。此前唯一40分钟Route授权已使用且中止，不能继承为再次运行许可。
+- Operand Groups因全局拥塞和线长回退撤下；保留隔离源码、Full74、综合网表和placed ADF，正式RTL从未替换，无需回滚证据提交。工作候选恢复`capture_fanout_r1/soc_synth_initialized`，原正确INIT的392.5 DRM基线保持冻结。
+- 下一项优先研究共享DMA的256bit数据选择/32bit字节掩码与Compute/Chain Writer交界的真实连线。先证明端口、握手和物理范围，再选择单变量原型；不能根据层级占比断言唯一成因。
+- 本轮最终比较见`evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md`；Place、粗延迟估算、最终Route/STA和BOARD资格必须分开。禁止Push、main合并、Tag、上板，保护CPU175 PID63304及全部既有证据。
+
+## 2026-10-29 历史执行规则（当前收尾规则优先）
 
 - 最新用户授权覆盖旧“不Route”门禁：CPU→SD→DDR正常/写响应错误/破坏数据三项验证后，允许对正确INIT且已Place的fanout128候选进行唯一一次隔离诊断Route。硬预算40分钟；每10分钟归档实际未布线/DRC/阶段，连续两个采样段改善不足1%且剩余超过1000网络或出现不可恢复错误则原生stop_flow停止。不得重综合、重Place或改Seed/约束，不干扰CPU175 GUI PID63304。结果必须区分中止、Route FAIL与Route PASS；若成功继续真实STA门禁，禁止自动上板或发布。
 - 当前授权：使用已有placed ADF/网表定位Window11/1/27真实连线；先评估Compute局部2:1 Folding，仅在并发生命周期、代价和收益可信时选择一个隔离原型。禁止重扫Seed/decon/fanout；若物理架构门禁不成立，转向真实SD payload最小CRC/读回闭环。该条覆盖下方仅限N34513的旧任务范围。
