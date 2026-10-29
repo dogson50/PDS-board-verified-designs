@@ -4,7 +4,7 @@
 
 原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增裸机CPU125+真实FatFs+SD引脚+共享DMA/DDR的1536字节实际模型DATA/ZERO片段及BRESP/ZERO-CRC负向PASS。仍无整模型FreeRTOS/SD RTL或实板装载资格。三代rearm仅隔离协调器通过，正式endpoint仍one-shot，真实两帧/静态权重保持与scratch所有权待验证。
 
-serial-retirement物理REJECT不重试。唯一新增两行APM反馈Folding模块APM515→259，代价LUT+11456/FF+23765；新Full74虽完成74项数值检查，但最终重叠覆盖及唯一限时加强反压补测均FAIL，无整机综合/Place资格。新增独立retirement节奏测试双工具PASS；连接正式mirror后ModelSim PASS、Verilator在写RAM前canonical束为0，采样移位和-O0均不能解决，继续暂停，先做最小跨工具复现。不得放宽断言或扫描DDR参数重跑。冻结fanout128仍为较优物理参照而非可布通候选；CPU125/NPU50、完整74及全部外设不变。只有新功能/整机资源/同Seed Place真正改善才限时Route，不能用模块收益冒充物理结论。
+serial-retirement物理REJECT不重试。唯一新增两行APM反馈Folding模块APM515→259，代价LUT+11456/FF+23765；新Full74虽完成74项数值检查，但最终重叠覆盖及限时补测均FAIL，无整机综合/Place资格。新增独立retirement节奏测试双工具PASS；正式mirror链的canonical差异缩成110ns最小复现，同源仅加Verilator信号可见性控制后功能/端口计数通过，原失败及1拍观察时间戳差异保留。唯一因果DDR背压前缀55.765秒在tile20/单mirror槽按50000UI周期上限停止，未覆盖实际重叠，继续PAUSED；先明确条带/Fence生产依赖与验证合同，不放宽原断言或扫描等待参数。冻结fanout128仍为较优物理参照而非可布通候选；CPU125/NPU50、完整74及全部外设不变。只有新功能/整机资源/同Seed Place真正改善才限时Route，不能用模块收益冒充物理结论。
 
 ## 最新覆盖：完整模型装载、动态结果与物理收敛
 

@@ -1,0 +1,55 @@
+--- A:\PDS-D750-p125-c10-integration-20261028\experiments\folded_mac_feedback_r1\full74\tb_graph74_freertos.sv
++++ A:\PDS-D750-p125-c10-integration-20261028\experiments\folded_mac_feedback_r1\full74_consumer_pressure_r3\tb_graph74_freertos.sv
+@@ -893,6 +893,7 @@
+  assign nw_take_i=nw_take;assign nw_done_i=nw_done;assign nw_error_i=nw_error;assign nw_pending_b_i=nw_pending;
+  assign dma_r3_tvalid_i=0;assign dma_r3_tdata_i=0;assign dma_r3_tlast_i=0;
+  shared_dma_fixture #(.DELAY(DDR_STRESS?113:37),.READ_LATENCY(DDR_STRESS?19:7),.STALL(1)) ddr(
++  .diagnostic_hold_writes(coverage_hold_writes),
+   .clk(ui_clk),.rst_n,.inject_read_error(1'b0),.inject_write_error(1'b0),.cpu_error(1'b0),
+   .c1_addr(dma_w1_addr_base_o),.c1_words(dma_w1_filesize_o),.c1_start(dma_w1_write_start_o),.c1_valid(dma_w1_tvalid_o),.c1_data(dma_w1_tdata_o),.c1_strb(dma_w1_tstrb_o),.c1_ready(dma_w1_tready_i),.c1_done(dma_w1_done_i),.c1_error(dma_w1_error_i),
+   .c2_addr(dma_w2_addr_base_o),.c2_words(dma_w2_filesize_o),.c2_start(dma_w2_write_start_o),.c2_valid(dma_w2_tvalid_o),.c2_data(dma_w2_tdata_o),.c2_strb(dma_w2_tstrb_o),.c2_ready(dma_w2_tready_i),.c2_done(dma_w2_done_i),.c2_error(dma_w2_error_i),
+@@ -1161,6 +1162,44 @@
+  GTP_GRS GRS_INST(.GRS_N(1'b1));
+  always@(posedge clk)if(rst_n&&ep.engine.shared.compute.fold_wait&&ep.engine.shared.compute.fire)
+   $fatal(1,"folded compute accepted consecutive inputs");
++
++ reg coverage_hold_writes=0,coverage_hold_done=0;
++ integer coverage_hold_ticks=0;
++ always@(posedge ui_clk)begin
++  if(!rst_n)begin coverage_hold_writes<=0;coverage_hold_done<=0;coverage_hold_ticks<=0;end
++  else if(!coverage_hold_done)begin
++   if(!coverage_hold_writes&&ep.run_n&&ep.engine.prefix01.pixels1.fill_tile>=8)begin
++    coverage_hold_writes<=1;
++    $display("CONSUMER_HOLD_BEGIN tile=%0d",ep.engine.prefix01.pixels1.fill_tile);
++   end else if(coverage_hold_writes)begin
++    coverage_hold_ticks<=coverage_hold_ticks+1;
++    if(ep.engine.prefix01.output1.ready_bank==2'b11&&
++       ep.engine.prefix01.pixels1.m_valid&&!ep.engine.prefix01.pixels1.m_ready&&
++       ep.engine.prefix01.pixels1.s_valid&&!ep.engine.prefix01.pixels1.s_ready)begin
++     coverage_hold_writes<=0;coverage_hold_done<=1;
++     $display("CONSUMER_HOLD_RELEASE ticks=%0d fill=%0d read=%0d",coverage_hold_ticks,
++      ep.engine.prefix01.pixels1.fill_tile,ep.engine.prefix01.pixels1.read_tile);
++    end else if(coverage_hold_ticks>=50000)begin
++     $fatal(1,"CONSUMER_HOLD_BUDGET ticks=%0d fill=%0d read=%0d sv=%b sr=%b mv=%b mr=%b mirror_ready=%b mirror_fill=%0d mirror_read=%0d nw=%b nr=%b",
++      coverage_hold_ticks,ep.engine.prefix01.pixels1.fill_tile,ep.engine.prefix01.pixels1.read_tile,
++      ep.engine.prefix01.pixels1.s_valid,ep.engine.prefix01.pixels1.s_ready,
++      ep.engine.prefix01.pixels1.m_valid,ep.engine.prefix01.pixels1.m_ready,
++      ep.engine.prefix01.output1.ready_bank,ep.engine.prefix01.output1.fill_stripe,
++      ep.engine.prefix01.output1.read_stripe,nw_req,nr_req);
++    end
++   end
++  end
++ end
++ initial begin
++  wait(cpu_reports>=3);@(negedge clk);
++  $display("CONSUMER_PRESSURE_PROBE overlap=%0d held=%0d write_stalls=%0d",
++   bank_pair_monitor.overlap[1],coverage_hold_ticks,ddr.extra_stall_cycles);
++  if(!coverage_hold_done||coverage_hold_writes||bank_pair_monitor.overlap[1]==0||ddr.extra_stall_cycles==0)
++   $fatal(1,"consumer pressure did not exercise required actual retirement overlap");
++  if($test$plusargs("COVERAGE_PROBE_ONLY"))begin
++   $display("CONSUMER_PRESSURE_PREFIX_PASS_NOT_FULL74");$finish;
++  end
++ end
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];
+  reg[31:0]gold_raw[0:15097599];reg[7:0]gold_quant[0:13887999],gold_act[0:24108799];

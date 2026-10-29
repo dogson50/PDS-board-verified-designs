@@ -1,6 +1,10 @@
 # Retirement 覆盖与正式 Mirror 消费链
 
-结论：**独立 retirement 跨工具 PASS；正式 mirror 消费链跨工具不一致，暂停。Folding 仍无 Full74/整机综合/Place 资格，正式 RTL 未修改。**
+最新：**保持同源、仅使用Verilator信号可见性控制后，正式mirror链功能/端口/停顿计数与ModelSim一致。Folding仍无Full74/整机综合/Place资格。** 原默认配置和-O0失败保留，下表记录其原始结果。
+
+32包最小复现不含物理RAM/CPU/DDR，默认Verilator在110ns首包canonical写束即失败，ModelSim通过；相同源码加`--public-flat-rw`后Verilator通过。正式完整链同样仅增加该选项，编译47.047秒、运行2.219秒，204800输出和204800包通过，全部数据/协议/Bank断言保持。功能/端口/重叠/hold/check/stall/释放计数逐项一致；两个阻塞场景的首阻塞观察时间戳差1拍，显式保留，不宣称绝对时间或周期等价。详见VISIBILITY_CONTROL.json。
+
+这个对照支持隔离测试上下文的Verilator依赖优化问题，不证明正式RTL需要改动，也不替代旧Full74失败。下一步只允许一次有因果触发、200秒预算的完整系统前缀：合法DDR WREADY有限阻塞，实际双槽mirror及retirement饱和、生产者真正等待后释放；最多50000 UI周期，否则首错信号fatal。前缀覆盖不成立就不启动Full74，更不综合/Place。
 
 | 新测试 | ModelSim | Verilator | 范围 |
 | --- | --- | --- | --- |

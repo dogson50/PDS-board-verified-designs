@@ -1,0 +1,27 @@
+{
+  "scope": "Only canonical combinational encoding, first32 packets, all3 representations, actual mirror ready topology; RAM read ports intentionally tied zero, no storage/pixel/Full74 qualification.",
+  "tools": {
+    "modelsim": {
+      "status": "PASS",
+      "seconds": 1.735,
+      "exit_code": 0,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\canonical_min_r1\\modelsim\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_canonical_encode_min",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/canonical_min_r1/modelsim/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CANONICAL_MIN_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "6501a54609c110d8665f75f673c5137df430b784bae8fd524c8b2305e141147c"
+    },
+    "verilator": {
+      "status": "FAIL",
+      "message": "retirement diagnostic failed A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\folded_mac_feedback_r1\\canonical_min_r1\\verilator\\simulate.log"
+    }
+  },
+  "full74_soc_qualified": false
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PAUSED_CAUSAL_PREFIX_STOP_NO_FULL74_SOC_OR_PLACE",
+  "run": {
+    "status": "FAIL_ACTUAL_CONSUMER_PREFIX_COVERAGE",
+    "exit_code": 6,
+    "seconds": 55.765,
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3",
+      "--",
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "200s",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "./obj/sim",
+      "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/full74_consumer_pressure_r3/boot.memh",
+      "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/golden_sim/app.private.memh",
+      "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+      "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+      "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+      "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+      "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+      "+COVERAGE_PROBE_ONLY"
+    ],
+    "log_sha256": "6070be75f9418ef56ea7dc006f01c1f68cf9937d69d7b34acc3003e017649afa"
+  },
+  "first_stop_state": {
+    "ui_hold_ticks": 50000,
+    "retire_fill_tile": 20,
+    "retire_read_tile": 20,
+    "source_valid": 0,
+    "source_ready": 1,
+    "retire_output_valid": 0,
+    "retire_output_ready": 1,
+    "mirror_ready_bank": "01",
+    "mirror_fill_stripe": 1,
+    "mirror_read_stripe": 0,
+    "nw_req": 0,
+    "nr_req": 0
+  },
+  "all_original_assertions_and_golden_retained": true,
+  "production_rtl_changed": false,
+  "proof": "One legal DDR write-channel hold begins at op1 tile8, but producer becomes idle at tile20 with only one mirror slot ready. It did not reach the required actual double-slot/producer-blocked pressure before the fixed50000UI-clock limit.",
+  "limits": "This is not a numerical FAIL, a physical REJECT, or proof that all legal system stimuli cannot exercise overlap. It disproves this specific causal stimulus. Do not call the intermediate computation Full74 PASS.",
+  "decision": "No further DDR ratio/hold scan, no expensive Full74 rerun, SoC synthesis, Place or Route for this candidate until the stripe-boundary producer dependency and a justified coverage contract are resolved.",
+  "module_tradeoff": {
+    "apm_delta": -256,
+    "lut_delta": 11456,
+    "ff_delta": 23765,
+    "physical_gain": "NOT_MEASURED"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "seconds": 3.297,
+  "exit_code": 0,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "verilator",
+    "--binary",
+    "--timing",
+    "-Wno-fatal",
+    "--top-module",
+    "tb_c10_canonical_encode_min",
+    "-j",
+    "4",
+    "--Mdir",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/folded_mac_feedback_r1/canonical_min_r1/verilator/obj",
+    "-o",
+    "sim",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/work/c10_full74_20261028/rtl/p125_npu_c10_20261028/p125_retire_pixels.sv",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/work/c10_full74_20261028/rtl/p125_npu_c10_20261028/p125_feature_mirror_packets_external.sv",
+    "/mnt/a/PDS-D750-175-camera-touch/tests/tb_c10_canonical_encode_min.sv"
+  ],
+  "log_sha256": "6184832fd165948e772402cfcbe59f3696112c51f80e7d9b32caeeec29a41c26"
+}

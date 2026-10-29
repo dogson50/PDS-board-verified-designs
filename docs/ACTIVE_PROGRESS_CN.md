@@ -1,6 +1,16 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-30：retirement节奏证明通过，正式mirror链跨工具差异暂停
+## 2026-10-30：唯一因果前缀55.765秒止损，无新EDA资格
+
+- 同源可见性控制解决了隔离canonical依赖问题，但不替代旧Full74覆盖失败。唯一新前缀编译78.157秒，op1 tile8起一次合法DDR写背压，50000UI周期后按预设fatal停止：fill/read tile20/20，源valid/ready0/1，retirement输出0/1，mirror仅01槽就绪、fill/read stripe1/0，NW/NR请求均0。未形成预期真实双槽饱和，不能延长或盲扫参数。
+- 本次是前缀覆盖FAIL，不是算术FAIL或物理REJECT；未启动Full74、整机综合、Place、Route，无在途重任务。Folding仍PAUSED；先定位条带边界生产/Fence依赖及合理覆盖合同，禁止放宽原断言制造PASS。原图/零图动态SIM_ONLY、CPU/FatFs/SD片段与68文件281607107字节清理证据保持。入口`evidence/C10_FOLDED_CONSUMER_PRESSURE_20261030/SUMMARY_CN.md`。
+
+## 2026-10-30：canonical最小复现及可见性控制（此前状态）
+
+- 32包最小复现将默认Verilator失配缩至110ns首写包，ModelSim通过；同源仅加`--public-flat-rw`后通过。正式retirement/mirror/pool完整链在该控制下2.219秒通过204800输出/包，所有原数据与端口断言不变，功能/端口/重叠/stall/check/release计数匹配；两个绝对first_block观察时间戳差1拍单独保留，未声称周期等价。默认及-O0失败证据保留，见VISIBILITY_CONTROL.json。
+- 已满足新的定向消费端证明，当前仅编译一次`full74_consumer_pressure_r3`因果前缀测试，不修改DUT/Golden/原断言：op1 tile8起一次有限DDR写背压，观察真实mirror/retirement饱和及实际生产者阻塞后释放；50000 UI周期不能达到则fatal，前缀200秒预算。仅前缀PASS后才有一次Full74运行资格；当前未获Full74/整机/Place资格，不扫描参数。
+
+## 2026-10-30：retirement节奏证明通过，正式mirror链跨工具差异（此前状态）
 
 - 新独立retirement定向测试在ModelSim/Verilator逐场景计数完全一致：204800输出、四场景，较慢生产且自由消费时overlap=0，有限消费背压时overlap=31。原物理Bank数据/冲突/端口监控不改；另覆盖无效mask与reset。仅修正TB同negedge取计数的1拍竞态，所有早期失败源码和日志保留。
 - 接入正式H160/W160/G2 mirror及正式存储池后，ModelSim四场景204800输出/204800包通过，有限背压overlap=32；Verilator首像素失败，移位记分采样和唯一-O0对照均未解决。复用失败对象的只读harness证明输入非零而写RAM前canonical wd已为0；没有修改RTL、Golden或断言，不宣称编译器/RTL最终根因。详见`evidence/C10_RETIREMENT_MIRROR_20261030/SUMMARY_CN.md`。

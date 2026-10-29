@@ -45,7 +45,7 @@ def prepare():
 
 
 def simulate(tool):
-    manifest=identity();out=OUT/(tool if tool=='verilator_noopt' else tool+'_r2');out.mkdir(exist_ok=False)
+    manifest=identity();out=OUT/(tool if tool in ['verilator_noopt','verilator_visibility'] else tool+'_r2');out.mkdir(exist_ok=False)
     shutil.copy2(OUT/'silu.mem',out/'silu.mem')
     sources=list(manifest['source_sha256'])
     if tool=='modelsim':
@@ -58,6 +58,7 @@ def simulate(tool):
     else:
         cadence.step(out,'compile',['wsl','-d','Ubuntu-A','--','verilator','--binary','--timing','-Wno-fatal',
             *(['-O0'] if tool=='verilator_noopt' else []),
+            *(['--public-flat-rw'] if tool=='verilator_visibility' else []),
             '--top-module','tb_c10_retirement_mirror','-j','4','--Mdir',wsl(out/'obj'),'-o','sim',*[wsl(p) for p in sources]])
         command=['wsl','-d','Ubuntu-A','--cd',wsl(out),'--','./obj/sim']
     old_marker=cadence.MARKER
@@ -136,9 +137,43 @@ def observe():
     cadence.step(out,'observe_write',['wsl','-d','Ubuntu-A','--cd',wsl(out),'--','./observe_write'])
 
 
+def archive_visibility():
+    manifest=identity();target=EVIDENCE/'VISIBILITY_CONTROL.json'
+    if target.exists():raise RuntimeError('immutable visibility control')
+    keys=['gap','consumer_hold','outputs','packets','accepted','overlap','hold','checks','stalls','packet_stalls','first_block','release']
+    rows={}
+    for name,out in [('modelsim',OUT/'modelsim_r2'),('verilator_visible',OUT/'verilator_visibility')]:
+        row=read(out/'simulate.json');text=(out/'simulate.log').read_text(errors='replace')
+        matches=re.findall(r'RETIRE_MIRROR_CASE '+r'\s+'.join(k+r'=(\d+)' for k in keys),text)
+        if row['status']!='PASS' or len(matches)!=4:raise RuntimeError('complete actual chain needed')
+        rows[name]={'run':row,'cases':[dict(zip(keys,map(int,v))) for v in matches]}
+        if name=='verilator_visible':
+            for p in [*out.glob('*.json'),*out.glob('*.log')]:shutil.copy2(p,EVIDENCE/('visibility_'+p.name))
+    # Absolute diagnostic timestamps are reported separately, never claimed cycle-equivalent.
+    checked=[k for k in keys if k!='first_block']
+    for old,new in zip(rows['modelsim']['cases'],rows['verilator_visible']['cases']):
+        if any(old[k]!=new[k] for k in checked):raise RuntimeError('functional/port/traffic counts differ')
+    mini={}
+    for label in ['canonical_min_r1','canonical_min_visibility_r1']:
+        source=ROOT/label;archive_dir=EVIDENCE/label;archive_dir.mkdir(exist_ok=False)
+        for p in [source/'RESULT.json',source/'INPUTS.json',*source.glob('*/*.json'),*source.glob('*/*.log')]:
+            suffix=p.relative_to(source);dest=archive_dir/suffix;dest.parent.mkdir(exist_ok=True)
+            shutil.copy2(p,dest)
+        mini[label]=read(source/'RESULT.json')
+    result={'status':'PASS_SAME_SOURCE_MODELSIM_VERILATOR_VISIBLE_ACTUAL_CHAIN_NOT_FULL74',
+        'scope':manifest['scope'],'tools':rows,'source_sha256':manifest['source_sha256'],
+        'comparison_keys':checked,'data_protocol_port_assertions_unchanged':True,
+        'absolute_observer_first_block_stamp_deltas':[n['first_block']-o['first_block'] for o,n in zip(rows['modelsim']['cases'],rows['verilator_visible']['cases'])],
+        'observer_scope':'The two held cases differ by1 clock in first blocked timestamp, while all data/port/traffic/overlap/hold/stall/check/release counts agree. No absolute timestamp or cycle-equivalence PASS claim.',
+        'minimal_encoding_controls':mini,'original_failed_result_sha256':sha(EVIDENCE/'RESULT.json'),
+        'full74_soc_place_qualified':False,
+        'decision':'Signal visibility isolates Verilator dependency optimization for this test context without changing RTL/stimulus/assertions. Only directed functional qualification; retain default/-O0 failures. A new causal full-system prefix probe is allowed; not another blind Full74.'}
+    write(target,result);print(result['status'],flush=True)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['prepare','repair_sampling','modelsim','verilator','verilator_noopt','archive','observe'])
+    parser.add_argument('stage',choices=['prepare','repair_sampling','modelsim','verilator','verilator_noopt','verilator_visibility','archive','archive_visibility','observe'])
     args=parser.parse_args()
-    if args.stage in ['modelsim','verilator','verilator_noopt']:simulate(args.stage)
+    if args.stage in ['modelsim','verilator','verilator_noopt','verilator_visibility']:simulate(args.stage)
     else:globals()[args.stage]()
