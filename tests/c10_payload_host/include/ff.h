@@ -21,6 +21,8 @@ typedef struct {
 FRESULT f_open(FIL *file, const char *path, uint8_t mode);
 FSIZE_t f_size(const FIL *file);
 FRESULT f_read(FIL *file, void *buffer, UINT bytes, UINT *read_bytes);
+FRESULT f_lseek(FIL *file, FSIZE_t offset);
+#define f_tell(file) ((file)->position)
 FRESULT f_close(FIL *file);
 
 #endif

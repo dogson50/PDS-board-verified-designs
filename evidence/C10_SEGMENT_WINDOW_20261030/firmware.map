@@ -1,0 +1,207 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccejXPzh.o
+ .data          0x00000000        0x0 /tmp/ccejXPzh.o
+ .bss           0x00000000        0x0 /tmp/ccejXPzh.o
+ .text          0x00000000        0x0 /tmp/ccvhJ1Oh.o
+ .data          0x00000000        0x0 /tmp/ccvhJ1Oh.o
+ .bss           0x00000000        0x0 /tmp/ccvhJ1Oh.o
+ .text          0x00000000        0x0 /tmp/ccvA22TY.o
+ .data          0x00000000        0x0 /tmp/ccvA22TY.o
+ .bss           0x00000000        0x0 /tmp/ccvA22TY.o
+ .text.c10_payload_cpu_alias
+                0x00000000       0x80 /tmp/ccvA22TY.o
+ .text.c10_payload_dma_commands
+                0x00000000       0x2c /tmp/ccvA22TY.o
+ .text.c10_payload_load_sd
+                0x00000000      0x18c /tmp/ccvA22TY.o
+ .text.c10_payload_load_file
+                0x00000000       0x38 /tmp/ccvA22TY.o
+ .text.c10_payload_load_segments
+                0x00000000       0x28 /tmp/ccvA22TY.o
+ .text.c10_payload_self_check
+                0x00000000        0x8 /tmp/ccvA22TY.o
+ .text          0x00000000        0x0 /tmp/ccFZbru8.o
+ .data          0x00000000        0x0 /tmp/ccFZbru8.o
+ .bss           0x00000000        0x0 /tmp/ccFZbru8.o
+ .text.sdio_card_status
+                0x00000000        0xc /tmp/ccFZbru8.o
+ .text.sdio_data_status
+                0x00000000        0xc /tmp/ccFZbru8.o
+ .text.sdio_card_type
+                0x00000000        0xc /tmp/ccFZbru8.o
+ .text.sdio_status
+                0x00000000        0xc /tmp/ccFZbru8.o
+ .text.sdio_wait_ready
+                0x00000000       0x48 /tmp/ccFZbru8.o
+ .text          0x00000000        0x0 /tmp/ccWY3667.o
+ .data          0x00000000        0x0 /tmp/ccWY3667.o
+ .bss           0x00000000        0x0 /tmp/ccWY3667.o
+ .text.get_fileinfo.part.0.constprop.0.isra.0
+                0x00000000       0xd4 /tmp/ccWY3667.o
+ .text.f_opendir
+                0x00000000      0x110 /tmp/ccWY3667.o
+ .text.f_closedir
+                0x00000000       0x74 /tmp/ccWY3667.o
+ .text.f_readdir
+                0x00000000      0x190 /tmp/ccWY3667.o
+ .text.f_stat   0x00000000       0x94 /tmp/ccWY3667.o
+ .text.f_gets   0x00000000       0xb8 /tmp/ccWY3667.o
+ .text          0x00000000        0x0 /tmp/cc3kKAaK.o
+ .data          0x00000000        0x0 /tmp/cc3kKAaK.o
+ .bss           0x00000000        0x0 /tmp/cc3kKAaK.o
+ .text.disk_write
+                0x00000000       0x10 /tmp/cc3kKAaK.o
+ .text.disk_ioctl
+                0x00000000       0x74 /tmp/cc3kKAaK.o
+ .text          0x00000000        0x0 /tmp/ccdnxdrg.o
+ .data          0x00000000        0x0 /tmp/ccdnxdrg.o
+ .bss           0x00000000        0x0 /tmp/ccdnxdrg.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccejXPzh.o
+LOAD /tmp/ccvhJ1Oh.o
+LOAD /tmp/ccvA22TY.o
+LOAD /tmp/ccFZbru8.o
+LOAD /tmp/ccWY3667.o
+LOAD /tmp/cc3kKAaK.o
+LOAD /tmp/ccdnxdrg.o
+LOAD /usr/lib/gcc/riscv64-unknown-elf/13.2.0/rv32im/ilp32/libgcc.a
+                0x00002000                        . = 0x2000
+
+.text           0x00002000     0x23e4
+ *(.text.start)
+ .text.start    0x00002000       0x64 /tmp/ccejXPzh.o
+                0x00002000                _start
+ *(.text*)
+ .text.startup.main
+                0x00002064      0x16c /tmp/ccvhJ1Oh.o
+                0x00002064                main
+ .text.c10_payload_load_segments_from
+                0x000021d0      0x3e4 /tmp/ccvA22TY.o
+ .text.c10_payload_load_segments_window
+                0x000025b4       0x44 /tmp/ccvA22TY.o
+                0x000025b4                c10_payload_load_segments_window
+ .text.sdio_init
+                0x000025f8       0x38 /tmp/ccFZbru8.o
+                0x000025f8                sdio_init
+ .text.sdio_read
+                0x00002630      0x1d0 /tmp/ccFZbru8.o
+                0x00002630                sdio_read
+ .text.sdio_read_to_ddr
+                0x00002800      0x174 /tmp/ccFZbru8.o
+                0x00002800                sdio_read_to_ddr
+ .text.get_ldnumber
+                0x00002974       0x60 /tmp/ccWY3667.o
+ .text.validate
+                0x000029d4       0x80 /tmp/ccWY3667.o
+ .text.check_fs
+                0x00002a54      0x21c /tmp/ccWY3667.o
+ .text.mount_volume.isra.0
+                0x00002c70      0x41c /tmp/ccWY3667.o
+ .text.get_fat.isra.0
+                0x0000308c      0x23c /tmp/ccWY3667.o
+ .text.dir_sdi.constprop.0
+                0x000032c8      0x120 /tmp/ccWY3667.o
+ .text.dir_next.constprop.0
+                0x000033e8      0x150 /tmp/ccWY3667.o
+ .text.follow_path
+                0x00003538      0x3cc /tmp/ccWY3667.o
+ .text.f_mount  0x00003904       0xb0 /tmp/ccWY3667.o
+                0x00003904                f_mount
+ .text.f_open   0x000039b4      0x14c /tmp/ccWY3667.o
+                0x000039b4                f_open
+ .text.f_read   0x00003b00      0x284 /tmp/ccWY3667.o
+                0x00003b00                f_read
+ .text.f_close  0x00003d84       0x74 /tmp/ccWY3667.o
+                0x00003d84                f_close
+ .text.f_lseek  0x00003df8      0x408 /tmp/ccWY3667.o
+                0x00003df8                f_lseek
+ .text.disk_initialize
+                0x00004200       0x3c /tmp/cc3kKAaK.o
+                0x00004200                disk_initialize
+ .text.disk_status
+                0x0000423c       0x18 /tmp/cc3kKAaK.o
+                0x0000423c                disk_status
+ .text.disk_read
+                0x00004254       0xe4 /tmp/cc3kKAaK.o
+                0x00004254                disk_read
+ .text.memset   0x00004338       0x20 /tmp/ccdnxdrg.o
+                0x00004338                memset
+ .text.memcpy   0x00004358       0x24 /tmp/ccdnxdrg.o
+                0x00004358                memcpy
+ .text.memcmp   0x0000437c       0x3c /tmp/ccdnxdrg.o
+                0x0000437c                memcmp
+ .text.strchr   0x000043b8       0x2c /tmp/ccdnxdrg.o
+                0x000043b8                strchr
+
+.rodata         0x000043e4      0x460
+ *(.rodata*)
+ .rodata.main.str1.4
+                0x000043e4       0x33 /tmp/ccvhJ1Oh.o
+                                 0x15 (size before relaxing)
+ *fill*         0x00004417        0x1 
+ .rodata        0x00004418       0x18 /tmp/ccvhJ1Oh.o
+ .rodata.c10_crc32_table
+                0x00004430      0x400 /tmp/ccvA22TY.o
+ .rodata.check_fs.str1.4
+                0x00004830        0x9 /tmp/ccWY3667.o
+ .rodata.follow_path.str1.4
+                0x00004830        0xf /tmp/ccWY3667.o
+ .rodata.CSWTCH.4
+                0x00004830       0x14 /tmp/cc3kKAaK.o
+
+.rela.dyn       0x00004844        0x0
+ .rela.text.start
+                0x00004844        0x0 /tmp/ccejXPzh.o
+
+.data           0x00004844        0x1
+ *(.data*)
+ .data.g_disk_status
+                0x00004844        0x1 /tmp/cc3kKAaK.o
+                0x00004848                        . = ALIGN (0x4)
+                0x00004848                        __bss_start = .
+
+.bss            0x00004848        0x8
+ *(.bss*)
+ .bss.Fsid      0x00004848        0x2 /tmp/ccWY3667.o
+ *fill*         0x0000484a        0x2 
+ .bss.FatFs     0x0000484c        0x4 /tmp/ccWY3667.o
+ *(COMMON)
+                0x00004850                        . = ALIGN (0x4)
+                0x00004850                        __bss_end = .
+                0x00000001                        ASSERT ((. < 0xd000), FatFs test image overlaps stack reserve)
+OUTPUT(/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/firmware.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x37
+ .riscv.attributes
+                0x00000000       0x35 /tmp/ccejXPzh.o
+ .riscv.attributes
+                0x00000035       0x33 /tmp/ccvhJ1Oh.o
+ .riscv.attributes
+                0x00000068       0x33 /tmp/ccvA22TY.o
+ .riscv.attributes
+                0x0000009b       0x33 /tmp/ccFZbru8.o
+ .riscv.attributes
+                0x000000ce       0x33 /tmp/ccWY3667.o
+ .riscv.attributes
+                0x00000101       0x33 /tmp/cc3kKAaK.o
+ .riscv.attributes
+                0x00000134       0x33 /tmp/ccdnxdrg.o
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 /tmp/ccvhJ1Oh.o
+                                 0x23 (size before relaxing)
+ .comment       0x00000022       0x23 /tmp/ccvA22TY.o
+ .comment       0x00000022       0x23 /tmp/ccFZbru8.o
+ .comment       0x00000022       0x23 /tmp/ccWY3667.o
+ .comment       0x00000022       0x23 /tmp/cc3kKAaK.o
+ .comment       0x00000022       0x23 /tmp/ccdnxdrg.o

@@ -1,5 +1,11 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-30：正式权重地址DATA/ZERO窗口通过
+
+- CPU125/FatFs/真实SD引脚/共享DMA/DDR在正式权重地址展开133632B（3072B SD DATA＋130560B实际ZERO），202.218秒/10434192周期，CPU读回33408word CRC34a13157，AW/B/AR32646/32646/33408。BRESP106.984秒及清零后数据破坏201.375秒均被真实固件拒绝，不改RTL/Golden。完整18.34MB MODEL.SEG经有界seek读取，非重定位样本；只获得局部RTL_DDR_MODEL资格，不是整模型/FreeRTOS/NPU/BOARD。
+- 32项loader及全72,378,368B实际FatFs宿主生命周期逐地址通过：权重独立装载保持Camera/scratch，再更新帧数据；新非预加载INFERENCE_RUN FreeRTOS构建PASS，App141716B、应用余117376B，该新镜像Full74仍PENDING。原日志、SHA、完成文件、metrics与链接界限已交叉核对，见`evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md`。
+- 下一步接入已验证窗口API的应用生命周期，不省略ZERO、不把fence当Cache清理。原图/零图动态SIM_ONLY及实际两代op0/op1资格保持；正式endpoint仍one-shot。物理参照仍392.5DRM/569APM、Place297.40%，无新EDA或Route资格，全部被拒候选不重试。仅本轮7个benchmark对象进入白名单，保留共享仿真库及所有输入/成功失败证据。
+
 ## 2026-10-30：真实CPU访问完整模型文件的跨簇窗口通过
 
 - CPU125执行正式FatFs/SDIO，经SD命令/数据引脚、共享DMA和DDR，对完整18,342,912B MODEL.SEG的实际权重区和尾部各读取4KiB；正常153.063秒、三次DMA、AW/B/AR=16/16/2048，CPU逐word读回CRC和全部8192B/guard/EOF通过。BRESP110.297秒、数据破坏113.328秒均被固件拒绝。同一9808B固件和已编译CPU/DDR库复用，非全模型/FreeRTOS/NPU/BOARD资格。

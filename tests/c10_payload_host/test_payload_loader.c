@@ -26,6 +26,7 @@ static uint32_t dma_last_destination;
 static int backend_error;
 static int short_read;
 static uint32_t close_calls;
+static int seek_error, seek_short;
 
 static uint32_t crc32_update(uint32_t crc, const uint8_t *data, uint32_t bytes)
 {
@@ -68,6 +69,14 @@ FRESULT f_read(FIL *file, void *buffer, UINT bytes, UINT *read_bytes)
     return FR_OK;
 }
 
+FRESULT f_lseek(FIL *file, FSIZE_t offset)
+{
+    if (seek_error) return FR_DISK_ERR;
+    if (offset > file_size_bytes) return FR_INVALID_OBJECT;
+    file->position = seek_short && offset != 0u ? offset - 512u : offset;
+    return FR_OK;
+}
+
 FRESULT f_close(FIL *file)
 {
     (void)file;
@@ -107,6 +116,7 @@ static void reset_fixture(uint32_t size)
     backend_error = 0;
     short_read = 0;
     close_calls = 0u;
+    seek_error = seek_short = 0;
     for (uint32_t i = 0; i < PAYLOAD_BYTES; ++i)
         file_data[i] = (uint8_t)((i * 37u + 11u) ^ (i >> 3));
     memset((void *)(uintptr_t)(0x90000000u + PAYLOAD_OFFSET), 0,
@@ -249,6 +259,54 @@ int main(void)
         failures += expect("SEGMENT_COUNT_REJECT",
             c10_payload_load_segments("C10/GRAPH74.BIN", PAYLOAD_OFFSET,
                 4096u, crc, spans, C10_PAYLOAD_MAX_SEGMENTS + 1u) == C10_PAYLOAD_BAD_SEGMENTS);
+    }
+
+    {
+        const struct c10_payload_segment spans[] = {
+            {512u, C10_PAYLOAD_DATA}, {1024u, C10_PAYLOAD_ZERO},
+            {512u, C10_PAYLOAD_DATA}
+        };
+        uint8_t expected[2048] = {0};
+        reset_fixture(PAYLOAD_BYTES);
+        memcpy(expected, file_data + 512u, 512u);
+        memcpy(expected + 1536u, file_data + 1024u, 512u);
+        crc = crc32_update(~0u, expected, sizeof expected) ^ ~0u;
+        memset(destination, 0xa5, 2560u);
+        failures += expect("WINDOW_DATA_ZERO_ORIGINAL_ADDRESSES",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 512u, PAYLOAD_BYTES,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_OK &&
+            memcmp(destination, expected, 2048u) == 0 && destination[2048] == 0xa5 &&
+            dma_first_lba == PAYLOAD_LBA + 1u && dma_sectors == 2u);
+        reset_fixture(PAYLOAD_BYTES);
+        failures += expect("WINDOW_CRC_REJECT",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 512u, PAYLOAD_BYTES,
+                PAYLOAD_OFFSET, 2048u, crc ^ 1u, spans, 3u) == C10_PAYLOAD_CRC_ERROR);
+        reset_fixture(PAYLOAD_BYTES);
+        memset(destination, 0xa5, 2048u);
+        seek_error = 1;
+        failures += expect("WINDOW_SEEK_ERROR_BEFORE_WRITE",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 512u, PAYLOAD_BYTES,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_FILE_ERROR &&
+            dma_calls == 0u && close_calls == 1u && destination[0] == 0xa5);
+        seek_error = 0; seek_short = 1;
+        failures += expect("WINDOW_SEEK_SHORT_BEFORE_WRITE",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 512u, PAYLOAD_BYTES,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_FILE_ERROR &&
+            dma_calls == 0u && destination[0] == 0xa5);
+        seek_short = 0;
+        failures += expect("WINDOW_SOURCE_RANGE_REJECT",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", PAYLOAD_BYTES - 512u,
+                PAYLOAD_BYTES, PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_SIZE_ERROR &&
+            dma_calls == 0u && destination[0] == 0xa5);
+        failures += expect("WINDOW_SOURCE_OVERFLOW_REJECT",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 0xfffffe00u, 0xfffffe00u,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_SIZE_ERROR && dma_calls == 0u);
+        failures += expect("WINDOW_SOURCE_ALIGNMENT_REJECT",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 1u, PAYLOAD_BYTES,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_BAD_ALIGNMENT && dma_calls == 0u);
+        failures += expect("WINDOW_WHOLE_FILE_SIZE_REJECT",
+            c10_payload_load_segments_window("C10/GRAPH74.BIN", 512u, PAYLOAD_BYTES - 512u,
+                PAYLOAD_OFFSET, 2048u, crc, spans, 3u) == C10_PAYLOAD_SIZE_ERROR && dma_calls == 0u);
     }
 
     printf("PAYLOAD_DMA_SUMMARY calls=%u sectors=%u first_lba=0x%08x last_dst=0x%08x\n",

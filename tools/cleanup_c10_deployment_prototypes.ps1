@@ -1,6 +1,6 @@
-param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74,[switch]$PayloadCrc,[switch]$NativeModelCard)
+param([switch]$Execute,[switch]$RetirementCadence,[switch]$ActualPrefixRearm,[switch]$FatFsActualOp0,[switch]$FoldedFull74,[switch]$PayloadCrc,[switch]$NativeModelCard,[switch]$SegmentWindow)
 $ErrorActionPreference='Stop'
-if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent+[int]$PayloadCrc.IsPresent+[int]$NativeModelCard.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
+if(([int]$RetirementCadence.IsPresent+[int]$ActualPrefixRearm.IsPresent+[int]$FatFsActualOp0.IsPresent+[int]$FoldedFull74.IsPresent+[int]$PayloadCrc.IsPresent+[int]$NativeModelCard.IsPresent+[int]$SegmentWindow.IsPresent) -gt 1){throw 'Select exactly one experiment group'}
 $repo=Split-Path $PSScriptRoot -Parent
 $root='A:\PDS-D750-p125-c10-integration-20261028\experiments'
 $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_PROTOTYPES.json'
@@ -70,6 +70,16 @@ if($NativeModelCard){
   if((Get-FileHash -LiteralPath (Join-Path $repo ('evidence/C10_NATIVE_MODEL_CARD_20261030/'+$entry.Name)) -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Native card archive identity mismatch'}
  }
 }
+if($SegmentWindow){
+ $report=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_SEGMENT_WINDOW.json'
+ $journal=Join-Path $repo 'evidence/EXPERIMENT_CLEANUP_PREREMOVAL_20261030_SEGMENT_WINDOW.json'
+ $whitelist=@('deployment_r1/segment_window_r1/freertos')
+ $archive=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $repo 'evidence/C10_SEGMENT_WINDOW_20261030/RESULT.json') | ConvertFrom-Json
+ if($archive.status -ne 'PASS_CPU_SD_ORIGINAL_ADDRESS_DATA_ZERO_WINDOW_WITH_NEGATIVES'){throw 'Segment window suite not archived'}
+ foreach($entry in $archive.evidence_sha256.PSObject.Properties){
+  if((Get-FileHash -LiteralPath (Join-Path $repo ('evidence/C10_SEGMENT_WINDOW_20261030/'+$entry.Name)) -Algorithm SHA256).Hash.ToLower() -ne $entry.Value){throw 'Segment archive identity mismatch'}
+ }
+}
 if(Test-Path -LiteralPath $report){throw 'Completed selected cleanup is immutable'}
 $protected=New-Object Collections.Generic.List[object]
 $retained=@('deployment_r1/frame_rearm_r1/RESULT.json','deployment_r1/frame_rearm_r1/verilator/obj/sim',
@@ -135,6 +145,26 @@ if($NativeModelCard){
   $retained+='deployment_r1/native_full_card_r5/'+$case+'/metrics.json'
  }
 }
+if($SegmentWindow){
+ $retained=@('deployment_r1/segment_window_r1/PREPARED.json',
+             'deployment_r1/segment_window_r1/FIRMWARE.json',
+             'deployment_r1/segment_window_r1/firmware.elf',
+             'deployment_r1/segment_window_r1/firmware.bin',
+             'deployment_r1/segment_window_r1/boot.memh',
+             'deployment_r1/segment_window_r1/freertos/freertos_demo.elf',
+             'deployment_r1/segment_window_r1/freertos/freertos_demo.app.bin',
+             'deployment_r1/segment_window_r1/freertos/freertos_demo.bin',
+             'deployment_r1/segment_window_r1/freertos/freertos_demo.map',
+             'deployment_r1/segment_window_r1/freertos/C10_FIRMWARE_BUILD_RESULT.json',
+             'deployment_r1/segment_window_r1/freertos/storage_service.c',
+             'deployment_r1/payload_crc_r1/PREPARED.json',
+             'deployment_r1/payload_crc_r1/compile.json')
+ foreach($case in @('nominal','bresp','zero_corrupt')){
+  $retained+='deployment_r1/segment_window_r1/'+$case+'.log'
+  $retained+='deployment_r1/segment_window_r1/'+$case+'/qualification.done'
+  $retained+='deployment_r1/segment_window_r1/'+$case+'/metrics.json'
+ }
+}
 if($RetirementCadence -or $ActualPrefixRearm -or $FatFsActualOp0 -or $FoldedFull74){
  if($RetirementCadence){
  $retained=@('folded_mac_feedback_r1/retirement_protocol_r1/RESULT.json',
@@ -158,7 +188,7 @@ foreach($relative in $retained){
  $protected.Add([ordered]@{path=$path;bytes=[int64]$item.Length;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLower()})
 }
 $processes=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match 'vsim|vlog|pds_shell|wsl.exe|verilator'} | Select-Object ProcessId,Name,CommandLine)
-$inUsePattern=if($NativeModelCard){'native_full_card|run_c10_native_model_card.py'}elseif($PayloadCrc){'payload_crc_r1[/\\]freertos|run_c10_payload_crc.py'}elseif($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
+$inUsePattern=if($SegmentWindow){'segment_window_r1|run_c10_segment_window.py'}elseif($NativeModelCard){'native_full_card|run_c10_native_model_card.py'}elseif($PayloadCrc){'payload_crc_r1[/\\]freertos|run_c10_payload_crc.py'}elseif($FoldedFull74){'full74_local_retirement_r5/obj|full74_local_retirement_r5\\obj|run_c10_folded_local_consumer.py'}elseif($FatFsActualOp0){'fatfs_actual_op0_r2'}elseif($ActualPrefixRearm){'actual_prefix_rearm_r2'}elseif($RetirementCadence){'retirement_protocol_r1'}else{'frame_rearm_r1|directed_r3'}
 if($processes | Where-Object {$_.CommandLine -match $inUsePattern}){throw 'Selected completed prototype is in use'}
 $rows=New-Object Collections.Generic.List[object]
 foreach($relative in $whitelist){
@@ -175,7 +205,7 @@ foreach($relative in $whitelist){
  while($queue.Count){
   foreach($item in Get-ChildItem -LiteralPath $queue.Dequeue() -Force){
    if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){
-    if($PayloadCrc -and !$item.PSIsContainer -and $item.Name -in @('riscv-none-elf-gcc.exe','riscv-none-elf-objcopy.exe')){continue}
+    if(($PayloadCrc -or $SegmentWindow) -and !$item.PSIsContainer -and $item.Name -in @('riscv-none-elf-gcc.exe','riscv-none-elf-objcopy.exe')){continue}
     throw "Linked descendant: $($item.FullName)"
    }
    if($item.PSIsContainer){if(!$NativeModelCard){$queue.Enqueue($item.FullName)};continue}

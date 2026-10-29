@@ -1,0 +1,66 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\deployment_r1\segment_window_r1\modelsim.ini -L frozen -onfinish stop work.tb_segment_window "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img" "+corrupt_zero" -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/zero_corrupt/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_SD_SEGMENT_WINDOW_ZERO_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 05:34:30 on Oct 30,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_segment_window(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/zero_corrupt/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_SD_SEGMENT_WINDOW_ZERO_CRC_REJECT_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# CPU_SEGMENT_WINDOW_STAGE cycle=65784 marker=57000001 zero=0 crc=0
+# SD_CARD_COMMAND time=1533548000 CMD0 arg=00000000
+# WINDOW_PROGRESS cycle=1000000 zero=0 crc=0 SD=1/0
+# SD_CARD_COMMAND time=10977356000 CMD8 arg=000001aa
+# WINDOW_PROGRESS cycle=2000000 zero=0 crc=0 SD=2/0
+# SD_CARD_COMMAND time=19131788000 CMD55 arg=00000000
+# WINDOW_PROGRESS cycle=3000000 zero=0 crc=0 SD=3/0
+# SD_CARD_COMMAND time=24312524000 CMD41 arg=40100000
+# SD_CARD_COMMAND time=29493260000 CMD2 arg=00000000
+# WINDOW_PROGRESS cycle=4000000 zero=0 crc=0 SD=5/0
+# SD_CARD_COMMAND time=34673996000 CMD3 arg=00000000
+# SD_CARD_COMMAND time=39854732000 CMD7 arg=12340000
+# WINDOW_PROGRESS cycle=5000000 zero=0 crc=0 SD=7/0
+# SD_CARD_COMMAND time=41559436000 CMD55 arg=12340000
+# SD_CARD_COMMAND time=41630796000 CMD6 arg=00000002
+# SD_CARD_COMMAND time=41702156000 CMD6 arg=00fffff1
+# SD_CARD_COMMAND time=41800396000 CMD6 arg=80fffff1
+# SD_CARD_COMMAND time=41939596000 CMD16 arg=00000200
+# SD_CARD_COMMAND time=41989036000 CMD17 arg=00000000
+# CPU_SEGMENT_WINDOW_STAGE cycle=5273004 marker=57000002 zero=0 crc=0
+# SD_CARD_COMMAND time=42220876000 CMD17 arg=00000081
+# SD_CARD_COMMAND time=42445676000 CMD17 arg=000000a1
+# SD_CARD_COMMAND time=42668076000 CMD17 arg=00000001
+# SD_CARD_COMMAND time=42916396000 CMD17 arg=00000002
+# SD_CARD_COMMAND time=43164396000 CMD17 arg=00000003
+# SD_CARD_COMMAND time=43412556000 CMD17 arg=00000004
+# SD_CARD_COMMAND time=43660556000 CMD17 arg=00000005
+# SD_CARD_COMMAND time=43908236000 CMD17 arg=00000006
+# SD_CARD_COMMAND time=44136716000 CMD17 arg=00002ae1
+# WINDOW_PROGRESS cycle=6000000 zero=5625 crc=0 SD=22/10
+# WINDOW_PROGRESS cycle=7000000 zero=17890 crc=0 SD=22/10
+# WINDOW_PROGRESS cycle=8000000 zero=30154 crc=0 SD=22/10
+# SD_CARD_COMMAND time=65647916000 CMD18 arg=00002ae2
+# SD_CARD_COMMAND time=66601036000 CMD12 arg=00000000
+# WINDOW_PROGRESS cycle=9000000 zero=32640 crc=10714 SD=24/15
+# WINDOW_PROGRESS cycle=10000000 zero=32640 crc=26540 SD=24/15
+# CPU_SEGMENT_WINDOW_STAGE cycle=10434107 marker=bad05706 zero=32640 crc=33408
+# CPU_SD_SEGMENT_WINDOW_ZERO_CRC_REJECT_PASS cycles=10434107 sd_words=768 zero_words=32640 crc_words=33408 AW/B=32646/32646
+# ** Note: $finish    : A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/tb_segment_window.sv(245)
+#    Time: 83473092 ns  Iteration: 1  Instance: /tb_segment_window
+# Break at A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/tb_segment_window.sv line 245
+# 0
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# quit -code 0
+# End time: 05:37:51 on Oct 30,2026, Elapsed time: 0:03:21
+# Errors: 0, Warnings: 0

@@ -196,10 +196,11 @@ int c10_payload_load_file(const char *path, uint32_t offset, uint32_t bytes,
                                      &segment, 1u);
 }
 
-int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
+static int c10_payload_load_segments_from(const char *path, uint32_t offset, uint32_t bytes,
                              uint32_t expected_crc32,
                              const struct c10_payload_segment *segments,
-                             uint32_t segment_count)
+                             uint32_t segment_count, int window,
+                             uint32_t file_offset, uint32_t file_total_bytes)
 {
     FIL file;
     uint32_t cpu_addr;
@@ -235,13 +236,27 @@ int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
     if (logical_bytes != bytes || file_bytes > UINT32_MAX) {
         return C10_PAYLOAD_BAD_SEGMENTS;
     }
+    if (window) {
+        if (file_offset % C10_PAYLOAD_SECTOR_BYTES != 0u ||
+            file_total_bytes % C10_PAYLOAD_SECTOR_BYTES != 0u) {
+            return C10_PAYLOAD_BAD_ALIGNMENT;
+        }
+        if ((uint64_t)file_offset + file_bytes > file_total_bytes) {
+            return C10_PAYLOAD_SIZE_ERROR;
+        }
+    }
     open_result = f_open(&file, path, FA_READ);
     if (open_result != FR_OK) {
         return C10_PAYLOAD_FILE_ERROR;
     }
-    if ((uint64_t)f_size(&file) != file_bytes) {
+    if ((uint64_t)f_size(&file) != (window ? file_total_bytes : file_bytes)) {
         (void)f_close(&file);
         return C10_PAYLOAD_SIZE_ERROR;
+    }
+    if (window && file_offset != 0u &&
+        (f_lseek(&file, file_offset) != FR_OK || f_tell(&file) != file_offset)) {
+        (void)f_close(&file);
+        return C10_PAYLOAD_FILE_ERROR;
     }
 
     first_cpu = cpu_addr;
@@ -281,6 +296,26 @@ int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
     crc = c10_crc32_update(crc, (const uint8_t *)(uintptr_t)first_cpu, bytes);
     return (crc ^ UINT32_C(0xffffffff)) == expected_crc32 ?
            C10_PAYLOAD_OK : C10_PAYLOAD_CRC_ERROR;
+}
+
+int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
+                             uint32_t expected_crc32,
+                             const struct c10_payload_segment *segments,
+                             uint32_t segment_count)
+{
+    return c10_payload_load_segments_from(path, offset, bytes, expected_crc32,
+                                          segments, segment_count, 0, 0u, 0u);
+}
+
+int c10_payload_load_segments_window(const char *path,
+                             uint32_t file_offset, uint32_t file_total_bytes,
+                             uint32_t offset, uint32_t bytes,
+                             uint32_t expected_crc32,
+                             const struct c10_payload_segment *segments,
+                             uint32_t segment_count)
+{
+    return c10_payload_load_segments_from(path, offset, bytes, expected_crc32,
+                 segments, segment_count, 1, file_offset, file_total_bytes);
 }
 
 int c10_payload_self_check(void)

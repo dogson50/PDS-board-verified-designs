@@ -58,6 +58,17 @@ int c10_payload_load_segments(const char *path, uint32_t offset, uint32_t bytes,
                              const struct c10_payload_segment *segments,
                              uint32_t segment_count);
 
+/* Read a trusted segment window from a larger compact file. Validate the
+ * exact whole-file size, source offset and DATA extent before writing DDR.
+ * This permits weights and per-frame camera data to share MODEL.SEG without
+ * copying compact bytes across logical ZERO gaps. It does not rearm C10. */
+int c10_payload_load_segments_window(const char *path,
+                             uint32_t file_offset, uint32_t file_total_bytes,
+                             uint32_t offset, uint32_t bytes,
+                             uint32_t expected_crc32,
+                             const struct c10_payload_segment *segments,
+                             uint32_t segment_count);
+
 /* Validate the fixed feature/RGB/model address contract used by graph74. */
 int c10_payload_self_check(void);
 

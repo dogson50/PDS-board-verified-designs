@@ -1,0 +1,38 @@
+{
+  "status": "PASS_CPU_SD_ORIGINAL_ADDRESS_SEGMENT_WINDOW",
+  "exit_code": 0,
+  "seconds": 202.218,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segment_window_r1\\modelsim.ini",
+    "-L",
+    "frozen",
+    "-onfinish",
+    "stop",
+    "work.tb_segment_window",
+    "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/segment_window_r1/nominal/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {CPU_SD_SEGMENT_WINDOW_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\segment_window_r1\\nominal",
+  "log_sha256": "84f36095d5ae16be36fde4d096ec095dd5b25518170a2aff25a542f2633d75da",
+  "markers": [
+    "CPU_SD_SEGMENT_WINDOW_PASS"
+  ],
+  "metrics": {
+    "cycles": 10434192,
+    "commands": 24,
+    "sectors": 15,
+    "sd_starts": 2,
+    "sd_done": 2,
+    "sd_words": 768,
+    "zero_words": 32640,
+    "zero_done": 32640,
+    "crc_reads": 33408,
+    "axi_aw": 32646,
+    "axi_b": 32646,
+    "axi_ar": 33408
+  }
+}

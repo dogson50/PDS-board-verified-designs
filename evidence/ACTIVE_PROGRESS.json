@@ -1,8 +1,9 @@
 ﻿{
-  "updated_at": "2026-10-30T05:17:00+08:00",
+  "updated_at": "2026-10-30T05:41:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "NATIVE_FULL_MODEL_FILE_WINDOWS_PASS_FULL_DEPLOYMENT_AND_PHYSICAL_CONVERGENCE_PENDING",
+  "phase": "ORIGINAL_ADDRESS_DATA_ZERO_WINDOW_PASS_FULL_DEPLOYMENT_AND_PHYSICAL_CONVERGENCE_PENDING",
+  "original_address_segment_window": {"status":"PASS_CPU_SD_ORIGINAL_ADDRESS_DATA_ZERO_WINDOW_WITH_NEGATIVES","evidence":"evidence/C10_SEGMENT_WINDOW_20261030/RESULT.json","cpu_hz":125000000,"logical_bytes":133632,"sd_data_bytes":3072,"actual_zero_bytes":130560,"crc32":"34a13157","c10_offset":"0x04000000","cpu_alias":"0x94000000","ddr_axi":"0x14000000","nominal_seconds":202.218,"nominal_cycles":10434192,"nominal_aw_b_ar":[32646,32646,33408],"cpu_crc_words":33408,"bresp_seconds":106.984,"zero_corrupt_seconds":201.375,"unit_tests":32,"host_full_lifecycle_bytes":72378368,"freertos_app_bytes":141716,"app_free_bytes":117376,"production_rtl_changed":false,"full_model_cpu_sd":"PENDING","new_firmware_full74":"PENDING","board":"PENDING"},
   "native_model_file_windows": {"status":"PASS_REAL_CPU_NATIVE_SD_FULL_MODEL_FILE_TWO_WINDOWS_WITH_NEGATIVES","evidence":"evidence/C10_NATIVE_MODEL_CARD_20261030/RESULT.json","cpu_hz":125000000,"file_bytes":18342912,"file_sha256":"8cbcaa957f1dd587ef6d115c99dfec93989d6439bc2e1277c2528b69890483cc","rtl_sample_bytes":8192,"sample_offsets":[2764800,18338816],"normal_seconds":153.063,"normal_cycles":6931578,"normal_dma_start_done":[3,3],"normal_axi_aw_b_ar":[16,16,2048],"normal_cpu_read_words":2048,"bresp_seconds":110.297,"corrupt_seconds":113.328,"negative_firmware_rejections":true,"card_only_cmd12_fix":true,"r2_to_r5_loaded_firmware_identical":true,"production_rtl_changed":false,"full_model_ddr":"PENDING","freertos_sd":"PENDING","npu_of_this_firmware":"NOT_RUN","board":"PENDING"},
   "payload_crc_optimization": {"status":"PASS_REAL_CPU_CRC_AND_FULL_HOST_MODEL_NOT_SD_FULL_MODEL","evidence":"evidence/C10_PAYLOAD_CRC_20261030/RESULT.json","sample_bytes":4096,"cpu_hz":125000000,"crc_cycles":[274426,65705],"axi_ar":[4096,1024],"wall_seconds":[13.953,3.469],"corruption_rejected":true,"all_ddr_bytes_physically_read":true,"freertos_app_bytes":141972,"full_model_cpu_sd":"PENDING","production_rtl_changed":false},
   "github_push_allowed": false,
@@ -193,7 +194,7 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "CPU/FreeRTOS dual-input Full74 SIM_ONLY PASS; new CPU125/FatFs/native-SD1536B DATA/ZERO->actual op0 numeric Golden and two negatives PASS. Full-model FreeRTOS/SD/DDR/BOARD still unqualified; other assets remain preloaded in the op0 test",
+    "CPU/FreeRTOS dual-input Full74 SIM_ONLY PASS; CPU125/FatFs/native-SD1536B->actual op0 numeric Golden PASS, plus original-address133632B DATA/ZERO CPU/SD window and negatives PASS. Full-model FreeRTOS/SD/DDR/BOARD still unqualified; new141716B firmware built but not Full74-executed",
     "Two-row APM feedback folding new Full74/Synthesis/Boot INIT PASS, but single Seed5 Place worst297.4->491.58percent, wirelength+10.9085percent, over100 windows82->87: REJECT. No retry or Route; original production RTL unchanged, fanout128 remains reference",
     "fanout128 old Route stopped at40min with28898unrouted/81734overused, not final Route PASS/FAIL. New serial-retire Place rejected: worst297.4->316.14percent, windows82/21->93/27 despite wirelength-12.231percent; no new Route",
     "Correct64KiB Boot INIT PASS. Folding occupied DRM/APM395/160 grids vs baseline396/290, but logic occupancy and local FF density grew. Macro/operand/post-retirement communication remains the architectural bottleneck; unique blocked Router-net causality is not proven. Full two-frame FreeRTOS/Camera scratch and ISR ownership remain PENDING; production endpoint remains one-shot",
@@ -202,7 +203,7 @@
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "Folded single Place completed but systemically regressed: worst491.58percent, wirelength2771840, CPU/NPU same-domain Setup degraded and reset Removal-0.502ns coarse. REJECT; no Route. Read-only export timed out at240s, existing PCF/XML verified offline without rerunning PDS; original failure and all databases retained.",
-  "next_action": "Do not retry rejected feedback Folding or launch Route/Seed sweep. Preserve fanout128 and all physical evidence. Advance full-model CPU/FreeRTOS SD deployment and production frame rearm ownership. Any future physical prototype must reduce accumulator/state communication without the measured FF/MUX cost and first satisfy module/Full74/SoC gates.",
+  "next_action": "Use verified bounded file-window API to separate static weights from camera/scratch application ownership; retain actual ZERO writes and uncached readback CRC. Full-model CPU/FreeRTOS SD and production frame rearm remain pending. No retries of rejected Folding/other candidates or new Route/Seed sweep; any future physical prototype must reduce state communication without the measured FF/MUX cost and satisfy all gates.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

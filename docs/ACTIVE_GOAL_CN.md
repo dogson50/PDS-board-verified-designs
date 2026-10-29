@@ -2,6 +2,8 @@
 
 ## 当前执行点：动态双输入、实际首层及完整文件跨簇窗口通过，物理资格仍阻塞
 
+最新正式地址DATA/ZERO窗口已通过：CPU125/FatFs/SD/共享DMA对MODEL.SEG有界seek，在0x04000000展开133632B，实际清零130560B并CPU全量读回CRC；BRESP及ZERO破坏均拒绝。32项loader、全72.38MB实际FatFs宿主生命周期及新FreeRTOS构建通过；仍不是整模型CPU/SD或新镜像Full74。证据`../evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md`。接下来将静态权重/Camera/scratch窗口用于应用所有权，保持正式endpoint one-shot边界，不省略真实初始化、不重跑旧PASS或被拒物理方案。
+
 真实CPU125/FatFs/SD现在也通过完整18,342,912B MODEL.SEG的权重/尾部两个4KiB窗口、跨簇与EOF及BRESP/CRC负向。卡模型CMD18/CMD12旧块取消错误已定位并修复，生产RTL及加载固件不改；证据`../evidence/C10_NATIVE_MODEL_CARD_20261030/SUMMARY_CN.md`。这只增加RTL_DDR_MODEL窗口资格，不是完整72MB装载；54,035,456B ZERO仍需真实初始化和读回。复用现有c10_payload及编译缓存，不重复旧Full74或被拒物理方案。
 
 原图/零图CPU/FreeRTOS Full74已通过SIM_ONLY输入响应验证：原图保留独立数值Golden，零图没有独立数值Golden。生产c10_payload分段全模型在真实FatFs宿主及RISC-V构建中通过；新增CPU125执行真实FatFs/SD引脚/共享DMA的1536字节首层DATA/ZERO装载后，实际C10 op0全量Golden和CPU输出CRC通过；BRESP/ZERO破坏均阻止启动。仅裸机/局部载入，其余模型及Camera预加载，不能合成为整模型FreeRTOS SD PASS。实际endpoint两代op0/op1也已通过Golden及静态权重保持；仅验证专用supervisor，非正式重入API。正式endpoint仍one-shot；完整两帧FreeRTOS、scratch所有权与整模型SD装载/实板资格待验证，不重复已通过测试。
