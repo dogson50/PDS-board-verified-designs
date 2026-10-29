@@ -1,0 +1,107 @@
+{
+  "status": "PASS_EXIT_GATE_NORMAL_FATAL_MISSING_TIMEOUT",
+  "steps": [
+    {
+      "name": "vlib",
+      "exit_code": 0,
+      "expected": 0,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "eba23e45383c68d0141c401df71ddd6bcb10f68a129125e6426448690889f6a2"
+    },
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "expected": 0,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_cpu_payload_r1\\exit_gate\\modelsim.ini",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_modelsim_exit_gate.sv"
+      ],
+      "log_sha256": "44c267db11579f0cf75d0c3f450ab83e6dc2eb19ac0c59168f6ece3d3ed7de38"
+    },
+    {
+      "name": "nominal",
+      "exit_code": 0,
+      "expected": 0,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_cpu_payload_r1\\exit_gate\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_modelsim_exit_gate",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "a418069bfc1a01cf4a3b64171570290d823d0af25724bf4471d8902cb9cf9142"
+    },
+    {
+      "name": "fatal",
+      "exit_code": 1,
+      "expected": 1,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_cpu_payload_r1\\exit_gate\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_modelsim_exit_gate",
+        "+fatal",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "d7cc43149dba0456421c2a82558279fe03f797b5a40ad7473fef88308c3788e4"
+    },
+    {
+      "name": "missing",
+      "exit_code": 1,
+      "expected": 1,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_cpu_payload_r1\\exit_gate\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_modelsim_exit_gate",
+        "+missing",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "de92e7c57d4d48bd4a67f14e730a1d2391e742c10dcdeffb06d8328167419b20"
+    },
+    {
+      "name": "timeout",
+      "exit_code": 1,
+      "expected": 1,
+      "passed": true,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\sd_cpu_payload_r1\\exit_gate\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_modelsim_exit_gate",
+        "+timeout",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "06653566f0f397c6b25f971e92057d96c39d28cfcfbcd39db962e56ebc54dea7"
+    }
+  ],
+  "source_sha256": "7c1ee2129a9e1be0a6d85f204d7a4fb488b23cce4c67b208479e3ba09e435c65",
+  "gate_sha256": "2b5b5bfcf73e2dd7730a7fa25332cfb4a6e52b162cc0ec0eb3a8bd229feac73d"
+}

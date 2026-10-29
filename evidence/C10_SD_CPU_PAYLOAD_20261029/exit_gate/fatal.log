@@ -1,0 +1,31 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\sd_cpu_payload_r1\exit_gate\modelsim.ini -onfinish stop work.tb_modelsim_exit_gate "+fatal" -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 17:06:33 on Oct 29,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_modelsim_exit_gate(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {EXIT_GATE_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# EXIT_GATE_PASS
+# ** Fatal: FATAL_AFTER_PASS_MUST_FAIL
+#    Time: 1 ns  Scope: tb_modelsim_exit_gate File: A:/PDS-D750-175-camera-touch/tests/tb_modelsim_exit_gate.sv Line: 8
+# ** Note: $finish    : A:/PDS-D750-175-camera-touch/tests/tb_modelsim_exit_gate.sv(8)
+#    Time: 1 ns  Iteration: 0  Instance: /tb_modelsim_exit_gate
+couldn't open "A:/PDS-D750-p125-c10-integration-20261028/experiments/sd_cpu_payload_r1/exit_gate/qualification.done": no such file or directory
+# Break at A:/PDS-D750-175-camera-touch/tests/tb_modelsim_exit_gate.sv line 8
+# 1
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# End time: 17:06:34 on Oct 29,2026, Elapsed time: 0:00:01
+# Errors: 1, Warnings: 0

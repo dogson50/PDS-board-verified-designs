@@ -1,0 +1,3 @@
+#define PAYLOAD_BYTES 512u
+#define PAYLOAD_LBA 0x123u
+#define PAYLOAD_CRC 0x4811590cu
