@@ -1,0 +1,6 @@
+# This boundary is used only with the tested source-register + W1C IRQ RTL.
+# The pending event persists until CPU acknowledgement; stage2 remains timed.
+set irq_from [get_cells *u_npu_endpoint/irq_boundary/irq_source*]
+set irq_to [get_pins *u_npu_endpoint/irq_boundary/irq_meta*/D*]
+set_max_delay -datapath_only 8.0 -from $irq_from -to $irq_to
+set_false_path -hold -from $irq_from -to $irq_to

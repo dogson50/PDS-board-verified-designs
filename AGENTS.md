@@ -1,5 +1,12 @@
 # D750 当前生效规则
 
+## 2026-10-30 当前授权：native SoC STA 与真实 CPU 闭环冲刺
+
+- 最新附件 a3e937be 授权约4–6小时连续交付收敛，替代下方已结束的架构筛选范围。不再搜索 Tile/PE 架构，不重复9037秒全模型装载。
+- 锁定 d3a2b9f 的真实 Route PASS 数据库与 SHA；CDC/DDR/IO 先读原报告，纯约束在隔离副本重STA，RTL修复先定向验证，合并合格修复后才必要重实现。旧Route不能签核新RTL。
+- 同步推进真实D750/FreeRTOS对native endpoint的MMIO/IRQ、op0与Graph74，不将C++提交或独立SD装载拼成同次CPU/SD推理PASS。
+- 至多一个重型PDS/仿真；保护CPU175 GUI63304、V1/main/上游/Touch/Golden及所有原始物理证据；只本地提交，不Push/Merge/Tag/上板。
+
 ## 2026-10-30 当前授权：有界多候选架构收敛
 
 - 最新用户附件授权4–6小时有界收敛：廉价模块候选可多个，独立快照、两工具数值/协议验证和真实PDS映射后作Pareto筛选；旧“唯一原型/150APM硬上限”不再适用。保护原r1证据，不重复其综合或已REJECT的旧实验。

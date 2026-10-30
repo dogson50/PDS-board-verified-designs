@@ -1,0 +1,59 @@
+# Proven ownership boundaries only. Never target stage2 or rd_bin address paths.
+# The packet slot pointer advances once on EOF/release, as registered Gray code.
+set rg_w [get_cells {*u_gmii_packet_cdc/wptr_gray[*]/* *u_gmii_packet_cdc/wptr_bin[*]/*}]
+set rg_r [get_cells {*u_gmii_packet_cdc/rptr_gray[*]/* *u_gmii_packet_cdc/rptr_bin[*]/*}]
+set rg_ws [get_pins {*u_gmii_packet_cdc/wptr_gray_rsync1*/D*}]
+set rg_rs [get_pins {*u_gmii_packet_cdc/rptr_gray_wsync1*/D*}]
+set_max_delay -datapath_only 3.6 -from $rg_w -to $rg_ws
+set_max_skew 3.6 -from $rg_w -to $rg_ws
+set_false_path -hold -from $rg_w -to $rg_ws
+set_max_delay -datapath_only 3.6 -from $rg_r -to $rg_rs
+set_max_skew 3.6 -from $rg_r -to $rg_rs
+set_false_path -hold -from $rg_r -to $rg_rs
+
+# FIFO payload is immutable before synchronized nonempty and until read release.
+# Only the RAM write-clock-to-read-register crossing is bounded/exempted.
+# Both wr_bin->RAM and rd_bin->rd_data remain ordinary synchronous paths.
+# Earliest read is after sync1, sync2, then read gating: >=2*8ns.
+# One destination period (8ns) is a conservative settling bound, leaving
+# >=8ns before sampling. This is not a same-domain multicycle exception.
+foreach channel {aw w b ar r} {
+    set ram [get_cells *u_ddr_axi_cdc/u_${channel}/u_fifo/mem*]
+    set sink [get_cells *u_ddr_axi_cdc/u_${channel}/u_fifo/rd_data*]
+    set_max_delay -datapath_only 8.0 -from $ram -to $sink
+    set_false_path -hold -from $ram -to $sink
+}
+
+# Native MMIO, tagged DMA and writer use the same Gray FIFO RTL.
+# Every listed crossing has synchronized nonempty gating and per-slot ownership.
+# The fastest receiving clock is 125MHz: >=16ns write-to-read eligibility.
+set native_fifos {
+ g_npu.u_npu_endpoint/control_cdc/u_wreq/u_fifo
+ g_npu.u_npu_endpoint/control_cdc/u_wrsp/u_fifo
+ g_npu.u_npu_endpoint/control_cdc/u_rreq/u_fifo
+ g_npu.u_npu_endpoint/control_cdc/u_rrsp/u_fifo
+ g_npu.u_npu_endpoint/shared_reads/command_cdc/u_fifo
+ g_npu.u_npu_endpoint/writer/packets/u_fifo
+ g_npu.u_npu_endpoint/writer/acknowledgments/u_fifo
+}
+# Clients 2/3/4 are constant-unused in this native architecture and are removed.
+foreach client {0 1 5} {
+ lappend native_fifos [format {g_npu.u_npu_endpoint/shared_reads/clients[%d].response_cdc/u_fifo} $client]
+}
+foreach fifo $native_fifos {
+ # Write response payload is constant 0; its FIFO pointers survive, RAM does not.
+ if {$fifo ne "g_npu.u_npu_endpoint/control_cdc/u_wrsp/u_fifo"} {
+  set ram [get_cells ${fifo}/mem*]
+  set sink [get_cells ${fifo}/rd_data*]
+  set_max_delay -datapath_only 8.0 -from $ram -to $sink
+  set_false_path -hold -from $ram -to $sink
+ }
+ foreach direction {wr rd} {
+  if {$direction eq "wr"} {set first wr_gray_rd_sync1} else {set first rd_gray_wr_sync1}
+  set source [get_cells [list ${fifo}/${direction}_gray\[*\]/* ${fifo}/${direction}_bin\[*\]/*]]
+  set first_d [get_pins ${fifo}/${first}*/D*]
+  set_max_delay -datapath_only 4.0 -from $source -to $first_d
+  set_max_skew 4.0 -from $source -to $first_d
+  set_false_path -hold -from $source -to $first_d
+ }
+}

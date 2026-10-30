@@ -1,5 +1,9 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
+## 当前授权：已布通 native SoC 的 STA 与真实 CPU 执行闭环
+
+最新附件 a3e937be 授权4–6小时连续冲刺。冻结 d3a2b9f 的原始Route数据库和输入；先核查CDC、DDR PHY和IO时序，在隔离副本验证合法约束，定向验证必要RTL修复，再决定合并后的一次重实现。同步推进真实D750/FreeRTOS→native MMIO/IRQ→实际op0→Graph74。仅在实际需要时升级同次SD全量装载；不重复已完成长实验或架构搜索。新RTL不得继承旧Route/STA，全部资格分别记录。下方多候选授权与结束状态为历史。
+
 ## 当前任务：有界多候选模块筛选，择优推进图级与整机
 
 本轮有界收敛已完成：四候选筛选→原始Camera/native DMA新74/63/4→完整SoC综合/正确INIT→唯一同Seed Place→唯一Route。整机54716LUT/47977FF/241.5DRM/156APM/5501LUTRAM，141份非NPU源/约束SHA保持。Place最坏297.40→256.56%，超100/200窗口82/21→35/6，线长-69.76%。实际Route307.672秒完成，0未布线、0重叠节点，原物理参照不动。KEEP专用行复用架构；全局STA未签核，慢角Setup WNS/TNS=-0.978/-5.910ns、最差快角Hold=-0.896ns，需逐端点解决CDC、DDR PHY及IO合同。CPU/NPU同域Setup最差+0.446/+1.186ns、Hold最小+0.014/+0.013ns。当前不追加Route/Place、无bitstream/上板。下一项最高优先级为本候选的CDC/DDR/IO时序签核，随后才推进新固件执行和同次SD全图。32.566571M周期为独占DDR模型，不是板级吞吐；同次SD推理/连续帧及最终face模型均待验证。证据`../evidence/C10_VISION_NATIVE_20261030`。

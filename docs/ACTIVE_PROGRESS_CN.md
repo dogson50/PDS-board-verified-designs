@@ -1,6 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：首个专用整机Route通过，KEEP架构，STA仍阻塞
+## 当前冲刺：IRQ系统故障修复，原Route与全部失败证据冻结
+
+真实D750/FreeRTOS native r3取得最终Full74软件PASS：74/63/4、943600组16通道RAW/Quant/Activation、4,371,456,000 MAC，CPU实际读取并核对4条检测；81,887,712 CPU周期、32,755,085 NPU周期，IRQ/EOI各74、mtime651，AW/B=119170/119170并排空。RRESP/BRESP由真实CPU拒绝且0算子完成，未豁免异常。资格为SIM_ONLY原始Camera/静态模型＋真实CPU/Cache/MMIO/native共享DMA/RTL_DDR_MODEL，不含SD同次装载或BOARD。
+
+r1的op1_visible持续电平、r2的post_done保持电平分别造成真实IRQ风暴，原始失败日志与源码SHA保留。修复为注册IRQ源、二级同步、完成上升事件/错误一次置pending、W1C及ISR先冲刷源ACK再CLEAR/EOI；ModelSim/Verilator验证74事件、持续post电平、ACK竞争、错误与reset。没有修改Golden。证据`evidence/C10_VISION_CLOSURE_20261030/CPU_QUALIFICATION.json`。
+
+原d3a2b9f Route ADF保持SHA不变。RGMII精确首级Gray约束与FIFO RAM来源8ns稳定边界在原数据库隔离重STA；保留同域rd_bin路径、第二级同步及真实RGMII pad采样。DDR PHY保留实例PHASE_SHIFT=2及真实Hold检查，已找到历史V1使用的route_optimize真实Hold修复选项，尚未给新RTL任何物理签核。所有新实现必须隔离并重新综合/INIT审计/实现。
+
+## 已冻结结论：首个专用整机Route通过，KEEP架构，STA仍阻塞
 
 唯一隔离Route实际完成：PDS报告routed successfully，最终0未布线、0重叠节点，Router约301秒、含shell307.672秒，峰值4745MB；预算45分钟未用满，不追加Route。真实route ADF SHA为`c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c`。结果器错用`_rte.adf`后缀造成保守FAIL，原记录/执行脚本保留；按实际`_route.adf`、Route=OK、成功marker及最终0核正，不重跑工具。
 

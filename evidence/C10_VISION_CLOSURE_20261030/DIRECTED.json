@@ -1,0 +1,289 @@
+{
+  "irq": {
+    "status": "PASS_TWO_TOOLS_DIRECTED_ONLY",
+    "source_sha256": {
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_cdc.sv": "76c7c38e408f48b13c1d765bd9ff79b5a127179c27fa20037f292d1b260b2818",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_irq.sv": "57f5927b9ed57b26962eeb4105375a12480515b3f66a129665cfed8387ddab87"
+    },
+    "modelsim": {
+      "status": "FINISHED",
+      "command": [
+        "A:/modletech64_2020.4/win64/vsim.exe",
+        "-c",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unit_irq\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T19:33:13.476732+08:00",
+      "exit_code": 0,
+      "seconds": 2.75,
+      "log_sha256": "e253fe73c4e84a5b1451b040a3d241334d7c603c8f7203868c3f6dbe0c039515"
+    },
+    "verilator_build": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_irq",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_irq",
+        "--Mdir",
+        "/tmp/c10-closure-irq-obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/vision_irq_cdc.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_irq.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-30T19:33:16.235210+08:00",
+      "exit_code": 0,
+      "seconds": 3.391,
+      "log_sha256": "bd8992ab9f70b5969ef4b50665f471b156927d76699d364323b4525f0ed08961"
+    },
+    "verilator": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_irq",
+        "--",
+        "/tmp/c10-closure-irq-obj/sim"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T19:33:19.645094+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "3a7618e1b6dc6027f354693e4bbc3d14837de8831854d5dbd92b98549197e44d"
+    }
+  },
+  "fifo": {
+    "status": "PASS_TWO_TOOLS_DIRECTED_ONLY",
+    "source_sha256": {
+      "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_fifo.sv": "8cb94e190824a6fb9152a25e30e96462c551b3948a4cd4e8aae3d4ec8c38a657"
+    },
+    "modelsim": {
+      "status": "FINISHED",
+      "command": [
+        "A:/modletech64_2020.4/win64/vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_fifo",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unit_fifo_r2\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T20:09:09.839767+08:00",
+      "exit_code": 0,
+      "seconds": 1.875,
+      "log_sha256": "daddff1fffdc538acf4a42a74b3cac32fc1812ac058902d379a6e5da28e64cd2"
+    },
+    "verilator_build": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_fifo_r2",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_fifo",
+        "--Mdir",
+        "/tmp/c10-closure-fifo-obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/async_fifo_gray.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_fifo.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-30T20:09:11.737604+08:00",
+      "exit_code": 0,
+      "seconds": 2.719,
+      "log_sha256": "01e9e136d08aab1881e499282f9bbafa099fd348551777e72372324de9fc3ece"
+    },
+    "verilator": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_fifo_r2",
+        "--",
+        "/tmp/c10-closure-fifo-obj/sim"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T20:09:14.468063+08:00",
+      "exit_code": 0,
+      "seconds": 0.14,
+      "log_sha256": "5164b7d97439faa1360c27ac7ec85dcf12c36e6cfa35c9df1178c9453cb736b7"
+    }
+  },
+  "events": {
+    "status": "PASS_TWO_TOOLS_DIRECTED_ONLY",
+    "source_sha256": {
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_events.sv": "8ffb21c0a540e8da961dd51d509cbd5a6dcee098585749145ad598e0dfb147f8",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_events.sv": "accf8fe5750940ea27ea017efc0fb19e253ab94e56758d9bc38f86497728bda7"
+    },
+    "modelsim": {
+      "status": "FINISHED",
+      "command": [
+        "A:/modletech64_2020.4/win64/vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_events",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unit_events_r2\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T20:01:20.102006+08:00",
+      "exit_code": 0,
+      "seconds": 1.734,
+      "log_sha256": "e1d6879307390d3f3c9e1af0e67523abbfa054547d39a9a931d7fb586ee12cce"
+    },
+    "verilator_build": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_events_r2",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_events",
+        "--Mdir",
+        "/tmp/c10-closure-events-obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/vision_irq_events.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_events.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-30T20:01:21.841168+08:00",
+      "exit_code": 0,
+      "seconds": 2.5,
+      "log_sha256": "27c14d630a46c3070d89b7fbd47e12363a177c9838558b0975503753d407419e"
+    },
+    "verilator": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_events_r2",
+        "--",
+        "/tmp/c10-closure-events-obj/sim"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T20:01:24.360319+08:00",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log_sha256": "f8e7e7a8f6fad941b2936554917b45eac43e265d298bb332ed5894919cf6ac10"
+    }
+  },
+  "packet": {
+    "status": "PASS_TWO_TOOLS_DIRECTED_ONLY",
+    "source_sha256": {
+      "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\ethernet\\gmii_packet_slot_cdc.sv": "a0dae771c3cc7ae7fefab7553493b6d9f6f7695be953886b9485cd4244ba8666",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\imports\\b044\\rst_sync.sv": "5da1ef0868f3e253ae3fac29433cdee17c68177fad2ff89a61ea9fd70911cf98",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_packet.sv": "a6c8ddafe504cc8fd1f6ad1e791c55ca7728b984974f1ca12f05f461ab485148"
+    },
+    "modelsim": {
+      "status": "FINISHED",
+      "command": [
+        "A:/modletech64_2020.4/win64/vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_packet",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unit_packet\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T19:49:56.728224+08:00",
+      "exit_code": 0,
+      "seconds": 1.75,
+      "log_sha256": "b3003375f5afe655ef3d257873a6fd35834c1bed6750eb925fefeab327197897"
+    },
+    "verilator_build": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_packet",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_packet",
+        "--Mdir",
+        "/tmp/c10-closure-packet-obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/ethernet/gmii_packet_slot_cdc.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/input/project/imports/b044/rst_sync.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_packet.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-30T19:49:58.479993+08:00",
+      "exit_code": 0,
+      "seconds": 3.344,
+      "log_sha256": "5aaff14ae657ff9fc250e3f02616408427a4a7441314b9357d8d69090eb2a7b3"
+    },
+    "verilator": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unit_packet",
+        "--",
+        "/tmp/c10-closure-packet-obj/sim"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T19:50:01.841985+08:00",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log_sha256": "b95eddf8840972bc0fbf887e7532db19a25bd5ab82de28ed2fd487e5c1d1ceec"
+    }
+  }
+}

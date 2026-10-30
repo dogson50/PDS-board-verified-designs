@@ -1,0 +1,26 @@
+{
+  "status": "PASS_BUILD_ONLY",
+  "step": {
+    "status": "FINISHED",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "env",
+      "C10_FIRMWARE_OUT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/firmware_r1/image",
+      "C10_RUN_MODE=GOLDEN_TEST",
+      "C10_SIM_ONLY_PRELOADED=1",
+      "bash",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/firmware_r1/build.sh"
+    ],
+    "budget_seconds": 120,
+    "started": "2026-10-30T19:46:57.219555+08:00",
+    "exit_code": 0,
+    "seconds": 14.828,
+    "log_sha256": "768fe7568fe8cc1782c0545fc2082363b965ad70eb4071df28ec3b06440df49d"
+  },
+  "source_sha256": "39252e47fb9d03d6da49de82d283aa1b2754729eedb9dcf54b95111494d36f73",
+  "new_endpoint_ID": "0x50313702",
+  "patch": "isolated driver acknowledges native completion before IRQ controller claim/EOI; numeric Golden unchanged"
+}
