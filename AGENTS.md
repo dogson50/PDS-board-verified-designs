@@ -1,6 +1,13 @@
 # D750 当前生效规则
 
-## 2026-10-30 最新范围：仅收敛 Whole-K Replay
+## 2026-10-30 当前范围：固定模型 Vision SoC 有界架构审查
+
+- K Replay唯一最终Full74已超时，交付候选REJECT，不是已证实算术或物理失败；不再重跑该候选Full74/整机综合/Place/Route，保留原断言和失败产物。
+- 用户随后授权约30分钟系统架构评估，覆盖下方“仅K Replay”范围。结论KEEP专用化方向、REJECT立即替换正式SoC；当前80类bus.jpg权重没有最终人脸资格，局部Tile的短请求/端口/整机PPA仅为预算。见`evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md`。
+- 本轮不改正式RTL、不建原型或新重型EDA，不Push/Merge/Tag/上板。唯一建议下一任务是冻结并独立验证最终模型、量化与类别合同；不把它自动扩展为开放式长期Goal。
+- CPU175 GUI PID63304、V1/main/上游C10/Touch/Golden和全部证据保持保护。下方旧Route授权及进行中状态仅属历史，不恢复执行。
+
+## 2026-10-30 已结束范围：仅收敛 Whole-K Replay
 
 - 用户已取消开放式长期任务。本轮只完成 Whole-K Replay 的失败归因、最后一次同源 Full74、一次整机综合及唯一 Seed5/decon1 Place，随后明确 KEEP_FOR_ROUTE 或 REJECT 并结束。
 - 不启动 Route、第二个候选、装载/Camera/提频实验或 Seed Sweep；旧 Route 授权不适用。成功候选仅交付下一轮45–60分钟 Route 方案。

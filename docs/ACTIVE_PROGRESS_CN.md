@@ -1,14 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：K Replay 交付候选 REJECT，转有界架构审查
+## 当前结论：K Replay 交付候选 REJECT；专用化方向 KEEP，立即切换 REJECT
 
 r2 Full74 数值检查至74项后，最终因 region1 overlap=0 失败。只读复用编译库定位到393周期生产间隔；r3合法消费者背压已得到 overlap=31、pause884，原断言未豁免，但最后一次 Full74 以124超时退出，实际记录1173.890秒、仅op0..70，缺少终态及全部覆盖。明确 REJECT 交付资格，不认定为算术或物理反例，不再追加Full74/整机综合/Place/Route。模块实测LUT-7082/FF-32546/APM-257/LUTRAM+224/DRM0，整机PPA及完整周期差未知。证据 `evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json`。正式RTL、fanout128物理基线和全部失败产物保留。
 
-最新用户新增约30分钟的固定YOLO专用Vision SoC只读架构审查；先核对赛题原文、模型权重与逐层预算，未证明可行前不修改正式RTL、不创建新重型实验。赛题原文已确认CoreMark v1.0运行不少于10秒；当前Graph74为bus.jpg、80分类头，不能认定人脸专用权重。
+固定模型Vision SoC有界审查完成，未改正式RTL或新增EDA。赛题原文确认RV32I、至少三级流水线、冲突处理、UART/GPIO及CoreMark v1.0不少于10秒；不强制FreeRTOS。逐层对照独立oracle得到4,371,456,000 MAC，74项描述符关键字段一致；单16×16局部Tile预算约205MB/帧、149万短请求、1–1.54 FPS，整机228–260 DRM与APM≤220均未综合。当前80类bus.jpg权重缺最终人脸身份/精度资格，短请求和端口映射也未证明，因此KEEP方向、REJECT立即切换，不建原型。下一项只建议最终checkpoint/量化/类别独立复现。架构图、保留/舍弃、三个风险及门禁见`evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md`；预算已用`py -3 tools/model_c10_vision_soc_lite.py --verify`只读重算及输入SHA核对。
 
 ### 上一阶段历史状态（以本节及机器进度为准）
 
-- Whole-K Replay r2模块PDS47.422秒：LUT14151→7069、FF36572→4026、APM515→258、DRM0不变、LUTRAM0→224；VM逐层核对通过。厂商APM ModelSim和独立C++ Verilator均416包数值/复位/背压PASS；真实RGB/generic前端两工具各321→642向量逐bit一致、双Context及Bank复用PASS。ModelSim定向周期9127→18655，代价不隐藏；新Full74正在编译，整机/Place尚无资格。原声明编译、双权重写激励、CRLF及host coroutine失败均保留，正式RTL不改，见`evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
+- Whole-K Replay r2模块PDS47.422秒：LUT14151→7069、FF36572→4026、APM515→258、DRM0不变、LUTRAM0→224；VM逐层核对通过。厂商APM ModelSim和独立C++ Verilator均416包数值/复位/背压PASS；真实RGB/generic前端两工具各321→642向量逐bit一致、双Context及Bank复用PASS。ModelSim定向周期9127→18655，代价不隐藏；最终Full74已超时并REJECT交付资格，无整机/Place结果。原声明编译、双权重写激励、CRLF及host coroutine失败均保留，正式RTL不改，见`evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
 
 - 08:39 full_model_cpu_r3正常结束，9036.968秒、3,145,554,319 CPU周期。真实SD DATA18,342,912B、实际ZERO54,035,456B，8049/8049次SD DMA完成；CPU读回18,094,592word，三分区CRC、全72,378,368B与guard通过，AW/B/AR=13,544,690/13,544,690/18,094,592。输入/固件/仿真二进制执行前后SHA及r1/r2首个失败归档，见`evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。资格仅裸机CPU125/RTL_DDR_MODEL；FreeRTOS装载后Full74尚未执行，不能拼接旧SIM_ONLY PASS。
 - 白名单核对后仅删除已结束r2直接子97个.o/.d，共1,539,296逻辑字节；ext4可用空间净增1,814,528B，不宣称Windows VHDX缩小。保留r3、全部可执行文件/库/生成源、Golden与PDS。删除清单、计数、字节及保留SHA见`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FULL_MODEL.json`。

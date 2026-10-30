@@ -1,8 +1,8 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 最新范围：K Replay 已止损，固定模型 Vision SoC 有界审查
+## 最新结论：保留专用化方向，拒绝立即替换正式 SoC
 
-K Replay最终补测以124超时结束，71项算子检查不是Full74 PASS，交付候选REJECT；模块收益不推导为整机收益。保留全部证据，停止该候选新Full74、综合、Place及Route。用户随后授权约30分钟系统架构审查：保护现有CPU/Cache/外设，核查赛题、实际Graph74权重与人脸任务身份，给出固定调度局部Tile方案的资源/带宽/验证预算及切换判断。仅在可行性成立后才考虑独立分支小原型，当前不改正式RTL、不跑新大EDA。
+K Replay最终补测以124超时结束，71项算子检查不是Full74 PASS，交付候选REJECT；模块收益不推导为整机收益。固定模型Vision SoC有界审查完成：保留CPU125/Cache/Boot/全部外设，提出单16×16局部Tile与固定74项调度；整机228–260 DRM、APM≤220和1–1.54 FPS均为未综合预算。当前80类bus.jpg权重没有最终人脸资格，149万短行命令/帧也尚无共享DDR吞吐证明，因此不立即切换，不创建RTL原型、不启动新EDA。唯一建议下一任务是冻结并独立验证最终checkpoint、量化及类别合同。结论、架构图和门禁见`../evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md`，逐层预算及输入SHA见同目录MODEL.json。下方历史状态不恢复任何已结束实验。
 
 ### 已结束的 K Replay 有限任务
 
@@ -14,7 +14,7 @@ K Replay最终补测以124超时结束，71项算子检查不是Full74 PASS，�
 
 2026-10-30全量正常装载已通过：CPU125执行生产c10_payload分区入口、真实FatFs/SD控制器及共享DMA，实际SD传输18,342,912B、CPU清零54,035,456B、uncached读回18,094,592word；三分区CRC、72,378,368B逐地址比较及guard全部通过，9036.968秒。DUT DDR从A5开始，无预加载或低地址混叠。证据`../evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。这只获得BAREMETAL/RTL_DDR_MODEL资格，完整FreeRTOS→SD→C10 Full74与BOARD仍PENDING。
 
-唯一新结构候选为完整K重放：保留现有A/B Bank，通过两个物理Tile依次执行四个逻辑Tile，避免被拒反馈Folding的部分和恢复网络。r2两工具Compute数值、真实RGB/generic前端定向及模块PDS通过：LUT7069/FF4026/LUTRAM224/DRM0/APM258；新Full74正在编译，整机/Place仍未获得资格。正式RTL不替换、不继承旧Full74，也不由FF/APM预测推导Place改善。只读驻留观察合并新Full74；部署空洞不与实际Tensor区混淆，首次初始化保持全量实际ZERO。入口`../evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
+已结束的完整K重放保留现有A/B Bank，通过两个物理Tile依次执行四个逻辑Tile；模块PDS及两工具定向通过，但最终Full74超时，未取得整机/Place资格，交付候选REJECT。正式RTL不替换、不再重跑、不由FF/APM推导物理改善。部署空洞不与实际Tensor区混淆，首次初始化保持全量实际ZERO。入口`../evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
 
 最新正式地址DATA/ZERO窗口已通过并提交392885f：CPU125/FatFs/SD/共享DMA在0x04000000展开133632B，实际清零130560B并CPU全量读回CRC；BRESP及ZERO破坏均拒绝。生产npu_service随后接入权重/Camera/scratch固定分区，使用同一c10_payload入口；全72.38MB实际FatFs宿主生命周期/负向及新142484B FreeRTOS构建通过，仍不是整模型CPU/SD或新镜像Full74。见`../evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md`。后续补全量实际软件执行与正式两帧所有权，保持endpoint one-shot边界，不省略真实初始化、不重跑旧PASS或被拒物理方案。
 

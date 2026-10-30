@@ -1,12 +1,14 @@
 # D750 + P125 C10 SoC
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。真实CPU/FreeRTOS动态双输入Full74已通过SIM_ONLY验证：原图完整Golden/4检测，全零图0检测且仅具输入响应资格。新增[真实CPU/FatFs/SD装载到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)通过1536字节DATA/ZERO重建、CPU CRC、首层全部数值Golden及BRESP/CRC故障拒绝。完整模型分段装载仍仅HOST FatFs/固件构建通过，尚非完整模型SD RTL或实板资格。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。[固定模型Vision SoC审查](evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md)结论为KEEP专用化方向、REJECT立即替换正式SoC：保留CPU/Cache/全部外设，单局部Tile的资源与吞吐只是预算，当前80类bus.jpg权重没有最终人脸模型资格，尚无新RTL原型或物理结果。[K Replay](evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json)最终Full74超时，拒绝交付资格，不再重跑或推进整机EDA。
+
+[完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
 
 较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)虽通过新Full74及整机综合/Boot INIT、APM569→313，但唯一同Seed Place最坏297.40%→491.58%、线长+10.91%、超100窗口82→87，已REJECT，不Route、不重试。正式RTL未替换，完整功能与全部成功/失败证据保留。
 
 新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
 
-[正式地址分段装载窗口](evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md)新增真实CPU125/FatFs/SD引脚/共享DMA/DDR的133632B DATA/ZERO展开、全量CPU CRC及BRESP/ZERO破坏拒绝；其中130560B实际清零。[生产固件分区装载](evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md)已接入静态权重/SD初始图/scratch，同入口全72.38MB实际FatFs宿主逐字节和新142484B FreeRTOS构建通过；完整模型CPU/SD、正式两帧和实板资格仍待验证。此前成功/失败全部保留。
+[正式地址分段装载窗口](evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md)验证了133632B DATA/ZERO及BRESP/ZERO破坏拒绝。[生产固件分区装载](evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md)已接入静态权重/SD初始图/scratch并完成142484B FreeRTOS构建；完整模型裸机装载已在后续通过，正式FreeRTOS加载后Full74、连续两帧和实板仍待验证。此前成功/失败全部保留。
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
@@ -53,7 +55,7 @@ CoreMark 来自本版 GUI/FreeRTOS 配置，不据此宣称相对历史裸机的
 
 SD FAT/字体 CRC 已通过，但 `SYSTEM/VERSION.TXT` 和完整图标/模型资源包缺失；4-bank Scratchpad 不支持固定 bank6/7 自动卷积，未验收完整 YOLO 网络。断电恢复、更长时长可靠性、175 MHz 整机及板载 NPU 视觉模型仍未完成。
 
-本次仅授权 V1 分支正常 Push 和通过审计的无用分支/缓存清理。后续功能变更需重新验证与授权；不自动合并 main、发布 Tag/Release 或启动 V2。
+以上是已完成的V1历史授权和限制。当前C10仅本地研发/提交，不Push、不合并main、不Tag/Release、不自动占板；所有验证资格分别记录。
 
 ## 第三方来源
 

@@ -1,0 +1,4036 @@
+{
+  "status": "ARCHITECTURE_BUDGET_ONLY_NOT_RTL_PDS_OR_BANDWIDTH_PROOF",
+  "created_at": "2026-10-30T10:16:08.653452+08:00",
+  "source_commit": "08778af78810dba43f9366df779d901ee209259b",
+  "contest": {
+    "pdf": "A:\\PDS-D750-175-camera-touch\\docs\\contest\\2026-pango-fpga-innovation-track-topic-guide.pdf",
+    "pdf_pages": [
+      10,
+      11
+    ],
+    "must_keep": [
+      "RV32I",
+      ">=3 pipeline stages with hazard/branch handling",
+      "UART/GPIO",
+      "CoreMark1.0 >=10seconds",
+      "real FPGA application"
+    ],
+    "advanced_kept": [
+      "existing I/D/L2 Cache",
+      "branch prediction",
+      "traps/interrupts",
+      "AI"
+    ]
+  },
+  "model_identity": {
+    "model": "YOLOv8n",
+    "ultralytics": "8.0.196",
+    "checkpoint_sha256_reported_not_checkpoint_file_verified": "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95",
+    "input": "bus.jpg",
+    "class_channels": 80,
+    "face_weights_qualification": "NOT_PROVEN_80CLASS_BUS_REFERENCE_IS_NOT_FACE_DETECTOR",
+    "quantization": {
+      "activation_scale": "1/8",
+      "weight_scale": "2^weight_exp (per layer)",
+      "bias_q": "round(fused_bias*2^(input_exp+weight_exp))+2^(shift-1)",
+      "requant": "shift=input_exp+weight_exp-3; floor shift with folded nearest/+infinity offset; int8 saturation",
+      "silu": "uint8 two-complement index table; golden uses direct SiLU mathematics",
+      "input_exp": 7,
+      "activation_exp": 3
+    }
+  },
+  "counts": {
+    "1": 63,
+    "2": 6,
+    "3": 3,
+    "4": 2
+  },
+  "totals": {
+    "macs": 4371456000,
+    "raw_weight_bytes": 3146160,
+    "group16_weight_ddr_bytes": 3148032,
+    "output_ddr_bytes": 17555200,
+    "patch_read_bytes_unaligned_upper": 126580800,
+    "patch_read_bytes_32B_aligned_upper": 171024000,
+    "nonconv_read_bytes_single_scan": 2611200,
+    "patch_row_dma_commands_upper": 1489650,
+    "tile256_products_ideal_compute_cycles": 17076000,
+    "tile256_compute_retire_cycles": 19199100
+  },
+  "estimated_frame_ddr_bytes": 204889344,
+  "preprocess_ddr_bytes": 9318400,
+  "post_ddr_read_bytes": 1209600,
+  "bias_bytes": 22912,
+  "traffic_limits": "Upper payload budget for explicit row-gather and group16 padding, not DDR controller simulation. Padding clips may reduce it; row-major vs group-major conversion,4KiB splits, read turnaround, refresh, arbitration and faults must be tested. No tensor/references preloaded into the DUT.",
+  "tile": {
+    "m": 16,
+    "n": 16,
+    "spatial": [
+      4,
+      4
+    ],
+    "products_per_feed": 256,
+    "mac_pair_apm_lower_bound": 128,
+    "npu_hz": 50000000,
+    "local_a_read_bits_per_cycle": 128,
+    "local_b_read_bits_per_cycle": 128,
+    "contexts": 1,
+    "cross_tile_operand_edges": 0,
+    "max_k": 2304,
+    "a_page_bytes": 36864,
+    "b_page_bytes": 36864,
+    "ports": "Two independent A pages ping-pong; one B page retained for all spatial tiles of an N16 output group. Each bank1R1W, common K read index; output data immutable through W/B/Fence.",
+    "ram_budget": "3x128bit fullK pages: capacity lower bound24DRM, conservative aspect/port allowance48..60DRM. Pool line5x20x128=12800B plus output/FIFO/post/table budget; total NPU<=96DRM is a design cap, not a mapped result."
+  },
+  "performance": {
+    "ideal_core_seconds_at_50mhz": 0.34152,
+    "core_with_retire_seconds_at_50mhz": 0.383982,
+    "planning_frame_seconds": [
+      0.65,
+      1.0
+    ],
+    "planning_fps": [
+      1.0,
+      1.5385
+    ],
+    "required_npu_payload_bandwidth_at_fast_plan_Bps": 315214375.38461536,
+    "video_upper_reserved_Bps": 442368000,
+    "cpu_reserved_Bps_assumption": 100000000,
+    "ddr_validation_gate_Bps": 1000000000,
+    "critical_command_rate": 2291769.2307692305,
+    "warning": "No measured new throughput. Small64..160B row bursts and command rate may invalidate this plan despite a 256bit125MHz internal4GB/s peak."
+  },
+  "ppa": {
+    "measured_baseline_soc_drm": 392.5,
+    "actual_baseline_npu_drm_groups": {
+      "p125_stream_fifo_block_2": 8,
+      "p125_stream_fifo_block_3": 4,
+      "p125_feature_storage_pool": 30.0,
+      "p125_stream_fifo_block": 4.5,
+      "p125_residual_ddr": 2,
+      "p125_graph74_upsample": 4,
+      "p125_mirror_storage_pool": 20,
+      "p125_stream_fifo_block_1": 4.5,
+      "p125_rgb_frontend": 2,
+      "p125_retirement_storage_pool": 8,
+      "p125_graph74_frontend/abank": 32,
+      "p125_graph74_frontend/paired_weight_pages": 30,
+      "p125_graph74_frontend/shared_weight_pages": 40,
+      "p125_upper_sppf_storage_pool": 32,
+      "p125_graph74_fabric": 0.5,
+      "post_record_sdp_block_unq8": 1,
+      "post_record_sdp_block_unq6": 3,
+      "post_record_sdp_block": 3
+    },
+    "actual_npu_drm": 228.5,
+    "non_npu_drm_kept_budget_anchor": 164.0,
+    "soc_drm_budget_range_not_measured": [
+      228.0,
+      260.0
+    ],
+    "soc_caps_not_predictions": {
+      "lut": 90000,
+      "ff": 75000,
+      "drm": 270,
+      "apm": 220,
+      "lutram": 11000
+    },
+    "freertos_removal_guaranteed_drm_saving": 0
+  },
+  "physical_evidence": {
+    "scope": "EXISTING_MAPPED_CONNECTIVITY_AND_PLACED_SITES_NOT_ROUTED_WIRE_CAUSALITY",
+    "actual_macro_counts": {
+      "APM": 569,
+      "DRM": 405
+    },
+    "pair_instances": 512,
+    "pairs_missing_apm_site": [],
+    "operand_register_to_apm_edges": {
+      "count": 1024,
+      "min": 53,
+      "median": 447.0,
+      "p95": 958,
+      "max": 1233
+    },
+    "limitations": [
+      "Site Manhattan distance is geometric evidence, not routed length or delay.",
+      "Packed logic aliases may be omitted; report actual coverage and never invent locations.",
+      "Module congestion percentages do not identify individual routed nets.",
+      "A macro coordinate denotes the macro site; two legal upper/lower APM slots can share x/y.",
+      "405 physical DRM instances comprise380x36k+25x18k=392.5 DRM36 equivalents.",
+      "Missing operand FF aliases and continuous assignments limit complete bit-level output-cone coverage.",
+      "Data operand edges use source instance ports matched to exact surviving APM hierarchy."
+    ]
+  },
+  "generator": {
+    "frozen_compute": "CIRCT firtool1.62.1 generated1,390,694B RTL",
+    "published_scala_fir_mlir_source": "NOT_PRESENT_IN_TRACKED_WORKTREE",
+    "policy": "Version a small Tile/scheduler source and generated address table. No million-byte textual PE surgery or modification to upstream."
+  },
+  "decision": "KEEP_ARCHITECTURAL_DIRECTION_REJECT_IMMEDIATE_PRODUCTION_SWITCH",
+  "prototype": "NOT_STARTED: final face checkpoint/quantization contract, bounded row-gather throughput and exact local RAM aspect/port mapping are not yet proven. No new branch, RTL or EDA.",
+  "next_single_task": "Freeze and independently validate the final trained model/quantization/head-class contract before fixing a dedicated schedule; retain current Graph74 as a regression workload.",
+  "layers": [
+    {
+      "id": 0,
+      "name": "top0",
+      "kind": 1,
+      "input_hwc": [
+        640,
+        640,
+        3
+      ],
+      "output_hwc": [
+        320,
+        320,
+        16
+      ],
+      "output_ddr_bytes": 1638400,
+      "input_views": {
+        "h": 640,
+        "w": 640,
+        "c": 3,
+        "segments": [
+          {
+            "tensor": "input",
+            "groups": 1,
+            "offset": 0,
+            "base": 4194304
+          }
+        ]
+      },
+      "output_dma_offset": 18088192,
+      "weight_dma_offset": 67108864,
+      "bias_dma_offset": 114294784,
+      "k": 27,
+      "macs": 44236800,
+      "physical_output_tiles": 6400,
+      "raw_weight_bytes": 432,
+      "group16_weight_ddr_bytes": 2304,
+      "weight_reuse_positions": 102400,
+      "input_tile_rereads_per_output_group": 1,
+      "patch_read_bytes_unaligned_upper": 8294400,
+      "patch_read_bytes_32B_aligned_upper": 9216000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 57600,
+      "tile256_products_ideal_compute_cycles": 172800,
+      "tile256_compute_retire_cycles": 403200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 803405,
+        "accepted_feed_ticks": 43200,
+        "accepted_load_ticks": 230400
+      }
+    },
+    {
+      "id": 1,
+      "name": "top1",
+      "kind": 1,
+      "input_hwc": [
+        320,
+        320,
+        16
+      ],
+      "output_hwc": [
+        160,
+        160,
+        32
+      ],
+      "output_ddr_bytes": 819200,
+      "input_views": {
+        "h": 320,
+        "w": 320,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top0",
+            "groups": 1,
+            "offset": 0,
+            "base": 18088192
+          }
+        ]
+      },
+      "output_dma_offset": 19726848,
+      "weight_dma_offset": 67239936,
+      "bias_dma_offset": 114295040,
+      "k": 144,
+      "macs": 117964800,
+      "physical_output_tiles": 3200,
+      "raw_weight_bytes": 4608,
+      "group16_weight_ddr_bytes": 4608,
+      "weight_reuse_positions": 25600,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 4147200,
+      "patch_read_bytes_32B_aligned_upper": 4608000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 28800,
+      "tile256_products_ideal_compute_cycles": 460800,
+      "tile256_compute_retire_cycles": 576000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 803405,
+        "accepted_feed_ticks": 115200,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 2,
+      "name": "top2.cv1",
+      "kind": 1,
+      "input_hwc": [
+        160,
+        160,
+        32
+      ],
+      "output_hwc": [
+        160,
+        160,
+        32
+      ],
+      "output_ddr_bytes": 819200,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top1",
+            "groups": 2,
+            "offset": 0,
+            "base": 19726848
+          }
+        ]
+      },
+      "output_dma_offset": 20546304,
+      "weight_dma_offset": 67502080,
+      "bias_dma_offset": 114295296,
+      "k": 32,
+      "macs": 26214400,
+      "physical_output_tiles": 3200,
+      "raw_weight_bytes": 1024,
+      "group16_weight_ddr_bytes": 1024,
+      "weight_reuse_positions": 25600,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 1638400,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 25600,
+      "tile256_products_ideal_compute_cycles": 102400,
+      "tile256_compute_retire_cycles": 217600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 881184,
+        "accepted_feed_ticks": 25600,
+        "accepted_load_ticks": 12800
+      }
+    },
+    {
+      "id": 3,
+      "name": "top2.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          }
+        ]
+      },
+      "output_dma_offset": 21365760,
+      "weight_dma_offset": 67764224,
+      "bias_dma_offset": 114295552,
+      "k": 144,
+      "macs": 58982400,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 2304,
+      "group16_weight_ddr_bytes": 2304,
+      "weight_reuse_positions": 25600,
+      "input_tile_rereads_per_output_group": 1,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 288000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 943317,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 4,
+      "name": "top2.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.b0.cv1",
+            "groups": 1,
+            "offset": 0,
+            "base": 21365760
+          }
+        ]
+      },
+      "output_dma_offset": 21775616,
+      "weight_dma_offset": 67895296,
+      "bias_dma_offset": 114295808,
+      "k": 144,
+      "macs": 58982400,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 2304,
+      "group16_weight_ddr_bytes": 2304,
+      "weight_reuse_positions": 25600,
+      "input_tile_rereads_per_output_group": 1,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 288000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1011591,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 5,
+      "name": "top2.b0.add",
+      "kind": 2,
+      "input_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_hwc": [
+        160,
+        160,
+        16
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          }
+        ]
+      },
+      "output_dma_offset": 22185472,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 819200,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1011858,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "top2.cv2",
+      "kind": 1,
+      "input_hwc": [
+        160,
+        160,
+        48
+      ],
+      "output_hwc": [
+        160,
+        160,
+        32
+      ],
+      "output_ddr_bytes": 819200,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 48,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 0,
+            "base": 20546304
+          },
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          },
+          {
+            "tensor": "top2.b0.add",
+            "groups": 1,
+            "offset": 0,
+            "base": 22185472
+          }
+        ]
+      },
+      "output_dma_offset": 22595328,
+      "weight_dma_offset": 68026368,
+      "bias_dma_offset": 114296064,
+      "k": 48,
+      "macs": 39321600,
+      "physical_output_tiles": 3200,
+      "raw_weight_bytes": 1536,
+      "group16_weight_ddr_bytes": 1536,
+      "weight_reuse_positions": 25600,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 268800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1097061,
+        "accepted_feed_ticks": 38400,
+        "accepted_load_ticks": 19200
+      }
+    },
+    {
+      "id": 7,
+      "name": "top3",
+      "kind": 1,
+      "input_hwc": [
+        160,
+        160,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 160,
+        "w": 160,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top2.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 22595328
+          }
+        ]
+      },
+      "output_dma_offset": 23414784,
+      "weight_dma_offset": 68288512,
+      "bias_dma_offset": 114296320,
+      "k": 288,
+      "macs": 117964800,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 18432,
+      "group16_weight_ddr_bytes": 18432,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 4147200,
+      "patch_read_bytes_32B_aligned_upper": 4608000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 28800,
+      "tile256_products_ideal_compute_cycles": 460800,
+      "tile256_compute_retire_cycles": 518400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1218738,
+        "accepted_feed_ticks": 115200,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 8,
+      "name": "top4.cv1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top3",
+            "groups": 4,
+            "offset": 0,
+            "base": 23414784
+          }
+        ]
+      },
+      "output_dma_offset": 23824640,
+      "weight_dma_offset": 68812800,
+      "bias_dma_offset": 114296576,
+      "k": 64,
+      "macs": 26214400,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 4096,
+      "group16_weight_ddr_bytes": 4096,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 1638400,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 25600,
+      "tile256_products_ideal_compute_cycles": 102400,
+      "tile256_compute_retire_cycles": 160000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1261826,
+        "accepted_feed_ticks": 25600,
+        "accepted_load_ticks": 6400
+      }
+    },
+    {
+      "id": 9,
+      "name": "top4.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          }
+        ]
+      },
+      "output_dma_offset": 24234496,
+      "weight_dma_offset": 69337088,
+      "bias_dma_offset": 114296832,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1323518,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 10,
+      "name": "top4.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 24234496
+          }
+        ]
+      },
+      "output_dma_offset": 24439552,
+      "weight_dma_offset": 69599232,
+      "bias_dma_offset": 114297088,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1386131,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 11,
+      "name": "top4.b0.add",
+      "kind": 2,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          }
+        ]
+      },
+      "output_dma_offset": 24644608,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 409600,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1386392,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 12,
+      "name": "top4.b1.cv1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          }
+        ]
+      },
+      "output_dma_offset": 24849664,
+      "weight_dma_offset": 69861376,
+      "bias_dma_offset": 114297344,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1448059,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 13,
+      "name": "top4.b1.cv2",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b1.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 24849664
+          }
+        ]
+      },
+      "output_dma_offset": 25054720,
+      "weight_dma_offset": 70123520,
+      "bias_dma_offset": 114297600,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1510640,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 14,
+      "name": "top4.b1.add",
+      "kind": 2,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          }
+        ]
+      },
+      "output_dma_offset": 25259776,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 409600,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1510901,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 15,
+      "name": "top4.cv2",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        128
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 23824640
+          },
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          },
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          },
+          {
+            "tensor": "top4.b1.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 25259776
+          }
+        ]
+      },
+      "output_dma_offset": 25464832,
+      "weight_dma_offset": 70385664,
+      "bias_dma_offset": 114297856,
+      "k": 128,
+      "macs": 52428800,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 8192,
+      "group16_weight_ddr_bytes": 8192,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 3276800,
+      "patch_read_bytes_32B_aligned_upper": 4915200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 51200,
+      "tile256_products_ideal_compute_cycles": 204800,
+      "tile256_compute_retire_cycles": 262400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1573202,
+        "accepted_feed_ticks": 51200,
+        "accepted_load_ticks": 12800
+      }
+    },
+    {
+      "id": 16,
+      "name": "top5",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top4.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 25464832
+          }
+        ]
+      },
+      "output_dma_offset": 25874688,
+      "weight_dma_offset": 70909952,
+      "bias_dma_offset": 114298112,
+      "k": 576,
+      "macs": 117964800,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 73728,
+      "group16_weight_ddr_bytes": 73728,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 4147200,
+      "patch_read_bytes_32B_aligned_upper": 4608000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 28800,
+      "tile256_products_ideal_compute_cycles": 460800,
+      "tile256_compute_retire_cycles": 489600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1694800,
+        "accepted_feed_ticks": 115200,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 17,
+      "name": "top6.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top5",
+            "groups": 8,
+            "offset": 0,
+            "base": 25874688
+          }
+        ]
+      },
+      "output_dma_offset": 26079744,
+      "weight_dma_offset": 71958528,
+      "bias_dma_offset": 114298624,
+      "k": 128,
+      "macs": 26214400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 16384,
+      "group16_weight_ddr_bytes": 16384,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 1638400,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 25600,
+      "tile256_products_ideal_compute_cycles": 102400,
+      "tile256_compute_retire_cycles": 131200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1725695,
+        "accepted_feed_ticks": 25600,
+        "accepted_load_ticks": 3200
+      }
+    },
+    {
+      "id": 18,
+      "name": "top6.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          }
+        ]
+      },
+      "output_dma_offset": 26284800,
+      "weight_dma_offset": 73007104,
+      "bias_dma_offset": 114299136,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1787066,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 19,
+      "name": "top6.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26284800
+          }
+        ]
+      },
+      "output_dma_offset": 26387456,
+      "weight_dma_offset": 73531392,
+      "bias_dma_offset": 114299392,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1850268,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 20,
+      "name": "top6.b0.add",
+      "kind": 2,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          }
+        ]
+      },
+      "output_dma_offset": 26490112,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 204800,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1850433,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 21,
+      "name": "top6.b1.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          }
+        ]
+      },
+      "output_dma_offset": 26592768,
+      "weight_dma_offset": 74055680,
+      "bias_dma_offset": 114299648,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1911949,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 22,
+      "name": "top6.b1.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b1.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26592768
+          }
+        ]
+      },
+      "output_dma_offset": 26695424,
+      "weight_dma_offset": 74579968,
+      "bias_dma_offset": 114299904,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1974736,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 23,
+      "name": "top6.b1.add",
+      "kind": 2,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          }
+        ]
+      },
+      "output_dma_offset": 26798080,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 204800,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 1974996,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 24,
+      "name": "top6.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        256
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26079744
+          },
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          },
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          },
+          {
+            "tensor": "top6.b1.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26798080
+          }
+        ]
+      },
+      "output_dma_offset": 26900736,
+      "weight_dma_offset": 75104256,
+      "bias_dma_offset": 114300160,
+      "k": 256,
+      "macs": 52428800,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 32768,
+      "group16_weight_ddr_bytes": 32768,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 3276800,
+      "patch_read_bytes_32B_aligned_upper": 4915200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 51200,
+      "tile256_products_ideal_compute_cycles": 204800,
+      "tile256_compute_retire_cycles": 233600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2032517,
+        "accepted_feed_ticks": 51200,
+        "accepted_load_ticks": 6400
+      }
+    },
+    {
+      "id": 25,
+      "name": "top7",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top6.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 26900736
+          }
+        ]
+      },
+      "output_dma_offset": 27105792,
+      "weight_dma_offset": 76152832,
+      "bias_dma_offset": 114300672,
+      "k": 1152,
+      "macs": 117964800,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 294912,
+      "group16_weight_ddr_bytes": 294912,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 4147200,
+      "patch_read_bytes_32B_aligned_upper": 4608000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 28800,
+      "tile256_products_ideal_compute_cycles": 460800,
+      "tile256_compute_retire_cycles": 475200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2176767,
+        "accepted_feed_ticks": 119808,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 26,
+      "name": "top8.cv1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top7",
+            "groups": 16,
+            "offset": 0,
+            "base": 27105792
+          }
+        ]
+      },
+      "output_dma_offset": 27208448,
+      "weight_dma_offset": 78249984,
+      "bias_dma_offset": 114301696,
+      "k": 256,
+      "macs": 26214400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 65536,
+      "group16_weight_ddr_bytes": 65536,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 1638400,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 25600,
+      "tile256_products_ideal_compute_cycles": 102400,
+      "tile256_compute_retire_cycles": 116800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2216314,
+        "accepted_feed_ticks": 26624,
+        "accepted_load_ticks": 1600
+      }
+    },
+    {
+      "id": 27,
+      "name": "top8.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          }
+        ]
+      },
+      "output_dma_offset": 27311104,
+      "weight_dma_offset": 80347136,
+      "bias_dma_offset": 114302720,
+      "k": 1152,
+      "macs": 58982400,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 237600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2280764,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 28,
+      "name": "top8.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.b0.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27311104
+          }
+        ]
+      },
+      "output_dma_offset": 27362560,
+      "weight_dma_offset": 81395712,
+      "bias_dma_offset": 114303232,
+      "k": 1152,
+      "macs": 58982400,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 237600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2346141,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 29,
+      "name": "top8.b0.add",
+      "kind": 2,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          }
+        ]
+      },
+      "output_dma_offset": 27414016,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 102400,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2346402,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 30,
+      "name": "top8.cv2",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        384
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27208448
+          },
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          },
+          {
+            "tensor": "top8.b0.add",
+            "groups": 8,
+            "offset": 0,
+            "base": 27414016
+          }
+        ]
+      },
+      "output_dma_offset": 27465472,
+      "weight_dma_offset": 82444288,
+      "bias_dma_offset": 114303744,
+      "k": 384,
+      "macs": 39321600,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 98304,
+      "group16_weight_ddr_bytes": 98304,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 168000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2392260,
+        "accepted_feed_ticks": 39936,
+        "accepted_load_ticks": 2400
+      }
+    },
+    {
+      "id": 31,
+      "name": "top9.cv1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top8.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27465472
+          }
+        ]
+      },
+      "output_dma_offset": 27568128,
+      "weight_dma_offset": 84541440,
+      "bias_dma_offset": 114304768,
+      "k": 256,
+      "macs": 13107200,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 32768,
+      "group16_weight_ddr_bytes": 32768,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 819200,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 12800,
+      "tile256_products_ideal_compute_cycles": 51200,
+      "tile256_compute_retire_cycles": 58400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2506875,
+        "accepted_feed_ticks": 13312,
+        "accepted_load_ticks": 6400
+      }
+    },
+    {
+      "id": 32,
+      "name": "top9.pool0",
+      "kind": 3,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27568128
+          }
+        ]
+      },
+      "output_dma_offset": 27619584,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 51200,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2507131,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 33,
+      "name": "top9.pool1",
+      "kind": 3,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.pool0",
+            "groups": 8,
+            "offset": 0,
+            "base": 27619584
+          }
+        ]
+      },
+      "output_dma_offset": 27671040,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 51200,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2507391,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 34,
+      "name": "top9.pool2",
+      "kind": 3,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.pool1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27671040
+          }
+        ]
+      },
+      "output_dma_offset": 27722496,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 51200,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2507660,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 35,
+      "name": "top9.cv2",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        512
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 512,
+        "segments": [
+          {
+            "tensor": "top9.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27568128
+          },
+          {
+            "tensor": "top9.pool0",
+            "groups": 8,
+            "offset": 0,
+            "base": 27619584
+          },
+          {
+            "tensor": "top9.pool1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27671040
+          },
+          {
+            "tensor": "top9.pool2",
+            "groups": 8,
+            "offset": 0,
+            "base": 27722496
+          }
+        ]
+      },
+      "output_dma_offset": 27773952,
+      "weight_dma_offset": 85590016,
+      "bias_dma_offset": 114305280,
+      "k": 512,
+      "macs": 52428800,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 131072,
+      "group16_weight_ddr_bytes": 131072,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 3276800,
+      "patch_read_bytes_32B_aligned_upper": 4915200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 51200,
+      "tile256_products_ideal_compute_cycles": 204800,
+      "tile256_compute_retire_cycles": 219200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2515861,
+        "accepted_feed_ticks": 53248,
+        "accepted_load_ticks": 12800
+      }
+    },
+    {
+      "id": 36,
+      "name": "top10.up",
+      "kind": 4,
+      "input_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_hwc": [
+        40,
+        40,
+        256
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top9.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27773952
+          }
+        ]
+      },
+      "output_dma_offset": 27876608,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 102400,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2545497,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 37,
+      "name": "top12.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        384
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top10.up",
+            "groups": 16,
+            "offset": 0,
+            "base": 27876608
+          },
+          {
+            "tensor": "top6.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 26900736
+          }
+        ]
+      },
+      "output_dma_offset": 28286464,
+      "weight_dma_offset": 87687168,
+      "bias_dma_offset": 114306304,
+      "k": 384,
+      "macs": 78643200,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 49152,
+      "group16_weight_ddr_bytes": 49152,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 4915200,
+      "patch_read_bytes_32B_aligned_upper": 7372800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 76800,
+      "tile256_products_ideal_compute_cycles": 307200,
+      "tile256_compute_retire_cycles": 336000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2637927,
+        "accepted_feed_ticks": 76800,
+        "accepted_load_ticks": 9600
+      }
+    },
+    {
+      "id": 38,
+      "name": "top12.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 28286464
+          }
+        ]
+      },
+      "output_dma_offset": 28491520,
+      "weight_dma_offset": 88735744,
+      "bias_dma_offset": 114306816,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2699382,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 39,
+      "name": "top12.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top12.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 28491520
+          }
+        ]
+      },
+      "output_dma_offset": 28594176,
+      "weight_dma_offset": 89260032,
+      "bias_dma_offset": 114307072,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2760564,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 40,
+      "name": "top12.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        192
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 28286464
+          },
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 28286464
+          },
+          {
+            "tensor": "top12.b0.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 28594176
+          }
+        ]
+      },
+      "output_dma_offset": 28696832,
+      "weight_dma_offset": 89784320,
+      "bias_dma_offset": 114307328,
+      "k": 192,
+      "macs": 39321600,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 24576,
+      "group16_weight_ddr_bytes": 24576,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 182400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2804880,
+        "accepted_feed_ticks": 38400,
+        "accepted_load_ticks": 4800
+      }
+    },
+    {
+      "id": 41,
+      "name": "top13.up",
+      "kind": 4,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        80,
+        80,
+        128
+      ],
+      "output_ddr_bytes": 819200,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top12.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 28696832
+          }
+        ]
+      },
+      "output_dma_offset": 28901888,
+      "weight_dma_offset": 0,
+      "bias_dma_offset": 0,
+      "k": 0,
+      "macs": 0,
+      "physical_output_tiles": 0,
+      "raw_weight_bytes": 0,
+      "group16_weight_ddr_bytes": 0,
+      "weight_reuse_positions": 0,
+      "input_tile_rereads_per_output_group": 0,
+      "patch_read_bytes_unaligned_upper": 0,
+      "patch_read_bytes_32B_aligned_upper": 0,
+      "nonconv_read_bytes_single_scan": 204800,
+      "patch_row_dma_commands_upper": 0,
+      "tile256_products_ideal_compute_cycles": 0,
+      "tile256_compute_retire_cycles": 0,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2860139,
+        "accepted_feed_ticks": 0,
+        "accepted_load_ticks": 0
+      }
+    },
+    {
+      "id": 42,
+      "name": "top15.cv1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        192
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top13.up",
+            "groups": 8,
+            "offset": 0,
+            "base": 28901888
+          },
+          {
+            "tensor": "top4.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 25464832
+          }
+        ]
+      },
+      "output_dma_offset": 29721344,
+      "weight_dma_offset": 90832896,
+      "bias_dma_offset": 114307840,
+      "k": 192,
+      "macs": 78643200,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 12288,
+      "group16_weight_ddr_bytes": 12288,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 4915200,
+      "patch_read_bytes_32B_aligned_upper": 7372800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 76800,
+      "tile256_products_ideal_compute_cycles": 307200,
+      "tile256_compute_retire_cycles": 364800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 2945826,
+        "accepted_feed_ticks": 76800,
+        "accepted_load_ticks": 19200
+      }
+    },
+    {
+      "id": 43,
+      "name": "top15.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 29721344
+          }
+        ]
+      },
+      "output_dma_offset": 30131200,
+      "weight_dma_offset": 91357184,
+      "bias_dma_offset": 114308096,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3007584,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 44,
+      "name": "top15.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_hwc": [
+        80,
+        80,
+        32
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top15.b0.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 30131200
+          }
+        ]
+      },
+      "output_dma_offset": 30336256,
+      "weight_dma_offset": 91619328,
+      "bias_dma_offset": 114308352,
+      "k": 288,
+      "macs": 58982400,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 9216,
+      "group16_weight_ddr_bytes": 9216,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 2,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 259200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3068940,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 45,
+      "name": "top15.cv2",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        96
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 96,
+        "segments": [
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 29721344
+          },
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 29721344
+          },
+          {
+            "tensor": "top15.b0.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 30336256
+          }
+        ]
+      },
+      "output_dma_offset": 30541312,
+      "weight_dma_offset": 91881472,
+      "bias_dma_offset": 114308608,
+      "k": 96,
+      "macs": 39321600,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 6144,
+      "group16_weight_ddr_bytes": 6144,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 211200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3118737,
+        "accepted_feed_ticks": 38400,
+        "accepted_load_ticks": 9600
+      }
+    },
+    {
+      "id": 46,
+      "name": "top16",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      },
+      "output_dma_offset": 30951168,
+      "weight_dma_offset": 92405760,
+      "bias_dma_offset": 114308864,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 2073600,
+      "patch_read_bytes_32B_aligned_upper": 2304000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 14400,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3181306,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 47,
+      "name": "top18.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        192
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top16",
+            "groups": 4,
+            "offset": 0,
+            "base": 30951168
+          },
+          {
+            "tensor": "top12.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 28696832
+          }
+        ]
+      },
+      "output_dma_offset": 31053824,
+      "weight_dma_offset": 92930048,
+      "bias_dma_offset": 114309120,
+      "k": 192,
+      "macs": 39321600,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 24576,
+      "group16_weight_ddr_bytes": 24576,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 182400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3225957,
+        "accepted_feed_ticks": 38400,
+        "accepted_load_ticks": 4800
+      }
+    },
+    {
+      "id": 48,
+      "name": "top18.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 31053824
+          }
+        ]
+      },
+      "output_dma_offset": 31258880,
+      "weight_dma_offset": 93978624,
+      "bias_dma_offset": 114309632,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3287403,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 49,
+      "name": "top18.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top18.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 31258880
+          }
+        ]
+      },
+      "output_dma_offset": 31361536,
+      "weight_dma_offset": 94502912,
+      "bias_dma_offset": 114309888,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3348712,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 50,
+      "name": "top18.cv2",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        192
+      ],
+      "output_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_ddr_bytes": 204800,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 31053824
+          },
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 31053824
+          },
+          {
+            "tensor": "top18.b0.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 31361536
+          }
+        ]
+      },
+      "output_dma_offset": 31464192,
+      "weight_dma_offset": 95027200,
+      "bias_dma_offset": 114310144,
+      "k": 192,
+      "macs": 39321600,
+      "physical_output_tiles": 800,
+      "raw_weight_bytes": 24576,
+      "group16_weight_ddr_bytes": 24576,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 182400,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3393279,
+        "accepted_feed_ticks": 38400,
+        "accepted_load_ticks": 4800
+      }
+    },
+    {
+      "id": 51,
+      "name": "top19",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      },
+      "output_dma_offset": 31669248,
+      "weight_dma_offset": 96075776,
+      "bias_dma_offset": 114310656,
+      "k": 1152,
+      "macs": 58982400,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 2073600,
+      "patch_read_bytes_32B_aligned_upper": 2304000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 14400,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 237600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3458586,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 52,
+      "name": "top21.cv1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        384
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top19",
+            "groups": 8,
+            "offset": 0,
+            "base": 31669248
+          },
+          {
+            "tensor": "top9.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27773952
+          }
+        ]
+      },
+      "output_dma_offset": 31720704,
+      "weight_dma_offset": 97124352,
+      "bias_dma_offset": 114311168,
+      "k": 384,
+      "macs": 39321600,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 98304,
+      "group16_weight_ddr_bytes": 98304,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 168000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3505124,
+        "accepted_feed_ticks": 39936,
+        "accepted_load_ticks": 2400
+      }
+    },
+    {
+      "id": 53,
+      "name": "top21.b0.cv1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 31720704
+          }
+        ]
+      },
+      "output_dma_offset": 31823360,
+      "weight_dma_offset": 99221504,
+      "bias_dma_offset": 114312192,
+      "k": 1152,
+      "macs": 58982400,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 237600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3569487,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 54,
+      "name": "top21.b0.cv2",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_hwc": [
+        20,
+        20,
+        128
+      ],
+      "output_ddr_bytes": 51200,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top21.b0.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 31823360
+          }
+        ]
+      },
+      "output_dma_offset": 31874816,
+      "weight_dma_offset": 100270080,
+      "bias_dma_offset": 114312704,
+      "k": 1152,
+      "macs": 58982400,
+      "physical_output_tiles": 200,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 8,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 237600,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3633653,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 7200
+      }
+    },
+    {
+      "id": 55,
+      "name": "top21.cv2",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        384
+      ],
+      "output_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 31720704
+          },
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 31720704
+          },
+          {
+            "tensor": "top21.b0.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31874816
+          }
+        ]
+      },
+      "output_dma_offset": 31926272,
+      "weight_dma_offset": 101318656,
+      "bias_dma_offset": 114313216,
+      "k": 384,
+      "macs": 39321600,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 98304,
+      "group16_weight_ddr_bytes": 98304,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 16,
+      "patch_read_bytes_unaligned_upper": 2457600,
+      "patch_read_bytes_32B_aligned_upper": 3686400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 153600,
+      "tile256_compute_retire_cycles": 168000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3680105,
+        "accepted_feed_ticks": 39936,
+        "accepted_load_ticks": 2400
+      }
+    },
+    {
+      "id": 56,
+      "name": "d0.box0",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      },
+      "output_dma_offset": 32028928,
+      "weight_dma_offset": 103415808,
+      "bias_dma_offset": 114314240,
+      "k": 576,
+      "macs": 235929600,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 3686400,
+      "patch_read_bytes_32B_aligned_upper": 4915200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 921600,
+      "tile256_compute_retire_cycles": 979200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 3918159,
+        "accepted_feed_ticks": 230400,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 57,
+      "name": "d0.box1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d0.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 32028928
+          }
+        ]
+      },
+      "output_dma_offset": 32438784,
+      "weight_dma_offset": 103940096,
+      "bias_dma_offset": 114314496,
+      "k": 576,
+      "macs": 235929600,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 3686400,
+      "patch_read_bytes_32B_aligned_upper": 4915200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 38400,
+      "tile256_products_ideal_compute_cycles": 921600,
+      "tile256_compute_retire_cycles": 979200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 4155413,
+        "accepted_feed_ticks": 230400,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 58,
+      "name": "d0.box",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_ddr_bytes": 409600,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d0.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 32438784
+          }
+        ]
+      },
+      "output_dma_offset": 32848640,
+      "weight_dma_offset": 104464384,
+      "bias_dma_offset": 114314752,
+      "k": 64,
+      "macs": 26214400,
+      "physical_output_tiles": 1600,
+      "raw_weight_bytes": 4096,
+      "group16_weight_ddr_bytes": 4096,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 1638400,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 25600,
+      "tile256_products_ideal_compute_cycles": 102400,
+      "tile256_compute_retire_cycles": 160000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 4189438,
+        "accepted_feed_ticks": 25600,
+        "accepted_load_ticks": 6400
+      }
+    },
+    {
+      "id": 59,
+      "name": "d0.cls0",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        64
+      ],
+      "output_hwc": [
+        80,
+        80,
+        80
+      ],
+      "output_ddr_bytes": 512000,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      },
+      "output_dma_offset": 33258496,
+      "weight_dma_offset": 104988672,
+      "bias_dma_offset": 114315008,
+      "k": 576,
+      "macs": 294912000,
+      "physical_output_tiles": 2000,
+      "raw_weight_bytes": 46080,
+      "group16_weight_ddr_bytes": 46080,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 4608000,
+      "patch_read_bytes_32B_aligned_upper": 6144000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 48000,
+      "tile256_products_ideal_compute_cycles": 1152000,
+      "tile256_compute_retire_cycles": 1224000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 4486884,
+        "accepted_feed_ticks": 288000,
+        "accepted_load_ticks": 57600
+      }
+    },
+    {
+      "id": 60,
+      "name": "d0.cls1",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        80
+      ],
+      "output_hwc": [
+        80,
+        80,
+        80
+      ],
+      "output_ddr_bytes": 512000,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d0.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 33258496
+          }
+        ]
+      },
+      "output_dma_offset": 33770752,
+      "weight_dma_offset": 105644032,
+      "bias_dma_offset": 114315520,
+      "k": 720,
+      "macs": 368640000,
+      "physical_output_tiles": 2000,
+      "raw_weight_bytes": 57600,
+      "group16_weight_ddr_bytes": 57600,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 5760000,
+      "patch_read_bytes_32B_aligned_upper": 7680000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 60000,
+      "tile256_products_ideal_compute_cycles": 1440000,
+      "tile256_compute_retire_cycles": 1512000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 4856160,
+        "accepted_feed_ticks": 360000,
+        "accepted_load_ticks": 72000
+      }
+    },
+    {
+      "id": 61,
+      "name": "d0.cls",
+      "kind": 1,
+      "input_hwc": [
+        80,
+        80,
+        80
+      ],
+      "output_hwc": [
+        80,
+        80,
+        80
+      ],
+      "output_ddr_bytes": 512000,
+      "input_views": {
+        "h": 80,
+        "w": 80,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d0.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 33770752
+          }
+        ]
+      },
+      "output_dma_offset": 34283008,
+      "weight_dma_offset": 106299392,
+      "bias_dma_offset": 114316032,
+      "k": 80,
+      "macs": 40960000,
+      "physical_output_tiles": 2000,
+      "raw_weight_bytes": 6400,
+      "group16_weight_ddr_bytes": 6400,
+      "weight_reuse_positions": 6400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 2560000,
+      "patch_read_bytes_32B_aligned_upper": 3840000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 40000,
+      "tile256_products_ideal_compute_cycles": 160000,
+      "tile256_compute_retire_cycles": 232000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 4911062,
+        "accepted_feed_ticks": 48000,
+        "accepted_load_ticks": 8000
+      }
+    },
+    {
+      "id": 62,
+      "name": "d1.box0",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      },
+      "output_dma_offset": 34795264,
+      "weight_dma_offset": 106954752,
+      "bias_dma_offset": 114316544,
+      "k": 1152,
+      "macs": 117964800,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 73728,
+      "group16_weight_ddr_bytes": 73728,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 1843200,
+      "patch_read_bytes_32B_aligned_upper": 2457600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 19200,
+      "tile256_products_ideal_compute_cycles": 460800,
+      "tile256_compute_retire_cycles": 475200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5033486,
+        "accepted_feed_ticks": 115200,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 63,
+      "name": "d1.box1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d1.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 34795264
+          }
+        ]
+      },
+      "output_dma_offset": 34897920,
+      "weight_dma_offset": 107479040,
+      "bias_dma_offset": 114316800,
+      "k": 576,
+      "macs": 58982400,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 244800,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5095086,
+        "accepted_feed_ticks": 57600,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 64,
+      "name": "d1.box",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_hwc": [
+        40,
+        40,
+        64
+      ],
+      "output_ddr_bytes": 102400,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d1.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 34897920
+          }
+        ]
+      },
+      "output_dma_offset": 35000576,
+      "weight_dma_offset": 108003328,
+      "bias_dma_offset": 114317056,
+      "k": 64,
+      "macs": 6553600,
+      "physical_output_tiles": 400,
+      "raw_weight_bytes": 4096,
+      "group16_weight_ddr_bytes": 4096,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 409600,
+      "patch_read_bytes_32B_aligned_upper": 614400,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 6400,
+      "tile256_products_ideal_compute_cycles": 25600,
+      "tile256_compute_retire_cycles": 40000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5107420,
+        "accepted_feed_ticks": 6400,
+        "accepted_load_ticks": 1600
+      }
+    },
+    {
+      "id": 65,
+      "name": "d1.cls0",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        128
+      ],
+      "output_hwc": [
+        40,
+        40,
+        80
+      ],
+      "output_ddr_bytes": 128000,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      },
+      "output_dma_offset": 35103232,
+      "weight_dma_offset": 108527616,
+      "bias_dma_offset": 114317312,
+      "k": 1152,
+      "macs": 147456000,
+      "physical_output_tiles": 500,
+      "raw_weight_bytes": 92160,
+      "group16_weight_ddr_bytes": 92160,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 2304000,
+      "patch_read_bytes_32B_aligned_upper": 3072000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 24000,
+      "tile256_products_ideal_compute_cycles": 576000,
+      "tile256_compute_retire_cycles": 594000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5262140,
+        "accepted_feed_ticks": 144000,
+        "accepted_load_ticks": 28800
+      }
+    },
+    {
+      "id": 66,
+      "name": "d1.cls1",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        80
+      ],
+      "output_hwc": [
+        40,
+        40,
+        80
+      ],
+      "output_ddr_bytes": 128000,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d1.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 35103232
+          }
+        ]
+      },
+      "output_dma_offset": 35231488,
+      "weight_dma_offset": 109182976,
+      "bias_dma_offset": 114317824,
+      "k": 720,
+      "macs": 92160000,
+      "physical_output_tiles": 500,
+      "raw_weight_bytes": 57600,
+      "group16_weight_ddr_bytes": 57600,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 1440000,
+      "patch_read_bytes_32B_aligned_upper": 1920000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 15000,
+      "tile256_products_ideal_compute_cycles": 360000,
+      "tile256_compute_retire_cycles": 378000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5357353,
+        "accepted_feed_ticks": 90000,
+        "accepted_load_ticks": 18000
+      }
+    },
+    {
+      "id": 67,
+      "name": "d1.cls",
+      "kind": 1,
+      "input_hwc": [
+        40,
+        40,
+        80
+      ],
+      "output_hwc": [
+        40,
+        40,
+        80
+      ],
+      "output_ddr_bytes": 128000,
+      "input_views": {
+        "h": 40,
+        "w": 40,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d1.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 35231488
+          }
+        ]
+      },
+      "output_dma_offset": 35359744,
+      "weight_dma_offset": 109838336,
+      "bias_dma_offset": 114318336,
+      "k": 80,
+      "macs": 10240000,
+      "physical_output_tiles": 500,
+      "raw_weight_bytes": 6400,
+      "group16_weight_ddr_bytes": 6400,
+      "weight_reuse_positions": 1600,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 640000,
+      "patch_read_bytes_32B_aligned_upper": 960000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 10000,
+      "tile256_products_ideal_compute_cycles": 40000,
+      "tile256_compute_retire_cycles": 58000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5372551,
+        "accepted_feed_ticks": 12000,
+        "accepted_load_ticks": 2000
+      }
+    },
+    {
+      "id": 68,
+      "name": "d2.box0",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_hwc": [
+        20,
+        20,
+        64
+      ],
+      "output_ddr_bytes": 25600,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top21.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 31926272
+          }
+        ]
+      },
+      "output_dma_offset": 35488000,
+      "weight_dma_offset": 110493696,
+      "bias_dma_offset": 114318848,
+      "k": 2304,
+      "macs": 58982400,
+      "physical_output_tiles": 100,
+      "raw_weight_bytes": 147456,
+      "group16_weight_ddr_bytes": 147456,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 921600,
+      "patch_read_bytes_32B_aligned_upper": 1228800,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 9600,
+      "tile256_products_ideal_compute_cycles": 230400,
+      "tile256_compute_retire_cycles": 234000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5445248,
+        "accepted_feed_ticks": 59904,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 69,
+      "name": "d2.box1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        64
+      ],
+      "output_hwc": [
+        20,
+        20,
+        64
+      ],
+      "output_ddr_bytes": 25600,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d2.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 35488000
+          }
+        ]
+      },
+      "output_dma_offset": 35513856,
+      "weight_dma_offset": 111017984,
+      "bias_dma_offset": 114319104,
+      "k": 576,
+      "macs": 14745600,
+      "physical_output_tiles": 100,
+      "raw_weight_bytes": 36864,
+      "group16_weight_ddr_bytes": 36864,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 230400,
+      "patch_read_bytes_32B_aligned_upper": 307200,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 2400,
+      "tile256_products_ideal_compute_cycles": 57600,
+      "tile256_compute_retire_cycles": 61200,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5462513,
+        "accepted_feed_ticks": 14976,
+        "accepted_load_ticks": 3600
+      }
+    },
+    {
+      "id": 70,
+      "name": "d2.box",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        64
+      ],
+      "output_hwc": [
+        20,
+        20,
+        64
+      ],
+      "output_ddr_bytes": 25600,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d2.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 35513856
+          }
+        ]
+      },
+      "output_dma_offset": 35539712,
+      "weight_dma_offset": 111542272,
+      "bias_dma_offset": 114319360,
+      "k": 64,
+      "macs": 1638400,
+      "physical_output_tiles": 100,
+      "raw_weight_bytes": 4096,
+      "group16_weight_ddr_bytes": 4096,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 4,
+      "patch_read_bytes_unaligned_upper": 102400,
+      "patch_read_bytes_32B_aligned_upper": 153600,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 1600,
+      "tile256_products_ideal_compute_cycles": 6400,
+      "tile256_compute_retire_cycles": 10000,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5465593,
+        "accepted_feed_ticks": 1664,
+        "accepted_load_ticks": 400
+      }
+    },
+    {
+      "id": 71,
+      "name": "d2.cls0",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        256
+      ],
+      "output_hwc": [
+        20,
+        20,
+        80
+      ],
+      "output_ddr_bytes": 32000,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top21.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 31926272
+          }
+        ]
+      },
+      "output_dma_offset": 35565568,
+      "weight_dma_offset": 112066560,
+      "bias_dma_offset": 114319616,
+      "k": 2304,
+      "macs": 73728000,
+      "physical_output_tiles": 125,
+      "raw_weight_bytes": 184320,
+      "group16_weight_ddr_bytes": 184320,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 1152000,
+      "patch_read_bytes_32B_aligned_upper": 1536000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 12000,
+      "tile256_products_ideal_compute_cycles": 288000,
+      "tile256_compute_retire_cycles": 292500,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5571161,
+        "accepted_feed_ticks": 89856,
+        "accepted_load_ticks": 14400
+      }
+    },
+    {
+      "id": 72,
+      "name": "d2.cls1",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        80
+      ],
+      "output_hwc": [
+        20,
+        20,
+        80
+      ],
+      "output_ddr_bytes": 32000,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d2.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 35565568
+          }
+        ]
+      },
+      "output_dma_offset": 35597824,
+      "weight_dma_offset": 112721920,
+      "bias_dma_offset": 114320128,
+      "k": 720,
+      "macs": 23040000,
+      "physical_output_tiles": 125,
+      "raw_weight_bytes": 57600,
+      "group16_weight_ddr_bytes": 57600,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 360000,
+      "patch_read_bytes_32B_aligned_upper": 480000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 3750,
+      "tile256_products_ideal_compute_cycles": 90000,
+      "tile256_compute_retire_cycles": 94500,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5604711,
+        "accepted_feed_ticks": 28080,
+        "accepted_load_ticks": 4500
+      }
+    },
+    {
+      "id": 73,
+      "name": "d2.cls",
+      "kind": 1,
+      "input_hwc": [
+        20,
+        20,
+        80
+      ],
+      "output_hwc": [
+        20,
+        20,
+        80
+      ],
+      "output_ddr_bytes": 32000,
+      "input_views": {
+        "h": 20,
+        "w": 20,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d2.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 35597824
+          }
+        ]
+      },
+      "output_dma_offset": 35630080,
+      "weight_dma_offset": 113377280,
+      "bias_dma_offset": 114320640,
+      "k": 80,
+      "macs": 2560000,
+      "physical_output_tiles": 125,
+      "raw_weight_bytes": 6400,
+      "group16_weight_ddr_bytes": 6400,
+      "weight_reuse_positions": 400,
+      "input_tile_rereads_per_output_group": 5,
+      "patch_read_bytes_unaligned_upper": 160000,
+      "patch_read_bytes_32B_aligned_upper": 240000,
+      "nonconv_read_bytes_single_scan": 0,
+      "patch_row_dma_commands_upper": 2500,
+      "tile256_products_ideal_compute_cycles": 10000,
+      "tile256_compute_retire_cycles": 14500,
+      "baseline_observed": {
+        "reported_cumulative_cycle": 5609401,
+        "accepted_feed_ticks": 3120,
+        "accepted_load_ticks": 500
+      }
+    }
+  ],
+  "sha256": {
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_graph.json": "872747282403df1ad27063f6e2f43a41f1202a974a5c8c6c3aebd942555c0377",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\RAW_ORACLE.json": "a98eb012210da19ecf77fc06c1d6f0df344befeabfeae15c54ae69a6233bfd2c",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_BOOT_READ_PORTS_20261029\\full74\\RESULT.json": "08da6630f473a8545d55c0d66c73e90bf7fd85029b0db07e15137823d270b54c",
+    "A:\\PDS-D750-175-camera-touch\\docs\\contest\\2026-pango-fpga-innovation-track-topic-guide.pdf": "d4d7d389e22f88ac0d362072fc0c73711959816d374168692e102d25453d2ce6",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_FOLDED_MAC_FEEDBACK_20261030\\SOC_RAM_MAPPING.json": "70da1c62ca34adc68d66e8ebdec21e3639f7f48b75d6fcfd3817192b63313650",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_PHYSICAL_ARCHITECTURE_20261029\\CONNECTIVITY.json": "3b8f8318f1a53eec780d2d7c2a6e802ff22f5d339468d4b6349136315d0b3d4e",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_K_REPLAY_SCREEN_20261030\\r2\\DECISION.json": "51124d1558f83c99ff41a3c062423fd5b6625fec4ee7e32781d2578bad297faf",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_FULL_MODEL_CPU_SD_20261030\\RESULT.json": "9940f86494dab77a1f8e4f5a397638717392d9f5163a57a2b11d2151bf5d9989"
+  }
+}
