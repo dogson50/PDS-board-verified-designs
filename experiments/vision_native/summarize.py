@@ -60,7 +60,14 @@ def main():
         'external_root': str(n.OUT), 'production_sources_changed': False}
     for name, key in [('SOC_SYNTHESIS.json', 'soc_synthesis'), ('BOOT_INIT_AUDIT.json', 'boot_init'), ('PLACEMENT.json', 'place')]:
         p = n.EVIDENCE / name
-        result[key] = read(p) if p.exists() else 'PENDING_NOT_QUALIFIED'
+        if not p.exists():
+            result[key] = 'PENDING_NOT_QUALIFIED'
+        else:
+            detail = read(p)
+            result[key] = {'status': detail['status'], 'evidence': str(p.relative_to(n.REPO)), 'sha256': sha(p)}
+            for field in ['resources', 'deltas', 'seconds']:
+                if field in detail:
+                    result[key][field] = detail[field]
     write(n.EVIDENCE / 'RESULT.json', result)
     print({k: result[k] for k in ['decision', 'endpoint_pds', 'mac_utilization', 'native_cycle_delta']})
 

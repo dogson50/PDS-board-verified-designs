@@ -2,7 +2,7 @@
 
 ## 当前任务：有界多候选模块筛选，择优推进图级与整机
 
-四候选筛选及新图kernel通过后，隔离native endpoint新增原始Camera预处理、MMIO CDC、生产共享DMA/AXI DDR模型74/63/4及两响应故障资格；32.566571M周期、真实4.371456GMAC。endpoint PDS77.5DRM/152APM/29205LUT/17024FF，不能投影整机。正在进行唯一完整SoC综合，之后先审计Boot INIT和实际资源，合格再同Seed5/decon1一次Place。新CPU固件执行、同次SD载入推理与板级吞吐仍未验证，正式RTL及原物理参照不变。证据`../evidence/C10_VISION_NATIVE_20261030`。
+四候选筛选、新图kernel及原始Camera/native DMA的74/63/4通过后，唯一整机综合已实测54716LUT/47977FF/241.5DRM/156APM/5501LUTRAM，Boot INIT解码、RAM枚举及141份非NPU源/约束SHA通过。正在进行单次Seed5/decon1 Place，之后按全局拥塞/窗口/线长/宏分布与真实时序判断Route资格。32.566571M周期及4.371456GMAC来自实际native全图，非板级吞吐。新固件仅构建通过，CPU执行、同次SD载入推理、连续帧仍未验证；正式RTL及原物理参照不变。证据`../evidence/C10_VISION_NATIVE_20261030`。
 
 最新附件授权4–6小时架构收敛，替代旧唯一候选及150APM单指标筛选。复用r1冻结fixture，以独立快照比较输出单读端口、递推AGU及局部Tile宽度，先两工具数值/协议再真实PDS；按资源、吞吐、DDR与验证成本筛选，不凑候选数。保留最多2–3项进入图级/整机，合格后最多1–2次同Seed Place；仅一个全部门禁通过的新候选允许45–60分钟限时Route。不重跑完整SD装载或旧REJECT方案，正式RTL和冻结资产不变。
 

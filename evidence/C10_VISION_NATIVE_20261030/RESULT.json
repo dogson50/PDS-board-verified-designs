@@ -63,6 +63,7 @@
     "wire_length": 2499214
   },
   "evidence_sha256": {
+    "BOOT_INIT_AUDIT.json": "76eb7e02d50f5790c1d2b89060cd55c32e275eeb47dc791c3c6583820a3bac30",
     "BRIDGE_MODELSIM_r2.json": "13e9751b557a043f53e3ce4b9a6d387efb79ce39b3500023bb55f4dd6960fa86",
     "BRIDGE_VERILATOR_r1.json": "82ec0d9c5c9da0042d517a544bd9dd237ea628ba854fcfb6d90cc201f57421c9",
     "CONTROL_MODELSIM_r3.json": "e699d300cc3529e584ea43f99d2a6b3657eaeb108049b68bd0509bde52889550",
@@ -73,11 +74,37 @@
     "NATIVE_r2_fault2.json": "4dcf959ef1370e365c656ba18aa7c4f0ec7a10455a4ba801c86ffb5bd90d2e4c",
     "NATIVE_r3_fault0.json": "f8f3a59edc613f77d98add87f2cda51ef72c28c5573289a4418315e4ecfebf41",
     "NATIVE_r3_fault1.json": "ac44bf5f7a8b3d4b5440219a4c268456f6ac375804dc791ee3407668d6fd5d96",
-    "NATIVE_r3_fault2.json": "599dd7f513e5871d173c1c92cf96c06e4f8699bc675d44a2e6e6ac163fac7948"
+    "NATIVE_r3_fault2.json": "599dd7f513e5871d173c1c92cf96c06e4f8699bc675d44a2e6e6ac163fac7948",
+    "SOC_RAM_MAPPING.json": "1543c03e634d828601e2ac6e19b3c2be3c3e33cdfccbe7cea246420c5d901f1a",
+    "SOC_SYNTHESIS.json": "babd4e49dc78faa436998af79cbd6ddf71887f0ebfad85cd54615361c4760891",
+    "SOC_TIMING.json": "94db854cfc9b351c1f44dfe2b8a78e3c0061b583665693425990bc8f6f33eeb7"
   },
   "external_root": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1",
   "production_sources_changed": false,
-  "soc_synthesis": "PENDING_NOT_QUALIFIED",
-  "boot_init": "PENDING_NOT_QUALIFIED",
+  "soc_synthesis": {
+    "status": "PASS_SYNTHESIS_ONLY",
+    "evidence": "evidence\\C10_VISION_NATIVE_20261030\\SOC_SYNTHESIS.json",
+    "sha256": "babd4e49dc78faa436998af79cbd6ddf71887f0ebfad85cd54615361c4760891",
+    "resources": {
+      "lut": 54716.0,
+      "ff": 47977.0,
+      "lutram": 5501.0,
+      "drm": 241.5,
+      "apm": 156.0
+    },
+    "deltas": {
+      "lut": -47602.0,
+      "ff": -52742.0,
+      "lutram": -4020.0,
+      "drm": -151.0,
+      "apm": -413.0
+    },
+    "seconds": 442.625
+  },
+  "boot_init": {
+    "status": "PASS_STATIC_USED_WORDS_INIT_PLANES_NOT_CONNECTIVITY_OR_BOARD",
+    "evidence": "evidence\\C10_VISION_NATIVE_20261030\\BOOT_INIT_AUDIT.json",
+    "sha256": "76eb7e02d50f5790c1d2b89060cd55c32e275eeb47dc791c3c6583820a3bac30"
+  },
   "place": "PENDING_NOT_QUALIFIED"
 }
