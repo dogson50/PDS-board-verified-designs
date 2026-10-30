@@ -25,4 +25,6 @@ py -3 experiments/vision_native/run.py control-verilator --attempt <new>
 
 `module-synth`、`soc.py synth/place`为本轮一次性资格门禁，绑定明确的通过源SHA。PDS模块/整机不复跑；需新实验时先更新独立输出根与资格身份。`soc.py place`只作Seed5/decon1筛选，不自动Route。
 
+本轮唯一Place已完成。`physical.py --reuse-export`仅重核已有只读导出，不运行EDA。`route.py prepare`校验输入、Boot及Place SHA后克隆物理数据库；`route.py run`仅继续该副本的Route，拒绝重复执行、重综合或重Place。当前用户授权的唯一45分钟诊断已启动，不应再次运行。每10分钟采样，硬上限/停滞/OOM时先快照，再原生stop或核验单一worker控制台后中断；不操作CPU175 GUI63304。
+
 原始前置引用声明仅在隔离副本中前移。K27尾部native32B对齐多读16B，显式初始化该静态padding为ZERO，未放宽物理地址检查；全部模型消费由原长度和数值检查约束。

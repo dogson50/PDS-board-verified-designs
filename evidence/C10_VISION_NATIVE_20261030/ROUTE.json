@@ -1,0 +1,89 @@
+{
+  "status": "RUNNING_SINGLE_BOUNDED_NATIVE_ROUTE",
+  "scope": "ONE_NATIVE_DIAGNOSTIC_ROUTE_NOT_STA_OR_BOARD",
+  "prepared_at": "2026-10-30T18:24:54.680119+08:00",
+  "source_commit": "250a74dcfb4c3fc1b687cb27f1f97362e882c4af",
+  "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\soc_synth_initialized",
+  "directory": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1",
+  "resources": {
+    "lut": 54716.0,
+    "ff": 47977.0,
+    "lutram": 5501.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "enable_npu": 1,
+  "protected_source_files": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\soc_synth_initialized\\capacity_soc.pds": "baaf5f1145d0ba9acc32dc8b1cd3b57bd0304a6185ce958680905e009c2e5eda",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\soc_synth_initialized\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf": "d9c9898962f427215f590d1de9fb0152dadbef0d020dbf2df61d155369690944",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\soc_synth_initialized\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf": "4d75026ce71c12aa71460f9c00095fcbe639682eb854463140353bf823643c27"
+  },
+  "same_seed": 5,
+  "decongestion": 1,
+  "budget_seconds": 2700,
+  "sample_seconds": 600,
+  "observations": [],
+  "synthesis_allowed": false,
+  "place_allowed": false,
+  "stop_rule": "45min hard budget, unrecoverable Router error, or two consecutive 10min intervals with <1% unrouted AND overuse improvement while >1000 unrouted; snapshot then native stop_flow/verified isolated console interrupt.",
+  "decision": "KEEP_FOR_THIS_SINGLE_BOUNDED_ROUTE_NOT_TIMING_SIGNOFF",
+  "rationale": {
+    "worst_percent": [
+      297.4,
+      256.56
+    ],
+    "over100": [
+      82,
+      35
+    ],
+    "over200": [
+      21,
+      6
+    ],
+    "wire_length": [
+      2499214,
+      755841
+    ],
+    "macro_sites_apm": [
+      290,
+      80
+    ],
+    "macro_sites_drm": [
+      396,
+      244
+    ],
+    "slow_same_domain_setup_ns_cpu_npu": [
+      [
+        0.591,
+        1.399
+      ],
+      [
+        0.756,
+        1.052
+      ]
+    ],
+    "risks": [
+      "six windows still >200%",
+      "NPU slow Setup margin fell 0.347ns",
+      "CDC/RGMII/DDR Hold still not signed off; some cross-domain Hold worsened",
+      "new firmware built but not executed; simulated latency 32.566571M NPU cycles"
+    ]
+  },
+  "qualification_sha256": {
+    "SOC_SYNTHESIS.json": "babd4e49dc78faa436998af79cbd6ddf71887f0ebfad85cd54615361c4760891",
+    "BOOT_INIT_AUDIT.json": "76eb7e02d50f5790c1d2b89060cd55c32e275eeb47dc791c3c6583820a3bac30",
+    "PLACEMENT.json": "70d55349c9ff3aeaf7a4e45b9d11253f50a45f61cd0e015017ed5ed8994df43b",
+    "PLACEMENT_COMPARISON.json": "5322db4d667851913a35a4bc2a2c05875b14d19dadfaeeda2e6b4052ea0d715f",
+    "PLACED_TIMING.json": "a82086ef58b3f68e110634f6742028bb010a155bf6a26e128840b7b7b3d10d0b"
+  },
+  "memory_before": {
+    "FreePhysicalMemory": 11182204,
+    "TotalVisibleMemorySize": 33233400
+  },
+  "memory_policy": "8GiB free startup minimum: qualified Place peaked at 4164MB and old larger Route pre-route at 6919MB; stop on tool OOM or <1GiB free sustained 60s. Initial conservative 16GiB preflight rejected before any PDS launch; no Route was started then.",
+  "started_at": "2026-10-30T18:26:05.408274+08:00",
+  "script_sha256": "451be6e7e65b6cd973933196a8addfb849c24eb88213ff035a63e9484b8db764",
+  "pid": 103744
+}

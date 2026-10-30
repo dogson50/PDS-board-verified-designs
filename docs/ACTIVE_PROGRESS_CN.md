@@ -1,12 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：新整机241.5DRM/156APM，正确INIT通过，同Seed Place中
+## 当前结论：专用整机Place呈现系统收益，唯一限时Route中
 
-唯一整机综合442.625秒完成：LUT54716(-47602)、FF47977(-52742)、DRM241.5(-151)、APM156(-413)、LUTRAM5501(-4020)。141份非NPU源/约束与冻结基线相同，Boot INIT实际解码及lane/地址审计通过，RAM实例枚举等于报告241.5。新隔离FreeRTOS构建通过但未执行；正式源未替换。单次Seed5/decon1 Place已开始，没有Route/STA/bitstream/BOARD资格。证据`evidence/C10_VISION_NATIVE_20261030/SOC_SYNTHESIS.json`及Boot/RAM/Timing原始索引；native功能提交30802cf。
+同Seed5/decon1 Place完成，最坏拥塞297.40→256.56%（-13.73%）、超100/200窗口82/21→35/6，估计线长2499214→755841（-69.76%）；APM/DRM实际占位290/396→80/244。旧Window11/27坐标已无新Tile APM，但新Tile/source_map与接口区仍有6个>200%窗口。CPU/NPU慢角同域Setup粗估+0.756/+1.052ns，NPU比基线低0.347ns；跨域Hold、RGMII Setup与IO漏约束仍不能签核。依据本轮Pareto授权，20%最坏拥塞不是绝对否决条件：KEEP架构，执行唯一45分钟隔离诊断Route，每10分钟采样，连续两段未布线与overuse均改善不足1%且未布线>1000则止损。无Seed Sweep或重Place，不能将本判断当Route/STA PASS。
+
+唯一整机综合442.625秒完成：LUT54716(-47602)、FF47977(-52742)、DRM241.5(-151)、APM156(-413)、LUTRAM5501(-4020)。141份非NPU源/约束与冻结基线相同，Boot INIT实际解码及lane/地址审计通过，RAM实例枚举等于报告241.5。新隔离FreeRTOS构建通过但未执行；正式源未替换。18:26:05启动唯一45分钟隔离Route，最多一个重型任务，无Route/STA/bitstream/BOARD PASS。证据`evidence/C10_VISION_NATIVE_20261030/ROUTE.json`及Boot/RAM/Timing索引；native功能提交30802cf，整机综合250a74d。
 
 ## 前一阶段：原始Camera/native DMA新Full74通过
 
-隔离native endpoint复用原MMIO CDC、Camera reader/ingress、mirror、writer和post，已取得74/63/4完整通过；TILE4与中间Tensor无预载，原始RGB经真实预处理生成，7,782,400B逐地址核对。RAW/Quant/Activation全量、4条真实检测、4,371,456,000实际MAC、AW/B=119106/119106；RRESP/BRESP均fail closed。32,566,571 NPU周期，仅SIM_ONLY输入/静态模型及RTL_DDR_MODEL，不含真实CPU执行或SD加载。两工具MMIO异常/reset一致；endpoint模块实测29205LUT/17024FF/77.5DRM/152APM/4183LUTRAM。正在进行唯一一次完整SoC综合，CPU/Cache/Boot/DDR/外设/PLL/FDC源保持原SHA，不以模块加减投影整机。原392.5DRM/297.40%物理参照不变；新Place/Route/STA/bitstream/BOARD尚无资格。
+隔离native endpoint复用原MMIO CDC、Camera reader/ingress、mirror、writer和post，已取得74/63/4完整通过；TILE4与中间Tensor无预载，原始RGB经真实预处理生成，7,782,400B逐地址核对。RAW/Quant/Activation全量、4条真实检测、4,371,456,000实际MAC、AW/B=119106/119106；RRESP/BRESP均fail closed。32,566,571 NPU周期，仅SIM_ONLY输入/静态模型及RTL_DDR_MODEL，不含真实CPU执行或SD加载。两工具MMIO异常/reset一致；endpoint模块实测29205LUT/17024FF/77.5DRM/152APM/4183LUTRAM。随后整机综合/Place见当前结论。原392.5DRM/297.40%物理参照不变。
 
 首轮native原始失败是K27尾部432B经32B native读的16B物理补齐区未初始化，显式ZERO后全图通过；不修改Golden或读范围断言。ModelSim原reader/post的前置引用声明仅在隔离副本前移，表达式/时钟/状态不变；退出证据文件缺失首因亦保留，修复testbench正常退出标记后两工具通过。见`evidence/C10_VISION_NATIVE_20261030`。
 
