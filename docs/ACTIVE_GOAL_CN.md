@@ -1,6 +1,10 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 当前结论：行复用已获RTL证据，r1实现不进入整机
+## 当前任务：有界多候选模块筛选，择优推进图级与整机
+
+最新附件授权4–6小时架构收敛，替代旧唯一候选及150APM单指标筛选。复用r1冻结fixture，以独立快照比较输出单读端口、递推AGU及局部Tile宽度，先两工具数值/协议再真实PDS；按资源、吞吐、DDR与验证成本筛选，不凑候选数。保留最多2–3项进入图级/整机，合格后最多1–2次同Seed Place；仅一个全部门禁通过的新候选允许45–60分钟限时Route。不重跑完整SD装载或旧REJECT方案，正式RTL和冻结资产不变。
+
+## 上轮结论：行复用已获RTL证据，r1实现不进入整机
 
 唯一隔离原型`experiments/vision_rowtile`已完成真实层边界回放：ModelSim厂商APM与Verilator的11例、周期/事务/CRC一致，独立RAW/Quant/Activation检查52480项，包含12行环形复用、K27/32/288/2304、边界、反压、复位及三项负向。一次模块PDS实测LUT11366、FF3354、DRM61.5、APM163、LUTRAM0，50MHz综合Setup+0.684ns。163APM超过预先声明150上限，明确REJECT_R1_FOR_SOC_INTEGRATION；保留行复用方向，不追加综合/Full74/Place/Route。
 

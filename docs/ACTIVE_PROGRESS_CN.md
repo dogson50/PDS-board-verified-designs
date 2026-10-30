@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：行复用通过模块验证，r1不进入整机
+## 当前结论：四候选模块闭环，选择M16组合版进入图级适配
+
+4项独立源码/两工具20例/一次真实PDS均完成。输出单读端口54DRM/163APM；递推AGU61.5DRM/144APM；组合M16为10970LUT/3333FF/54DRM/144APM，周期及DDR事务与冻结r1一致；M8为6674LUT/2405FF/54DRM/80APM，但高K片段慢44–75%，只保留面积备选。统一输出端口实际删除8个RAM实例/7.5DRM；M8输入Bank减半但深度加倍，物理RAM不减。综合Setup估计M16+1.594ns、M8+4.739ns，非STA。证据`evidence/C10_ROWTILE_PARETO_20261030/COMPARISON.json`。
+
+依据新授权取消旧150APM硬筛选，采用ADR-03。下一阶段只推进组合M16的真实Concat、非卷积和post适配；正式RTL不变，无新Full74、整机PPA/Place/Route资格，不从模块差值投影整机。完整SD装载及旧Full74不重跑。
+
+## 上轮结论：行复用通过模块验证，r1不进入整机
 
 - 真实op0/2/7/9/68层形状、K27/32/288/2304及两项合成边界，共11例，两工具周期/DDR字节/事务/CRC完全一致；52480项独立RAW/Quant/Activation，12行环形复用、RRESP/BRESP/非法地址与中途reset恢复通过。仅模块逻辑传输/DDR行为模型，未接CPU/共享AXI/CDC，不能继承Full74或实板资格。
 - PDS83.454秒：LUT11366、FF3354、DRM61.5、APM163、LUTRAM0；行Bank32DRM、权重14.5、输出两读副本15，均来自63个映射RAM实例。Setup综合估计+0.684ns，关键为stride2经地址APM到行RAM；128个MAC之外35个APM属于顶层算术。超过预设150APM，REJECT当前r1整机集成，保留行复用思路。未追加Full74/整机/Place/Route；原392.5DRM物理参照不变。
