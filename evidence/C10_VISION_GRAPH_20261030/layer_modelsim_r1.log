@@ -1,0 +1,36 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\vision_graph_r1\layer_modelsim_r1\modelsim.ini -onfinish stop work.tb_graph_directed "+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_fixtures_v2" -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {GRAPH_LAYER_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 17:17:17 on Oct 30,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_graph_directed(fast)
+# Loading work.bbl_mac2_s8_exact(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {GRAPH_LAYER_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# GRAPH_LAYER_PASS op=6 cycles=488476 read_bytes=2459264 write_bytes=819200 AR=848 AW=280 B=280 raw_words=51200 CRC=5bcb770a
+# GRAPH_LAYER_PASS op=37 cycles=798956 read_bytes=4964864 write_bytes=204800 AR=3320 AW=120 B=120 raw_words=12800 CRC=e7cf2f51
+# GRAPH_LAYER_PASS op=73 cycles=36668 read_bytes=166720 write_bytes=32000 AR=190 AW=31 B=31 raw_words=2000 CRC=cd1d366c
+# GRAPH_LAYER_NEGATIVE_PASS id=75 code=1
+# GRAPH_LAYER_NEGATIVE_PASS id=102 code=2
+# GRAPH_LAYER_NEGATIVE_PASS id=104 code=4
+# GRAPH_LAYER_DIRECTED_PASS cases=6
+# ** Note: $finish    : A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/tb_graph_directed.sv(88)
+#    Time: 26592491 ns  Iteration: 0  Instance: /tb_graph_directed
+# Break at A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/tb_graph_directed.sv line 88
+# 0
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# quit -code 0
+# End time: 17:19:05 on Oct 30,2026, Elapsed time: 0:01:48
+# Errors: 0, Warnings: 0

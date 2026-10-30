@@ -2,6 +2,8 @@
 
 ## 当前任务：有界多候选模块筛选，择优推进图级与整机
 
+四候选已完成真实PDS筛选。组合M16经新专用图kernel取得SIM_ONLY 74/63/4、RAW/Quant/Activation/DDR及原post资格，图kernel实测59.5DRM/135APM/12098LUT/3577FF。下一边界是原始图像预处理、MMIO、共享native DMA及CDC，不跳过这些门槛进行整机Place；31.9M逻辑周期非板级吞吐。当前证据`../evidence/C10_VISION_GRAPH_20261030/RESULT.json`，正式RTL和最佳物理参照不变。
+
 最新附件授权4–6小时架构收敛，替代旧唯一候选及150APM单指标筛选。复用r1冻结fixture，以独立快照比较输出单读端口、递推AGU及局部Tile宽度，先两工具数值/协议再真实PDS；按资源、吞吐、DDR与验证成本筛选，不凑候选数。保留最多2–3项进入图级/整机，合格后最多1–2次同Seed Place；仅一个全部门禁通过的新候选允许45–60分钟限时Route。不重跑完整SD装载或旧REJECT方案，正式RTL和冻结资产不变。
 
 ## 上轮结论：行复用已获RTL证据，r1实现不进入整机

@@ -1,0 +1,64 @@
+{
+  "updated_at": "2026-10-30T17:27:32.860568+08:00",
+  "decision": "KEEP_GRAPH_KERNEL_INCOMPLETE_SOC",
+  "full_graph": {
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "cycles": 31900342,
+    "read_bytes": 101076272,
+    "write_bytes": 17555200,
+    "AR": 58452,
+    "AW": 8316,
+    "B": 8316,
+    "raw_words": 943600,
+    "post_read_bytes": 1209600
+  },
+  "scope": "NO_CPU_SD_SHARED_AXI_CDC_SOC_PLACE_ROUTE_STA_OR_BOARD",
+  "resources": {
+    "lut": 12098.0,
+    "ff": 3577.0,
+    "lutram": 0.0,
+    "drm": 59.5,
+    "apm": 135.0
+  },
+  "synthesis_timing_estimate": {
+    "scope": "INTERNAL_MODULE_SYNTHESIS_ESTIMATE_NOT_ROUTED_STA",
+    "estimated_fmax_mhz": 52.829,
+    "slow_setup_wns_tns_ns": [
+      1.071,
+      0.0
+    ],
+    "slow_hold_wns_tns_ns": [
+      0.619,
+      0.0
+    ]
+  },
+  "module_seconds": 85.203,
+  "full_graph_wall_seconds": 88.547,
+  "arithmetic_checks_per_raw_quant_activation": 15097600,
+  "frame_seconds_at_50mhz_logical_model_only": 0.63800684,
+  "mac_utilization_including_logical_transport_and_post": 0.5352920667747073,
+  "first_failure": {
+    "op": 37,
+    "reason": "1x1 384ch rowstride72 exceeds old8row512 capacity; no numerical output",
+    "fix": "1x1 uses4row ring, no cross-row consumers; 3x3 retains8rows and physical depth unchanged",
+    "source_r1_manifest": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VISION_GRAPH_20261030\\GRAPH_FIXTURES.json"
+  },
+  "preserved_first_failures": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_verilator_r1\\compile.json": "51ad1b3f966144b6f6cef639bd4a847656c6f2feb7dcdf7c4e0b21eee4e7ce94",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_verilator_r2\\compile.json": "69e9a901e7b7be3f79c284b91c2b15c724e65f37470f8d903424043b7eee6cdc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_verilator_r2\\simulate.json": "0cb7be592e12df4150cc43457f73cd8fd826124561997fd5450d8b5b39479dcc"
+  },
+  "source_manifest_sha256": "cb41759ad95da11efcbd75cfa3f4c876dd13a9b07a240824305cccd7184857ee",
+  "full_graph_evidence_sha256": "d3b65ae52cdfd156a9c0f2462b511795294b601d91fcc7d2ae8304803706f5e5",
+  "external_artifacts": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_synth_r1\\prj_tasks\\syn_1\\synthesize\\vision_graph_kernel.snr": "34c63f9527f1568396ba41d071853f4021b861b9547390682e3969ee4f7a256a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_synth_r1\\prj_tasks\\syn_1\\synthesize\\vision_graph_kernel_exception.snr": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_synth_r1\\prj_tasks\\syn_1\\synthesize\\vision_graph_kernel_syn.adf": "51fc25e4c8c51fe957e682abcb01ec2debc605d0913bb294a58d634d0886cc05",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_synth_r1\\prj_tasks\\syn_1\\synthesize\\vision_graph_kernel_syn.netlist": "c6f3cf1377d23e596c6c53e0a83b246d05070f5651134793c02f9482ef0e8590",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_synth_r1\\prj_tasks\\syn_1\\synthesize\\vision_graph_kernel_syn.vm": "ab5ee52d3333ff1185628e84ce0618472ad3df757e0a03788b67b7a54db39828"
+  },
+  "soc_ppa_place_route_sta_board": "NOT_RUN_NO_INHERITANCE",
+  "next": "PRODUCTION_MMIO_NATIVE_DMA_CDC_AND_RAW_CAMERA_INGRESS_ADAPTATION"
+}

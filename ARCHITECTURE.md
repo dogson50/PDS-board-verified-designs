@@ -105,6 +105,7 @@ SD/FatFs ----+------>│ MMIO · 驱动 · IRQ · CoreMark · 看门狗    │
 
 - **H0：现有 C10/fanout128**。保留为代码/模型/接口与失败物理证据参照，不是可发布 Route 完成基线。
 - **H1：单个 16×16 局部 Tile、Graph 专用调度**。可能大降 APM/DRM，但高延迟和百万短命令风险最大；仅为探索假设，**不是当前最终架构决定**。
+- **H1当前验证边界（ADR-04）**：可维护SV实现Concat静态地址映射及Add/Pool/Upsample，SIM_ONLY新74/63/4和实际post通过；31.900342M周期，图读写118.631472MB、58452读命令，post另1.2096MB。图kernel实测59.5DRM/135APM/12098LUT/3577FF，不含CPU/post/native DMA/CDC。1x1用4行环形、3x3仍8行，物理深度未增。结果只允许接口集成，非整机/物理资格；见`experiments/vision_graph/ADR.md`。
 - **H2：少量物理局部化 Tile（如 2 个）、共享 Burst staging + 近端 SRAM**。以局部化与推理帧率折中，需先证明本地互连、DMA 需求、DDR 负载与物理宏布置。
 - **H3：保留适度并行度、重点改 patch 重用/Bank/返回路径**。如果真实带宽/重排代价压倒单 Tile 的资源收益，则优先 H3。
 

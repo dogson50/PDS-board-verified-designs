@@ -1,6 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：四候选模块闭环，选择M16组合版进入图级适配
+## 当前结论：专用M16新Graph74通过，继续native集成
+
+新图kernel完成74/63/4，全部RAW/Quant/Activation和DDR输出相等，生产post读取DUT六个Head；无中间答案预载。31900342周期、118631472B图读写，post另1209600B，仅SIM_ONLY逻辑传输。22例非卷积两工具精确一致，ModelSim厂商APM验证Concat/op37/非激活Head及错误。图kernel真实PDS为12098LUT/3577FF/59.5DRM/135APM/0LUTRAM，Setup/Hold综合估计+1.071/+0.619ns。未接CPU/共享DMA/CDC/原始Camera，无新整机或物理资格，不投影SoC收益。ADR-04及证据`evidence/C10_VISION_GRAPH_20261030/RESULT.json`；下一项原接口适配，正式RTL不变。
+
+## 前一阶段：四候选模块闭环，选择M16组合版进入图级适配
 
 4项独立源码/两工具20例/一次真实PDS均完成。输出单读端口54DRM/163APM；递推AGU61.5DRM/144APM；组合M16为10970LUT/3333FF/54DRM/144APM，周期及DDR事务与冻结r1一致；M8为6674LUT/2405FF/54DRM/80APM，但高K片段慢44–75%，只保留面积备选。统一输出端口实际删除8个RAM实例/7.5DRM；M8输入Bank减半但深度加倍，物理RAM不减。综合Setup估计M16+1.594ns、M8+4.739ns，非STA。证据`evidence/C10_ROWTILE_PARETO_20261030/COMPARISON.json`。
 

@@ -1,0 +1,79 @@
+{
+  "status": "PASS_MODULE_REAL_NONCONV_MODELSIM",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\source\\tb_vector.sv": "219eb1ae54b557560b0627e614415fbb36d4a95a34ec34bc297d5fba34418393",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\source\\vector_compare.cpp": "2f3d16ca2170fb235b3f38e43590d84321ed6eb4bf8f7252ad8053750e324ba5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\source\\vision_vector_ops.sv": "17871b5b3fdf3ff2113660b480ebab8424d310a7b6879ec849c7b35f91374fc6"
+  },
+  "fixture_manifest_sha256": "6c3f4f1f7c572a104c43e2210a02d548a96b697c3d2a38026ba52e30d945ef21",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\modelsim.ini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\source\\vision_vector_ops.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\source\\tb_vector.sv"
+      ],
+      "log_sha256": "b719b54701d75b38642ed7ef70a168451bbdeddab437e64b70503e2b16a44174"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 3.109,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\vector_modelsim_r1\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_vector",
+        "+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/vector_fixtures",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/vector_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {VECTOR_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "d5433b1d06a431f568db28570502729e85977301a60340220c953e0995e7a48a"
+    }
+  ],
+  "markers": [
+    "VECTOR_CASE_PASS id=0 cycles=151742 read_bytes=819200 write_bytes=409600 AR=400 AW=200 B=200 CRC=9772aaad",
+    "VECTOR_CASE_PASS id=1 cycles=75853 read_bytes=409600 write_bytes=204800 AR=200 AW=100 B=100 CRC=981209a9",
+    "VECTOR_CASE_PASS id=2 cycles=75862 read_bytes=409600 write_bytes=204800 AR=200 AW=100 B=100 CRC=3f7943c5",
+    "VECTOR_CASE_PASS id=3 cycles=37922 read_bytes=204800 write_bytes=102400 AR=100 AW=50 B=50 CRC=904d6545",
+    "VECTOR_CASE_PASS id=4 cycles=37922 read_bytes=204800 write_bytes=102400 AR=100 AW=50 B=50 CRC=feab277",
+    "VECTOR_CASE_PASS id=5 cycles=18981 read_bytes=102400 write_bytes=51200 AR=50 AW=26 B=26 CRC=66835c06",
+    "VECTOR_CASE_PASS id=6 cycles=21060 read_bytes=6400 write_bytes=6400 AR=3 AW=2 B=2 CRC=5212dd68",
+    "VECTOR_CASE_PASS id=7 cycles=21058 read_bytes=6400 write_bytes=6400 AR=2 AW=2 B=2 CRC=975ffc74",
+    "VECTOR_CASE_PASS id=8 cycles=21069 read_bytes=6400 write_bytes=6400 AR=2 AW=3 B=3 CRC=5e2fcb3b",
+    "VECTOR_CASE_PASS id=9 cycles=21069 read_bytes=6400 write_bytes=6400 AR=2 AW=3 B=3 CRC=e571dd0b",
+    "VECTOR_CASE_PASS id=10 cycles=21058 read_bytes=6400 write_bytes=6400 AR=3 AW=2 B=2 CRC=2f870275",
+    "VECTOR_CASE_PASS id=11 cycles=21058 read_bytes=6400 write_bytes=6400 AR=3 AW=2 B=2 CRC=20edb4ee",
+    "VECTOR_CASE_PASS id=12 cycles=6026 read_bytes=6400 write_bytes=25600 AR=6 AW=17 B=17 CRC=f1ecd327",
+    "VECTOR_CASE_PASS id=13 cycles=6017 read_bytes=6400 write_bytes=25600 AR=6 AW=16 B=16 CRC=95cf8551",
+    "VECTOR_CASE_PASS id=14 cycles=23833 read_bytes=25600 write_bytes=102400 AR=16 AW=45 B=45 CRC=1a820281",
+    "VECTOR_CASE_PASS id=15 cycles=23838 read_bytes=25600 write_bytes=102400 AR=17 AW=45 B=45 CRC=c30f1a76",
+    "VECTOR_NEGATIVE_PASS id=101 error=2",
+    "VECTOR_NEGATIVE_PASS id=102 error=4",
+    "VECTOR_NEGATIVE_PASS id=103 error=1",
+    "VECTOR_NEGATIVE_PASS id=104 error=3",
+    "VECTOR_NEGATIVE_PASS id=105 error=5",
+    "VECTOR_CASE_PASS id=106 cycles=151742 read_bytes=819200 write_bytes=409600 AR=400 AW=200 B=200 CRC=9772aaad",
+    "VECTOR_DIRECTED_PASS cases=22"
+  ],
+  "scope": "SINGLE_CLOCK_LOGICAL_TRANSPORT_NOT_CPU_SHARED_AXI_OR_BOARD"
+}

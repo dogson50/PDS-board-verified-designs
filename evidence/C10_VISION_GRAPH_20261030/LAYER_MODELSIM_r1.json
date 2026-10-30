@@ -1,0 +1,81 @@
+{
+  "status": "PASS_MODELSIM_VENDOR_GRAPH_LAYER_AND_ERRORS",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\layer_modelsim_r1\\modelsim.ini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_config.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_kernel.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_map.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_rowtile_core.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_vector_ops.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\layer_modelsim_r1\\tb_graph_directed.sv"
+      ],
+      "log_sha256": "77b161a9cb5cb90cab99122467e9642524f010d065dab05aed7765ec8d610775"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 107.75,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\layer_modelsim_r1\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_graph_directed",
+        "+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_fixtures_v2",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {GRAPH_LAYER_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "a8c94f452d1d8534a7b39dd6222b97ce77c279d796019d654901366e921534ea"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_config.sv": "e9946d8c66f9e2bbbd6843cd1242e789a433906e8068ba742c99572d3047098f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_kernel.sv": "8f13c6fbafd386e19da5c85a803b4a6007f78e9623f327be420213cafe838766",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_graph_map.sv": "b9959df12a0dc22341eb721c108f1719d59e9cc9ffac747f9d186fcb9faab107",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_rowtile_core.sv": "1de93cc21552a58fc55b26f2c928f9a139bf78ca28cf4cf70de6de857c29a48b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\graph_source_v2\\vision_vector_ops.sv": "17871b5b3fdf3ff2113660b480ebab8424d310a7b6879ec849c7b35f91374fc6",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v": "7211b9646140c6c7fc0c261a3fe2ee599b538f39d0714bcb9ff5ec0caee007de",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v": "dae720bcc467ddb4ff99f2753368934e2649b87f6ac63b8a0d7219699bac1dec",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\layer_modelsim_r1\\tb_graph_directed.sv": "4eb53267cc89dcb08482fcf4416d733d310502d7b65fd3fef7e7897303f815bd"
+  },
+  "markers": [
+    "# vsim -batch -modelsimini A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_graph_r1\\layer_modelsim_r1\\modelsim.ini -onfinish stop work.tb_graph_directed \"+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_fixtures_v2\" -do \"set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {GRAPH_LAYER_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0\" ",
+    "# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/layer_modelsim_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {GRAPH_LAYER_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]",
+    "# GRAPH_LAYER_PASS op=6 cycles=488476 read_bytes=2459264 write_bytes=819200 AR=848 AW=280 B=280 raw_words=51200 CRC=5bcb770a",
+    "# GRAPH_LAYER_PASS op=37 cycles=798956 read_bytes=4964864 write_bytes=204800 AR=3320 AW=120 B=120 raw_words=12800 CRC=e7cf2f51",
+    "# GRAPH_LAYER_PASS op=73 cycles=36668 read_bytes=166720 write_bytes=32000 AR=190 AW=31 B=31 raw_words=2000 CRC=cd1d366c",
+    "# GRAPH_LAYER_NEGATIVE_PASS id=75 code=1",
+    "# GRAPH_LAYER_NEGATIVE_PASS id=102 code=2",
+    "# GRAPH_LAYER_NEGATIVE_PASS id=104 code=4",
+    "# GRAPH_LAYER_DIRECTED_PASS cases=6"
+  ],
+  "scope": "LAYER_BOUNDARY_NOT_MODELSIM_CONNECTED_FULL74"
+}
