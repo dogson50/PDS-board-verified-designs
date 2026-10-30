@@ -11,6 +11,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'vision_native'))
 from cleanup import sha
 
 
+def verify_report():
+    repo = Path(__file__).resolve().parents[2]
+    report = repo / 'evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_CLOSURE.json'
+    data = json.loads(report.read_text())
+    rows = data['files']
+    if (len(rows) != data['removed_files'] or
+            sum(r['bytes'] for r in rows) != data['removed_bytes'] or
+            sum(r['allocated_bytes'] for r in rows) != data['removed_allocated_bytes'] or
+            any(not r['removed'] or Path(r['path']).exists() for r in rows)):
+        raise RuntimeError('cleanup accounting or absence changed')
+    if data['ext4_free_after'] - data['ext4_free_before'] != data['removed_allocated_bytes']:
+        raise RuntimeError('recorded ext4 release accounting mismatch')
+    retained = {**data['retained_sha256'], **data['retained_qualification_sha256']}
+    for path, digest in retained.items():
+        if sha(Path(path)) != digest:
+            raise RuntimeError('retained evidence changed: ' + path)
+    print(json.dumps({'status': 'PASS_READ_ONLY_CLEANUP_REAUDIT',
+        'removed_files': len(rows), 'logical_bytes': data['removed_bytes'],
+        'allocated_bytes': data['removed_allocated_bytes'],
+        'retained_sha256_count': len(retained), 'new_deletions': 0}))
+
+
 def main(execute, commit):
     if os.name != 'posix':
         raise RuntimeError('WSL filesystem accounting required')
@@ -90,5 +112,14 @@ def main(execute, commit):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute',action='store_true');p.add_argument('--source-commit',required=True)
-    a=p.parse_args();main(a.execute,a.source_commit)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute',action='store_true');p.add_argument('--source-commit')
+    p.add_argument('--verify-only', action='store_true')
+    a=p.parse_args()
+    if a.verify_only:
+        if a.execute:
+            p.error('read-only verification cannot delete')
+        verify_report()
+    else:
+        if not a.source_commit:
+            p.error('--source-commit is required for a cleanup plan')
+        main(a.execute,a.source_commit)

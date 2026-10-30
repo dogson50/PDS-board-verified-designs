@@ -2,15 +2,19 @@
 
 **长期架构入口**：[ARCHITECTURE.md](ARCHITECTURE.md) — 系统不变量、可变的 NPU/SoC 设计空间、模型/性能/物理门禁与基于证据的 ADR 变更机制。该文档是架构基线，不是已经完成的 RTL 或自动执行授权。
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。[native行复用候选](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)通过原始RGB预处理、MMIO CDC、生产共享DMA/AXI DDR新74/63/4及全量数值Golden。完整SoC实测54716LUT/47977FF/241.5DRM/156APM/5501LUTRAM，正确Boot INIT及141份非NPU输入SHA通过。同Seed Place最坏297.40→256.56%、超100/200窗口82/21→35/6、线长-69.76%。**唯一Route已完成，0未布线、0重叠节点；全局STA仍未签核，无bitstream/板测。** CPU/NPU双角同域Setup最差+0.446/+1.186ns、Hold最小+0.014/+0.013ns，剩余CDC、DDR PHY和IO问题见[布线后时序](evidence/C10_VISION_NATIVE_20261030/ROUTED_TIMING.json)。新固件只构建通过，全图仍为SIM_ONLY输入/RTL_DDR_MODEL，MMIO由C++驱动，不是新CPU/SD同次推理。正式RTL未替换；80类bus.jpg权重是参考，最终人脸模型待定。已否决候选不重试。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。
+
+当前正确TXD板脚的独立物理版本实测54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM，Boot INIT实际RAM解码通过。自己的Route已完成，94359网络全通、0未布线；[新数据库时序](evidence/C10_VISION_CLOSURE_20261030/PIN_REPAIR_TIMING.json)Slow/Fast Setup/Hold/Recovery/Removal及脉宽/skew零报告失败，CPU/NPU慢角Setup +0.551/+1.104ns、快角Hold +0.020/+0.033ns。**47/112项缺input/output delay及真实外部IO合同仍阻塞完整签核，无bitstream/板测。** 新管脚Place最坏345.65%，虽比旧IRQ版本更差，但实际Router成功；不将Place估计或缺约束的绿色报告当作交付。该Route包含IRQ修复，不含新的rearm原型，原始[d3a2b9f Route证据](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)保留。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
 
-较优完整物理参照DRM392.5/415，Place完成但拥塞未解决，旧诊断Route中止，尚无Route/STA/bitstream/实板资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)虽通过新Full74及整机综合/Boot INIT、APM569→313，但唯一同Seed Place最坏297.40%→491.58%、线长+10.91%、超100窗口82→87，已REJECT，不Route、不重试。正式RTL未替换，完整功能与全部成功/失败证据保留。
+历史通用C10物理参照DRM392.5/415、Place297.40%，旧诊断Route中止；native已取得自己的Route资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)及Operand Groups、DMA owner、serial retirement、K Replay均已停止投入，全部成功/失败证据保留，不重试。
 
-新增[实际endpoint两代op0/op1重入](evidence/C10_ACTUAL_PREFIX_REARM_20261030/SUMMARY_CN.md)通过：CPU/Cache/DDR不复位，排空后复位endpoint双域，静态权重CRC保持。仅裸机、两算子、SIM_ONLY与验证专用supervisor；正式endpoint仍one-shot，完整两帧FreeRTOS/Camera推理待验证。
+新的[隔离native rearm](evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json)已通过真实FreeRTOS同输入两帧完整Golden：148算子/126卷积/8检测，CPU/Cache/DDR不复位、帧间毒化Tensor、静态权重CRC保持。该新RTL尚未综合/Route，不能继承当前IRQ版本物理资格；真实Camera连续帧及HDMI检测结果画框仍待验证。
 
-[正式地址分段装载窗口](evidence/C10_SEGMENT_WINDOW_20261030/SUMMARY_CN.md)验证了133632B DATA/ZERO及BRESP/ZERO破坏拒绝。[生产固件分区装载](evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md)已接入静态权重/SD初始图/scratch并完成142484B FreeRTOS构建；完整模型裸机装载已在后续通过，正式FreeRTOS加载后Full74、连续两帧和实板仍待验证。此前成功/失败全部保留。
+[原图→零图连续两帧](evidence/C10_VISION_CLOSURE_20261030/DYNAMIC_TWO_FRAME.json)也已实际通过：148算子/126卷积、CPU检测记录4→0、IRQ/EOI148，978.390秒；原图保留完整数值Golden，零图仅metamorphic，不冒称独立Golden。仍是SIM_ONLY原始RGB/静态模型，不是SD同次全图或板载Camera。
+
+[真实FreeRTOS/FatFs/SD片段到native计算](evidence/C10_VISION_CLOSURE_20261030/SD_NATIVE_SUITE.json)通过1536B DATA/ZERO装载、CPU uncached CRC、op0/op1原Golden及BRESP/CRC拒绝；其余模型/Bias/Camera仍SIM_ONLY。[生产分区装载器](evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md)继续复用；完整FreeRTOS SD模型装载后Full74和实板仍未通过，不能拼接独立证据。
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 

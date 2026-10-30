@@ -1,5 +1,6 @@
 # native SoC 交付收敛
 
+- 原图→零图真实D750/Cache/FreeRTOS双帧978.390秒最终通过：148算子/126卷积、CPU实读检测4→0、IRQ/EOI148；CPU/NPU周期163627766/65451107，AR/AW/B=444540/238298/238298。原图完整数值Golden，零图仅metamorphic，无独立数值Golden。静态权重不重载、Tensor毒化后重新产生，CPU/DDR/共享DMA不复位。RTL/固件/工作负载/工具身份复核，见`DYNAMIC_TWO_FRAME.json`；SIM_ONLY输入，不是同次全SD加载、真实Camera或BOARD。
 - 当前可比较物理版本为`pin_repair_r2`：恢复4位TXD历史板脚，153个端口全绑定；同IRQ RTL和Boot，整机54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM不变。自己的Route287.312秒、94359网络全通、最终0未布线，Hold优化90.188秒。新ADF `2e4754d795dc15204ab0ce882aafc6c5f1685d2f41cb1ec4421abef6cdc0e660`，不含rearm。
 - 新数据库Slow/Fast Setup/Hold/Recovery/Removal、MPW/skew零报告失败：CPU/NPU慢Setup +0.551/+1.104ns、快Hold +0.020/+0.033ns，DDR PHY最紧Setup/Hold +0.179/+0.021ns。14条启动旧SCF别名诊断保留；显式source后的14个数据FIFO/32个Gray/IRQ实际报告覆盖通过，首次收集失败仅只读恢复、不重STA。47/112项IO delay及真实PHY/板级合同仍阻塞完整签核和bitstream。见`PIN_REPAIR*.json`。
 - 必要管脚纠错的Place并未改善：272.75→345.65%、超100/200窗口41/8→44/8、线长726245→771437；实际Route成功优先于Place估计。原SCF不支持IO属性的失败与全部旧物理数据库保留，不Seed Sweep。
@@ -18,3 +19,5 @@
 - 只读管脚审查发现新旧native的4位TXD未约束，实际在J19/AD24/U26/Y2；两份历史板级约束均为E20/B21/C21/D21，目标脚空闲。原Route保持成功但禁止据此上板。`POSTROUTE_AUDIT.json`保留原证据；独立修复已完成自己的Route及报告时序，见页首，不更改V1。PDS当前workspace没有公开DRC命令，不将私有check函数或退出0冒充DRC PASS。
 
 入口：`experiments/vision_closure/README.md`；完整输入/固件/工具/源码SHA、首故障及结果见`CPU_QUALIFICATION.json`、`DIRECTED.json`。原始数据库和日志位于`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1`。
+
+本地物理里程碑`85e9135`；当前无重任务，CPU175 GUI63304不动。白名单清理复核222项、4,901,623逻辑字节/5,545,984分配字节、176项保留SHA一致；未新增删除。下一项唯一优先工作：获得真实PHY/PCB/供应商IO合同，闭合当前正确管脚数据库STA/DRC。其后仍须给rearm RTL独立物理签核、同次全模型装载/推理、真实Camera/HDMI及最终face模型，不能跨版本拼接PASS。

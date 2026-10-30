@@ -1,10 +1,11 @@
 ﻿{
-  "updated_at": "2026-10-30T23:12:00+08:00",
+  "updated_at": "2026-10-30T23:20:48+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "NATIVE_ROUTE_PRESERVED_CDC_STA_AND_REAL_CPU_CLOSURE",
+  "phase": "NATIVE_CORRECT_TX_PADS_ROUTE_AND_CPU_DYNAMIC_REARM_VALIDATED_IO_SIGNOFF_PENDING",
+  "state_authority": {"current":"native_closure","frozen_history_sections":["vision_native_soc","vision_native","latest_deployment"],"note":"Frozen sections retain their original source IDs, unexecuted firmware and failing raw STA; they do not override the corrected IRQ/pad or real CPU qualification in native_closure."},
   "native_closure": {
-    "status":"ACTIVE_ISOLATED_CLOSURE",
+    "status":"MILESTONE_COMPLETE_EXTERNAL_IO_AND_REARM_PHYSICAL_QUALIFICATION_PENDING",
     "baseline_commit":"d3a2b9f",
     "external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1",
     "original_routed_adf_sha256":"c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c",
@@ -32,6 +33,15 @@
     "runtime_rearm":"PASS_REAL_D750_FREERTOS_TWO_SAME_INPUT_FULL74_FRAMES_148_OPS_126_CONV_8_DETECTIONS_148_IRQ_EOI; static DDR not reloaded and produced tensors poisoned between frames; SIM_ONLY new isolated RTL not physically qualified",
     "runtime_rearm_evidence":"evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json",
     "runtime_rearm_cpu_npu_cycles":[163480336,65392135],
+    "dynamic_rearm": {
+      "status":"PASS_REAL_CPU_DYNAMIC_TWO_FRAME_METAMORPHIC",
+      "evidence":"evidence/C10_VISION_CLOSURE_20261030/DYNAMIC_TWO_FRAME.json",
+      "seconds":978.390,"ops":148,"convolutions":126,"cpu_detection_counts":[4,0],
+      "cpu_npu_cycles":[163627766,65451107],"ddr_ar_aw_b":[444540,238298,238298],"irq_eoi":148,
+      "golden":{"original":"FULL_INDEPENDENT_NUMERIC_GOLDEN","zero":"METAMORPHIC_ONLY_NO_INDEPENDENT_GOLDEN"},
+      "weights_reload":false,"rearm_generations":1,"source_workload_sha_rechecked":true,
+      "scope":"SIM_ONLY raw Camera/static model; actual D750/Cache/FreeRTOS/shared DMA/DDR model; not SD same-run, physical rearm, real Camera or BOARD"
+    },
     "pin_repair": {
       "status":"PASS_NEW_ROUTE_REPORTED_SLOW_FAST_CHECKS_IO_SIGNOFF_PENDING",
       "evidence":"evidence/C10_VISION_CLOSURE_20261030/PIN_REPAIR.json",
@@ -44,12 +54,13 @@
       "hold_optimize_seconds":90.188,
       "optimized_adf_sha256":"2e4754d795dc15204ab0ce882aafc6c5f1685d2f41cb1ec4421abef6cdc0e660",
       "slow_cpu_npu_setup_ns":[0.551,1.104],"fast_cpu_npu_hold_ns":[0.020,0.033],
+      "reported_internal_fmax_mhz":{"cpu":134.2462,"npu":52.9213,"not_board_or_external_io_signoff":true,"report_sha256":"6b2b77196a1b3d1057ff7c786543af9803b7314f33295022171c2096aba2c285"},
       "ddr_phy_min_setup_hold_ns":[0.179,0.021],
       "reported_checks":"SLOW_FAST_SETUP_HOLD_RECOVERY_REMOVAL_MPW_SKEW_ZERO_FAIL; exact FIFO14/Gray32/IRQ coverage; old startup alias diagnostics retained; explicit final STA entry required",
       "missing_input_output_delay":[47,112],
       "rearm_included":false,"bitstream":"NOT_GENERATED_IO_CONTRACTS_PENDING","board":"NOT_RUN"
     },
-    "next_fix":"finish prepared dynamic two-frame test; resolve actual external IO contracts and keep rearm RTL physical qualification separate",
+    "next_fix":"complete actual external IO timing contracts and signoff of the correct-pad routed candidate; new rearm RTL remains a separate physical qualification gap",
     "modified_rtl_route_sta":"NEW_IRQ_ROUTE_AND_REPORTED_MULTICORNER_PASS_IO_NOT_SIGNED_OFF",
     "board":"NOT_RUN"
   },
@@ -109,7 +120,7 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {"status":"RUNNING","kind":"REAL_CPU_NATIVE_ORIGINAL_THEN_ZERO_TWO_FRAME_TEST","external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/dynamic_frames_r1/normal","authoritative_stage_status":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/dynamic_frames_r1/normal/execute.json","budget_seconds":1350,"scope":"SIM_ONLY; first frame full reference Golden, zero frame metamorphic only; same rearm RTL archive, no SD model reload","heavy_workloads":"ONE_AT_MOST; CPU175 GUI63304 protected"},
+  "active_run": null,
   "vision_native_cleanup": {"status":"PASS_WHITELIST_AND_READONLY_POST_AUDIT","removed_files":86,"removed_logical_bytes":3416440,"removed_allocated_bytes":3653632,"ext4_free_increase_bytes":3653632,"windows_released_bytes":null,"retained_files_rehashed":68,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json","audit":"evidence/EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json","final_observed_free_bytes":{"A":220953538560,"C":46276972544,"D":80963457024},"volume_deltas_not_attributed_to_cleanup":true},
   "folded_soc_synthesis": {"status":"PASS_SYNTHESIS_INIT_NOT_ROUTE_STA","seconds":892.266,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json","resources":{"lut":113698,"ff":124171,"drm":392.5,"lutram":9521,"apm":313},"deltas":{"lut":11380,"ff":23452,"drm":0,"lutram":0,"apm":-256},"ram_hierarchy_changes":0,"boot_init_used_words":13354,"boot_init_evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/BOOT_INIT_AUDIT.json","same_domain_setup_estimate_ns":{"cpu125":0.592,"npu50":8.994},"ddr_state_window_bytes":{"read":25025088,"write":40198400,"equal_baseline":true},"place":"PASS_PLACE_ONLY_PHYSICAL_GAIN_REJECTED","route":"NOT_RUN_REJECTED"},
   "folded_physical_decision": {
@@ -150,7 +161,7 @@
   "segmented_deployment": {"status":"PASS_REAL_FATFS_HOST_AND_RISCV_BUILD_NOT_BOARD", "evidence":"evidence/C10_SEGMENTED_DEPLOYMENT_20261029/RESULT.json", "logical_bytes":72378368,"logical_crc32":"ecb31740","sd_file_bytes":18342912,"zero_ddr_bytes":54035456,"segments":687,"fragment_boundaries":4478,"sd_backend_calls":8049,"data_and_zero_corruption_rejected":true,"app_bytes":140948,"full_model_cpu_sd_rtl":"PENDING","board":"PENDING"},
   "dynamic_two_inputs": {"status":"PASS_TWO_INPUT_CPU_RESPONSE_SIM_ONLY", "evidence":"evidence/C10_DEPLOYMENT_20261029/DYNAMIC_SUITE.json", "ops_each":74,"conv_each":63,"detections":[4,0],"hardware_cycles":[5335906,5335743],"seconds":[512.188,493.125],"cpu_detection_words":[24,0],"checksum":[579111,738701],"sim_clocks_mhz":{"cpu_ui":170,"npu":100},"numeric_golden":{"original":true,"zero":false},"sd_full_model":false,"board":false},
   "sd_weight_operator": {"status":"PASS_CPU_SD_WEIGHT_OP0_WITH_TWO_NEGATIVES", "seconds":394.406,"bytes":512,"sd_commands":13,"sectors":1,"w2_commands":1,"cpu_uncached_readbacks":512,"npu_starts":1,"raw_op0_golden_values":1638400,"ddr_aw_b":[4138,4138],"native_weight_axi_reads":1,"negatives":{"bresp":{"status":"PASS_FIRMWARE_REJECTS","seconds":399.032,"cpu_reads":0,"npu_starts":0,"aw_b":[1,1]},"corrupt":{"status":"PASS_FIRMWARE_CRC_REJECTS","seconds":399.688,"cpu_reads":512,"npu_starts":0,"aw_b":[1,1]}},"first_failure":"STALE_SIM_DECODER_ADAPTER_REJECTED_CPU_BYTE_READ; production bindings reused without RTL edit","scope":"BAREMETAL_REAL_SD_PINS_DDR_MODEL_OP0_OTHER_ASSETS_SIM_ONLY_CPU_UI170_NPU100_NOT_BOARD", "evidence":"evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json"},
-  "current_authorization": {"scope":"NATIVE_ROUTE_STA_REAL_CPU_SD_AND_RUNTIME_CLOSURE_4_TO_6_HOURS_A3E937BE","necessary_reimplementation":"QUALIFIED_IRQ_RTL_SYNTH_PLACE_ROUTE_HOLD_OPTIMIZE_COMPLETE; REPORTED_TIMING_PASS_IO_SIGNOFF_PENDING","architecture_search":false,"repeat_full_sd_model_load":false,"repeat_old_route_or_seed_sweep":false,"board":false},
+  "current_authorization": {"scope":"NATIVE_ROUTE_STA_REAL_CPU_SD_AND_RUNTIME_CLOSURE_4_TO_6_HOURS_A3E937BE","necessary_reimplementation":"IRQ_AND_CORRECT_TX_PAD_SNAPSHOTS_HAVE_OWN_SYNTH_PLACE_ROUTE_HOLD_OPTIMIZE_AND_REPORTED_CHECKS; IO_SIGNOFF_PENDING; REARM_IS_RTL_SIM_ONLY","architecture_search":false,"repeat_full_sd_model_load":false,"repeat_old_route_or_seed_sweep":false,"board":false},
   "latest_deployment": {"evidence":"evidence/C10_DEPLOYMENT_20261029", "first_current_service_firmware":"PASS_NEW_FIRMWARE_SIM_ONLY_FULL74", "ops":74,"convolutions":63,"detections":4,"hardware_cycles":5336941,"ddr_aw_b_ar":[18440,18440,43533],"sim_clocks_mhz":{"cpu_ui":170,"npu":100},"sd_model_file_bytes":72378368,"reference_feature_rgb_loaded":false,"sd_fatfs_full_model_transfer":"PENDING", "two_actual_input_rtl_runs":"PASS_SIM_ONLY_ORIGINAL_NUMERIC_ZERO_INPUT_RESPONSE", "endpoint_rearm":"ONE_SHOT_UNTIL_RESET", "board":"PENDING"},
   "latest_serial_retire": {"candidate_sha256":"5ee3555d7da0fdfc890d5401b2dc401ec2fc5a37767654132fcadddef18b6007", "status":"REJECT_NO_SYSTEMIC_PHYSICAL_GAIN_NO_ROUTE", "directed":"PASS_416_TRANSACTION_EQUIVALENT_OUTPUTS_ALL3_MODES_K1_TO2304_RESET_BACKPRESSURE", "module":{"lut":13949,"ff":8915,"drm":0,"apm":515,"lutram":0},"module_delta":{"lut":-202,"ff":-27657,"drm":0,"apm":0,"lutram":0},"full74":{"status":"PASS_NUMERIC_GOLDEN_SERIAL_LIFETIME", "hardware_cycles":5646131,"cycle_delta_percent":5.7934,"ddr_aw_b_ar":[18440,18440,43533],"original_final_coverage_fail_preserved":true},"soc":{"seconds":808.344,"lut":102385,"ff":73140,"drm":392.5,"lutram":9521,"apm":569,"ff_delta":-27579,"lut_delta":67,"mapped_shadow_ff":0,"boot_init":"PASS_STATIC_USED_WORDS_LANES_ADDRESSES","ram_hierarchy_changes":0,"same_domain_setup_estimate_ns":{"cpu125":0.785,"npu50":8.643}}, "physical":{"place":"PASS_PLACE_ONLY", "seconds":553.25,"seed":5,"decongestion":1,"worst_percent":[297.4,316.14],"over100":[82,93],"over200":[21,27],"wirelength":[2499214,2193534],"wirelength_delta_percent":-12.231,"drm_apm_sites":[396,290],"coarse_cpu_npu_setup_ns":[0.77,1.546],"coarse_npu_cpu_setup_ns":-0.268,"coarse_cpu_ddr_hold_ns":-1.775,"route":"NOT_RUN_REJECTED", "sta_bitstream_board":"PENDING"},"physical_gain":false,"formal_rtl_changed":false, "evidence":"evidence/C10_SERIAL_RETIRE_20261029"},
   "latest_dma_owner": {
@@ -243,6 +254,7 @@
     "exploratory_soc_drm_max": 385,
     "max_heavy_tasks": 1,
     "full74_budget_seconds": 900,
+    "full74_budget_scope": "LEGACY_C10_SCREEN_ONLY; qualified native CPU two-frame run has 1350s bounded budget",
     "sd_controller_512b": "FROZEN_PASS; CURRENT_TASK_EXTENDS_SOFTWARE_MODEL_LOAD_NOT_BOARD"
   },
   "latest_sd_controller": {
@@ -259,15 +271,15 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "Matched new-IRQ SoC Route and actual Hold Optimize complete at241.5DRM/156APM; explicit corrected Slow/Fast reported checks zero failures. External IO contracts and independent DRC remain open; not complete STA signoff",
-    "Real D750/Cache/FreeRTOS native Full74 and RRESP/BRESP fail-closed tests PASS. New isolated same-input two-frame rearm also PASS, but cannot inherit routed IRQ physical qualification",
+    "Correct-TXD IRQ SoC has its own Route/Hold Optimize and Slow/Fast reported Setup/Hold/Recovery/Removal/MPW/skew zero failures at241.5DRM/156APM. External IO contracts and independent DRC remain open; not complete STA signoff",
+    "Real D750/Cache/FreeRTOS native Full74 and RRESP/BRESP fail-closed PASS. Isolated same-input and original/zero two-frame rearm PASS; zero has no independent numeric Golden, and rearm RTL cannot inherit IRQ Route qualification",
     "Same-run FreeRTOS/FatFs/SD fragment -> native op0/op1 with BRESP/CRC rejection PASS; full SD model -> Full74, dynamic Camera/HDMI and BOARD remain PENDING",
-    "Four RGMII TXD pins are unbound and differ from historical board assignments. Isolated physical correction required; TX pad clock/output delay, PHY delay bounds and PCB skew also remain unsigned. No fabricated IO delays",
+    "All153 ports including four TXD pads are correctly bound in pin_repair_r2. TX pad generated clock/output delay, PHY delay bounds, PCB skew and classified47/112 missing IO delays remain unsigned. Explicit final STA entry is required because old startup aliases are not valid mapped startpoints",
     "Final face checkpoint is missing; current80-class reference workload is not face detection or board evidence"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Pin repair r1 Map rejected define_attribute in SCF after12s; proves physical bindings require the FDC compile entry. Original failed logs preserved. Native rearm declaration failure resolved and two-frame CPU qualification PASS.",
-  "next_action": "Restore four independently corroborated RGMII TXD pad bindings via isolated FDC and necessary reimplementation; no RTL/Boot/PLL changes or repeated Full74. Keep new rearm RTL qualification separate.",
+  "last_failure": "New STA strict collector rejected14 old synthesis-alias SDC-2039 startup diagnostics; actual explicit mapped constraints and all FIFO14/Gray32/IRQ coverage verified from the same reports, no STA rerun. SCF IO attribute and rearm declaration first failures also preserved; no unresolved numeric test failure.",
+  "next_action": "Close real PHY/board/vendor IO timing contracts and final DRC/STA of correct-TXD pin_repair_r2 before bitstream. Do not infer rearm physical, same-run full SD inference or BOARD qualification.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

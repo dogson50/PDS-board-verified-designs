@@ -14,6 +14,8 @@ Validated entry points (run from the repository root):
 py -3 -X utf8 experiments/vision_closure/run.py verify
 py -3 -X utf8 experiments/vision_closure/native_rearm.py collect
 py -3 -X utf8 experiments/vision_closure/postroute_audit.py collect
+py -3 -X utf8 experiments/vision_closure/dynamic_frames.py collect
+wsl -d Ubuntu-A -- python3 /mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/cleanup.py --verify-only
 ```
 
 The collectors verify existing artifacts; they do not repeat Full74 or EDA.
@@ -33,3 +35,7 @@ signoff blockers. The repaired Route does not include the rearm prototype.
 The prepared original/zero input run is bounded to 1350 seconds. Only the
 original input has independent numeric Golden; the zero frame must change
 the actual CPU detection records while retaining all protocol checks.
+The completed run passed in 978.390 seconds: 148 operations/126 convolutions,
+CPU detections 4 -> 0, IRQ/EOI 148 and AW/B 238298/238298. `collect` verifies
+the preserved log, actual record words, RTL/firmware and frozen workload
+hashes without repeating simulation. No active heavy task remains.
