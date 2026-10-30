@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-30T20:11:00+08:00",
+  "updated_at": "2026-10-30T21:07:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "NATIVE_ROUTE_PRESERVED_CDC_STA_AND_REAL_CPU_CLOSURE",
@@ -17,8 +17,12 @@
     "cpu_npu_cycles":[81887712,32755085],
     "cpu_irq_eoi_timer":[74,74,651],
     "same_run_sd_full74":"NOT_RUN",
-    "next_fix":"finish native FIFO constraint-only reSTA; one isolated reimplementation with actual route_optimize Hold repair",
-    "modified_rtl_route_sta":"NOT_IMPLEMENTED_NOT_SIGNED_OFF",
+    "new_resources":{"lut":54391,"ff":46859,"drm":241.5,"apm":156,"lutram":5501},
+    "new_place":{"worst_percent":272.75,"over100":41,"over200":8,"wirelength":726245,"seed":5,"decongestion":1},
+    "constraint_persistence":"FDC_ADDED_AFTER_SYNTH_NOT_IN_PLACE; save_constraints produced empty RCF; SCF post-synthesis entry prepared, not yet qualified",
+    "sd_native_slice":"RUNNING_TIMING_RECOVERY; first host skipped SD #3ns event; same RTL archive and firmware retained; no PASS yet",
+    "next_fix":"qualify real FreeRTOS SD native prefix and post-synthesis SCF entry, then one matched Route and real Hold optimization",
+    "modified_rtl_route_sta":"SYNTHESIS_INIT_PLACE_PASS_ROUTE_STA_PENDING",
     "board":"NOT_RUN"
   },
   "vision_native_soc": {"status":"KEEP_ARCHITECTURE_ACTUAL_ROUTE_PASS_STA_BLOCKED","evidence":"evidence/C10_VISION_NATIVE_20261030/SOC_SYNTHESIS.json","source_milestone_commit":"30802cf","synthesis_commit":"250a74d","place_commit":"bb3022d","resources":{"lut":54716,"ff":47977,"drm":241.5,"apm":156,"lutram":5501},"delta_vs_fanout128":{"lut":-47602,"ff":-52742,"drm":-151,"apm":-413,"lutram":-4020},"protected_non_npu_inputs_unchanged":141,"boot_init":"PASS_DECODE_AND_LANE_ADDRESS_AUDIT","ram_primitive_enum":"PASS_241_5_REPORT_MATCH","firmware":"PASS_ISOLATED_FREERTOS_BUILD_ID50313701_PEAK256_NOT_EXECUTED","place":"PASS_SINGLE_SEED5_DECON1","place_worst_percent":[297.4,256.56],"place_over100":[82,35],"place_over200":[21,6],"place_wire_length":[2499214,755841],"placed_macro_sites_apm_drm":[80,244],"route":"PASS_ACTUAL_PDS_ROUTE_0_UNROUTED_0_OVERLAP","route_seconds_including_shell":307.672,"route_evidence":"evidence/C10_VISION_NATIVE_20261030/ROUTE_AUDIT.json","routed_timing":"FAIL_CDC_DDR_PHY_IO_NOT_SIGNED_OFF","routed_slow_setup_ns_cpu_npu":[0.446,1.186],"routed_worst_same_domain_hold_ns_cpu_npu":[0.014,0.013],"routed_global_slow_setup_wns_tns_ns":[-0.978,-5.910],"routed_global_fast_hold_whs_ns":-0.896,"sta_evidence":"evidence/C10_VISION_NATIVE_20261030/ROUTED_TIMING.json","sta_bitstream_board":"PENDING_NOT_QUALIFIED"},
@@ -77,7 +81,7 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {"status":"RUNNING","kind":"ORIGINAL_DATABASE_NATIVE_FIFO_CONSTRAINT_RESTA_R4","external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/resta_r4","heavy_workloads":"ONE_AT_MOST; CPU175 PDS GUI63304 preserved","original_route_immutable":true},
+  "active_run": {"status":"RUNNING","kind":"FREERTOS_SD_NATIVE_PREFIX_TIMING_RECOVERY","external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/sd_native_r1/timing_r2/mode0","heavy_workloads":"ONE_AT_MOST; CPU175 PDS GUI63304 preserved","original_route_immutable":true,"prior_resta":"resta_r5 COMPLETE; constraint-only result is not new RTL signoff"},
   "vision_native_cleanup": {"status":"PASS_WHITELIST_AND_READONLY_POST_AUDIT","removed_files":86,"removed_logical_bytes":3416440,"removed_allocated_bytes":3653632,"ext4_free_increase_bytes":3653632,"windows_released_bytes":null,"retained_files_rehashed":68,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json","audit":"evidence/EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json","final_observed_free_bytes":{"A":220953538560,"C":46276972544,"D":80963457024},"volume_deltas_not_attributed_to_cleanup":true},
   "folded_soc_synthesis": {"status":"PASS_SYNTHESIS_INIT_NOT_ROUTE_STA","seconds":892.266,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json","resources":{"lut":113698,"ff":124171,"drm":392.5,"lutram":9521,"apm":313},"deltas":{"lut":11380,"ff":23452,"drm":0,"lutram":0,"apm":-256},"ram_hierarchy_changes":0,"boot_init_used_words":13354,"boot_init_evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/BOOT_INIT_AUDIT.json","same_domain_setup_estimate_ns":{"cpu125":0.592,"npu50":8.994},"ddr_state_window_bytes":{"read":25025088,"write":40198400,"equal_baseline":true},"place":"PASS_PLACE_ONLY_PHYSICAL_GAIN_REJECTED","route":"NOT_RUN_REJECTED"},
   "folded_physical_decision": {

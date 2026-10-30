@@ -7,6 +7,7 @@
 - CDC：首级Gray精确datapath/skew与RAM来源稳定边界，保留第二级及同域地址路径。原数据库快速重STA，不给新RTL继承物理签核。
 - DDR：保留实际PHASE_SHIFT=2、生成时钟和真实Hold检查；下一实现使用历史V1的PDS route_optimize真实Hold修复流程。
 - IO：RGMII TX确实工作但尚无完整TX pad时序合同，不能豁免为静态。DDR DQ/低速LCD、I2C、UART等分开审查，不能补0ns掩盖。
-- 新RTL整机综合/实现、同次SD→Full74、连续帧/Camera→OSD、最终face checkpoint、bitstream/BOARD仍未通过。本轮继续必要重实现，不搜索新PE架构。
+- 新RTL整机综合/Boot INIT通过：54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM；唯一Seed5/decon1 Place最坏272.75%、41/8超100/200窗口，线长726245。拥塞略差，线长下降，不标物理优化收益；新Route/STA仍待闭合。
+- 综合后add的FDC未进入新Place时序，空RCF和不兼容FDC导出入口均为失败证据，改查后综合SCF入口。不用旧Route为新IRQ签核。同次FreeRTOS SD片段→native前缀正在验证；同次完整SD→Full74、连续帧/Camera→OSD、最终face checkpoint、bitstream/BOARD仍未通过。
 
 入口：`experiments/vision_closure/README.md`；完整输入/固件/工具/源码SHA、首故障及结果见`CPU_QUALIFICATION.json`、`DIRECTED.json`。原始数据库和日志位于`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1`。

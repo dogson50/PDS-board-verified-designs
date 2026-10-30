@@ -1,0 +1,15 @@
+{
+  "decision": "ONE_NECESSARY_IRQ_FIX_REIMPLEMENTATION_NOT_CONGESTION_OPTIMIZATION",
+  "authorization": "a3e937be: qualified RTL fixes may receive one necessary complete implementation; no seed sweep",
+  "baseline_actual_route": "d3a2b9f: 307.672s, zero unrouted and zero overlap; frozen ADF unchanged",
+  "new_source_commit": "a689a62e25d541e7cd4f93bcf038369c3170e7d1",
+  "functional_gate": "Real D750/FreeRTOS native Full74 plus RRESP/BRESP negatives; registered IRQ source, sticky events and W1C",
+  "synthesis": {"lut":54391,"ff":46859,"drm":241.5,"apm":156,"lutram":5501,"boot_init":"PASS_ACTUAL_RAM_INIT_DECODE_AND_LANE_AUDIT"},
+  "place": {"seed":5,"decongestion":1,"worst_percent":[256.56,272.75],"over100":[35,41],"over200":[6,8],"wirelength":[755841,726245]},
+  "risk": "Congestion worsened despite shorter wirelength; this is not a physical optimization KEEP. Legacy PLACEMENT.json has a conservative >200% veto that is superseded for this necessary matched-RTL closure run by actual baseline Route evidence and current authorization.",
+  "prerequisite": "Review matched placed timing, preserved sources/constraints/INIT; exactly one heavy task",
+  "route_budget_seconds": 1800,
+  "stop": "Save progress and stop the isolated flow on unrecoverable resource/DRC failure, no meaningful routed/overuse improvement across two 5-minute observations, or budget expiry. Never stop GUI63304. No automatic retry or seed change.",
+  "hold_repair": "If Route genuinely succeeds, execute separate route_optimize with historical V1 fix_hold_violation options, up to1200s, then real slow/fast STA; no vendor PHY phase/RTL changes.",
+  "bitstream_board": "BLOCKED_UNTIL_MATCHED_ROUTE_MULTI_CORNER_STA_AND_IO_AUDIT; no board programming"
+}

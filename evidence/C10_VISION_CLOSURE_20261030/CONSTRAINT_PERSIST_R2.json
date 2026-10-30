@@ -1,0 +1,82 @@
+{
+  "status": "FAIL_CONSTRAINT_PERSIST_R2",
+  "step": {
+    "status": "FAIL_TOOL_EXIT",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\apply.tcl"
+    ],
+    "budget_seconds": 240,
+    "started": "2026-10-30T20:48:04.179847+08:00",
+    "exit_code": 1,
+    "seconds": 15.891,
+    "log_sha256": "33ac15eba7652ba8733d9886e46ef370f992f6548d1fbc99938a1d8443f2d884"
+  },
+  "blocking_diagnostics": [
+    "E: Invalid file format, design format other than FDC is not supported."
+  ],
+  "protected_unchanged": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\capacity_soc.pds": "d09857582e8822c9f97fabf7921aaef4ac9ef2fd01f57a7a154722db0b737471",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf": "bd5e72175eb801f69197281058f74adf1d01f71ab3cd87baf29b99fa0c0c55bb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf": "212c9abd25626737997bfdd77309d7dc529695d90a6a1b7e2170e3f68c34ca8a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\main150_npu_d_strict.fdc": "4ed199ded5a852c81a6b376f743066a60cee768ef0dfb716dd08ccaaa8898cd1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\D635_GSHARE_DECONGESTION.fdc": "9d7de8f4fc928818156f6333c02ab1133042613943ceb42139947a1d415f29c0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\input\\project\\lcd_touch_pins.fdc": "808bd59274f97d36a58c8424521d1e08be230df21ed247bdf74bba4d9cad1ed5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\cdc_boundaries.fdc": "788127cad1524cbf204627f1bb17cc12b330ca91aefc9074d98a5d5b29ed70ff",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\irq_boundary.fdc": "a622e921bbb6c87d8619df5b779cb3b666de87d4ab5e2c24b513653eacc1cbc0"
+  },
+  "placed_adf_sha256_before": "bd5e72175eb801f69197281058f74adf1d01f71ab3cd87baf29b99fa0c0c55bb",
+  "placed_adf_sha256_after": "bd5e72175eb801f69197281058f74adf1d01f71ab3cd87baf29b99fa0c0c55bb",
+  "project": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\capacity_soc.pds",
+  "script_sha256": "37853e5a35265b7fafee547fdc3f5580e11b1d4fac6905d7c1cdf0ca3c12a44e",
+  "generated_files": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\constraints\\cdc_boundaries.fdc",
+      "bytes": 3040,
+      "sha256": "788127cad1524cbf204627f1bb17cc12b330ca91aefc9074d98a5d5b29ed70ff"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\constraints\\D635_GSHARE_DECONGESTION.fdc",
+      "bytes": 474,
+      "sha256": "9d7de8f4fc928818156f6333c02ab1133042613943ceb42139947a1d415f29c0"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\constraints\\irq_boundary.fdc",
+      "bytes": 394,
+      "sha256": "a622e921bbb6c87d8619df5b779cb3b666de87d4ab5e2c24b513653eacc1cbc0"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\constraints\\lcd_touch_pins.fdc",
+      "bytes": 5406,
+      "sha256": "808bd59274f97d36a58c8424521d1e08be230df21ed247bdf74bba4d9cad1ed5"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\constraints\\main150_npu_d_strict.fdc",
+      "bytes": 79904,
+      "sha256": "4ed199ded5a852c81a6b376f743066a60cee768ef0dfb716dd08ccaaa8898cd1"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.pcf",
+      "bytes": 107951,
+      "sha256": "b2f5bf596a250eb69201c52055f0d9721724b3d9cb23cbd8c2b8395fb39c74d2"
+    }
+  ],
+  "first_export_failure_sha256": "33ac15eba7652ba8733d9886e46ef370f992f6548d1fbc99938a1d8443f2d884",
+  "recovery_step": {
+    "status": "FINISHED",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\apply_r2.tcl"
+    ],
+    "budget_seconds": 240,
+    "started": "2026-10-30T20:49:39.322416+08:00",
+    "exit_code": 0,
+    "seconds": 15.578,
+    "log_sha256": "25627e4541963d3e4b57d954b1e2595e3093b7a8722f7adfc82c304033c27d07"
+  },
+  "recovery_blocking_diagnostics": [
+    "E: Flow-0011: COMPILE adf file is not found. Please re-run action COMPILE."
+  ]
+}

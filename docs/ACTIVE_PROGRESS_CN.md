@@ -1,6 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前冲刺：IRQ系统故障修复，原Route与全部失败证据冻结
+## 当前冲刺：IRQ新实现与真实FreeRTOS SD闭环
+
+新IRQ版本完成一次整机综合及Boot INIT实际RAM解码：54391LUT、46859FF、241.5DRM、156APM、5501LUTRAM，相对原native减少325LUT/1118FF。唯一Seed5/decon1 Place完成，最坏256.56→272.75%、超100/200窗口35/6→41/8，线长755841→726245；这是必要功能修复重实现，不宣称物理优化收益。新Place同域Setup粗估CPU/NPU +0.792/+1.241ns，尚未新Route/STA。
+
+发现综合后才add的FDC没有进入Place实际时序数据库。原Route隔离重STA有效，但不能据此签核新实现；save_constraints的空RCF及FDC导出失败均保留，转向后综合SCF入口验证，不重综合或重Place。真实FreeRTOS/FatFs→SD→1536B权重/ZERO→native op0/op1已构建并运行；首错为C++步长跳过卡模型3ns延迟，复用同RTL archive仅修事件调度，仍在验证，不标PASS。
 
 真实D750/FreeRTOS native r3取得最终Full74软件PASS：74/63/4、943600组16通道RAW/Quant/Activation、4,371,456,000 MAC，CPU实际读取并核对4条检测；81,887,712 CPU周期、32,755,085 NPU周期，IRQ/EOI各74、mtime651，AW/B=119170/119170并排空。RRESP/BRESP由真实CPU拒绝且0算子完成，未豁免异常。资格为SIM_ONLY原始Camera/静态模型＋真实CPU/Cache/MMIO/native共享DMA/RTL_DDR_MODEL，不含SD同次装载或BOARD。
 
