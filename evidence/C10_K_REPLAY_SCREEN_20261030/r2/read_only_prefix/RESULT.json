@@ -1,0 +1,68 @@
+{
+  "status": "OBSERVATION_ONLY_NOT_FULL74_PASS",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 3.328,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-O2",
+        "-std=c++20",
+        "-fcoroutines",
+        "-I/tmp/c10-k-replay-full74-20261030-r1-obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/c10_k_replay_prefix_observe.cpp",
+        "/tmp/c10-k-replay-full74-20261030-r1-obj/Vtb_graph74__ALL.a",
+        "/tmp/c10-k-replay-full74-20261030-r1-obj/verilated.o",
+        "/tmp/c10-k-replay-full74-20261030-r1-obj/verilated_dpi.o",
+        "/tmp/c10-k-replay-full74-20261030-r1-obj/verilated_timing.o",
+        "/tmp/c10-k-replay-full74-20261030-r1-obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/read_only_prefix/observe"
+      ],
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 75.968,
+      "command": [
+        "wsl.exe",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "180s",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/read_only_prefix/observe",
+        "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/boot.memh",
+        "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/app.private.memh",
+        "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+        "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+        "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+        "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+        "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+      ],
+      "log_sha256": "f13374a5ab08699b7b3d6c299fc09eea9c4d0524c66364978ff517ac4dc8444e"
+    }
+  ],
+  "source_sha256": "11bb09629cb84405e8ca2beb8ba19d1529148c2be7ff8e6f42a0b6203246c6e3",
+  "source_manifest_sha256": "44800e8d1d2b3c5273cbe4b7fcc93ba30fc81ab7ba454d4c6430de3bcb36bf33",
+  "rtl_recompiled": false,
+  "model_driven": false,
+  "soc_qualified": false
+}

@@ -1,6 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前执行：完整72.38MB真实CPU/SD装载PASS，筛选唯一K重放候选
+## 当前执行：K Replay 最后验证，禁止新 Route
+
+r2 Full74 数值检查至74项后，最终因 region1 overlap=0 失败，原始日志和源码已归档，不记 PASS。只读复用编译库定位到新调度的393周期生产间隔；r3 局部合法消费者背压前缀已得到 overlap=31、释放884周期，原检查未豁免。当前执行 r3 唯一一次 Full74，预算1200秒；仅成功后允许一次整机综合、一次 Seed5/decon1 Place，最终明确去留即结束。正式 RTL 与冻结物理基线不变。
+
+### 上一阶段历史状态（以本节及机器进度为准）
 
 - Whole-K Replay r2模块PDS47.422秒：LUT14151→7069、FF36572→4026、APM515→258、DRM0不变、LUTRAM0→224；VM逐层核对通过。厂商APM ModelSim和独立C++ Verilator均416包数值/复位/背压PASS；真实RGB/generic前端两工具各321→642向量逐bit一致、双Context及Bank复用PASS。ModelSim定向周期9127→18655，代价不隐藏；新Full74正在编译，整机/Place尚无资格。原声明编译、双权重写激励、CRLF及host coroutine失败均保留，正式RTL不改，见`evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
 

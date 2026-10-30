@@ -1,5 +1,11 @@
 # D750 当前生效规则
 
+## 2026-10-30 最新范围：仅收敛 Whole-K Replay
+
+- 用户已取消开放式长期任务。本轮只完成 Whole-K Replay 的失败归因、最后一次同源 Full74、一次整机综合及唯一 Seed5/decon1 Place，随后明确 KEEP_FOR_ROUTE 或 REJECT 并结束。
+- 不启动 Route、第二个候选、装载/Camera/提频实验或 Seed Sweep；旧 Route 授权不适用。成功候选仅交付下一轮45–60分钟 Route 方案。
+- 保留 full74_r2 最终覆盖失败；局部消费者背压补测已获得真实 region1 overlap，不删除原断言。新 Full74 失败、资源不合法或无物理收益立即止损。
+
 ## 2026-10-30 最新覆盖：两行反馈Folding物理止损
 
 - 两行APM Z反馈Folding新Full74及整机综合/Boot INIT通过，但唯一Seed5/decon1 Place最坏297.40→491.58%、线长+10.9085%、超100窗口82→87，明确REJECT；不重Place、不Route、不扫描参数，不以APM569→313冒充物理收益。

@@ -1,6 +1,12 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 当前执行点：全模型真实CPU/SD/DDR装载通过，物理资格仍阻塞
+## 本轮有限任务：Whole-K Replay 最终决策
+
+用户已取消开放式长期 Goal。只接续现有候选：保留 r2 Full74 最终覆盖失败，复用 r3 编译产物完成唯一一次补充 Full74；功能合格后一次整机综合及一次同 Seed5/decon1 Place。明确 KEEP_FOR_ROUTE 或 REJECT 后结束，本轮不运行 Route、不追加候选、不重复完整模型装载。下方旧执行范围与 Route 授权不再适用于本轮。
+
+首因已观察：r2 region1 low/high=720/720、reads=2880、holds=24401、checks=27281、overlap=0；tile41 读空至 tile42 首写相隔393个 NPU 周期。原并发覆盖用于验证配对 RAM 同时读写，并非要求每种调度自然重叠。r3 仅在仿真下游施加有界合法背压，前缀得到 overlap=31，所有原端口/数值/并发断言保留；不将前缀 PASS 当作 Full74 PASS。
+
+### 上一阶段历史记录
 
 2026-10-30全量正常装载已通过：CPU125执行生产c10_payload分区入口、真实FatFs/SD控制器及共享DMA，实际SD传输18,342,912B、CPU清零54,035,456B、uncached读回18,094,592word；三分区CRC、72,378,368B逐地址比较及guard全部通过，9036.968秒。DUT DDR从A5开始，无预加载或低地址混叠。证据`../evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。这只获得BAREMETAL/RTL_DDR_MODEL资格，完整FreeRTOS→SD→C10 Full74与BOARD仍PENDING。
 

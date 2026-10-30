@@ -56,17 +56,19 @@ def main():
     operand_root = ROOT.parent / 'operand_groups_r1'
     serial_root = ROOT.parent / 'serial_retire_r1'
     folded_root = ROOT.parent / 'folded_mac_feedback_r1'
-    if candidate_root not in (ROOT, capture_root, operand_root, serial_root, folded_root) or synth.parent != candidate_root or out.parent != candidate_root:
+    replay_root = ROOT.parent / 'k_replay_r1'
+    if candidate_root not in (ROOT, capture_root, operand_root, serial_root, folded_root, replay_root) or synth.parent != candidate_root or out.parent != candidate_root:
         raise RuntimeError('physical experiment must stay in an audited isolated candidate')
     result = read(synth / 'RESULT.json')
-    full_path = ((Path(result['full74_directory']) / 'RESULT.json') if candidate_root == folded_root else
+    full_path = ((Path(result['full74_directory']) / 'RESULT.json') if candidate_root in (folded_root, replay_root) else
                  (serial_root / 'full74_r2/RESULT.json') if candidate_root == serial_root else
                  (candidate_root if candidate_root in (operand_root, folded_root) else ROOT) / 'full74/RESULT.json')
     full = read(full_path)
     mapping = read(args.mapping)
     init = read(args.init_audit)
     vm = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.vm'
-    full_status = 'PASS_NEW_FULL74_GOLDEN' if candidate_root == folded_root else 'PASS'
+    full_status = ('PASS_NEW_FULL74_NUMERIC_GOLDEN' if candidate_root == replay_root else
+                   'PASS_NEW_FULL74_GOLDEN' if candidate_root == folded_root else 'PASS')
     if (result['status'] != 'PASS_SYNTHESIS_ONLY' or full['status'] != full_status
             or result['resources']['drm'] > 395
             or mapping['candidate']['drm_equivalent'] != result['resources']['drm']):
@@ -122,6 +124,26 @@ def main():
                 or module['candidate_sha256'] != sha(compute) or module['cell_sha256'] != sha(cell)
                 or result['full74_result_sha256'] != sha(full_path)):
             raise RuntimeError('same-source folded Compute Full74/mapping gate not met')
+    if candidate_root == replay_root:
+        module = read(replay_root / 'compute_r2/SYNTHESIS.json')
+        producers = read(replay_root / 'frontends_r3/DIRECTED.json')
+        manifest = read(full_path.parent / 'PREPARED.json')
+        if (result.get('variant') != 'WHOLE_K_REPLAY_TWO_PHYSICAL_TILES'
+                or not result.get('mapping_gate') or result['resources']['apm'] > 329
+                or result['resources']['drm'] > 392.5 or result['deltas']['ff'] > -25000
+                or module['status'] != 'PASS_MODULE_MAPPING_ONLY_FRONTEND_FULL74_PENDING'
+                or producers['status'] != 'PASS_DIRECTED_ACTUAL_PRODUCERS_NOT_FULL74'
+                or module['candidate_sha256'] != full['candidate_sha256']
+                or result['full74_result_sha256'] != sha(full_path)
+                or full['manifest_sha256'] != sha(full_path.parent / 'PREPARED.json')):
+            raise RuntimeError('same-source whole-K replay functional/mapping gate not met')
+        for name, digest in result['overlay_sha256'].items():
+            if sha(synth / name) != digest:
+                raise RuntimeError('whole-K replay synthesized overlay changed ' + name)
+        for group in ['rtl_sha256', 'payload_sha256']:
+            for path, digest in manifest[group].items():
+                if sha(Path(path)) != digest:
+                    raise RuntimeError('whole-K replay qualified input changed ' + path)
     for row in result['inputs']:
         if sha(Path(row['path'])) != row['sha256']:
             raise RuntimeError('synthesis input changed: ' + row['path'])
@@ -134,9 +156,10 @@ def main():
     project = synth / 'capacity_soc.pds'
     adf = synth / f'prj_tasks/syn_1/synthesize/{TOP}_syn.adf'
     syn_sha = sha(adf)
-    if candidate_root == folded_root:
+    if candidate_root in (folded_root, replay_root):
         manifest = read(full_path.parent / 'PREPARED.json')
-        boot_sources = [(p, digest) for p, digest in manifest['rtl_inputs_sha256'].items() if p.endswith('soc_boot_sram.v')]
+        rtl_key = 'rtl_sha256' if candidate_root == replay_root else 'rtl_inputs_sha256'
+        boot_sources = [(p, digest) for p, digest in manifest[rtl_key].items() if p.endswith('soc_boot_sram.v')]
         if len(boot_sources) != 1 or sha(ROOT / 'soc_boot_sram.v') != boot_sources[0][1]:
             raise RuntimeError('Folded Full74 Boot source changed')
     elif sha(ROOT / 'soc_boot_sram.v') != full['overrides_sha256']['soc_boot_sram.v']:

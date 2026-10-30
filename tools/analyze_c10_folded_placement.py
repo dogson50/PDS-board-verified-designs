@@ -62,10 +62,15 @@ def region(rects,pop):
 
 
 def main():
+    global ROOT, EVIDENCE
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--reuse-export',action='store_true')
+    ap.add_argument('--candidate',choices=['folded','k-replay'],default='folded')
     ap.add_argument('--recover-timeout-export',action='store_true',
         help='Validate already-written PCF/XML after the original 240s export timeout; never invokes PDS')
     args=ap.parse_args()
+    if args.candidate=='k-replay':
+        ROOT=BASE.parent/'k_replay_r1'
+        EVIDENCE=REPO/'evidence/C10_K_REPLAY_SCREEN_20261030/r2'
     if args.recover_timeout_export and not args.reuse_export:
         ap.error('--recover-timeout-export requires --reuse-export')
     synth=ROOT/'soc_synth_initialized';prior=BASE/'soc_synth_initialized'

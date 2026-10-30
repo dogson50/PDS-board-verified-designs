@@ -1,0 +1,50 @@
+--- retained_failed_test
++++ causal_test
+@@ -260,7 +260,7 @@
+  .mirror_mem_wd(mirror_mem_wd[0]),
+  .mirror_mem_rd(mirror_mem_rd[0]));
+  p125_feature_mirror_packets_external #(.H(160),.W(160),.G(2),.ACT_BASE(32'h112d0200),.QUANT_BASE(32'h17190000)) output1(
+-  .clk,.rst_n,.s_valid(pv[1]),.s_ready(pr[1]),.s_quant(pq[1]),.s_activated(pa[1]),.s_tag(ptag[1]),.s_last(plast[1]),
++  .clk,.rst_n,.s_valid(pv[1]&&!diagnostic_retire_pause),.s_ready(diagnostic_mirror_ready),.s_quant(pq[1]),.s_activated(pa[1]),.s_tag(ptag[1]),.s_last(plast[1]),
+   .m_valid(mv[3]),.m_ready(mr[3]),.m_data(mdata[3]),.m_addr(maddr[3]),.m_flush(mflush[3]),.m_last(mlast[3]),.protocol_error(merr[3]),.done(),
+  .mirror_mem_we(mirror_mem_we[1]),
+  .mirror_mem_re(mirror_mem_re[1]),
+@@ -269,7 +269,37 @@
+  .mirror_mem_wd(mirror_mem_wd[1]),
+  .mirror_mem_rd(mirror_mem_rd[1]));
+  assign ingress_mirror_urgent=iv[2]&&!ir[2];
+- assign pooled_s_valid=mv;assign mr=pooled_s_ready;
++ assign pooled_s_valid=mv;assign mr=pooled_s_ready; // SIM_ONLY: retain tile41 until tile42's real producer reaches the free bank.
++ // next_tag42 < read_watermark41+2 leaves the production credit path open.
++ wire diagnostic_retire_pause=pixels1.read_tile==41&&!diagnostic_retire_released;
++ wire diagnostic_mirror_ready;
++ reg diagnostic_retire_released=0,diagnostic_pixel_stalled=0;
++ reg[320:0]diagnostic_pixel_held;
++ integer diagnostic_retire_ticks=0;
++ assign pr[1]=diagnostic_mirror_ready&&!diagnostic_retire_pause;
++ always@(posedge clk)begin
++  if(!rst_n)begin
++   diagnostic_retire_released<=0;diagnostic_pixel_stalled<=0;
++   diagnostic_retire_ticks<=0;
++  end else begin
++   if(diagnostic_pixel_stalled&&(!pv[1]||
++      {plast[1],ptag[1],pq[1],pa[1]}!==diagnostic_pixel_held))
++    $fatal(1,"retirement consumer: pixel changed under backpressure");
++   diagnostic_pixel_stalled<=pv[1]&&!pr[1];
++   diagnostic_pixel_held<={plast[1],ptag[1],pq[1],pa[1]};
++   if(diagnostic_retire_pause)begin
++    diagnostic_retire_ticks<=diagnostic_retire_ticks+1;
++    if(pixels1.s_valid&&pixels1.s_ready&&pixels1.s_tag[20:5]==42)begin
++     diagnostic_retire_released<=1;
++     $display("LOCAL_RETIRE_RELEASE ticks=%0d fill=%0d read=%0d tag=%h",
++      diagnostic_retire_ticks,pixels1.fill_tile,pixels1.read_tile,pixels1.s_tag);
++    end else if(diagnostic_retire_ticks>=10000)
++     $fatal(1,"retirement consumer budget fill=%0d read=%0d ready=%b cv=%b cr=%b tag=%h",
++      pixels1.fill_tile,pixels1.read_tile,pixels1.ready_bank,cv[1],cr[1],ctag[1]);
++   end
++  end
++ end
++
+  assign pooled_s_data=mdata;assign pooled_s_addr=maddr;
+  assign pooled_s_flush=mflush;assign pooled_s_last=mlast;
+  wire merged_valid=pooled_m_valid;wire merged_ready;

@@ -1,0 +1,11 @@
+--- production_service
++++ isolated_replay_peak512
+@@ -184,7 +184,7 @@
+     }
+     if (npu_read(0x018) != graph_products(0) ||
+         npu_read(0x01c) != graph_products(1) ||
+-        npu_read(0x020) != 1024u) {
++        npu_read(0x020) != 512u) {
+         error = 0x104u;
+         goto failed;
+     }

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_CAUSAL_PREFIX_NOT_FULL74",
+  "run": {
+    "status": "PASS_PROCESS_ONLY",
+    "exit_code": 0,
+    "seconds": 142.921,
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3",
+      "--",
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "180s",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3/observe",
+      "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3/boot.memh",
+      "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/app.private.memh",
+      "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+      "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+      "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+      "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+      "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin",
+      "+K_REPLAY_PREFIX_ONLY"
+    ],
+    "log_sha256": "4025a24a5c6dd7ad1cc6471df9e6c4767edaa16f031db390a458f6e73ac04ee9"
+  },
+  "manifest_sha256": "5f2947cf44588cff40be712d87ef1678d7734fe5844372e58e7ab8784ad25edb",
+  "soc_qualified": false
+}

@@ -141,6 +141,34 @@ def verify():
     return meta
 
 
+def archive_failure():
+    meta = verify()
+    run = read(FULL / 'run.json')
+    text = (FULL / 'run.log').read_text(errors='replace')
+    if run['exit_code'] == 0 or (FULL / 'RESULT.json').exists():
+        raise RuntimeError('immutable failed run required')
+    ops = list(map(int, re.findall(r'CPU74_OP_PASS op=(\d+)', text)))
+    result = {'status': 'FAIL_FINAL_COVERAGE_NO_SOC_QUALIFICATION', 'run': run,
+              'first_failure': next(line for line in text.splitlines() if '%Fatal:' in line),
+              'ops_numerically_checked': ops, 'final_pass_marker': False,
+              'whole_accounting_post_detections_checks_before_first_failure':
+                  'Passed by frozen testbench control flow reaching bank_pair_monitor.report after CPU600dcafe; not an overall Full74 PASS',
+              'candidate_sha256': meta['candidate_sha256'], 'manifest_sha256': sha(FULL / 'PREPARED.json'),
+              'scope': meta['scope'], 'soc_synthesis': 'BLOCKED', 'route': 'NOT_RUN'}
+    write(FULL / 'RESULT.json', result)
+    write(EVIDENCE / 'FULL74_RESULT.json', result)
+    archive = EVIDENCE / 'full74_initial_failure_r2'
+    archive.mkdir(exist_ok=False)
+    for name in ['RESULT.json', 'PREPARED.json', 'run.json', 'run.log', 'compile.json',
+                 'compile.log', 'testbench.patch', 'firmware.patch', 'EXECUTABLE.json',
+                 'generated_library_identity.log', 'tb_graph74_freertos.sv']:
+        shutil.copy2(FULL / name, archive / name)
+    failed_prepare = OUT.parent / 'full74'
+    for name in ['firmware.log', 'firmware.json', 'build_firmware.sh']:
+        shutil.copy2(failed_prepare / name, archive / ('prepare_crlf_' + name))
+    print(json.dumps({'status': result['status'], 'ops': len(ops), 'first_failure': result['first_failure']}))
+
+
 def execute(stage):
     idle_gate()
     meta = verify()

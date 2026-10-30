@@ -18,6 +18,8 @@ PDS模块综合47.422秒，实际VM层级展开与SNR资源相符。综合估计
 
 已保留首错：r1有限整数除模使PDS残留bmsSREM；r2改位移/掩码后重验。初次VM解析漏带属性实例，只重读原网表修正，未重跑综合。SV timed-task Verilator三种构建均host SIGILL，生成coroutine中的ud2有证据；改用独立C++数值驱动通过，不掩盖原失败。前端r1声明编译失败；r2双权重写激励违反生产单写端口，r3只修激励串行装载后通过。原Full74准备因CRLF脚本在编译前失败，保留原目录，新`full74_r2`使用LF。
 
-当前结论：KEEP至新Full74门禁，尚无整机综合、Place、Route或物理改善资格。原始CPU125/NPU50 fanout128物理参照不变。新Full74合并只读DDR驻留观察，保留原Golden，不重复旧Full74；失败立即保全首因。通过后才允许一次整机综合及同Seed5/decon1 Place，不能将模块资源相减当作整机结果。
+当前接续：首次 Full74 r2 在74项数值检查后因 region1 overlap=0 最终 FAIL，1113.406秒；原失败、编译产物和只读观察保留。只读观察 low/high=720/720、reads=2880、holds=24401、checks=27281，tile41读空至tile42首写间隔393个NPU周期，说明新调度不自然触发旧并发覆盖。r3只施加有界局部消费者背压，前缀实际 overlap=31、pause=884，所有原RAM端口/并发/数值断言保留；物理乘积峰值改为512、两项前端接受向量计数精确翻倍，产品总数不变。r3复用已编译产物执行唯一一次1200秒 Full74，尚不能标记PASS。
+
+本轮仅在新 Full74 通过后进行一次整机综合及同Seed5/decon1 Place，到 KEEP_FOR_ROUTE 或 REJECT 即结束；不运行Route、不追加第二候选。原始CPU125/NPU50 fanout128物理参照及正式RTL不变。SIM_ONLY测试中的消费者背压可严格逆变换回正式prefix，不作为综合修改；不能将模块资源相减当作整机结果。
 
 复现入口：`tools/run_c10_k_replay_r2.py`的`directed`、`verilator-cpp`、`synth`、`frontends`、`full74-*`阶段。每阶段拒绝覆盖既有输出；执行前核对对应PREPARED/SHA及外部路径。已完成阶段不重复运行。

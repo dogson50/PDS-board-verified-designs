@@ -1,0 +1,19 @@
+--- frozen_numeric_golden
++++ replay_exact_peak512
+@@ -1158,6 +1158,7 @@
+    end
+   end
+  end
++ GTP_GRS GRS_INST(.GRS_N(1'b1));
+  integer heights[0:73],widths[0:73],channels[0:73],kinds[0:73],byte_counts[0:73],gold_offsets[0:73],raw_offsets[0:73],raw_counts[0:73],quant_offsets[0:73],activations[0:73];
+  reg[31:0]destinations[0:73],expected_products[0:73];
+  reg[31:0]gold_raw[0:15097599];reg[7:0]gold_quant[0:13887999],gold_act[0:24108799];
+@@ -2122,7 +2123,7 @@
+   for(integer i=0;i<102400;i++)ddr.mem['h07310000+i]=8'ha5;
+   repeat(30)@(negedge ui_clk);rst_n=1;
+   wait(ep.report_o==32'h600dcafe);@(negedge clk);
+-  if(cpu_reports!=74||total_raw!=15097600||useful_products!=64'd4371456000||peak!=1024||ep.phase1_o!=74||{ep.phase4_o,ep.phase2_o}!=64'd4371456000||nw_pending||ddr.aw_count!=ddr.b_count)$fatal(1,"CPU74 whole accounting reports=%0d raw=%0d products=%0d peak=%0d",cpu_reports,total_raw,useful_products,peak);
++  if(cpu_reports!=74||total_raw!=15097600||useful_products!=64'd4371456000||peak!=512||ep.phase1_o!=74||{ep.phase4_o,ep.phase2_o}!=64'd4371456000||nw_pending||ddr.aw_count!=ddr.b_count)$fatal(1,"CPU74 whole accounting reports=%0d raw=%0d products=%0d peak=%0d",cpu_reports,total_raw,useful_products,peak);
+   if(!ep.post_done||ep.post.position_count_r!=8400||ep.post.total_candidates_r!=28||ep.post.nms_kept_r!=4||ep.post.nms_pairs_r!=41||ep.post.nms_signature_r!=1797171503||ep.post.checksum_r!=579111)$fatal(1,"real postprocessing accounting failed");
+   if(ep.post.det_record(0)!=={32'd7294,8'd0,16'd57723,32'd444,32'd267,32'd271,32'd200})$fatal(1,"post detection 0 failed");
+   if(ep.post.det_record(1)!=={32'd7217,8'd0,16'd42687,32'd424,32'd300,32'd273,32'd260})$fatal(1,"post detection 1 failed");
