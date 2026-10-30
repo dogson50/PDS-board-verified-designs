@@ -237,7 +237,7 @@ exit
     record['observations'].append(sample(record['elapsed_seconds']))
     log = (OUT / 'route_shell.log').read_text(errors='replace')
     record['unexpected_synth_or_place'] = bool(re.search(r'Executing\s*:\s*(?:synthesize|place)\s', log))
-    routed = OUT / ('prj_tasks/pnr_1/place_route/' + s.TOP + '_rte.adf')
+    routed = OUT / ('prj_tasks/pnr_1/place_route/' + s.TOP + '_route.adf')
     if record['unexpected_synth_or_place']:
         record['status'] = 'FAIL_UNEXPECTED_STAGE'
     elif record['project_states'].get('Route') == 'OK' and proc.returncode == 0 and routed.exists() and not re.search(r'(?m)^E:', log):

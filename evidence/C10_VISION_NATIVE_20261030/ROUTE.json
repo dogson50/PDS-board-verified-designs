@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING_SINGLE_BOUNDED_NATIVE_ROUTE",
+  "status": "PASS_ROUTE_ONLY_MULTICORNER_STA_PENDING",
   "scope": "ONE_NATIVE_DIAGNOSTIC_ROUTE_NOT_STA_OR_BOARD",
   "prepared_at": "2026-10-30T18:24:54.680119+08:00",
   "source_commit": "250a74dcfb4c3fc1b687cb27f1f97362e882c4af",
@@ -24,7 +24,30 @@
   "decongestion": 1,
   "budget_seconds": 2700,
   "sample_seconds": 600,
-  "observations": [],
+  "observations": [
+    {
+      "elapsed_seconds": 307.67,
+      "at": "2026-10-30T18:31:13.082505+08:00",
+      "log_bytes": 25814,
+      "progress": {
+        "iteration": 182,
+        "unrouted": 0,
+        "overused": 0
+      },
+      "last_relevant_lines": [
+        "Unrouted general nets at iteration 179 (MT total route time: 0.215 sec): 2(overused: 4)",
+        "Unrouted general nets at iteration 180 (MT total route time: 0.212 sec): 2(overused: 2)",
+        "Unrouted general nets at iteration 181 (MT total route time: 0.219 sec): 3(overused: 6)",
+        "Unrouted general nets at iteration 182 (MT total route time: 0.215 sec): 0(overused: 0)",
+        "Unrouted nets at iteration 183 (0.589 sec): 2",
+        "Unrouted nets at iteration 184 (0.243 sec): 2",
+        "Unrouted nets at iteration 185 (1.326 sec): 0",
+        "Stage: after detail route | Performance: TNS = -5911 ; WNS = -978 ; THS = NA ; WHS = NA | Time (s): real = 0h:4m:38s ; cpu = 0h:1m:50s ; process = 0h:3m:22s | Memory (MB): curr = 4709.410156 ; peak = 4711.281250 | Checksum: 6D5E78CDF3F21C1F",
+        "Stage: after ripup & reroute | Performance: TNS = -5910 ; WNS = -978 ; THS = NA ; WHS = NA | Time (s): real = 0h:4m:44s ; cpu = 0h:1m:53s ; process = 0h:3m:27s | Memory (MB): curr = 4731.843750 ; peak = 4745.671875 | Checksum: D6BD730FA430A42E",
+        "Stage: after finish route | Performance: TNS = -5910 ; WNS = -978 ; THS = NA ; WHS = NA | Time (s): real = 0h:4m:52s ; cpu = 0h:1m:56s ; process = 0h:3m:30s | Memory (MB): curr = 4178.777344 ; peak = 4745.671875 | Checksum: A614AFA56A60C058"
+      ]
+    }
+  ],
   "synthesis_allowed": false,
   "place_allowed": false,
   "stop_rule": "45min hard budget, unrecoverable Router error, or two consecutive 10min intervals with <1% unrouted AND overuse improvement while >1000 unrouted; snapshot then native stop_flow/verified isolated console interrupt.",
@@ -85,5 +108,121 @@
   "memory_policy": "8GiB free startup minimum: qualified Place peaked at 4164MB and old larger Route pre-route at 6919MB; stop on tool OOM or <1GiB free sustained 60s. Initial conservative 16GiB preflight rejected before any PDS launch; no Route was started then.",
   "started_at": "2026-10-30T18:26:05.408274+08:00",
   "script_sha256": "451be6e7e65b6cd973933196a8addfb849c24eb88213ff035a63e9484b8db764",
-  "pid": 103744
+  "pid": 103744,
+  "minimum_free_memory_kib": 6370480,
+  "elapsed_seconds": 307.672,
+  "exit_code": 0,
+  "finished_at": "2026-10-30T18:31:13.079505+08:00",
+  "project_states": {
+    "Architecture": "INVALID",
+    "Designs": "INVALID",
+    "IPs": "INVALID",
+    "Block Schematics": "INVALID",
+    "Select DB": "INVALID",
+    "Constraints": "INVALID",
+    "User Constraint Editor (Timing and Logic)": "INVALID",
+    "Fabric Map Constraint": "INVALID",
+    "Fabric Inserter": "INVALID",
+    "Physical Constraint Editor (Post-Map)": "INVALID",
+    "Route Constraint Editor": "INVALID",
+    "Simulation": "INVALID",
+    "Compile": "OK",
+    "Synthesize": "OK",
+    "Device Map": "OK",
+    "Place": "OK",
+    "Route": "OK",
+    "Route Optimize": "INIT",
+    "Report Timing": "INIT",
+    "Report Power": "INIT",
+    "Generate Netlist": "INIT",
+    "Generate Bitstream": "INIT",
+    "Post-Synthesis TMR": "INIT"
+  },
+  "unexpected_synth_or_place": false,
+  "protected_source_hashes_unchanged": true,
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "bytes": 343593,
+      "sha256": "ddde88ffb35a6403e817628856f58a53de191d81aab0d492722650df4656b603"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.rur",
+      "bytes": 343575,
+      "sha256": "fb5c5c6ac9a1c6cb233c2bb175636b940d4be2417f380cc50b1e1406c9547142"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "bytes": 5500624,
+      "sha256": "d9c9898962f427215f590d1de9fb0152dadbef0d020dbf2df61d155369690944"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "bytes": 21268,
+      "sha256": "a559988604aef923b8fd818097e99202477ce9fde4af2ef217bb773ef6e8213d"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "bytes": 21268,
+      "sha256": "a559988604aef923b8fd818097e99202477ce9fde4af2ef217bb773ef6e8213d"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "bytes": 15028683,
+      "sha256": "c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.netlist",
+      "bytes": 20062470,
+      "sha256": "c1d1914ce9a0c9f91e1f4455596a7220e410796ffe185c342cd178d90522f770"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\place.cgs",
+      "bytes": 12330,
+      "sha256": "fc301ee3dcc248ad25a56662af963e1f55d855023ab6ad4fc73f5b91fc4ae178"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\ports_defalut_attribute.txt",
+      "bytes": 23223,
+      "sha256": "2f7b425e85b99f29201a90801d1dca8dd626234a98c44525203214bdeaa3c07b"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\pre_route.cgs",
+      "bytes": 6605,
+      "sha256": "fcd1f0d07c9bb71a639f995cea2dc70f569e9738cb80264edd84294a13235ff1"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\runtime_plr.db",
+      "bytes": 800,
+      "sha256": "c8bc62289778b3b56a1c979f3d70f6c3814602e4b693657706ad4c890ecaf310"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\runtime_rur.db",
+      "bytes": 797,
+      "sha256": "c192ba8e35b99517451c48bd85dfd54a0454708bf0932459ab2a6ef06e3738dc"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\run_place.log",
+      "bytes": 92204,
+      "sha256": "019fa343979137b1be00400d33a823ea2f31743a030e19be514483c32eebf969"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\run_route.log",
+      "bytes": 25814,
+      "sha256": "78c94cb63fe227abcae80f7a7a17f01505157b56dc9f9365b4d9acf7d90c521a"
+    }
+  ],
+  "shell_log_sha256": "4764fc7b3391734d0f28956f077cef4fa7018904bfd29aafed67c508c3a8c96f",
+  "reporter_correction": {
+    "original_status": "FAIL_ROUTE_OR_TOOL_SEE_LOG",
+    "original_result_sha256": "eda992398ebdd32eff7a90b6a1c6525f9867ec2ad4fe4ed0375a6717e9148d9a",
+    "reason": "Executed runner expected _rte.adf; PDS2025.2 actually emits _route.adf. No tool rerun or RTL change.",
+    "executed_runner": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\executed_route_runner.py",
+    "executed_runner_sha256": "3f8b63eeab86e93adeb4e74c52b9be6ed0f5949a19326669e25bc200ab69ab48"
+  },
+  "routed_database": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\diagnostic_route_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+    "sha256": "c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c",
+    "bytes": 15028683
+  }
 }

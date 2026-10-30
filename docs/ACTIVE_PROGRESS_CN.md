@@ -1,10 +1,16 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：专用整机Place呈现系统收益，唯一限时Route中
+## 当前结论：首个专用整机Route通过，KEEP架构，STA仍阻塞
+
+唯一隔离Route实际完成：PDS报告routed successfully，最终0未布线、0重叠节点，Router约301秒、含shell307.672秒，峰值4745MB；预算45分钟未用满，不追加Route。真实route ADF SHA为`c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c`。结果器错用`_rte.adf`后缀造成保守FAIL，原记录/执行脚本保留；按实际`_route.adf`、Route=OK、成功marker及最终0核正，不重跑工具。
+
+同一份布线后数据库的slow/fast Setup/Hold/Recovery/Removal已提取。CPU125/NPU50同域最差Setup+0.446/+1.186ns，最小Hold+0.014/+0.013ns，Recovery/Removal均正；**全局STA不通过**：慢角Setup WNS/TNS=-0.978/-5.910ns，最差快角Hold=-0.896ns。违例落在RGMII Gray指针同步第一级、NPU IRQ/异步FIFO数据跨域和DDR PHY输出；不能笼统false path。工具还列出47个无input delay、112个无output delay项，需按PHY内部约束、异步/静态IO与真实外部时序逐项分类。没有改约束或生成bitstream。下一项只推荐本候选CDC/DDR/IO签核；新CPU固件执行、同次SD→新Full74、连续帧/真实画框及最终face模型仍是独立缺口。主证据`ROUTE_AUDIT.json`及`ROUTED_TIMING.json`。
 
 同Seed5/decon1 Place完成，最坏拥塞297.40→256.56%（-13.73%）、超100/200窗口82/21→35/6，估计线长2499214→755841（-69.76%）；APM/DRM实际占位290/396→80/244。旧Window11/27坐标已无新Tile APM，但新Tile/source_map与接口区仍有6个>200%窗口。CPU/NPU慢角同域Setup粗估+0.756/+1.052ns，NPU比基线低0.347ns；跨域Hold、RGMII Setup与IO漏约束仍不能签核。依据本轮Pareto授权，20%最坏拥塞不是绝对否决条件：KEEP架构，执行唯一45分钟隔离诊断Route，每10分钟采样，连续两段未布线与overuse均改善不足1%且未布线>1000则止损。无Seed Sweep或重Place，不能将本判断当Route/STA PASS。
 
-唯一整机综合442.625秒完成：LUT54716(-47602)、FF47977(-52742)、DRM241.5(-151)、APM156(-413)、LUTRAM5501(-4020)。141份非NPU源/约束与冻结基线相同，Boot INIT实际解码及lane/地址审计通过，RAM实例枚举等于报告241.5。新隔离FreeRTOS构建通过但未执行；正式源未替换。18:26:05启动唯一45分钟隔离Route，最多一个重型任务，无Route/STA/bitstream/BOARD PASS。证据`evidence/C10_VISION_NATIVE_20261030/ROUTE.json`及Boot/RAM/Timing索引；native功能提交30802cf，整机综合250a74d。
+唯一整机综合442.625秒完成：LUT54716(-47602)、FF47977(-52742)、DRM241.5(-151)、APM156(-413)、LUTRAM5501(-4020)。141份非NPU源/约束与冻结基线相同，Boot INIT实际解码及lane/地址审计通过，RAM实例枚举等于报告241.5。新隔离FreeRTOS构建通过但未执行；正式源未替换。Route已通过但STA/bitstream/BOARD尚未验收。native功能提交30802cf，整机综合250a74d，同Seed物理门禁bb3022d。
+
+安全清理已审计：仅已结束native r1/r2直接子86个.o/.d，3,416,440逻辑字节、3,653,632分配字节，ext4实测可用空间增加同额；68份保留文件/SHA再核对通过，未清理r3、可执行文件、PDS、Golden或冻结资产。不将ext4回收冒充Windows VHDX缩小。当前任务无运行进程，CPU175 GUI63304保持。
 
 ## 前一阶段：原始Camera/native DMA新Full74通过
 

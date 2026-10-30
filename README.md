@@ -2,7 +2,7 @@
 
 **长期架构入口**：[ARCHITECTURE.md](ARCHITECTURE.md) — 系统不变量、可变的 NPU/SoC 设计空间、模型/性能/物理门禁与基于证据的 ADR 变更机制。该文档是架构基线，不是已经完成的 RTL 或自动执行授权。
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。四候选两工具与真实PDS筛选后，[native行复用候选](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)通过原始RGB预处理、MMIO CDC、生产共享DMA/AXI DDR新74/63/4及全量数值Golden。完整SoC实测54716LUT/47977FF/241.5DRM/156APM/5501LUTRAM，正确Boot INIT及141份非NPU输入SHA通过。同Seed Place最坏297.40→256.56%、超100/200窗口82/21→35/6、线长-69.76%；本轮唯一45分钟诊断Route正在隔离副本运行，尚无Route/多角STA/bitstream/板测资格。新固件只构建通过，完整图验证仍为SIM_ONLY输入与RTL_DDR_MODEL，MMIO由C++驱动，不是新CPU/SD同次推理。正式RTL未替换。当前80类bus.jpg权重仅为参考，没有最终人脸资格；[K Replay](evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json)等已否决候选不再重试。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。[native行复用候选](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)通过原始RGB预处理、MMIO CDC、生产共享DMA/AXI DDR新74/63/4及全量数值Golden。完整SoC实测54716LUT/47977FF/241.5DRM/156APM/5501LUTRAM，正确Boot INIT及141份非NPU输入SHA通过。同Seed Place最坏297.40→256.56%、超100/200窗口82/21→35/6、线长-69.76%。**唯一Route已完成，0未布线、0重叠节点；全局STA仍未签核，无bitstream/板测。** CPU/NPU双角同域Setup最差+0.446/+1.186ns、Hold最小+0.014/+0.013ns，剩余CDC、DDR PHY和IO问题见[布线后时序](evidence/C10_VISION_NATIVE_20261030/ROUTED_TIMING.json)。新固件只构建通过，全图仍为SIM_ONLY输入/RTL_DDR_MODEL，MMIO由C++驱动，不是新CPU/SD同次推理。正式RTL未替换；80类bus.jpg权重是参考，最终人脸模型待定。已否决候选不重试。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
 

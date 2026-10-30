@@ -1,6 +1,6 @@
 # ADR-20261030-05：专用图接入原native DMA
 
-状态：KEEP_ARCHITECTURE_FOR_ONE_BOUNDED_ROUTE。新74/63/4、两响应故障、两工具控制、endpoint及整机PDS、正确Boot INIT和一次Place均完成；新CPU执行/同次SD推理/STA/板测仍待验证。只修改隔离候选，原SoC、CPU/Cache/外设、上游与冻结物理证据不变。
+状态：KEEP_ARCHITECTURE_ROUTE_COMPLETE_STA_BLOCKED。新74/63/4、两响应故障、两工具控制、endpoint及整机PDS、正确Boot INIT、一次Place及唯一Route均完成；新CPU执行/同次SD推理/STA/板测仍待验证。只修改隔离候选，原SoC、CPU/Cache/外设、上游与冻结物理证据不变。
 
 依据：ADR-04新图74/63/4及kernel PDS通过。下一成本不是再缩MAC，而是复用原控制、CDC、共享DMA、输入转换及真实写响应，形成合法整机替换边界。
 
@@ -12,4 +12,4 @@
 
 实际取舍：整机DRM392.5→241.5、APM569→156、LUT102318→54716、FF100719→47977、LUTRAM9521→5501。新74图在50MHz独占DDR模型32.566571M周期（约0.6513s，非板级FPS），以延迟换取局部行复用、窄输出和删除旧全局存储/退休结构。唯一同约束Place最坏拥塞-13.73%，>100/>200窗口-57.32%/-71.43%，线长-69.76%；绝不能由模块APM下降推断本结果。
 
-残余风险：6个>200%热点转移至Tile/source_map及接口；NPU慢角同域Setup粗估由1.399降至1.052ns，部分跨域Hold恶化，RGMII和IO漏约束未解决。最新用户要求Pareto，拒绝以“最坏下降不足20%”单独否决。保留完整风险并执行已授权的一次45分钟Route，Router结果决定可布通性；无权继承旧CPU Full74或BOARD资格。
+实际物理结果：唯一Route在307.672秒内完成，0未布线、0重叠节点，route ADF及原Place SHA保留。布线后CPU/NPU同域Setup最差+0.446/+1.186ns、Hold最小+0.014/+0.013ns；全局STA仍有RGMII Gray指针同步第一级、NPU IRQ/DDR FIFO跨域、DDR PHY输出Hold及IO合同缺口。KEEP架构且不再增加Place/Route；下一项集中签核这些路径，禁止笼统false path。6个>200% Place热点是风险估计，实际Route成功证明其不是绝对否决条件；同样不能将Route成功当STA或板级资格。

@@ -17,6 +17,33 @@ def sha(path):
     return value.hexdigest()
 
 
+def verify():
+    if os.name != 'posix':
+        raise RuntimeError('WSL qualification paths required')
+    evidence = Path(__file__).resolve().parents[2] / 'evidence'
+    before = json.loads((evidence / 'EXPERIMENT_CLEANUP_PREREMOVAL_20261030_VISION_NATIVE.json').read_text())
+    report = json.loads((evidence / 'EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json').read_text())
+    planned = [(r['path'], r['bytes'], r['sha256']) for r in before['files']]
+    actual = [(r['path'], r['bytes'], r['sha256']) for r in report['files']]
+    if planned != actual or len(actual) != report['removed_files'] or not all(r['removed'] for r in report['files']):
+        raise RuntimeError('cleanup list/count mismatch')
+    if sum(r['bytes'] for r in report['files']) != report['removed_bytes'] or sum(r['allocated_bytes'] for r in report['files']) != report['removed_allocated_bytes']:
+        raise RuntimeError('cleanup byte totals mismatch')
+    if any(Path(p).exists() for p, _, _ in actual):
+        raise RuntimeError('removed path present again; do not delete')
+    retained = {**report['retained_sha256'], **report['retained_qualification_sha256']}
+    for p, digest in retained.items():
+        if sha(Path(p)) != digest:
+            raise RuntimeError('retained evidence changed: ' + p)
+    result = {'status': 'PASS_READONLY_POST_CLEANUP_AUDIT_NO_NEW_DELETION', 'removed_files': len(actual),
+        'removed_logical_bytes': report['removed_bytes'], 'removed_allocated_bytes': report['removed_allocated_bytes'],
+        'retained_files_rehashed': len(retained), 'report_sha256': sha(evidence / 'EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json'),
+        'preremoval_sha256': sha(evidence / 'EXPERIMENT_CLEANUP_PREREMOVAL_20261030_VISION_NATIVE.json'),
+        'windows_released_bytes': None, 'limits': 'Observed ext4 free-space is not a VHDX shrink. Current native r3 and every PDS database are retained.'}
+    (evidence / 'EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+
+
 def main(execute, commit):
     if os.name != 'posix' or not re.fullmatch('[0-9a-f]{40}', commit):
         raise RuntimeError('WSL and full Windows Git commit required')
@@ -96,6 +123,12 @@ def main(execute, commit):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--execute', action='store_true')
-    p.add_argument('--source-commit', required=True)
+    p.add_argument('--verify', action='store_true')
+    p.add_argument('--source-commit')
     args = p.parse_args()
-    main(args.execute, args.source_commit)
+    if args.verify:
+        if args.execute:
+            raise RuntimeError('verify cannot delete')
+        verify()
+    else:
+        main(args.execute, args.source_commit or '')

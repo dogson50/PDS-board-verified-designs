@@ -1,5 +1,5 @@
 {
-  "decision": "KEEP_NATIVE_M16_FOR_WHOLE_SOC_PHYSICAL_SCREEN",
+  "decision": "KEEP_NATIVE_ARCHITECTURE_ROUTE_COMPLETE_STA_BLOCKED",
   "scope": "SIM_ONLY_RAW_CAMERA_STATIC_MODEL_AND_RTL_NATIVE_DMA_AXI_DDR_NOT_CPU_SD_OR_BOARD",
   "full74": {
     "ops": 74,
@@ -49,7 +49,7 @@
     "SD_load_then_new_graph": "PENDING",
     "continuous_frames": "PENDING",
     "camera_HDMI_board": "PENDING",
-    "route_STA_bitstream": "PENDING"
+    "route_STA_bitstream": "ACTUAL_ROUTE_PASS_STA_NOT_SIGNED_OFF_BITSTREAM_NOT_GENERATED"
   },
   "frozen_physical_baseline": {
     "lut": 102318,
@@ -75,6 +75,12 @@
     "NATIVE_r3_fault0.json": "f8f3a59edc613f77d98add87f2cda51ef72c28c5573289a4418315e4ecfebf41",
     "NATIVE_r3_fault1.json": "ac44bf5f7a8b3d4b5440219a4c268456f6ac375804dc791ee3407668d6fd5d96",
     "NATIVE_r3_fault2.json": "599dd7f513e5871d173c1c92cf96c06e4f8699bc675d44a2e6e6ac163fac7948",
+    "PLACED_TIMING.json": "a82086ef58b3f68e110634f6742028bb010a155bf6a26e128840b7b7b3d10d0b",
+    "PLACEMENT.json": "70d55349c9ff3aeaf7a4e45b9d11253f50a45f61cd0e015017ed5ed8994df43b",
+    "PLACEMENT_COMPARISON.json": "5322db4d667851913a35a4bc2a2c05875b14d19dadfaeeda2e6b4052ea0d715f",
+    "ROUTE.json": "91366faa8680be33c7363e68306d3bd91d7e61f8375118286bfd79cf51b6b963",
+    "ROUTED_TIMING.json": "5abe465bd9580c87248a56324f69d67e687727a7f76ce2218f82ac541d3b4941",
+    "ROUTE_AUDIT.json": "28ad03f2d1fcd85352ffd8e014e76b86550f29cf903a81b3517eb3fe78c187a5",
     "SOC_RAM_MAPPING.json": "1543c03e634d828601e2ac6e19b3c2be3c3e33cdfccbe7cea246420c5d901f1a",
     "SOC_SYNTHESIS.json": "babd4e49dc78faa436998af79cbd6ddf71887f0ebfad85cd54615361c4760891",
     "SOC_TIMING.json": "94db854cfc9b351c1f44dfe2b8a78e3c0061b583665693425990bc8f6f33eeb7"
@@ -106,5 +112,333 @@
     "evidence": "evidence\\C10_VISION_NATIVE_20261030\\BOOT_INIT_AUDIT.json",
     "sha256": "76eb7e02d50f5790c1d2b89060cd55c32e275eeb47dc791c3c6583820a3bac30"
   },
-  "place": "PENDING_NOT_QUALIFIED"
+  "place": {
+    "status": "PASS_PLACE_ONLY",
+    "evidence": "evidence\\C10_VISION_NATIVE_20261030\\PLACEMENT.json",
+    "sha256": "70d55349c9ff3aeaf7a4e45b9d11253f50a45f61cd0e015017ed5ed8994df43b"
+  },
+  "physical_comparison": {
+    "sha256": "5322db4d667851913a35a4bc2a2c05875b14d19dadfaeeda2e6b4052ea0d715f",
+    "same_place_options": [
+      "set_option max_threads 16",
+      "set_option -options {strategy 0} [get_tasks pnr_1]",
+      "set_option -options {gplace_seed 5 gplace_times 1 saved_outcome 1 parallel 1 generate_bitstream false} [get_actions pnr -of_objects [get_tasks pnr_1]]",
+      "set_option -options {mode normal plc_decongestion 1 refineplacement_iteration 50 dispose_dram_prior Disable dispose_carrychain_prior Disable optimize_dp_recovery true optimize_rp_recovery true planning_before_place Enable} [get_actions place -of_objects [get_tasks pnr_1]]"
+    ],
+    "worst_percent": [
+      297.4,
+      256.56
+    ],
+    "over100": [
+      82,
+      35
+    ],
+    "over200": [
+      21,
+      6
+    ],
+    "wire_length": [
+      2499214,
+      755841
+    ]
+  },
+  "route": {
+    "status": "PASS_ACTUAL_PDS_ROUTE_NOT_STA_BITSTREAM_BOARD",
+    "evidence": "evidence\\C10_VISION_NATIVE_20261030\\ROUTE_AUDIT.json",
+    "seconds": 307.672,
+    "unrouted": 0,
+    "routed_adf_sha256": "c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c"
+  },
+  "routed_timing": {
+    "status": "FAIL_ROUTED_TIMING_OR_IO_NOT_SIGNED_OFF",
+    "evidence": "evidence\\C10_VISION_NATIVE_20261030\\ROUTED_TIMING.json",
+    "failing_clock_pairs": {
+      "slow/setup": [
+        {
+          "Launch Clock": "phy0_rxc",
+          "Capture Clock": "ref_clk",
+          "WNS(ns)": "-0.978",
+          "TNS(ns)": "-5.533",
+          "Failing Endpoints": "6",
+          "Total Endpoints": "6"
+        },
+        {
+          "Launch Clock": "ref_clk",
+          "Capture Clock": "phy0_rxc",
+          "WNS(ns)": "-0.165",
+          "TNS(ns)": "-0.377",
+          "Failing Endpoints": "5",
+          "Total Endpoints": "6"
+        }
+      ],
+      "slow/hold": [
+        {
+          "Launch Clock": "ref_clk",
+          "Capture Clock": "phy0_rxc",
+          "WHS(ns)": "-0.834",
+          "THS(ns)": "-4.430",
+          "Failing Endpoints": "6",
+          "Total Endpoints": "6"
+        },
+        {
+          "Launch Clock": "ddrphy_sysclk",
+          "Capture Clock": "phy_dq_sysclk_1",
+          "WHS(ns)": "-0.775",
+          "THS(ns)": "-163.770",
+          "Failing Endpoints": "336",
+          "Total Endpoints": "420"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "-0.654",
+          "THS(ns)": "-3.723",
+          "Failing Endpoints": "16",
+          "Total Endpoints": "477"
+        },
+        {
+          "Launch Clock": "ddrphy_sysclk",
+          "Capture Clock": "phy_dq_sysclk_0",
+          "WHS(ns)": "-0.626",
+          "THS(ns)": "-28.905",
+          "Failing Endpoints": "121",
+          "Total Endpoints": "196"
+        },
+        {
+          "Launch Clock": "ddrphy_sysclk",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "-0.337",
+          "THS(ns)": "-4.782",
+          "Failing Endpoints": "120",
+          "Total Endpoints": "269"
+        },
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "ddrphy_sysclk",
+          "WHS(ns)": "-0.117",
+          "THS(ns)": "-0.288",
+          "Failing Endpoints": "5",
+          "Total Endpoints": "369"
+        }
+      ],
+      "slow/recovery": [],
+      "slow/removal": [],
+      "fast/setup": [
+        {
+          "Launch Clock": "phy0_rxc",
+          "Capture Clock": "ref_clk",
+          "WNS(ns)": "-0.195",
+          "TNS(ns)": "-0.964",
+          "Failing Endpoints": "6",
+          "Total Endpoints": "6"
+        }
+      ],
+      "fast/hold": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "ddrphy_sysclk",
+          "WHS(ns)": "-0.896",
+          "THS(ns)": "-77.716",
+          "Failing Endpoints": "272",
+          "Total Endpoints": "369"
+        },
+        {
+          "Launch Clock": "ddrphy_sysclk",
+          "Capture Clock": "phy_dq_sysclk_1",
+          "WHS(ns)": "-0.804",
+          "THS(ns)": "-212.038",
+          "Failing Endpoints": "367",
+          "Total Endpoints": "420"
+        },
+        {
+          "Launch Clock": "ddrphy_sysclk",
+          "Capture Clock": "phy_dq_sysclk_0",
+          "WHS(ns)": "-0.708",
+          "THS(ns)": "-61.996",
+          "Failing Endpoints": "175",
+          "Total Endpoints": "196"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "-0.615",
+          "THS(ns)": "-8.074",
+          "Failing Endpoints": "49",
+          "Total Endpoints": "477"
+        },
+        {
+          "Launch Clock": "ref_clk",
+          "Capture Clock": "phy0_rxc",
+          "WHS(ns)": "-0.437",
+          "THS(ns)": "-2.227",
+          "Failing Endpoints": "6",
+          "Total Endpoints": "6"
+        },
+        {
+          "Launch Clock": "phy0_rxc",
+          "Capture Clock": "ref_clk",
+          "WHS(ns)": "-0.061",
+          "THS(ns)": "-0.122",
+          "Failing Endpoints": "2",
+          "Total Endpoints": "6"
+        }
+      ],
+      "fast/recovery": [],
+      "fast/removal": []
+    },
+    "same_domain_cpu_npu": {
+      "slow/setup": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WNS(ns)": "0.446",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "104442"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WNS(ns)": "1.186",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "60637"
+        }
+      ],
+      "slow/hold": [
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WHS(ns)": "0.022",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "60637"
+        },
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "0.029",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "104442"
+        }
+      ],
+      "slow/recovery": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WNS(ns)": "1.080",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "8603"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WNS(ns)": "12.802",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "3130"
+        }
+      ],
+      "slow/removal": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "0.331",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "8603"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WHS(ns)": "1.107",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "3130"
+        }
+      ],
+      "fast/setup": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WNS(ns)": "1.975",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "104442"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WNS(ns)": "7.877",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "60637"
+        }
+      ],
+      "fast/hold": [
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WHS(ns)": "0.013",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "60637"
+        },
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "0.014",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "104442"
+        }
+      ],
+      "fast/recovery": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WNS(ns)": "3.811",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "8603"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WNS(ns)": "15.635",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "3130"
+        }
+      ],
+      "fast/removal": [
+        {
+          "Launch Clock": "soc_clk_125",
+          "Capture Clock": "soc_clk_125",
+          "WHS(ns)": "0.222",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "8603"
+        },
+        {
+          "Launch Clock": "npu_clk_50",
+          "Capture Clock": "npu_clk_50",
+          "WHS(ns)": "0.758",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "3130"
+        }
+      ]
+    }
+  },
+  "native_ddr_bytes_per_actual_mac": 0.029510965682829703,
+  "legacy_cycle_cost_reference": {
+    "legacy_reported_cycles": 5336941,
+    "native_cycles": 32566571,
+    "delta_cycles": 27229630,
+    "delta_percent": 510.2104370275032,
+    "limits": "Legacy CPU/FreeRTOS and new C++-MMIO/native-input test envelopes differ; this is a cost reference, not matched CPU latency or board FPS. Current native 50MHz exclusive-DDR-model bound only."
+  }
 }
