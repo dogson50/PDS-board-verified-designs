@@ -1,0 +1,42 @@
+{
+  "status": "PASS_BAREMETAL_CPU_NATIVE_SD_FULL_MODEL_PARTS_DDR_MODEL",
+  "exit_code": 0,
+  "seconds": 9036.968,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/full_model_cpu_r3/nominal",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "10800s",
+    "/tmp/c10-full-model-cpu-20261030-r3-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+MODEL=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\full_model_cpu_r3\\nominal",
+  "log_sha256": "00c7941a99fb31ec3d48f5345d63d5dd2ecf66f8ca2384834a97a4c5b97f0bfb",
+  "markers": [
+    "CPU_SD_FULL_MODEL_PARTS_PASS"
+  ],
+  "metrics": {
+    "cycles": 3145554319,
+    "commands": 15160,
+    "sectors": 35874,
+    "sd_starts": 8049,
+    "sd_done": 8049,
+    "sd_words": 4585728,
+    "sd_received": 4585728,
+    "zero_words": 13508864,
+    "zero_done": 13508864,
+    "crc_reads": 18094592,
+    "axi_aw": 13544690,
+    "axi_b": 13544690,
+    "axi_ar": 18094592,
+    "verified_bytes": 72378368,
+    "phases": 3
+  }
+}

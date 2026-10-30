@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "exit_code": 6,
+  "seconds": 16.141,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/full_model_cpu_r2/nominal",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "10800s",
+    "/tmp/c10-full-model-cpu-20261030-r2-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+MODEL=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\full_model_cpu_r2\\nominal",
+  "log_sha256": "5eb86503983a0225f58b78535064df103a882b80c9e5817007ecf6dcb4f19f8b",
+  "markers": [
+    "CPU_SD_FULL_MODEL_PARTS_PASS"
+  ]
+}

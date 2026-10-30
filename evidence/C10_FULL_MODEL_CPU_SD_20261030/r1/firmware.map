@@ -1,0 +1,225 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccKb2eeR.o
+ .data          0x00000000        0x0 /tmp/ccKb2eeR.o
+ .bss           0x00000000        0x0 /tmp/ccKb2eeR.o
+ .text          0x00000000        0x0 /tmp/ccn4H4pk.o
+ .data          0x00000000        0x0 /tmp/ccn4H4pk.o
+ .bss           0x00000000        0x0 /tmp/ccn4H4pk.o
+ .text          0x00000000        0x0 /tmp/cc8xsVcD.o
+ .data          0x00000000        0x0 /tmp/cc8xsVcD.o
+ .bss           0x00000000        0x0 /tmp/cc8xsVcD.o
+ .text.c10_payload_cpu_alias
+                0x00000000       0x80 /tmp/cc8xsVcD.o
+ .text.c10_payload_dma_commands
+                0x00000000       0x2c /tmp/cc8xsVcD.o
+ .text.c10_payload_load_sd
+                0x00000000      0x18c /tmp/cc8xsVcD.o
+ .text.c10_payload_load_file
+                0x00000000       0x38 /tmp/cc8xsVcD.o
+ .text.c10_payload_load_segments
+                0x00000000       0x28 /tmp/cc8xsVcD.o
+ .text.c10_payload_load_segments_window
+                0x00000000       0x44 /tmp/cc8xsVcD.o
+ .text.c10_payload_self_check
+                0x00000000        0x8 /tmp/cc8xsVcD.o
+ .text          0x00000000        0x0 /tmp/ccLTzcT1.o
+ .data          0x00000000        0x0 /tmp/ccLTzcT1.o
+ .bss           0x00000000        0x0 /tmp/ccLTzcT1.o
+ .text.sdio_card_status
+                0x00000000        0xc /tmp/ccLTzcT1.o
+ .text.sdio_data_status
+                0x00000000        0xc /tmp/ccLTzcT1.o
+ .text.sdio_card_type
+                0x00000000        0xc /tmp/ccLTzcT1.o
+ .text.sdio_status
+                0x00000000        0xc /tmp/ccLTzcT1.o
+ .text.sdio_wait_ready
+                0x00000000       0x48 /tmp/ccLTzcT1.o
+ .text          0x00000000        0x0 /tmp/ccqdqATT.o
+ .data          0x00000000        0x0 /tmp/ccqdqATT.o
+ .bss           0x00000000        0x0 /tmp/ccqdqATT.o
+ .text.get_fileinfo.part.0.constprop.0.isra.0
+                0x00000000       0xd4 /tmp/ccqdqATT.o
+ .text.f_opendir
+                0x00000000      0x110 /tmp/ccqdqATT.o
+ .text.f_closedir
+                0x00000000       0x74 /tmp/ccqdqATT.o
+ .text.f_readdir
+                0x00000000      0x190 /tmp/ccqdqATT.o
+ .text.f_stat   0x00000000       0x94 /tmp/ccqdqATT.o
+ .text.f_gets   0x00000000       0xb8 /tmp/ccqdqATT.o
+ .text          0x00000000        0x0 /tmp/ccC7892A.o
+ .data          0x00000000        0x0 /tmp/ccC7892A.o
+ .bss           0x00000000        0x0 /tmp/ccC7892A.o
+ .text.disk_write
+                0x00000000       0x10 /tmp/ccC7892A.o
+ .text.disk_ioctl
+                0x00000000       0x74 /tmp/ccC7892A.o
+ .text          0x00000000        0x0 /tmp/ccxSfKUu.o
+ .data          0x00000000        0x0 /tmp/ccxSfKUu.o
+ .bss           0x00000000        0x0 /tmp/ccxSfKUu.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccKb2eeR.o
+LOAD /tmp/ccn4H4pk.o
+LOAD /tmp/cc8xsVcD.o
+LOAD /tmp/ccLTzcT1.o
+LOAD /tmp/ccqdqATT.o
+LOAD /tmp/ccC7892A.o
+LOAD /tmp/ccxSfKUu.o
+LOAD /usr/lib/gcc/riscv64-unknown-elf/13.2.0/rv32im/ilp32/libgcc.a
+                0x00002000                        . = 0x2000
+
+.text           0x00002000     0x2444
+ *(.text.start)
+ .text.start    0x00002000       0x64 /tmp/ccKb2eeR.o
+                0x00002000                _start
+ *(.text*)
+ .text.load     0x00002064       0x90 /tmp/ccn4H4pk.o
+ .text.startup.main
+                0x000020f4       0xd0 /tmp/ccn4H4pk.o
+                0x000020f4                main
+ .text.c10_payload_load_segments_from
+                0x000021c4      0x3e4 /tmp/cc8xsVcD.o
+ .text.c10_payload_load_model_part
+                0x000025a8       0xb0 /tmp/cc8xsVcD.o
+                0x000025a8                c10_payload_load_model_part
+ .text.sdio_init
+                0x00002658       0x38 /tmp/ccLTzcT1.o
+                0x00002658                sdio_init
+ .text.sdio_read
+                0x00002690      0x1d0 /tmp/ccLTzcT1.o
+                0x00002690                sdio_read
+ .text.sdio_read_to_ddr
+                0x00002860      0x174 /tmp/ccLTzcT1.o
+                0x00002860                sdio_read_to_ddr
+ .text.get_ldnumber
+                0x000029d4       0x60 /tmp/ccqdqATT.o
+ .text.validate
+                0x00002a34       0x80 /tmp/ccqdqATT.o
+ .text.check_fs
+                0x00002ab4      0x21c /tmp/ccqdqATT.o
+ .text.mount_volume.isra.0
+                0x00002cd0      0x41c /tmp/ccqdqATT.o
+ .text.get_fat.isra.0
+                0x000030ec      0x23c /tmp/ccqdqATT.o
+ .text.dir_sdi.constprop.0
+                0x00003328      0x120 /tmp/ccqdqATT.o
+ .text.dir_next.constprop.0
+                0x00003448      0x150 /tmp/ccqdqATT.o
+ .text.follow_path
+                0x00003598      0x3cc /tmp/ccqdqATT.o
+ .text.f_mount  0x00003964       0xb0 /tmp/ccqdqATT.o
+                0x00003964                f_mount
+ .text.f_open   0x00003a14      0x14c /tmp/ccqdqATT.o
+                0x00003a14                f_open
+ .text.f_read   0x00003b60      0x284 /tmp/ccqdqATT.o
+                0x00003b60                f_read
+ .text.f_close  0x00003de4       0x74 /tmp/ccqdqATT.o
+                0x00003de4                f_close
+ .text.f_lseek  0x00003e58      0x408 /tmp/ccqdqATT.o
+                0x00003e58                f_lseek
+ .text.disk_initialize
+                0x00004260       0x3c /tmp/ccC7892A.o
+                0x00004260                disk_initialize
+ .text.disk_status
+                0x0000429c       0x18 /tmp/ccC7892A.o
+                0x0000429c                disk_status
+ .text.disk_read
+                0x000042b4       0xe4 /tmp/ccC7892A.o
+                0x000042b4                disk_read
+ .text.memset   0x00004398       0x20 /tmp/ccxSfKUu.o
+                0x00004398                memset
+ .text.memcpy   0x000043b8       0x24 /tmp/ccxSfKUu.o
+                0x000043b8                memcpy
+ .text.memcmp   0x000043dc       0x3c /tmp/ccxSfKUu.o
+                0x000043dc                memcmp
+ .text.strchr   0x00004418       0x2c /tmp/ccxSfKUu.o
+                0x00004418                strchr
+
+.rodata         0x00004444     0x1a08
+ *(.rodata*)
+ .rodata.load.str1.4
+                0x00004444       0x33 /tmp/ccn4H4pk.o
+                                 0x11 (size before relaxing)
+ .rodata.main.str1.4
+                0x00004477        0x3 /tmp/ccn4H4pk.o
+ *fill*         0x00004477        0x1 
+ .rodata.CSWTCH.34
+                0x00004478        0xc /tmp/cc8xsVcD.o
+ .rodata.CSWTCH.33
+                0x00004484        0xc /tmp/cc8xsVcD.o
+ .rodata.CSWTCH.32
+                0x00004490        0xc /tmp/cc8xsVcD.o
+ .rodata.CSWTCH.31
+                0x0000449c        0xc /tmp/cc8xsVcD.o
+ .rodata.CSWTCH.30
+                0x000044a8        0xc /tmp/cc8xsVcD.o
+ .rodata.CSWTCH.29
+                0x000044b4        0xc /tmp/cc8xsVcD.o
+ .rodata.c10_crc32_table
+                0x000044c0      0x400 /tmp/cc8xsVcD.o
+ .rodata.c10_model_segments
+                0x000048c0     0x1578 /tmp/cc8xsVcD.o
+ .rodata.check_fs.str1.4
+                0x00005e38        0x9 /tmp/ccqdqATT.o
+ .rodata.follow_path.str1.4
+                0x00005e38        0xf /tmp/ccqdqATT.o
+ .rodata.CSWTCH.4
+                0x00005e38       0x14 /tmp/ccC7892A.o
+
+.rela.dyn       0x00005e4c        0x0
+ .rela.text.start
+                0x00005e4c        0x0 /tmp/ccKb2eeR.o
+
+.data           0x00005e4c        0x1
+ *(.data*)
+ .data.g_disk_status
+                0x00005e4c        0x1 /tmp/ccC7892A.o
+                0x00005e50                        . = ALIGN (0x4)
+                0x00005e50                        __bss_start = .
+
+.bss            0x00005e50        0x8
+ *(.bss*)
+ .bss.Fsid      0x00005e50        0x2 /tmp/ccqdqATT.o
+ *fill*         0x00005e52        0x2 
+ .bss.FatFs     0x00005e54        0x4 /tmp/ccqdqATT.o
+ *(COMMON)
+                0x00005e58                        . = ALIGN (0x4)
+                0x00005e58                        __bss_end = .
+                0x00000001                        ASSERT ((. < 0xd000), FatFs test image overlaps stack reserve)
+OUTPUT(/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/full_model_cpu_r1/firmware.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x37
+ .riscv.attributes
+                0x00000000       0x35 /tmp/ccKb2eeR.o
+ .riscv.attributes
+                0x00000035       0x33 /tmp/ccn4H4pk.o
+ .riscv.attributes
+                0x00000068       0x33 /tmp/cc8xsVcD.o
+ .riscv.attributes
+                0x0000009b       0x33 /tmp/ccLTzcT1.o
+ .riscv.attributes
+                0x000000ce       0x33 /tmp/ccqdqATT.o
+ .riscv.attributes
+                0x00000101       0x33 /tmp/ccC7892A.o
+ .riscv.attributes
+                0x00000134       0x33 /tmp/ccxSfKUu.o
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 /tmp/ccn4H4pk.o
+                                 0x23 (size before relaxing)
+ .comment       0x00000022       0x23 /tmp/cc8xsVcD.o
+ .comment       0x00000022       0x23 /tmp/ccLTzcT1.o
+ .comment       0x00000022       0x23 /tmp/ccqdqATT.o
+ .comment       0x00000022       0x23 /tmp/ccC7892A.o
+ .comment       0x00000022       0x23 /tmp/ccxSfKUu.o

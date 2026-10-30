@@ -1,0 +1,32 @@
+{
+  "status": "PASS_PROCESS_AND_MARKERS",
+  "exit_code": 0,
+  "seconds": 12.922,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "verilator",
+    "--binary",
+    "--timing",
+    "--assert",
+    "-Wno-fatal",
+    "-j",
+    "4",
+    "--top-module",
+    "tb_full_model",
+    "-Mdir",
+    "/tmp/c10-full-model-cpu-20261030-r3-obj",
+    "-o",
+    "sim",
+    "-CFLAGS",
+    "-O3",
+    "+incdir+/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/source/soc",
+    "-f",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/full_model_cpu_r3/sources.f"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\full_model_cpu_r3",
+  "log_sha256": "7320249e7310638ef8a3e7c1ca635cfc1d921caee6289f9e79ae326af024d76a",
+  "markers": []
+}

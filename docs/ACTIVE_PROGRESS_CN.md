@@ -1,5 +1,17 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 当前执行：完整72.38MB真实CPU/SD装载PASS，筛选唯一K重放候选
+
+- 08:39 full_model_cpu_r3正常结束，9036.968秒、3,145,554,319 CPU周期。真实SD DATA18,342,912B、实际ZERO54,035,456B，8049/8049次SD DMA完成；CPU读回18,094,592word，三分区CRC、全72,378,368B与guard通过，AW/B/AR=13,544,690/13,544,690/18,094,592。输入/固件/仿真二进制执行前后SHA及r1/r2首个失败归档，见`evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。资格仅裸机CPU125/RTL_DDR_MODEL；FreeRTOS装载后Full74尚未执行，不能拼接旧SIM_ONLY PASS。
+- 白名单核对后仅删除已结束r2直接子97个.o/.d，共1,539,296逻辑字节；ext4可用空间净增1,814,528B，不宣称Windows VHDX缩小。保留r3、全部可执行文件/库/生成源、Golden与PDS。删除清单、计数、字节及保留SHA见`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FULL_MODEL.json`。
+
+### 本轮执行记录
+
+- full_model_cpu_r3已在10800秒/35亿周期预算内完整通过，没有重启或中断。权重、Camera种子、部署空洞均由真实DATA/ZERO写入并CPU CRC。后续仅运行一项重型任务；CPU175 GUI63304保留。
+- r1诊断PC层级编译失败、r2有符号预算常量启动前失败均保留；r3仅修测试平台。运行输入锁定，当前不重启、不重复编译或执行第二项重任务。装载结束后先筛选唯一whole-K replay模块；若通过，再将只读DDR驻留观察并入新Full74，避免额外重复整图。若模块淘汰，则复用原动态编译库单独观察。22.4MB分区是部署空洞，并非graph74实际输出Tensor区；API兼容名SCRATCH不代表已证明每帧必须清零。
+- 07:53权重分区47,212,544B已全部实际写入并由CPU读回CRC通过，未触碰Camera/scratch；现在继续Camera及scratch，整模型仍未PASS。唯一新whole-K replay计算模块的厂商APM ModelSim12.812秒通过416包逐bit对照及背压/复位/溢出；定向周期9127→18655，实际每feed峰值1024→512。只有模块RTL资格，Verilator/PDS/前端生命周期/新Full74均待验证，不能推导物理收益。生产RTL未替换。
+- 08:27全部18,342,912B SD DATA与54,035,456B ZERO已真实写完，权重及Camera的CPU CRC均通过；最后部署空洞的CPU CRC仍运行，不提前记整模型PASS。f6e968c新增真实SoC IRQ控制器与隔离rearm联测，三代claim/EOI/持续电平重新触发及未排空拒绝reset通过；NPU IRQ为激励，FreeRTOS ISR和两帧Full74仍未验证。
+
 ## 2026-10-30：CPU/SD窗口跨工具逐周期一致并提速6.09倍
 
 - 未修改生产RTL或固件。相同133632B正式地址DATA/ZERO窗口在Verilator33.203秒通过，ModelSim202.218秒；10434192 CPU周期、SD/AXI计数、CRC、全部字节和guard逐项相同。BRESP17.657秒、ZERO破坏32.859秒由真实CPU拒绝。O3正常31.031秒，收益有限，不再扫描编译参数。原始日志及O3首次日志命名说明见`evidence/C10_CPU_SIM_ACCELERATION_20261030/RESULT.json`。

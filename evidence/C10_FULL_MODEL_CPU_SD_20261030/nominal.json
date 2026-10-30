@@ -1,0 +1,25 @@
+{
+  "status": "PASS_PROCESS_AND_MARKERS",
+  "exit_code": 0,
+  "seconds": 9036.968,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/full_model_cpu_r3/nominal",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "10800s",
+    "/tmp/c10-full-model-cpu-20261030-r3-obj/sim",
+    "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+    "+MODEL=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN"
+  ],
+  "cwd": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\full_model_cpu_r3\\nominal",
+  "log_sha256": "00c7941a99fb31ec3d48f5345d63d5dd2ecf66f8ca2384834a97a4c5b97f0bfb",
+  "markers": [
+    "CPU_SD_FULL_MODEL_PARTS_PASS"
+  ]
+}
