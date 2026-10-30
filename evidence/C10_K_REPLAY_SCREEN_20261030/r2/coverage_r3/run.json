@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "exit_code": 124,
+  "seconds": 1173.89,
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "1200s",
+    "stdbuf",
+    "-oL",
+    "-eL",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3/observe",
+    "+BOOT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_coverage_r3/boot.memh",
+    "+APP_PRIVATE_MEMH=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/full74_r2/app.private.memh",
+    "+DATA=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/ingress",
+    "+MODEL=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_model.hex",
+    "+RAW=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_raw_int32.bin",
+    "+QUANT=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/full_quant_reference.bin",
+    "+REFERENCE=/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload/connected_reference.bin"
+  ],
+  "log_sha256": "cd238c6494c0cd0932c8c13bc4d669d4885951359b2a0e814520798012cfd62e"
+}
