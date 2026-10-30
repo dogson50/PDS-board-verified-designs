@@ -1,0 +1,194 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\modelsim.ini -voptargs="+acc" -onfinish stop work.tb_c10_k_replay_frontends -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/frontends_r3/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_K_REPLAY_FRONTENDS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 09:04:19 on Oct 30,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(11): (vopt-13314) Defaulting port 'upper_rd' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(18): (vopt-13314) Defaulting port 'packet_wa' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(18): (vopt-13314) Defaulting port 'packet_ra' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(19): (vopt-13314) Defaulting port 'packet_wd' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(25): (vopt-13314) Defaulting port 'cfg_pixels' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(26): (vopt-13314) Defaulting port 'cfg_k' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(27): (vopt-13314) Defaulting port 'cfg_cout' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(28): (vopt-13314) Defaulting port 'cfg_nt_log2' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(29): (vopt-13314) Defaulting port 'cfg_shift' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(30): (vopt-13314) Defaulting port 'cfg_activation' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(33): (vopt-13314) Defaulting port 's_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(34): (vopt-13314) Defaulting port 's_tile' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(34): (vopt-13314) Defaulting port 's_group' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(35): (vopt-13314) Defaulting port 's_row' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(35): (vopt-13314) Defaulting port 's_count' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(36): (vopt-13314) Defaulting port 's_lanes' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(38): (vopt-13314) Defaulting port 'w_addr' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(38): (vopt-13314) Defaulting port 'w_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(39): (vopt-13314) Defaulting port 'w_part_mask' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(40): (vopt-13314) Defaulting port 'bias_addr' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(40): (vopt-13314) Defaulting port 'bias_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(54): (vopt-13314) Defaulting port 'sa_outData' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(54): (vopt-13314) Defaulting port 'sa_outMask' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(55): (vopt-13314) Defaulting port 'sa_outTag' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(55): (vopt-13314) Defaulting port 'sa_outIndex' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend.sv(56): (vopt-13314) Defaulting port 'sa_outMode' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(11): (vopt-13314) Defaulting port 'upper_rd' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(18): (vopt-13314) Defaulting port 'packet_wa' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(18): (vopt-13314) Defaulting port 'packet_ra' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(19): (vopt-13314) Defaulting port 'packet_wd' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(25): (vopt-13314) Defaulting port 'cfg_pixels' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(26): (vopt-13314) Defaulting port 'cfg_k' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(27): (vopt-13314) Defaulting port 'cfg_cout' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(28): (vopt-13314) Defaulting port 'cfg_nt_log2' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(29): (vopt-13314) Defaulting port 'cfg_shift' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(30): (vopt-13314) Defaulting port 'cfg_activation' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(33): (vopt-13314) Defaulting port 's_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(34): (vopt-13314) Defaulting port 's_tile' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(34): (vopt-13314) Defaulting port 's_group' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(35): (vopt-13314) Defaulting port 's_row' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(35): (vopt-13314) Defaulting port 's_count' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(36): (vopt-13314) Defaulting port 's_lanes' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(38): (vopt-13314) Defaulting port 'w_addr' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(38): (vopt-13314) Defaulting port 'w_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(39): (vopt-13314) Defaulting port 'w_part_mask' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(40): (vopt-13314) Defaulting port 'bias_addr' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(40): (vopt-13314) Defaulting port 'bias_data' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(54): (vopt-13314) Defaulting port 'sa_outData' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(54): (vopt-13314) Defaulting port 'sa_outMask' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(55): (vopt-13314) Defaulting port 'sa_outTag' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(55): (vopt-13314) Defaulting port 'sa_outIndex' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\p125_graph74_frontend_ref.sv(56): (vopt-13314) Defaulting port 'sa_outMode' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2685) [TFMPC] - Too few port connections for 'producer'.  Expected 82, found 57.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_outReady'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdDefer'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdAccumulate'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdN'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdM'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdMode'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'owner_products'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'done'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_tag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_mask'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_activated'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_quant'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_raw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'm_valid'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'packet_rd'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'observed_read'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'transform_activation'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'transform_shift'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'transform_bias'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_wd'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_ra'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_wa'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_re'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_we'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(60): (vopt-2718) [TFMPC] - Missing connection for port 'upper_phase'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2685) [TFMPC] - Too few port connections for 'producer'.  Expected 67, found 43.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_outReady'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdDefer'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdAccumulate'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdN'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdM'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdMode'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'done'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'stripe_ready'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'credit_wait'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'output_words'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'issued_reads'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'input_words'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'capture_wait'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'overlap_cycles'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'useful_products'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_tag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_mask'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_activated'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_quant'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_raw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'm_valid'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'transform_activation'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'transform_shift'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(56): (vopt-2718) [TFMPC] - Missing connection for port 'transform_bias'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2685) [TFMPC] - Too few port connections for 'producer'.  Expected 67, found 43.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_outReady'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdDefer'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdAccumulate'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdN'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdM'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdMode'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'done'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'stripe_ready'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'credit_wait'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'output_words'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'issued_reads'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'input_words'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'capture_wait'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'overlap_cycles'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'useful_products'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_tag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_mask'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_activated'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_quant'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_raw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'm_valid'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'transform_activation'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'transform_shift'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(54): (vopt-2718) [TFMPC] - Missing connection for port 'transform_bias'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2685) [TFMPC] - Too few port connections for 'producer'.  Expected 82, found 57.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_outReady'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdDefer'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdAccumulate'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdN'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdM'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'sa_cmdMode'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'owner_products'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'done'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_tag'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_mask'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_activated'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_quant'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_raw'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'm_valid'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'packet_rd'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'observed_read'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'transform_activation'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'transform_shift'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'transform_bias'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_wd'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_ra'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_wa'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_re'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_we'.
+# ** Warning: A:\PDS-D750-p125-c10-integration-20261028\experiments\k_replay_r1\frontends_r3\tb_c10_k_replay_frontends.sv(62): (vopt-2718) [TFMPC] - Missing connection for port 'upper_phase'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=154.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_c10_k_replay_frontends(fast)
+# Loading work.c10_replay_producer_probe(fast)
+# Loading work.p125_graph74_frontend_ref(fast)
+# Loading work.p125_post_stream(fast)
+# Loading work.p125_post_quant(fast)
+# Loading work.c10_replay_producer_probe(fast__1)
+# Loading work.p125_graph74_frontend(fast)
+# Loading work.c10_replay_producer_probe(fast__2)
+# Loading work.p125_rgb_frontend_ref(fast)
+# Loading work.c10_replay_producer_probe(fast__3)
+# Loading work.p125_rgb_frontend(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/frontends_r3/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_K_REPLAY_FRONTENDS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# C10_K_REPLAY_FRONTENDS_PASS comparisons=642 base_feeds=321 replay_feeds=642 overlap=698
+# ** Note: $finish    : A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/frontends_r3/tb_c10_k_replay_frontends.sv(197)
+#    Time: 33200 ns  Iteration: 2  Instance: /tb_c10_k_replay_frontends
+# Break in Module tb_c10_k_replay_frontends at A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/frontends_r3/tb_c10_k_replay_frontends.sv line 197
+# 0
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# quit -code 0
+# End time: 09:04:21 on Oct 30,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 154

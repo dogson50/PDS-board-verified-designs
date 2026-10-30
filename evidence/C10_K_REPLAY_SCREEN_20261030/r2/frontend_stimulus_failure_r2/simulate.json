@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "seconds": 1.656,
+  "command": [
+    "A:\\modletech64_2020.4\\win64\\vsim.exe",
+    "-batch",
+    "-modelsimini",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\frontends_r2\\modelsim.ini",
+    "-voptargs=+acc",
+    "-onfinish",
+    "stop",
+    "work.tb_c10_k_replay_frontends",
+    "-do",
+    "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/frontends_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_K_REPLAY_FRONTENDS_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+  ],
+  "log_sha256": "ade3ea80a8c49e9b85d4a11ad721bda275f8d5976352a2d04931fbf163fd8d65"
+}

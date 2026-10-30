@@ -1,0 +1,55 @@
+{
+  "status": "PASS_VENDOR_MODELSIM_COMPUTE_ONLY_NOT_FULL74",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.063,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.281,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\directed\\modelsim.ini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\baseline.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\c10_k_replay_compute.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\tb.sv"
+      ],
+      "log_sha256": "dbb6aefab9d772db68bfdf254a9ba0d29b210f7192475db038eca3836dafbbfb"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 12.812,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\directed\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_k_replay",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/directed/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_K_REPLAY_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "689789e7e48ea2a3b24d9559871de731b62a394efcbc2cd91bcefa94723b781b"
+    }
+  ],
+  "marker": "C10_K_REPLAY_DIRECTED_PASS comparisons=416 commands=15/15 outputs=416/416 feeds=7283/14561 stalls=285/242 suite_cycles=9127/18655",
+  "candidate_sha256": "8833f810a159a0d85255dc00dfa1ca3fd29d941cfd705eab0e388a2e5b58e32d",
+  "execution_budget": "30s short single-core directed probe alongside CPU-only SD simulation; no concurrent PDS/Full74/Verilator compilation",
+  "scope": "3modes,K1/2/33/2304,partial shapes,exact32 signed24 wraps,2K input,held valid/data,independent output backpressure,reset midfeed/blocked output; no frontend or full graph qualification"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_PRODUCER_REPLAY_NOT_RTL_PASS",
+  "original_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_rgb_frontend.sv": "f95bd90f39750d3eded29be06515438cda38d44b30542cd7c8072262bc92459d",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0"
+  },
+  "candidate_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\frontends_r2\\p125_rgb_frontend.sv": "08c538e1520287e01a70d2382405fe69ed281d84328f4e8028484b97ba04c152",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\frontends_r2\\p125_graph74_frontend.sv": "3fd57e82669a717699485ecbeae0e2ea1af8b092fea2ac2b657933e646f75d6a"
+  },
+  "mapping_sha256": "5c0d24c6fd0e2292534711869c6af35f8de90f3b15c63d1868b9006c45a73a72",
+  "declaration_transform": "Two forward declarations moved identically on baseline and candidate; no expression or scheduling change.",
+  "ownership": "Single feed_owner retained through both K passes; A stripe release and N/B-page progression only after second pass. Fill ownership, ports, weight/packet phase and DDR interfaces unchanged.",
+  "verification_required": "Actual RGB and generic accepted-vector comparison, two Contexts/stripes, producer stalls, bank reuse and midfeed reset; new Full74 numeric/port coverage; no qualification inherited.",
+  "production_rtl_changed": false
+}

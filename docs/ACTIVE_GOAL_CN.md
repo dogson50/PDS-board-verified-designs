@@ -4,7 +4,7 @@
 
 2026-10-30全量正常装载已通过：CPU125执行生产c10_payload分区入口、真实FatFs/SD控制器及共享DMA，实际SD传输18,342,912B、CPU清零54,035,456B、uncached读回18,094,592word；三分区CRC、72,378,368B逐地址比较及guard全部通过，9036.968秒。DUT DDR从A5开始，无预加载或低地址混叠。证据`../evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。这只获得BAREMETAL/RTL_DDR_MODEL资格，完整FreeRTOS→SD→C10 Full74与BOARD仍PENDING。
 
-唯一新结构候选为完整K重放：保留现有A/B Bank，通过两个物理Tile依次执行四个逻辑Tile，避免被拒反馈Folding的部分和恢复网络；厂商APM模块定向通过，模块映射和整图仍待验证。正式RTL不替换、不继承旧Full74，也不由FF/APM预测推导Place改善。驻留观察优先合并新Full74；若候选模块止损则复用原编译库独立观察。部署空洞不与实际Tensor区混淆，首次初始化保持全量实际ZERO。
+唯一新结构候选为完整K重放：保留现有A/B Bank，通过两个物理Tile依次执行四个逻辑Tile，避免被拒反馈Folding的部分和恢复网络。r2两工具Compute数值、真实RGB/generic前端定向及模块PDS通过：LUT7069/FF4026/LUTRAM224/DRM0/APM258；新Full74正在编译，整机/Place仍未获得资格。正式RTL不替换、不继承旧Full74，也不由FF/APM预测推导Place改善。只读驻留观察合并新Full74；部署空洞不与实际Tensor区混淆，首次初始化保持全量实际ZERO。入口`../evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
 
 最新正式地址DATA/ZERO窗口已通过并提交392885f：CPU125/FatFs/SD/共享DMA在0x04000000展开133632B，实际清零130560B并CPU全量读回CRC；BRESP及ZERO破坏均拒绝。生产npu_service随后接入权重/Camera/scratch固定分区，使用同一c10_payload入口；全72.38MB实际FatFs宿主生命周期/负向及新142484B FreeRTOS构建通过，仍不是整模型CPU/SD或新镜像Full74。见`../evidence/C10_MODEL_LIFECYCLE_20261030/SUMMARY_CN.md`。后续补全量实际软件执行与正式两帧所有权，保持endpoint one-shot边界，不省略真实初始化、不重跑旧PASS或被拒物理方案。
 

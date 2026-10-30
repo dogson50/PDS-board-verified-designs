@@ -1,0 +1,110 @@
+--- frozen/p125_graph74_frontend.sv
++++ isolated/p125_graph74_frontend.sv
+@@ -77,7 +77,7 @@
+  logic[1:0][1:0]ready_bank;
+  logic write_prefer,write_owner;logic[1:0]can_fill;
+  wire[1:0]put=s_valid&s_ready;
+- logic feeding,feed_owner,rd_valid;logic[15:0]read_k;
++ logic replay_pass;logic feeding,feed_owner,rd_valid;logic[15:0]read_k;
+  logic[3:0]byte_q;logic[71:0]aq[0:63];
+  logic[1:0][8:0]stripe_words,pack_word;logic[1:0][3:0]pack_byte;
+  logic[8:0]read_word;logic[3:0]read_byte;
+@@ -104,6 +104,7 @@
+  wire[4:0]take_total={1'b0,pack_byte[write_owner]}+5'd16;
+  wire[1:0]take_full=take_total>=18?2'd2:2'd1;
+  wire[3:0]take_remaining=4'(take_total-(take_full==2?18:9));
++ wire[1:0][6:0]fill_m,exec_m;logic[1:0][6:0]mesh_m;
+  wire take_last_group=fill_group[write_owner]==groups[write_owner]-1;
+  wire take_last_packet=take_last_group&&fill_pixel[write_owner]+s_lanes[write_owner]>=fill_m[write_owner];
+  wire[3:0][215:0]shifted_payload;
+@@ -137,7 +138,7 @@
+    for(integer f=0;f<2;f++)if(cfg_valid[f]&&cfg_ready[f])begin
+     stripe_words[f]<=9'((32'(cfg_k[f])+8)/9);pack_word[f]<=0;pack_byte[f]<=0;
+    end
+-   if(|(sa_cmdValid&sa_cmdReady))begin read_word<=0;read_byte<=0;end
++   if((|(sa_cmdValid&sa_cmdReady))||(last_feed&&!replay_pass))begin read_word<=0;read_byte<=0;end
+    if(rd)begin
+     if(read_byte==8)begin read_word<=read_word+1;read_byte<=0;end
+     else read_byte<=read_byte+1;
+@@ -145,7 +146,7 @@
+   end
+  end
+  wire[13:0]br=14'(nbase[feed_owner]+read_k);
+- wire[1:0][6:0]fill_m,exec_m;logic[1:0][6:0]mesh_m;
++ 
+  
+  for(genvar f=0;f<2;f++)begin:contexts
+   assign cfg_ready[f]=!active[f]||done[f];
+@@ -189,6 +190,7 @@
+  // Each18bit native word contains two pixel bytes plus their9bit padding.
+  // Fourpixel x16channel writes use all32physical1W ports at one address.
+  // Reads use one address perbank, returning64pixel bytes at the same edge.
++ wire native_put=(|put)&&native144[write_owner];
+  wire[8:0]native_shared_wa=9'((fill_stripe[write_owner][0]?144:0)+
+                                   (int'(fill_group[write_owner])<<4)+(int'(fill_pixel[write_owner])>>2));
+  logic[3:0]native_byte_q;
+@@ -394,7 +396,7 @@
+  // Upper32 row banks replace the former32x72 compact store with18x128:
+  // identical logical bits. Lower32 add the same bounded native store.
+  // All large-K jobs continue using the original compact BRAM A cache.
+- wire native_put=(|put)&&native144[write_owner];
++ 
+  wire[4:0]native_wa=5'(int'(fill_stripe[write_owner][0])*9+int'(fill_group[write_owner]));
+  wire[4:0]native_ra=5'(int'(exec_stripe[feed_owner][0])*9+int'(read_k>>4));
+  wire native_collision=native_put&&rd&&native144[feed_owner]&&native_wa==native_ra;
+@@ -403,7 +405,7 @@
+   if(!rst_n)begin
+    mesh64<=0;native144<=0;active<=0;done<=0;pixels<=0;ksize<=0;groups<=0;stripes<=0;cout<=0;ntlog<=0;shift<=0;activation<=0;nt_count<=0;mesh_m<='0;
+    fill_stripe<=0;exec_stripe<=0;fill_pixel<=0;fill_group<=0;ready_bank<=0;nt<=0;nbase<=0;out_words<=0;
+-   feeding<=0;feed_owner<=0;rd_valid<=0;read_k<=0;byte_q<=0;write_prefer<=0;
++   feeding<=0;feed_owner<=0;rd_valid<=0;read_k<=0;replay_pass<=0;byte_q<=0;write_prefer<=0;
+    protocol_error<=0;owner_products<=0;accepted_owner_q<=0;post_mask<=0;
+   end else begin
+    if(sa_outValid==2'b11||(sa_cmdValid&sa_cmdReady)==2'b11)protocol_error<=1;
+@@ -441,7 +443,7 @@
+     end
+     if(sa_cmdValid[f]&&sa_cmdReady[f])begin
+      if(!sa_cmdLegal[f])protocol_error<=1;
+-     feeding<=1;feed_owner<=1'(f);read_k<=0;
++     feeding<=1;feed_owner<=1'(f);read_k<=0;replay_pass<=0;
+     end
+     if(w_valid[f]&&w_addr[f]>=(f==0?B0_WORDS:(generic_weight_phase?4608:B1_WORDS)))protocol_error<=1;
+     if(w_valid[f]&&rd&&weight_wa==weight_ra)protocol_error<=1;
+@@ -453,15 +455,26 @@
+    if(rd)begin read_k<=read_k+1;byte_q<=read_byte;end
+    if(rd||inready)rd_valid<=rd;
+    if(last_feed)begin
+-    feeding<=0;
+-    if(last_nt)begin
+-     ready_bank[feed_owner][exec_stripe[feed_owner][0]]<=0;
+-     nt[feed_owner]<=0;nbase[feed_owner]<=0;exec_stripe[feed_owner]<=exec_stripe[feed_owner]+1;
+-    end else begin
+-     nt[feed_owner]<=nt[feed_owner]+1;
+-     if(!mesh64[feed_owner]||cout[feed_owner]!=80||nt[feed_owner][0])nbase[feed_owner]<=nbase[feed_owner]+ksize[feed_owner];
+-    end
+-   end
+-  end
+- end
++    if(!replay_pass)begin read_k<=0;replay_pass<=1;end
++    else begin
++     replay_pass<=0;feeding<=0;
++     if(last_nt)begin
++      ready_bank[feed_owner][exec_stripe[feed_owner][0]]<=0;
++      nt[feed_owner]<=0;nbase[feed_owner]<=0;exec_stripe[feed_owner]<=exec_stripe[feed_owner]+1;
++     end else begin
++      nt[feed_owner]<=nt[feed_owner]+1;
++      if(!mesh64[feed_owner]||cout[feed_owner]!=80||nt[feed_owner][0])nbase[feed_owner]<=nbase[feed_owner]+ksize[feed_owner];
++     end
++    end
++   end
++  end
++ end
++`ifndef SYNTHESIS
++ always@(posedge clk)if(rst_n&&feeding)begin
++  if(!ready_bank[feed_owner][exec_stripe[feed_owner][0]])
++   $fatal(1,"generic replay lost A owner");
++  if(cfg_valid[feed_owner]&&cfg_ready[feed_owner])
++   $fatal(1,"generic replay owner reconfigured while feeding");
++ end
++`endif
+ endmodule

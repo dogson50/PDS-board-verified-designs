@@ -1,0 +1,55 @@
+{
+  "scope": "SYNTHESIS_ESTIMATES_NOT_PLACED_ROUTED_MULTICORNER_STA",
+  "report": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute_r2\\module_synth\\prj_tasks\\syn_1\\synthesize\\c10_k_replay_compute.snr",
+  "report_sha256": "6cbcb3b6205ac32dd82ffce421d92d264a3380fa26fd969ec1a842d650d708d1",
+  "summaries": {
+    "Setup|Slow Corner": [
+      {
+        "launch": "npu_clk_50",
+        "capture": "npu_clk_50",
+        "worst_ns": 15.416,
+        "total_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 20259
+      }
+    ],
+    "Hold|Slow Corner": [
+      {
+        "launch": "npu_clk_50",
+        "capture": "npu_clk_50",
+        "worst_ns": 0.536,
+        "total_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 20259
+      }
+    ],
+    "Recovery|Slow Corner": [],
+    "Removal|Slow Corner": [],
+    "Skew|Slow Corner": [],
+    "Minimum Pulse Width|Slow Corner": [],
+    "Setup|Fast Corner": [],
+    "Hold|Fast Corner": [],
+    "Recovery|Fast Corner": [],
+    "Removal|Fast Corner": [],
+    "Skew|Fast Corner": [],
+    "Minimum Pulse Width|Fast Corner": []
+  },
+  "worst_reported_paths": {
+    "max (slow corner)|npu_clk_50|npu_clk_50": {
+      "slack_ns": 15.416,
+      "status": "MET",
+      "line": 725,
+      "startpoint": "ki[0]/CLK (GTP_DFF_RE)\r",
+      "endpoint": "state[0]/CE (GTP_DFF_RE)\r"
+    },
+    "min (slow corner)|npu_clk_50|npu_clk_50": {
+      "slack_ns": 0.536,
+      "status": "MET",
+      "line": 7937,
+      "startpoint": "retire_copy[0]_7/CLK (GTP_DFF_R)\r",
+      "endpoint": "half_retire[12].mem_2_x2x4/ADDR0[0] (GTP_RAM32X2X4)\r"
+    }
+  },
+  "raw_paths": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_K_REPLAY_SCREEN_20261030\\r2\\MODULE_TIMING.paths.txt",
+  "unreported_paths": "Not inferred to pass; original PDS max_path/nworst limit still applies"
+}

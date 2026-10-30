@@ -2,6 +2,8 @@
 
 ## 当前执行：完整72.38MB真实CPU/SD装载PASS，筛选唯一K重放候选
 
+- Whole-K Replay r2模块PDS47.422秒：LUT14151→7069、FF36572→4026、APM515→258、DRM0不变、LUTRAM0→224；VM逐层核对通过。厂商APM ModelSim和独立C++ Verilator均416包数值/复位/背压PASS；真实RGB/generic前端两工具各321→642向量逐bit一致、双Context及Bank复用PASS。ModelSim定向周期9127→18655，代价不隐藏；新Full74正在编译，整机/Place尚无资格。原声明编译、双权重写激励、CRLF及host coroutine失败均保留，正式RTL不改，见`evidence/C10_K_REPLAY_SCREEN_20261030/SUMMARY_CN.md`。
+
 - 08:39 full_model_cpu_r3正常结束，9036.968秒、3,145,554,319 CPU周期。真实SD DATA18,342,912B、实际ZERO54,035,456B，8049/8049次SD DMA完成；CPU读回18,094,592word，三分区CRC、全72,378,368B与guard通过，AW/B/AR=13,544,690/13,544,690/18,094,592。输入/固件/仿真二进制执行前后SHA及r1/r2首个失败归档，见`evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md`。资格仅裸机CPU125/RTL_DDR_MODEL；FreeRTOS装载后Full74尚未执行，不能拼接旧SIM_ONLY PASS。
 - 白名单核对后仅删除已结束r2直接子97个.o/.d，共1,539,296逻辑字节；ext4可用空间净增1,814,528B，不宣称Windows VHDX缩小。保留r3、全部可执行文件/库/生成源、Golden与PDS。删除清单、计数、字节及保留SHA见`evidence/EXPERIMENT_CLEANUP_REPORT_20261030_FULL_MODEL.json`。
 

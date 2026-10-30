@@ -1,0 +1,78 @@
+{
+  "status": "PASS_SOFTWARE_SCHEDULE_MODEL_ONLY_NOT_RTL_OR_PDS",
+  "seconds": 3.343,
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\P125AdaptiveCompute.sv": "2862bef1c934a67cf5d1f959da7fbcbfcf986a736b02f9fd6fa4830b77faa9a8",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_rgb_frontend.sv": "f95bd90f39750d3eded29be06515438cda38d44b30542cd7c8072262bc92459d",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_graph74_frontend.sv": "d615388d84f98bd9f8fd92831583233f516986bd11a8dc621538f49ecb2a64e0",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_PHYSICAL_ARCHITECTURE_20261029\\CONNECTIVITY.json": "3b8f8318f1a53eec780d2d7c2a6e802ff22f5d339468d4b6349136315d0b3d4e",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_FOLDED_MAC_FEEDBACK_20261030\\ARCHITECTURE_MODEL.json": "8c401fda029244435f5d404ee60e78078c249f11a68985ba1b4ff7599eed146d",
+    "tools\\model_c10_k_replay.py": "c2d2966bf0aaa0f70c111c4c53f72b7bb77e69a989532301cba216bb190d826e"
+  },
+  "checks": {
+    "all_legal_m_n_shapes": 3072,
+    "output_packets": 98304,
+    "valid_coordinates": 844544,
+    "numeric_values": 12288,
+    "modes": 3,
+    "k": [
+      1,
+      27,
+      144,
+      2304
+    ]
+  },
+  "proposal": "Two physical16x16 tiles replay full K for virtual tiles0/1 then2/3; keep original32x32lane packet order with phase0 indexed retirement storage.",
+  "capacity_model_not_mapped": {
+    "mac_pairs": [
+      512,
+      256
+    ],
+    "products_per_feed": [
+      1024,
+      512
+    ],
+    "phase0_retirement_geometry": [
+      32,
+      512
+    ],
+    "phase0_retirement_bits_exact32": 16384,
+    "phase0_1R1W_required": true,
+    "apm_z_feedback_contexts": 1,
+    "new_k_cache_bits_if_existing_banks_retained": 0,
+    "drm_lutram_lut_ff": "UNKNOWN_UNTIL_MODULE_PDS; no raw-bit DRM claim"
+  },
+  "port_and_lifetime_changes": {
+    "peak_a_b_read_ports": "unchanged1R each, doubled total reads",
+    "rgb_a_cache": "existing64x18x24 two-stripe store retains complete K27",
+    "generic_a_cache": "existing ready_bank retained until both K passes and last N",
+    "required_rtl_changes": [
+      "Compute controller/tile/retirement",
+      "RGB read counter and bank release",
+      "generic read counter and bank release"
+    ],
+    "phase0_retire_cycles_per_command": 32,
+    "phase1_output_cycles_minimum_per_command": 32,
+    "output_backpressure": "must stall next command and preserve both phases; not yet RTL verified",
+    "extra_ddr_payload_bytes_if_lifecycle_proven": 0,
+    "ddr_axi_transaction_count": "UNKNOWN; changed producer cadence may repack bursts"
+  },
+  "performance_projection_not_bound": {
+    "old_measured_virtual_feeds": 4330320,
+    "old_measured_hardware_cycles": 5335906,
+    "add_feed_cycles": 4330320,
+    "unmodeled": "extra retire/drain cycles, loss of overlap, actual CPU125/NPU50, other DDR clients and backpressure; no FPS guarantee"
+  },
+  "physical_basis": {
+    "operand_to_apm_geometry": {
+      "count": 1024,
+      "min": 53,
+      "median": 447.0,
+      "p95": 958,
+      "max": 1233
+    },
+    "cause_limit": "Measured placement distance, not uniquely identified Router blocking nets"
+  },
+  "decision": "SOFTWARE_MODEL_FEASIBLE_ONLY; candidate requires real RTL replay/ownership tests and PDS. Do not retry feedback folding or infer physical benefit from APM/FF projection.",
+  "stop": "Reject if retaining original A/B ports/lifetimes fails, retired packets need external DDR, or module mapping adds substantial DRM/FF/MUX. Full74/SoC/Place remain mandatory."
+}

@@ -1,0 +1,135 @@
+REPORT_LINE 725
+Startpoint  : ki[0]/CLK (GTP_DFF_RE)
+Endpoint    : state[0]/CE (GTP_DFF_RE)
+Path Group  : npu_clk_50
+Path Type   : max (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    0.000  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  3.426
+  Launch Clock Delay      :  3.426
+  Clock Pessimism Removal :  0.000
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock npu_clk_50 (rising edge)                          0.000       0.000 r                        
+ clock                                                   0.000       0.000 r       clock (port)     
+                                   net (fanout=1)        0.000       0.000         clock            
+                                                                                   clock_ibuf/I (GTP_INBUF)
+                                   td                    1.006       1.006 r       clock_ibuf/O (GTP_INBUF)
+                                   net (fanout=4358)     2.420       3.426         nt_clock         
+                                                                           r       ki[0]/CLK (GTP_DFF_RE)
+
+                                   tco                   0.203       3.629 r       ki[0]/Q (GTP_DFF_RE)
+                                   net (fanout=4)        0.489       4.118         ki[0]            
+                                                                                   N19936_2_1/I0 (GTP_LUT6CARRY)
+                                   td                    0.165       4.283 f       N19936_2_1/COUT (GTP_LUT6CARRY)
+                                   net (fanout=1)        0.000       4.283         _N12311          
+                                                                                   N19936_2_2/CIN (GTP_LUT6CARRY)
+                                   td                    0.022       4.305 f       N19936_2_2/COUT (GTP_LUT6CARRY)
+                                   net (fanout=1)        0.000       4.305         _N12312          
+                                                                                   N19936_2_3/CIN (GTP_LUT6CARRY)
+                                   td                    0.022       4.327 f       N19936_2_3/COUT (GTP_LUT6CARRY)
+                                   net (fanout=1)        0.000       4.327         _N12313          
+                                                                                   N19936_2_4/CIN (GTP_LUT6CARRY)
+                                   td                    0.068       4.395 r       N19936_2_4/Z (GTP_LUT6CARRY)
+                                   net (fanout=2)        0.437       4.832         N30322[4]        
+                                                                                   N19938_5/I1 (GTP_LUT6)
+                                   td                    0.096       4.928 r       N19938_5/Z (GTP_LUT6)
+                                   net (fanout=1)        0.385       5.313         _N49362          
+                                                                                   N19938_14/I5 (GTP_LUT6)
+                                   td                    0.074       5.387 r       N19938_14/Z (GTP_LUT6)
+                                   net (fanout=1)        0.385       5.772         _N49371          
+                                                                                   N19938_17/I3 (GTP_LUT6)
+                                   td                    0.074       5.846 r       N19938_17/Z (GTP_LUT6)
+                                   net (fanout=1)        0.385       6.231         N19938           
+                                                                                   N29977/I1 (GTP_LUT6D)
+                                   td                    0.096       6.327 r       N29977/Z (GTP_LUT6D)
+                                   net (fanout=4)        0.489       6.816         N29977           
+                                                                                   N29991_1_3/I2 (GTP_LUT6)
+                                   td                    0.074       6.890 r       N29991_1_3/Z (GTP_LUT6)
+                                   net (fanout=1)        0.385       7.275         _N49378          
+                                                                                   N29991_1_5/I5 (GTP_LUT6)
+                                   td                    0.074       7.349 r       N29991_1_5/Z (GTP_LUT6)
+                                   net (fanout=3)        0.385       7.734         N29991_inv       
+                                                                           r       state[0]/CE (GTP_DFF_RE)
+
+ Data arrival time                                                   7.734         Logic Levels: 7  
+                                                                                   Logic: 0.968ns(22.470%), Route: 3.340ns(77.530%)
+----------------------------------------------------------------------------------------------------
+
+ Clock npu_clk_50 (rising edge)                         20.000      20.000 r                        
+ clock                                                   0.000      20.000 r       clock (port)     
+                                   net (fanout=1)        0.000      20.000         clock            
+                                                                                   clock_ibuf/I (GTP_INBUF)
+                                   td                    1.006      21.006 r       clock_ibuf/O (GTP_INBUF)
+                                   net (fanout=4358)     2.420      23.426         nt_clock         
+                                                                           r       state[0]/CLK (GTP_DFF_RE)
+ clock pessimism                                         0.000      23.426                          
+ clock uncertainty                                      -0.050      23.376                          
+
+ Setup time                                             -0.226      23.150                          
+
+ Data required time                                                 23.150                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                 23.150                          
+ Data arrival time                                                   7.734                          
+----------------------------------------------------------------------------------------------------
+ Slack (MET)                                                        15.416                          
+====================================================================================================
+
+====================================================================================================
+
+
+REPORT_LINE 7937
+Startpoint  : retire_copy[0]_7/CLK (GTP_DFF_R)
+Endpoint    : half_retire[12].mem_2_x2x4/ADDR0[0] (GTP_RAM32X2X4)
+Path Group  : npu_clk_50
+Path Type   : min (slow corner)
+Path Class  : sequential timing path
+Clock Skew  :    0.000  (Capture Clock Delay - Launch Clock Delay + Clock Pessimism Removal)
+  Capture Clock Delay     :  3.426
+  Launch Clock Delay      :  3.426
+  Clock Pessimism Removal :  0.000
+
+ Location                          Delay Type             Incr        Path         Logical Resource 
+----------------------------------------------------------------------------------------------------
+
+ Clock npu_clk_50 (rising edge)                          0.000       0.000 r                        
+ clock                                                   0.000       0.000 r       clock (port)     
+                                   net (fanout=1)        0.000       0.000         clock            
+                                                                                   clock_ibuf/I (GTP_INBUF)
+                                   td                    1.006       1.006 r       clock_ibuf/O (GTP_INBUF)
+                                   net (fanout=4358)     2.420       3.426         nt_clock         
+                                                                           r       retire_copy[0]_7/CLK (GTP_DFF_R)
+
+                                   tco                   0.203       3.629 r       retire_copy[0]_7/Q (GTP_DFF_R)
+                                   net (fanout=17)       0.597       4.226         nt_io_outIndex_0__7
+                                                                           r       half_retire[12].mem_2_x2x4/ADDR0[0] (GTP_RAM32X2X4)
+
+ Data arrival time                                                   4.226         Logic Levels: 0  
+                                                                                   Logic: 0.203ns(25.375%), Route: 0.597ns(74.625%)
+----------------------------------------------------------------------------------------------------
+
+ Clock npu_clk_50 (rising edge)                          0.000       0.000 r                        
+ clock                                                   0.000       0.000 r       clock (port)     
+                                   net (fanout=1)        0.000       0.000         clock            
+                                                                                   clock_ibuf/I (GTP_INBUF)
+                                   td                    1.006       1.006 r       clock_ibuf/O (GTP_INBUF)
+                                   net (fanout=4358)     2.420       3.426         nt_clock         
+                                                                           r       half_retire[12].mem_2_x2x4/WCLK (GTP_RAM32X2X4)
+ clock pessimism                                         0.000       3.426                          
+ clock uncertainty                                       0.000       3.426                          
+
+ Hold time                                               0.264       3.690                          
+
+ Data required time                                                  3.690                          
+----------------------------------------------------------------------------------------------------
+ Data required time                                                  3.690                          
+ Data arrival time                                                   4.226                          
+----------------------------------------------------------------------------------------------------
+ Slack (MET)                                                         0.536                          
+====================================================================================================
+
+====================================================================================================
+

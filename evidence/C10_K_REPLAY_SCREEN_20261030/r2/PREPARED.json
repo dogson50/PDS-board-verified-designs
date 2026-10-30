@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_RTL_PASS",
+  "inputs_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute_r2\\baseline.sv": "543eb5bf96d429fc3050e5736d01306ffb5d6725a01c172de88940f15c47cb5b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute_r2\\c10_k_replay_compute.sv": "ceffacd65db37a38c8d6f9d28dc8fa4fbfd79b7ce1b9a7208430fd138afdb1bf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute_r2\\tb.sv": "e863bd84bde04ba4d6fc290a810a09518e8bd2f6c3cded1d3b5f71989138691d",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v": "7211b9646140c6c7fc0c261a3fe2ee599b538f39d0714bcb9ff5ec0caee007de",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v": "dae720bcc467ddb4ff99f2753368934e2649b87f6ac63b8a0d7219699bac1dec",
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_k_replay_compute.sv": "ceffacd65db37a38c8d6f9d28dc8fa4fbfd79b7ce1b9a7208430fd138afdb1bf"
+  },
+  "baseline_sha256": "356cb5a2d27123e9c17b4c12be53ab80f30015f31383d393ed5d55337559f5f7",
+  "source_model": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_K_REPLAY_SCREEN_20261030\\MODEL.json",
+  "scope": "Compute-only prototype, 2 full-K input passes from a retaining producer; original32-lane packets, no per-product partial-sum feedback. Production frontend is not changed or qualified.",
+  "hypothesis": "256 rather than512 MAC pairs and half-frame LUTRAM staging can reduce APM/FF and long communication without added DRM/DDR payload. Physical benefits remain unknown.",
+  "premise": "Frozen graph74 K1..2304, no accumulate/defer; unchanged supported shapes and exact32 result. No claim for unsupported extended accumulator APIs.",
+  "budget": "One vendor ModelSim120s and one Verilator240s cross-check, then one PDS600s; no overlapping full-model SD/Full74/EDA tasks.",
+  "stop": "Any data/mask/tag/order, stable-valid, reset, duplicate, dropped, total-products failure stops. Reject mapped DRM>0, APM>260, FF not reduced >=20000 or LUT growth>5percent. New Full74 and real frontend changes are required before SoC/Place."
+}

@@ -1,0 +1,131 @@
+{
+  "status": "PASS_VERILATOR_BEHAVIORAL_COMPUTE_ONLY_NOT_FULL74",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 36.313,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "c10_compute_compare",
+        "-Mdir",
+        "/tmp/c10-k-replay-cpp-20261030-r1-obj",
+        "-o",
+        "sim",
+        "-CFLAGS",
+        "-std=c++20 -O2",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/baseline.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/c10_k_replay_compute.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_exact.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_apm.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/rtl/c10_compute_compare.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/tests/c10_k_replay_compare.cpp"
+      ],
+      "log_sha256": "30fb755e3834adcc2129f29b541fd250e4bc480942088759590783ff949913d3"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 1.265,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/verilator_cpp",
+        "--",
+        "timeout",
+        "30s",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "/tmp/c10-k-replay-cpp-20261030-r1-obj/sim"
+      ],
+      "log_sha256": "6a0016c5efce842f99b01cd68518c6734a8ba4054541506194c4eda83c2275d8"
+    }
+  ],
+  "marker": "C10_K_REPLAY_CPP_PASS comparisons=416 commands=15/15 outputs=416/416 feeds=7283/14561 stalls=268/255 cycles=19453",
+  "candidate_sha256": "8833f810a159a0d85255dc00dfa1ca3fd29d941cfd705eab0e388a2e5b58e32d",
+  "scope": "416 baseline/candidate packets plus independent exact32 numeric oracle; 3modes,K1/2/33/2304,partial shapes,independent backpressure,midfeed and blocked-output reset. No actual frontend or Full74 qualification.",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\baseline.sv": "543eb5bf96d429fc3050e5736d01306ffb5d6725a01c172de88940f15c47cb5b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\k_replay_r1\\compute\\c10_k_replay_compute.sv": "8833f810a159a0d85255dc00dfa1ca3fd29d941cfd705eab0e388a2e5b58e32d",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_compute_compare.sv": "a3ae1bda9f99a2e57865808cf6c1a627816d01a61d79eda44776e3968253f2ad",
+    "A:\\PDS-D750-175-camera-touch\\tests\\c10_k_replay_compare.cpp": "882c431470ff753ba9b2a97930d41c4508f393086d46bd0638a9fa4235a4b8e4"
+  },
+  "obj": "/tmp/c10-k-replay-cpp-20261030-r1-obj",
+  "sv_timed_task_crosscheck": "BLOCKED_HOST_SIGILL_IN_GENERATED_COROUTINE_NOT_NUMERICAL_RTL_FAILURE",
+  "original_host_failures": {
+    "verilator": {
+      "status": "FAIL",
+      "exit_code": 4,
+      "seconds": 0.266,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/verilator",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "120s",
+        "/tmp/c10-k-replay-20261030-r1-obj/sim"
+      ],
+      "log_sha256": "bfea00919d7bc54ffeeb4092a6f3733669ac074bf814ecc497389c7e34ac2a06"
+    },
+    "verilator_o2": {
+      "status": "FAIL",
+      "exit_code": 4,
+      "seconds": 0.25,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/verilator_o2",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "120s",
+        "/tmp/c10-k-replay-20261030-r2-obj/sim"
+      ],
+      "log_sha256": "bfea00919d7bc54ffeeb4092a6f3733669ac074bf814ecc497389c7e34ac2a06"
+    },
+    "verilator_noinline": {
+      "status": "FAIL",
+      "exit_code": 4,
+      "seconds": 0.313,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/verilator_noinline",
+        "--",
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "120s",
+        "/tmp/c10-k-replay-20261030-r3-obj/sim"
+      ],
+      "log_sha256": "bfea00919d7bc54ffeeb4092a6f3733669ac074bf814ecc497389c7e34ac2a06"
+    }
+  }
+}

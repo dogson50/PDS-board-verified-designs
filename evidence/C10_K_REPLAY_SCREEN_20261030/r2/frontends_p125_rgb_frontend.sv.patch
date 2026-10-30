@@ -1,0 +1,61 @@
+--- frozen/p125_rgb_frontend.sv
++++ isolated/p125_rgb_frontend.sv
+@@ -64,7 +64,7 @@
+  wire put=s_valid&&s_ready;
+  wire[AA-1:0]wa=AA'(fill_stripe[0]*GROUPS+fill_group);
+  localparam CMD=0,FEED=1,FINISH=2;
+- logic[1:0]state;logic[(OT<2?1:$clog2(OT))-1:0]nt;
++ logic replay_pass;logic[1:0]state;logic[(OT<2?1:$clog2(OT))-1:0]nt;
+  logic[$clog2(KSIZE):0]read_k;logic rd_valid;
+  logic[3:0]byte_q;logic[7:0]aq[0:63];logic[127:0]bq0,bq1;
+  wire cmdready,cmdlegal,inready,cv,ov,oidle;
+@@ -74,7 +74,7 @@
+  wire rd=(state==FEED)&&(read_k<KSIZE)&&(!rd_valid||inready);
+  wire feed=rd_valid&&inready;
+  wire last_feed=feed&&(read_k==KSIZE)&&!rd;
+- wire release_bank=last_feed&&(nt==OT-1);
++ wire release_bank=last_feed&&replay_pass&&(nt==OT-1);
+  wire fill_complete=put&&(fill_group==GROUPS-1)&&(fill_pixel+4>=fill_m);
+  wire[AA-1:0]ra=AA'(bank*GROUPS+(read_k/3));
+  wire[BA-1:0]br=BA'(nt*KSIZE+read_k);
+@@ -143,7 +143,7 @@
+  always_ff@(posedge clk)begin
+   if(!rst_n)begin
+    fill_stripe<=0;exec_stripe<=0;fill_pixel<=0;fill_group<=0;ready_bank<=0;
+-   input_count<=0;state<=CMD;nt<=0;read_k<=0;rd_valid<=0;protocol_error<=0;
++   input_count<=0;state<=CMD;nt<=0;read_k<=0;replay_pass<=0;rd_valid<=0;protocol_error<=0;
+    input_words<=0;issued_reads<=0;output_words<=0;credit_wait<=0;done<=0;
+   end else begin
+    if(put)begin
+@@ -159,13 +159,16 @@
+    if(fill_complete)ready_bank[fill_stripe[0]]<=1;
+    if(release_bank)ready_bank[bank]<=0;
+    if(s_valid&&!s_ready)credit_wait<=credit_wait+1;
+-   if(cv&&cmdready)begin state<=FEED;read_k<=0;end
++   if(cv&&cmdready)begin state<=FEED;read_k<=0;replay_pass<=0;end
+    if(rd)begin read_k<=read_k+1;byte_q<=4'(read_k%3);issued_reads<=issued_reads+1;end
+    if(rd||inready)rd_valid<=rd;
+    if(last_feed)begin
+-    state<=CMD;
+-    if(nt==OT-1)begin nt<=0;exec_stripe<=exec_stripe+1;end
+-    else nt<=nt+1;
++    if(!replay_pass)begin read_k<=0;replay_pass<=1;end
++    else begin
++     replay_pass<=0;state<=CMD;
++     if(nt==OT-1)begin nt<=0;exec_stripe<=exec_stripe+1;end
++     else nt<=nt+1;
++    end
+    end
+    if(m_valid&&m_ready)begin
+     output_words<=output_words+1;
+@@ -173,4 +176,10 @@
+    end
+   end
+  end
++`ifndef SYNTHESIS
++ always@(posedge clk)if(rst_n)begin
++  if(state==FEED&&!ready_bank[bank])$fatal(1,"RGB replay lost A owner");
++  if(release_bank&&!replay_pass)$fatal(1,"RGB premature bank release");
++ end
++`endif
+ endmodule

@@ -1,0 +1,31 @@
+{
+  "status": "PASS_PROCESS_ONLY",
+  "exit_code": 0,
+  "seconds": 22.438,
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--",
+    "verilator",
+    "--binary",
+    "--timing",
+    "--assert",
+    "-Wno-fatal",
+    "-j",
+    "2",
+    "--top-module",
+    "tb_c10_k_replay",
+    "-Mdir",
+    "/tmp/c10-k-replay-20261030-r1-obj",
+    "-o",
+    "sim",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/baseline.sv",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/c10_k_replay_compute.sv",
+    "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_exact.sv",
+    "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_apm.sv",
+    "/mnt/a/pango/PDS_2025.2-ads/arch/vendor/pango/verilog/simulation/GTP_GRS.v",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/k_replay_r1/compute/tb.sv"
+  ],
+  "log_sha256": "db0050db9c624ca05e5ebbbcd3f55a06a4559035343cf2e0cf653a05c6bdc36b"
+}
