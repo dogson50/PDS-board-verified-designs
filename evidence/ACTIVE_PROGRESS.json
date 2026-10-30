@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-30T21:55:00+08:00",
+  "updated_at": "2026-10-30T22:26:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "NATIVE_ROUTE_PRESERVED_CDC_STA_AND_REAL_CPU_CLOSURE",
@@ -29,8 +29,10 @@
     "optimized_fast_cpu_npu_hold_ns":[0.009,0.015],
     "optimized_ddr_phy_min_setup_hold_ns":[0.042,0.010],
     "sta_matrix":"evidence/C10_VISION_CLOSURE_20261030/STA_CLOSURE_MATRIX.json",
-    "runtime_rearm":"PASS_TWO_TOOL_ISOLATED_REAL_WRITER_DMA_DDR; native endpoint/CPU integration not yet validated, routed RTL unchanged",
-    "next_fix":"integrate isolated native runtime drain/rearm; external IO timing contracts remain bitstream blocker",
+    "runtime_rearm":"PASS_REAL_D750_FREERTOS_TWO_SAME_INPUT_FULL74_FRAMES_148_OPS_126_CONV_8_DETECTIONS_148_IRQ_EOI; static DDR not reloaded and produced tensors poisoned between frames; SIM_ONLY new isolated RTL not physically qualified",
+    "runtime_rearm_evidence":"evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json",
+    "runtime_rearm_cpu_npu_cycles":[163480336,65392135],
+    "next_fix":"repair four proven missing RGMII TX pad bindings in isolated FDC and physically reimplement; external IO timing contracts remain bitstream blocker",
     "modified_rtl_route_sta":"NEW_IRQ_ROUTE_AND_REPORTED_MULTICORNER_PASS_IO_NOT_SIGNED_OFF",
     "board":"NOT_RUN"
   },
@@ -90,7 +92,7 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {"status":"RUNNING","kind":"MATCHED_NEW_IRQ_ROUTED_MULTICORNER_STA","external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/implementation_r1/constrained/route_timing","heavy_workloads":"ONE_AT_MOST; CPU175 PDS GUI63304 preserved","original_route_immutable":true,"prior_resta":"resta_r5 COMPLETE; new IRQ Route now separately PASS, no inherited STA signoff"},
+  "active_run": null,
   "vision_native_cleanup": {"status":"PASS_WHITELIST_AND_READONLY_POST_AUDIT","removed_files":86,"removed_logical_bytes":3416440,"removed_allocated_bytes":3653632,"ext4_free_increase_bytes":3653632,"windows_released_bytes":null,"retained_files_rehashed":68,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json","audit":"evidence/EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json","final_observed_free_bytes":{"A":220953538560,"C":46276972544,"D":80963457024},"volume_deltas_not_attributed_to_cleanup":true},
   "folded_soc_synthesis": {"status":"PASS_SYNTHESIS_INIT_NOT_ROUTE_STA","seconds":892.266,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json","resources":{"lut":113698,"ff":124171,"drm":392.5,"lutram":9521,"apm":313},"deltas":{"lut":11380,"ff":23452,"drm":0,"lutram":0,"apm":-256},"ram_hierarchy_changes":0,"boot_init_used_words":13354,"boot_init_evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/BOOT_INIT_AUDIT.json","same_domain_setup_estimate_ns":{"cpu125":0.592,"npu50":8.994},"ddr_state_window_bytes":{"read":25025088,"write":40198400,"equal_baseline":true},"place":"PASS_PLACE_ONLY_PHYSICAL_GAIN_REJECTED","route":"NOT_RUN_REJECTED"},
   "folded_physical_decision": {
@@ -240,15 +242,15 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "Original native SoC actual Route PASS at241.5DRM/156APM, not global STA PASS. CDC and DDR PHY routed Hold plus IO classification require closure; old rejected physical candidates are historical only",
-    "Real CPU/native op0 and op1 numerical outputs passed, then persistent level IRQ caused foreground starvation. Isolated completion-W1C/ISR fix under directed validation; no CPU native Full74 PASS yet",
-    "Same-run FreeRTOS/SD full model/native Full74, continuous frames and actual Camera/HDMI results remain pending. Independent completed SD load is not repeated or combined into system PASS",
-    "DDR PHY SERDES edge/MCP provenance and external IO requirements still need verified contracts. No fictitious exception, PHY phase change or new bitstream qualification",
+    "Matched new-IRQ SoC Route and actual Hold Optimize complete at241.5DRM/156APM; explicit corrected Slow/Fast reported checks zero failures. External IO contracts and independent DRC remain open; not complete STA signoff",
+    "Real D750/Cache/FreeRTOS native Full74 and RRESP/BRESP fail-closed tests PASS. New isolated same-input two-frame rearm also PASS, but cannot inherit routed IRQ physical qualification",
+    "Same-run FreeRTOS/FatFs/SD fragment -> native op0/op1 with BRESP/CRC rejection PASS; full SD model -> Full74, dynamic Camera/HDMI and BOARD remain PENDING",
+    "Four RGMII TXD pins are unbound and differ from historical board assignments. Isolated physical correction required; TX pad clock/output delay, PHY delay bounds and PCB skew also remain unsigned. No fabricated IO delays",
     "Final face checkpoint is missing; current80-class reference workload is not face detection or board evidence"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Native CPU r1: op0/op1 Golden passed, then op1_visible IRQ remained high, repeated EOI starved task. Initial test ROM omission and compile-port failure preserved separately; no false Full74 PASS.",
-  "next_action": "Validate completion pending/W1C and ISR source ACK, run new native CPU Graph74; bound exact RGMII/FIFO crossings on same routed copy and retain real DDR PHY hold failures for edge-contract review. Merge only validated isolated fixes before necessary reimplementation.",
+  "last_failure": "Pin repair r1 Map rejected define_attribute in SCF after12s; proves physical bindings require the FDC compile entry. Original failed logs preserved. Native rearm declaration failure resolved and two-frame CPU qualification PASS.",
+  "next_action": "Restore four independently corroborated RGMII TXD pad bindings via isolated FDC and necessary reimplementation; no RTL/Boot/PLL changes or repeated Full74. Keep new rearm RTL qualification separate.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

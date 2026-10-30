@@ -1,6 +1,7 @@
 """Collect existing physical and SD results; never launch an EDA/test process."""
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import run as c
 import timing
@@ -25,7 +26,9 @@ def main():
         for check in ['mpw','skew','path_max_skew']:
             path=root/('report_timing_'+corner+'_'+check+'.db')
             tables=timing.tables(path)
-            rows=[r for t in tables for r in t['rows']]
+            # The first table is the actual summary. Nested path-detail tables
+            # stay in the immutable external timing DB, not the progress JSON.
+            rows=tables[0]['rows']
             extras[corner+'/'+check]={'sha256':c.sha(path),'path':str(path),'rows':rows}
     fmax=root/'report_timing_fmax.db'
     extras['fmax']={'sha256':c.sha(fmax),'path':str(fmax),'tables':timing.tables(fmax)}
@@ -70,7 +73,18 @@ def main():
             'constraint_entry':'Final STA explicitly sources exact CDC boundaries after open_design route_optimize. SCF Map did not replace the external Place embedded timing. No persistence or green default GUI claim.',
             'io_issues':{'no_input_delay':47,'no_output_delay':112,'audit':'IO_AUDIT.json','status':'NO_WAIVERS_ADDED_EXTERNAL_CONTRACT_REVIEW_REQUIRED'},
             'bitstream':'NOT_GENERATED_IO_AND_DRC_SIGNOFF_REQUIRED','board':'NOT_RUN'}
-    c.write(c.EVIDENCE/'STA_CLOSURE_MATRIX.json',result)
+    matrix_file=c.EVIDENCE/'STA_CLOSURE_MATRIX.json'
+    archive=c.OUT/'evidence_archive/STA_CLOSURE_MATRIX_verbose.json'
+    if matrix_file.exists() and matrix_file.stat().st_size>1024*1024:
+        archive.parent.mkdir(exist_ok=True)
+        if not archive.exists():
+            shutil.copy2(matrix_file,archive)
+        if c.sha(archive)!=c.sha(matrix_file):
+            raise RuntimeError('verbose matrix archive mismatch')
+    if archive.exists():
+        result['verbose_collector_archive']={'path':str(archive),'sha256':c.sha(archive),
+                                             'reason':'Initial collector included nested raw path tables; no PDS/test rerun'}
+    c.write(matrix_file,result)
     sd=[]
     for mode in range(3):
         record=c.read(c.EVIDENCE/('SD_NATIVE_R2_MODE%d.json'%mode))

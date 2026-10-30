@@ -1,0 +1,103 @@
+{
+  "status": "PASS_MODELSIM_REAL_ENDPOINT_CONTROL",
+  "exit_code": 0,
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-30T22:01:39.663742+08:00",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\p125_mirror_writeback.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_config.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_kernel.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_map.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_rowtile_core.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\vision_soc_endpoint.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_vector_ops.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_write_bridge.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\control_modelsim_r3\\bbl_npu_yolo_post_candidate.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\post_dfl16_pipeline.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\post_tile_ram128.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\p125_unified_tagged_read_engine.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_camera_reader.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_frozen_ingress.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_ingress_mirrors.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\axi_cdc_channel.sv",
+        "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\async_fifo_gray.sv",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_mmio_cdc.sv",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v",
+        "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v",
+        "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_frame_rearm.sv",
+        "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_events.sv",
+        "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_cdc.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\control2\\tb_control.sv"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T22:01:39.709988+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "1f1434bc2684b16c70730148c717f9ed315f60c725f9a6488cc92681bcd9d1b1"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_control",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\control2\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-30T22:01:39.829511+08:00",
+      "exit_code": 0,
+      "seconds": 2.031,
+      "log_sha256": "2bd7f1a6e38b6f4b86c06f7b4492e9ec8add2971cbd96716cac8e85f05e15f5b"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_config.sv": "e9946d8c66f9e2bbbd6843cd1242e789a433906e8068ba742c99572d3047098f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_kernel.sv": "bcefad142c7c07ec504bebe9a2f1c3f475f1f5ff5759e767a0603956ed2da80a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_map.sv": "b9959df12a0dc22341eb721c108f1719d59e9cc9ffac747f9d186fcb9faab107",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_rowtile_core.sv": "43d0605cd3777bcb43db9384300fbe7ceba78bf81c9293da4af8863cd3c685f5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\vision_soc_endpoint.sv": "5f38c208a03ded16639c1f67875b8e54f96c578782af30b07d30c7ed5a02317a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_vector_ops.sv": "17871b5b3fdf3ff2113660b480ebab8424d310a7b6879ec849c7b35f91374fc6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\control_modelsim_r3\\bbl_npu_yolo_post_candidate.sv": "7e4ac257e47644fc6ffeaabdc8d8346a15b5d5f7fb26b302721d3f0e67a50313",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\post_dfl16_pipeline.sv": "98dda33ee30fb2ba537acb8fe3408970670ba8e214a6d0c75c05b55c16937377",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\post_tile_ram128.sv": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\source\\p125_unified_tagged_read_engine.sv": "e9f8ecf6c48bb8b5960bbd5dc69dfdb07495b4cad220582729961c888f8b38f6",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_camera_reader.sv": "16c11916719118ed1b7e6d3e3a6fe6b66bb66256edd3a9578bfc96384cad7b34",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_frozen_ingress.sv": "e3d11e41b8d505100daf12deae399a2d68f62c4386009e79056c7880755371cd",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_ingress_mirrors.sv": "36564c0b6392d9f593059e91b19f890f857f654632c138416d7e19f4501a9702",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_mmio_cdc.sv": "31180d1854bb777f96288c8e4d15f900734a954b7c9459ab652480ec090bcf69",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_APM_E2.v": "7211b9646140c6c7fc0c261a3fe2ee599b538f39d0714bcb9ff5ec0caee007de",
+    "A:\\pango\\PDS_2025.2-ads\\arch\\vendor\\pango\\verilog\\simulation\\GTP_GRS.v": "dae720bcc467ddb4ff99f2753368934e2649b87f6ac63b8a0d7219699bac1dec",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_frame_rearm.sv": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_events.sv": "8ffb21c0a540e8da961dd51d509cbd5a6dcee098585749145ad598e0dfb147f8",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\vision_irq_cdc.sv": "76c7c38e408f48b13c1d765bd9ff79b5a127179c27fa20037f292d1b260b2818",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\native_rearm_r1\\control2\\tb_control.sv": "233f811d92eacb67ec0a93b51adeb9ddeaa6ad157fef0ab85de224365e3fe10b"
+  }
+}

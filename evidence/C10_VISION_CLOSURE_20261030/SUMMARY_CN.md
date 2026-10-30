@@ -11,5 +11,7 @@
 - SCF Map96条约束零诊断，但复用外部Place仍继承旧时序；最终同源STA明确source精确CDC/IRQ约束。空RCF及所有失败入口保留。47/112项IO delay仍需按真实外部合同签核，不能把报告零失败等同完整STA/bitstream资格。
 - 同次真实D750/FreeRTOS/FatFs→SD引脚/共享DMA→1536B(DATA1024+ZERO512)→CPU uncached CRC→native op0/op1原Golden通过；BRESP与CRC破坏均在计算前拒绝。其他模型/Bias/Camera仍SIM_ONLY，非同次完整SD→Full74或BOARD。首轮host遗漏3ns卡事件仅修精确事件调度，同RTL/固件不变。见`SD_NATIVE_SUITE.json`。
 - 优化后物理ADF：`f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。完整矩阵与原始数据库/约束SHA见`STA_CLOSURE_MATRIX.json`；不得把该物理资格继承给后续rearm原型。
+- 新50313703隔离rearm：真实D750/Cache/FreeRTOS两次相同原始输入Full74通过，148算子/126卷积/8检测、1,887,200组RAW/Quant/Activation、8,742,912,000 MAC；163,480,336 CPU周期、65,392,135 NPU周期，AW=B238290、IRQ/EOI148。帧间毒化中间Tensor，静态权重/Camera CRC不变且不重载，CPU/DDR/共享DMA不复位。四相排空/ACK/reset原型两工具通过；仍为SIM_ONLY相同输入，非动态Camera、SD同次全图或物理rearm签核。
+- 只读管脚审查发现新旧native的4位TXD未约束，实际在J19/AD24/U26/Y2；两份历史板级约束均为E20/B21/C21/D21，目标脚空闲。原Route保持成功但禁止据此上板。`POSTROUTE_AUDIT.json`保留原证据；独立修复进行中，不更改V1。PDS当前workspace没有公开DRC命令，不将私有check函数或退出0冒充DRC PASS。
 
 入口：`experiments/vision_closure/README.md`；完整输入/固件/工具/源码SHA、首故障及结果见`CPU_QUALIFICATION.json`、`DIRECTED.json`。原始数据库和日志位于`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1`。

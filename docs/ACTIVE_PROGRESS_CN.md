@@ -2,6 +2,8 @@
 
 ## 当前冲刺：新IRQ布线后双角检查及FreeRTOS SD片段闭环
 
+隔离native rearm两帧已完整通过：真实D750/FreeRTOS连续148算子、126卷积、8检测、IRQ/EOI148，65,392,135 NPU周期；中间Tensor帧间毒化、静态权重和Camera保留CRC，CPU/DDR/共享DMA不复位。仅同输入SIM_ONLY两帧资格，不继承原Route/STA，也非动态Camera或同次全SD模型。新增只读审查发现4位RGMII TXD无管脚约束，实际与历史板级引脚不符；当前Route不能用于上板，正在隔离修复FDC入口。详见`NATIVE_REARM_CPU.json`、`POSTROUTE_AUDIT.json`。
+
 新IRQ版本完成整机综合、Boot INIT实际RAM解码及自己的Route：54391LUT、46859FF、241.5DRM、156APM、5501LUTRAM，相对原native减少325LUT/1118FF。唯一Seed5/decon1 Place最坏256.56→272.75%、超100/200窗口35/6→41/8，线长755841→726245；不宣称物理优化收益。新Route270.797秒、0未布线/0过用；一次真实Hold Optimize95.266秒后，显式加载精确CDC约束的Slow/Fast Setup/Hold/Recovery/Removal、脉宽与最大偏斜检查均零失败。CPU/NPU慢角Setup +0.275/+1.048ns，快角Hold +0.009/+0.015ns；DDR PHY快角Hold最差-0.829→+0.010ns，DDR慢角最紧Setup +0.042ns。没有改PHY相位、multicycle或频率。优化后ADF SHA `f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。
 
 SCF精确综合对象96条约束通过Map零诊断，但外部Place仍带旧时序；最终STA会话明确source已验证CDC/IRQ约束，不假定持久化成功。现仍有47/112项缺input/output delay，RGMII TX及外部IO合同未闭合，故不是完整STA签核，不生成bitstream/不上板。精炼对照见`STA_CLOSURE_MATRIX.json`。真实FreeRTOS/FatFs→SD→1536B DATA/ZERO→native op0/op1及BRESP/CRC两负向全部通过；1024B实际SD数据+512B显式ZERO，CPU uncached读回CRC，其他模型/Bias/Camera仍SIM_ONLY。首轮跳过卡模型3ns事件的失败完整保留，只修host调度，无RTL/固件/Golden改动。见`SD_NATIVE_SUITE.json`。
