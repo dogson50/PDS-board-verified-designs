@@ -23,6 +23,7 @@ module vision_rowtile_core #(parameter LUT_FILE="silu.mem",
  output wire obs_valid,output wire[31:0]obs_pixel,
  output wire[511:0]obs_raw,output wire[127:0]obs_quant,obs_activated,
  output reg[63:0]cycles,feed_ticks,useful_products,
+ output wire[10:0]active_products,
  output reg[31:0]read_bytes,write_bytes,read_commands,write_commands,read_wait,write_wait
 );
  localparam IDLE=0,BCMD=1,BDATA=2,ICMD=3,IDATA=4,CHECK=5,RCMD=6,RDATA=7,
@@ -94,6 +95,7 @@ module vision_rowtile_core #(parameter LUT_FILE="silu.mem",
  (* syn_ramstyle="block_ram" *)reg[127:0]b_mem[0:2303];
  reg[127:0]b_q;
  wire issue=state==EXEC&&ki<ksize;
+ assign active_products=issue?11'((x+LANES<=ow?LANES:ow-x)*n):11'd0;
  always@(posedge clock)begin
   if(b_we)b_mem[b_wa]<=rd_data;
   if(issue)b_q<=b_mem[ki];

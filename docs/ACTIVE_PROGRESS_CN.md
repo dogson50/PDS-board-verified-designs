@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：专用M16新Graph74通过，继续native集成
+## 当前结论：原始Camera/native DMA新Full74通过，整机综合中
+
+隔离native endpoint复用原MMIO CDC、Camera reader/ingress、mirror、writer和post，已取得74/63/4完整通过；TILE4与中间Tensor无预载，原始RGB经真实预处理生成，7,782,400B逐地址核对。RAW/Quant/Activation全量、4条真实检测、4,371,456,000实际MAC、AW/B=119106/119106；RRESP/BRESP均fail closed。32,566,571 NPU周期，仅SIM_ONLY输入/静态模型及RTL_DDR_MODEL，不含真实CPU执行或SD加载。两工具MMIO异常/reset一致；endpoint模块实测29205LUT/17024FF/77.5DRM/152APM/4183LUTRAM。正在进行唯一一次完整SoC综合，CPU/Cache/Boot/DDR/外设/PLL/FDC源保持原SHA，不以模块加减投影整机。原392.5DRM/297.40%物理参照不变；新Place/Route/STA/bitstream/BOARD尚无资格。
+
+首轮native原始失败是K27尾部432B经32B native读的16B物理补齐区未初始化，显式ZERO后全图通过；不修改Golden或读范围断言。ModelSim原reader/post的前置引用声明仅在隔离副本前移，表达式/时钟/状态不变；退出证据文件缺失首因亦保留，修复testbench正常退出标记后两工具通过。见`evidence/C10_VISION_NATIVE_20261030`。
+
+## 前一阶段：专用M16新Graph74通过
 
 新图kernel完成74/63/4，全部RAW/Quant/Activation和DDR输出相等，生产post读取DUT六个Head；无中间答案预载。31900342周期、118631472B图读写，post另1209600B，仅SIM_ONLY逻辑传输。22例非卷积两工具精确一致，ModelSim厂商APM验证Concat/op37/非激活Head及错误。图kernel真实PDS为12098LUT/3577FF/59.5DRM/135APM/0LUTRAM，Setup/Hold综合估计+1.071/+0.619ns。未接CPU/共享DMA/CDC/原始Camera，无新整机或物理资格，不投影SoC收益。ADR-04及证据`evidence/C10_VISION_GRAPH_20261030/RESULT.json`；下一项原接口适配，正式RTL不变。
 

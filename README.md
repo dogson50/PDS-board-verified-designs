@@ -2,7 +2,7 @@
 
 **长期架构入口**：[ARCHITECTURE.md](ARCHITECTURE.md) — 系统不变量、可变的 NPU/SoC 设计空间、模型/性能/物理门禁与基于证据的 ADR 变更机制。该文档是架构基线，不是已经完成的 RTL 或自动执行授权。
 
-当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。[局部行复用Tile原型](evidence/C10_VISION_ROWTILE_20261030/SUMMARY_CN.md)完成52480项独立数值核对、ModelSim/Verilator周期及DDR事务一致，并取得一次真实模块PDS：LUT11366、FF3354、DRM61.5、APM163。行复用思路保留，r1因非MAC地址算术额外占35APM、超过预设上限而不进入整机；未修改正式RTL或启动Place/Route。当前80类bus.jpg权重仍仅为参考，没有最终人脸资格。[K Replay](evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json)最终Full74超时，不再重试。
+当前开发分支为`feat/d750-soc-p125-c10-integration`，目标CPU125/NPU50、`ENABLE_NPU=1`。四候选两工具与真实PDS筛选后，[专用行复用图kernel](evidence/C10_VISION_GRAPH_20261030/SUMMARY_CN.md)已完成新74/63/4；[native候选](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)进一步通过原始RGB预处理、MMIO CDC、生产共享DMA/AXI DDR全图、RAW/Quant/Activation及真实post。endpoint实测29205LUT/17024FF/77.5DRM/152APM，唯一整机综合进行中，尚无新Place/Route资格。上述仍是SIM_ONLY输入与RTL_DDR_MODEL，不是新CPU/SD同次推理或板测；正式RTL未替换。当前80类bus.jpg权重仅为参考，没有最终人脸资格。[K Replay](evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json)最终Full74超时，不再重试。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
 

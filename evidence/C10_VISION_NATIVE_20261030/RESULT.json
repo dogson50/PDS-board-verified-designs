@@ -1,0 +1,83 @@
+{
+  "decision": "KEEP_NATIVE_M16_FOR_WHOLE_SOC_PHYSICAL_SCREEN",
+  "scope": "SIM_ONLY_RAW_CAMERA_STATIC_MODEL_AND_RTL_NATIVE_DMA_AXI_DDR_NOT_CPU_SD_OR_BOARD",
+  "full74": {
+    "ops": 74,
+    "conv": 63,
+    "detections": 4,
+    "npu_cycles": 32566571,
+    "ui_cycles": 81416428,
+    "read_bytes": 103668288,
+    "write_bytes": 25337600,
+    "AR": 221543,
+    "AW": 119106,
+    "B": 119106,
+    "raw_words": 943600,
+    "products": 4371456000,
+    "W_stalls": 863523,
+    "R_stalls": 0
+  },
+  "full74_seconds": 285.547,
+  "input_qualification": "raw Camera and static payload only; original RTL produced TILE4/resize; no intermediate preload",
+  "model_and_fixtures_postrun_match_prior_frozen_manifest": {
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_graph.json": "872747282403df1ad27063f6e2f43a41f1202a974a5c8c6c3aebd942555c0377",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_model.hex": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_reference.bin": "1e218ae07315eec888d7ace1d7a503553516fe1f7d8f4be1e1a8932ee336ba8a",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\RAW_ORACLE.json": "a98eb012210da19ecf77fc06c1d6f0df344befeabfeae15c54ae69a6233bfd2c",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_raw_int32.bin": "34f3a197648e549622115f747d241e3e3f595da01009a5dc7ad5e1b41392053e",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\full_quant_reference.bin": "4f4e37f7bb94bbc271bb41c2c9f9d4a6f38f45a763dc10fafe737343a3142995",
+    "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_post_reference.json": "cd58b5fd250b4b963ad8a5bc15f1e1a497485a510a62bc79a0550309650a2839"
+  },
+  "fixture_manifest_sha256": "cb41759ad95da11efcbd75cfa3f4c876dd13a9b07a240824305cccd7184857ee",
+  "bridge_cross_tool_exact": true,
+  "control_cross_tool_exact": true,
+  "RRESP_BRESP_fail_closed": true,
+  "endpoint_pds": {
+    "lut": 29205.0,
+    "ff": 17024.0,
+    "lutram": 4183.0,
+    "drm": 77.5,
+    "apm": 152.0
+  },
+  "exclusive_model_seconds_at_50MHz_not_board": 0.65133142,
+  "mac_utilization": 0.5243413560488146,
+  "logical_graph_no_native_cycles": 31900342,
+  "native_cycle_delta": 666229,
+  "native_cycle_delta_percent": 2.08846977251842,
+  "full_pipeline": {
+    "new_cpu_execution": "PENDING",
+    "SD_load_then_new_graph": "PENDING",
+    "continuous_frames": "PENDING",
+    "camera_HDMI_board": "PENDING",
+    "route_STA_bitstream": "PENDING"
+  },
+  "frozen_physical_baseline": {
+    "lut": 102318,
+    "ff": 100719,
+    "drm": 392.5,
+    "apm": 569,
+    "lutram": 9521,
+    "worst_congestion_percent": 297.4,
+    "over100": 82,
+    "over200": 21,
+    "wire_length": 2499214
+  },
+  "evidence_sha256": {
+    "BRIDGE_MODELSIM_r2.json": "13e9751b557a043f53e3ce4b9a6d387efb79ce39b3500023bb55f4dd6960fa86",
+    "BRIDGE_VERILATOR_r1.json": "82ec0d9c5c9da0042d517a544bd9dd237ea628ba854fcfb6d90cc201f57421c9",
+    "CONTROL_MODELSIM_r3.json": "e699d300cc3529e584ea43f99d2a6b3657eaeb108049b68bd0509bde52889550",
+    "CONTROL_VERILATOR_r3.json": "ff218e6cab88b62c647ede1a7ae6a36ceeaf4fa3aa104f15b711c5fc07898758",
+    "ENDPOINT_SYNTHESIS.json": "bf85f49e767850363ceb44b7cac9ba52f2fb73a65b53baab0e117e98d8ca19f0",
+    "FIRMWARE_BUILD.json": "9ff768030d2325860f0564dbf164a130848187463397723f769e9629e5fb266c",
+    "NATIVE_r2_fault1.json": "bf8de04ef6eb05ff6dffbc0e4475f4e368ed5e9b26687d694ae7b800ae5b70e6",
+    "NATIVE_r2_fault2.json": "4dcf959ef1370e365c656ba18aa7c4f0ec7a10455a4ba801c86ffb5bd90d2e4c",
+    "NATIVE_r3_fault0.json": "f8f3a59edc613f77d98add87f2cda51ef72c28c5573289a4418315e4ecfebf41",
+    "NATIVE_r3_fault1.json": "ac44bf5f7a8b3d4b5440219a4c268456f6ac375804dc791ee3407668d6fd5d96",
+    "NATIVE_r3_fault2.json": "599dd7f513e5871d173c1c92cf96c06e4f8699bc675d44a2e6e6ac163fac7948"
+  },
+  "external_root": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1",
+  "production_sources_changed": false,
+  "soc_synthesis": "PENDING_NOT_QUALIFIED",
+  "boot_init": "PENDING_NOT_QUALIFIED",
+  "place": "PENDING_NOT_QUALIFIED"
+}

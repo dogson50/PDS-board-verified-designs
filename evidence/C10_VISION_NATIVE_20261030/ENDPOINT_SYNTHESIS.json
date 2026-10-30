@@ -1,0 +1,3254 @@
+{
+  "status": "PASS_PDS_NATIVE_ENDPOINT_NOT_SOC",
+  "resources": {
+    "lut": 29205.0,
+    "ff": 17024.0,
+    "lutram": 4183.0,
+    "drm": 77.5,
+    "apm": 152.0
+  },
+  "step": {
+    "status": "PASS_PROCESS_ONLY",
+    "exit_code": 0,
+    "seconds": 198.641,
+    "command": [
+      "A:\\pango\\PDS_2025.2-ads\\bin\\pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\run.tcl"
+    ],
+    "log_sha256": "57f256b4af661cfa65e2acb4fe5b6f41c2f46f67452402de26eec949728a006e"
+  },
+  "sources": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_config.sv": "e9946d8c66f9e2bbbd6843cd1242e789a433906e8068ba742c99572d3047098f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\vision_graph_kernel.sv": "8867b672945bd8890f434dca20f575798e7c3d6352d4d7f31a9e81930f071058",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_graph_map.sv": "b9959df12a0dc22341eb721c108f1719d59e9cc9ffac747f9d186fcb9faab107",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\vision_rowtile_core.sv": "46cee31410cd41f32734250b6bcf5d652bd89d2ce7295fedf58ff2fccc4699c2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_soc_endpoint.sv": "4eb3efd7c915c709b191407ad7592a57e99477b9383fd982626f4e492f55b4af",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_vector_ops.sv": "17871b5b3fdf3ff2113660b480ebab8424d310a7b6879ec849c7b35f91374fc6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\native_r3\\source\\p125_mirror_writeback.sv": "e69b2ac7cf8ad612014e17aa16ed0f101c4a1f47925175f4da1a140e6438d59b",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\p125_post_stream.sv": "d55d21c394b3135151357256efed0b87c8d88e9ded828db127e229fa658832e7",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\bbl_npu_yolo_post_candidate.sv": "c6780aa3d8d70dfa20e3dff5829354b281750ac068c1d9e1c683f8dd98872183",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\post_dfl16_pipeline.sv": "14928dab6fd266c4b04dd51fe5409ff1b405747ca481943263e9d08c5aa659dd",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\post_tile_ram128.sv": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_unified_tagged_read_engine.sv": "4aa65c57a42297a08fbe0de9d129748afe6a3cb699ce74c9e56092bb9eae2de4",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_camera_reader.sv": "16c11916719118ed1b7e6d3e3a6fe6b66bb66256edd3a9578bfc96384cad7b34",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_frozen_ingress.sv": "e3d11e41b8d505100daf12deae399a2d68f62c4386009e79056c7880755371cd",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_ingress_mirrors.sv": "36564c0b6392d9f593059e91b19f890f857f654632c138416d7e19f4501a9702",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\integration\\npu_mmio_cdc.sv": "31180d1854bb777f96288c8e4d15f900734a954b7c9459ab652480ec090bcf69",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\run.tcl": "3159793ae9868e1aaae91a4fe05f18fd59bcadc3002dbb6219b6aaa7498a1076",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\clocks.fdc": "3b1edb900cad33aa926ef379af78b3bd645feac66833119970b36de8109c1f6d"
+  },
+  "functional_result_sha256": "f8f3a59edc613f77d98add87f2cda51ef72c28c5573289a4418315e4ecfebf41",
+  "vm": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\prj_tasks\\syn_1\\synthesize\\p125_graph74_cpu_endpoint_syn.vm",
+    "sha256": "463a0d03362eebfbab29a172877cb0e16c11df31b44762712a1eba68a581108e"
+  },
+  "snr": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_native_r1\\endpoint_synth_r1\\prj_tasks\\syn_1\\synthesize\\p125_graph74_cpu_endpoint.snr",
+    "sha256": "ca802ce5f7d419aa0b0502c499dd42a1ef74ac8b565e30ddcde04ddc9dcda1a6"
+  },
+  "mapping": {
+    "top": "p125_graph74_cpu_endpoint",
+    "expanded_primitives": {
+      "GTP_GRS": 1,
+      "GTP_LUT6D": 4009,
+      "GTP_LUT6": 9956,
+      "GTP_LUT5": 2996,
+      "GTP_LUT3": 427,
+      "GTP_LUT2": 386,
+      "GTP_LUT4": 1030,
+      "GTP_MUX2LUT7": 2312,
+      "GTP_MUX2LUT8": 887,
+      "GTP_LUT6CARRY": 5528,
+      "GTP_DFF_R": 653,
+      "GTP_INBUF": 329,
+      "GTP_LUT1": 52,
+      "GTP_DFF_RE": 2082,
+      "GTP_DFF_S": 3,
+      "GTP_DFF_C": 1264,
+      "GTP_OUTBUF": 1314,
+      "GTP_DFF": 2588,
+      "GTP_DFF_SE": 3,
+      "GTP_DFF_CE": 6501,
+      "GTP_INV": 13,
+      "GTP_RAM32X2X4": 504,
+      "GTP_RAM32X2DP": 7,
+      "GTP_DFF_E": 3915,
+      "GTP_ROM64X1": 422,
+      "GTP_DRM18K_E1": 5,
+      "GTP_ROM32X1": 3,
+      "GTP_APM_E2": 152,
+      "GTP_DRM36K_E1": 75,
+      "GTP_RAM128X1DP": 3,
+      "GTP_DFF_PE": 15,
+      "GTP_RAM64X1X4": 884,
+      "GTP_RAM64X1DP": 6
+    },
+    "hierarchy": {
+      "vision_write_bridge": {
+        "local_primitives": {
+          "GTP_LUT6D": 9,
+          "GTP_LUT6": 146,
+          "GTP_LUT2": 1,
+          "GTP_LUT6CARRY": 69,
+          "GTP_LUT5": 11,
+          "GTP_LUT4": 6,
+          "GTP_DFF_RE": 183,
+          "GTP_DFF_SE": 2,
+          "GTP_DFF_R": 1
+        },
+        "children": {}
+      },
+      "p125_tagged_read_client": {
+        "local_primitives": {
+          "GTP_LUT6": 1,
+          "GTP_DFF_C": 2,
+          "GTP_LUT6D": 1,
+          "GTP_LUT3": 1
+        },
+        "children": {}
+      },
+      "p125_camera_reader": {
+        "local_primitives": {
+          "GTP_LUT6": 99,
+          "GTP_LUT6D": 41,
+          "GTP_LUT5": 56,
+          "GTP_LUT3": 4,
+          "GTP_LUT6CARRY": 58,
+          "GTP_LUT4": 5,
+          "GTP_LUT2": 1,
+          "GTP_DFF_RE": 170,
+          "GTP_DFF_R": 2,
+          "GTP_DFF": 1,
+          "GTP_LUT1": 1
+        },
+        "children": {
+          "p125_tagged_read_client": 1
+        }
+      },
+      "async_fifo_gray_2": {
+        "local_primitives": {
+          "GTP_LUT6D": 5,
+          "GTP_LUT3": 1,
+          "GTP_LUT6": 1,
+          "GTP_RAM32X2X4": 2,
+          "GTP_DFF_CE": 22,
+          "GTP_DFF_C": 12,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_2": {
+        "local_primitives": {
+          "GTP_LUT2": 2,
+          "GTP_LUT6": 3,
+          "GTP_LUT6D": 8,
+          "GTP_LUT3": 1,
+          "GTP_DFF_CE": 44,
+          "GTP_LUT1": 1,
+          "GTP_INV": 1,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_2": 1
+        }
+      },
+      "async_fifo_gray_3": {
+        "local_primitives": {
+          "GTP_LUT6D": 4,
+          "GTP_LUT3": 2,
+          "GTP_LUT4": 1,
+          "GTP_LUT6": 1,
+          "GTP_RAM32X2X4": 5,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF_CE": 42,
+          "GTP_DFF_C": 12
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_3": {
+        "local_primitives": {
+          "GTP_LUT6D": 19,
+          "GTP_LUT6": 1,
+          "GTP_DFF_CE": 66,
+          "GTP_LUT3": 1,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_3": 1
+        }
+      },
+      "async_fifo_gray": {
+        "local_primitives": {
+          "GTP_LUT6D": 5,
+          "GTP_LUT3": 1,
+          "GTP_LUT6": 1,
+          "GTP_RAM32X2X4": 7,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF_CE": 54,
+          "GTP_DFF_C": 12
+        },
+        "children": {}
+      },
+      "axi_cdc_channel": {
+        "local_primitives": {
+          "GTP_LUT2": 1,
+          "GTP_LUT6": 2,
+          "GTP_LUT6D": 19,
+          "GTP_LUT3": 12,
+          "GTP_DFF_CE": 90,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray": 1
+        }
+      },
+      "async_fifo_gray_1": {
+        "local_primitives": {
+          "GTP_LUT6D": 4,
+          "GTP_LUT3": 2,
+          "GTP_LUT4": 1,
+          "GTP_LUT6": 1,
+          "GTP_DFF_CE": 11,
+          "GTP_DFF_C": 12,
+          "GTP_LUT1": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_1": {
+        "local_primitives": {
+          "GTP_LUT6D": 2,
+          "GTP_LUT6": 1,
+          "GTP_DFF_CE": 2,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_1": 1
+        }
+      },
+      "npu_mmio_cdc": {
+        "local_primitives": {
+          "GTP_LUT6": 1
+        },
+        "children": {
+          "axi_cdc_channel_2": 1,
+          "axi_cdc_channel_3": 1,
+          "axi_cdc_channel": 1,
+          "axi_cdc_channel_1": 1
+        }
+      },
+      "p125_frozen_ingress": {
+        "local_primitives": {
+          "GTP_LUT6": 19,
+          "GTP_LUT6D": 25,
+          "GTP_LUT5": 3,
+          "GTP_LUT2": 1,
+          "GTP_LUT6CARRY": 31,
+          "GTP_DFF_R": 5,
+          "GTP_DFF_E": 65,
+          "GTP_DFF_RE": 21,
+          "GTP_LUT3": 1,
+          "GTP_LUT4": 1,
+          "GTP_LUT1": 1
+        },
+        "children": {}
+      },
+      "vision_graph_config": {
+        "local_primitives": {
+          "GTP_MUX2LUT7": 39,
+          "GTP_ROM64X1": 107,
+          "GTP_DRM18K_E1": 3,
+          "GTP_LUT6D": 67,
+          "GTP_LUT2": 3
+        },
+        "children": {}
+      },
+      "vision_graph_map": {
+        "local_primitives": {
+          "GTP_ROM64X1": 255,
+          "GTP_LUT6D": 4,
+          "GTP_MUX2LUT7": 100,
+          "GTP_MUX2LUT8": 27,
+          "GTP_ROM32X1": 3,
+          "GTP_LUT5": 18,
+          "GTP_LUT2": 1,
+          "GTP_LUT6": 49,
+          "GTP_LUT4": 12
+        },
+        "children": {}
+      },
+      "p125_post_transform": {
+        "local_primitives": {
+          "GTP_LUT6D": 59,
+          "GTP_LUT2": 3,
+          "GTP_LUT3": 3,
+          "GTP_LUT6CARRY": 528,
+          "GTP_LUT6": 375,
+          "GTP_LUT5": 265,
+          "GTP_LUT4": 16
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_apm_unq508": {
+        "local_primitives": {
+          "GTP_LUT2": 4,
+          "GTP_LUT1": 2,
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq508": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_LUT2": 1,
+          "GTP_DFF_E": 32,
+          "GTP_DFF_R": 20
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq508": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq506": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq506": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq506": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq504": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq504": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq504": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq502": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq502": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq502": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq500": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq500": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq500": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq498": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq498": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq498": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq496": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq496": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq496": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq494": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq494": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq494": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq492": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq492": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq492": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq490": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq490": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq490": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq488": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq488": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq488": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq486": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq486": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq486": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq484": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq484": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq484": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq482": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq482": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 1,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq482": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq480": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq480": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq480": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq478": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq478": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq478": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq476": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq476": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq476": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq474": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq474": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq474": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq472": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq472": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq472": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq470": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq470": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq470": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq468": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq468": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq468": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq466": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq466": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq466": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq464": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq464": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq464": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq462": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq462": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq462": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq460": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq460": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq460": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq458": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq458": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq458": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq456": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq456": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq456": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq454": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq454": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq454": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq452": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq452": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq452": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq450": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq450": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq450": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq448": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq448": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq448": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq446": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq446": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq446": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq444": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq444": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq444": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq442": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq442": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq442": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq440": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq440": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq440": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq438": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq438": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq438": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq436": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq436": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq436": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq434": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq434": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq434": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq432": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq432": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq432": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq430": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq430": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq430": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq428": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq428": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq428": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq426": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq426": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq426": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq424": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq424": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq424": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq422": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq422": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq422": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq420": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq420": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq420": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq418": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq418": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq418": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq416": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq416": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq416": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq414": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq414": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq414": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq412": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq412": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq412": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq410": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq410": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq410": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq408": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq408": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq408": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq406": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq406": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq406": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq404": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq404": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq404": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq402": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq402": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq402": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq400": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq400": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq400": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq398": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq398": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq398": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq396": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq396": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq396": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq394": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq394": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq394": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq392": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq392": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq392": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq390": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq390": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq390": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq388": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq388": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq388": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq386": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq386": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq386": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq384": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq384": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq384": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq382": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq382": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq382": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq380": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq380": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq380": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq378": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq378": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq378": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq376": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq376": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq376": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq374": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq374": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq374": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq372": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq372": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq372": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq370": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq370": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq370": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq368": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq368": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq368": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq366": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq366": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq366": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq364": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq364": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq364": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq362": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq362": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq362": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq360": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq360": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq360": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq358": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq358": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq358": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq356": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq356": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq356": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq354": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq354": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 1,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq354": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq352": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq352": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq352": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq350": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq350": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq350": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq348": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq348": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq348": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq346": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq346": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq346": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq344": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq344": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq344": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq342": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq342": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq342": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq340": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq340": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq340": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq338": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq338": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq338": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq336": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq336": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq336": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq334": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq334": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq334": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq332": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq332": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq332": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq330": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq330": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq330": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq328": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq328": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq328": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq326": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq326": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq326": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq324": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq324": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq324": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq322": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq322": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq322": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq320": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq320": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq320": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq318": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq318": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq318": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq316": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq316": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq316": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq314": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq314": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq314": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq312": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq312": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq312": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq310": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq310": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq310": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq308": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq308": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq308": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq306": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq306": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq306": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq304": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq304": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq304": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq302": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq302": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq302": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq300": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq300": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq300": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq298": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq298": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq298": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq296": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq296": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq296": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq294": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq294": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq294": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq292": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq292": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq292": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq290": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq290": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq290": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq288": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq288": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq288": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq286": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq286": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq286": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq284": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq284": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq284": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq282": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq282": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq282": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq280": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq280": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq280": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq278": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq278": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq278": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq276": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq276": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq276": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq274": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq274": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq274": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq272": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq272": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq272": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq270": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq270": {
+        "local_primitives": {
+          "GTP_LUT6": 10,
+          "GTP_LUT5": 2,
+          "GTP_LUT6D": 3,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq270": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq268": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq268": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq268": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq266": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq266": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq266": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq264": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq264": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq264": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq262": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq262": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq262": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq260": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq260": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq260": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq258": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq258": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq258": 1
+        }
+      },
+      "bbl_mac2_s8_apm_unq256": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact_unq256": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm_unq256": 1
+        }
+      },
+      "bbl_mac2_s8_apm": {
+        "local_primitives": {
+          "GTP_APM_E2": 1
+        },
+        "children": {}
+      },
+      "bbl_mac2_s8_exact": {
+        "local_primitives": {
+          "GTP_LUT6": 12,
+          "GTP_LUT5": 2,
+          "GTP_LUT2": 2,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_E": 12
+        },
+        "children": {
+          "bbl_mac2_s8_apm": 1
+        }
+      },
+      "vision_rowtile_core": {
+        "local_primitives": {
+          "GTP_LUT6D": 605,
+          "GTP_LUT6CARRY": 1133,
+          "GTP_APM_E2": 8,
+          "GTP_LUT6": 3793,
+          "GTP_LUT1": 2,
+          "GTP_LUT3": 25,
+          "GTP_LUT5": 852,
+          "GTP_LUT2": 19,
+          "GTP_LUT4": 134,
+          "GTP_MUX2LUT7": 1642,
+          "GTP_MUX2LUT8": 698,
+          "GTP_DFF_E": 732,
+          "GTP_DFF_RE": 504,
+          "GTP_DRM36K_E1": 53,
+          "GTP_DRM18K_E1": 2,
+          "GTP_DFF": 1,
+          "GTP_DFF_R": 57,
+          "GTP_DFF_S": 2
+        },
+        "children": {
+          "p125_post_transform": 1,
+          "bbl_mac2_s8_exact_unq508": 1,
+          "bbl_mac2_s8_exact_unq506": 1,
+          "bbl_mac2_s8_exact_unq504": 1,
+          "bbl_mac2_s8_exact_unq502": 1,
+          "bbl_mac2_s8_exact_unq500": 1,
+          "bbl_mac2_s8_exact_unq498": 1,
+          "bbl_mac2_s8_exact_unq496": 1,
+          "bbl_mac2_s8_exact_unq494": 1,
+          "bbl_mac2_s8_exact_unq492": 1,
+          "bbl_mac2_s8_exact_unq490": 1,
+          "bbl_mac2_s8_exact_unq488": 1,
+          "bbl_mac2_s8_exact_unq486": 1,
+          "bbl_mac2_s8_exact_unq484": 1,
+          "bbl_mac2_s8_exact_unq482": 1,
+          "bbl_mac2_s8_exact_unq480": 1,
+          "bbl_mac2_s8_exact_unq478": 1,
+          "bbl_mac2_s8_exact_unq476": 1,
+          "bbl_mac2_s8_exact_unq474": 1,
+          "bbl_mac2_s8_exact_unq472": 1,
+          "bbl_mac2_s8_exact_unq470": 1,
+          "bbl_mac2_s8_exact_unq468": 1,
+          "bbl_mac2_s8_exact_unq466": 1,
+          "bbl_mac2_s8_exact_unq464": 1,
+          "bbl_mac2_s8_exact_unq462": 1,
+          "bbl_mac2_s8_exact_unq460": 1,
+          "bbl_mac2_s8_exact_unq458": 1,
+          "bbl_mac2_s8_exact_unq456": 1,
+          "bbl_mac2_s8_exact_unq454": 1,
+          "bbl_mac2_s8_exact_unq452": 1,
+          "bbl_mac2_s8_exact_unq450": 1,
+          "bbl_mac2_s8_exact_unq448": 1,
+          "bbl_mac2_s8_exact_unq446": 1,
+          "bbl_mac2_s8_exact_unq444": 1,
+          "bbl_mac2_s8_exact_unq442": 1,
+          "bbl_mac2_s8_exact_unq440": 1,
+          "bbl_mac2_s8_exact_unq438": 1,
+          "bbl_mac2_s8_exact_unq436": 1,
+          "bbl_mac2_s8_exact_unq434": 1,
+          "bbl_mac2_s8_exact_unq432": 1,
+          "bbl_mac2_s8_exact_unq430": 1,
+          "bbl_mac2_s8_exact_unq428": 1,
+          "bbl_mac2_s8_exact_unq426": 1,
+          "bbl_mac2_s8_exact_unq424": 1,
+          "bbl_mac2_s8_exact_unq422": 1,
+          "bbl_mac2_s8_exact_unq420": 1,
+          "bbl_mac2_s8_exact_unq418": 1,
+          "bbl_mac2_s8_exact_unq416": 1,
+          "bbl_mac2_s8_exact_unq414": 1,
+          "bbl_mac2_s8_exact_unq412": 1,
+          "bbl_mac2_s8_exact_unq410": 1,
+          "bbl_mac2_s8_exact_unq408": 1,
+          "bbl_mac2_s8_exact_unq406": 1,
+          "bbl_mac2_s8_exact_unq404": 1,
+          "bbl_mac2_s8_exact_unq402": 1,
+          "bbl_mac2_s8_exact_unq400": 1,
+          "bbl_mac2_s8_exact_unq398": 1,
+          "bbl_mac2_s8_exact_unq396": 1,
+          "bbl_mac2_s8_exact_unq394": 1,
+          "bbl_mac2_s8_exact_unq392": 1,
+          "bbl_mac2_s8_exact_unq390": 1,
+          "bbl_mac2_s8_exact_unq388": 1,
+          "bbl_mac2_s8_exact_unq386": 1,
+          "bbl_mac2_s8_exact_unq384": 1,
+          "bbl_mac2_s8_exact_unq382": 1,
+          "bbl_mac2_s8_exact_unq380": 1,
+          "bbl_mac2_s8_exact_unq378": 1,
+          "bbl_mac2_s8_exact_unq376": 1,
+          "bbl_mac2_s8_exact_unq374": 1,
+          "bbl_mac2_s8_exact_unq372": 1,
+          "bbl_mac2_s8_exact_unq370": 1,
+          "bbl_mac2_s8_exact_unq368": 1,
+          "bbl_mac2_s8_exact_unq366": 1,
+          "bbl_mac2_s8_exact_unq364": 1,
+          "bbl_mac2_s8_exact_unq362": 1,
+          "bbl_mac2_s8_exact_unq360": 1,
+          "bbl_mac2_s8_exact_unq358": 1,
+          "bbl_mac2_s8_exact_unq356": 1,
+          "bbl_mac2_s8_exact_unq354": 1,
+          "bbl_mac2_s8_exact_unq352": 1,
+          "bbl_mac2_s8_exact_unq350": 1,
+          "bbl_mac2_s8_exact_unq348": 1,
+          "bbl_mac2_s8_exact_unq346": 1,
+          "bbl_mac2_s8_exact_unq344": 1,
+          "bbl_mac2_s8_exact_unq342": 1,
+          "bbl_mac2_s8_exact_unq340": 1,
+          "bbl_mac2_s8_exact_unq338": 1,
+          "bbl_mac2_s8_exact_unq336": 1,
+          "bbl_mac2_s8_exact_unq334": 1,
+          "bbl_mac2_s8_exact_unq332": 1,
+          "bbl_mac2_s8_exact_unq330": 1,
+          "bbl_mac2_s8_exact_unq328": 1,
+          "bbl_mac2_s8_exact_unq326": 1,
+          "bbl_mac2_s8_exact_unq324": 1,
+          "bbl_mac2_s8_exact_unq322": 1,
+          "bbl_mac2_s8_exact_unq320": 1,
+          "bbl_mac2_s8_exact_unq318": 1,
+          "bbl_mac2_s8_exact_unq316": 1,
+          "bbl_mac2_s8_exact_unq314": 1,
+          "bbl_mac2_s8_exact_unq312": 1,
+          "bbl_mac2_s8_exact_unq310": 1,
+          "bbl_mac2_s8_exact_unq308": 1,
+          "bbl_mac2_s8_exact_unq306": 1,
+          "bbl_mac2_s8_exact_unq304": 1,
+          "bbl_mac2_s8_exact_unq302": 1,
+          "bbl_mac2_s8_exact_unq300": 1,
+          "bbl_mac2_s8_exact_unq298": 1,
+          "bbl_mac2_s8_exact_unq296": 1,
+          "bbl_mac2_s8_exact_unq294": 1,
+          "bbl_mac2_s8_exact_unq292": 1,
+          "bbl_mac2_s8_exact_unq290": 1,
+          "bbl_mac2_s8_exact_unq288": 1,
+          "bbl_mac2_s8_exact_unq286": 1,
+          "bbl_mac2_s8_exact_unq284": 1,
+          "bbl_mac2_s8_exact_unq282": 1,
+          "bbl_mac2_s8_exact_unq280": 1,
+          "bbl_mac2_s8_exact_unq278": 1,
+          "bbl_mac2_s8_exact_unq276": 1,
+          "bbl_mac2_s8_exact_unq274": 1,
+          "bbl_mac2_s8_exact_unq272": 1,
+          "bbl_mac2_s8_exact_unq270": 1,
+          "bbl_mac2_s8_exact_unq268": 1,
+          "bbl_mac2_s8_exact_unq266": 1,
+          "bbl_mac2_s8_exact_unq264": 1,
+          "bbl_mac2_s8_exact_unq262": 1,
+          "bbl_mac2_s8_exact_unq260": 1,
+          "bbl_mac2_s8_exact_unq258": 1,
+          "bbl_mac2_s8_exact_unq256": 1,
+          "bbl_mac2_s8_exact": 1
+        }
+      },
+      "vision_vector_ops": {
+        "local_primitives": {
+          "GTP_LUT3": 5,
+          "GTP_LUT6CARRY": 673,
+          "GTP_LUT6D": 217,
+          "GTP_LUT2": 17,
+          "GTP_LUT6": 107,
+          "GTP_LUT5": 269,
+          "GTP_LUT4": 8,
+          "GTP_MUX2LUT7": 1,
+          "GTP_DFF_RE": 376,
+          "GTP_DRM36K_E1": 4,
+          "GTP_DFF_R": 37,
+          "GTP_LUT1": 1
+        },
+        "children": {}
+      },
+      "vision_graph_kernel": {
+        "local_primitives": {
+          "GTP_LUT6D": 37,
+          "GTP_LUT4": 77,
+          "GTP_LUT6": 82,
+          "GTP_LUT5": 9,
+          "GTP_LUT3": 88,
+          "GTP_LUT6CARRY": 217,
+          "GTP_DFF_R": 203,
+          "GTP_DFF": 65,
+          "GTP_DFF_RE": 170,
+          "GTP_LUT2": 1,
+          "GTP_DFF_SE": 1
+        },
+        "children": {
+          "vision_graph_config": 1,
+          "vision_graph_map": 1,
+          "vision_rowtile_core": 1,
+          "vision_vector_ops": 1
+        }
+      },
+      "post_tile_ram128_unq12": {
+        "local_primitives": {
+          "GTP_RAM32X2X4": 21,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF": 128
+        },
+        "children": {}
+      },
+      "post_tile_ram128_unq10": {
+        "local_primitives": {
+          "GTP_RAM32X2X4": 21,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF": 128
+        },
+        "children": {}
+      },
+      "post_tile_ram128_unq8": {
+        "local_primitives": {
+          "GTP_RAM32X2X4": 21,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF": 128
+        },
+        "children": {}
+      },
+      "post_tile_ram128": {
+        "local_primitives": {
+          "GTP_RAM32X2X4": 21,
+          "GTP_RAM32X2DP": 1,
+          "GTP_DFF": 128
+        },
+        "children": {}
+      },
+      "post_dfl16_pipeline": {
+        "local_primitives": {
+          "GTP_LUT2": 19,
+          "GTP_LUT6CARRY": 1175,
+          "GTP_LUT6D": 273,
+          "GTP_LUT3": 34,
+          "GTP_APM_E2": 2,
+          "GTP_LUT6": 307,
+          "GTP_MUX2LUT7": 70,
+          "GTP_LUT5": 10,
+          "GTP_DFF": 1975,
+          "GTP_DFF_R": 259
+        },
+        "children": {}
+      },
+      "post_record_sdp_block_unq8": {
+        "local_primitives": {
+          "GTP_LUT6": 1,
+          "GTP_LUT5": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 20,
+          "GTP_INV": 1,
+          "GTP_DFF_E": 48,
+          "GTP_DFF": 3,
+          "GTP_DRM36K_E1": 1
+        },
+        "children": {}
+      },
+      "post_record_sdp_block_unq6": {
+        "local_primitives": {
+          "GTP_LUT6": 2,
+          "GTP_LUT4": 3,
+          "GTP_INV": 1,
+          "GTP_DFF_E": 184,
+          "GTP_DFF": 2,
+          "GTP_DRM36K_E1": 3
+        },
+        "children": {}
+      },
+      "post_record_sdp_block": {
+        "local_primitives": {
+          "GTP_LUT6": 1,
+          "GTP_LUT5": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6D": 28,
+          "GTP_INV": 1,
+          "GTP_DFF_E": 184,
+          "GTP_DFF": 8,
+          "GTP_DRM36K_E1": 3
+        },
+        "children": {}
+      },
+      "post_record_sdp_lut": {
+        "local_primitives": {
+          "GTP_LUT6": 2,
+          "GTP_LUT5": 1,
+          "GTP_LUT4": 1,
+          "GTP_DFF_E": 368,
+          "GTP_DFF": 2,
+          "GTP_RAM64X1X4": 61,
+          "GTP_RAM64X1DP": 1
+        },
+        "children": {}
+      },
+      "post_nms_prefix_elastic": {
+        "local_primitives": {
+          "GTP_LUT6CARRY": 92,
+          "GTP_LUT5": 20,
+          "GTP_LUT6D": 10,
+          "GTP_APM_E2": 3,
+          "GTP_DFF_CE": 38,
+          "GTP_DFF_C": 2
+        },
+        "children": {}
+      },
+      "npu_yolo_post_candidate": {
+        "local_primitives": {
+          "GTP_LUT6D": 772,
+          "GTP_LUT5": 230,
+          "GTP_LUT2": 98,
+          "GTP_LUT6": 1228,
+          "GTP_LUT4": 361,
+          "GTP_APM_E2": 11,
+          "GTP_LUT3": 97,
+          "GTP_LUT6CARRY": 713,
+          "GTP_MUX2LUT7": 281,
+          "GTP_MUX2LUT8": 114,
+          "GTP_DFF_CE": 891,
+          "GTP_DFF_E": 186,
+          "GTP_RAM128X1DP": 3,
+          "GTP_DFF_C": 926,
+          "GTP_RAM32X2DP": 1,
+          "GTP_RAM32X2X4": 19,
+          "GTP_LUT1": 22,
+          "GTP_DFF_RE": 32,
+          "GTP_DFF_PE": 9,
+          "GTP_DFF": 16,
+          "GTP_ROM64X1": 60
+        },
+        "children": {
+          "post_tile_ram128_unq12": 1,
+          "post_tile_ram128_unq10": 1,
+          "post_tile_ram128_unq8": 1,
+          "post_tile_ram128": 1,
+          "post_dfl16_pipeline": 1,
+          "post_record_sdp_block_unq8": 1,
+          "post_record_sdp_block_unq6": 1,
+          "post_record_sdp_block": 1,
+          "post_record_sdp_lut": 1,
+          "post_nms_prefix_elastic": 1
+        }
+      },
+      "p125_rgb_mirror_packets": {
+        "local_primitives": {
+          "GTP_LUT2": 14,
+          "GTP_LUT6": 98,
+          "GTP_LUT4": 4,
+          "GTP_LUT5": 24,
+          "GTP_LUT6D": 128,
+          "GTP_LUT3": 18,
+          "GTP_LUT6CARRY": 104,
+          "GTP_DFF_RE": 325,
+          "GTP_LUT1": 3,
+          "GTP_DFF_E": 282,
+          "GTP_DFF": 2,
+          "GTP_DRM36K_E1": 6,
+          "GTP_DFF_R": 3
+        },
+        "children": {}
+      },
+      "p125_rgb_mirror_packets_1": {
+        "local_primitives": {
+          "GTP_LUT3": 3,
+          "GTP_LUT6D": 15,
+          "GTP_LUT6": 21,
+          "GTP_LUT6CARRY": 84,
+          "GTP_LUT5": 6,
+          "GTP_LUT2": 1,
+          "GTP_INV": 1,
+          "GTP_DFF_RE": 78,
+          "GTP_DFF_R": 3,
+          "GTP_DFF_E": 2,
+          "GTP_DRM36K_E1": 5,
+          "GTP_LUT4": 1,
+          "GTP_LUT1": 1
+        },
+        "children": {}
+      },
+      "async_fifo_gray_5_unq12": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 4,
+          "GTP_LUT5": 4,
+          "GTP_LUT4": 2,
+          "GTP_RAM32X2X4": 26,
+          "GTP_DFF_CE": 181,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_5_unq12": {
+        "local_primitives": {
+          "GTP_LUT6": 1,
+          "GTP_LUT5": 3,
+          "GTP_LUT6D": 79,
+          "GTP_LUT2": 1,
+          "GTP_DFF_CE": 310,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_5_unq12": 1
+        }
+      },
+      "async_fifo_gray_5_unq10": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 4,
+          "GTP_LUT5": 4,
+          "GTP_LUT4": 2,
+          "GTP_RAM32X2X4": 26,
+          "GTP_DFF_CE": 181,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_5_unq10": {
+        "local_primitives": {
+          "GTP_LUT6": 4,
+          "GTP_LUT5": 1,
+          "GTP_LUT6D": 78,
+          "GTP_DFF_CE": 310,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_5_unq10": 1
+        }
+      },
+      "async_fifo_gray_6_unq4": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 5,
+          "GTP_LUT5": 3,
+          "GTP_LUT4": 3,
+          "GTP_RAM32X2X4": 50,
+          "GTP_DFF_CE": 330,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_6_unq4": {
+        "local_primitives": {
+          "GTP_LUT5": 1,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_CE": 2,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_6_unq4": 1
+        }
+      },
+      "async_fifo_gray_6": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 5,
+          "GTP_LUT5": 3,
+          "GTP_LUT4": 3,
+          "GTP_RAM32X2X4": 50,
+          "GTP_DFF_CE": 330,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_6": {
+        "local_primitives": {
+          "GTP_LUT5": 1,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_CE": 2,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_6": 1
+        }
+      },
+      "async_fifo_gray_5_unq8": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 5,
+          "GTP_LUT5": 3,
+          "GTP_LUT4": 3,
+          "GTP_RAM32X2X4": 26,
+          "GTP_DFF_CE": 181,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_5_unq8": {
+        "local_primitives": {
+          "GTP_LUT5": 1,
+          "GTP_LUT6D": 1,
+          "GTP_DFF_CE": 2,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_5_unq8": 1
+        }
+      },
+      "async_fifo_gray_5": {
+        "local_primitives": {
+          "GTP_LUT6D": 8,
+          "GTP_LUT6": 4,
+          "GTP_LUT5": 4,
+          "GTP_LUT4": 2,
+          "GTP_RAM32X2X4": 26,
+          "GTP_DFF_CE": 181,
+          "GTP_DFF_C": 24,
+          "GTP_INV": 1
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_5": {
+        "local_primitives": {
+          "GTP_LUT6": 2,
+          "GTP_LUT6D": 79,
+          "GTP_LUT5": 2,
+          "GTP_DFF_CE": 310,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_5": 1
+        }
+      },
+      "async_fifo_gray_4": {
+        "local_primitives": {
+          "GTP_LUT6D": 6,
+          "GTP_LUT4": 4,
+          "GTP_RAM32X2X4": 9,
+          "GTP_DFF_CE": 78,
+          "GTP_DFF_C": 16,
+          "GTP_LUT1": 11
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_4": {
+        "local_primitives": {
+          "GTP_LUT6": 1,
+          "GTP_LUT6D": 35,
+          "GTP_LUT4": 1,
+          "GTP_DFF_CE": 130,
+          "GTP_INV": 1,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_4": 1
+        }
+      },
+      "p125_unified_tagged_read_engine": {
+        "local_primitives": {
+          "GTP_LUT6D": 753,
+          "GTP_LUT4": 137,
+          "GTP_LUT5": 514,
+          "GTP_LUT6": 1229,
+          "GTP_LUT2": 34,
+          "GTP_LUT6CARRY": 550,
+          "GTP_MUX2LUT7": 6,
+          "GTP_LUT3": 38,
+          "GTP_DFF_CE": 1480,
+          "GTP_DFF_C": 59,
+          "GTP_RAM32X2X4": 172,
+          "GTP_RAM64X1X4": 340,
+          "GTP_RAM64X1DP": 4,
+          "GTP_DFF_PE": 6
+        },
+        "children": {
+          "axi_cdc_channel_5_unq12": 1,
+          "axi_cdc_channel_5_unq10": 1,
+          "axi_cdc_channel_6_unq4": 1,
+          "axi_cdc_channel_6": 1,
+          "axi_cdc_channel_5_unq8": 1,
+          "axi_cdc_channel_5": 1,
+          "axi_cdc_channel_4": 1
+        }
+      },
+      "async_fifo_gray_8": {
+        "local_primitives": {
+          "GTP_LUT6D": 4,
+          "GTP_LUT3": 2,
+          "GTP_LUT6": 2,
+          "GTP_RAM32X2X4": 2,
+          "GTP_DFF_CE": 19,
+          "GTP_DFF_C": 12
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_8": {
+        "local_primitives": {
+          "GTP_LUT6": 2,
+          "GTP_LUT6D": 7,
+          "GTP_LUT4": 1,
+          "GTP_DFF_CE": 20,
+          "GTP_LUT2": 1,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_8": 1
+        }
+      },
+      "async_fifo_gray_7": {
+        "local_primitives": {
+          "GTP_LUT6D": 14,
+          "GTP_LUT2": 2,
+          "GTP_LUT4": 2,
+          "GTP_LUT6": 4,
+          "GTP_RAM64X1X4": 99,
+          "GTP_RAM64X1DP": 1,
+          "GTP_DFF_CE": 388,
+          "GTP_DFF_C": 28,
+          "GTP_LUT1": 4
+        },
+        "children": {}
+      },
+      "axi_cdc_channel_7": {
+        "local_primitives": {
+          "GTP_LUT5": 4,
+          "GTP_LUT2": 1,
+          "GTP_LUT6D": 169,
+          "GTP_LUT6": 1,
+          "GTP_LUT4": 3,
+          "GTP_DFF_CE": 666,
+          "GTP_DFF_C": 1
+        },
+        "children": {
+          "async_fifo_gray_7": 1
+        }
+      },
+      "p125_mirror_writeback": {
+        "local_primitives": {
+          "GTP_LUT2": 20,
+          "GTP_LUT6CARRY": 64,
+          "GTP_LUT6D": 41,
+          "GTP_LUT6": 356,
+          "GTP_LUT5": 53,
+          "GTP_LUT4": 28,
+          "GTP_LUT3": 26,
+          "GTP_DFF_E": 308,
+          "GTP_DFF_CE": 140,
+          "GTP_RAM64X1X4": 384,
+          "GTP_DFF_C": 10
+        },
+        "children": {
+          "axi_cdc_channel_8": 1,
+          "axi_cdc_channel_7": 1
+        }
+      },
+      "p125_graph74_cpu_endpoint": {
+        "local_primitives": {
+          "GTP_GRS": 1,
+          "GTP_LUT6D": 60,
+          "GTP_LUT6": 576,
+          "GTP_LUT5": 361,
+          "GTP_LUT3": 62,
+          "GTP_LUT2": 12,
+          "GTP_LUT4": 140,
+          "GTP_MUX2LUT7": 173,
+          "GTP_MUX2LUT8": 48,
+          "GTP_LUT6CARRY": 37,
+          "GTP_DFF_R": 63,
+          "GTP_INBUF": 329,
+          "GTP_LUT1": 2,
+          "GTP_DFF_RE": 223,
+          "GTP_DFF_S": 1,
+          "GTP_DFF_C": 4,
+          "GTP_OUTBUF": 1314,
+          "GTP_DFF": 1
+        },
+        "children": {
+          "vision_write_bridge": 1,
+          "p125_camera_reader": 1,
+          "npu_mmio_cdc": 1,
+          "p125_frozen_ingress": 1,
+          "vision_graph_kernel": 1,
+          "npu_yolo_post_candidate": 1,
+          "p125_rgb_mirror_packets": 1,
+          "p125_rgb_mirror_packets_1": 1,
+          "p125_unified_tagged_read_engine": 1,
+          "p125_mirror_writeback": 1
+        }
+      }
+    },
+    "apm": 152,
+    "drm": 77.5,
+    "netlist_sha256": "463a0d03362eebfbab29a172877cb0e16c11df31b44762712a1eba68a581108e"
+  }
+}

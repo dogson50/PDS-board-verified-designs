@@ -12,7 +12,8 @@ module vision_graph_kernel #(parameter LUT_FILE="silu.mem")(
  input wire wr_rsp_valid,wr_rsp_error,output wire wr_rsp_ready,
  output wire obs_valid,output wire[6:0]obs_op,output wire[4:0]obs_group,
  output wire[31:0]obs_pixel,output wire[511:0]obs_raw,
- output wire[127:0]obs_quant,obs_activated
+ output wire[127:0]obs_quant,obs_activated,
+ output wire[10:0]products,output reg[63:0]op_products,useful_products
 );
  localparam IDLE=0,CONFIG=1,SEND=2,ACTIVE=3,FINISH=4,FAULT=5;
  reg[2:0]state;reg[6:0]op;reg[4:0]group;
@@ -57,7 +58,7 @@ module vision_graph_kernel #(parameter LUT_FILE="silu.mem")(
   .wr_rsp_valid(wr_rsp_valid&&conv),.wr_rsp_error(wr_rsp_error),.wr_rsp_ready(c_b_ready),
   .done(c_done),.error(c_error),.error_code(c_code),.obs_valid(obs_valid),.obs_pixel(obs_pixel),
   .obs_raw(obs_raw),.obs_quant(obs_quant),.obs_activated(obs_activated),
-  .cycles(),.feed_ticks(),.useful_products(),.read_bytes(),.write_bytes(),.read_commands(),.write_commands(),.read_wait(),.write_wait());
+  .cycles(),.feed_ticks(),.useful_products(),.active_products(products),.read_bytes(),.write_bytes(),.read_commands(),.write_commands(),.read_wait(),.write_wait());
  vision_vector_ops vector_unit(
   .clock(clock),.reset(reset),.cmd_valid(state==SEND&&!conv),.cmd_ready(v_ready),
   .cfg_kind(kind),.cfg_h(h),.cfg_w(w),.cfg_src_w(sw),.cfg_a(source),.cfg_b(cfg_b),.cfg_dst(dst),
@@ -69,6 +70,12 @@ module vision_graph_kernel #(parameter LUT_FILE="silu.mem")(
   .wr_rsp_valid(wr_rsp_valid&&!conv),.wr_rsp_error(wr_rsp_error),.wr_rsp_ready(v_b_ready),
   .done(v_done),.error(v_error),.error_code(v_code),.cycles(),.read_bytes(),.write_bytes());
  always@(posedge clock)begin
+  if(reset)begin op_products<=0;useful_products<=0;end
+  else begin
+   if(cmd_valid&&cmd_ready)op_products<=0;
+   else op_products<=op_products+{53'd0,products};
+   useful_products<=useful_products+{53'd0,products};
+  end
   if(reset)begin state<=IDLE;op<=0;group<=0;weight<=0;bias<=0;dst<=0;source<=0;error<=0;error_code<=0;end
   else case(state)
    IDLE:if(cmd_valid)begin
