@@ -1,0 +1,60 @@
+{
+  "status": "PASS_REAL_IRQ_CONTROLLER_REARM_MODEL_NOT_CPU_OR_FULL74",
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_frame_rearm.sv": "91f4968b9e224bac2a7be40e56460e5530112fbc71e3ee1fbd7bc7288d20e068",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\soc\\soc_irq_controller.v": "d6287e4e9f567dfdd4d741ef2cd6e10af7b3720017b9c463613dce81e30eb892",
+    "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_frame_rearm_irq.sv": "5401843a82c219a4ed860c6fd4b76f4cbf0ed7c917a6927106c207c25e7c262d"
+  },
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 0.062,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\frame_rearm_irq_r1\\modelsim.ini",
+        "A:\\PDS-D750-175-camera-touch\\tests\\rtl\\c10_frame_rearm.sv",
+        "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\source\\soc\\soc_irq_controller.v",
+        "A:\\PDS-D750-175-camera-touch\\tests\\tb_c10_frame_rearm_irq.sv"
+      ],
+      "log_sha256": "f821a4d4af647c928281c3c73b22c71cab7592c72a506414ff527226eac2e3b0"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 1.266,
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-batch",
+        "-modelsimini",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\frame_rearm_irq_r1\\modelsim.ini",
+        "-onfinish",
+        "stop",
+        "work.tb_c10_frame_rearm_irq",
+        "-do",
+        "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/frame_rearm_irq_r1/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {C10_REARM_REAL_IRQ_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0"
+      ],
+      "log_sha256": "d3aac285b3b09fe7faa7bde4a6d6f0c6c4f5d9321d9385f58e31cb6ab298f1ae"
+    }
+  ],
+  "generations": 3,
+  "pending_claim_eoi": 3,
+  "sticky_level_rearmed": 3,
+  "missing_eoi_blocks_reset": true,
+  "production_changes": false,
+  "cpu_freertos_isr_reentry": "PENDING",
+  "actual_two_full_frames": "PENDING",
+  "scope": "REAL_SOC_IRQ_RTL_AND_ISOLATED_REARM_SYNTHETIC_NPU_IRQ_NOT_CPU_NPU_COMPUTATION_OR_BOARD"
+}
