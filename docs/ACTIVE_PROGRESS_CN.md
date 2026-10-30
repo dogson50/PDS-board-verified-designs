@@ -1,10 +1,10 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前冲刺：IRQ新实现与真实FreeRTOS SD闭环
+## 当前冲刺：新IRQ布线后双角检查及FreeRTOS SD片段闭环
 
-新IRQ版本完成一次整机综合及Boot INIT实际RAM解码：54391LUT、46859FF、241.5DRM、156APM、5501LUTRAM，相对原native减少325LUT/1118FF。唯一Seed5/decon1 Place完成，最坏256.56→272.75%、超100/200窗口35/6→41/8，线长755841→726245；这是必要功能修复重实现，不宣称物理优化收益。新Place同域Setup粗估CPU/NPU +0.792/+1.241ns，尚未新Route/STA。
+新IRQ版本完成整机综合、Boot INIT实际RAM解码及自己的Route：54391LUT、46859FF、241.5DRM、156APM、5501LUTRAM，相对原native减少325LUT/1118FF。唯一Seed5/decon1 Place最坏256.56→272.75%、超100/200窗口35/6→41/8，线长755841→726245；不宣称物理优化收益。新Route270.797秒、0未布线/0过用；一次真实Hold Optimize95.266秒后，显式加载精确CDC约束的Slow/Fast Setup/Hold/Recovery/Removal、脉宽与最大偏斜检查均零失败。CPU/NPU慢角Setup +0.275/+1.048ns，快角Hold +0.009/+0.015ns；DDR PHY快角Hold最差-0.829→+0.010ns，DDR慢角最紧Setup +0.042ns。没有改PHY相位、multicycle或频率。优化后ADF SHA `f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。
 
-发现综合后才add的FDC没有进入Place实际时序数据库。原Route隔离重STA有效，但不能据此签核新实现；save_constraints的空RCF及FDC导出失败均保留，转向后综合SCF入口验证，不重综合或重Place。真实FreeRTOS/FatFs→SD→1536B权重/ZERO→native op0/op1已构建并运行；首错为C++步长跳过卡模型3ns延迟，复用同RTL archive仅修事件调度，仍在验证，不标PASS。
+SCF精确综合对象96条约束通过Map零诊断，但外部Place仍带旧时序；最终STA会话明确source已验证CDC/IRQ约束，不假定持久化成功。现仍有47/112项缺input/output delay，RGMII TX及外部IO合同未闭合，故不是完整STA签核，不生成bitstream/不上板。精炼对照见`STA_CLOSURE_MATRIX.json`。真实FreeRTOS/FatFs→SD→1536B DATA/ZERO→native op0/op1及BRESP/CRC两负向全部通过；1024B实际SD数据+512B显式ZERO，CPU uncached读回CRC，其他模型/Bias/Camera仍SIM_ONLY。首轮跳过卡模型3ns事件的失败完整保留，只修host调度，无RTL/固件/Golden改动。见`SD_NATIVE_SUITE.json`。
 
 真实D750/FreeRTOS native r3取得最终Full74软件PASS：74/63/4、943600组16通道RAW/Quant/Activation、4,371,456,000 MAC，CPU实际读取并核对4条检测；81,887,712 CPU周期、32,755,085 NPU周期，IRQ/EOI各74、mtime651，AW/B=119170/119170并排空。RRESP/BRESP由真实CPU拒绝且0算子完成，未豁免异常。资格为SIM_ONLY原始Camera/静态模型＋真实CPU/Cache/MMIO/native共享DMA/RTL_DDR_MODEL，不含SD同次装载或BOARD。
 

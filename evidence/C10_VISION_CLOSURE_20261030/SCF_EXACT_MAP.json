@@ -1,0 +1,34 @@
+{
+  "status": "FAIL_EXACT_MAP",
+  "step": {
+    "status": "FAIL_TOOL_EXIT",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\map_exact.tcl"
+    ],
+    "budget_seconds": 360,
+    "started": "2026-10-30T21:21:51.517926+08:00",
+    "exit_code": 1,
+    "seconds": 13.875,
+    "log_sha256": "301b5a9a929626b59488893361d5a0420cee8be53f676ccc87871a0927fac9ab"
+  },
+  "errors": [
+    "E: CommandTiming-0057: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/implementation_r1/constrained/constraints/closure_synth_names.scf(line number: 96)] Nothing matched for 'from_list', command 'set_max_delay' is aborted.",
+    "E: ConstraintEditor-0046: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/implementation_r1/constrained/constraints/closure_synth_names.scf(line number: 96)] Parse file error: Failed to import constraint \"set_max_delay -datapath_only 8.0 -from [get_cells g_npu.u_npu_endpoint/irq_boundary/irq_source_vname] -to [get_pins g_npu.u_npu_endpoint/irq_boundary/irq_meta_vname/D]\".",
+    "E: CommandTiming-0057: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/implementation_r1/constrained/constraints/closure_synth_names.scf(line number: 97)] Nothing matched for 'from_list', command 'set_false_path' is aborted.",
+    "E: ConstraintEditor-0046: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/implementation_r1/constrained/constraints/closure_synth_names.scf(line number: 97)] Parse file error: Failed to import constraint \"set_false_path -hold -from [get_cells g_npu.u_npu_endpoint/irq_boundary/irq_source_vname] -to [get_pins g_npu.u_npu_endpoint/irq_boundary/irq_meta_vname/D]\"."
+  ],
+  "scf_sha256": "7e75e780e907e78abcb44c60e5e90878932016d91a0ba9139d2f9ba3b8929df9",
+  "protected_unchanged": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\capacity_soc.pds": "d09857582e8822c9f97fabf7921aaef4ac9ef2fd01f57a7a154722db0b737471",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf": "212c9abd25626737997bfdd77309d7dc529695d90a6a1b7e2170e3f68c34ca8a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf": "bd5e72175eb801f69197281058f74adf1d01f71ab3cd87baf29b99fa0c0c55bb"
+  },
+  "unexpected_compile_synthesis": false,
+  "map_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+    "sha256": null
+  },
+  "old_place_compatible": "NOT_YET_PROVEN_NO_ROUTE_STARTED"
+}

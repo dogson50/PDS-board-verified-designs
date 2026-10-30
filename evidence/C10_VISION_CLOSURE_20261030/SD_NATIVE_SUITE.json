@@ -1,0 +1,41 @@
+{
+  "status": "PASS_REAL_CPU_FREERTOS_FATFS_SD_FRAGMENT_NATIVE_OP0_OP1_WITH_TWO_NEGATIVES",
+  "logical_bytes": 1536,
+  "sd_data_bytes": 1024,
+  "explicit_zero_bytes": 512,
+  "tests": [
+    {
+      "mode": 0,
+      "seconds": 283.25,
+      "marker": "CLOSURE_SD_NATIVE_PREFIX_PASS ops=2 CPU_cycles=48213444 NPU_cycles=19285378 RAW_words=153600 MAC=162201600 slice_bytes=1536 CRC_AR_beats=398 AR=57531 AW=109428 B=109428 SD_commands=20 sectors=8 DMA=2/2 IRQ_EOI=1 timer=382",
+      "firmware_sha256": "c67ccfe29191dcbdf8cfcbd6b43110ec0818f3cdd15380d973cf152f4f9d2bee",
+      "binary_sha256": "2e1ad62dfbb249795bc73507d979f20df6e1c4a889c9791aa33ee6753328c14c",
+      "result_sha256": "dac451987290a21d85f10e46d4e487078c66f5f420f4cb7cf00249ee63bd06ae",
+      "log": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\sd_native_r1\\timing_r2\\mode0\\execute.log",
+      "log_sha256": "5f043c53e8d613deb2739b52e50a5805e9fc7567cd74b42a7bb29f3f21007a91"
+    },
+    {
+      "mode": 1,
+      "seconds": 224.578,
+      "marker": "CLOSURE_SD_NATIVE_FAULT_PASS mode=1 marker=bad05505 completed=0 AR=34384 AW=21407 B=21407 SD_commands=18 sectors=6",
+      "firmware_sha256": "c67ccfe29191dcbdf8cfcbd6b43110ec0818f3cdd15380d973cf152f4f9d2bee",
+      "binary_sha256": "2e1ad62dfbb249795bc73507d979f20df6e1c4a889c9791aa33ee6753328c14c",
+      "result_sha256": "cff74400fda9527338fb3b830d25f7b6cb330ed0312c4aae0d38f9648f1c1455",
+      "log": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\sd_native_r1\\timing_r2\\mode1\\execute.log",
+      "log_sha256": "1303b9cdef2c04c9a48c0eff445ecaee4b650796b51960bd67b59a8660723f1a"
+    },
+    {
+      "mode": 2,
+      "seconds": 217.844,
+      "marker": "CLOSURE_SD_NATIVE_FAULT_PASS mode=2 marker=bad05506 completed=0 AR=35146 AW=21562 B=21562 SD_commands=20 sectors=8",
+      "firmware_sha256": "c67ccfe29191dcbdf8cfcbd6b43110ec0818f3cdd15380d973cf152f4f9d2bee",
+      "binary_sha256": "2e1ad62dfbb249795bc73507d979f20df6e1c4a889c9791aa33ee6753328c14c",
+      "result_sha256": "ea180511e2c3ab9869a0949aed2a7f2919f8a49fa24b7a507b1a18ca6e98b9c8",
+      "log": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\sd_native_r1\\timing_r2\\mode2\\execute.log",
+      "log_sha256": "16739e2add5e1f548d865720a0b96dee33f48ce4e4b9c7d290a164a0cc38ac5e"
+    }
+  ],
+  "scope": "Fragmented FAT16 cluster4->6, actual SD controller/pins/shared DMA/AXI DDR model, CPU uncached CRC; other weights/Bias/raw Camera SIM_ONLY. Not same-run full SD model Graph74 or BOARD.",
+  "first_host_timing_failure_preserved": "SD_NATIVE_MODE0.json",
+  "fix": "Host evaluates exact delayed card events instead of skipping #3ns. CPU125/NPU50, RTL, firmware and numeric/transaction oracles unchanged."
+}

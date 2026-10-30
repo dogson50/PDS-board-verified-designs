@@ -35,7 +35,7 @@ def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def step(folder, name, command, budget):
+def step(folder, name, command, budget, env=None):
     folder.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     row = {'status': 'RUNNING', 'command': list(map(str, command)), 'budget_seconds': budget,
@@ -43,7 +43,7 @@ def step(folder, name, command, budget):
     write(folder / (name + '.json'), row)
     with (folder / (name + '.log')).open('wb') as log:
         try:
-            p = subprocess.run(row['command'], cwd=folder, stdout=log, stderr=subprocess.STDOUT, timeout=budget)
+            p = subprocess.run(row['command'], cwd=folder, stdout=log, stderr=subprocess.STDOUT, timeout=budget, env=env)
             row.update(exit_code=p.returncode, status='FINISHED' if p.returncode == 0 else 'FAIL_TOOL_EXIT')
         except subprocess.TimeoutExpired:
             row.update(exit_code=124, status='FAIL_TIMEOUT')

@@ -1,0 +1,30 @@
+{
+  "status": "PASS_SCOPED_SD_NATIVE",
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-A",
+    "--cd",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/sd_native_r1/timing_r2/mode2",
+    "--",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "480s",
+    "/tmp/c10-closure-sd-native-r1-obj/sim_timing_r2",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/graph_fixtures_v2",
+    "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload",
+    "2",
+    "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/sd_native_r1/firmware/image/freertos_demo.app.bin"
+  ],
+  "budget_seconds": 500,
+  "started": "2026-10-30T21:42:27.196107+08:00",
+  "exit_code": 0,
+  "seconds": 217.844,
+  "log_sha256": "16739e2add5e1f548d865720a0b96dee33f48ce4e4b9c7d290a164a0cc38ac5e",
+  "scope": "REAL_CPU_FREERTOS_FATFS_SD_PINS_SHARED_DMA_DDR_MODEL_1536B_SLICE_NATIVE_OP0_OP1; other model/Bias/Camera SIM_ONLY, no full-model SD or BOARD",
+  "prepared_sha256": "39667eb2f9b498161c5dc0ca4f1e491e6ef8ee3afac5d99bdf802898a5be64b7",
+  "binary_sha256": "2e1ad62dfbb249795bc73507d979f20df6e1c4a889c9791aa33ee6753328c14c",
+  "firmware_sha256": "c67ccfe29191dcbdf8cfcbd6b43110ec0818f3cdd15380d973cf152f4f9d2bee",
+  "recovery_sha256": "cc771415eb2906edf2742aa534ff49841545655cf734ee22bc6851bbb4d1abf1"
+}

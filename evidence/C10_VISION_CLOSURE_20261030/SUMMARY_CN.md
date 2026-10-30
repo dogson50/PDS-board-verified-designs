@@ -5,9 +5,11 @@
 - 81,887,712 CPU周期、32,755,085 NPU周期；IRQ/EOI74/74、timer651。资格是SIM_ONLY原始Camera/静态权重与Bias＋共享DMA/AXI DDR模型；不是同次SD装载或BOARD。
 - 实际故障：r1持续op1_visible、r2持续post_done分别造成IRQ风暴。修复注册IRQ源、完成沿/错误一次pending、W1C及ISR源ACK冲刷后EOI。全部原失败日志/SHA保留；两工具定向与真实CPU RRESP/BRESP拒绝通过，无算子完成。
 - CDC：首级Gray精确datapath/skew与RAM来源稳定边界，保留第二级及同域地址路径。原数据库快速重STA，不给新RTL继承物理签核。
-- DDR：保留实际PHASE_SHIFT=2、生成时钟和真实Hold检查；下一实现使用历史V1的PDS route_optimize真实Hold修复流程。
+- DDR：保留实际PHASE_SHIFT=2、生成时钟和真实Hold检查。一次95.266秒真实route_optimize后，Slow/Fast Setup/Hold/Recovery/Removal、脉宽及最大偏斜均零失败；CPU/NPU慢角Setup +0.275/+1.048ns、快角Hold +0.009/+0.015ns。DDR PHY最差快角Hold -0.829→+0.010ns，慢角最紧Setup +0.042ns，余量较紧。
 - IO：RGMII TX确实工作但尚无完整TX pad时序合同，不能豁免为静态。DDR DQ/低速LCD、I2C、UART等分开审查，不能补0ns掩盖。
-- 新RTL整机综合/Boot INIT通过：54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM；唯一Seed5/decon1 Place最坏272.75%、41/8超100/200窗口，线长726245。拥塞略差，线长下降，不标物理优化收益；新Route/STA仍待闭合。
-- 综合后add的FDC未进入新Place时序，空RCF和不兼容FDC导出入口均为失败证据，改查后综合SCF入口。不用旧Route为新IRQ签核。同次FreeRTOS SD片段→native前缀正在验证；同次完整SD→Full74、连续帧/Camera→OSD、最终face checkpoint、bitstream/BOARD仍未通过。
+- 新RTL整机综合/Boot INIT通过：54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM；唯一Seed5/decon1 Place最坏272.75%、41/8超100/200窗口，线长726245。必要IRQ修复不宣称物理优化；自己的Route270.797秒，0未布线/0过用，原Route不动。
+- SCF Map96条约束零诊断，但复用外部Place仍继承旧时序；最终同源STA明确source精确CDC/IRQ约束。空RCF及所有失败入口保留。47/112项IO delay仍需按真实外部合同签核，不能把报告零失败等同完整STA/bitstream资格。
+- 同次真实D750/FreeRTOS/FatFs→SD引脚/共享DMA→1536B(DATA1024+ZERO512)→CPU uncached CRC→native op0/op1原Golden通过；BRESP与CRC破坏均在计算前拒绝。其他模型/Bias/Camera仍SIM_ONLY，非同次完整SD→Full74或BOARD。首轮host遗漏3ns卡事件仅修精确事件调度，同RTL/固件不变。见`SD_NATIVE_SUITE.json`。
+- 优化后物理ADF：`f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。完整矩阵与原始数据库/约束SHA见`STA_CLOSURE_MATRIX.json`；不得把该物理资格继承给后续rearm原型。
 
 入口：`experiments/vision_closure/README.md`；完整输入/固件/工具/源码SHA、首故障及结果见`CPU_QUALIFICATION.json`、`DIRECTED.json`。原始数据库和日志位于`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1`。

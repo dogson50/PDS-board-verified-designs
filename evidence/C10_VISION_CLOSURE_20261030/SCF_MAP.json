@@ -1,0 +1,32 @@
+{
+  "status": "FAIL_MAP_SCF",
+  "step": {
+    "status": "FAIL_TOOL_EXIT",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\map_scf.tcl"
+    ],
+    "budget_seconds": 360,
+    "started": "2026-10-30T21:17:25.121463+08:00",
+    "exit_code": 1,
+    "seconds": 2.11,
+    "log_sha256": "bc39592f3112dc29a9bfbfa80e3745ade15fcb70080c2c2965026f474c17aec0"
+  },
+  "errors": [
+    "E: CommandPub-0013: 'dev_map' of 'pnr_1' has already been run, it needs to be reset before launching."
+  ],
+  "scf_sha256": "b9789e40d3331e24aa052d93a11aabb51b8021a1032f960a88072973f7df9d3c",
+  "protected_unchanged": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\capacity_soc.pds": "d09857582e8822c9f97fabf7921aaef4ac9ef2fd01f57a7a154722db0b737471",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf": "212c9abd25626737997bfdd77309d7dc529695d90a6a1b7e2170e3f68c34ca8a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf": "bd5e72175eb801f69197281058f74adf1d01f71ab3cd87baf29b99fa0c0c55bb"
+  },
+  "unexpected_compile_synthesis": false,
+  "map_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\implementation_r1\\constrained\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+    "sha256": "886f86a6e103ba40d9df785668b56dd9cc4e5aff86356292af15abd86e0d4649"
+  },
+  "manual_basis": "UG990102 ADS Synthesis p9/p12: SCF applies at dev_map, not an already-loaded Place workspace",
+  "old_place_compatible": "NOT_YET_PROVEN_NO_ROUTE_STARTED"
+}
