@@ -1,8 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前冲刺：新IRQ布线后双角检查及FreeRTOS SD片段闭环
+## 当前冲刺：正确管脚的新Route及真实CPU连续帧
 
-隔离native rearm两帧已完整通过：真实D750/FreeRTOS连续148算子、126卷积、8检测、IRQ/EOI148，65,392,135 NPU周期；中间Tensor帧间毒化、静态权重和Camera保留CRC，CPU/DDR/共享DMA不复位。仅同输入SIM_ONLY两帧资格，不继承原Route/STA，也非动态Camera或同次全SD模型。新增只读审查发现4位RGMII TXD无管脚约束，实际与历史板级引脚不符；当前Route不能用于上板，正在隔离修复FDC入口。详见`NATIVE_REARM_CPU.json`、`POSTROUTE_AUDIT.json`。
+四位TXD恢复历史板级E20/B21/C21/D21，独立FDC综合/Boot INIT、Seed5 Place、Route及Hold优化全部完成。整机54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM不变；153个端口均绑定。Place最坏272.75→345.65%、超100/200窗口41/8→44/8、线长726245→771437，属于必要板级纠错，不宣称拥塞改善。Route287.312秒、94359/94359网络成功、最终0未布线；新优化ADF SHA `2e4754d795dc15204ab0ce882aafc6c5f1685d2f41cb1ec4421abef6cdc0e660`。
+
+同一新数据库Slow/Fast Setup/Hold/Recovery/Removal、MPW和skew均零报告失败；CPU/NPU慢角Setup +0.551/+1.104ns，快角Hold +0.020/+0.033ns，DDR PHY最紧Setup/Hold +0.179/+0.021ns。打开数据库时14条旧SCF综合别名诊断保留；显式source映射后边界成功，实际报告核对14个数据FIFO、32个Gray边界及IRQ。首次严格收集拒绝后仅复用原报告收集，未重STA。仍有47/112项缺input/output delay及RGMII TX外部合同阻塞，**不是完整IO/STA签核，不生成bitstream**。该物理版本含IRQ修复、不含rearm。见`PIN_REPAIR.json`、`PIN_REPAIR_TIMING.json`、`PIN_REPAIR_CONSTRAINT_COVERAGE.json`。
+
+隔离native rearm两帧已完整通过：真实D750/FreeRTOS连续148算子、126卷积、8检测、IRQ/EOI148，65,392,135 NPU周期；中间Tensor帧间毒化、静态权重和Camera保留CRC，CPU/DDR/共享DMA不复位。仅同输入SIM_ONLY两帧资格，不继承原Route/STA，也非动态Camera或同次全SD模型。已构建原图→零图测试正在唯一执行：第一帧完整Golden，第二帧仅metamorphic与真实CPU检测记录变化验证，不冒称独立零图Golden。详见`NATIVE_REARM_CPU.json`；原错误管脚证据`POSTROUTE_AUDIT.json`保持。
 
 新IRQ版本完成整机综合、Boot INIT实际RAM解码及自己的Route：54391LUT、46859FF、241.5DRM、156APM、5501LUTRAM，相对原native减少325LUT/1118FF。唯一Seed5/decon1 Place最坏256.56→272.75%、超100/200窗口35/6→41/8，线长755841→726245；不宣称物理优化收益。新Route270.797秒、0未布线/0过用；一次真实Hold Optimize95.266秒后，显式加载精确CDC约束的Slow/Fast Setup/Hold/Recovery/Removal、脉宽与最大偏斜检查均零失败。CPU/NPU慢角Setup +0.275/+1.048ns，快角Hold +0.009/+0.015ns；DDR PHY快角Hold最差-0.829→+0.010ns，DDR慢角最紧Setup +0.042ns。没有改PHY相位、multicycle或频率。优化后ADF SHA `f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。
 

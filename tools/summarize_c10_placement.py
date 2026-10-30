@@ -20,7 +20,7 @@ def parse(path):
     metrics = {}
     if run_log.exists():
         log = run_log.read_text(errors='replace')
-        final = re.findall(r'Stage: after EP_FP \| Performance: WL = (\d+) ; TNS = (-?\d+) ; WNS = (-?\d+)', log)
+        final = re.findall(r'Stage: after EP_FP \| Performance: WL =\s*(\d+) ; TNS =\s*(-?\d+) ; WNS =\s*(-?\d+)', log)
         if final:
             metrics['final_ep_fp'] = dict(zip(('wire_length_raw', 'tns_raw', 'wns_raw'), map(int, final[-1])))
         metrics['scope'] = 'PLACER_INTERNAL_COST_AND_TIMING_ESTIMATE_NOT_ROUTED_STA'

@@ -1,5 +1,8 @@
 # native SoC 交付收敛
 
+- 当前可比较物理版本为`pin_repair_r2`：恢复4位TXD历史板脚，153个端口全绑定；同IRQ RTL和Boot，整机54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM不变。自己的Route287.312秒、94359网络全通、最终0未布线，Hold优化90.188秒。新ADF `2e4754d795dc15204ab0ce882aafc6c5f1685d2f41cb1ec4421abef6cdc0e660`，不含rearm。
+- 新数据库Slow/Fast Setup/Hold/Recovery/Removal、MPW/skew零报告失败：CPU/NPU慢Setup +0.551/+1.104ns、快Hold +0.020/+0.033ns，DDR PHY最紧Setup/Hold +0.179/+0.021ns。14条启动旧SCF别名诊断保留；显式source后的14个数据FIFO/32个Gray/IRQ实际报告覆盖通过，首次收集失败仅只读恢复、不重STA。47/112项IO delay及真实PHY/板级合同仍阻塞完整签核和bitstream。见`PIN_REPAIR*.json`。
+- 必要管脚纠错的Place并未改善：272.75→345.65%、超100/200窗口41/8→44/8、线长726245→771437；实际Route成功优先于Place估计。原SCF不支持IO属性的失败与全部旧物理数据库保留，不Seed Sweep。
 - 冻结d3a2b9f原Route ADF：`c28d61098f138eaf90db98c79b58548d15386b3cb0f948413f8d06aedb58f36c`，本轮不覆盖。
 - 新native50313702：真实D750/Cache/FreeRTOS/mtime/IRQ经原MMIO CDC提交全部Graph74，CPU读取4条实际检测并比对Golden。74算子、63卷积、943600组16通道RAW/Quant/Activation、4,371,456,000 MAC全量通过；AW=B119170并排空。
 - 81,887,712 CPU周期、32,755,085 NPU周期；IRQ/EOI74/74、timer651。资格是SIM_ONLY原始Camera/静态权重与Bias＋共享DMA/AXI DDR模型；不是同次SD装载或BOARD。
@@ -12,6 +15,6 @@
 - 同次真实D750/FreeRTOS/FatFs→SD引脚/共享DMA→1536B(DATA1024+ZERO512)→CPU uncached CRC→native op0/op1原Golden通过；BRESP与CRC破坏均在计算前拒绝。其他模型/Bias/Camera仍SIM_ONLY，非同次完整SD→Full74或BOARD。首轮host遗漏3ns卡事件仅修精确事件调度，同RTL/固件不变。见`SD_NATIVE_SUITE.json`。
 - 优化后物理ADF：`f69be0316a19600087fc47d46a2c5e218e734a8721e0d6aba1f10b47df4fd4e0`。完整矩阵与原始数据库/约束SHA见`STA_CLOSURE_MATRIX.json`；不得把该物理资格继承给后续rearm原型。
 - 新50313703隔离rearm：真实D750/Cache/FreeRTOS两次相同原始输入Full74通过，148算子/126卷积/8检测、1,887,200组RAW/Quant/Activation、8,742,912,000 MAC；163,480,336 CPU周期、65,392,135 NPU周期，AW=B238290、IRQ/EOI148。帧间毒化中间Tensor，静态权重/Camera CRC不变且不重载，CPU/DDR/共享DMA不复位。四相排空/ACK/reset原型两工具通过；仍为SIM_ONLY相同输入，非动态Camera、SD同次全图或物理rearm签核。
-- 只读管脚审查发现新旧native的4位TXD未约束，实际在J19/AD24/U26/Y2；两份历史板级约束均为E20/B21/C21/D21，目标脚空闲。原Route保持成功但禁止据此上板。`POSTROUTE_AUDIT.json`保留原证据；独立修复进行中，不更改V1。PDS当前workspace没有公开DRC命令，不将私有check函数或退出0冒充DRC PASS。
+- 只读管脚审查发现新旧native的4位TXD未约束，实际在J19/AD24/U26/Y2；两份历史板级约束均为E20/B21/C21/D21，目标脚空闲。原Route保持成功但禁止据此上板。`POSTROUTE_AUDIT.json`保留原证据；独立修复已完成自己的Route及报告时序，见页首，不更改V1。PDS当前workspace没有公开DRC命令，不将私有check函数或退出0冒充DRC PASS。
 
 入口：`experiments/vision_closure/README.md`；完整输入/固件/工具/源码SHA、首故障及结果见`CPU_QUALIFICATION.json`、`DIRECTED.json`。原始数据库和日志位于`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1`。

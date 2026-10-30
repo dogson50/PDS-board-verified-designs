@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-30T22:26:00+08:00",
+  "updated_at": "2026-10-30T23:12:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "NATIVE_ROUTE_PRESERVED_CDC_STA_AND_REAL_CPU_CLOSURE",
@@ -32,7 +32,24 @@
     "runtime_rearm":"PASS_REAL_D750_FREERTOS_TWO_SAME_INPUT_FULL74_FRAMES_148_OPS_126_CONV_8_DETECTIONS_148_IRQ_EOI; static DDR not reloaded and produced tensors poisoned between frames; SIM_ONLY new isolated RTL not physically qualified",
     "runtime_rearm_evidence":"evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json",
     "runtime_rearm_cpu_npu_cycles":[163480336,65392135],
-    "next_fix":"repair four proven missing RGMII TX pad bindings in isolated FDC and physically reimplement; external IO timing contracts remain bitstream blocker",
+    "pin_repair": {
+      "status":"PASS_NEW_ROUTE_REPORTED_SLOW_FAST_CHECKS_IO_SIGNOFF_PENDING",
+      "evidence":"evidence/C10_VISION_CLOSURE_20261030/PIN_REPAIR.json",
+      "resources":{"lut":54391,"ff":46859,"drm":241.5,"apm":156,"lutram":5501},
+      "delta_from_irq_resources":{"lut":0,"ff":0,"drm":0,"apm":0,"lutram":0},
+      "all_153_ports_bound":true,
+      "txd_pads":["E20","B21","C21","D21"],
+      "place":{"worst_percent":345.65,"over100":44,"over200":8,"wirelength":771437,"seed":5,"decongestion":1},
+      "route_seconds":287.312,"routed_nets":94359,"unrouted":0,
+      "hold_optimize_seconds":90.188,
+      "optimized_adf_sha256":"2e4754d795dc15204ab0ce882aafc6c5f1685d2f41cb1ec4421abef6cdc0e660",
+      "slow_cpu_npu_setup_ns":[0.551,1.104],"fast_cpu_npu_hold_ns":[0.020,0.033],
+      "ddr_phy_min_setup_hold_ns":[0.179,0.021],
+      "reported_checks":"SLOW_FAST_SETUP_HOLD_RECOVERY_REMOVAL_MPW_SKEW_ZERO_FAIL; exact FIFO14/Gray32/IRQ coverage; old startup alias diagnostics retained; explicit final STA entry required",
+      "missing_input_output_delay":[47,112],
+      "rearm_included":false,"bitstream":"NOT_GENERATED_IO_CONTRACTS_PENDING","board":"NOT_RUN"
+    },
+    "next_fix":"finish prepared dynamic two-frame test; resolve actual external IO contracts and keep rearm RTL physical qualification separate",
     "modified_rtl_route_sta":"NEW_IRQ_ROUTE_AND_REPORTED_MULTICORNER_PASS_IO_NOT_SIGNED_OFF",
     "board":"NOT_RUN"
   },
@@ -92,7 +109,7 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": null,
+  "active_run": {"status":"RUNNING","kind":"REAL_CPU_NATIVE_ORIGINAL_THEN_ZERO_TWO_FRAME_TEST","external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/dynamic_frames_r1/normal","authoritative_stage_status":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/dynamic_frames_r1/normal/execute.json","budget_seconds":1350,"scope":"SIM_ONLY; first frame full reference Golden, zero frame metamorphic only; same rearm RTL archive, no SD model reload","heavy_workloads":"ONE_AT_MOST; CPU175 GUI63304 protected"},
   "vision_native_cleanup": {"status":"PASS_WHITELIST_AND_READONLY_POST_AUDIT","removed_files":86,"removed_logical_bytes":3416440,"removed_allocated_bytes":3653632,"ext4_free_increase_bytes":3653632,"windows_released_bytes":null,"retained_files_rehashed":68,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json","audit":"evidence/EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json","final_observed_free_bytes":{"A":220953538560,"C":46276972544,"D":80963457024},"volume_deltas_not_attributed_to_cleanup":true},
   "folded_soc_synthesis": {"status":"PASS_SYNTHESIS_INIT_NOT_ROUTE_STA","seconds":892.266,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json","resources":{"lut":113698,"ff":124171,"drm":392.5,"lutram":9521,"apm":313},"deltas":{"lut":11380,"ff":23452,"drm":0,"lutram":0,"apm":-256},"ram_hierarchy_changes":0,"boot_init_used_words":13354,"boot_init_evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/BOOT_INIT_AUDIT.json","same_domain_setup_estimate_ns":{"cpu125":0.592,"npu50":8.994},"ddr_state_window_bytes":{"read":25025088,"write":40198400,"equal_baseline":true},"place":"PASS_PLACE_ONLY_PHYSICAL_GAIN_REJECTED","route":"NOT_RUN_REJECTED"},
   "folded_physical_decision": {

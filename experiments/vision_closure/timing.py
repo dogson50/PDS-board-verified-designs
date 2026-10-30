@@ -42,7 +42,8 @@ def extract(folder, stage, output):
     for p in root.glob('*.db'):
         if p.name in ['check_timing_summary.db', 'report_timing_clock_summary.db', 'report_clock_interaction.db',
                       'report_timing_settings.db', 'report_timing_slow_mpw.db', 'report_timing_fast_mpw.db']:
-            metadata[p.name] = tables(p)
+            parsed = tables(p)
+            metadata[p.name] = parsed[:1] if p.name.endswith('_mpw.db') else parsed
             sources[str(p)] = c.sha(p)
     failing = {key: [r for r in rows if int(r['Failing Endpoints'])] for key, rows in summary.items()}
     result = {'status': 'FAIL_REPORTED_TIMING' if any(failing.values()) else 'PASS_REPORTED_TIMING_IO_CDC_SIGNOFF_SEPARATE',
