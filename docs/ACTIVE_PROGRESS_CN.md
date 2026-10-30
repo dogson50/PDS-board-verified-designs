@@ -1,6 +1,12 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前结论：K Replay 交付候选 REJECT；专用化方向 KEEP，立即切换 REJECT
+## 当前结论：行复用通过模块验证，r1不进入整机
+
+- 真实op0/2/7/9/68层形状、K27/32/288/2304及两项合成边界，共11例，两工具周期/DDR字节/事务/CRC完全一致；52480项独立RAW/Quant/Activation，12行环形复用、RRESP/BRESP/非法地址与中途reset恢复通过。仅模块逻辑传输/DDR行为模型，未接CPU/共享AXI/CDC，不能继承Full74或实板资格。
+- PDS83.454秒：LUT11366、FF3354、DRM61.5、APM163、LUTRAM0；行Bank32DRM、权重14.5、输出两读副本15，均来自63个映射RAM实例。Setup综合估计+0.684ns，关键为stride2经地址APM到行RAM；128个MAC之外35个APM属于顶层算术。超过预设150APM，REJECT当前r1整机集成，保留行复用思路。未追加Full74/整机/Place/Route；原392.5DRM物理参照不变。
+- 同口径修正预测：640单Tile约130.08MB/50200输入突发，320约36.80MB/21794输入突发；均不是当前C10实测流量或板级帧率。下一项仅做静态地址步进，避免已证实的运行时乘法和紧张RAM地址路径；最终模型/新布局及完整图适配尚待闭合。源码、SHA、复现入口、清理记录见`evidence/C10_VISION_ROWTILE_20261030/SUMMARY_CN.md`。缓存未删除；仅将1份2912005B仓库重复报告替为节选，完整外部原件SHA相同并保留，未宣称实际分配空间释放量。
+
+## 上一阶段：K Replay交付候选REJECT，固定模型有界审查
 
 r2 Full74 数值检查至74项后，最终因 region1 overlap=0 失败。只读复用编译库定位到393周期生产间隔；r3合法消费者背压已得到 overlap=31、pause884，原断言未豁免，但最后一次 Full74 以124超时退出，实际记录1173.890秒、仅op0..70，缺少终态及全部覆盖。明确 REJECT 交付资格，不认定为算术或物理反例，不再追加Full74/整机综合/Place/Route。模块实测LUT-7082/FF-32546/APM-257/LUTRAM+224/DRM0，整机PPA及完整周期差未知。证据 `evidence/C10_K_REPLAY_SCREEN_20261030/r2/DECISION.json`。正式RTL、fanout128物理基线和全部失败产物保留。
 

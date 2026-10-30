@@ -1,0 +1,83 @@
+{
+  "status": "PASS_VERILATOR_MODULE_REFERENCE_LAYER_REPLAY_ONLY",
+  "steps": [
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 8.204,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "vision_rowtile",
+        "-Mdir",
+        "/tmp/c10-vision-rowtile-20261030-r1-obj",
+        "-o",
+        "sim",
+        "-CFLAGS",
+        "-std=c++17 -O1",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_rowtile/vision_rowtile.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_exact.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/bbl_mac2_s8_apm.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/third_party/p125-npu/rtl/p125_npu_c10_20261028/p125_post_stream.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_rowtile/compare.cpp"
+      ],
+      "log_sha256": "65655bcb22e264f81bf091276cda8d0e2b392b5782b75dcea1032fe6ff0a2805"
+    },
+    {
+      "status": "PASS_PROCESS_ONLY",
+      "exit_code": 0,
+      "seconds": 1.156,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_rowtile_r1/verilator_r1",
+        "--",
+        "timeout",
+        "120s",
+        "stdbuf",
+        "-oL",
+        "-eL",
+        "/tmp/c10-vision-rowtile-20261030-r1-obj/sim",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_rowtile_r1/fixtures"
+      ],
+      "log_sha256": "5436d479ac126c643f5814f15836fe0ecba72fbaebaf576da257f610b3876ed1"
+    }
+  ],
+  "input_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_rowtile\\vision_rowtile.sv": "f21291a645c6ee8a1ec378175643a9f8732c4387ba01dab90eae2b510bfcebaa",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_exact.sv": "dcf34c3b62126c87de1d92b2e0cd71833af321eed5222267ae5d3e9bcdd9736c",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\bbl_mac2_s8_apm.sv": "0ab19e64c53b1b79ef9596f121854ba3f610206f731c68aacc7afc2bccd137d0",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\p125_post_stream.sv": "9b1f9d7257461f2822bd6481608a866d82ca66ecd215b420a38da09736e50cbd",
+    "A:\\PDS-D750-175-camera-touch\\third_party\\p125-npu\\rtl\\p125_npu_c10_20261028\\silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39"
+  },
+  "test_driver_sha256": "4538f37c482ded13df7a54059ade97a58452f83f5d70efe128a1706f083b6cee",
+  "markers": [
+    "\u0000ROWTILE_CASE_PASS id=0 cycles=12150 feed=2160 products=552960 read_bytes=82416 write_bytes=20480 AR=22 AW=6 B=6 CRC=e07a3ffe read_wait=1281 write_wait=472",
+    "ROWTILE_CASE_PASS id=1 cycles=4702 feed=1280 products=327680 read_bytes=21056 write_bytes=10240 AR=9 AW=3 B=3 CRC=913b5b71 read_wait=327 write_wait=236",
+    "ROWTILE_CASE_PASS id=2 cycles=10238 feed=5760 products=1474560 read_bytes=45632 write_bytes=5120 AR=17 AW=2 B=2 CRC=e4987a25 read_wait=714 write_wait=123",
+    "ROWTILE_CASE_PASS id=3 cycles=8630 feed=5760 products=1474560 read_bytes=25152 write_bytes=5120 AR=13 AW=2 B=2 CRC=ad9a32ce read_wait=390 write_wait=123",
+    "ROWTILE_CASE_PASS id=4 cycles=24853 feed=18432 products=2949120 read_bytes=77888 write_bytes=1280 AR=57 AW=1 B=1 CRC=177b48d3 read_wait=1196 write_wait=35",
+    "ROWTILE_CASE_PASS id=5 cycles=220 feed=4 products=32 read_bytes=832 write_bytes=512 AR=3 AW=1 B=1 CRC=5c695665 read_wait=14 write_wait=19",
+    "ROWTILE_CASE_PASS id=6 cycles=24848 feed=18432 products=2949120 read_bytes=77888 write_bytes=1280 AR=57 AW=1 B=1 CRC=79a2d9d5 read_wait=1191 write_wait=35",
+    "ROWTILE_NEGATIVE_PASS id=100 error=2",
+    "ROWTILE_NEGATIVE_PASS id=101 error=4",
+    "ROWTILE_NEGATIVE_PASS id=102 error=1",
+    "ROWTILE_CASE_PASS id=103 cycles=4702 feed=1280 products=327680 read_bytes=21056 write_bytes=10240 AR=9 AW=3 B=3 CRC=913b5b71 read_wait=327 write_wait=236",
+    "ROWTILE_DIRECTED_PASS cases=11"
+  ],
+  "scope": "No CPU/SD/Full74/CDC/SoC or board qualification",
+  "directory": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_rowtile_r1\\verilator_r1"
+}

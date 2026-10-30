@@ -114,6 +114,7 @@ SD/FatFs ----+------>│ MMIO · 驱动 · IRQ · CoreMark · 看门狗    │
 
 - **计算下界**：参考 YOLOv8n = 4.371456 GMAC/帧。50 MHz 下，1 FPS 的理想必要吞吐约 87.4 MAC/周期；5 FPS 约 437.1 MAC/周期（均未计利用率损失）。256 MAC/cycle 的单 Tile 在完全无停顿时最短约 17.076M 周期 = 0.34152 秒/帧，即最多约 2.93 FPS；实际还要加入装载、retirement、DDR、后处理、帧输入等待。
 - **目前专用单 Tile 分析预算**：约 19.1991M compute+retire 周期、171.024 MB 32B 对齐 patch 读取上界、约 1,489,650 条 patch 行请求、整帧约 204.89 MB payload，估计约 1–1.54 FPS。**仅解析模型产生的预算，不是 DDR 仿真或板测**。
+- **上述短patch方案已由行复用原型替代为研究方向**：640单Tile约130.08MB/帧、50200输入命令是包含预处理/后处理的修正预测；实际层回放已验证128bit逻辑突发和环形Bank，但未证明共享DDR吞吐或完整图。r1模块61.5DRM/163APM，超过预设150APM而不进入整机，不能沿用旧228–260DRM整机预算作为新测量。见`evidence/C10_VISION_ROWTILE_20261030/RESULT.json`及`MODEL_CORRECTED.json`。
 - **性能指标须双轨**：CPU 记录真实 CoreMark/MHz、Fmax、CoreMark/LUTs；NPU 记录推理 latency、稳态 FPS、MAC 利用率、DDR 有效字节/命令、P95 burst 长、stall 原因、视频丢帧、资源与时序。FPS 不等于 HDMI 帧率。
 - **基于反证的设计调整**：如果目标展示需要 ≥5 FPS，而当前模型+NPU50 在物理容量内不存在可实现的 MAC/带宽利用率方案，允许选择更轻的真实 face 模型、降低输入规模或提高合法频率；但先验证准确率与实际业务目标，不允许把视频画框帧率冒充 AI 推理帧率。
 
@@ -240,6 +241,7 @@ ADR-YYYYMMDD-NN  标题：
 | 版本 | 时间 | 决定 | 证据与下次触发条件 |
 | --- | --- | --- | --- |
 | ARCH-v0.1 | 2026-10-30 | 冻结比赛/系统不变量；**KEEP 专用化方向，DEFER 正式切换单 Tile**；把计算/数据流/DDR/物理协同作为研发方法 | evidence/C10_VISION_SOC_LITE_REVIEW_20261030；触发条件为最终模型身份、真实 tile/DDR 微基准及模块 PDS 资源/时序证据 |
+| ADR-02 | 2026-10-30 | 保留整条带Burst+环形输入复用，**REJECT rowtile-r1整机集成**；不因缺face权重停止参考模型RTL工程 | C10_VISION_ROWTILE_20261030：52480数值检查、两工具一致、一次PDS163APM/61.5DRM；下一步针对35个顶层APM做静态地址步进，不追加旧候选或直接Place |
 
 **维护纪律**：优先修改受影响的章节与一条 ADR，不要每轮在顶部堆时间线；状态记录写 evidence/ACTIVE_PROGRESS.json，不把本文件改成每小时更新的日志。过时的数值标记 SUPERSEDED 并给出链接；不能删除当时支持决策的原始证据。
 

@@ -1,0 +1,105 @@
+# vsim -batch -modelsimini A:\PDS-D750-p125-c10-integration-20261028\experiments\vision_rowtile_r1\modelsim_r2\modelsim.ini -onfinish stop work.tb_vision_rowtile "+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_rowtile_r1/fixtures_r2" -do "set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_rowtile_r1/modelsim_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {ROWTILE_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]; if {$gate_code} {puts $gate_message; quit -code 1}; quit -code 0" 
+# Start time: 11:41:34 on Oct 30,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_vision_rowtile(fast)
+# Loading work.bbl_mac2_s8_exact(fast)
+# 
+# set gate_code [catch {run -all; set f [open {A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_rowtile_r1/modelsim_r2/qualification.done} r]; set body [read $f]; close $f; if {[string trim $body] ne {ROWTILE_DIRECTED_PASS}} {error {RESULT_GATE_FAIL}}} gate_message]
+# ROWTILE_CASE_PASS id=0 cycles=12150 feed=2160 products=552960 read_bytes=82416 write_bytes=20480 AR=22 AW=6 B=6 CRC=e07a3ffe read_wait=1281 write_wait=472
+# ROWTILE_READ_BURST id=0 words=4 count=1
+# ROWTILE_READ_BURST id=0 words=27 count=1
+# ROWTILE_READ_BURST id=0 words=256 count=20
+# ROWTILE_WRITE_BURST id=0 words=16 count=1
+# ROWTILE_WRITE_BURST id=0 words=240 count=1
+# ROWTILE_WRITE_BURST id=0 words=256 count=4
+# ROWTILE_CASE_PASS id=1 cycles=4702 feed=1280 products=327680 read_bytes=21056 write_bytes=10240 AR=9 AW=3 B=3 CRC=913b5b71 read_wait=327 write_wait=236
+# ROWTILE_READ_BURST id=1 words=4 count=1
+# ROWTILE_READ_BURST id=1 words=16 count=2
+# ROWTILE_READ_BURST id=1 words=160 count=2
+# ROWTILE_READ_BURST id=1 words=224 count=2
+# ROWTILE_READ_BURST id=1 words=256 count=2
+# ROWTILE_WRITE_BURST id=1 words=176 count=1
+# ROWTILE_WRITE_BURST id=1 words=208 count=1
+# ROWTILE_WRITE_BURST id=1 words=256 count=1
+# ROWTILE_CASE_PASS id=2 cycles=10238 feed=5760 products=1474560 read_bytes=45632 write_bytes=5120 AR=17 AW=2 B=2 CRC=e4987a25 read_wait=714 write_wait=123
+# ROWTILE_READ_BURST id=2 words=4 count=1
+# ROWTILE_READ_BURST id=2 words=16 count=2
+# ROWTILE_READ_BURST id=2 words=112 count=2
+# ROWTILE_READ_BURST id=2 words=144 count=4
+# ROWTILE_READ_BURST id=2 words=240 count=2
+# ROWTILE_READ_BURST id=2 words=256 count=6
+# ROWTILE_WRITE_BURST id=2 words=128 count=1
+# ROWTILE_WRITE_BURST id=2 words=192 count=1
+# ROWTILE_CASE_PASS id=3 cycles=23553 feed=17280 products=4423680 read_bytes=45632 write_bytes=15360 AR=21 AW=7 B=7 CRC=58e6361a read_wait=707 write_wait=376
+# ROWTILE_READ_BURST id=3 words=4 count=1
+# ROWTILE_READ_BURST id=3 words=16 count=2
+# ROWTILE_READ_BURST id=3 words=48 count=2
+# ROWTILE_READ_BURST id=3 words=80 count=2
+# ROWTILE_READ_BURST id=3 words=112 count=2
+# ROWTILE_READ_BURST id=3 words=144 count=4
+# ROWTILE_READ_BURST id=3 words=176 count=2
+# ROWTILE_READ_BURST id=3 words=208 count=2
+# ROWTILE_READ_BURST id=3 words=240 count=2
+# ROWTILE_READ_BURST id=3 words=256 count=2
+# ROWTILE_WRITE_BURST id=3 words=32 count=2
+# ROWTILE_WRITE_BURST id=3 words=96 count=2
+# ROWTILE_WRITE_BURST id=3 words=224 count=2
+# ROWTILE_WRITE_BURST id=3 words=256 count=1
+# ROWTILE_CASE_PASS id=4 cycles=24853 feed=18432 products=2949120 read_bytes=77888 write_bytes=1280 AR=57 AW=1 B=1 CRC=177b48d3 read_wait=1196 write_wait=35
+# ROWTILE_READ_BURST id=4 words=4 count=1
+# ROWTILE_READ_BURST id=4 words=16 count=4
+# ROWTILE_READ_BURST id=4 words=32 count=4
+# ROWTILE_READ_BURST id=4 words=48 count=4
+# ROWTILE_READ_BURST id=4 words=64 count=4
+# ROWTILE_READ_BURST id=4 words=80 count=24
+# ROWTILE_READ_BURST id=4 words=144 count=16
+# ROWTILE_WRITE_BURST id=4 words=80 count=1
+# ROWTILE_CASE_PASS id=5 cycles=220 feed=4 products=32 read_bytes=832 write_bytes=512 AR=3 AW=1 B=1 CRC=5c695665 read_wait=14 write_wait=19
+# ROWTILE_READ_BURST id=5 words=4 count=1
+# ROWTILE_READ_BURST id=5 words=16 count=1
+# ROWTILE_READ_BURST id=5 words=32 count=1
+# ROWTILE_WRITE_BURST id=5 words=32 count=1
+# ROWTILE_CASE_PASS id=6 cycles=24848 feed=18432 products=2949120 read_bytes=77888 write_bytes=1280 AR=57 AW=1 B=1 CRC=79a2d9d5 read_wait=1191 write_wait=35
+# ROWTILE_READ_BURST id=6 words=4 count=1
+# ROWTILE_READ_BURST id=6 words=16 count=4
+# ROWTILE_READ_BURST id=6 words=32 count=4
+# ROWTILE_READ_BURST id=6 words=48 count=4
+# ROWTILE_READ_BURST id=6 words=64 count=4
+# ROWTILE_READ_BURST id=6 words=80 count=24
+# ROWTILE_READ_BURST id=6 words=144 count=16
+# ROWTILE_WRITE_BURST id=6 words=80 count=1
+# ROWTILE_NEGATIVE_PASS id=100 error=2
+# ROWTILE_NEGATIVE_PASS id=101 error=4
+# ROWTILE_NEGATIVE_PASS id=102 error=1
+# ROWTILE_CASE_PASS id=103 cycles=4702 feed=1280 products=327680 read_bytes=21056 write_bytes=10240 AR=9 AW=3 B=3 CRC=913b5b71 read_wait=327 write_wait=236
+# ROWTILE_READ_BURST id=103 words=4 count=1
+# ROWTILE_READ_BURST id=103 words=16 count=2
+# ROWTILE_READ_BURST id=103 words=160 count=2
+# ROWTILE_READ_BURST id=103 words=224 count=2
+# ROWTILE_READ_BURST id=103 words=256 count=2
+# ROWTILE_WRITE_BURST id=103 words=176 count=1
+# ROWTILE_WRITE_BURST id=103 words=208 count=1
+# ROWTILE_WRITE_BURST id=103 words=256 count=1
+# ROWTILE_DIRECTED_PASS cases=11
+# ** Note: $finish    : A:/PDS-D750-175-camera-touch/experiments/vision_rowtile/tb_vision_rowtile.sv(143)
+#    Time: 2222691 ns  Iteration: 0  Instance: /tb_vision_rowtile
+# Break at A:/PDS-D750-175-camera-touch/experiments/vision_rowtile/tb_vision_rowtile.sv line 143
+# 0
+# if {$gate_code} {puts $gate_message; quit -code 1}
+# quit -code 0
+# End time: 11:41:46 on Oct 30,2026, Elapsed time: 0:00:12
+# Errors: 0, Warnings: 0

@@ -1,8 +1,12 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
-## 最新结论：保留专用化方向，拒绝立即替换正式 SoC
+## 当前结论：行复用已获RTL证据，r1实现不进入整机
 
-K Replay最终补测以124超时结束，71项算子检查不是Full74 PASS，交付候选REJECT；模块收益不推导为整机收益。固定模型Vision SoC有界审查完成：保留CPU125/Cache/Boot/全部外设，提出单16×16局部Tile与固定74项调度；整机228–260 DRM、APM≤220和1–1.54 FPS均为未综合预算。当前80类bus.jpg权重没有最终人脸资格，149万短行命令/帧也尚无共享DDR吞吐证明，因此不立即切换，不创建RTL原型、不启动新EDA。唯一建议下一任务是冻结并独立验证最终checkpoint、量化及类别合同。结论、架构图和门禁见`../evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md`，逐层预算及输入SHA见同目录MODEL.json。下方历史状态不恢复任何已结束实验。
+唯一隔离原型`experiments/vision_rowtile`已完成真实层边界回放：ModelSim厂商APM与Verilator的11例、周期/事务/CRC一致，独立RAW/Quant/Activation检查52480项，包含12行环形复用、K27/32/288/2304、边界、反压、复位及三项负向。一次模块PDS实测LUT11366、FF3354、DRM61.5、APM163、LUTRAM0，50MHz综合Setup+0.684ns。163APM超过预先声明150上限，明确REJECT_R1_FOR_SOC_INTEGRATION；保留行复用方向，不追加综合/Full74/Place/Route。
+
+下一项仅针对真实网表定位到的35个非MAC APM及RAM地址关键路径：用逐层生成的静态步进/偏移替代运行时几何乘法，保持已验证数据通路与Golden。之后才复核模块映射，不能直接继承整图资格。推荐320 YOLOv8n person方向先复用现有80类权重；新尺寸Golden、布局、校准和精度均待验证，最终人脸checkpoint仍未取得。原640模型继续作参考。详情见`../evidence/C10_VISION_ROWTILE_20261030/SUMMARY_CN.md`。
+
+原SoC仍为CPU125/NPU50、NPU=1、DRM392.5/APM569、Place297.40%，没有新的整机PPA或Route/STA/bitstream/BOARD资格。K Replay及全部被否决候选不重试。完整CPU/FatFs/SD/DDR装载和动态Full74属于两个独立通过项，同次装载后Full74仍未完成。下方旧范围仅为历史。
 
 ### 已结束的 K Replay 有限任务
 
