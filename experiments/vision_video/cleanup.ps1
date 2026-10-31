@@ -1,10 +1,18 @@
-param([switch]$Execute)
+param([switch]$Execute, [switch]$ScanoutOnly)
 $ErrorActionPreference = 'Stop'
 $root = 'A:\PDS-D750-p125-c10-integration-20261028\experiments\vision_video_r1'
 $repo = 'A:\PDS-D750-175-camera-touch'
 $report = Join-Path $repo 'evidence\C10_VIDEO_DDR_20261031\EXPERIMENT_CLEANUP_REPORT.json'
 $names = @('modelsim_r2','lease_modelsim_r2','osd_modelsim_r1','w0_modelsim_r2','pipeline_modelsim_r1',
            'readout_modelsim_r1')
+if ($ScanoutOnly) {
+    $names = @('scanout_modelsim_r1')
+    $report = Join-Path $repo 'evidence\C10_VIDEO_DDR_20261031\EXPERIMENT_CLEANUP_REPORT_SCANOUT.json'
+}
+if ($Execute -and (Test-Path -LiteralPath $report) -and
+    (Get-Content -LiteralPath $report -Raw | ConvertFrom-Json).status -eq 'COMPLETED_WHITELIST_FILE_CLEANUP') {
+    throw 'Completed cleanup report is immutable; do not overwrite its deletion ledger'
+}
 if (Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^vsim' }) {
     throw 'ModelSim process still active; no cache cleanup'
 }

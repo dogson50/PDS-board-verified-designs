@@ -58,6 +58,10 @@ def prepare():
             old = Path(row['path'])
             target = OUT / old.relative_to(RC1)
             target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists() and str(target) not in deltas['inputs']:
+                expected = rc.rtl_text(old).replace(RC1.as_posix(), OUT.as_posix()) if old.suffix in ['.sv', '.v', '.fdc', '.scf'] else None
+                if (expected is not None and rc.rtl_text(target) != expected) or (expected is None and c.sha(target) != c.sha(old)):
+                    raise RuntimeError('incomplete snapshot differs from its locked source: ' + str(target))
             if not target.exists():
                 if old.suffix in ['.sv', '.v', '.fdc', '.scf']:
                     text = rc.rtl_text(old).replace(RC1.as_posix(), OUT.as_posix())
@@ -86,7 +90,7 @@ def prepare():
             functional_identity.append(target.name)
     # Firmware is an independent input snapshot, never the old RC1 application.
     firmware = OUT / 'firmware'
-    firmware.mkdir()
+    firmware.mkdir(exist_ok=True)
     joint_folder = OUT.parent / 'cpu_joint_r2'
     for name in ['npu_service.c', 'build.sh']:
         shutil.copy2(joint_folder / 'firmware' / name, firmware / name)
@@ -97,7 +101,16 @@ def prepare():
     if (joint_folder / 'firmware/npu_service.c').as_posix().replace('A:/', '/mnt/a/') in build:
         raise RuntimeError('firmware build still depends on the joint source')
     build_path.write_bytes(build.replace('\r\n', '\n').encode())
-    shutil.copytree(joint_folder / 'firmware/image', firmware / 'qualified_video_golden')
+    qualified = firmware / 'qualified_video_golden'
+    qualified.mkdir(exist_ok=True)
+    for origin in (joint_folder / 'firmware/image').iterdir():
+        if origin.suffix not in ['.elf', '.bin', '.json', '.memh', '.map'] or not origin.is_file():
+            continue
+        target = qualified / origin.name
+        if target.exists() and c.sha(target) != c.sha(origin):
+            raise RuntimeError('previously copied firmware changed: ' + origin.name)
+        if not target.exists():
+            shutil.copy2(origin, target)
     manifest['firmware'] = [{'path': str(p), 'sha256': c.sha(p), 'bytes': p.stat().st_size}
         for p in firmware.rglob('*') if p.is_file()]
     manifest['protected'][str(RC1 / 'MANIFEST.json')] = c.sha(RC1 / 'MANIFEST.json')
@@ -204,9 +217,110 @@ def sta(collect_only=False):
     print('RC2_REPORTED_VIDEO_CDC_COVERAGE_PASS')
 
 
+def query_video_names(all_pins=False, data_inputs=False, all_ports=False):
+    no_other_heavy()
+    rc.check_locked()
+    folder = OUT / ('video_port_query' if all_ports else 'video_input_query' if data_inputs else 'video_pin_query' if all_pins else 'video_name_query')
+    folder.mkdir(exist_ok=False)
+    script = folder / 'query.tcl'
+    commands = ('puts "LEASE_ALL_PORTS=[get_pins *u_video_lease/*]"\n'
+                'puts "OSD_ALL_PORTS=[get_pins *u_detection_osd/*]"\n'
+                'puts "ADMISSION_ALL_PORTS=[get_pins *u_pc_w0_admission/*]"\n') if all_ports else (
+        'puts "LEASE_ALL_INPUTS=[get_pins *u_video_lease/*/D*]"\n'
+                'puts "OSD_ALL_INPUTS=[get_pins *u_detection_osd/*/D*]"\n'
+                'puts "ADMISSION_ALL_INPUTS=[get_pins *u_pc_w0_admission/*/D*]"\n') if data_inputs else (
+        'puts "LEASE_ALL_D=[get_pins *u_video_lease/*/D]"\n'
+                'puts "OSD_ALL_D=[get_pins *u_detection_osd/*/D]"\n'
+                'puts "ADMISSION_ALL_D=[get_pins *u_pc_w0_admission/*/D]"\n') if all_pins else (
+        'puts "LEASE_REQUEST_CELLS=[get_cells *u_video_lease/request*]"\n'
+        'puts "LEASE_REQUEST_PINS=[get_pins *u_video_lease/request*/D*]"\n'
+        'puts "OSD_REQUEST_CELLS=[get_cells *u_detection_osd/request*]"\n'
+        'puts "OSD_REQUEST_PINS=[get_pins *u_detection_osd/request*/D*]"\n')
+    script.write_text('open_project {' + rc.PROJECT.as_posix() + '}\nopen_design -action route_optimize\n' + commands +
+        'puts "VIDEO_NAME_QUERY_COMPLETE"\nexit\n')
+    result = c.step(folder, 'query', [c.PDS, '-file', script], 120)
+    if result['exit_code'] or 'VIDEO_NAME_QUERY_COMPLETE' not in (folder / 'query.log').read_text():
+        raise RuntimeError('preserve read-only query failure')
+    rc.check_locked()
+    print('VIDEO_NAME_QUERY_COMPLETE')
+
+
+def repair_bundle_map():
+    no_other_heavy()
+    rc.check_locked()
+    row = c.read(OUT / 'RESULT.json')
+    if row['status'] != 'PASS_DEV_MAP' or 'bundle_map' in row['stages']:
+        raise RuntimeError('bundle correction only before the first Place')
+    mapped = c.read(EVIDENCE / 'MAP_CONSTRAINTS.json')
+    group = next(v for v in mapped['groups'] if v['boundary'] == 'u_video_lease/stable_frame_bundle')
+    if len(group['sources']) != 2 or len(group['destinations']) != 34:
+        raise RuntimeError('not the diagnosed offer_id/last_id synthesis merge')
+    text = rc.rtl_text(row['vm']['path'])
+    module = re.search(r'(?ms)^module vision_video_lease\b.*?^endmodule', text).group()
+    drivers = re.findall(r'GTP_DFF\w*\s*#\([^;]*?\)\s*\\frame_id\[(\d+)\]\s*\((.*?)\);', module, re.S)
+    if len(drivers) != 32 or any('.D (last_id[' + bit + '])' not in ports for bit, ports in drivers):
+        raise RuntimeError('actual frame_id D pins do not prove the expected last_id merge')
+    from scf_generate import primitives
+    sources = ['u_video_lease/last_id[' + str(bit) + ']' for bit in range(32)]
+    leaf = {p for p, kind in primitives(Path(row['vm']['path'])) if kind.startswith('GTP_DFF')}
+    if any(p not in leaf for p in sources):
+        raise RuntimeError('surviving canonical last_id FF missing')
+    archive = OUT / 'first_map_before_bundle_alias_fix'
+    archive.mkdir(exist_ok=False)
+    for source in [OUT / 'dev_map.log', OUT / 'dev_map.json', OUT / 'RESULT.json',
+                   EVIDENCE / 'MAP_CONSTRAINTS.json', OUT / 'constraints/exact_synth.scf',
+                   OUT / 'prj_tasks/pnr_1/device_map/constraint_check.ccr']:
+        shutil.copy2(source, archive / source.name)
+    artifacts = []
+    for artifact in row['artifacts']:
+        source = Path(artifact['path'])
+        target = archive / source.name
+        shutil.copy2(source, target)
+        if c.sha(target) != artifact['sha256']:
+            raise RuntimeError('first Map archive hash changed')
+        artifacts.append(dict(artifact, archive=str(target)))
+    old = '[get_cells {' + ' '.join(group['sources']) + '}]'
+    group['sources'] += sources
+    new = '[get_cells {' + ' '.join(group['sources']) + '}]'
+    for path in [Path(mapped['path']), OUT / 'constraints/video_boundary.fdc']:
+        content = path.read_text()
+        if content.count(old) != 3:
+            raise RuntimeError('unexpected stable bundle constraint shape')
+        path.write_text(content.replace(old, new))
+    group['canonical_merge'] = '32 actual frame_id D pins connect to last_id Q; offer_id was eliminated as redundant.'
+    mapped['sha256'] = c.sha(mapped['path'])
+    c.write(EVIDENCE / 'MAP_CONSTRAINTS.json', mapped)
+    script = OUT / 'bundle_map.tcl'
+    script.write_text('open_project {' + rc.PROJECT.as_posix() + '}\n'
+        'clean -action [get_actions dev_map -of_objects [get_tasks pnr_1]]\n'
+        'launch_tasks [get_tasks pnr_1] -to_action dev_map\n'
+        'if {[catch {wait_on_tasks [get_tasks pnr_1] -to_action dev_map -timeout 5} message]} {catch {stop_flow -all}; save_project; exit 2}\n'
+        'save_project\nputs "RC2_BUNDLE_MAP_COMPLETE"\nexit\n')
+    row['status'] = 'RUNNING_BUNDLE_MAP_CORRECTION'
+    rc.persist(row)
+    step = c.step(OUT, 'bundle_map', [c.PDS, '-file', script], 360)
+    log = (OUT / 'bundle_map.log').read_text(errors='replace')
+    report = OUT / 'prj_tasks/pnr_1/device_map/constraint_check.ccr'
+    expected = 'Found 0 error(s), 0 critical warning(s), 0 warning(s), out of %d constraint(s)' % mapped['constraint_count']
+    from implementation import states
+    valid = not step['exit_code'] and states(rc.PROJECT).get('Device Map') == 'OK' and expected in report.read_text()
+    valid = valid and 'RC2_BUNDLE_MAP_COMPLETE' in log and not re.search(r'(?m)^E:|Executing\s*:\s*(compile|synthesize)\s', log)
+    row['stages']['bundle_map'] = dict(step, original_artifacts=artifacts,
+        change='Only exact mapped first-stage/owned-bundle constraints; no RTL, synthesis, Seed or Place change.',
+        constraint_check_sha256=c.sha(report), constraint_sha256=mapped['sha256'])
+    row['status'] = 'PASS_DEV_MAP' if valid else 'FAIL_BUNDLE_MAP_CORRECTION'
+    row['artifacts'] = [{'path': str(p), 'sha256': c.sha(p), 'bytes': p.stat().st_size}
+        for p in (OUT / 'prj_tasks/pnr_1').rglob('*') if p.is_file() and p.suffix in ['.adf', '.prt', '.plr', '.cgs', '.dmr', '.ror']]
+    rc.persist(row)
+    rc.check_locked()
+    if not valid:
+        raise RuntimeError('preserve the exact correction failure')
+    print('RC2_BUNDLE_MAP_COMPLETE_ACTUAL_32BIT_FRAME_ID_COVERED')
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
+    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'repair_bundle_map', 'query_video_names', 'query_video_pins', 'query_video_inputs', 'query_video_ports', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
     a = p.parse_args()
     if a.stage == 'prepare':
         prepare()
@@ -216,6 +330,16 @@ if __name__ == '__main__':
             rc.synth()
         elif a.stage == 'map_constraints':
             map_constraints()
+        elif a.stage == 'repair_bundle_map':
+            repair_bundle_map()
+        elif a.stage == 'query_video_names':
+            query_video_names()
+        elif a.stage == 'query_video_pins':
+            query_video_names(all_pins=True)
+        elif a.stage == 'query_video_inputs':
+            query_video_names(data_inputs=True)
+        elif a.stage == 'query_video_ports':
+            query_video_names(all_ports=True)
         elif a.stage in ['dev_map', 'place', 'route', 'route_optimize']:
             rc.physical(a.stage)
         elif a.stage == 'sta':

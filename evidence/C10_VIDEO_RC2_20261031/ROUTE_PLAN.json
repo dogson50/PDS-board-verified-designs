@@ -1,0 +1,14 @@
+{
+  "decision": "ONE_NECESSARY_RC2_INTEGRATION_ROUTE_NOT_A_CONGESTION_OPTIMIZATION_CLAIM",
+  "authorization": "2026-10-31 current user authorization P3: qualified new video/NPU/OSD modules may undergo one independent RC2 implementation",
+  "rc1_preserved": true,
+  "resources_delta": {"lut": 946, "ff": 1919, "drm": 0, "apm": 0, "lutram": 0},
+  "placement_baseline_rc1": {"worst_percent": 281.28, "over100": 42, "over200": 4, "wirelength": 746236},
+  "placement_rc2": {"worst_percent": 279.47, "over100": 50, "over200": 8, "wirelength": 823868},
+  "risk": "More congested windows and 10.4031 percent longer estimated wire; worst congestion alone is not a benefit. Final Place optimizer reports WNS277/TNS0 in tool units, not routed STA.",
+  "reason_to_run": "New functional video ownership/reader/OSD integration adds no RAM or APM; closely sized RC1 has routed. A single actual Route is the bounded feasibility check.",
+  "budget_minutes": 30,
+  "sampling_minutes": 10,
+  "stop": "Native stop_flow on timeout/unrecoverable error; if two ten-minute samples improve less than1 percent and over1000 nets remain, save logs and stop. No Seed, Place or Route retries.",
+  "pass": "Actual all-net success, zero final unrouted/overused, project Route OK, matching ADF and SHA; then one hold optimization and explicit Slow/Fast reports. External IO/independent DRC remain separate."
+}

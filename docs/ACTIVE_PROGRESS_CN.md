@@ -2,6 +2,12 @@
 
 SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
 
+## 2026-10-31：RC2视频集成物理验证
+
+RC1冻结不变。RC2独立综合及Boot INIT实际解码、153管脚和唯一Seed5/decon1 Place通过：55672 LUT、49200 FF、241.5 DRM、156 APM、5501 LUTRAM；相对RC1增加946 LUT/1919 FF。Place最坏281.28→279.47%，超100/200窗口42/4→50/8，线长746236→823868，不宣称拥塞收益。按新增功能授权执行一次30分钟上限Route，结果另见`C10_VIDEO_RC2_20261031/RESULT.json`，尚未获STA或板级资格。
+
+真实W0→DDR→生产R0→hdmi_readout→OSD已经ModelSim/Verilator完成两种输入、三个完整720p raster逐像素检查，AW/B14400/14400、AR28800；检测记录为已保存CPU结果的MMIO重放，仅分层资格。新的同次真实CPU/Graph74/R0/OSD联合测试只完成准备，未执行，不拼接独立PASS。
+
 ## 2026-10-31：真实CPU视频推理与OSD功能门禁通过
 
 W0→DDR→租约→NPU预处理/Graph74→D750/FreeRTOS实读post→OSD三帧联合PASS：222算子/189卷积，检测4/4/0，IRQ/EOI222，1661.360秒；CPU/NPU周期250,921,625/100,368,650。原RGB888诊断帧保留完整数值Golden；RGB565及零图仅预处理独立参考和计算响应/协议资格。每帧OSD核对921600像素，空结果清框；实际`hdmi_readout`两帧1843200像素及RGB/DE/HS/VS对齐另经ModelSim/Verilator通过。静态权重仍SIM_ONLY，未包含真实R0 DDR显示读回、同次SD或BOARD。视频像素不经CPU L1，不再依赖驱逐后备。RC1保持冻结，RC2下一步只做自己的完整综合和必要物理实现。证据`C10_VIDEO_DDR_20261031/CPU_JOINT.json`、`READOUT_*.json`。

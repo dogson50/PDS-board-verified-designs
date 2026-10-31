@@ -1,10 +1,10 @@
 ﻿{
-  "updated_at": "2026-10-31T17:00:00+08:00",
+  "updated_at": "2026-10-31T17:43:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "VIDEO_DDR_NPU_FRAME_OWNERSHIP_AND_POST_OSD_DEVELOPMENT_RC1_FROZEN",
   "video_delivery": {
-    "status":"PASS_REAL_CPU_W0_THREE_GRAPH74_ACTUAL_POST_OSD_RC2_PHYSICAL_PENDING",
+    "status":"PASS_REAL_CPU_W0_THREE_GRAPH74_ACTUAL_POST_OSD_RC2_ROUTE_PASS_NEW_STA_ENTRY_BLOCKED",
     "authorization":"2026-10-31 latest user reply; no active long-term Goal",
     "rc1":"FROZEN_ROUTE_INTERNAL_SLOW_FAST_REPORTED_CHECKS_PASS",
     "sd_full":"TERMINAL_EXIT124_ARCHIVED_NO_RESTART",
@@ -17,7 +17,9 @@
     "readout":"PASS_MODELSIM_VERILATOR_ACTUAL_HDMI_READOUT_OSD_1843200_PIXELS_RGB_DE_HS_VS_ALIGNED_EMPTY_RESULT_CLEARS_BOXES",
     "cpu_cache":"VIDEO_PIXELS_BYPASS_CPU_L1_VIA_NPU_NATIVE_DDR_CLIENT; no alias or eviction workaround",
     "evidence":"evidence/C10_VIDEO_DDR_20261031",
-    "rc2":"SOURCE_DELTAS_PREPARED_NOT_FULL_SOC_QUALIFIED",
+    "rc2":"PASS_OWN_SYNTH_INIT_MAP_PLACE_ROUTE_HOLD_OPTIMIZE; 97569/97569 nets,0unrouted/overused,Route288.782s,hold96.093s. LUT55672 FF49200 DRM241.5 APM156 LUTRAM5501; worst279.47 over100=50 over200=8 wire823868. STA_ENTRY_FAIL_NEW_OPTIMIZED_CELL_NAMES_PENDING_EXACT_RESOLUTION; not STA signoff. RC1 intact",
+    "cpu_hdmi_joint":"RUNNING_CPU_HDMI_R1_EXECUTE_SINCE1743; compiled25.110s; actual same-run D750/Graph74/DDR_R0/HDMI/OSD,2700s wall and440M CPU cycle limits; no PASS yet",
+    "actual_r0_scanout":"PASS_MODELSIM_VERILATOR_W0_AXI_DDR_R0_HDMI_OSD_THREE_RASTERS; CPU detection records replayed only, not same-run CPU/HDMI qualification",
     "board":"NOT_AUTHORIZED"
   },
   "state_authority": {"current":"unified_rc","frozen_history_sections":["native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Historical records remain scoped to their original RTL/firmware. Unified RC has its own synthesis/Place/Route/reported internal Slow/Fast qualification; external IO/independent DRC are open. Application-entry CPU simulation and the separate Boot UART prefix are not Boot-to-application or BOARD PASS."},
