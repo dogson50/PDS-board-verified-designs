@@ -1,6 +1,8 @@
 """Hash the actual RC signoff inputs and preserve unclosed external contracts."""
 from pathlib import Path, PurePosixPath
 import hashlib
+import json
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -65,11 +67,114 @@ def camera_source_archives():
     return result
 
 
+def record_cleanup():
+    path = c.REPO / 'evidence/EXPERIMENT_CLEANUP_REPORT_20261031_UNIFIED_RC.json'
+    if path.exists():
+        row = c.read(path)
+        if row['deleted_files'] or row['removed_file_count'] or row['released_bytes']:
+            raise RuntimeError('not the zero-deletion preservation record')
+        for name, digest in row['retained_sha256'].items():
+            if c.sha(name) != digest:
+                raise RuntimeError('retained cleanup evidence changed: ' + name)
+        return file_record(path)
+    command = ['powershell', '-NoProfile', '-Command',
+        "@{ volumes=@(Get-PSDrive A,C,D | ForEach-Object { @{name=$_.Name;free_bytes=$_.Free} }); "
+        "protected_cpu175=@(Get-CimInstance Win32_Process -Filter 'ProcessId=63304' | "
+        "Select-Object ProcessId,Name,CommandLine) } | ConvertTo-Json -Depth 5 -Compress"]
+    before = json.loads(subprocess.check_output(command).decode('utf-8-sig'))
+    manifest = rc.check_locked()
+    result = c.read(rc.OUT / 'RESULT.json')
+    retained = dict(manifest['protected'])
+    retained.update({v['path']: v['sha256'] for v in result['artifacts']})
+    for name, digest in retained.items():
+        if c.sha(name) != digest:
+            raise RuntimeError('physical/protected evidence changed: ' + name)
+    for file in [rc.OUT / 'MANIFEST.json', rc.OUT / 'RESULT.json',
+                 rc.OUT / 'sd_full_fifo_r4/PREPARED.json', rc.OUT / 'sd_full_fifo_r4/RESULT.json']:
+        retained[str(file)] = c.sha(file)
+    after = json.loads(subprocess.check_output(command).decode('utf-8-sig'))
+    row = {'status': 'PRESERVE_REFERENCED_CACHES_NO_DELETION',
+        'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=c.REPO, text=True).strip(),
+        'deleted_files': [], 'whitelist': [], 'removed_file_count': 0,
+        'removed_logical_bytes': 0, 'released_bytes': 0,
+        'accounting_verified': True,
+        'before': before, 'after': after,
+        'volume_changes_are_not_cleanup_savings': True,
+        'retained_sha256': retained,
+        'retained': ['All RC and historical PDS databases, logs, netlists, constraints, ROM and Golden/model inputs',
+            '/tmp/c10-unified-rc1-sd-fifo-r4-obj: shared by SD and real CPU Camera component executables',
+            'All failed SD/Boot/Camera preparations and simulations, binaries and exact source archives',
+            '/tmp/c10-unified-rc1-sd-runtime-fifo-r4/A: -> /mnt/a; no recursive traversal',
+            'V1, CPU175 GUI63304, main, Touch, upstream, Git and Codex sessions'],
+        'reason': 'Current compiler cache is a reproducibility dependency. No unreferenced cache was selected; no delete command executed.'}
+    c.write(path, row)
+    return file_record(path)
+
+
+def sd_terminal_outcome(sd):
+    if sd['status'].startswith('RUNNING'):
+        raise RuntimeError('existing bounded SD process has no terminal result')
+    folder = rc.OUT / 'sd_full_fifo_r4'
+    prepared = c.read(folder / 'PREPARED.json')
+    for name, digest in prepared['inputs'].items():
+        if c.sha(name) != digest:
+            raise RuntimeError('joint test input changed: ' + name)
+    for key in ['model', 'card']:
+        if c.sha(prepared[key]['path']) != prepared[key]['sha256']:
+            raise RuntimeError('joint data changed: ' + key)
+    log_path = folder / 'execute_paths_r2/execute.log'
+    if c.sha(log_path) != sd['execute']['log_sha256']:
+        raise RuntimeError('joint terminal log changed')
+    log = log_path.read_text(errors='replace')
+    progress = [v for v in log.splitlines() if v.startswith('CLOSURE_CPU_PROGRESS ')]
+    def values(line):
+        return {k: int(v, 16 if k == 'PC' else 10) for k, v in
+                re.findall(r'\b(CPU|PC|completed|load_bytes|CRC_beats|AR|AW|B)=(\w+)', line)}
+    last = values(progress[-1]) if progress else {}
+    previous = values(progress[-2]) if len(progress) > 1 else {}
+    ready = 'UNIFIED_CPU_SD_FULL_MODEL_READY' in log
+    complete = 'UNIFIED_SD_FULL74_TWO_FRAME_PASS' in log
+    failure = next((v for v in log.splitlines() if any(t in v for t in
+        ['CLOSURE_CPU_FAIL', '** Fatal:', 'Assertion failed', '$readmem file not found'])), None)
+    bytes_written = last.get('load_bytes', 0)
+    if ready:
+        phase = 'NPU_TWO_FRAME_EXECUTION'
+    elif bytes_written < 47212544:
+        phase = 'STATIC_WEIGHT_INITIALIZATION'
+    elif bytes_written == 47212544:
+        phase = 'STATIC_WEIGHT_READBACK_OR_RETURN'
+    elif bytes_written <= 47212544 + 2764800:
+        phase = 'CAMERA_SEED_LOAD_OR_READBACK'
+    elif bytes_written < 72378368:
+        phase = 'SCRATCH_ZERO_INITIALIZATION'
+    else:
+        phase = 'FINAL_SCRATCH_CRC_OR_READY_BARRIER'
+    io_progress = any(last.get(k, 0) > previous.get(k, 0) for k in
+                      ['load_bytes', 'CRC_beats', 'completed', 'AR', 'AW']) if previous else False
+    passed = sd['execute']['exit_code'] == 0 and ready and complete and failure is None
+    reason = 'PASS_SAME_EXECUTION' if passed else ('FIRST_LOGGED_FAILURE' if failure else
+        'BUDGET_EXHAUSTED_WITH_DATA_PROGRESS' if sd['execute']['exit_code'] == 124 and io_progress else
+        'INCOMPLETE_REQUIRES_FIRST_STATE_DIAGNOSIS')
+    return {'status': reason, 'phase_at_last_sample': phase, 'last_sample': last,
+        'last_sample_delta': {k: last.get(k, 0) - previous.get(k, 0) for k in
+            ['CPU', 'load_bytes', 'CRC_beats', 'AR', 'AW', 'completed']} if previous else {},
+        'first_logged_failure': failure, 'model_ready': ready, 'two_full74_complete': complete,
+        'raw_result': file_record(folder / 'RESULT.json'), 'log': file_record(log_path),
+        'firmware': file_record(prepared['firmware']), 'stage_inference':
+            'Initialization order is weights, Camera seed, scratch. Counters are bounded samples, not final memory snapshots or standalone CRC PASS markers.',
+        'qualification': prepared['scope'], 'no_restart_or_budget_extension': True}
+
+
 def collect():
     manifest = rc.check_locked()
     result = c.read(rc.OUT / 'RESULT.json')
+    sd = c.read(rc.EVIDENCE / 'SD_FULL.json')
+    if sd['status'].startswith('RUNNING'):
+        raise RuntimeError('wait for the existing bounded SD execution before final delivery collection')
+    sd_outcome = sd_terminal_outcome(sd)
     verified_firmware = verify_firmware(result)
     camera_archives = camera_source_archives()
+    cleanup = record_cleanup()
     source = rc.OUT / 'source'
     fdc = rc.OUT / 'constraints/board_with_tx_pins.fdc'
     phy = rc.OUT / 'rtl8211f_datasheet.pdf'
@@ -218,12 +323,14 @@ def collect():
         'rc_manifest': file_record(rc.OUT / 'MANIFEST.json'), 'result': file_record(rc.OUT / 'RESULT.json'),
         'firmware_matches_recorded_build': verified_firmware,
         'isolated_camera_archive_qualification': camera_archives,
+        'experiment_cleanup_report': cleanup,
         'inputs_and_outputs_sha256': hashes,
         'firmware_metadata_correction': 'Compiled service is isolated unified_rc1/firmware/npu_service.c, SHA listed here and in RESULT.stages.firmware.actual_service. Old packager input_sha256 also lists formal SW/npu_service.c but it was not the selected compilation unit.',
         'cpu_qualification': manifest['qualification'], 'cpu_reset_boundary': manifest['cpu_entry_boundary'],
         'tools': {'pds_shell': file_record(c.PDS), 'riscv_gcc': build['toolchain'],
                   'cpu_workload_qualification': file_record(c.EVIDENCE / 'CPU_QUALIFICATION.json')},
         'full_sd_execution': c.read(rc.EVIDENCE / 'SD_FULL.json') if (rc.EVIDENCE / 'SD_FULL.json').exists() else 'NOT_RUN',
+        'full_sd_terminal': sd_outcome,
         'bitstream': 'BLOCKED_IO_DRC_SIGNOFF_NOT_GENERATED', 'board': 'NOT_RUN'}
     c.write(rc.EVIDENCE / 'DELIVERY.json', delivery)
     print('RC_DELIVERY_HASH_AND_PENDING_IO_MATRIX_SAVED', len(hashes), flush=True)
