@@ -1,0 +1,186 @@
+{
+  "status": "PENDING_EXTERNAL_IO_NOT_SIGNED_OFF",
+  "candidate": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1",
+  "fdc": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\constraints\\board_with_tx_pins.fdc",
+    "sha256": "854734c87269a9f43c0d5e51b3bcd6b3fba8a7eaee1defaa53eb371ec0c5fad2",
+    "bytes": 81540
+  },
+  "interfaces": [
+    {
+      "group": "DDR_PHY",
+      "status": "PENDING_BOARD_AND_VENDOR_EXTERNAL_SIGNOFF",
+      "source": "RC DDR IDF, generated PHY FDC/SCF, board_with_tx_pins.fdc:954-984; actual routed Slow/Fast PHY paths",
+      "contract": "Generated PHY clocks, PHASE_SHIFT=2, edges5/13/21 and vendor multicycle2 retained. Internal SERDES timing is not an external DQ/DQS/CA board signoff.",
+      "missing": [
+        "actual board DDR device/BOM and PCB skew",
+        "vendor signoff procedure for DQ/DQS/CA and ordinary top-level missing-delay diagnostics"
+      ],
+      "no_guessed_delay_added": true
+    },
+    {
+      "group": "RGMII_RX",
+      "status": "PENDING_PCB_DELAY_AND_PHY_READBACK",
+      "source": "RTL8211F Rev1.4 Table60 PDF67/printed60; FDC1121-1165; rtl8211f_mdio_init.v",
+      "contract": {
+        "clock_period_ns": 7.2,
+        "phy_output_setup_hold_min_ns": 1.2,
+        "existing_input_delay_min_max_ns": [
+          -2.65,
+          -0.95
+        ],
+        "existing_assumed_pcb_skew_ns": 0.25,
+        "existing_assumed_noise_ns": 0.1
+      },
+      "missing": [
+        "prove PCB skew bound",
+        "new-candidate MDIO RXDLY readback"
+      ],
+      "limits": "Same-edge setup/next-opposite hold pairing retained; no blanket asynchronous exception."
+    },
+    {
+      "group": "RGMII_TX",
+      "status": "PENDING_PAD_CLOCK_AND_OUTPUT_DELAYS",
+      "source": "RTL8211F Rev1.4 Table60 PDF67; pin strapping PDF16/23; pgl_rgmii_r0_mirror_tx.v:599-626",
+      "contract": {
+        "receiver_setup_hold_min_ns": 1.0,
+        "without_internal_delay_tx_skew_min_max_ns": [
+          -0.5,
+          0.5
+        ],
+        "internal_delay_typical_ns_not_a_bound": 2.0,
+        "txd_pads": [
+          "E20",
+          "B21",
+          "C21",
+          "D21"
+        ]
+      },
+      "missing": [
+        "actual PHY revision and post-reset TXDLY readback",
+        "TX delay min/max and PCB skew",
+        "propagated TXC pad clock, rising/falling output checks"
+      ],
+      "limits": "Actual TXD OPPOSITE_EDGE and TXC/TXCTRL SAME_EDGE ODDRs exist. Typical delay cannot establish min/max."
+    },
+    {
+      "group": "SD",
+      "status": "PENDING_CARD_BOARD_BOUNDARY_REPORTED_TIMING_TO_BE_AUDITED",
+      "source": "FDC1058-1112; sd_sectors_high.v; AXI2SD.v",
+      "contract": {
+        "sd_pad_clock": "soc_clk_125 /4,31.25MHz despite legacy name sd_hs_clk_50",
+        "input_delay_min_max_ns": [
+          2.5,
+          16.0
+        ],
+        "command_output_max_ns": 7.0,
+        "rtl_parameters": {
+          "SD_DATA_CLK_HZ": 50000000,
+          "SD_IO_PIPELINE": 1
+        }
+      },
+      "missing": [
+        "card timing mode and board trace validation",
+        "readback/CRC on actual card"
+      ],
+      "limits": "Read-only four-bit SD DAT outputs are inactive; CMD is bidirectional. RTL card-model PASS is not board qualification."
+    },
+    {
+      "group": "HDMI_RGB",
+      "status": "PENDING_PCB_SKEW_CONFIRMATION",
+      "source": "FDC946-950 cites MS7210 HJ-BMJL-PD-002 B/0 pp13-14",
+      "contract": {
+        "forwarded_clock": "inverted pixclk_out",
+        "receiver_setup_hold_ns": [
+          0.879,
+          0.22
+        ],
+        "existing_output_delay_max_min_ns": [
+          1.379,
+          -0.72
+        ],
+        "assumed_board_skew_ns": 0.5
+      },
+      "missing": [
+        "confirm installed transmitter and PCB skew allowance"
+      ],
+      "limits": "Existing constraint citation is not an independently checked schematic or datasheet identity."
+    },
+    {
+      "group": "UART",
+      "status": "PENDING_ASYNC_PROTOCOL_SIGNOFF",
+      "source": "uart_rx_phy.v, uart_tx_phy.v, soc_uart_axi.v",
+      "contract": "Asynchronous serial, input synchronizers and bit sampling; ordinary synchronous input delay is not sufficient.",
+      "missing": [
+        "baud/tolerance and synchronizer audit for RC; board UART check"
+      ]
+    },
+    {
+      "group": "LCD_TOUCH",
+      "status": "PENDING_EXTERNAL_DEVICE_AND_PROTOCOL_SIGNOFF",
+      "source": "soc_peripheral_subsystem.v, gt911.c, lcd_service.c",
+      "contract": "Software-driven parallel LCD pulses plus open-drain Touch I2C, sampled inputs and IRQ. Preserve frozen drivers.",
+      "missing": [
+        "installed LCD timing table",
+        "pulse-width/setup/hold audit",
+        "Touch pullup/rise-time and IRQ synchronization"
+      ]
+    },
+    {
+      "group": "HDMI_I2C_MDIO",
+      "status": "PENDING_SERIAL_PROTOCOL_SIGNOFF",
+      "source": "rtl8211f_mdio_init.v and video configuration I2C sources",
+      "contract": "Serial management clocks and bidirectional/open-drain pins; review turnaround, minimum pulse widths and input synchronization.",
+      "missing": [
+        "device identity/pullups/PCB timing",
+        "actual management-clock and readback verification"
+      ]
+    },
+    {
+      "group": "RESET_LED_REFERENCE_CLOCK",
+      "status": "PENDING_FINAL_CLASSIFIED_REVIEW",
+      "source": "top-level rst_sync, DDR differential reference clock and LED assignments",
+      "contract": "Reference clock is a clock input; LEDs static/status outputs; external reset assertion asynchronous with local synchronized release.",
+      "missing": [
+        "final reset recovery/removal coverage and actual board pin/voltage review"
+      ]
+    }
+  ],
+  "ddr_configuration": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\ip\\ddr3_bist\\ddr3_bist.idf",
+      "sha256": "97c050615bd411bb428aa377a35100e24de1371dd39716b1e3bff9fb97f1d675",
+      "bytes": 80781,
+      "configuration": "MT41K256M16XX; DQ32; input125MHz; DFI period8000ps. Board BOM not inferred from IP setting."
+    }
+  ],
+  "phy_datasheet": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\rtl8211f_datasheet.pdf",
+    "sha256": "107ed3bf788468be666cc4320f7e92ba587a91ba585758b2b5fa510b810dc07e",
+    "bytes": 684644,
+    "revision": "1.4",
+    "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CoreMP135/RTL8211F.pdf"
+  },
+  "drc": {
+    "status": "PENDING_INDEPENDENT_SUPPORTED_POST_ROUTE_CHECK",
+    "documents_checked": [
+      {
+        "path": "A:\\pango\\PDS_2025.2-ads\\doc\\UG990004_Tcl_Command_User_Guide.pdf",
+        "sha256": "95beaebca320a980b140b9ce68be5eab1c4b669df2d9e42493887a2d04123e88",
+        "bytes": 4254215
+      },
+      {
+        "path": "A:\\pango\\PDS_2025.2-ads\\doc\\UG990202_Design_Workspace_User_Guide.pdf",
+        "sha256": "9f1afba2bf31d9c308659316618368687db16bfc3c5f8bbfdaf53f0ce4818df9",
+        "bytes": 11857772
+      },
+      {
+        "path": "A:\\pango\\PDS_2025.2-ads\\doc\\UG990002_Pango_Design_Suite_User_Guide.pdf",
+        "sha256": "dfedfd8ecac0b92bf4aa4bbafb37824850dc41c1611d551c88b12c8fcd3bffbd",
+        "bytes": 20067051
+      }
+    ],
+    "finding": "No documented independent check_drc/report_drc entry found. Workspace PDF126/127 DRC-0089/0090/2056/2057 are Device Map checks. Map zero diagnostics and Router zero unrouted/overuse retained; not substituted for independent DRC."
+  },
+  "search_boundary": "Finite search of local repo/docs, Pango docs, user documents/downloads and D: found no verified board schematic/PCB skew contract. No guessed timing or new exceptions."
+}

@@ -1,0 +1,11 @@
+# Four-phase persistent request/ack, verified with independent 50/125MHz clocks.
+# Only asynchronous first-stage D pins are bounded; stage2 and reset recovery
+# stay timed. Each level persists until the returned synchronized level arrives.
+set rearm_req [get_cells *u_npu_endpoint/lifecycle/reset_request*]
+set rearm_req_d [get_pins *u_npu_endpoint/lifecycle/req_meta*/D*]
+set_max_delay -datapath_only 8.0 -from $rearm_req -to $rearm_req_d
+set_false_path -hold -from $rearm_req -to $rearm_req_d
+set rearm_ack [get_cells *u_npu_endpoint/lifecycle/reset_ack*]
+set rearm_ack_d [get_pins *u_npu_endpoint/lifecycle/ack_meta*/D*]
+set_max_delay -datapath_only 8.0 -from $rearm_ack -to $rearm_ack_d
+set_false_path -hold -from $rearm_ack -to $rearm_ack_d

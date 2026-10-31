@@ -1,0 +1,134 @@
+"""Hash the actual RC signoff inputs and preserve unclosed external contracts."""
+from pathlib import Path, PurePosixPath
+import subprocess
+import xml.etree.ElementTree as ET
+
+import run as c
+import release_candidate as rc
+
+
+def file_record(path):
+    path = Path(path)
+    return {'path': str(path), 'sha256': c.sha(path), 'bytes': path.stat().st_size}
+
+
+def collect():
+    manifest = rc.check_locked()
+    result = c.read(rc.OUT / 'RESULT.json')
+    source = rc.OUT / 'source'
+    fdc = rc.OUT / 'constraints/board_with_tx_pins.fdc'
+    phy = rc.OUT / 'rtl8211f_datasheet.pdf'
+    docs = Path('A:/pango/PDS_2025.2-ads/doc')
+    interfaces = [
+        {'group': 'DDR_PHY', 'status': 'PENDING_BOARD_AND_VENDOR_EXTERNAL_SIGNOFF',
+         'source': 'RC DDR IDF, generated PHY FDC/SCF, board_with_tx_pins.fdc:954-984; actual routed Slow/Fast PHY paths',
+         'contract': 'Generated PHY clocks, PHASE_SHIFT=2, edges5/13/21 and vendor multicycle2 retained. Internal SERDES timing is not an external DQ/DQS/CA board signoff.',
+         'missing': ['actual board DDR device/BOM and PCB skew', 'vendor signoff procedure for DQ/DQS/CA and ordinary top-level missing-delay diagnostics'],
+         'no_guessed_delay_added': True},
+        {'group': 'RGMII_RX', 'status': 'PENDING_PCB_DELAY_AND_PHY_READBACK',
+         'source': 'RTL8211F Rev1.4 Table60 PDF67/printed60; FDC1121-1165; rtl8211f_mdio_init.v',
+         'contract': {'clock_period_ns': 7.2, 'phy_output_setup_hold_min_ns': 1.2,
+                      'existing_input_delay_min_max_ns': [-2.65, -0.95],
+                      'existing_assumed_pcb_skew_ns': 0.25, 'existing_assumed_noise_ns': 0.10},
+         'missing': ['prove PCB skew bound', 'new-candidate MDIO RXDLY readback'],
+         'limits': 'Same-edge setup/next-opposite hold pairing retained; no blanket asynchronous exception.'},
+        {'group': 'RGMII_TX', 'status': 'PENDING_PAD_CLOCK_AND_OUTPUT_DELAYS',
+         'source': 'RTL8211F Rev1.4 Table60 PDF67; pin strapping PDF16/23; pgl_rgmii_r0_mirror_tx.v:599-626',
+         'contract': {'receiver_setup_hold_min_ns': 1.0, 'without_internal_delay_tx_skew_min_max_ns': [-0.5, 0.5],
+                      'internal_delay_typical_ns_not_a_bound': 2.0,
+                      'txd_pads': ['E20', 'B21', 'C21', 'D21']},
+         'missing': ['actual PHY revision and post-reset TXDLY readback', 'TX delay min/max and PCB skew',
+                     'propagated TXC pad clock, rising/falling output checks'],
+         'limits': 'Actual TXD OPPOSITE_EDGE and TXC/TXCTRL SAME_EDGE ODDRs exist. Typical delay cannot establish min/max.'},
+        {'group': 'SD', 'status': 'PENDING_CARD_BOARD_BOUNDARY_REPORTED_TIMING_TO_BE_AUDITED',
+         'source': 'FDC1058-1112; sd_sectors_high.v; AXI2SD.v',
+         'contract': {'sd_pad_clock': 'soc_clk_125 /4,31.25MHz despite legacy name sd_hs_clk_50',
+                      'input_delay_min_max_ns': [2.5, 16.0], 'command_output_max_ns': 7.0,
+                      'rtl_parameters': {'SD_DATA_CLK_HZ': 50000000, 'SD_IO_PIPELINE': 1}},
+         'missing': ['card timing mode and board trace validation', 'readback/CRC on actual card'],
+         'limits': 'Read-only four-bit SD DAT outputs are inactive; CMD is bidirectional. RTL card-model PASS is not board qualification.'},
+        {'group': 'HDMI_RGB', 'status': 'PENDING_PCB_SKEW_CONFIRMATION',
+         'source': 'FDC946-950 cites MS7210 HJ-BMJL-PD-002 B/0 pp13-14',
+         'contract': {'forwarded_clock': 'inverted pixclk_out', 'receiver_setup_hold_ns': [0.879, 0.22],
+                      'existing_output_delay_max_min_ns': [1.379, -0.720], 'assumed_board_skew_ns': 0.5},
+         'missing': ['confirm installed transmitter and PCB skew allowance'],
+         'limits': 'Existing constraint citation is not an independently checked schematic or datasheet identity.'},
+        {'group': 'UART', 'status': 'PENDING_ASYNC_PROTOCOL_SIGNOFF',
+         'source': 'uart_rx_phy.v, uart_tx_phy.v, soc_uart_axi.v',
+         'contract': 'Asynchronous serial, input synchronizers and bit sampling; ordinary synchronous input delay is not sufficient.',
+         'missing': ['baud/tolerance and synchronizer audit for RC; board UART check']},
+        {'group': 'LCD_TOUCH', 'status': 'PENDING_EXTERNAL_DEVICE_AND_PROTOCOL_SIGNOFF',
+         'source': 'soc_peripheral_subsystem.v, gt911.c, lcd_service.c',
+         'contract': 'Software-driven parallel LCD pulses plus open-drain Touch I2C, sampled inputs and IRQ. Preserve frozen drivers.',
+         'missing': ['installed LCD timing table', 'pulse-width/setup/hold audit', 'Touch pullup/rise-time and IRQ synchronization']},
+        {'group': 'HDMI_I2C_MDIO', 'status': 'PENDING_SERIAL_PROTOCOL_SIGNOFF',
+         'source': 'rtl8211f_mdio_init.v and video configuration I2C sources',
+         'contract': 'Serial management clocks and bidirectional/open-drain pins; review turnaround, minimum pulse widths and input synchronization.',
+         'missing': ['device identity/pullups/PCB timing', 'actual management-clock and readback verification']},
+        {'group': 'RESET_LED_REFERENCE_CLOCK', 'status': 'PENDING_FINAL_CLASSIFIED_REVIEW',
+         'source': 'top-level rst_sync, DDR differential reference clock and LED assignments',
+         'contract': 'Reference clock is a clock input; LEDs static/status outputs; external reset assertion asynchronous with local synchronized release.',
+         'missing': ['final reset recovery/removal coverage and actual board pin/voltage review']}
+    ]
+    idfs = []
+    for item in manifest['inputs']:
+        if item['path'].endswith('.idf'):
+            root = ET.parse(item['path']).getroot()
+            text = ET.tostring(root, encoding='unicode')
+            if 'MT41K' in text:
+                idfs.append(dict(file_record(item['path']),
+                    configuration='MT41K256M16XX; DQ32; input125MHz; DFI period8000ps. Board BOM not inferred from IP setting.'))
+    io = {'status': 'PENDING_EXTERNAL_IO_NOT_SIGNED_OFF', 'candidate': str(rc.OUT),
+          'fdc': file_record(fdc), 'interfaces': interfaces, 'ddr_configuration': idfs,
+          'phy_datasheet': dict(file_record(phy), revision='1.4',
+             url='https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CoreMP135/RTL8211F.pdf'),
+          'drc': {'status': 'PENDING_INDEPENDENT_SUPPORTED_POST_ROUTE_CHECK',
+             'documents_checked': [file_record(docs / name) for name in [
+                 'UG990004_Tcl_Command_User_Guide.pdf', 'UG990202_Design_Workspace_User_Guide.pdf',
+                 'UG990002_Pango_Design_Suite_User_Guide.pdf']],
+             'finding': 'No documented independent check_drc/report_drc entry found. Workspace PDF126/127 DRC-0089/0090/2056/2057 are Device Map checks. Map zero diagnostics and Router zero unrouted/overuse retained; not substituted for independent DRC.'},
+          'search_boundary': 'Finite search of local repo/docs, Pango docs, user documents/downloads and D: found no verified board schematic/PCB skew contract. No guessed timing or new exceptions.'}
+    c.write(rc.EVIDENCE / 'IO_SIGNOFF.json', io)
+    app = rc.OUT / 'firmware/sd_golden'
+    build = c.read(app / 'C10_FIRMWARE_BUILD_RESULT.json')
+    def windows_path(value):
+        parts = PurePosixPath(value).parts
+        return Path(parts[2] + ':/').joinpath(*parts[3:]) if value.startswith('/mnt/') else Path(value)
+    software = [windows_path(p) for p in build['input_sha256']]
+    software += [rc.OUT / 'firmware/npu_service.c', rc.OUT / 'firmware/build.sh']
+    package = c.REPO / 'evidence/c10_firmware_build_20261029_r16/source/software'
+    for directory in [package / 'freertos_demo', package / 'fatfs_cn']:
+        software += [p for p in directory.rglob('*') if p.is_file() and p.suffix in ['.c', '.h', '.S', '.ld']]
+    hashes = dict((p, digest) for p, digest in ((v['path'], v['sha256']) for group in
+        ['inputs', 'rom_inputs', 'headers', 'firmware'] for v in manifest[group]))
+    for path in software:
+        hashes[str(path)] = c.sha(path)
+    for path in app.iterdir():
+        if path.suffix in ['.elf', '.bin', '.map', '.json'] and path.is_file():
+            hashes[str(path)] = c.sha(path)
+    for item in result.get('artifacts', []):
+        if c.sha(item['path']) != item['sha256']:
+            raise RuntimeError('physical artifact no longer matches result')
+        hashes[item['path']] = item['sha256']
+    for path in [rc.PROJECT, rc.OUT / 'synth.tcl', rc.OUT / 'constraints/exact_synth.scf']:
+        hashes[str(path)] = c.sha(path)
+    for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json']:
+        path = rc.EVIDENCE / name
+        if path.exists():
+            hashes[str(path)] = c.sha(path)
+            if name == 'TIMING.json':
+                hashes.update(c.read(path)['source_sha256'])
+    delivery = {'status': result['status'], 'git_evidence_commit': subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD'], cwd=c.REPO, text=True).strip(),
+        'rc_manifest': file_record(rc.OUT / 'MANIFEST.json'), 'result': file_record(rc.OUT / 'RESULT.json'),
+        'inputs_and_outputs_sha256': hashes,
+        'firmware_metadata_correction': 'Compiled service is isolated unified_rc1/firmware/npu_service.c, SHA listed here and in RESULT.stages.firmware.actual_service. Old packager input_sha256 also lists formal SW/npu_service.c but it was not the selected compilation unit.',
+        'cpu_qualification': manifest['qualification'], 'cpu_reset_boundary': manifest['cpu_entry_boundary'],
+        'full_sd_execution': c.read(rc.EVIDENCE / 'SD_FULL.json') if (rc.EVIDENCE / 'SD_FULL.json').exists() else 'NOT_RUN',
+        'bitstream': 'BLOCKED_IO_DRC_SIGNOFF_NOT_GENERATED', 'board': 'NOT_RUN'}
+    c.write(rc.EVIDENCE / 'DELIVERY.json', delivery)
+    print('RC_DELIVERY_HASH_AND_PENDING_IO_MATRIX_SAVED', len(hashes), flush=True)
+
+
+if __name__ == '__main__':
+    collect()

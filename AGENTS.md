@@ -1,5 +1,11 @@
 # D750 当前生效规则
 
+## 2026-10-31 当前授权：唯一统一交付候选
+
+- 最新附件9c55f8f5授权4–6小时收敛：正确TXD、IRQ/CDC、已验证native计算和生产rearm在隔离`unified_rc1`整合，取得自己的综合、Place、Route及Slow/Fast报告；不搜索新NPU架构。
+- 不覆盖`pin_repair_r2`或其ADF；复用哈希一致的双帧功能资格，仅补变更边界。外部IO/独立DRC未闭合不得标正式bitstream；同次SD全模型→Full74只允许在统一候选门禁后进行一次有意义执行。
+- CPU125/NPU50、全部外设和Cache保留。至多一个重型任务，保护CPU175 GUI63304、V1/main/Touch/上游/Golden及所有证据；仅本地提交，不Push/Merge/Tag/上板。
+
 ## 2026-10-30 当前授权：native SoC STA 与真实 CPU 闭环冲刺
 
 - 最新附件 a3e937be 授权约4–6小时连续交付收敛，替代下方已结束的架构筛选范围。不再搜索 Tile/PE 架构，不重复9037秒全模型装载。

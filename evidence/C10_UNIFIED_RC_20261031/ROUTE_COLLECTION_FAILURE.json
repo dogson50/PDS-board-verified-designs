@@ -1,0 +1,1037 @@
+{
+  "status": "FAIL_ROUTE_EVIDENCE",
+  "manifest_sha256": "28a021dc2d2683b373a00b6694b3f284099e237710781a02fa6cd7f212b49fbe",
+  "stages": {
+    "directed": {
+      "modelsim": {
+        "status": "PASS",
+        "steps": [
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vlib.exe",
+              "work"
+            ],
+            "budget_seconds": 30,
+            "started": "2026-10-31T11:08:57.590813+08:00",
+            "exit_code": 0,
+            "seconds": 0.172,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vlog.exe",
+              "-sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v",
+              "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv",
+              "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv"
+            ],
+            "budget_seconds": 90,
+            "started": "2026-10-31T11:08:57.770592+08:00",
+            "exit_code": 0,
+            "seconds": 0.532,
+            "log_sha256": "cc44d400657e32f6c9440eb372e332a92043ed5a268c0ac99111e83c2e2c0e6f"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vsim.exe",
+              "-c",
+              "-t",
+              "1ps",
+              "work.tb_rearm",
+              "-do",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\directed_modelsim\\run.do"
+            ],
+            "budget_seconds": 60,
+            "started": "2026-10-31T11:08:58.306635+08:00",
+            "exit_code": 0,
+            "seconds": 2.703,
+            "log_sha256": "95564fe130b4bd8177ff22d888d9f19826014c87e7b97dd8310b187b7a0c30a0"
+          }
+        ],
+        "source_sha256": {
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+          "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+          "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv": "54adba3c3da0eae0e150817f575756fd0903a7a92b6629493684f4da131317d9"
+        }
+      },
+      "verilator": {
+        "status": "PASS",
+        "steps": [
+          {
+            "status": "FINISHED",
+            "command": [
+              "wsl",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/directed_verilator",
+              "--",
+              "verilator",
+              "--binary",
+              "--timing",
+              "--assert",
+              "-Wno-fatal",
+              "-j",
+              "2",
+              "--top-module",
+              "tb_rearm",
+              "--Mdir",
+              "/tmp/c10-unified-rc1-rearm-obj",
+              "-o",
+              "sim",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/vision_write_bridge.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/p125_mirror_writeback.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/axi_cdc_channel.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/async_fifo_gray.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/DMA4DDR_ctrl_v1.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/uiFDMA.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/WFIFOdma_v1.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/RFIFOdma_v1.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/sfifo.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/dma_stream_packer.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/uisetvbuf.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/WFIFO_VIDEO.v",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/RFIFO_VIDEO.v",
+              "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/npu/tests/shared_dma_fixture.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/vision_frame_rearm.sv",
+              "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_rearm.sv"
+            ],
+            "budget_seconds": 150,
+            "started": "2026-10-31T11:09:01.015621+08:00",
+            "exit_code": 0,
+            "seconds": 7.141,
+            "log_sha256": "002bb7bd1ff4c4a82200b7f0d4a1c3f5e9b04251da3b2136428a353354cc1704"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "wsl",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/directed_verilator",
+              "--",
+              "timeout",
+              "30s",
+              "/tmp/c10-unified-rc1-rearm-obj/sim"
+            ],
+            "budget_seconds": 40,
+            "started": "2026-10-31T11:09:08.172548+08:00",
+            "exit_code": 0,
+            "seconds": 0.109,
+            "log_sha256": "64efaff6912ab0b62b04d73d3ab664d7420ccc81dfb247aad61539356a5c6334"
+          }
+        ],
+        "source_sha256": {
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+          "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+          "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv": "54adba3c3da0eae0e150817f575756fd0903a7a92b6629493684f4da131317d9"
+        }
+      }
+    },
+    "firmware": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "env",
+        "C10_FIRMWARE_OUT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/firmware/sd_golden",
+        "C10_RUN_MODE=GOLDEN_TEST",
+        "C10_SIM_ONLY_PRELOADED=0",
+        "bash",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/firmware/build.sh"
+      ],
+      "budget_seconds": 150,
+      "started": "2026-10-31T11:09:31.551635+08:00",
+      "exit_code": 0,
+      "seconds": 13.421,
+      "log_sha256": "72d2a20fad995d2005cad25010781f0b3236029062e9e777119fb1e69735523e",
+      "artifacts": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\C10_FIRMWARE_BUILD_RESULT.json",
+          "sha256": "e555f6d06a7a417f9b407ac44f08bd9213efeca48568c106f47b43e95d05359d",
+          "bytes": 3107
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\ddr_loader.bin",
+          "sha256": "abca2bc66fb83a49db999056ed556e8b6b985d78ec7f1defa6973cfe40a6d5ac",
+          "bytes": 1576
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\ddr_loader.elf",
+          "sha256": "a7851452bdcc508a765109ba4b58876b04f481ee7ad4611e3fd4e1f8028b6d30",
+          "bytes": 6332
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\ddr_loader.map",
+          "sha256": "e409cd88486d63773d0061df5a133a9b952d86aed8346192a1b26703d2b0be81",
+          "bytes": 1911
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\DDR_PACKAGE_RESULT.json",
+          "sha256": "086d639808aedbc602e216d58573c01c92107f870401e09d6487b756b0767b3e",
+          "bytes": 1818
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.app.bin",
+          "sha256": "20848455ac494be9623619dd34eea9d362d47e10d3ef54336e063024fce63e1c",
+          "bytes": 143460
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.bin",
+          "sha256": "f111e7df1e9f37f596d47294871c58048bb81d4aab9c085fade14395215995b3",
+          "bytes": 145068
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.elf",
+          "sha256": "7269e2496bfaaf5e76d2144190dd52f5d860d295d2e47569d26616d9b03ecff9",
+          "bytes": 727640
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.map",
+          "sha256": "3af4e93de25b2f599166d96cd88ae7eb0102216dac62cbdfd29095e5637f51c2",
+          "bytes": 103423
+        }
+      ],
+      "actual_service": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\npu_service.c",
+        "sha256": "83db74e8bdcb66a666dc44abaa95df3e8d23a2f644afca99d5033b8ed59775a3"
+      },
+      "build_script_sha256": "90473df59ff6bc03cb840610e17523d7a4313582e230fd4d61a3946f860d0d16",
+      "qualification": "BUILD_ONLY_REAL_SD_REQUIRED_NOT_EXECUTED_NOT_BOARD"
+    },
+    "compile_failed": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\synth.tcl"
+      ],
+      "budget_seconds": 1900,
+      "started": "2026-10-31T11:11:04.920806+08:00",
+      "exit_code": 0,
+      "seconds": 10.89,
+      "log_sha256": "e1fa81ac9ceac092ece7c2f6e74ad9289d76c301f516cea3dae47051b5e2e96e"
+    },
+    "synth": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\synth.tcl"
+      ],
+      "budget_seconds": 1900,
+      "started": "2026-10-31T11:14:20.952725+08:00",
+      "exit_code": 0,
+      "seconds": 454.531,
+      "log_sha256": "d9573367ed3b0936b64693bb51d7fc0e5fcf900aacc74db4141249af0ee78dbf"
+    },
+    "dev_map": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\dev_map.tcl"
+      ],
+      "budget_seconds": 360,
+      "started": "2026-10-31T11:23:08.178049+08:00",
+      "exit_code": 0,
+      "seconds": 53.375,
+      "log_sha256": "65a3d97cc96118513c10de702f1188665761f23101afc50ce1a14aceda28366c",
+      "unexpected_resynthesis": false,
+      "script_sha256": "9d48af131d56c44753c1c3d39ab535506cfde85a472cdc142b5a23976326dcb2",
+      "constraint_check": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\device_map\\constraint_check.ccr",
+        "sha256": "d9aa8c3b2426d002b3c59831a332efb03eb83a985ef221a568c2e58e6726215e",
+        "expected": "Found 0 error(s), 0 critical warning(s), 0 warning(s), out of 100 constraint(s)"
+      }
+    },
+    "place": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\place.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-10-31T11:24:28.056218+08:00",
+      "exit_code": 0,
+      "seconds": 414.562,
+      "log_sha256": "5520d352fb8ba07485ac52066d2f2d3a297cfd503901b85689ea1f90f59eb68c",
+      "unexpected_resynthesis": false,
+      "script_sha256": "fe524e1227b95a80c191f368c9662866147c8e98acd790a4e0ae7008bcf8ea5e"
+    },
+    "route": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\route.tcl"
+      ],
+      "budget_seconds": 1860,
+      "started": "2026-10-31T11:32:50.888008+08:00",
+      "exit_code": 0,
+      "seconds": 264.047,
+      "log_sha256": "e9954651ac4e91d1a4b80d19e5ddbffb151d9039c378840b361c9126120a94da",
+      "unexpected_resynthesis": false,
+      "script_sha256": "dbf974f883aec0d5b60e9804b1e548b293aa19ddb2eb88e6ca17f51fc0a80eb3"
+    }
+  },
+  "packaging_failure": {
+    "archive": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\compile_failure_ip_dependency",
+    "first_error": "E: Verilog-4072: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/colorbar2hdmi_ddr_test_125.sv(line number: 349)] 'pll' is referenced to undefined module.",
+    "failed_compile_log_sha256": "21820df3672efa5c9f6cfe4f69a3f9b91364096fcf7293d762fb3702eab19f1b",
+    "change": "Snapshot original IDF and all declared/transitive relative files. No RTL/ROM bytes changed, no completed synthesis repeated."
+  },
+  "resources": {
+    "lut": 54726.0,
+    "ff": 47281.0,
+    "lutram": 5501.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "deltas": {
+    "lut": 335.0,
+    "ff": 422.0,
+    "lutram": 0.0,
+    "drm": 0.0,
+    "apm": 0.0
+  },
+  "vm": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+    "sha256": "04e3854451b98be5b159ae4021ed76cb08fbbdd818bca4d3013725789cf9cefb",
+    "bytes": 65398092
+  },
+  "adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+    "sha256": "49dcbd79516eef9a4f43e11c1c3bc23948cc1f99302868cd6a9a8361241b5d72",
+    "bytes": 5518862
+  },
+  "snr": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration.snr",
+    "sha256": "1449aeee496ff94d32a5322d12c871344d129d76967ef912b68d2069c6afb24b",
+    "bytes": 252637121
+  },
+  "boot_audit_sha256": "a6fc81c0f9c2bd200850a6e7979db6c744cad5f6e9b84603e57e66a72b4953f1",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "sha256": "8fd76719df481b9531a000223d0f5ac3148ee3fc009eca9cffc2988db0708239",
+      "bytes": 1465653
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "sha256": "af62a84ebc781050092006f8715a798ac9b76dfd86244d33e497b5febdc16e82",
+      "bytes": 19125
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "sha256": "a6dd8ea4339c984460b0a5973e3aa039800b128d03eabd7d7673f79d61bb2c92",
+      "bytes": 4827741
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "sha256": "65245250082332ac91acb298b53865745ce165229956e8e9105759b04f5f4e4a",
+      "bytes": 344867
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "ad2b2d13cee457072ea176954f4acc78dace57b12f4ae22e339a86a09cdc936d",
+      "bytes": 5493341
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "sha256": "14d0914c2dbf830f244fa39e451f7bfa3d795daf51499cdcec9489ec6c7b7a6d",
+      "bytes": 14977816
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\place.cgs",
+      "sha256": "63971efe3f93f4eb3eb88d67675dc0ac95f214fbbfe7d4c523399333f7476d9b",
+      "bytes": 13811
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\prj_tasks\\pnr_1\\place_route\\pre_route.cgs",
+      "sha256": "7c73a5d4b0b068164098015a7d2ccb8e348b432c183505ffbad68f02e908b2e3",
+      "bytes": 7543
+    }
+  ],
+  "placement": {
+    "worst_percent": 281.28,
+    "over100": 42,
+    "over200": 4,
+    "wirelength": 746236
+  },
+  "pin_bindings": {
+    "sdcmd": {
+      "pad": "H14",
+      "constrained": "YES"
+    },
+    "sddat[0]": {
+      "pad": "F18",
+      "constrained": "YES"
+    },
+    "phy0_rxctrl": {
+      "pad": "H16",
+      "constrained": "YES"
+    },
+    "led[6]": {
+      "pad": "C17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[1]": {
+      "pad": "E16",
+      "constrained": "YES"
+    },
+    "led[4]": {
+      "pad": "A17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[3]": {
+      "pad": "B19",
+      "constrained": "YES"
+    },
+    "sys_clk": {
+      "pad": "D18",
+      "constrained": "YES"
+    },
+    "phy0_rxc": {
+      "pad": "D19",
+      "constrained": "YES"
+    },
+    "phy0_txd[0]": {
+      "pad": "E20",
+      "constrained": "YES"
+    },
+    "phy0_txd[2]": {
+      "pad": "C21",
+      "constrained": "YES"
+    },
+    "phy0_mdio": {
+      "pad": "E21",
+      "constrained": "YES"
+    },
+    "rst_in": {
+      "pad": "C22",
+      "constrained": "YES"
+    },
+    "uart_txd": {
+      "pad": "C24",
+      "constrained": "YES"
+    },
+    "sddat[2]": {
+      "pad": "H17",
+      "constrained": "YES"
+    },
+    "sddat[3]": {
+      "pad": "H15",
+      "constrained": "YES"
+    },
+    "sdclk": {
+      "pad": "F19",
+      "constrained": "YES"
+    },
+    "sddat[1]": {
+      "pad": "F20",
+      "constrained": "YES"
+    },
+    "phy0_txc": {
+      "pad": "G16",
+      "constrained": "YES"
+    },
+    "led[7]": {
+      "pad": "B17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[0]": {
+      "pad": "D16",
+      "constrained": "YES"
+    },
+    "led[5]": {
+      "pad": "A18",
+      "constrained": "YES"
+    },
+    "phy0_rxd[2]": {
+      "pad": "A19",
+      "constrained": "YES"
+    },
+    "led[3]": {
+      "pad": "E18",
+      "constrained": "YES"
+    },
+    "led[1]": {
+      "pad": "C18",
+      "constrained": "YES"
+    },
+    "led[2]": {
+      "pad": "C19",
+      "constrained": "YES"
+    },
+    "phy0_txctrl": {
+      "pad": "D20",
+      "constrained": "YES"
+    },
+    "led[0]": {
+      "pad": "A20",
+      "constrained": "YES"
+    },
+    "phy0_txd[1]": {
+      "pad": "B21",
+      "constrained": "YES"
+    },
+    "phy0_txd[3]": {
+      "pad": "D21",
+      "constrained": "YES"
+    },
+    "phy0_mdc": {
+      "pad": "A25",
+      "constrained": "YES"
+    },
+    "uart_rxd": {
+      "pad": "B24",
+      "constrained": "YES"
+    },
+    "hd_scl": {
+      "pad": "K22",
+      "constrained": "YES"
+    },
+    "rstn_out": {
+      "pad": "G25",
+      "constrained": "YES"
+    },
+    "hd_sda": {
+      "pad": "K23",
+      "constrained": "YES"
+    },
+    "r_out[6]": {
+      "pad": "K25",
+      "constrained": "YES"
+    },
+    "r_out[4]": {
+      "pad": "L24",
+      "constrained": "YES"
+    },
+    "r_out[2]": {
+      "pad": "L22",
+      "constrained": "YES"
+    },
+    "b_out[4]": {
+      "pad": "M21",
+      "constrained": "YES"
+    },
+    "r_out[0]": {
+      "pad": "N21",
+      "constrained": "YES"
+    },
+    "b_out[2]": {
+      "pad": "P20",
+      "constrained": "YES"
+    },
+    "g_out[6]": {
+      "pad": "N23",
+      "constrained": "YES"
+    },
+    "b_out[0]": {
+      "pad": "P19",
+      "constrained": "YES"
+    },
+    "g_out[4]": {
+      "pad": "P23",
+      "constrained": "YES"
+    },
+    "hs_out": {
+      "pad": "R20",
+      "constrained": "YES"
+    },
+    "g_out[2]": {
+      "pad": "R25",
+      "constrained": "YES"
+    },
+    "pixclk_out": {
+      "pad": "T24",
+      "constrained": "YES"
+    },
+    "b_out[7]": {
+      "pad": "T22",
+      "constrained": "YES"
+    },
+    "r_out[7]": {
+      "pad": "P16",
+      "constrained": "YES"
+    },
+    "b_out[5]": {
+      "pad": "N18",
+      "constrained": "YES"
+    },
+    "r_out[5]": {
+      "pad": "K26",
+      "constrained": "YES"
+    },
+    "r_out[3]": {
+      "pad": "L25",
+      "constrained": "YES"
+    },
+    "r_out[1]": {
+      "pad": "L23",
+      "constrained": "YES"
+    },
+    "b_out[3]": {
+      "pad": "M22",
+      "constrained": "YES"
+    },
+    "g_out[7]": {
+      "pad": "N22",
+      "constrained": "YES"
+    },
+    "b_out[1]": {
+      "pad": "P21",
+      "constrained": "YES"
+    },
+    "g_out[5]": {
+      "pad": "N24",
+      "constrained": "YES"
+    },
+    "de_out": {
+      "pad": "N19",
+      "constrained": "YES"
+    },
+    "g_out[3]": {
+      "pad": "P24",
+      "constrained": "YES"
+    },
+    "vs_out": {
+      "pad": "R21",
+      "constrained": "YES"
+    },
+    "g_out[1]": {
+      "pad": "P25",
+      "constrained": "YES"
+    },
+    "g_out[0]": {
+      "pad": "T25",
+      "constrained": "YES"
+    },
+    "b_out[6]": {
+      "pad": "R22",
+      "constrained": "YES"
+    },
+    "lcd_dc": {
+      "pad": "W26",
+      "constrained": "YES"
+    },
+    "lcd_blk": {
+      "pad": "AC26",
+      "constrained": "YES"
+    },
+    "touch_scl": {
+      "pad": "AA25",
+      "constrained": "YES"
+    },
+    "touch_sda": {
+      "pad": "W24",
+      "constrained": "YES"
+    },
+    "lcd_d[7]": {
+      "pad": "V22",
+      "constrained": "YES"
+    },
+    "lcd_cs": {
+      "pad": "U19",
+      "constrained": "YES"
+    },
+    "lcd_res": {
+      "pad": "U16",
+      "constrained": "YES"
+    },
+    "lcd_d[1]": {
+      "pad": "AC23",
+      "constrained": "YES"
+    },
+    "lcd_d[0]": {
+      "pad": "AD26",
+      "constrained": "YES"
+    },
+    "lcd_d[5]": {
+      "pad": "AF20",
+      "constrained": "YES"
+    },
+    "lcd_d[4]": {
+      "pad": "AE20",
+      "constrained": "YES"
+    },
+    "lcd_d[6]": {
+      "pad": "AB20",
+      "constrained": "YES"
+    },
+    "touch_int": {
+      "pad": "AD19",
+      "constrained": "YES"
+    },
+    "lcd_d[3]": {
+      "pad": "AF18",
+      "constrained": "YES"
+    },
+    "lcd_rd": {
+      "pad": "AF17",
+      "constrained": "YES"
+    },
+    "lcd_wr": {
+      "pad": "AD17",
+      "constrained": "YES"
+    },
+    "lcd_d[2]": {
+      "pad": "W15",
+      "constrained": "YES"
+    },
+    "mem_dq[13]": {
+      "pad": "E6",
+      "constrained": "YES"
+    },
+    "mem_dq[10]": {
+      "pad": "H8",
+      "constrained": "YES"
+    },
+    "mem_dqs[1]": {
+      "pad": "H7",
+      "constrained": "YES"
+    },
+    "mem_dq[9]": {
+      "pad": "F8",
+      "constrained": "YES"
+    },
+    "mem_dq[8]": {
+      "pad": "H6",
+      "constrained": "YES"
+    },
+    "mem_dq[14]": {
+      "pad": "H9",
+      "constrained": "YES"
+    },
+    "mem_dq[1]": {
+      "pad": "J6",
+      "constrained": "YES"
+    },
+    "mem_dq[3]": {
+      "pad": "L8",
+      "constrained": "YES"
+    },
+    "mem_dqs[0]": {
+      "pad": "J4",
+      "constrained": "YES"
+    },
+    "mem_dq[5]": {
+      "pad": "K7",
+      "constrained": "YES"
+    },
+    "mem_dq[4]": {
+      "pad": "G4",
+      "constrained": "YES"
+    },
+    "mem_dq[0]": {
+      "pad": "G5",
+      "constrained": "YES"
+    },
+    "mem_dq[17]": {
+      "pad": "D4",
+      "constrained": "YES"
+    },
+    "mem_dqs[2]": {
+      "pad": "B5",
+      "constrained": "YES"
+    },
+    "mem_dq[22]": {
+      "pad": "B4",
+      "constrained": "YES"
+    },
+    "mem_dq[23]": {
+      "pad": "D3",
+      "constrained": "YES"
+    },
+    "mem_dq[21]": {
+      "pad": "F3",
+      "constrained": "YES"
+    },
+    "mem_dq[31]": {
+      "pad": "C2",
+      "constrained": "YES"
+    },
+    "mem_dq[29]": {
+      "pad": "A3",
+      "constrained": "YES"
+    },
+    "mem_dqs[3]": {
+      "pad": "C1",
+      "constrained": "YES"
+    },
+    "mem_dq[24]": {
+      "pad": "F2",
+      "constrained": "YES"
+    },
+    "mem_dq[28]": {
+      "pad": "E1",
+      "constrained": "YES"
+    },
+    "mem_dq[30]": {
+      "pad": "G2",
+      "constrained": "YES"
+    },
+    "mem_dq[11]": {
+      "pad": "D6",
+      "constrained": "YES"
+    },
+    "mem_dq[12]": {
+      "pad": "G8",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[1]": {
+      "pad": "G7",
+      "constrained": "YES"
+    },
+    "mem_dm[1]": {
+      "pad": "F7",
+      "constrained": "YES"
+    },
+    "mem_dq[15]": {
+      "pad": "G6",
+      "constrained": "YES"
+    },
+    "mem_dq[7]": {
+      "pad": "J5",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[0]": {
+      "pad": "H4",
+      "constrained": "YES"
+    },
+    "mem_dm[0]": {
+      "pad": "K6",
+      "constrained": "YES"
+    },
+    "mem_dq[6]": {
+      "pad": "F4",
+      "constrained": "YES"
+    },
+    "mem_dq[2]": {
+      "pad": "F5",
+      "constrained": "YES"
+    },
+    "mem_dm[2]": {
+      "pad": "D5",
+      "constrained": "YES"
+    },
+    "mem_dq[16]": {
+      "pad": "C4",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[2]": {
+      "pad": "A5",
+      "constrained": "YES"
+    },
+    "mem_dq[18]": {
+      "pad": "A4",
+      "constrained": "YES"
+    },
+    "mem_dq[20]": {
+      "pad": "C3",
+      "constrained": "YES"
+    },
+    "mem_dq[19]": {
+      "pad": "E3",
+      "constrained": "YES"
+    },
+    "mem_dq[27]": {
+      "pad": "A2",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[3]": {
+      "pad": "B1",
+      "constrained": "YES"
+    },
+    "mem_dm[3]": {
+      "pad": "E2",
+      "constrained": "YES"
+    },
+    "mem_dq[25]": {
+      "pad": "D1",
+      "constrained": "YES"
+    },
+    "mem_dq[26]": {
+      "pad": "G1",
+      "constrained": "YES"
+    },
+    "mem_a[7]": {
+      "pad": "K1",
+      "constrained": "YES"
+    },
+    "mem_a[1]": {
+      "pad": "L3",
+      "constrained": "YES"
+    },
+    "mem_a[14]": {
+      "pad": "N1",
+      "constrained": "YES"
+    },
+    "mem_odt": {
+      "pad": "H2",
+      "constrained": "YES"
+    },
+    "mem_a[13]": {
+      "pad": "M2",
+      "constrained": "YES"
+    },
+    "clk_p": {
+      "pad": "N3",
+      "constrained": "YES"
+    },
+    "mem_ba[0]": {
+      "pad": "P4",
+      "constrained": "YES"
+    },
+    "mem_cke": {
+      "pad": "R1",
+      "constrained": "YES"
+    },
+    "mem_a[12]": {
+      "pad": "T4",
+      "constrained": "YES"
+    },
+    "mem_a[4]": {
+      "pad": "T2",
+      "constrained": "YES"
+    },
+    "mem_a[8]": {
+      "pad": "U2",
+      "constrained": "YES"
+    },
+    "mem_ras_n": {
+      "pad": "P6",
+      "constrained": "YES"
+    },
+    "mem_ba[2]": {
+      "pad": "T5",
+      "constrained": "YES"
+    },
+    "mem_ck": {
+      "pad": "U6",
+      "constrained": "YES"
+    },
+    "mem_we_n": {
+      "pad": "T8",
+      "constrained": "YES"
+    },
+    "mem_a[0]": {
+      "pad": "J1",
+      "constrained": "YES"
+    },
+    "mem_a[9]": {
+      "pad": "K2",
+      "constrained": "YES"
+    },
+    "mem_a[5]": {
+      "pad": "M1",
+      "constrained": "YES"
+    },
+    "mem_rst_n": {
+      "pad": "H1",
+      "constrained": "YES"
+    },
+    "mem_a[2]": {
+      "pad": "L2",
+      "constrained": "YES"
+    },
+    "clk_n": {
+      "pad": "N2",
+      "constrained": "YES"
+    },
+    "mem_a[3]": {
+      "pad": "P3",
+      "constrained": "YES"
+    },
+    "mem_cs_n": {
+      "pad": "N4",
+      "constrained": "YES"
+    },
+    "mem_a[11]": {
+      "pad": "P1",
+      "constrained": "YES"
+    },
+    "mem_a[10]": {
+      "pad": "T3",
+      "constrained": "YES"
+    },
+    "mem_ba[1]": {
+      "pad": "R2",
+      "constrained": "YES"
+    },
+    "mem_a[6]": {
+      "pad": "U1",
+      "constrained": "YES"
+    },
+    "mem_ck_n": {
+      "pad": "U5",
+      "constrained": "YES"
+    },
+    "mem_cas_n": {
+      "pad": "T7",
+      "constrained": "YES"
+    }
+  },
+  "route_final_unrouted_overused": [
+    0,
+    0
+  ],
+  "route_success_counts": null
+}

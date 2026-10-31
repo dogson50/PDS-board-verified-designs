@@ -1,0 +1,169 @@
+{
+  "modelsim": {
+    "status": "PASS",
+    "steps": [
+      {
+        "status": "FINISHED",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vlib.exe",
+          "work"
+        ],
+        "budget_seconds": 30,
+        "started": "2026-10-31T11:08:57.590813+08:00",
+        "exit_code": 0,
+        "seconds": 0.172,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "status": "FINISHED",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vlog.exe",
+          "-sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v",
+          "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv",
+          "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv"
+        ],
+        "budget_seconds": 90,
+        "started": "2026-10-31T11:08:57.770592+08:00",
+        "exit_code": 0,
+        "seconds": 0.532,
+        "log_sha256": "cc44d400657e32f6c9440eb372e332a92043ed5a268c0ac99111e83c2e2c0e6f"
+      },
+      {
+        "status": "FINISHED",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-c",
+          "-t",
+          "1ps",
+          "work.tb_rearm",
+          "-do",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\directed_modelsim\\run.do"
+        ],
+        "budget_seconds": 60,
+        "started": "2026-10-31T11:08:58.306635+08:00",
+        "exit_code": 0,
+        "seconds": 2.703,
+        "log_sha256": "95564fe130b4bd8177ff22d888d9f19826014c87e7b97dd8310b187b7a0c30a0"
+      }
+    ],
+    "source_sha256": {
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+      "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv": "54adba3c3da0eae0e150817f575756fd0903a7a92b6629493684f4da131317d9"
+    }
+  },
+  "verilator": {
+    "status": "PASS",
+    "steps": [
+      {
+        "status": "FINISHED",
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--cd",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/directed_verilator",
+          "--",
+          "verilator",
+          "--binary",
+          "--timing",
+          "--assert",
+          "-Wno-fatal",
+          "-j",
+          "2",
+          "--top-module",
+          "tb_rearm",
+          "--Mdir",
+          "/tmp/c10-unified-rc1-rearm-obj",
+          "-o",
+          "sim",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/vision_write_bridge.sv",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/p125_mirror_writeback.sv",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/axi_cdc_channel.sv",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/async_fifo_gray.sv",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/DMA4DDR_ctrl_v1.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/uiFDMA.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/WFIFOdma_v1.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/RFIFOdma_v1.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/sfifo.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/dma_stream_packer.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/uisetvbuf.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/WFIFO_VIDEO.v",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/RFIFO_VIDEO.v",
+          "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/npu/tests/shared_dma_fixture.sv",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/vision_frame_rearm.sv",
+          "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_rearm.sv"
+        ],
+        "budget_seconds": 150,
+        "started": "2026-10-31T11:09:01.015621+08:00",
+        "exit_code": 0,
+        "seconds": 7.141,
+        "log_sha256": "002bb7bd1ff4c4a82200b7f0d4a1c3f5e9b04251da3b2136428a353354cc1704"
+      },
+      {
+        "status": "FINISHED",
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--cd",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/directed_verilator",
+          "--",
+          "timeout",
+          "30s",
+          "/tmp/c10-unified-rc1-rearm-obj/sim"
+        ],
+        "budget_seconds": 40,
+        "started": "2026-10-31T11:09:08.172548+08:00",
+        "exit_code": 0,
+        "seconds": 0.109,
+        "log_sha256": "64efaff6912ab0b62b04d73d3ab664d7420ccc81dfb247aad61539356a5c6334"
+      }
+    ],
+    "source_sha256": {
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_write_bridge.sv": "dbd1dab74b22de8c1a783f32614caf684781b41b32a49c0bb8b9d06d9bb53435",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+      "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+      "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_rearm.sv": "54adba3c3da0eae0e150817f575756fd0903a7a92b6629493684f4da131317d9"
+    }
+  }
+}

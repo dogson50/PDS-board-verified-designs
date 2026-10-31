@@ -1,5 +1,9 @@
 # 当前目标：D750+C10 首次完整可布线 SoC
 
+## 2026-10-31 当前任务：同源统一候选交付收敛
+
+最新附件9c55f8f5覆盖下方旧“仅IO优先”：在独立`vision_closure_r1/unified_rc1`整合正确TXD、IRQ/CDC和已验证rearm，复用哈希一致的CPU双帧资格，补定向验证后完成本候选综合、Boot INIT审计、Seed5/decon1 Place、Route、Hold优化及双角STA。同步有界补外部IO/DRC证据；随后推进同次FreeRTOS/SD全模型→Full74。旧Route不签核新rearm；应用入口CPU仿真不等于Boot执行PASS。预算4–6小时，不重开架构筛选、不上板、不发布。
+
 ## 当前授权：已布通 native SoC 的 STA 与真实 CPU 执行闭环
 
 最新附件 a3e937be 授权4–6小时连续冲刺。冻结 d3a2b9f 的原始Route数据库和输入；先核查CDC、DDR PHY和IO时序，在隔离副本验证合法约束，定向验证必要RTL修复，再决定合并后的一次重实现。同步推进真实D750/FreeRTOS→native MMIO/IRQ→实际op0→Graph74。仅在实际需要时升级同次SD全量装载；不重复已完成长实验或架构搜索。新RTL不得继承旧Route/STA，全部资格分别记录。下方多候选授权与结束状态为历史。
