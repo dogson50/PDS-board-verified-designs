@@ -1,0 +1,70 @@
+{
+  "status": "COST_MODEL_FROM_REAL_TERMINATED_RUN_NOT_BOARD_MEASUREMENT",
+  "source_log": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\execute_paths_r2\\execute.log",
+    "sha256": "77893ab471c0bda54bae760742057503a9e9a45027ba07636184ec8ace1ecfa4"
+  },
+  "executed_elf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.elf",
+    "sha256": "7269e2496bfaaf5e76d2144190dd52f5d860d295d2e47569d26616d9b03ecff9",
+    "bytes": 727640
+  },
+  "terminal": {
+    "CPU": 1775000000,
+    "PC": 2217771408,
+    "completed": 0,
+    "load_bytes": 68629540,
+    "CRC_beats": 12494336,
+    "AR": 12536584,
+    "AW": 12628945,
+    "B": 12628944
+  },
+  "bytes": {
+    "total_logical": 72378368,
+    "actual_sd_data": 18342912,
+    "zero_total": 54035456,
+    "scratch_zero": 22401024,
+    "static_weight_holes_zero": 31634432,
+    "camera_data_not_zero": 2764800
+  },
+  "zero": {
+    "cycles_per_byte": 15.079935723281974,
+    "useful_bytes_per_axi_write": 4,
+    "estimated_seconds_at125MHz": 6.51880962606585
+  },
+  "physical_crc": {
+    "first_sample": {
+      "CPU": 775000000,
+      "PC": 2217771560,
+      "load_bytes": 47212544,
+      "CRC_beats": 768177,
+      "AR": 810413,
+      "AW": 7960494,
+      "B": 7960494
+    },
+    "last_sample": {
+      "CPU": 1400000000,
+      "PC": 2217771560,
+      "load_bytes": 47212544,
+      "CRC_beats": 11352465,
+      "AR": 11394701,
+      "AW": 7960494,
+      "B": 7960494
+    },
+    "words": 10584288,
+    "axi_reads": 10584288,
+    "cycles_per_byte": 14.762447885015979,
+    "axi_beat_bytes": 32,
+    "useful_bytes_per_axi_read": 4,
+    "estimated_seconds_for_all_bytes_at125MHz": 8.547855084820066
+  },
+  "simulation": {
+    "wall_budget_seconds": 10799.953,
+    "at_least_cpu_cycles_per_host_second": 164352.56708987532,
+    "observed_crc_only_cpu_cycle_fraction": 0.352112676056338,
+    "interpretation": "CPU scalar ZERO stores and physical word CRC generate many native DMA/AXI transactions; host RTL event execution converts seconds of modeled hardware into hours. No simulator profiler was captured, so host CPU-versus-AXI hot-function attribution is not claimed."
+  },
+  "decision": "NO_NEW_CLEAR_DMA; retain all ZERO and full physical CRC semantics. Current estimate is one-time boot cost, not per-frame. Prioritize video/post delivery.",
+  "initialization_removal": "NOT_PROVEN. Scratch first-write-before-read plus padding/tail bytes and CRC contracts must all be proved before removing any ZERO extent; prior K27-tail failure remains relevant.",
+  "short_loop": "Reuse existing bounded segment-window API and exact ELF/markers for local debugging; no precomputed outputs, no simulation checkpoint claimed, no full SD rerun authorized by this script."
+}

@@ -1,5 +1,7 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
+
 ## 2026-10-31：视频DDR直读原型
 
 RC1完整冻结。隔离`vision_video_r1`已完成两工具实际W0→AXI DDR→帧租约→共享DMA→新32bit reader→原letterbox/量化/TILE4的两帧验证，每帧921600视频像素、409600预处理像素、7200AW/B及3600AR，输入数据来自W0真实事务而非DDR预填。组件覆盖4KiB、背压、坏keep/last、读错/超时/非法bank、中途复位、延迟最终B和abort ACK。新增整帧sticky BRESP错误可拒绝中间burst失败；新8框OSD的裁剪/原子帧边界更新/空结果清框两工具通过，但尚非CPU/NPU真实结果连接。新增reader+lease+OSD模块PDS实测1277LUT/1309FF/0DRM/0APM/0LUTRAM。RC2仅准备隔离源码差异，未整机综合/P&R；原RGB888 Full74数值资格不自动转给RGB565图像。证据`C10_VIDEO_DDR_20261031`。
