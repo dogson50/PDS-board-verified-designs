@@ -1,0 +1,86 @@
+{
+  "status": "PASS_MODELSIM_RTL_DDR_MODEL_VIDEO_PIXELS",
+  "source_commit": "0f859036bd0b9720ab2069bfa806da65f0153a0e",
+  "rc1_locked": true,
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\p125_unified_tagged_read_engine.sv": "e79e5819f5cf8343d45c2701aac96d882f58475d403f21ddc36d9e97803a86e2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\vision_video32_reader.sv": "1423a08c598938c6bac2394fce7ed8459427dabaea5257b125b40a82cb41f911",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\tb_video32_r2.sv": "e45e6de323ae50aee83007f73b8aa1cb38fa5f53b3b62d388ef23d5325639bd0"
+  },
+  "frozen_camera_model": {
+    "path": "A:\\PDS-D750-c10-golden-inputs-20261028\\sim\\deps\\workload\\connected_model.hex",
+    "sha256": "94a16fd734e7cf812567aa09e6d292c62ec265d6152776d788309367777be3a9"
+  },
+  "golden_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\video0.hex": "26dbb51bd18f5fcbb8bed6642b86f235cf5fa380af599dce941c18a77d9dcbb6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\pairs0.hex": "f68794705d4db142674874d1421a509fbc581be6d00da269cc375303f69a56d8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\video1.hex": "a3efef57b48df8fbb05d53d4d5f2fe4a9abb39fbf3c20d16fbc32bc300681edb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\pairs1.hex": "a2ce04d315dc8678c2add0519afbcada7674e24da850f1a6afc522bfd53b891d"
+  },
+  "scope": "RTL_DDR_MODEL Camera pixels from frozen image RGB565 expansion; not old RGB888 numerical Full74 Golden, live Camera or BOARD",
+  "disk_start_free_bytes": {
+    "A": 211130220544,
+    "C": 45199884288,
+    "D": 79439831040
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T15:45:36.995909+08:00",
+      "exit_code": 0,
+      "seconds": 0.031,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\p125_unified_tagged_read_engine.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\axi_cdc_channel.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\async_fifo_gray.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\source\\vision_video32_reader.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\tb_video32_r2.sv"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T15:45:37.032720+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "f95275a127a2842a50d5ebb13918eaf18645db0e6e820589a6cbf779a0c94b05"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_video32",
+        "+DATA=A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/data",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\modelsim_r2\\run.do"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T15:45:37.137933+08:00",
+      "exit_code": 0,
+      "seconds": 4.047,
+      "log_sha256": "e51b4209a475597e2742593772f6b7c9217a226f8d4fcbdf12a3c325c62d6706"
+    }
+  ],
+  "checks": [
+    "3 complete frames including2 distinct images",
+    "230400 RGB pairs/frame",
+    "1843200 source bytes/frame",
+    "360 even-row descriptors/frame",
+    "native burst grant/done delays; consumer backpressure;4KiB/no-overread",
+    "bad keep/last/native error/missing response/illegal bank fail closed",
+    "midframe reset and complete restart"
+  ]
+}

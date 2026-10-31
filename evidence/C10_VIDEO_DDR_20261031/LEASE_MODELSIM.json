@@ -1,0 +1,55 @@
+{
+  "status": "PASS_MODELSIM_THREE_CLOCK_FRAME_LEASE_COMPONENT",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T15:49:13.898724+08:00",
+      "exit_code": 0,
+      "seconds": 0.031,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\pc_w0_admission.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\vision_video_lease.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\tb_video_lease.sv"
+      ],
+      "budget_seconds": 60,
+      "started": "2026-10-31T15:49:13.935271+08:00",
+      "exit_code": 0,
+      "seconds": 0.063,
+      "log_sha256": "114fac1925f8e00d14186047449e09bb0270d38a5537e0064d863f71d8061f5d"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-t",
+        "1ps",
+        "work.tb_video_lease",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\run.do"
+      ],
+      "budget_seconds": 60,
+      "started": "2026-10-31T15:49:14.008878+08:00",
+      "exit_code": 0,
+      "seconds": 1.594,
+      "log_sha256": "c43e6b0d26da917975dec255c1848fd0e55ae06c1219d615972281a88d827109"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\pc_w0_admission.sv": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\vision_video_lease.sv": "9819831127dbbacb49fc79ec92f57c7102749cfd3a1d84cc2e197532ffd4fa9e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_modelsim_r2\\tb_video_lease.sv": "1a44ab7df506897b628af3379b8f45d9b09606a6d67381751cf79b6ab4153924"
+  },
+  "scope": "Real pc_w0_admission with new pause input; W0 completion/abort events explicitly driven, not yet actual video writer or SoC/BOARD"
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PASS_VERILATOR_THREE_CLOCK_FRAME_LEASE_COMPONENT",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/lease_verilator_r2",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_video_lease",
+        "--Mdir",
+        "/tmp/c10-video-lease-r1-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/lease_verilator_r2/pc_w0_admission.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/lease_verilator_r2/vision_video_lease.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/lease_verilator_r2/tb_video_lease.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-31T15:49:55.468102+08:00",
+      "exit_code": 0,
+      "seconds": 4.297,
+      "log_sha256": "79feb3b1f054fc62f93f7a40d556a3e095f090240186c7ddf7920d1b02eb52fd"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/lease_verilator_r2",
+        "--",
+        "/tmp/c10-video-lease-r1-obj/Vtb_video_lease"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T15:49:59.772941+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "d176714273bd3343b847a0cd7d07c5d19e11df8eaf591f03156ab897098c7fe2"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_verilator_r2\\pc_w0_admission.sv": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_verilator_r2\\vision_video_lease.sv": "9819831127dbbacb49fc79ec92f57c7102749cfd3a1d84cc2e197532ffd4fa9e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\lease_verilator_r2\\tb_video_lease.sv": "1a44ab7df506897b628af3379b8f45d9b09606a6d67381751cf79b6ab4153924"
+  },
+  "scope": "Real pc_w0_admission with new pause input; W0 completion/abort events explicitly driven, not yet actual video writer or SoC/BOARD"
+}

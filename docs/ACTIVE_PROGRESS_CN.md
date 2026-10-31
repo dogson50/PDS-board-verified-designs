@@ -1,5 +1,9 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 2026-10-31：视频DDR直读原型
+
+RC1完整冻结。隔离`vision_video_r1`新增W0格式直读器与三域帧租约，两工具定向通过：每帧230400 RGB pairs/1843200B/360行/3600 native bursts，覆盖两种不同RGB565展开输入、背压、4KiB、坏keep/last、读错、超时、非法bank和中途复位。租约复用真实`pc_w0_admission`，验证延迟提交/abort ACK、错误帧拒绝、稳定frame ID与NPU复位fail-closed；W0完成事件仍由bench驱动，尚非实际视频写入闭环。原RGB888 Full74数值资格不自动转给RGB565图像。下一步接真实W0响应错误与结果OSD；RC2尚未建立。证据`C10_VIDEO_DDR_20261031`。
+
 ## 2026-10-31：统一交付候选有界冲刺收尾
 
 **KEEP统一RC，Route及内部已报告双角检查通过；外部IO/独立DRC未签核，无bitstream/BOARD。** 本候选包含正确TXD、IRQ/CDC和生产rearm，资源54726LUT/47281FF/241.5DRM/156APM/5501LUTRAM，95112网络全通。592项同源输入/产物SHA及阶段资格见`C10_UNIFIED_RC_20261031/DELIVERY.json`，下方细节保留各自时间与验证范围。
