@@ -1,4 +1,4 @@
-param([switch]$Execute, [switch]$ScanoutOnly)
+param([switch]$Execute, [switch]$ScanoutOnly, [switch]$RearmOnly)
 $ErrorActionPreference = 'Stop'
 $root = 'A:\PDS-D750-p125-c10-integration-20261028\experiments\vision_video_r1'
 $repo = 'A:\PDS-D750-175-camera-touch'
@@ -8,6 +8,11 @@ $names = @('modelsim_r2','lease_modelsim_r2','osd_modelsim_r1','w0_modelsim_r2',
 if ($ScanoutOnly) {
     $names = @('scanout_modelsim_r1')
     $report = Join-Path $repo 'evidence\C10_VIDEO_DDR_20261031\EXPERIMENT_CLEANUP_REPORT_SCANOUT.json'
+}
+if ($RearmOnly) {
+    if ($ScanoutOnly) { throw 'Choose one explicit cleanup whitelist' }
+    $names = @('rearm_idle_modelsim_r1','rearm_idle_modelsim_r2','rearm_idle_modelsim_r3')
+    $report = Join-Path $repo 'evidence\C10_VIDEO_DDR_20261031\EXPERIMENT_CLEANUP_REPORT_REARM.json'
 }
 if ($Execute -and (Test-Path -LiteralPath $report) -and
     (Get-Content -LiteralPath $report -Raw | ConvertFrom-Json).status -eq 'COMPLETED_WHITELIST_FILE_CLEANUP') {
@@ -31,14 +36,41 @@ foreach ($name in $names) {
         if ($ancestor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked ancestor rejected' }
         $ancestor = $ancestor.Parent
     }
-    foreach ($entry in @('compile.json','compile.log','run.json','run.log','RESULT.json','qualification.done')) {
+    $evidenceFiles = @('compile.json','compile.log','run.json','run.log','RESULT.json','qualification.done')
+    if ($RearmOnly) {
+        $evidenceFiles = @('library.json','library.log','compile.json','compile.log','execute.json','execute.log','tb_rearm_idle.sv','run.do')
+        if (Test-Path -LiteralPath (Join-Path $folder 'qualification.done')) { $evidenceFiles += 'qualification.done' }
+    }
+    foreach ($entry in $evidenceFiles) {
         $path = Join-Path $folder $entry
         if (!(Test-Path -LiteralPath $path)) { throw "Missing retained evidence: $path" }
         $proof += @{path=$path;sha256=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}
     }
-    if ((Get-Content -LiteralPath (Join-Path $folder 'run.json') -Raw | ConvertFrom-Json).exit_code -ne 0 -or
-        (Get-Content -LiteralPath (Join-Path $folder 'RESULT.json') -Raw | ConvertFrom-Json).status -notlike 'PASS*') {
-        throw 'Only finished PASS work libraries are eligible'
+    if ($RearmOnly) {
+        $version = [int]$name.Substring($name.Length-1)
+        $terminalName = if ($version -eq 1) { 'REARM_IDLE_MODELSIM.json' } else { "REARM_IDLE_MODELSIM_r$version.json" }
+        $terminalPath = Join-Path $repo ('evidence\C10_VIDEO_DDR_20261031\' + $terminalName)
+        $terminal = Get-Content -LiteralPath $terminalPath -Raw | ConvertFrom-Json
+        if ($terminal.status -notlike 'PASS*' -and $terminal.status -notlike 'FAIL*') { throw 'Rearm test not terminal' }
+        foreach ($record in $terminal.source_sha256.PSObject.Properties) {
+            if ((Get-FileHash -LiteralPath $record.Name -Algorithm SHA256).Hash.ToLowerInvariant() -ne $record.Value) {
+                throw 'Rearm source no longer matches terminal evidence'
+            }
+        }
+        if ($terminal.steps.Count -ne 3) { throw 'Incomplete ModelSim terminal ledger' }
+        $stepNames = @('library','compile','execute')
+        for ($index=0; $index -lt 3; $index++) {
+            $log = Join-Path $folder ($stepNames[$index] + '.log')
+            if ((Get-FileHash -LiteralPath $log -Algorithm SHA256).Hash.ToLowerInvariant() -ne $terminal.steps[$index].log_sha256) {
+                throw 'Rearm terminal log changed'
+            }
+        }
+        $proof += @{path=$terminalPath;sha256=(Get-FileHash -LiteralPath $terminalPath -Algorithm SHA256).Hash.ToLowerInvariant()}
+    } else {
+        if ((Get-Content -LiteralPath (Join-Path $folder 'run.json') -Raw | ConvertFrom-Json).exit_code -ne 0 -or
+            (Get-Content -LiteralPath (Join-Path $folder 'RESULT.json') -Raw | ConvertFrom-Json).status -notlike 'PASS*') {
+            throw 'Only finished PASS work libraries are eligible'
+        }
     }
     $stack = New-Object 'Collections.Generic.Stack[string]'
     $stack.Push($library)

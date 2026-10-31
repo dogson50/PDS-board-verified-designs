@@ -1,6 +1,6 @@
 # ADR-04：视频 DDR 直读与原子检测显示
 
-状态：功能门禁 PASS，RC2独立综合/INIT/Place PASS，Route进行中；RC1 冻结，不继承物理资格。
+状态：RC2独立综合/INIT/Place/Route及显式内部Slow/Fast报告通过；同次CPU/R0/HDMI联合尚在验证。RC1冻结，不继承物理资格。
 
 问题：生产 W0 存储小端 B/G/R/0 的 32bit 像素，旧 NPU reader 读取固定地址的紧密 RGB888。CPU 的视频 L1 缓存不能靠 fence 失效；整帧 CPU 搬运不应成为正式数据流。
 
@@ -14,4 +14,4 @@
 
 证据：`evidence/C10_VIDEO_DDR_20261031`。两工具完整 W0→DDR→lease→reader→原预处理两帧 PASS；模块 PDS 为 1277 LUT/1309 FF/0 DRM/0 APM/0 LUTRAM。真实 CPU/FreeRTOS→Graph74→实际 post→OSD 三帧联合 PASS，222算子/189卷积、检测4/4/0、250,921,625CPU周期，1661.360秒。RGB888 diagnostic 帧保留原 Full74 Golden；实际 RGB565/零图仅预处理独立参考与计算输入响应/协议资格。实际hdmi_readout对齐另经两工具1843200像素通过；不拼接为真实R0 DDR显示链路PASS。静态权重仍SIM_ONLY，不含同次SD、BOARD或最终face模型资格。
 
-实施：endpoint ABI 0x50313704，视频状态页 0x0b0/0x0b4/0x0b8，OSD 页 0x700。仅隔离 RC2 接入顶层。RC2实测55672 LUT/49200 FF/241.5 DRM/156 APM/5501 LUTRAM；实际Boot INIT、153管脚及映射稳定bundle的全部34个源位核对通过。唯一Place最坏279.47%、超100/200窗口50/8、线长823868；窗口和线长比RC1恶化，不宣称物理优化。一次必要Route预算30分钟，不扫Seed。新增真实R0显示链路两工具通过，但其中CPU记录为重放，不能等同同次CPU/HDMI联合PASS。外部 IO、独立 DRC、同次完整 SD 推理和 BOARD 仍独立阻塞。回退只停止 RC2，RC1 源码/固件/ADF 保持不变。
+实施：endpoint ABI 0x50313704，视频状态页 0x0b0/0x0b4/0x0b8，OSD 页 0x700。仅隔离 RC2 接入顶层。RC2实测55672 LUT/49200 FF/241.5 DRM/156 APM/5501 LUTRAM；实际Boot INIT、153管脚及映射稳定bundle的全部34个源位核对通过。唯一Place最坏279.47%、超100/200窗口50/8、线长823868；窗口和线长比RC1恶化，不宣称物理优化。唯一Route288.782秒、97569/97569网络全通，Hold优化及显式Slow/Fast报告通过，10组新CDC原8ns合同按物理端点逐一覆盖；不扫Seed。分层R0两工具通过，其中CPU记录为重放。同次CPU/R0/HDMI首帧原图Golden、实际4检测和921600显示像素已通过，整条三帧测试未结束，不计整体PASS。独立连续推理固件去除首帧参考图要求及三帧退出，权重只装一次；SD-required与SIM_ONLY分别构建，尚未执行这些新二进制。外部IO、独立DRC、同次完整SD推理和BOARD仍独立阻塞。RC1源码/固件/ADF保持不变。

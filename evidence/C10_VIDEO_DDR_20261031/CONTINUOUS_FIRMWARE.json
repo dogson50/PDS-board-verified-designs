@@ -1,0 +1,133 @@
+{
+  "status": "BUILD_PASS_CONTINUOUS_INFERENCE_SD_AND_SIM_PROFILES",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\npu_service.c": "a6ba939eb4a84f3100337e5b4217d97517a3d15781ee579398f33e3518a1cefd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\build.sh": "11d062e33e963d7ab70d0b1e69f9dbad14a1bb5d78dd00bf27935985d4569454",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\service.patch": "a6528033e09a8d26cd73fc535c2c002b7b3236c53f1a41651dfb0aeeb5bfbefd"
+  },
+  "origin_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\firmware\\npu_service.c": "32e5ed44a9bdff5f8014392cbf340c1fc6d5199113b7ae7e6f7d205aa394cf25",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\firmware\\build.sh": "ccf4c67890cdb28de106fd0d46e458c82283ed3d1f6063f32cf296c6a6a6c934"
+  },
+  "changes": [
+    "INFERENCE_RUN on every frame; no reference-image requirement",
+    "weights loaded once plus all initial scratch ZERO/CRC; skip obsolete packed Camera SD part only for VIDEO_INPUT=1",
+    "actual CPU detection-to-OSD submission then real rearm on every frame, including empty detections",
+    "yield1ms between frames; fail closed on NPU/OSD/rearm error; no unsafe automatic reset"
+  ],
+  "limits": "Separate app firmware for RC2 ABI50313704/VIDEO_INPUT1. No replacement of routed RC2 files, Boot image, constraints or physical qualification. SD build and SIM_ONLY build have distinct hashes and qualifications.",
+  "profiles": {
+    "sd_required": {
+      "status": "BUILD_ONLY_NOT_EXECUTED",
+      "step": {
+        "status": "FINISHED",
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--",
+          "env",
+          "C10_FIRMWARE_OUT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sd_required/image",
+          "C10_RUN_MODE=INFERENCE_RUN",
+          "C10_SIM_ONLY_PRELOADED=0",
+          "bash",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/build.sh"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T18:14:04.928521+08:00",
+        "exit_code": 0,
+        "seconds": 14.172,
+        "log_sha256": "f68521e400913314c62c2f237bd41fe5acf75a724e5b04fef2fafb5562f8a4a4"
+      },
+      "elf": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sd_required/image/freertos_demo.elf",
+        "bytes": 732924,
+        "sha256": "01f66df763f9e5e19402b87c4804113efcc6164f4dbadc71b299de0f05889469"
+      },
+      "app_bin": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sd_required/image/freertos_demo.app.bin",
+        "bytes": 144228,
+        "sha256": "251ce59fcd7e71f355428f979a3be907f88237b2c8c955362af0c62b52edc654"
+      },
+      "bundle": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sd_required/image/freertos_demo.bin",
+        "bytes": 145836,
+        "sha256": "986f3ce3eab9eb2e6f254595f7873bb03076c6addea356c55ce73a964311d795"
+      },
+      "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+      "input_sha256": {
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c": "0c12ab9f9e0d27ad895a59067c7ca186a7f466d66cea603e3cbb7f7fb7208149",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.h": "3e2b0c73b24418cfcc7eb0628020115d1d4bb17d207654b432ebadab76878e73",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_model_segments.h": "463aaa3a894dc566303d7c8e4a0ef80b6cf6472369f6c50d7806c187e06d0501",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c": "30015c7701725a9309feb2e319ec7802b08ebc96e660afec9480c93d8484a4da",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h": "2d12ae5bc3a78b7747c56e45a9149e723dedec111041486c3b4183d8ad9c970a",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sd_required/image/storage_service.c": "c35fcb8455090a5313c527c1ea7bf4158070ef9647dd0fd5258b13a7fa9b48ec",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6"
+      },
+      "actual_service_source_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\npu_service.c": "a6ba939eb4a84f3100337e5b4217d97517a3d15781ee579398f33e3518a1cefd",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\build.sh": "11d062e33e963d7ab70d0b1e69f9dbad14a1bb5d78dd00bf27935985d4569454",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\service.patch": "a6528033e09a8d26cd73fc535c2c002b7b3236c53f1a41651dfb0aeeb5bfbefd"
+      },
+      "scope": "Real SD load required; not yet CPU/SD execution"
+    },
+    "sim_only_weights": {
+      "status": "BUILD_ONLY_NOT_EXECUTED",
+      "step": {
+        "status": "FINISHED",
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--",
+          "env",
+          "C10_FIRMWARE_OUT=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sim_only_weights/image",
+          "C10_RUN_MODE=INFERENCE_RUN",
+          "C10_SIM_ONLY_PRELOADED=1",
+          "bash",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/build.sh"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T18:14:19.113469+08:00",
+        "exit_code": 0,
+        "seconds": 12.578,
+        "log_sha256": "470fd673239bf5906cf1317986a19a402dc09d2687d8a44e859dc5923381a748"
+      },
+      "elf": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sim_only_weights/image/freertos_demo.elf",
+        "bytes": 717744,
+        "sha256": "5527d75ea6ce41cf086631ed1cc91ac8253014b9d059868d8e42c078632f5fb8"
+      },
+      "app_bin": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sim_only_weights/image/freertos_demo.app.bin",
+        "bytes": 137148,
+        "sha256": "25b9203a0d9eac1ce488c3c1011002d4461bef5658c2d288a24defe0dab08a69"
+      },
+      "bundle": {
+        "path": "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sim_only_weights/image/freertos_demo.bin",
+        "bytes": 138756,
+        "sha256": "174eaa3ae9da32bd477eee54b6febe78459dc63c92557998659182e1aa9d54b1"
+      },
+      "toolchain": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0",
+      "input_sha256": {
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c": "0c12ab9f9e0d27ad895a59067c7ca186a7f466d66cea603e3cbb7f7fb7208149",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.h": "3e2b0c73b24418cfcc7eb0628020115d1d4bb17d207654b432ebadab76878e73",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/c10_model_segments.h": "463aaa3a894dc566303d7c8e4a0ef80b6cf6472369f6c50d7806c187e06d0501",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.c": "30015c7701725a9309feb2e319ec7802b08ebc96e660afec9480c93d8484a4da",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/npu_service.h": "2d12ae5bc3a78b7747c56e45a9149e723dedec111041486c3b4183d8ad9c970a",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/software/graph74.h": "4435043847c82e99ba7ee12b2a9fc4e647102a23a7924ef77ade07ab5fdfe294",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/continuous_firmware_r1/sim_only_weights/image/storage_service.c": "c35fcb8455090a5313c527c1ea7bf4158070ef9647dd0fd5258b13a7fa9b48ec",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6"
+      },
+      "actual_service_source_sha256": {
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\npu_service.c": "a6ba939eb4a84f3100337e5b4217d97517a3d15781ee579398f33e3518a1cefd",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\build.sh": "11d062e33e963d7ab70d0b1e69f9dbad14a1bb5d78dd00bf27935985d4569454",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\continuous_firmware_r1\\service.patch": "a6528033e09a8d26cd73fc535c2c002b7b3236c53f1a41651dfb0aeeb5bfbefd"
+      },
+      "scope": "SIM_ONLY static model preloaded; no SD qualification"
+    }
+  },
+  "reproduction": "py -3 experiments/vision_video/production_firmware.py prepare; then build",
+  "joint_execution": "NOT_EXECUTED_FOR_THESE_BINARIES"
+}

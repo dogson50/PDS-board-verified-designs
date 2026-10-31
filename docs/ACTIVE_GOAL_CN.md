@@ -4,7 +4,7 @@
 
 本轮授权替代已结束的统一RC冲刺，不恢复长期Goal。保留RC1 Route/双角内部资格和SD超时终态；不重跑全量SD仿真。优先在隔离工程实现视频32bit像素→NPU RGB语义、完成帧租约/跨域ACK及真实post→显示边界OSD。定向像素/协议与模块映射合格后才建立独立RC2综合/必要P&R，RC1不覆盖。外部IO/DRC及最终face模型继续如实标为阻塞；不操作板卡。
 
-## 2026-10-31 当前任务：同源统一候选交付收敛
+## 历史已结束：2026-10-31 同源统一候选交付收敛
 
 最新附件9c55f8f5覆盖下方旧“仅IO优先”：在独立`vision_closure_r1/unified_rc1`整合正确TXD、IRQ/CDC和已验证rearm，复用哈希一致的CPU双帧资格，补定向验证后完成本候选综合、Boot INIT审计、Seed5/decon1 Place、Route、Hold优化及双角STA。同步有界补外部IO/DRC证据；随后推进同次FreeRTOS/SD全模型→Full74。旧Route不签核新rearm；应用入口CPU仿真不等于Boot执行PASS。预算4–6小时，不重开架构筛选、不上板、不发布。
 
