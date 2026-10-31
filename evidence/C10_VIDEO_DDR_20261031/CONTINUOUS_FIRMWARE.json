@@ -73,7 +73,7 @@
       "scope": "Real SD load required; not yet CPU/SD execution"
     },
     "sim_only_weights": {
-      "status": "BUILD_ONLY_NOT_EXECUTED",
+      "status": "PASS_REAL_CPU_THREE_FRAMES_AND_FOURTH_START_WAIT_NEW_VIDEO",
       "step": {
         "status": "FINISHED",
         "command": [
@@ -129,5 +129,9 @@
     }
   },
   "reproduction": "py -3 experiments/vision_video/production_firmware.py prepare; then build",
-  "joint_execution": "NOT_EXECUTED_FOR_THESE_BINARIES"
+  "joint_execution": {
+    "path": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_DDR_20261031\\CPU_HDMI_CONTINUOUS.json",
+    "sha256": "b244049a2b7bb3a3c7d0715585a507a68600bdeff7877ebf793f83d01c5ec31f"
+  },
+  "sd_required_binary": "BUILD_ONLY_NOT_EXECUTED; SIM_ONLY control qualification cannot prove SD loading"
 }

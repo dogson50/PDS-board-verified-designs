@@ -110,7 +110,9 @@ def prepare_sim():
     previous = c.read(c.REPO / 'evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_JOINT_r2.json')
     if previous['status'] != 'PASS_REAL_CPU_VIDEO_GRAPH74_ACTUAL_HDMI_R0_OSD':
         raise RuntimeError('finish current qualified joint test first')
-    firmware = Path(m['profiles']['sim_only_weights']['app_bin']['path'])
+    firmware = OUT / 'sim_only_weights/image/freertos_demo.app.bin'
+    if cpu.wsl(firmware) != m['profiles']['sim_only_weights']['app_bin']['path']:
+        raise RuntimeError('builder application location differs from its isolated profile')
     if c.sha(firmware) != m['profiles']['sim_only_weights']['app_bin']['sha256']:
         raise RuntimeError('built continuous simulation application changed')
     joint.ATTEMPT = 2
@@ -140,6 +142,7 @@ def prepare_sim():
     prep['source_sha256'][str(source)] = c.sha(source)
     prep['source_sha256'][str(patch)] = c.sha(patch)
     prep.update(firmware=str(firmware), firmware_sha256=c.sha(firmware),
+                preparation_path_recovery='Windows wrapper resolves the built /mnt/a application through its known profile directory; first path-only exception occurred before bench creation/build. ELF/app bytes unchanged.',
                 firmware_scope='Continuous production-control source with explicit SIM_ONLY static weights build; SD-required binary remains unexecuted.',
                 control_contract='INFERENCE_RUN every frame,3 Graph74 calculations and rearms; fourth start must wait for a new video lease, no old-frame restart; same actual R0 HDMI scoreboard and first-frame full numeric oracle retained.')
     c.write(joint.OUT / 'PREPARED.json', prep)
