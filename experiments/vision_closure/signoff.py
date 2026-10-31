@@ -89,6 +89,26 @@ def collect():
              'finding': 'No documented independent check_drc/report_drc entry found. Workspace PDF126/127 DRC-0089/0090/2056/2057 are Device Map checks. Map zero diagnostics and Router zero unrouted/overuse retained; not substituted for independent DRC.'},
           'search_boundary': 'Finite search of local repo/docs, Pango docs, user documents/downloads and D: found no verified board schematic/PCB skew contract. No guessed timing or new exceptions.'}
     c.write(rc.EVIDENCE / 'IO_SIGNOFF.json', io)
+    gap = {
+        'status': 'SOURCE_CONFIRMED_GAPS_NOT_END_TO_END_CAMERA_PASS',
+        'source_identity': [file_record(source / name) for name in [
+            'colorbar2hdmi_ddr_test_125.sv', 'pc_video_udp_rx.v', 'p125_camera_reader.sv',
+            'vision_soc_endpoint.sv', 'vision_frame_rearm.sv']],
+        'video_producer': 'Top395-448: CAM0/RGB565 Ethernet frames -> admitted W0 -> three video buffers; W0 DMA completion commits display buffer. Historical host box rendering remains described in the source.',
+        'npu_input': 'p125_camera_reader CAMERA=0x02800000, fixed1280x720 RGB888; reads even rows and ingress generates640x640 letterbox/TILE4. Not physically connected to W0 RGB565.',
+        'actual_cpu_results': 'RC npu_service reads post MMIO six words per actual detection into soc_npu_result; no production result-to-video renderer is called.',
+        'minimal_missing_steps': [
+            'Acquire a completed video frame with atomic frame_id/buffer ownership; prevent producer reuse until snapshot completes.',
+            'Convert/copy RGB565 into canonical RGB888 NPU input using a verified uncached/DMA path. Audit video alias independently; fence is not cache maintenance.',
+            'Run NPU against the immutable snapshot, tag actual results with frame_id/generation, copy results before post ACK and rearm.',
+            'Render actual boxes into an owned display frame or frame-tagged overlay and commit at a frame boundary; explicitly handle stale/late results.',
+            'Test Camera+display+NPU DDR contention, dropped frames and recovery; do not equate video refresh rate with inference FPS.'
+        ],
+        'rearm_scope': 'Production endpoint drain/Fence/ACK/reset/generation is implemented and routed. Its two-frame firmware is not yet a continuous live-Camera ownership scheduler.',
+        'final_model': 'Current640x640/80-class COCO reference is not a face checkpoint. Finite filename search, including ignored files, under A:/npu_schedule_26研究生数模 found no .pt/.onnx/face YAML/JSON. Teammate must identify a real checkpoint; no model fabricated.',
+        'board': 'NOT_RUN', 'rtl_changed_by_this_audit': False
+    }
+    c.write(rc.EVIDENCE / 'CAMERA_DELIVERY_GAPS.json', gap)
     app = rc.OUT / 'firmware/sd_golden'
     build = c.read(app / 'C10_FIRMWARE_BUILD_RESULT.json')
     def windows_path(value):
@@ -112,7 +132,7 @@ def collect():
         hashes[item['path']] = item['sha256']
     for path in [rc.PROJECT, rc.OUT / 'synth.tcl', rc.OUT / 'constraints/exact_synth.scf']:
         hashes[str(path)] = c.sha(path)
-    for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json']:
+    for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json', 'CAMERA_DELIVERY_GAPS.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)
@@ -124,6 +144,8 @@ def collect():
         'inputs_and_outputs_sha256': hashes,
         'firmware_metadata_correction': 'Compiled service is isolated unified_rc1/firmware/npu_service.c, SHA listed here and in RESULT.stages.firmware.actual_service. Old packager input_sha256 also lists formal SW/npu_service.c but it was not the selected compilation unit.',
         'cpu_qualification': manifest['qualification'], 'cpu_reset_boundary': manifest['cpu_entry_boundary'],
+        'tools': {'pds_shell': file_record(c.PDS), 'riscv_gcc': build['toolchain'],
+                  'cpu_workload_qualification': file_record(c.EVIDENCE / 'CPU_QUALIFICATION.json')},
         'full_sd_execution': c.read(rc.EVIDENCE / 'SD_FULL.json') if (rc.EVIDENCE / 'SD_FULL.json').exists() else 'NOT_RUN',
         'bitstream': 'BLOCKED_IO_DRC_SIGNOFF_NOT_GENERATED', 'board': 'NOT_RUN'}
     c.write(rc.EVIDENCE / 'DELIVERY.json', delivery)

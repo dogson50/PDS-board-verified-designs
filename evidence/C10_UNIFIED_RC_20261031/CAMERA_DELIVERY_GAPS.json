@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE_CONFIRMED_GAPS_NOT_END_TO_END_CAMERA_PASS",
+  "source_identity": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "sha256": "3f4a725b106dffcd6d76e0ed9680dce6785b7d1d5e32a6ec356c8178fc3271e5",
+      "bytes": 58397
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\pc_video_udp_rx.v",
+      "sha256": "58f83b82a098d95cdbe21bae8c84eb1d3b407a00a277606d3004b9e28dc22508",
+      "bytes": 14989
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\p125_camera_reader.sv",
+      "sha256": "16c11916719118ed1b7e6d3e3a6fe6b66bb66256edd3a9578bfc96384cad7b34",
+      "bytes": 3538
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_soc_endpoint.sv",
+      "sha256": "5f38c208a03ded16639c1f67875b8e54f96c578782af30b07d30c7ed5a02317a",
+      "bytes": 16016
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\vision_frame_rearm.sv",
+      "sha256": "d2b2b4127daf3c301e9f360d26aaac80b6d360c39d62cce8f98f3954104841c2",
+      "bytes": 2698
+    }
+  ],
+  "video_producer": "Top395-448: CAM0/RGB565 Ethernet frames -> admitted W0 -> three video buffers; W0 DMA completion commits display buffer. Historical host box rendering remains described in the source.",
+  "npu_input": "p125_camera_reader CAMERA=0x02800000, fixed1280x720 RGB888; reads even rows and ingress generates640x640 letterbox/TILE4. Not physically connected to W0 RGB565.",
+  "actual_cpu_results": "RC npu_service reads post MMIO six words per actual detection into soc_npu_result; no production result-to-video renderer is called.",
+  "minimal_missing_steps": [
+    "Acquire a completed video frame with atomic frame_id/buffer ownership; prevent producer reuse until snapshot completes.",
+    "Convert/copy RGB565 into canonical RGB888 NPU input using a verified uncached/DMA path. Audit video alias independently; fence is not cache maintenance.",
+    "Run NPU against the immutable snapshot, tag actual results with frame_id/generation, copy results before post ACK and rearm.",
+    "Render actual boxes into an owned display frame or frame-tagged overlay and commit at a frame boundary; explicitly handle stale/late results.",
+    "Test Camera+display+NPU DDR contention, dropped frames and recovery; do not equate video refresh rate with inference FPS."
+  ],
+  "rearm_scope": "Production endpoint drain/Fence/ACK/reset/generation is implemented and routed. Its two-frame firmware is not yet a continuous live-Camera ownership scheduler.",
+  "final_model": "Current640x640/80-class COCO reference is not a face checkpoint. Finite filename search, including ignored files, under A:/npu_schedule_26研究生数模 found no .pt/.onnx/face YAML/JSON. Teammate must identify a real checkpoint; no model fabricated.",
+  "board": "NOT_RUN",
+  "rtl_changed_by_this_audit": false
+}

@@ -19,6 +19,72 @@ OBJ = '/tmp/c10-unified-rc1-sd-full-obj'
 CARD = c.BASE.parent / 'deployment_r1/native_full_card_r1'
 
 
+def cmd18_recovery():
+    """Keep both failures immutable; change only the external card stimulus."""
+    global OUT, OBJ
+    previous = OUT
+    prior = c.read(previous / 'RESULT.json')
+    log = previous / 'execute_paths_r2/execute.log'
+    if prior['status'] != 'FAIL_OR_BUDGET_NO_JOINT_PASS' or 'unsupported SD command 18' not in log.read_text(errors='replace'):
+        raise RuntimeError('not the diagnosed CMD18 model failure')
+    c.write(rc.EVIDENCE / 'SD_FULL_CMD18_FAILURE.json', prior)
+    original = c.read(previous / 'PREPARED.json')
+    for path, digest in original['inputs'].items():
+        if c.sha(path) != digest:
+            raise RuntimeError('previous joint input changed: ' + path)
+    qualified = c.read(c.REPO / 'evidence/C10_FULL_MODEL_CPU_SD_20261030/PREPARED.json')
+    card = next(Path(p) for p in qualified['input_sha256'] if Path(p).name == 'sd_file_card_model.sv')
+    if c.sha(card) != qualified['input_sha256'][str(card)]:
+        raise RuntimeError('full-volume qualified card model changed')
+    OUT = rc.OUT / 'sd_full_cmd18_r3'
+    OBJ = '/tmp/c10-unified-rc1-sd-cmd18-r3-obj'
+    OUT.mkdir(exist_ok=False)
+    (OUT / 'source').mkdir()
+    rewritten = {}
+    for path, digest in original['inputs'].items():
+        path = Path(path)
+        if path.parent == previous / 'source':
+            target = OUT / 'source' / path.name
+            shutil.copy2(card if path.name == card.name else path, target)
+            rewritten[str(target)] = c.sha(target)
+        else:
+            rewritten[str(path)] = digest
+    original.update(inputs=rewritten, recovery={
+        'failure_log': {'path': str(log), 'sha256': c.sha(log)},
+        'qualified_card': {'path': str(card), 'sha256': c.sha(card)},
+        'change': 'Only external CMD18/CMD12 card model. RC RTL, application, host checks, oracle and card image unchanged.'})
+    c.write(OUT / 'PREPARED.json', original)
+    save({'status': 'PREPARED_NOT_EXECUTED', 'prepared_sha256': c.sha(OUT / 'PREPARED.json')})
+    print('CMD18_RECOVERY_PREPARED_UNCHANGED_RC_AND_ASSERTIONS', flush=True)
+
+
+def card_probe():
+    m = verify()
+    card = next(Path(p) for p in m['inputs'] if Path(p).name == 'sd_file_card_model.sv')
+    tb = Path(__file__).resolve().with_name('tb_card_multiblock.sv')
+    folder = OUT / 'card_probe'
+    if folder.exists():
+        if c.read(folder / 'build.json')['exit_code'] == 0:
+            raise RuntimeError('preserve completed card probe')
+        folder = OUT / 'card_probe_path_r2'
+    folder.mkdir()
+    command = ['wsl', '-d', 'Ubuntu-A', '--', 'verilator', '--binary', '--timing',
+        '--assert', '-Wno-fatal', '--top-module', 'tb_card_multiblock',
+        '--Mdir', '/tmp/c10-unified-card-qualified-probe-obj', '-j', '2', cpu.wsl(tb), cpu.wsl(card)]
+    build_result = c.step(folder, 'build', command, 60)
+    if build_result['exit_code']:
+        raise RuntimeError('card probe compilation failed')
+    result = c.step(folder, 'run', ['wsl', '-d', 'Ubuntu-A', '--',
+        '/tmp/c10-unified-card-qualified-probe-obj/Vtb_card_multiblock',
+        '+SD_IMAGE=' + cpu.wsl(Path(m['card']['path']))], 20)
+    passed = result['exit_code'] == 0 and 'CARD_MODEL_MULTIBLOCK_PASS' in (folder / 'run.log').read_text(errors='replace')
+    c.write(OUT / 'CARD_PROBE.json', {'status': 'PASS_CARD_MODEL_ONLY' if passed else 'FAIL',
+        'build': build_result, 'run': result, 'inputs': {str(p): c.sha(p) for p in [tb, card]},
+        'scope': 'External card model regression only: 3 sectors, two CMD18/CMD12 generations, byte and lane CRC at31.25MHz. Not DUT SD, DDR or BOARD.'})
+    if not passed:
+        raise RuntimeError('card probe failed')
+
+
 def save(row):
     c.write(OUT / 'RESULT.json', row)
     c.write(rc.EVIDENCE / 'SD_FULL.json', row)
@@ -173,7 +239,12 @@ def run(path_recovery=False):
     no_other_heavy()
     m = verify()
     result = c.read(OUT / 'RESULT.json')
-    if path_recovery:
+    if path_recovery and OUT.name == 'sd_full_cmd18_r3':
+        if result['status'] != 'BUILT_NOT_EXECUTED':
+            raise RuntimeError('one corrected joint execution only')
+        if c.read(OUT / 'CARD_PROBE.json')['status'] != 'PASS_CARD_MODEL_ONLY':
+            raise RuntimeError('CMD18/CMD12 recovery probe not qualified')
+    elif path_recovery:
         log = (OUT / 'execute/execute.log').read_text(errors='replace')
         if result['status'] != 'FAIL_OR_BUDGET_NO_JOINT_PASS' or '$readmem file not found' not in log or result['milestones']:
             raise RuntimeError('not the diagnosed startup ROM-path failure')
@@ -190,7 +261,7 @@ def run(path_recovery=False):
     if path_recovery:
         # Linux interprets "A:/..." as a relative path. Resolve the exact RC
         # ROM spelling without editing source, ROM bytes or the built binary.
-        working = '/tmp/c10-unified-rc1-sd-runtime-r2'
+        working = '/tmp/c10-unified-rc1-sd-runtime-' + ('cmd18-r3' if OUT.name == 'sd_full_cmd18_r3' else 'r2')
         code = ('from pathlib import Path; p=Path("' + working + '"); '
                 'p.mkdir(exist_ok=False); (p/"A:").symlink_to("/mnt/a",target_is_directory=True)')
         setup = c.step(folder, 'runtime_alias', ['wsl', '-d', 'Ubuntu-A', '--', 'python3', '-c', code], 20)
@@ -223,9 +294,13 @@ def run(path_recovery=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['prepare', 'build', 'run', 'verify'])
+    parser.add_argument('stage', choices=['prepare', 'cmd18_recovery', 'card_probe', 'build', 'run', 'verify'])
     parser.add_argument('--path-recovery', action='store_true')
+    parser.add_argument('--cmd18', action='store_true', help='select preserved CMD18 recovery build')
     args = parser.parse_args()
+    if args.cmd18:
+        OUT = rc.OUT / 'sd_full_cmd18_r3'
+        OBJ = '/tmp/c10-unified-rc1-sd-cmd18-r3-obj'
     if args.stage == 'run':
         run(args.path_recovery)
     else:
