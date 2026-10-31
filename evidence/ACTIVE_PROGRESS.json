@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-31T13:49:00+08:00",
+  "updated_at": "2026-10-31T14:00:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "UNIFIED_RC_ROUTE_REPORTED_STA_PASS_SD_FULL_PRODUCTION_W2_RUNNING",
@@ -29,6 +29,7 @@
     "camera_cpu_coherency":"FAIL_ORIGINAL_UNCACHED_ASSUMPTION; L1 caches0x80000000 despite L2 video bypass. Fence-only192B stale-frame reproduction retained. Isolated RC-specific32KiB eviction gives two fresh192B real-CPU copies/DDR bytes and95040-case PLRU model PASS. Not RC-integrated, no full-frame throughput/frame lease/live Camera/HDMI qualification. CAMERA_CACHE_PROBE.json,CAMERA_EVICTION_PROBE.json,CAMERA_CACHE_POLICY.json",
     "camera_irq_eviction":"PASS_APP_ENTRY_CPU_COMPONENT_196639_CYCLES; pending real mtime deferred through disabled-MIE eviction, enabled MIE and invalid-argument state preserved,2 handlers and2 fresh192B copies. No FreeRTOS/frame lease/full-frame/production RC integration. CAMERA_IRQ_PROBE.json",
     "camera_rtos_eviction":"PASS_ISOLATED_REAL_D750_FREERTOS_CACHE_COMPONENT;706156 cycles,5 timer ticks,2 code11/ECALL-encoded scheduler yields, retained stale negative and2 fresh192B copies with byte/guard/readback/B-drain checks. Unchanged frozen Kernel/port; not production RC firmware or actual Camera/frame ownership/NPU/HDMI. CAMERA_RTOS_PROBE.json",
+    "sd_sampling_window":"PASS_MODELSIM_UNCHANGED_RC_125MHz_PIPE1_CMD6_CHECK_SWITCH_512B_EACH_AT_ASSUMED_DAT_tOD3ns_AND16ns; actual pad31.25MHz. Reduced directed preclock only; not complete sweep, PCB timing or BOARD. SD_SAMPLING_WINDOW.json",
     "same_run_sd_full74":"RUNNING_sd_full_fifo_r4; r3 stopped at first confirmed stall: harness256word W2 ->32 packed beats and5bit count cannot reach64beat burst. Production2048word W2 restored; two-tool2560B capacity/root regression PASS. Read-only diagnostics and1M CPU-cycle no-source-progress watchdog added; RC RTL/application/oracle/assertions unchanged. ROM-path/CMD18/r3-stall retained",
     "board":"NOT_RUN"
   },

@@ -46,6 +46,7 @@ def collect():
                       'input_delay_min_max_ns': [2.5, 16.0], 'command_output_max_ns': 7.0,
                       'rtl_parameters': {'SD_DATA_CLK_HZ': 50000000, 'SD_IO_PIPELINE': 1}},
          'missing': ['card timing mode and board trace validation', 'readback/CRC on actual card'],
+         'digital_evidence': 'SD_SAMPLING_WINDOW.json: unchanged125MHz/PIPE1 controller performs CMD6 CHECK/SWITCH, selects group1 high speed and reads512B exactly at DAT tOD3ns and16ns; actual pad period32ns. INIT preclocks reduced only in directed unit. These two assumed points are not measured PCB bounds or a complete timing sweep.',
          'limits': 'Read-only four-bit SD DAT outputs are inactive; CMD is bidirectional. RTL card-model PASS is not board qualification.'},
         {'group': 'HDMI_RGB', 'status': 'PENDING_PCB_SKEW_CONFIRMATION',
          'source': 'FDC946-950 cites MS7210 HJ-BMJL-PD-002 B/0 pp13-14',
@@ -118,6 +119,7 @@ def collect():
             'replacement_proof': 'CAMERA_CACHE_POLICY.json:95040 initial full-set tag/policy states, exact locked RC tree-PLRU equations',
             'interrupt_guard': 'CAMERA_IRQ_PROBE.json: real mtime expires during masked sweep and is serviced after restore; disabled/enabled MIE and invalid-input return preserved, two fresh192B CPU copies. App-entry component only, not FreeRTOS integration.',
             'rtos_component': 'CAMERA_RTOS_PROBE.json: real D750/FreeRTOS task,5 ticks,2 instruction-checked scheduler ECALLs, critical-section sweep and two192B fresh copies. Host immutable tiny lease, not production Camera integration or full-frame throughput.',
+            'clean_video_precondition': 'CPU never writes DMA video buffers; dirty old video lines could overwrite a fresh DMA frame during eviction. Software fallback is not a general DMA invalidate operation.',
             'scope': 'App-entry CPU component, not production RC integration, FreeRTOS Camera scheduling, full-frame performance, HDMI or BOARD',
             'production_rtl_or_rc_firmware_changed': False},
         'board': 'NOT_RUN', 'rtl_changed_by_this_audit': False
@@ -149,7 +151,7 @@ def collect():
     for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json',
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
                  'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
-                 'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json']:
+                 'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json', 'SD_SAMPLING_WINDOW.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)

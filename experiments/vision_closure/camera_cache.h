@@ -9,6 +9,8 @@
  * during the sweep,
  * and reserves a disjoint, cacheable 32KiB eviction buffer. Eight distinct
  * tags per set force out every prior line under the RC's tree-PLRU policy.
+ * CPU must never write the DMA video buffers: a dirty old video line could
+ * overwrite a newer DMA frame on eviction. This is not a DMA invalidate API.
  * This must be repeated after each DMA update, before reading any video.
  */
 static inline int vision_camera_evict_l1(const volatile uint32_t *buffer, size_t bytes)

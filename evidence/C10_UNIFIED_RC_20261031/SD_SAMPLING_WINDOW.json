@@ -1,0 +1,81 @@
+{
+  "status": "PASS_RTL_TWO_ASSUMED_DAT_DELAY_POINTS",
+  "scope": "Unchanged RC125MHz/PIPE1 SD controller, CMD6 CHECK/SWITCH and actual512B sector for tOD3ns and16ns. Only power-up precount reduced64000->8. Card DAT latency is stimulus, not measured PCB/card timing. Not full boundary sweep, IO STA, CPU/DDR/NPU or BOARD.",
+  "inputs": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sd_sectors_high.v": "45d57b6879319140749bd4c790694ae83bbb23d7a14fcf375c58f5c8a3e9fec2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sdcmd_ctrl.v": "90788b8b00a9bd8362f097aebffd2d0f415e9275f489cabe388cb2de5ace80b1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_sampling_window\\source\\sd_file_card_model.sv": "caa38d040740dbc3d7b1b1e2edafeb62f1cac58b59cb5910e74ba64d007526aa",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_sampling_window\\source\\tb_sd_sampling_window.sv": "281affddbf5cb3bffdc7eec3ef9f934178b32ad6f6bf23831c587e6ca27fc6de"
+  },
+  "original_card": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\source\\sd_file_card_model.sv",
+    "sha256": "c3ae27dfd7a4ec56f03ab1fc7b66c041297bbcc0bbff37cc55c9dd1737eb3ee0"
+  },
+  "card_change": "Only constant3ns DAT output delay parameterized; commands/bytes/CRC/state unchanged.",
+  "build": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 10,
+      "started": "2026-10-31T13:58:48.151109+08:00",
+      "exit_code": 0,
+      "seconds": 0.046,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "-work",
+        "work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sd_sectors_high.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sdcmd_ctrl.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_sampling_window\\source\\sd_file_card_model.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_sampling_window\\source\\tb_sd_sampling_window.sv"
+      ],
+      "budget_seconds": 20,
+      "started": "2026-10-31T13:58:48.199417+08:00",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log_sha256": "9d5fddf1ff50d94a577fed01cb2192e28f1da348dc2ab2cb03cb5273d2506e52"
+    }
+  ],
+  "run": {
+    "status": "FINISHED",
+    "command": [
+      "A:\\modletech64_2020.4\\win64\\vsim.exe",
+      "-batch",
+      "-onfinish",
+      "stop",
+      "work.tb_sd_sampling_window",
+      "+SD_IMAGE=A:/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img",
+      "-do",
+      "onerror {quit -code 1}; run -all; quit -code 0"
+    ],
+    "budget_seconds": 90,
+    "started": "2026-10-31T13:58:48.319449+08:00",
+    "exit_code": 0,
+    "seconds": 3.688,
+    "log_sha256": "ac69b5b282eec60c198a99777826b538d1775fd9a957a00f6d6fa25fdacf64c6"
+  },
+  "observations": [
+    "# SD_SAMPLING_CASE_PASS case=0 tOD_ns=3.000000 bytes=512 commands=13 SD_period_ns=32 hs=001001f0",
+    "# SD_SAMPLING_CASE_PASS case=1 tOD_ns=16.000000 bytes=512 commands=13 SD_period_ns=32 hs=001001f0",
+    "# SD_SAMPLING_WINDOW_PASS unchanged125MHz_PIPE1 CMD6_CHECK_SWITCH bytes=1024 tOD=3_and16ns"
+  ],
+  "rc_changed": false,
+  "card_image": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\deployment_r1\\native_full_card_r1\\fat16.img",
+    "bytes": 67108864,
+    "sha256": "20e98578695e9b9de7426abfbdfff1131ead69d6ca2bea43931ca82aa3f43df6",
+    "file_bytes": 18342912,
+    "file_sha256": "8cbcaa957f1dd587ef6d115c99dfec93989d6439bc2e1277c2528b69890483cc",
+    "clusters": 4479,
+    "layout": "FAT16,8 sectors/cluster,4->6->8..., two identical FATs; image holes represent actual zero SD sectors, not omitted DDR ZERO initialization."
+  },
+  "sector_lba": "0x2ae2"
+}
