@@ -1,0 +1,91 @@
+{
+  "status": "PASS_PRE_RESET_DRAIN_AND_WAIT_START_RESET_STATE",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\p125_mirror_writeback.sv": "073aaf49461ab5c3ea300825ad343683a3bb8b531b388593c81bba18fc319b7e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\DMA4DDR_ctrl_v1.v": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\uiFDMA.v": "84b8b72fb11bbda33fbf3e8c238f79c12a2a3de74d315903879498a0987d5e6f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\WFIFOdma_v1.v": "e9919858722335b1d4dc9e5908e3f6402fcbd215bb087e842af9c625ee7cae32",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\RFIFOdma_v1.v": "1a9ee47983dad55ca1107a74d5679577569a8c35d528c5d53edaecba0cb7a95b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\dma_stream_packer.v": "a9530f5479f24fd88afd2c83657d9b6f15f284b3d78d9bc5dcdcd2504e4c6781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\uisetvbuf.v": "aa709d588b5d699de1604561c9b54dc1ae8cfc95ae6cffe37d5430fdfb06e4d2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\WFIFO_VIDEO.v": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\RFIFO_VIDEO.v": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\project\\snapshot\\npu\\tests\\shared_dma_fixture.sv": "26625ab9da3398952ee0a1346491f3832c1f6fe7187d4dc52c1d39402a64780d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\p125_unified_tagged_read_engine.sv": "e79e5819f5cf8343d45c2701aac96d882f58475d403f21ddc36d9e97803a86e2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\vision_frame_rearm.sv": "357513901cf3ccd5327e5aa7f65febceec0b4e07145b95e06b0fcbc1ed34cf78",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rearm_idle_verilator_r3\\tb_rearm_idle.sv": "cf0fb96c7568f1ea592a40cc834de6d54241eec1bf929ebcafce17b3e22f5ea5"
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_rearm_idle",
+        "--Mdir",
+        "/tmp/c10-video-rearm-idle-r3-obj",
+        "-o",
+        "sim",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/p125_mirror_writeback.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/axi_cdc_channel.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/async_fifo_gray.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/DMA4DDR_ctrl_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/uiFDMA.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/WFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/RFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/sfifo.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/dma_stream_packer.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/uisetvbuf.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/WFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/RFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-175-camera-touch/designs/v0.6.0-d750-175-camera-touch-integration/project/snapshot/npu/tests/shared_dma_fixture.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/p125_unified_tagged_read_engine.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/source/vision_frame_rearm.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rearm_idle_verilator_r3/tb_rearm_idle.sv"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T18:06:01.564453+08:00",
+      "exit_code": 0,
+      "seconds": 6.828,
+      "log_sha256": "bb020d52cfb16cdb55ddedf50da7ca4ff3cb07a28773b297bb0886bd66e40600"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rearm_idle_verilator_r3",
+        "--",
+        "timeout",
+        "30s",
+        "/tmp/c10-video-rearm-idle-r3-obj/sim"
+      ],
+      "budget_seconds": 40,
+      "started": "2026-10-31T18:06:08.409839+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "92f1584a8afc7fc5280c5af36cfdd75149d9e4f306de1b364b0091b4a00b7d1b"
+    }
+  ],
+  "scope": "Production RC2 reader/writer/lifecycle and real DMA4DDR/AXI DDR fixture, exact endpoint run gating; not CPU, Graph74 or BOARD.",
+  "markers": [
+    "\u0000REARM_IDLE_FRAME_PASS id=1 generation=1 native_idle=0 drains=1",
+    "REARM_IDLE_FRAME_PASS id=2 generation=2 native_idle=0 drains=2",
+    "REARM_IDLE_PASS frames=2 pre_reset_drains=2 bytes=64 AW=2 B=2 AR=2"
+  ]
+}

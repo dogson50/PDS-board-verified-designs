@@ -2,7 +2,9 @@
 import argparse
 import difflib
 from pathlib import Path
+import re
 import shutil
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +19,7 @@ OLD = BASE / 'cpu_joint_r2'
 OUT = BASE / 'cpu_hdmi_r1'
 OBJ = '/tmp/c10-video-cpu-hdmi-r1-obj'
 EVIDENCE = c.REPO / 'evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_JOINT.json'
+ATTEMPT = 1
 
 
 def owner_gate(top, host):
@@ -27,6 +30,52 @@ def owner_gate(top, host):
                 'aw==br&&!bpending&&!wactive&&!(ractive&&!rcpu)']:
         host = cpu.replace(host, 'check(' + old + ',',
             'check(aw==br&&!bpending&&!wactive&&d.npu_ui_drained_o&&!(ractive&&!rcpu&&!rscanout),')
+    return top, host
+
+
+def rearm_gate(top, host):
+    for engine in ['MODELSIM', 'VERILATOR']:
+        evidence = c.read(c.REPO / ('evidence/C10_VIDEO_DDR_20261031/REARM_IDLE_' + engine + '_r3.json'))
+        if evidence['status'] != 'PASS_PRE_RESET_DRAIN_AND_WAIT_START_RESET_STATE':
+            raise RuntimeError('reset-qualified idle contract not proven')
+    top = cpu.replace(top, ' output wire npu_ui_drained_o,',
+        ' output wire npu_ui_drained_o,npu_reset_ack_o,npu_reset_eligible_o,npu_wait_start_safe_o,\n'
+        ' output wire[31:0]npu_generation_o,')
+    def reset_empty(prefix):
+        return '(' + '&&'.join((('!' + prefix + '.' + v[1:]) if v.startswith('!') else prefix + '.' + v)
+            for v in ['count_q==0', '!read_pending_q', '!fifo_valid', 'fifo_empty', 'u_fifo.wr_bin==0', 'u_fifo.rd_bin==0']) + ')'
+    # CDC rd_empty_o is also reset-qualified; inspect its raw state here.
+    queues = [reset_empty(p) for p in ['endpoint.shared_reads.command_cdc', 'endpoint.writer.packets',
+              'endpoint.writer.acknowledgments'] +
+              ['endpoint.shared_reads.clients[' + str(i) + '].response_cdc' for i in range(6)]]
+    top = cpu.replace(top, ' assign npu_ui_drained_o=endpoint.native_idle;',
+        ' assign npu_ui_drained_o=endpoint.native_idle;\n'
+        ' assign npu_reset_ack_o=endpoint.lifecycle.reset_ack;\n'
+        ' assign npu_reset_eligible_o=endpoint.lifecycle.req_sync&&!endpoint.lifecycle.reset_ack&&endpoint.native_idle;\n'
+        ' assign npu_generation_o=endpoint.frame_generation;\n'
+        ' assign npu_wait_start_safe_o=!endpoint.started&&!endpoint.run_n&&!endpoint.run_ui&&\n'
+        '  endpoint.lifecycle_n&&endpoint.lifecycle_ui&&!endpoint.rearm_busy&&\n'
+        '  !endpoint.nr_req_o&&!endpoint.nw_req_o&&!endpoint.nw_pending_b_i&&\n'
+        '  !(|endpoint.shared_reads.client_active)&&!(|endpoint.shared_reads.cmd_pending)&&\n'
+        '  !endpoint.shared_reads.native_active&&!endpoint.shared_reads.native_pending&&\n'
+        '  !(|endpoint.shared_reads.context_active)&&!(|endpoint.shared_reads.available)&&!(|endpoint.shared_reads.used)&&\n'
+        '  endpoint.writer.empty&&!endpoint.writer.ack_put&&!endpoint.ack_valid&&!(|endpoint.tr_valid)&&\n  '
+        + '&&\n  '.join(queues) + ';')
+    host = cpu.replace(host, ' void ui_sample(){\n',
+        ' unsigned reset_drains=0,reset_acks=0;bool previous_reset_ack=false;\n'
+        ' void ui_sample(){\n'
+        '  if(d.npu_reset_eligible_o){\n'
+        '   check(aw==br&&!bpending&&!wactive&&!bvalid&&!(ractive&&!rcpu&&!rscanout),"reset ACK before actual native DDR drain");\n'
+        '   ++reset_drains;\n'
+        '  }\n')
+    host = cpu.replace(host, 'd.npu_ui_drained_o&&!(ractive&&!rcpu&&!rscanout),"rearm marker before native DMA drain"',
+        'd.npu_wait_start_safe_o&&d.npu_generation_o==frames&&reset_drains==frames&&reset_acks==frames&&'
+        '!(ractive&&!rcpu&&!rscanout),"rearm marker before proven drain/reset/wait-start"')
+    host = cpu.replace(host, 'd.eval();time+=2;',
+        'd.eval();if(up&&d.rst_n){\n'
+        '   if(d.npu_reset_ack_o&&!previous_reset_ack){++reset_acks;check(reset_acks==reset_drains,"reset ACK lacks pre-reset drain");}\n'
+        '   previous_reset_ack=d.npu_reset_ack_o;\n'
+        '  }time+=2;')
     return top, host
 
 
@@ -93,6 +142,8 @@ def prepare():
     host = cpu.replace(host, 'video_read_bytes+=32;', 'if(rscanout)display_read_bytes+=32;else video_read_bytes+=32;')
     host = cpu.replace(host, ' void step(){\n', ' void step(){\n  advance_pixel_before(time);\n')
     top, host = owner_gate(top, host)
+    if ATTEMPT == 2:
+        top, host = rearm_gate(top, host)
     target_top.write_text(top, encoding='utf-8')
     target_host = source / 'cpu_compare.cpp'
     target_host.write_text(host, encoding='utf-8')
@@ -180,13 +231,71 @@ def run(stage):
     rc.check_locked()
 
 
+def collect():
+    row = c.read(EVIDENCE)
+    if row['status'] != 'PASS_REAL_CPU_VIDEO_GRAPH74_ACTUAL_HDMI_R0_OSD':
+        raise RuntimeError('actual joint execution did not pass')
+    if c.sha(row['log']) != row['log_sha256']:
+        raise RuntimeError('executed log changed')
+    for path, digest in row['source_sha256'].items():
+        if c.sha(path) != digest:
+            raise RuntimeError('executed source changed')
+    prior = c.read(c.REPO / 'evidence/C10_VIDEO_DDR_20261031/CPU_JOINT.json')
+    for path, digest in prior['workload_sha256'].items():
+        if c.sha(path) != digest:
+            raise RuntimeError('frozen workload changed')
+    final = [v for v in row['markers'] if v.startswith('VIDEO_CPU_HDMI_NPU_PASS ')]
+    if len(final) != 1:
+        raise RuntimeError('ambiguous completion')
+    counters = {k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', final[0])}
+    expected = {'frames': 3, 'ops': 222, 'conv': 189, 'video_AR': 10800,
+                'video_AW': 21600, 'IRQ_EOI': 222}
+    if any(counters[k] != value for k, value in expected.items()) or not 0 <= counters['AW'] - counters['B'] <= 1:
+        raise RuntimeError('graph/IRQ/write response census mismatch')
+    records, overlays = [], []
+    for marker in row['markers']:
+        if marker.startswith('CLOSURE_DYNAMIC_CPU_RECORDS '):
+            words = [int(v, 16) for v in marker.split('words=')[1].split(',') if v]
+            if len(words) != 4 + 6 * words[0]:
+                raise RuntimeError('incomplete actual CPU post record')
+            records.append({'count': words[0], 'candidates': words[1], 'checksum': words[2],
+                            'nms_signature': words[3], 'detection_words': words[4:]})
+        elif marker.startswith('VIDEO_CPU_HDMI_FRAME_PASS '):
+            overlays.append({k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', marker)})
+    if records != prior['cpu_actual_records']:
+        raise RuntimeError('concurrent display traffic changed actual inference results')
+    if len(overlays) != 3 or any(v['pixels'] != 921600 for v in overlays):
+        raise RuntimeError('incomplete actual HDMI pixel coverage')
+    if counters['R0_AR'] < 21600 or counters['R0_bytes'] < 3 * 3686400:
+        raise RuntimeError('missing actual R0 DDR traffic')
+    row.update(counters=counters, cpu_actual_records=records, actual_hdmi_pixel_checks=overlays,
+        workload_sha256=prior['workload_sha256'],
+        inference_result_identity='EXACT_SAME_CPU_RECORDS_AS_QUALIFIED_THREE_FRAME_TEST_WITHOUT_R0; not an independent RGB565 numeric oracle',
+        drain_contract='Compute completion requires native_idle. Each UI reset ACK requires pre-reset native_idle and final DDR B; rearm marker requires matching generation, both drain observations and the enumerated wait-start reset state. R0/CPU reads may legally remain in flight; every AXI cycle retains ownership/stability assertions.',
+        simulator_binary_sha256=subprocess.check_output(['wsl', '-d', 'Ubuntu-A', '--', 'sha256sum', OBJ + '/sim'], stderr=subprocess.PIPE).decode().split()[0],
+        verilator=subprocess.check_output(['wsl', '-d', 'Ubuntu-A', '--', 'verilator', '--version'], stderr=subprocess.PIPE).decode().strip(),
+        source_and_workload_hashes_rechecked=True,
+        prepared_manifest_sha256=c.sha(OUT / 'PREPARED.json'))
+    c.write(EVIDENCE, row)
+    rc.check_locked()
+    print('COLLECTED_SAME_RUN_CPU_POST_REAL_R0_HDMI', [v['count'] for v in records])
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage', choices=['prepare', 'repair_prepared_owner_gate', 'build', 'execute'])
+    p.add_argument('stage', choices=['prepare', 'repair_prepared_owner_gate', 'build', 'execute', 'collect'])
+    p.add_argument('--attempt', type=int, choices=[1, 2], default=1)
     args = p.parse_args()
+    ATTEMPT = args.attempt
+    if ATTEMPT == 2:
+        OUT = BASE / 'cpu_hdmi_r2'
+        OBJ = '/tmp/c10-video-cpu-hdmi-r2-obj'
+        EVIDENCE = EVIDENCE.with_name('CPU_HDMI_JOINT_r2.json')
     if args.stage == 'prepare':
         prepare()
     elif args.stage == 'repair_prepared_owner_gate':
         repair_prepared_owner_gate()
+    elif args.stage == 'collect':
+        collect()
     else:
         run(args.stage)

@@ -4,9 +4,9 @@ SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,
 
 ## 2026-10-31：RC2视频集成物理验证
 
-RC1冻结不变。RC2独立综合及Boot INIT实际解码、153管脚和唯一Seed5/decon1 Place通过：55672 LUT、49200 FF、241.5 DRM、156 APM、5501 LUTRAM；相对RC1增加946 LUT/1919 FF。Place最坏281.28→279.47%，超100/200窗口42/4→50/8，线长746236→823868，不宣称拥塞收益。按新增功能授权执行一次30分钟上限Route，结果另见`C10_VIDEO_RC2_20261031/RESULT.json`，尚未获STA或板级资格。
+RC1冻结不变。RC2独立综合、Boot INIT实际解码、153管脚及唯一Seed5/decon1 Place通过：55672 LUT、49200 FF、241.5 DRM、156 APM、5501 LUTRAM，相对RC1增加946 LUT/1919 FF。Place最坏281.28→279.47%，超100/200窗口42/4→50/8，线长+10.4031%，不宣称拥塞收益。唯一Route288.782秒，97569/97569网络全通、0未布线/过用；Hold优化96.093秒。自己的显式Slow/Fast Setup/Hold/Recovery/Removal/MPW/skew零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。10组新增CDC逐物理端点覆盖通过；首次STA对象名失败与14条旧RAM别名诊断保留。外部IO/独立DRC未签核，无bitstream或板级资格。见`C10_VIDEO_RC2_20261031/SUMMARY_CN.md`。
 
-真实W0→DDR→生产R0→hdmi_readout→OSD已经ModelSim/Verilator完成两种输入、三个完整720p raster逐像素检查，AW/B14400/14400、AR28800；检测记录为已保存CPU结果的MMIO重放，仅分层资格。新的同次真实CPU/Graph74/R0/OSD联合测试只完成准备，未执行，不拼接独立PASS。
+真实W0→DDR→生产R0→hdmi_readout→OSD已经ModelSim/Verilator完成两种输入、三个完整720p raster逐像素检查，AW/B14400/14400、AR28800；检测记录为已保存CPU结果的MMIO重放，仅分层资格。同次CPU联合r1的原图Full74及实读4检测通过，但新增bench在rearm复位态误要求运行态idle而FAIL。两工具真实读写引擎/最终B/反压/两次rearm已证明正确合同；修bench观测与分阶段断言后r2正执行，限2700秒，未PASS。不改生产RTL/固件，所有首次失败保留。
 
 ## 2026-10-31：真实CPU视频推理与OSD功能门禁通过
 

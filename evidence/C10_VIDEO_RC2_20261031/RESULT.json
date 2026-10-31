@@ -1,5 +1,5 @@
 {
-  "status": "PASS_ROUTE_OPTIMIZE",
+  "status": "PASS_ROUTE_REPORTED_STA_IO_DRC_PENDING",
   "manifest_sha256": "8aa59d0b47c183450ff3f1e250d74868779803a009b6632541774121f0c0aeeb",
   "stages": {
     "directed": {
@@ -209,6 +209,146 @@
       "log_sha256": "b97fdab2ea535abb6915148cd656c8d8c039080a17af46b6a085a27d1fe0214a",
       "unexpected_resynthesis": false,
       "script_sha256": "3d895beb67e0088f223aa641d533a5f9749c586e1c2882e59d690a80bed7f53b"
+    },
+    "sta": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\explicit_sta_routed_names\\report.tcl"
+      ],
+      "budget_seconds": 360,
+      "started": "2026-10-31T18:01:30.857926+08:00",
+      "exit_code": 0,
+      "seconds": 104.547,
+      "log_sha256": "bc7c40e5a9126891dfa250a98caa6aa204bbd1cb4ffa7e97d9d8b1bb1232e128",
+      "constraints": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\cdc_boundaries.fdc",
+          "sha256": "1c3f94c1c98005d4ea3b68be2c1630da32735f02921006410fc6c7c89ab75cc6"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\irq_boundary.fdc",
+          "sha256": "60010e2b3f974efa130dcbf94efb81f6ec29ba5ea3c4273a9738124dc55d7cb1"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\rearm_boundary.fdc",
+          "sha256": "b69176fa4e4fcfc5ad7edbe4a856fbcf3337f91c799b3d4a4f295f0007dedc1c"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\video_boundary_routed.fdc",
+          "sha256": "b5b5d8c709282378bd39fcf1a2580ac9495e660fd013b2263609788f285ab796"
+        }
+      ],
+      "rearm_first_stage_coverage": {
+        "slow/req_meta": [
+          {
+            "Slack": "6.656",
+            "Logic Levels": "0",
+            "High Fanout": "2",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_request/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/req_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "98",
+            "Launch Clock": "npu_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "1.201",
+            "Logic delay": "0.213 (17.7%)",
+            "Route delay": "0.988 (82.3%)"
+          }
+        ],
+        "slow/ack_meta": [
+          {
+            "Slack": "5.775",
+            "Logic Levels": "0",
+            "High Fanout": "4",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_ack/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/ack_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "100",
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "npu_clk_50",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "2.082",
+            "Logic delay": "0.213 (10.2%)",
+            "Route delay": "1.869 (89.8%)"
+          }
+        ],
+        "fast/req_meta": [
+          {
+            "Slack": "7.205",
+            "Logic Levels": "0",
+            "High Fanout": "2",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_request/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/req_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "98",
+            "Launch Clock": "npu_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "0.721",
+            "Logic delay": "0.125 (17.3%)",
+            "Route delay": "0.596 (82.7%)"
+          }
+        ],
+        "fast/ack_meta": [
+          {
+            "Slack": "6.644",
+            "Logic Levels": "0",
+            "High Fanout": "4",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_ack/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/ack_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "100",
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "npu_clk_50",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "1.282",
+            "Logic delay": "0.125 (9.8%)",
+            "Route delay": "1.157 (90.2%)"
+          }
+        ]
+      },
+      "fifo_gray_irq_coverage_sha256": "e147e5b65b2c775cbffff8130a1cd994bdaeffc5973de48b0216f2f43a5c87ab",
+      "startup_alias_diagnostics": [
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 12)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 32)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 48)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 64)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 72)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 80)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 88)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 13)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 33)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 49)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 65)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 73)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 81)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 89)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria."
+      ],
+      "entry": "EXPLICIT_MAPPED_BOUNDARY_SOURCE; DEFAULT_GUI_CONSTRAINTS_NOT_SIGNED_OFF",
+      "collection": "READ_ONLY_COMPLETED_REPORT_NO_STA_RERUN"
     }
   },
   "qualification_note": "Two-tool components plus new real-CPU Graph74 joint run, not two-tool complete-SoC simulation.",
@@ -947,5 +1087,9 @@
   "route_success_counts": [
     "97569",
     "97569"
-  ]
+  ],
+  "io_signoff": "PENDING_REAL_EXTERNAL_CONTRACTS",
+  "drc": "PENDING_INDEPENDENT_SUPPORTED_CHECK",
+  "bitstream": "NOT_GENERATED",
+  "board": "NOT_RUN"
 }

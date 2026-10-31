@@ -11,12 +11,21 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'vision_closure'))
 import run as c
 import release_candidate as rc
-from implementation import no_other_heavy
+from implementation import no_other_heavy as windows_no_other_heavy
 
 RC1 = rc.OUT
 OUT = c.OUT.parent / 'vision_video_r1/rc2'
 EVIDENCE = c.REPO / 'evidence/C10_VIDEO_RC2_20261031'
 BASE_BOUNDARIES = list(rc.BOUNDARIES)
+
+
+def no_other_heavy():
+    windows_no_other_heavy()
+    processes = subprocess.check_output(['wsl', '-d', 'Ubuntu-A', '--', 'ps', '-eo', 'pid,comm'],
+        stderr=subprocess.PIPE).decode(errors='replace')
+    active = [line for line in processes.splitlines() if re.search(r'\s(?:sim|Vtb\S*|verilator_bin|cc1plus)$', line)]
+    if active:
+        raise RuntimeError('active Linux simulation/build; preserve single-heavy-task rule: ' + '; '.join(active))
 
 
 def configure():
@@ -192,12 +201,18 @@ def map_constraints():
 
 
 def sta(collect_only=False):
-    rc.sta(collect_only=collect_only, extra_skew_ns=(8.0, 8.0))
+    no_other_heavy()
+    routed = c.read(EVIDENCE / 'ROUTED_VIDEO_CONSTRAINTS.json')
+    path = OUT / 'constraints/video_boundary_routed.fdc'
+    if c.sha(path) != routed['sha256']:
+        raise RuntimeError('routed video constraints changed')
+    rc.BOUNDARIES = BASE_BOUNDARIES + [path.name]
+    rc.sta(collect_only=collect_only, extra_skew_ns=(8.0, 8.0),
+           report_folder='explicit_sta_routed_names', failure_record='STA_ROUTED_ENTRY_FAILURE.json')
     import timing
     result = c.read(EVIDENCE / 'TIMING.json')
     root = Path(result['database_root'])
-    groups = [v for v in c.read(EVIDENCE / 'MAP_CONSTRAINTS.json')['groups']
-              if v['boundary'].startswith(('u_video_lease/', 'u_detection_osd/'))]
+    groups = routed['groups']
     coverage = {}
     for corner in ['slow', 'fast']:
         rows = timing.tables(root / ('exception_report_' + corner + '_set_max_delay_setup.db'))[0]['rows']
@@ -212,9 +227,71 @@ def sta(collect_only=False):
         coverage[corner] = found
     c.write(EVIDENCE / 'VIDEO_CDC_COVERAGE.json', {
         'status': 'PASS_REPORTED_NEW_HANDSHAKES_AND_OWNED_BUNDLES_NOT_EXTERNAL_IO_SIGNOFF',
-        'coverage': coverage, 'constraints_sha256': c.sha(OUT / 'constraints/video_boundary.fdc'),
+        'coverage': coverage, 'constraints_sha256': c.sha(path),
         'limits': 'Reported path coverage capped at100 per pair, not a census of all FF bits; raw timing databases retained. Stage2, same-domain data paths and reset recovery remain timed.'})
     print('RC2_REPORTED_VIDEO_CDC_COVERAGE_PASS')
+
+
+def routed_video_constraints():
+    """Translate only existing video exceptions through the tool's own export."""
+    no_other_heavy()
+    rc.check_locked()
+    folder = OUT / 'video_physical_export_fdc'
+    for path, digest in c.read(folder / 'PROTECTED.json').items():
+        if c.sha(path) != digest:
+            raise RuntimeError('read-only export physical identity changed')
+    original = [v for v in c.read(EVIDENCE / 'MAP_CONSTRAINTS.json')['groups']
+                if v['boundary'].startswith(('u_video_lease/', 'u_detection_osd/'))]
+    rows = []
+    for line in (folder / 'effective.fdc').read_text().splitlines():
+        match = re.fullmatch(r'#?(set_(?:max_delay|max_skew|false_path) .*?)', line)
+        if match and re.search(r'u_video_lease/|u_detection_osd/', line):
+            text = match.group(1)
+            pins = re.findall(r'\[get_pins \{([^}]+)\}\]', text)
+            if len(pins) != 2 or '-from' not in text or '-to' not in text:
+                raise RuntimeError('unexpected effective video exception shape')
+            source, sink = [v.split() for v in pins]
+            if any(not p.endswith('/CLK') for p in source) or any(not p.endswith('/D') for p in sink):
+                raise RuntimeError('unexpected physical FF endpoint')
+            rows.append((text, source, sink))
+    if len(original) != 10 or len(rows) != 22:
+        raise RuntimeError('missing/extra exported video boundary')
+    groups = []
+    selected = []
+    for group in original:
+        def canonical(pin):
+            return re.sub(r'/opit_[^/]+/(?:CLK|D)$', '', pin)
+        matching = [(text, src, dst) for text, src, dst in rows
+                    if set(map(canonical, src)) == set(group['sources'])
+                    and set(map(canonical, dst)) == set(group['destinations'])]
+        expected = 3 if group['skew'] else 2
+        kinds = {text.split()[0] for text, _, _ in matching}
+        if len(matching) != expected or kinds != ({'set_max_delay', 'set_false_path', 'set_max_skew'}
+                                                if group['skew'] else {'set_max_delay', 'set_false_path'}):
+            raise RuntimeError('export changed boundary endpoint census: ' + group['boundary'])
+        for text, _, _ in matching:
+            if text.startswith('set_false_path'):
+                if '-hold' not in text or '-setup' in text:
+                    raise RuntimeError('not the original hold-only exception')
+            elif not re.search(r'\{8\}', text):
+                raise RuntimeError('changed boundary budget')
+            selected.append(text)
+        _, src, dst = matching[0]
+        groups.append(dict(group, sources=[p.rsplit('/', 1)[0] for p in src],
+                           destinations=[p.rsplit('/', 1)[0] for p in dst]))
+    target = OUT / 'constraints/video_boundary_routed.fdc'
+    if target.exists():
+        raise RuntimeError('preserve existing routed-name snapshot')
+    target.write_text('# Exact original 8ns video contracts, mapped by PDS routed-ADF export.\n'
+                      + '\n'.join(selected) + '\n')
+    c.write(EVIDENCE / 'ROUTED_VIDEO_CONSTRAINTS.json', {
+        'status': 'PASS_EXACT_ENDPOINT_BUDGET_AND_EXCEPTION_IDENTITY', 'path': str(target),
+        'sha256': c.sha(target), 'groups': groups,
+        'export_sha256': c.sha(folder / 'effective.fdc'),
+        'original_map_sha256': c.sha(EVIDENCE / 'MAP_CONSTRAINTS.json'),
+        'physical_identity': c.read(folder / 'PROTECTED.json'),
+        'scope': 'Read-only timing name translation. Original constraints, netlist, placement and route untouched; not STA PASS.'})
+    print('ROUTED_VIDEO_EXACT_CONTRACTS', len(groups), len(selected))
 
 
 def query_video_names(all_pins=False, data_inputs=False, all_ports=False):
@@ -243,6 +320,33 @@ def query_video_names(all_pins=False, data_inputs=False, all_ports=False):
         raise RuntimeError('preserve read-only query failure')
     rc.check_locked()
     print('VIDEO_NAME_QUERY_COMPLETE')
+
+
+def export_video_physical(repair_format=False):
+    no_other_heavy()
+    rc.check_locked()
+    row = c.read(OUT / 'RESULT.json')
+    protected = {v['path']: v['sha256'] for v in row['artifacts']}
+    protected[str(rc.PROJECT)] = c.sha(rc.PROJECT)
+    folder = OUT / ('video_physical_export_fdc' if repair_format else 'video_physical_export')
+    folder.mkdir(exist_ok=False)
+    script = folder / 'export.tcl'
+    commands = ['open_project {' + rc.PROJECT.as_posix() + '}', 'open_design -action route_optimize',
+        'export_timing_constraint -file {' + (folder / ('effective.fdc' if repair_format else 'effective.sdc')).as_posix() + '}']
+    for module in ['u_video_lease', 'u_detection_osd', 'u_pc_w0_admission']:
+        commands += ['generate_constraint -file {' + (folder / (module + '.pcf')).as_posix() + '} -logic -detail -module_inst ' + module,
+            'puts "PHYSICAL_CELLS_' + module + '=[get_cells *' + module + '/*]"']
+    commands += ['help get_cells', 'help get_pins', 'puts "VIDEO_PHYSICAL_EXPORT_COMPLETE"', 'exit']
+    script.write_text('\n'.join(commands) + '\n')
+    result = c.step(folder, 'export', [c.PDS, '-file', script], 180)
+    if result['exit_code'] or 'VIDEO_PHYSICAL_EXPORT_COMPLETE' not in (folder / 'export.log').read_text():
+        raise RuntimeError('preserve physical export failure')
+    for path, digest in protected.items():
+        if c.sha(path) != digest:
+            raise RuntimeError('read-only export changed physical database')
+    c.write(folder / 'PROTECTED.json', protected)
+    rc.check_locked()
+    print('VIDEO_PHYSICAL_EXPORT_COMPLETE_NO_FLOW_OR_SAVE')
 
 
 def repair_bundle_map():
@@ -320,7 +424,7 @@ def repair_bundle_map():
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'repair_bundle_map', 'query_video_names', 'query_video_pins', 'query_video_inputs', 'query_video_ports', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
+    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'repair_bundle_map', 'query_video_names', 'query_video_pins', 'query_video_inputs', 'query_video_ports', 'export_video_physical', 'export_video_physical_fdc', 'routed_video_constraints', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
     a = p.parse_args()
     if a.stage == 'prepare':
         prepare()
@@ -340,7 +444,14 @@ if __name__ == '__main__':
             query_video_names(data_inputs=True)
         elif a.stage == 'query_video_ports':
             query_video_names(all_ports=True)
+        elif a.stage == 'export_video_physical':
+            export_video_physical()
+        elif a.stage == 'export_video_physical_fdc':
+            export_video_physical(repair_format=True)
+        elif a.stage == 'routed_video_constraints':
+            routed_video_constraints()
         elif a.stage in ['dev_map', 'place', 'route', 'route_optimize']:
+            no_other_heavy()
             rc.physical(a.stage)
         elif a.stage == 'sta':
             sta()

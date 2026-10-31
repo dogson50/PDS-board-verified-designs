@@ -13,8 +13,8 @@ CPU125/NPU50、NPU=1，独立RC2保留全部CPU/Cache/DDR/外设；RC1源码、�
 
 RC2一次Route288.782秒、Hold优化96.093秒。窗口/线长恶化，不宣称物理优化；新增真实视频功能仍具备实际布通能力。Boot INIT逐lane/地址解码和153管脚核对通过。
 
-最终STA入口首次失败：视频寄存器经物理优化产生`opit_0_inv`对象，综合名称不能直接重新source；原日志保留，尚未签核新增边界。不重综合/Place/Route，下一步仅核对有效物理端点及显式报告。
+布线后Slow/Fast的Setup/Hold、Recovery/Removal、MPW/skew已报告零失败。CPU125/NPU50慢角Setup为+0.510/+0.897ns，快角Hold为+0.021/+0.031ns。视频10组CDC/owned bundle、22条原8ns/hold-only/skew约束由该routed ADF有效FDC逐端点转译，未改预算或物理实现。首次优化对象名错误及14条已证明的旧RAM别名启动诊断均保留；最终显式入口通过，默认GUI和外部IO/独立DRC不签核。见`TIMING.json`、`ROUTED_VIDEO_CONSTRAINTS.json`及`VIDEO_CDC_COVERAGE.json`。
 
-真实CPU三帧Graph74/实际post→OSD已通过；实际W0/DDR/R0/hdmi_readout/OSD另经两工具逐像素通过，但该分层测试重放CPU记录。新的同次CPU/NPU/R0/HDMI测试正在执行，未PASS。静态模型SIM_ONLY；无同次SD、CAM0网络传输、BOARD或face模型资格。
+真实CPU三帧Graph74/实际post→OSD已通过；实际W0/DDR/R0/hdmi_readout/OSD另经两工具逐像素通过，但该分层测试重放CPU记录。同次CPU/NPU/R0/HDMI首次失败在bench错误要求rearm后的复位态满足运行态idle；两工具真实reader/writer/rearm已证明正确分阶段合同。仅修bench的第二次有界联合验证正在执行，未PASS。静态模型SIM_ONLY；无同次SD、CAM0网络传输、BOARD或face模型资格。
 
 入口：`py -3 experiments/vision_video/rc2.py verify`；各物理stage仅可执行一次，原始命令/预算/日志/ADF SHA见`RESULT.json`，源/Boot/固件/保护对象见`MANIFEST.json`。大型数据库保留于外部`vision_video_r1/rc2`，不覆盖RC1。外部IO、独立DRC、Boot到新应用、同次SD推理和最终face模型继续独立阻塞bitstream/上板。

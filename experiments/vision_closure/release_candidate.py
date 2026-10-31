@@ -563,13 +563,14 @@ def collect_route():
     print('PASS_ROUTE_READ_ONLY_COLLECTION', row['route_success_counts'], flush=True)
 
 
-def sta(collect_only=False, extra_skew_ns=()):
+def sta(collect_only=False, extra_skew_ns=(), report_folder='explicit_sta',
+        failure_record='STA_ENTRY_FAILURE.json'):
     imp.no_other_heavy()
     check_locked()
     row = c.read(OUT / 'RESULT.json')
     if row['status'] != 'PASS_ROUTE_OPTIMIZE':
         raise RuntimeError('optimized routed RC required')
-    folder = OUT / 'explicit_sta'
+    folder = OUT / report_folder
     if not collect_only:
         folder.mkdir(exist_ok=False)
     protected = {v['path']: v['sha256'] for v in row['artifacts']}
@@ -591,11 +592,11 @@ def sta(collect_only=False, extra_skew_ns=()):
     log = (folder / 'report.log').read_text(errors='replace')
     errors = [v for v in log.splitlines() if v.startswith(('E:', 'C:')) and 'STA-3009: The clock clk_25M is not connected' not in v]
     if (step['exit_code'] or errors or 'UNIFIED_RC_STA_COMPLETE' not in log) and not collect_only:
-        c.write(EVIDENCE / 'STA_ENTRY_FAILURE.json', {'step': step, 'errors': errors})
+        c.write(EVIDENCE / failure_record, {'step': step, 'errors': errors})
         raise RuntimeError('STA entry failure')
     startup_diagnostics = []
     if collect_only:
-        first = c.read(EVIDENCE / 'STA_ENTRY_FAILURE.json')
+        first = c.read(EVIDENCE / failure_record)
         if first['step']['log_sha256'] != step['log_sha256'] or first['errors'] != errors:
             raise RuntimeError('not the original strict failure')
         start = log.index('Executing : source ' + (OUT / 'constraints' / BOUNDARIES[0]).as_posix())
