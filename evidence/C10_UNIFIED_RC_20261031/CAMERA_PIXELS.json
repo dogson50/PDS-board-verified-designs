@@ -1,0 +1,91 @@
+{
+  "status": "PASS_HOST_ASAN_UBSAN_PACKING_AND_RV32_OBJECT_ONLY",
+  "scope": "Standalone helper, not linked to RC firmware. No frame lease, DMA, CPU RTL execution, live Camera, NPU or display qualification.",
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.c": "177e8b902415bdebbf6f740b46bf9c90a79464aadc5ec081e32844b1a8917412",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.h": "2b56b6d9b3fecfb8bfde545f9ba4d8ab84c855d056e1cd210c470056adf143c0",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\test_camera_pixels.c": "92753ad1a3537acfa342d10b6ff57ba053c2b83ffd61384412484e70d64d96a1"
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_pixels.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/test_camera_pixels.c",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_pixel_adapter/test_pixels"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T12:32:50.114344+08:00",
+      "exit_code": 0,
+      "seconds": 0.672,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_pixel_adapter/test_pixels"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T12:32:50.782292+08:00",
+      "exit_code": 0,
+      "seconds": 0.093,
+      "log_sha256": "d95b07e8b69528c151232b1261a71bbe51cda40a2b129b2a3bfd638db0c925f2"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-ffreestanding",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_pixels.c",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_pixel_adapter/camera_pixels.rv32.o"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T12:32:50.890190+08:00",
+      "exit_code": 0,
+      "seconds": 0.203,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    }
+  ],
+  "rv32_object_sha256": "d3d2dd2904c68e5c5534d0597bfa995543bc74ebc539efd3965043945df4ab3d",
+  "actual_video_format": "CAM0 RGB565 big-endian wire -> parser 00RRGGBB -> 32-bit W0 DDR; CPU little-endian memory B,G,R,0.",
+  "npu_input_format": "Packed R,G,B at offset0x02800000; CPU alias0x92800000, DDR-local0x12800000.",
+  "full_frame_copy_bytes": {
+    "read": 3686400,
+    "write": 2764800
+  },
+  "performance": "Not measured on CPU.1,612,800 uncached word transactions per full copy; substantial CPU/DDR cost, not a realtime claim.",
+  "remaining": [
+    "Atomic completed-video buffer/frame_id lease interface",
+    "uncached ownership transfer/fence and real CPU copy execution",
+    "results frame_id/generation and production OSD commit",
+    "Camera/HDMI/DDR contention and board qualification"
+  ]
+}

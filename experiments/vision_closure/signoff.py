@@ -94,18 +94,22 @@ def collect():
         'source_identity': [file_record(source / name) for name in [
             'colorbar2hdmi_ddr_test_125.sv', 'pc_video_udp_rx.v', 'p125_camera_reader.sv',
             'vision_soc_endpoint.sv', 'vision_frame_rearm.sv']],
-        'video_producer': 'Top395-448: CAM0/RGB565 Ethernet frames -> admitted W0 -> three video buffers; W0 DMA completion commits display buffer. Historical host box rendering remains described in the source.',
+        'video_producer': 'Top395-448 and pc_video_udp_rx.v13-16,303-318: CAM0 RGB565 big-endian wire -> parser bit replication -> 32-bit00RRGGBB W0 words -> three video buffers. DDR little-endian bytes are B,G,R,0, NOT packedRGB565. W0 DMA completion commits display buffer. Historical host box rendering remains described in the source.',
         'npu_input': 'p125_camera_reader CAMERA=0x02800000, fixed1280x720 RGB888; reads even rows and ingress generates640x640 letterbox/TILE4. Not physically connected to W0 RGB565.',
         'actual_cpu_results': 'RC npu_service reads post MMIO six words per actual detection into soc_npu_result; no production result-to-video renderer is called.',
         'minimal_missing_steps': [
             'Acquire a completed video frame with atomic frame_id/buffer ownership; prevent producer reuse until snapshot completes.',
-            'Convert/copy RGB565 into canonical RGB888 NPU input using a verified uncached/DMA path. Audit video alias independently; fence is not cache maintenance.',
+            'Repack video32-bit00RRGGBB words into canonical packedR,G,B NPU input using a verified uncached/DMA path. Video local0 maps to CPU0x80000000 through subtraction of0x80000000; NPU input offset0x02800000 maps to DDR0x12800000 / CPU0x92800000. Frame lease still missing; fence is not cache maintenance.',
             'Run NPU against the immutable snapshot, tag actual results with frame_id/generation, copy results before post ACK and rearm.',
             'Render actual boxes into an owned display frame or frame-tagged overlay and commit at a frame boundary; explicitly handle stale/late results.',
             'Test Camera+display+NPU DDR contention, dropped frames and recovery; do not equate video refresh rate with inference FPS.'
         ],
         'rearm_scope': 'Production endpoint drain/Fence/ACK/reset/generation is implemented and routed. Its two-frame firmware is not yet a continuous live-Camera ownership scheduler.',
         'final_model': 'Current640x640/80-class COCO reference is not a face checkpoint. Finite filename search, including ignored files, under A:/npu_schedule_26研究生数模 found no .pt/.onnx/face YAML/JSON. Teammate must identify a real checkpoint; no model fabricated.',
+        'isolated_pixel_adapter': {'evidence': 'CAMERA_PIXELS.json',
+            'qualification': 'Full1280x720 packing,65536 source colors,ASAN/UBSAN,7 negative cases andRV32 object PASS. Not linked to RC firmware, no CPU RTL/frame lease/DMA/Camera/HDMI claim.',
+            'full_frame_read_write_bytes': [3686400,2764800], 'uncached_word_transactions': 1612800,
+            'performance': 'CPU cost not measured, explicit minimal functional fallback only; not a realtime throughput claim.'},
         'board': 'NOT_RUN', 'rtl_changed_by_this_audit': False
     }
     c.write(rc.EVIDENCE / 'CAMERA_DELIVERY_GAPS.json', gap)
@@ -132,7 +136,7 @@ def collect():
         hashes[item['path']] = item['sha256']
     for path in [rc.PROJECT, rc.OUT / 'synth.tcl', rc.OUT / 'constraints/exact_synth.scf']:
         hashes[str(path)] = c.sha(path)
-    for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json', 'CAMERA_DELIVERY_GAPS.json']:
+    for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json', 'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)
