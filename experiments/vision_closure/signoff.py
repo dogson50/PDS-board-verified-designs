@@ -117,6 +117,7 @@ def collect():
             'isolated_workaround': 'CAMERA_EVICTION_PROBE.json: two fresh192B CPU copies with8 new DDR beats each, independent physical bytes/guards and all B responses drained',
             'replacement_proof': 'CAMERA_CACHE_POLICY.json:95040 initial full-set tag/policy states, exact locked RC tree-PLRU equations',
             'interrupt_guard': 'CAMERA_IRQ_PROBE.json: real mtime expires during masked sweep and is serviced after restore; disabled/enabled MIE and invalid-input return preserved, two fresh192B CPU copies. App-entry component only, not FreeRTOS integration.',
+            'rtos_component': 'CAMERA_RTOS_PROBE.json: real D750/FreeRTOS task,5 ticks,2 instruction-checked scheduler ECALLs, critical-section sweep and two192B fresh copies. Host immutable tiny lease, not production Camera integration or full-frame throughput.',
             'scope': 'App-entry CPU component, not production RC integration, FreeRTOS Camera scheduling, full-frame performance, HDMI or BOARD',
             'production_rtl_or_rc_firmware_changed': False},
         'board': 'NOT_RUN', 'rtl_changed_by_this_audit': False
@@ -148,7 +149,7 @@ def collect():
     for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json',
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
                  'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
-                 'CAMERA_IRQ_PROBE.json']:
+                 'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)

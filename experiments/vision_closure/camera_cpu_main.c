@@ -2,6 +2,10 @@
 #ifdef CAMERA_EVICT_PROBE
 #include "camera_cache.h"
 #endif
+#ifdef CAMERA_RTOS_PROBE
+#include "FreeRTOS.h"
+#include "task.h"
+#endif
 
 #ifdef CAMERA_IRQ_PROBE
 static volatile unsigned camera_timer_count;
@@ -130,6 +134,19 @@ void camera_cpu_main(void)
             return;
         }
         if (vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {
+#elif defined(CAMERA_RTOS_PROBE)
+        taskENTER_CRITICAL();
+        TickType_t before = xTaskGetTickCount();
+        int evicted = vision_camera_evict_l1_irq_guarded(
+            (const volatile uint32_t *)0x84600000u, 32768u);
+        uint32_t mstatus;
+        __asm__ volatile("csrr %0,mstatus" : "=r"(mstatus));
+        if ((mstatus & 8u) || xTaskGetTickCount() != before) {
+            *marker = 0xbad0ca0du;
+            return;
+        }
+        taskEXIT_CRITICAL();
+        if (evicted || vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {
 #else
         if (vision_camera_evict_l1((const volatile uint32_t *)0x84600000u, 32768u) != 0 ||
             vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {

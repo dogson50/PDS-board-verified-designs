@@ -1,0 +1,232 @@
+{
+  "status": "PASS_REAL_FREERTOS_CAMERA_CACHE_COMPONENT",
+  "scope": "Real app-entry D750/cache/FreeRTOS tasks and production timer port, shared DMA/DDR model. Static task, delay/ticks/critical sections; retained stale negative and two fresh192B frame copies/readback/guards with response drain. Host provides immutable tiny frame lease. Not production RC firmware, real Camera/NPU/HDMI/full-frame performance/BOARD.",
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_start.S": "c480f9fff5fccb2212242024b3066fe32084ab528c46243eff807a9150b9b457",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_main.c": "c06ba48a8eb54d05917970a0e4c671e30ff242cb782a3c3d1c13eb9c75be250f",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu.ld": "2565103f38dc354c1001d09127985146975749df8c2e29cbc41b4213d9d9624f",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.c": "177e8b902415bdebbf6f740b46bf9c90a79464aadc5ec081e32844b1a8917412",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.h": "2b56b6d9b3fecfb8bfde545f9ba4d8ab84c855d056e1cd210c470056adf143c0",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_compare.cpp": "decf216cc59a048121892086fff33902374b007b9065b73bdfd1afa4449086a0",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cache.h": "7d881bd783865ab46cfd92e16593df30c2e6281fa3845dad1fc2f8836eb69a98",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\startup\\start.S": "b6927aa66fada30834ea415bccfc6d5ae0a7ef0cbebd785f7521c778c514b3e2",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\tasks.c": "9a2e4485c32ce11baba643ec1c1c304c5f0dfa8116a3b0da38bae162a3f64b23",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\list.c": "dc7a0f35db80859d107adb5d3edfac157d721c65fa73dd19d6d9d5f6db3cd693",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\port\\port.c": "28e93c7741ab18219efb3e30e8f79989a9d28b8b246edc2260dda9551de88f85",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\port\\portASM.S": "868c7a018e64e4a83146fef5eebe08589517ccbb5a853154864ec2250e1f4c04",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\fatfs_cn\\runtime\\memory.c": "cbd941393489bab30b46f5c4cba35dd76232bf20979503883bd0f472901f7c4f",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_rtos_main.c": "20648d7afe4ad00c9d5ca1f7586c364343fc6a6ee9891b3c63dc7a708c4be9ee",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\linker.ld": "7c0f4a6a71aafddfb03c0248c0d9344f4025a175ebeeb6abb489fe3b99b47ca6",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOSConfig.h": "bca38141c4d01bf9587d714b4c473dedf2ecc951b7349b546909bdd1c3c16c21",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\include\\freertos_risc_v_chip_specific_extensions.h": "c9b121944062e71dae5271f9ed29b6a2e39073b15a815247a990c054b8d70d21",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\port\\portContext.h": "747d86060e356eba0ddc0f4903d589c809beeddd7dad75bf05ff20499366a538",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\port\\portmacro.h": "f40155df6b9f8c27dfc63a22bd98ba9424d799449b3deda6e45525a63ed5871c",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\atomic.h": "4b1aa5f420daf854671d25623ffd8ec5cf69c6e705ab768e57197d79ac68b5fe",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\croutine.h": "1cd0c062724e34bf666665eb094d5dc6ce234be77ad95547b741ea2e87a575bf",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\deprecated_definitions.h": "584b56bfc0e294ded578ae6b88dbf25f1fa73fda09104363f47f59af0c06b282",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\event_groups.h": "db05995f6bdf2cea8991a0d338ce00bce896978ea284eefa8b5b2177e9f12460",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\FreeRTOS.h": "df9d45b263205bda8b94b98b6469d5d2904a623bb040fd0cab823630bd98591b",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\list.h": "feef65f843e3a724c4e97d8144a635b71d716a8f16b9dcf196dc966e74c62b09",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\message_buffer.h": "255ca146677d0ae9ea2b6173c7ecce74a0300f217349ad3b3099bbb5d29d6090",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\mpu_prototypes.h": "7bcf4be7ac136bd3bc01b02f795a4b1c4e6d7733bc4cae26a1eb2929cbc4cad2",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\mpu_syscall_numbers.h": "6f8b1e143aba870a04dcf2e26cbda7afd443eeca5aa7683db4daf939d54d38b0",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\mpu_wrappers.h": "ef9bbd07c6005ebaff1442ad1a5e940769cf7101fb6f147eb455be71c7054fbd",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\newlib-freertos.h": "f235d3e1a9f69f4aede9f75cc7cac76e0c88d8e4ca40001d20b6e43ac20062b8",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\picolibc-freertos.h": "b6deb08ffffcdf6201b2fbf3c185e0a35f9b611ea527f34c834b0aa67c371463",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\portable.h": "c23d02fcafd48209438a688c20641691242f557e469d50ba7f9c58cca26c01c2",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\projdefs.h": "17f5b94e35d1e322b63da8b2dc6ef42b46cbea10cef590440c3deb8ee3c2b6f3",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\queue.h": "6be3fd386fb39893c628453077a64556122bb4bd921a081f420737898be25207",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\semphr.h": "6b925650d492f7181277b3088aa6a5e3e0859c1ce4fb32b1ada6e7519ea20581",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\StackMacros.h": "e6e8dccc04fb251f5b5b660bc1eca1523ab527bde5aff030996da8781fdf0eab",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\stack_macros.h": "9e3a25980d79e834fc055d70c673c2de6d2be226f9ef88d7eb87ba28b8a4128f",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\stream_buffer.h": "c748a5106ebec59ebf577409b0cd95028eee5869de169a2a8875706ba28795ed",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\task.h": "76b812e90273b6b8d9214deeef48bdcdab1d19a1f0e0e6d28d3806cb7160c821",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\include\\timers.h": "c5f33a2ae674fd86f708d5ca5f2ace2e34dfb05ff15158a879c8948619fbe78e",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\portable\\GCC\\RISC-V\\portContext.h": "747d86060e356eba0ddc0f4903d589c809beeddd7dad75bf05ff20499366a538",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\c10_firmware_build_20261029_r16\\source\\software\\freertos_demo\\FreeRTOS-Kernel\\portable\\GCC\\RISC-V\\portmacro.h": "f40155df6b9f8c27dfc63a22bd98ba9424d799449b3deda6e45525a63ed5871c"
+  },
+  "rc_prepared": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\PREPARED.json",
+    "sha256": "5fe17fe0025faba8d435df54b6c69331aa088f3484b637d7358934087e159b6c"
+  },
+  "shared_generated_rtl_archive": {
+    "path": "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+    "sha256": "f309007885d718f2a13f69890f61246a27b2065a9016edb915b5a9d08d168a97"
+  },
+  "firmware_sha256": {
+    "elf": "c94616ef6bbb5c2d73acc4d0dbff1395258768119c24573f626bc9fc3f87a6a8",
+    "app": "7b08911b3eaff86a8812184f6086d3c84d0ae0cb6ddfa61525b3ebf44e4027a4"
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O3",
+        "-ffreestanding",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-DCAMERA_CACHE_PROBE=1",
+        "-DCAMERA_EVICT_PROBE=1",
+        "-T",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/linker.ld",
+        "-DCAMERA_RTOS_PROBE=1",
+        "-fno-builtin",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-include",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/FreeRTOSConfig.h",
+        "-I/usr/include/newlib",
+        "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo",
+        "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/include",
+        "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/port",
+        "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/FreeRTOS-Kernel/include",
+        "-I/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/FreeRTOS-Kernel/portable/GCC/RISC-V",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/startup/start.S",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/FreeRTOS-Kernel/tasks.c",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/FreeRTOS-Kernel/list.c",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/port/port.c",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/freertos_demo/port/portASM.S",
+        "/mnt/a/PDS-D750-175-camera-touch/evidence/c10_firmware_build_20261029_r16/source/software/fatfs_cn/runtime/memory.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_rtos_main.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_main.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_pixels.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/copy.elf"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:47:06.896626+08:00",
+      "exit_code": 0,
+      "seconds": 1.422,
+      "log_sha256": "f9efa1b8fa4705088470bb3805b01d8babec178ee0752b65af1d4ab8c3b4e5b4"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/copy.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/copy.bin"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:47:08.338792+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-I/tmp/c10-unified-rc1-sd-fifo-r4-obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_compare.cpp",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_timing.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/sim"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:47:08.448222+08:00",
+      "exit_code": 0,
+      "seconds": 1.313,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    }
+  ],
+  "run": {
+    "status": "FINISHED",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/tmp/c10-unified-rc1-sd-runtime-fifo-r4",
+      "--",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/sim",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_rtos_r5/copy.bin",
+      "rtos_probe",
+      "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
+    ],
+    "budget_seconds": 20,
+    "started": "2026-10-31T13:47:09.765691+08:00",
+    "exit_code": 0,
+    "seconds": 4.109,
+    "log_sha256": "a51bdb4c1cabe10bb2a36f155c9bd56bb996eb36b9bd9e7f5b619dad30c3f4de"
+  },
+  "milestones": [
+    "CAMERA_EXTERNAL_FRAME_UPDATED old_video_AR=8",
+    "CAMERA_STALE_FRAME_REPRODUCED pixels=64 stale_bytes=192 second_frame_video_AR=0 input_AR=96 AW/B=96/96 cycles=351977",
+    "CAMERA_EVICT_FRESH_FRAME generation=1 video_AR=16 AW/B=144/144 cycles=426995",
+    "CAMERA_EVICT_FRESH_FRAME generation=2 video_AR=24 AW/B=192/192 cycles=463028",
+    "CAMERA_REAL_CPU_EVICTION_COPY_PASS fresh_frames=2 stale_negative=1 bytes=384",
+    "CAMERA_RTOS_SCHEDULER_ECALL PC=843009bc",
+    "CAMERA_REAL_FREERTOS_EVICTION_PASS ticks=5 ecalls=2 fresh_frames=2 stale_negative=1 bytes=384 cycles=706156"
+  ],
+  "rc_rtl_or_firmware_changed": false,
+  "first_failure_evidence": "CAMERA_CPU_COPY.json",
+  "root_cause": {
+    "physical_cpu": "0x80000000",
+    "ddr_local": "0x00000000",
+    "l1_cached": true,
+    "l2_video_bypass_does_not_bypass_l1": true,
+    "uncached_0x90000000_is_not_an_alias": "maps distinct DDR0x10000000",
+    "required_fix": "Verified L1 maintenance or a production DMA repack path; immutable frame ownership still required."
+  },
+  "cache_contract": {
+    "l1_sets": 64,
+    "ways": 4,
+    "line_bytes": 64,
+    "eviction_buffer_cpu": "0x84600000",
+    "bytes": 32768,
+    "reads_per_eviction": 512,
+    "l2_video_bypass": true,
+    "not_portable_maintenance": true,
+    "preconditions": "Exclusive immutable completed-video lease, reserved32KiB buffer, exact RC cache policy; FreeRTOS critical section excludes cached preemption during sweep. This is not a producer ownership protocol."
+  },
+  "observer_recovery": {
+    "prior_result": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\camera_rtos_r4\\RESULT.json",
+    "prior_sha256": "c6410990b1303c5414ebf3ee273afa4b007cf24d1e73e9d1d409d9430c046332",
+    "same_firmware_sha256": "7b08911b3eaff86a8812184f6086d3c84d0ae0cb6ddfa61525b3ebf44e4027a4",
+    "cause": "Bare-metal observer classified production FreeRTOS portYIELD ECALL as failure. The unchanged firmware now accepts only cause11 at an actual00000073 instruction; other exceptions fail withPC/cause/tval/instruction. Two scheduler calls and resumed tasks/ticks are mandatory.",
+    "preparation_failures": [
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\camera_cpu_rtos_probe\\PREPARATION_FAILURE.json",
+        "sha256": "bf83e7cce4be5dad318804c7faf5327197f1d2cff061a8c0fc45624a89abd555"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\camera_cpu_rtos_probe_snapshot_r2\\PREPARATION_FAILURE.json",
+        "sha256": "45ad17f3d46e0b721a17f2aafc716ca642f5bd647ca14a5554bfa4bf9976274a"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\camera_rtos_r3\\firmware.json",
+        "sha256": "3465483fad14b527f50afd1144b36f3d2d2506131d877ce0c4fad1d40bc22f4c"
+      }
+    ]
+  }
+}

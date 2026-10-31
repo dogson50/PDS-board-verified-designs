@@ -19,6 +19,10 @@ struct Bench {
  bool cache_probe=false,updated=false;
  bool evict_probe=false;
  bool irq_probe=false,masked_pending=false;
+ bool rtos_probe=false,rtos_started=false;
+ unsigned rtos_ticks=0;
+ unsigned rtos_ecalls=0;
+ bool last_exception=false;
  unsigned timer_handlers=0;
  uint64_t irq_high_cycles=0;
  unsigned fresh_frames=0;
@@ -42,8 +46,21 @@ struct Bench {
   d.rvalid=rv;d.rlast=last;std::memcpy(d.rdata.data(),rdata.data(),32);
   d.eval();
   if(d.rst_n){
-   if(d.cpu_trap&&d.cpu_trap_exception)throw std::runtime_error("real CPU access/illegal-instruction trap");
-   if(irq_probe&&d.timer_irq)++irq_high_cycles;
+   bool exception=d.cpu_trap&&d.cpu_trap_exception;
+   if(exception&&!last_exception){
+    uint32_t instruction=0,pc=d.cpu_trap_pc;
+    if(pc>=0x84000000&&pc<0x84800000-4)std::memcpy(&instruction,priv.data()+pc-0x84000000,4);
+    if(rtos_probe&&d.cpu_trap_code==11&&instruction==0x00000073){
+     ++rtos_ecalls;
+     std::cout<<"CAMERA_RTOS_SCHEDULER_ECALL PC="<<std::hex<<pc<<std::dec<<std::endl;
+    }else{
+     std::cerr<<"CAMERA_FIRST_EXCEPTION PC="<<std::hex<<pc<<" cause="<<d.cpu_trap_code
+      <<" tval="<<d.cpu_trap_value<<" instruction="<<instruction<<std::dec<<std::endl;
+     throw std::runtime_error("real CPU access/illegal-instruction trap");
+    }
+   }
+   last_exception=exception;
+   if((irq_probe||rtos_probe)&&d.timer_irq)++irq_high_cycles;
    check(!wstall||(d.wvalid&&d.wstrb==heldstrb&&!std::memcmp(d.wdata.data(),wheld.data(),32)),"W unstable under backpressure");
    wstall=d.wvalid&&!d.wready;heldstrb=d.wstrb;std::memcpy(wheld.data(),d.wdata.data(),32);
    if(d.bvalid&&d.bready){bv=false;bpending=false;++bcount;}
@@ -66,7 +83,16 @@ struct Bench {
     rv=false;ra+=32;if(--rl==0)ractive=false;
    }
    if(d.wr_valid_i&&d.wr_ready_o&&d.wr_addr_i==0xf0){
-    if(irq_probe&&d.wr_data_i==0xca110001){
+    if(rtos_probe&&d.wr_data_i==0xca200001){
+     check(!rtos_started,"duplicate RTOS camera start");rtos_started=true;
+    }else if(rtos_probe&&(d.wr_data_i&0xffff0000u)==0xca300000u){
+     check(d.wr_data_i==0xca300001u+rtos_ticks,"RTOS timer reload order");++rtos_ticks;
+    }else if(rtos_probe&&d.wr_data_i==0xca200002){
+     check(rtos_started&&fresh_frames==2&&rtos_ticks>=4&&rtos_ecalls>=2&&irq_high_cycles&&
+       !ractive&&!rv&&aw==bcount&&!wactive&&!bpending&&!bv,"RTOS scheduler/copy/drain coverage");
+     std::cout<<"CAMERA_REAL_FREERTOS_EVICTION_PASS ticks="<<rtos_ticks<<" ecalls="<<rtos_ecalls
+      <<" fresh_frames=2 stale_negative=1 bytes=384 cycles="<<ui<<std::endl;done=true;
+    }else if(irq_probe&&d.wr_data_i==0xca110001){
      check(!masked_pending&&timer_handlers==0&&d.timer_irq,"pending timer must remain masked across eviction");
      masked_pending=true;
      std::cout<<"CAMERA_EVICT_MASKED_TIMER_PENDING cycles="<<ui<<std::endl;
@@ -127,7 +153,7 @@ struct Bench {
        std::cout<<"CAMERA_REAL_CPU_IRQ_EVICTION_PASS handlers="<<timer_handlers
         <<" pending_cycles="<<irq_high_cycles<<" fresh_frames=2 stale_negative=1 bytes=384"<<std::endl;
       }else std::cout<<"CAMERA_REAL_CPU_EVICTION_COPY_PASS fresh_frames=2 stale_negative=1 bytes=384"<<std::endl;
-      done=true;
+      done=!rtos_probe;
      }
     }
     if(d.wr_data_i==0x600dca00){
@@ -142,7 +168,7 @@ struct Bench {
     }
     }
    }
-   check(ui<1000000,"bounded camera CPU watchdog");
+   check(ui<(rtos_probe?2000000u:1000000u),"bounded camera CPU watchdog");
   }
   d.clk=1;++ui;
   }
@@ -157,7 +183,8 @@ int main(int argc,char **argv){try{
  b.cache_probe=argc>=3&&std::strcmp(argv[2],"cache_probe")==0;
  b.evict_probe=argc>=3&&std::strcmp(argv[2],"evict_probe")==0;
  b.irq_probe=argc>=3&&std::strcmp(argv[2],"irq_probe")==0;
- b.evict_probe=b.evict_probe||b.irq_probe;
+ b.rtos_probe=argc>=3&&std::strcmp(argv[2],"rtos_probe")==0;
+ b.evict_probe=b.evict_probe||b.irq_probe||b.rtos_probe;
  b.cache_probe=b.cache_probe||b.evict_probe;
  std::ifstream f(argv[1],std::ios::binary);check(bool(f),"missing application");
  f.read(reinterpret_cast<char *>(b.priv.data()+0x300000),65536);check(f.gcount()>0,"empty application");
