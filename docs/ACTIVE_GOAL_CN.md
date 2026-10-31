@@ -1,6 +1,12 @@
-# 当前目标：D750+C10 首次完整可布线 SoC
+# 当前目标：D750+C10 首次受控上板准备
 
-## 2026-10-31 最新任务：真实视频DDR与检测框连接
+## 当前授权：首次受控上板准备
+
+最新用户指令优先SSH只读设备/占用/冻结产物核验，以及RC2真实HDMI采样时序；不恢复历史Goal，不重跑联合长仿真或NPU架构实验。远端SSH、COM7/FTDI与冻结V1二进制已核对；JTAG/供电/串口现场通信及占用者许可尚未确认，禁止编程、复位或打开UART。
+
+原RC2同相HDMI的实际采样事件已取得27端点×Slow/Fast Setup/Hold完整诊断，Hold最差−2.102/−1.692ns。唯一隔离`rc2_hdmi_centered_r1`实际反相输出时钟，保持OSD正沿和原IO数值合同；两工具各两幅完整720p采样/画框通过，同相负向被拒绝。自己的综合/Boot INIT/Seed5 Place/Route96337条全通/双角STA完成：55603LUT、48335FF、241.5DRM、156APM；HDMI四组各27端点全部覆盖，Slow Setup/Hold+5.549/+3.117ns、Fast+5.146/+4.591ns。独立SRAM小程序也通过真实CPU/UART/DDR短测，未执行板载下载。KEEP修复版本，保留原RC1/RC2；不再重P&R。未生成bitstream：最终合法性检查处置、实际板卡/DDR兼容性和外部IO正式签核仍分级PENDING。实际编程及任何占板操作仍需用户和占用者许可；优先冻结V1健康检查，不将其PASS迁移给RC2。结论见`../evidence/C10_RC2_BOARD_READINESS_20261031/SUMMARY_CN.md`。
+
+## 历史：2026-10-31 真实视频DDR与检测框连接
 
 本轮授权替代已结束的统一RC冲刺，不恢复长期Goal。保留RC1 Route/双角内部资格和SD超时终态；不重跑全量SD仿真。优先在隔离工程实现视频32bit像素→NPU RGB语义、完成帧租约/跨域ACK及真实post→显示边界OSD。定向像素/协议与模块映射合格后才建立独立RC2综合/必要P&R，RC1不覆盖。外部IO/DRC及最终face模型继续如实标为阻塞；不操作板卡。
 

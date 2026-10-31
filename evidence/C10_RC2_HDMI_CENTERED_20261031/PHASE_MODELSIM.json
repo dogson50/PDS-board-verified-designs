@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T21:31:09.070758+08:00",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\hdmi_readout.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\vision_detection_osd.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\tb_readout_osd.sv"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T21:31:09.124730+08:00",
+      "exit_code": 0,
+      "seconds": 0.078,
+      "log_sha256": "1c91e441fdbd5a188bd236f50ca878926b557260357337d7807880668b74a0f5"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "work.tb_readout_osd",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T21:31:09.199898+08:00",
+      "exit_code": 0,
+      "seconds": 5.344,
+      "log_sha256": "e425644594070c7f4930ca0caeb93100ffb748aa4a8e82e252bb60539ffca639"
+    }
+  ],
+  "scope": "Actual production readout/OSD, two complete720p rasters, physical forwarded-clock expression extracted from candidate top. Sampled pixels and SDR edge setup/hold; ideal RTL delays, not routed STA.",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\hdmi_readout.sv": "018d4b7a62b39f6dea9c37b4bfc2d87260166c1e774a184990871426a5c09dbf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\vision_detection_osd.sv": "b9a1cda5d0aefdf75afb98465761140435b233f7d2d9b940ff26366d19596a5d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\tb_readout_osd.sv": "99bcc359edc9e382279cedb4ee83bc40ef2b21e22fe23738780073a60197ca0d"
+  }
+}

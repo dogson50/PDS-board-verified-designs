@@ -1,0 +1,103 @@
+{
+  "status": "SSH_READ_ONLY_SHORT_QUERIES_COMPLETE",
+  "queries": {
+    "identity_services": {
+      "exit_code": 0,
+      "seconds": 0.891,
+      "query": "[Environment]::MachineName; whoami; Get-Service sshd,Tailscale -ErrorAction SilentlyContinue | ForEach-Object { '{0}|{1}' -f $_.Name,$_.Status }; Get-Process | Where-Object { $_.ProcessName -match 'pds|cdt|openocd|putty|tera|python|serial' } | ForEach-Object { '{0}|{1}|{2}' -f $_.Id,$_.ProcessName,$_.Path }",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_short_r1\\identity_services.stdout",
+      "stdout_sha256": "ca50a83740324a411a26dc5db613c7311e593dc5fff84ff9f9c65097cc38eed0",
+      "stderr_sha256": "a3639af5e23464fc391dae127fd5493f02c8178068a35866d9c7fdd35dcd623f"
+    },
+    "usb_uart": {
+      "exit_code": 0,
+      "seconds": 0.828,
+      "query": "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\USB' | Where-Object { $_.PSChildName -match 'VID_09FB|VID_0403|VID_10C4|VID_1A86|VID_067B' } | ForEach-Object { $_.PSChildName; Get-ChildItem $_.PSPath | ForEach-Object { $p=Get-ItemProperty $_.PSPath; '{0}|{1}|{2}' -f $_.PSChildName,$p.FriendlyName,$p.Service } }; [IO.Ports.SerialPort]::GetPortNames(); Get-ItemProperty 'HKLM:\\HARDWARE\\DEVICEMAP\\SERIALCOMM' | Format-List",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_short_r1\\usb_uart.stdout",
+      "stdout_sha256": "0c576ef08f5b39741af7dce3c189ab4fa6ce37f6feac14270c0b4eb2ac5c1827",
+      "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+    },
+    "present_devices": {
+      "exit_code": 0,
+      "seconds": 1.079,
+      "query": "Get-PnpDevice -PresentOnly -Class USB,Ports | Where-Object { $_.FriendlyName -match 'Cable II|JTAG|USB.Blaster|USB Serial|USB-SERIAL|CP210|CH340|FTDI|CH910' } | ForEach-Object { '{0}|{1}|{2}' -f $_.Status,$_.FriendlyName,$_.InstanceId }",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_short_r1\\present_devices.stdout",
+      "stdout_sha256": "56392241074892e1b4d51eaf509d68076eaf7d3a2d8168b15907798d4a0c4a9b",
+      "stderr_sha256": "e747b547fdea2a765c6c797c8cb3d31bc791b61d37f3a3517012d832fd1a4ddd"
+    },
+    "locks_runtime": {
+      "exit_code": 0,
+      "seconds": 0.891,
+      "query": "$r='C:\\Users\\xj_desktop\\d750_v06_runtime_20261022'; Get-ChildItem -LiteralPath $r -Force | ForEach-Object { '{0}|{1}|{2}' -f $_.Name,$_.Length,$_.LastWriteTime.ToString('o') }; $p='E:\\PDS_CPU\\handoff_20261009\\work\\soc200_scratch\\volatile_board_access.lock'; 'LOCK_EXISTS='+(Test-Path -LiteralPath $p); if(Test-Path -LiteralPath $p){Get-Content -LiteralPath $p -Raw}; foreach($n in @('host\\run_v1_demo.ps1','soc125-hdmi180-qualified-r1\\selected_build.json','soc125-hdmi180-qualified-r1\\d750_b044_lcd_touch_integration.sbit')){$p=Join-Path $r $n; if(Test-Path -LiteralPath $p){Get-FileHash -LiteralPath $p -Algorithm SHA256 | ForEach-Object { $_.Hash+'|'+$_.Path }; if($n -like '*.json'){Get-Content -LiteralPath $p -Raw}}}",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_short_r1\\locks_runtime.stdout",
+      "stdout_sha256": "7d1dac7f4504e4b85e761ffc3601aa7669ad9d8e0b390a1fccc8401da68c43ce",
+      "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+    },
+    "tools_documents": {
+      "exit_code": 1,
+      "seconds": 1.204,
+      "query": "foreach($r in @('C:\\pango','D:\\pango','E:\\pango','D:\\PangoDesignSuite','E:\\PDS_CPU')){if(Test-Path -LiteralPath $r){Get-ChildItem -LiteralPath $r -Force | ForEach-Object { $_.FullName }}}; Get-Command pds,cdt_cfg_shell -ErrorAction SilentlyContinue | ForEach-Object { $_.Source }",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_short_r1\\tools_documents.stdout",
+      "stdout_sha256": "0bd4046f2e3d4b670b6e618f8ac2389c96d86f489b8b3b456ff7712d4e34ab0c",
+      "stderr_sha256": "a3c5bf5d73c491c6c94265089c9925446363a21f93c1cb7a8b1a601125360218"
+    }
+  },
+  "board_mutation": false,
+  "jtag_scan": "NOT_RUN",
+  "serial_open": "NOT_RUN",
+  "power": "NOT_CONFIRMED_BY_USB_ENUMERATION",
+  "occupant_permission": "NOT_REQUESTED_NO_BOARD_ACCESS",
+  "prior_inventory_timeout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_readonly_r5\\TIMEOUT.json",
+  "detail_queries": {
+    "cable_all_classes": {
+      "exit_code": 0,
+      "seconds": 1.125,
+      "query": "Get-PnpDevice -PresentOnly | Where-Object { $_.FriendlyName -match 'Cable II|Pango|JTAG|Blaster' -or $_.InstanceId -match 'VID_0547|VID_09FB' } | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.Class,$_.Status,$_.FriendlyName,$_.InstanceId }",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_detail_r1\\cable_all_classes.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ea980551f57355b28098f4c5c904568cfa2fd190d86d3974a72786631d9798e2"
+    },
+    "occupancy_tools": {
+      "exit_code": 0,
+      "seconds": 0.937,
+      "query": "Get-Process | Where-Object { $_.ProcessName -match '^(pds|cdt_js|cdt_cfg_shell|python|python3|pythonw)$' } | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.Id,$_.ProcessName,$_.MainWindowTitle,$_.StartTime.ToString('o') }; netstat -ano | Select-String ':65420'; foreach($n in @('cdt_cfg_shell.exe','cdt_js.exe','pds.exe')){$p=Join-Path 'D:\\pango\\PDS_2025.2-ads\\bin' $n; if(Test-Path -LiteralPath $p){$f=Get-Item -LiteralPath $p; '{0}|{1}|{2}' -f $f.FullName,$f.Length,$f.VersionInfo.FileVersion}}",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_detail_r1\\occupancy_tools.stdout",
+      "stdout_sha256": "061e9cbae8f5ef2ea8ccd982e5a3c360ab269999977ba5d947860c9ff027c9ed",
+      "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+    },
+    "runtime_scripts": {
+      "exit_code": 0,
+      "seconds": 0.844,
+      "query": "$r='C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\designs\\v0.6.0-d750-175-camera-touch-integration'; foreach($n in @('host\\run_v1_demo.ps1','host\\run_soc_bringup.py','artifacts\\soc125_field_accepted_20261023\\ACCEPTED_MANIFEST.json')){$p=Join-Path $r $n; 'EXISTS|'+$p+'|'+(Test-Path -LiteralPath $p); if(Test-Path -LiteralPath $p){Get-FileHash -LiteralPath $p -Algorithm SHA256 | ForEach-Object { $_.Hash+'|'+$_.Path }}}",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_detail_r1\\runtime_scripts.stdout",
+      "stdout_sha256": "7c678421a5f15d1eb0ed4d581f3c457f1e2bec8837429ece26d0b73d3245747e",
+      "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+    },
+    "local_board_documents": {
+      "exit_code": 0,
+      "seconds": 0.781,
+      "query": "foreach($r in @('C:\\Users\\xj_desktop\\Downloads','C:\\Users\\xj_desktop\\Desktop','E:\\PDS_CPU','E:\\PDS_fpga_projects')){if(Test-Path -LiteralPath $r){Get-ChildItem -LiteralPath $r -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '200HP|100HP|100Pro|676|MS7210|RTL8211|原理|硬件' } | ForEach-Object { '{0}|{1}' -f $_.FullName,$_.Length }}}",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_detail_r1\\local_board_documents.stdout",
+      "stdout_sha256": "9de91c1eaea7ac9358acfbe196be877116b47e71dfb15567fbf9b9264c43634a",
+      "stderr_sha256": "a3639af5e23464fc391dae127fd5493f02c8178068a35866d9c7fdd35dcd623f"
+    }
+  },
+  "document_and_programming_class_queries": {
+    "bounded_board_documents": {
+      "exit_code": 0,
+      "seconds": 8.265,
+      "query": "foreach($r in @('C:\\Users\\xj_desktop\\Downloads','C:\\Users\\xj_desktop\\Desktop','E:\\PDS_CPU\\handoff_20261009','E:\\PDS_fpga_projects')){if(Test-Path -LiteralPath $r){'ROOT|'+$r; Get-ChildItem -LiteralPath $r -File -Recurse -Depth 3 -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match '^\\.(pdf|zip|7z|sch|pcbdoc|txt|md)$' -and $_.Name -match '200HP|100HP|100Pro|676|MS7210|RTL8211|schematic|hardware|board|PCB' } | Select-Object -First 40 | ForEach-Object { '{0}|{1}' -f $_.FullName,$_.Length }}}",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_documents_r1\\bounded_board_documents.stdout",
+      "stdout_sha256": "58e9bbf742111b934d1095f8d38ddbce4f2c21b9c2cc0ad859d3c93be5b8b3b2",
+      "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+    },
+    "programming_device_class": {
+      "exit_code": 0,
+      "seconds": 6.016,
+      "query": "Get-PnpDevice -PresentOnly | Where-Object { $_.Class -match 'Programming' -or $_.FriendlyName -match 'Cable|Pango|JTAG|Blaster' } | ForEach-Object { '{0}|{1}|{2}|{3}' -f $_.Class,$_.Status,$_.FriendlyName,$_.InstanceId }; Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceID -match 'VID_0403&PID_6010|VID_10C4&PID_EA60' } | ForEach-Object { '{0}|{1}|{2}|{3}|{4}' -f $_.DeviceID,$_.DeviceName,$_.DriverProviderName,$_.DriverVersion,$_.InfName }",
+      "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_readiness_r1\\ssh_documents_r1\\programming_device_class.stdout",
+      "stdout_sha256": "e49c67f65acff071e2560f66ecb1d284ad192bcb2286348d3ce1cf4e34cfce1a",
+      "stderr_sha256": "a4c54beaa15fc1ab51bd0073c60d7131ccec79042bcbbeb727ef5297bed1c9de"
+    }
+  }
+}

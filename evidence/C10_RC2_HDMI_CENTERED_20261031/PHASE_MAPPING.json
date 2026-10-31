@@ -1,0 +1,15 @@
+{
+  "status": "PASS_MAPPED_REAL_INVERSION_CONSTRAINT_MATCH_PENDING_ROUTED_STA",
+  "vm": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+  "vm_sha256": "38a12d3ddfc5c9174e1a71640e2eb4e6c2ee49e2f32ace4d40e133026d40d4cc",
+  "mapped_inverter": "GTP_LUT1  #( .INIT(2'b01)) pix_clk_inv (\n            .Z (nt_pixclk_out),\n            .I0 (pix_clk));",
+  "mapped_output": "        pixclk_out_obuf (\n            .O (pixclk_out),\n            .I (nt_pixclk_out));",
+  "board_sha256": "854734c87269a9f43c0d5e51b3bcd6b3fba8a7eaee1defaa53eb371ec0c5fad2",
+  "generated_clock": "create_generated_clock -name {hdmi_pix_pad} -source [get_pins {u_pll/clkout0}] [get_ports {pixclk_out}] -master_clock [get_clocks {pix_clk}] -divide_by {1} -invert",
+  "clock_group": "set_clock_groups -name pix_clk -asynchronous -group [get_clocks {pix_clk hdmi_pix_pad}]",
+  "output_delays": [
+    "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -max 1.379 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]",
+    "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -min -0.720 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]"
+  ],
+  "scope": "Physical inversion confirmed in synthesized primitives; no routed timing or PCB signoff inherited."
+}

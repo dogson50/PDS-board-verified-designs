@@ -1,0 +1,1061 @@
+{
+  "status": "PASS_ROUTE_REPORTED_STA_IO_DRC_PENDING",
+  "manifest_sha256": "755f8dbb2adaec4838434dab83c198cd6660296440fb9ba4725da03913e41e9e",
+  "stages": {
+    "directed": {
+      "modelsim": {
+        "status": "PASS",
+        "steps": [
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vlib.exe",
+              "work"
+            ],
+            "budget_seconds": 30,
+            "started": "2026-10-31T21:31:09.070758+08:00",
+            "exit_code": 0,
+            "seconds": 0.047,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vlog.exe",
+              "-sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\hdmi_readout.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\vision_detection_osd.sv",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\tb_readout_osd.sv"
+            ],
+            "budget_seconds": 90,
+            "started": "2026-10-31T21:31:09.124730+08:00",
+            "exit_code": 0,
+            "seconds": 0.078,
+            "log_sha256": "1c91e441fdbd5a188bd236f50ca878926b557260357337d7807880668b74a0f5"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "A:\\modletech64_2020.4\\win64\\vsim.exe",
+              "-c",
+              "-onfinish",
+              "stop",
+              "-t",
+              "1ps",
+              "work.tb_readout_osd",
+              "-do",
+              "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_modelsim_r3\\run.do"
+            ],
+            "budget_seconds": 90,
+            "started": "2026-10-31T21:31:09.199898+08:00",
+            "exit_code": 0,
+            "seconds": 5.344,
+            "log_sha256": "e425644594070c7f4930ca0caeb93100ffb748aa4a8e82e252bb60539ffca639"
+          }
+        ],
+        "scope": "Actual production readout/OSD, two complete720p rasters, physical forwarded-clock expression extracted from candidate top. Sampled pixels and SDR edge setup/hold; ideal RTL delays, not routed STA."
+      },
+      "verilator": {
+        "status": "PASS",
+        "steps": [
+          {
+            "status": "FINISHED",
+            "command": [
+              "wsl",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3",
+              "--",
+              "verilator",
+              "--binary",
+              "--timing",
+              "--assert",
+              "-Wno-fatal",
+              "-j",
+              "2",
+              "--top-module",
+              "tb_readout_osd",
+              "--Mdir",
+              "/tmp/c10-phase_verilator_r3-obj",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/hdmi_readout.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/vision_detection_osd.sv",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/tb_readout_osd.sv"
+            ],
+            "budget_seconds": 180,
+            "started": "2026-10-31T21:31:50.096776+08:00",
+            "exit_code": 0,
+            "seconds": 4.188,
+            "log_sha256": "31fdc70c79c7416ba2cd838fde7a2981bc56957020389524fffa07aab250a08c"
+          },
+          {
+            "status": "FINISHED",
+            "command": [
+              "wsl",
+              "-d",
+              "Ubuntu-A",
+              "--cd",
+              "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3",
+              "--",
+              "/tmp/c10-phase_verilator_r3-obj/Vtb_readout_osd"
+            ],
+            "budget_seconds": 90,
+            "started": "2026-10-31T21:31:54.308144+08:00",
+            "exit_code": 0,
+            "seconds": 5.578,
+            "log_sha256": "a16f40957a391d9733c4c723b2f199d6bad34a93dd0f1a82d375f35ece6bac46"
+          }
+        ],
+        "scope": "Actual production readout/OSD, two complete720p rasters, physical forwarded-clock expression extracted from candidate top. Sampled pixels and SDR edge setup/hold; ideal RTL delays, not routed STA."
+      }
+    },
+    "synth": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\synth.tcl"
+      ],
+      "budget_seconds": 1900,
+      "started": "2026-10-31T21:33:02.346215+08:00",
+      "exit_code": 0,
+      "seconds": 430.828,
+      "log_sha256": "2cb2c0fa5e6c303e471fd7fa69ca4b4513158ef44092f52058249dc5c3d13824"
+    },
+    "dev_map": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\dev_map.tcl"
+      ],
+      "budget_seconds": 360,
+      "started": "2026-10-31T21:41:09.410548+08:00",
+      "exit_code": 0,
+      "seconds": 45.313,
+      "log_sha256": "762b817e5d3bdb0914cf4e58fb16278017ae20fd9656db17ff32648e186615a6",
+      "unexpected_resynthesis": false,
+      "script_sha256": "0315947637bbd30a1f428fe2fa35fd4586bd73dad00c468b924e22a3be687480",
+      "constraint_check": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\device_map\\constraint_check.ccr",
+        "sha256": "cf7b7d74aa5f828d6e0a918857c0cdf845d267bfdaffe76fd45bbc8b6ac2fb3d",
+        "expected": "Found 0 error(s), 0 critical warning(s), 0 warning(s), out of 122 constraint(s)"
+      }
+    },
+    "place": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\place.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-10-31T21:42:51.452211+08:00",
+      "exit_code": 0,
+      "seconds": 384.25,
+      "log_sha256": "4995c9fa031508711212190a3524f2bd42bb27827ae311b1e7fdb25cd065c2f7",
+      "unexpected_resynthesis": false,
+      "script_sha256": "76378c2b120959c6edc36058c00185e37a3e3e1309ebc015510a995201065e59"
+    },
+    "route": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\route.tcl"
+      ],
+      "budget_seconds": 1860,
+      "started": "2026-10-31T21:50:36.301037+08:00",
+      "exit_code": 0,
+      "seconds": 265.938,
+      "log_sha256": "dc974a896f8d9570a998a43e2457ca1a283c31ca619542aaf7181aa34bef94dc",
+      "unexpected_resynthesis": false,
+      "script_sha256": "857aa158d39987a6f4b8b8262264099fb38e1b5f18e34f1dfa1cd08460030039"
+    },
+    "route_optimize": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\route_optimize.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-10-31T21:55:26.072030+08:00",
+      "exit_code": 0,
+      "seconds": 91.515,
+      "log_sha256": "5eceaa4dc9a2b4f0e2572b3cb77f35f40923a441b93e08fa4019103900e2f8c0",
+      "unexpected_resynthesis": false,
+      "script_sha256": "e8e1146b378c33d15c7292112a5c2df8c1ed42d6ec5fcbc1e4ef389815dba35c"
+    },
+    "sta": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\explicit_sta_routed_names\\report.tcl"
+      ],
+      "budget_seconds": 360,
+      "started": "2026-10-31T22:00:56.562551+08:00",
+      "exit_code": 0,
+      "seconds": 94.5,
+      "log_sha256": "245321e41697550218c25745c9e2b25afd3f9cca231c0e5417cb6ac4fc7bdc2a",
+      "constraints": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\constraints\\cdc_boundaries.fdc",
+          "sha256": "1c3f94c1c98005d4ea3b68be2c1630da32735f02921006410fc6c7c89ab75cc6"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\constraints\\irq_boundary.fdc",
+          "sha256": "60010e2b3f974efa130dcbf94efb81f6ec29ba5ea3c4273a9738124dc55d7cb1"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\constraints\\rearm_boundary.fdc",
+          "sha256": "b69176fa4e4fcfc5ad7edbe4a856fbcf3337f91c799b3d4a4f295f0007dedc1c"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\constraints\\video_boundary_routed.fdc",
+          "sha256": "46b8778884701747a01c7ed92b9da64a8b98a6105373d4003247a4a50084e012"
+        }
+      ],
+      "rearm_first_stage_coverage": {
+        "slow/req_meta": [
+          {
+            "Slack": "6.843",
+            "Logic Levels": "0",
+            "High Fanout": "2",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_request/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/req_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "98",
+            "Launch Clock": "npu_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "1.014",
+            "Logic delay": "0.213 (21.0%)",
+            "Route delay": "0.801 (79.0%)"
+          }
+        ],
+        "slow/ack_meta": [
+          {
+            "Slack": "6.379",
+            "Logic Levels": "0",
+            "High Fanout": "3",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_ack/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/ack_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "100",
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "npu_clk_50",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "1.478",
+            "Logic delay": "0.213 (14.4%)",
+            "Route delay": "1.265 (85.6%)"
+          }
+        ],
+        "fast/req_meta": [
+          {
+            "Slack": "7.351",
+            "Logic Levels": "0",
+            "High Fanout": "2",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_request/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/req_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "98",
+            "Launch Clock": "npu_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "0.575",
+            "Logic delay": "0.125 (21.7%)",
+            "Route delay": "0.450 (78.3%)"
+          }
+        ],
+        "fast/ack_meta": [
+          {
+            "Slack": "7.062",
+            "Logic Levels": "0",
+            "High Fanout": "3",
+            "Start Point": "g_npu.u_npu_endpoint/lifecycle/reset_ack/opit_0_inv/CLK",
+            "End Point": "g_npu.u_npu_endpoint/lifecycle/ack_meta/opit_0_inv/D",
+            "Exception": "MaxDelay Path 8.000ns -datapath_only",
+            "Line Num": "100",
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "npu_clk_50",
+            "Clock Edges": "rise-rise",
+            "Clock Skew": "",
+            "Launch Clock Delay": "",
+            "Capture Clock Delay": "",
+            "Clock Pessimism Removal": "",
+            "Requirement": "8.000",
+            "Data delay": "0.864",
+            "Logic delay": "0.125 (14.5%)",
+            "Route delay": "0.739 (85.5%)"
+          }
+        ]
+      },
+      "fifo_gray_irq_coverage_sha256": "854e7fdb622f4a310204e0109a4527c209f7550106fe3df3f9749a7a8bbb2b12",
+      "startup_alias_diagnostics": [
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 12)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 32)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 48)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 64)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 72)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 80)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 88)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 13)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 33)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 49)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 65)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 73)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 81)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/constraints/exact_synth.scf(line number: 89)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria."
+      ],
+      "entry": "EXPLICIT_MAPPED_BOUNDARY_SOURCE; DEFAULT_GUI_CONSTRAINTS_NOT_SIGNED_OFF",
+      "collection": "READ_ONLY_COMPLETED_REPORT_NO_STA_RERUN"
+    }
+  },
+  "rc2_preserved": true,
+  "resources": {
+    "lut": 55603.0,
+    "ff": 48335.0,
+    "lutram": 5501.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "deltas": {
+    "lut": -69.0,
+    "ff": -865.0,
+    "lutram": 0.0,
+    "drm": 0.0,
+    "apm": 0.0
+  },
+  "vm": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+    "sha256": "38a12d3ddfc5c9174e1a71640e2eb4e6c2ee49e2f32ace4d40e133026d40d4cc",
+    "bytes": 66356113
+  },
+  "adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+    "sha256": "2b95bc4f701895bab633c57607eea382141434ae8ce4225e1265a86bbe433230",
+    "bytes": 5608759
+  },
+  "snr": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration.snr",
+    "sha256": "cdfe7bcd4a518e0137c892dd86c3b3a86791c311eba591b032e7632d8611c9a5",
+    "bytes": 255264193
+  },
+  "boot_audit_sha256": "f68247eebf00bee08452d6859eeee0f070b52811c081f2a9ccd50e92d62749ae",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "sha256": "1cc4f81dee3e2e224055d28f4672a3fe8b0e02e282d3857516e9cba0238afb4b",
+      "bytes": 1560183
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "sha256": "af62a84ebc781050092006f8715a798ac9b76dfd86244d33e497b5febdc16e82",
+      "bytes": 19125
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "sha256": "4639f509c0f042dbf024cfc587a13449b69c85a8cbd2e49e72d959f2eb52adcb",
+      "bytes": 4897505
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "sha256": "f337839e9bf9208fbbde2e8a490b6fa58d354de681384cabbe77966ddf6b6410",
+      "bytes": 345403
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.ror",
+      "sha256": "bfa68aa4c9a7f5429727a21b054286e5e8fb35a1391f0f52e4ba374a5a54ba25",
+      "bytes": 345029
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "a054f9115e31983c0831c07bd48e95b3ebb6c22e806107aaa5c426947e7ec913",
+      "bytes": 5586051
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_pnr.adf",
+      "sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+      "bytes": 14907499
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route_optimize.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "sha256": "e18a83432619a730267fdba73bec428f71f7acb0d257244d898f0d33e30395b6",
+      "bytes": 15130619
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\place.cgs",
+      "sha256": "44876dfe30649cd03fa75154db3314a09145e1f926e4f06c99c0e0d109666697",
+      "bytes": 15183
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\pre_route.cgs",
+      "sha256": "99d3d876a020c5f666f8f274e918972e293d767fd59025b56c9564d8b60ad2a2",
+      "bytes": 3802
+    }
+  ],
+  "placement": {
+    "worst_percent": 258.06,
+    "over100": 44,
+    "over200": 9,
+    "wirelength": 738328
+  },
+  "pin_bindings": {
+    "sdcmd": {
+      "pad": "H14",
+      "constrained": "YES"
+    },
+    "sddat[0]": {
+      "pad": "F18",
+      "constrained": "YES"
+    },
+    "phy0_rxctrl": {
+      "pad": "H16",
+      "constrained": "YES"
+    },
+    "led[6]": {
+      "pad": "C17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[1]": {
+      "pad": "E16",
+      "constrained": "YES"
+    },
+    "led[4]": {
+      "pad": "A17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[3]": {
+      "pad": "B19",
+      "constrained": "YES"
+    },
+    "sys_clk": {
+      "pad": "D18",
+      "constrained": "YES"
+    },
+    "phy0_rxc": {
+      "pad": "D19",
+      "constrained": "YES"
+    },
+    "phy0_txd[0]": {
+      "pad": "E20",
+      "constrained": "YES"
+    },
+    "phy0_txd[2]": {
+      "pad": "C21",
+      "constrained": "YES"
+    },
+    "phy0_mdio": {
+      "pad": "E21",
+      "constrained": "YES"
+    },
+    "rst_in": {
+      "pad": "C22",
+      "constrained": "YES"
+    },
+    "uart_txd": {
+      "pad": "C24",
+      "constrained": "YES"
+    },
+    "sddat[2]": {
+      "pad": "H17",
+      "constrained": "YES"
+    },
+    "sddat[3]": {
+      "pad": "H15",
+      "constrained": "YES"
+    },
+    "sdclk": {
+      "pad": "F19",
+      "constrained": "YES"
+    },
+    "sddat[1]": {
+      "pad": "F20",
+      "constrained": "YES"
+    },
+    "phy0_txc": {
+      "pad": "G16",
+      "constrained": "YES"
+    },
+    "led[7]": {
+      "pad": "B17",
+      "constrained": "YES"
+    },
+    "phy0_rxd[0]": {
+      "pad": "D16",
+      "constrained": "YES"
+    },
+    "led[5]": {
+      "pad": "A18",
+      "constrained": "YES"
+    },
+    "phy0_rxd[2]": {
+      "pad": "A19",
+      "constrained": "YES"
+    },
+    "led[3]": {
+      "pad": "E18",
+      "constrained": "YES"
+    },
+    "led[1]": {
+      "pad": "C18",
+      "constrained": "YES"
+    },
+    "led[2]": {
+      "pad": "C19",
+      "constrained": "YES"
+    },
+    "phy0_txctrl": {
+      "pad": "D20",
+      "constrained": "YES"
+    },
+    "led[0]": {
+      "pad": "A20",
+      "constrained": "YES"
+    },
+    "phy0_txd[1]": {
+      "pad": "B21",
+      "constrained": "YES"
+    },
+    "phy0_txd[3]": {
+      "pad": "D21",
+      "constrained": "YES"
+    },
+    "phy0_mdc": {
+      "pad": "A25",
+      "constrained": "YES"
+    },
+    "uart_rxd": {
+      "pad": "B24",
+      "constrained": "YES"
+    },
+    "hd_scl": {
+      "pad": "K22",
+      "constrained": "YES"
+    },
+    "rstn_out": {
+      "pad": "G25",
+      "constrained": "YES"
+    },
+    "hd_sda": {
+      "pad": "K23",
+      "constrained": "YES"
+    },
+    "r_out[6]": {
+      "pad": "K25",
+      "constrained": "YES"
+    },
+    "r_out[4]": {
+      "pad": "L24",
+      "constrained": "YES"
+    },
+    "r_out[2]": {
+      "pad": "L22",
+      "constrained": "YES"
+    },
+    "b_out[4]": {
+      "pad": "M21",
+      "constrained": "YES"
+    },
+    "r_out[0]": {
+      "pad": "N21",
+      "constrained": "YES"
+    },
+    "b_out[2]": {
+      "pad": "P20",
+      "constrained": "YES"
+    },
+    "g_out[6]": {
+      "pad": "N23",
+      "constrained": "YES"
+    },
+    "b_out[0]": {
+      "pad": "P19",
+      "constrained": "YES"
+    },
+    "g_out[4]": {
+      "pad": "P23",
+      "constrained": "YES"
+    },
+    "hs_out": {
+      "pad": "R20",
+      "constrained": "YES"
+    },
+    "g_out[2]": {
+      "pad": "R25",
+      "constrained": "YES"
+    },
+    "pixclk_out": {
+      "pad": "T24",
+      "constrained": "YES"
+    },
+    "b_out[7]": {
+      "pad": "T22",
+      "constrained": "YES"
+    },
+    "r_out[7]": {
+      "pad": "P16",
+      "constrained": "YES"
+    },
+    "b_out[5]": {
+      "pad": "N18",
+      "constrained": "YES"
+    },
+    "r_out[5]": {
+      "pad": "K26",
+      "constrained": "YES"
+    },
+    "r_out[3]": {
+      "pad": "L25",
+      "constrained": "YES"
+    },
+    "r_out[1]": {
+      "pad": "L23",
+      "constrained": "YES"
+    },
+    "b_out[3]": {
+      "pad": "M22",
+      "constrained": "YES"
+    },
+    "g_out[7]": {
+      "pad": "N22",
+      "constrained": "YES"
+    },
+    "b_out[1]": {
+      "pad": "P21",
+      "constrained": "YES"
+    },
+    "g_out[5]": {
+      "pad": "N24",
+      "constrained": "YES"
+    },
+    "de_out": {
+      "pad": "N19",
+      "constrained": "YES"
+    },
+    "g_out[3]": {
+      "pad": "P24",
+      "constrained": "YES"
+    },
+    "vs_out": {
+      "pad": "R21",
+      "constrained": "YES"
+    },
+    "g_out[1]": {
+      "pad": "P25",
+      "constrained": "YES"
+    },
+    "g_out[0]": {
+      "pad": "T25",
+      "constrained": "YES"
+    },
+    "b_out[6]": {
+      "pad": "R22",
+      "constrained": "YES"
+    },
+    "lcd_dc": {
+      "pad": "W26",
+      "constrained": "YES"
+    },
+    "lcd_blk": {
+      "pad": "AC26",
+      "constrained": "YES"
+    },
+    "touch_scl": {
+      "pad": "AA25",
+      "constrained": "YES"
+    },
+    "touch_sda": {
+      "pad": "W24",
+      "constrained": "YES"
+    },
+    "lcd_d[7]": {
+      "pad": "V22",
+      "constrained": "YES"
+    },
+    "lcd_cs": {
+      "pad": "U19",
+      "constrained": "YES"
+    },
+    "lcd_res": {
+      "pad": "U16",
+      "constrained": "YES"
+    },
+    "lcd_d[1]": {
+      "pad": "AC23",
+      "constrained": "YES"
+    },
+    "lcd_d[0]": {
+      "pad": "AD26",
+      "constrained": "YES"
+    },
+    "lcd_d[5]": {
+      "pad": "AF20",
+      "constrained": "YES"
+    },
+    "lcd_d[4]": {
+      "pad": "AE20",
+      "constrained": "YES"
+    },
+    "lcd_d[6]": {
+      "pad": "AB20",
+      "constrained": "YES"
+    },
+    "touch_int": {
+      "pad": "AD19",
+      "constrained": "YES"
+    },
+    "lcd_d[3]": {
+      "pad": "AF18",
+      "constrained": "YES"
+    },
+    "lcd_rd": {
+      "pad": "AF17",
+      "constrained": "YES"
+    },
+    "lcd_wr": {
+      "pad": "AD17",
+      "constrained": "YES"
+    },
+    "lcd_d[2]": {
+      "pad": "W15",
+      "constrained": "YES"
+    },
+    "mem_dq[13]": {
+      "pad": "E6",
+      "constrained": "YES"
+    },
+    "mem_dq[10]": {
+      "pad": "H8",
+      "constrained": "YES"
+    },
+    "mem_dqs[1]": {
+      "pad": "H7",
+      "constrained": "YES"
+    },
+    "mem_dq[9]": {
+      "pad": "F8",
+      "constrained": "YES"
+    },
+    "mem_dq[8]": {
+      "pad": "H6",
+      "constrained": "YES"
+    },
+    "mem_dq[14]": {
+      "pad": "H9",
+      "constrained": "YES"
+    },
+    "mem_dq[1]": {
+      "pad": "J6",
+      "constrained": "YES"
+    },
+    "mem_dq[3]": {
+      "pad": "L8",
+      "constrained": "YES"
+    },
+    "mem_dqs[0]": {
+      "pad": "J4",
+      "constrained": "YES"
+    },
+    "mem_dq[5]": {
+      "pad": "K7",
+      "constrained": "YES"
+    },
+    "mem_dq[4]": {
+      "pad": "G4",
+      "constrained": "YES"
+    },
+    "mem_dq[0]": {
+      "pad": "G5",
+      "constrained": "YES"
+    },
+    "mem_dq[17]": {
+      "pad": "D4",
+      "constrained": "YES"
+    },
+    "mem_dqs[2]": {
+      "pad": "B5",
+      "constrained": "YES"
+    },
+    "mem_dq[22]": {
+      "pad": "B4",
+      "constrained": "YES"
+    },
+    "mem_dq[23]": {
+      "pad": "D3",
+      "constrained": "YES"
+    },
+    "mem_dq[21]": {
+      "pad": "F3",
+      "constrained": "YES"
+    },
+    "mem_dq[31]": {
+      "pad": "C2",
+      "constrained": "YES"
+    },
+    "mem_dq[29]": {
+      "pad": "A3",
+      "constrained": "YES"
+    },
+    "mem_dqs[3]": {
+      "pad": "C1",
+      "constrained": "YES"
+    },
+    "mem_dq[24]": {
+      "pad": "F2",
+      "constrained": "YES"
+    },
+    "mem_dq[28]": {
+      "pad": "E1",
+      "constrained": "YES"
+    },
+    "mem_dq[30]": {
+      "pad": "G2",
+      "constrained": "YES"
+    },
+    "mem_dq[11]": {
+      "pad": "D6",
+      "constrained": "YES"
+    },
+    "mem_dq[12]": {
+      "pad": "G8",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[1]": {
+      "pad": "G7",
+      "constrained": "YES"
+    },
+    "mem_dm[1]": {
+      "pad": "F7",
+      "constrained": "YES"
+    },
+    "mem_dq[15]": {
+      "pad": "G6",
+      "constrained": "YES"
+    },
+    "mem_dq[7]": {
+      "pad": "J5",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[0]": {
+      "pad": "H4",
+      "constrained": "YES"
+    },
+    "mem_dm[0]": {
+      "pad": "K6",
+      "constrained": "YES"
+    },
+    "mem_dq[6]": {
+      "pad": "F4",
+      "constrained": "YES"
+    },
+    "mem_dq[2]": {
+      "pad": "F5",
+      "constrained": "YES"
+    },
+    "mem_dm[2]": {
+      "pad": "D5",
+      "constrained": "YES"
+    },
+    "mem_dq[16]": {
+      "pad": "C4",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[2]": {
+      "pad": "A5",
+      "constrained": "YES"
+    },
+    "mem_dq[18]": {
+      "pad": "A4",
+      "constrained": "YES"
+    },
+    "mem_dq[20]": {
+      "pad": "C3",
+      "constrained": "YES"
+    },
+    "mem_dq[19]": {
+      "pad": "E3",
+      "constrained": "YES"
+    },
+    "mem_dq[27]": {
+      "pad": "A2",
+      "constrained": "YES"
+    },
+    "mem_dqs_n[3]": {
+      "pad": "B1",
+      "constrained": "YES"
+    },
+    "mem_dm[3]": {
+      "pad": "E2",
+      "constrained": "YES"
+    },
+    "mem_dq[25]": {
+      "pad": "D1",
+      "constrained": "YES"
+    },
+    "mem_dq[26]": {
+      "pad": "G1",
+      "constrained": "YES"
+    },
+    "mem_a[7]": {
+      "pad": "K1",
+      "constrained": "YES"
+    },
+    "mem_a[1]": {
+      "pad": "L3",
+      "constrained": "YES"
+    },
+    "mem_a[14]": {
+      "pad": "N1",
+      "constrained": "YES"
+    },
+    "mem_odt": {
+      "pad": "H2",
+      "constrained": "YES"
+    },
+    "mem_a[13]": {
+      "pad": "M2",
+      "constrained": "YES"
+    },
+    "clk_p": {
+      "pad": "N3",
+      "constrained": "YES"
+    },
+    "mem_ba[0]": {
+      "pad": "P4",
+      "constrained": "YES"
+    },
+    "mem_cke": {
+      "pad": "R1",
+      "constrained": "YES"
+    },
+    "mem_a[12]": {
+      "pad": "T4",
+      "constrained": "YES"
+    },
+    "mem_a[4]": {
+      "pad": "T2",
+      "constrained": "YES"
+    },
+    "mem_a[8]": {
+      "pad": "U2",
+      "constrained": "YES"
+    },
+    "mem_ras_n": {
+      "pad": "P6",
+      "constrained": "YES"
+    },
+    "mem_ba[2]": {
+      "pad": "T5",
+      "constrained": "YES"
+    },
+    "mem_ck": {
+      "pad": "U6",
+      "constrained": "YES"
+    },
+    "mem_we_n": {
+      "pad": "T8",
+      "constrained": "YES"
+    },
+    "mem_a[0]": {
+      "pad": "J1",
+      "constrained": "YES"
+    },
+    "mem_a[9]": {
+      "pad": "K2",
+      "constrained": "YES"
+    },
+    "mem_a[5]": {
+      "pad": "M1",
+      "constrained": "YES"
+    },
+    "mem_rst_n": {
+      "pad": "H1",
+      "constrained": "YES"
+    },
+    "mem_a[2]": {
+      "pad": "L2",
+      "constrained": "YES"
+    },
+    "clk_n": {
+      "pad": "N2",
+      "constrained": "YES"
+    },
+    "mem_a[3]": {
+      "pad": "P3",
+      "constrained": "YES"
+    },
+    "mem_cs_n": {
+      "pad": "N4",
+      "constrained": "YES"
+    },
+    "mem_a[11]": {
+      "pad": "P1",
+      "constrained": "YES"
+    },
+    "mem_a[10]": {
+      "pad": "T3",
+      "constrained": "YES"
+    },
+    "mem_ba[1]": {
+      "pad": "R2",
+      "constrained": "YES"
+    },
+    "mem_a[6]": {
+      "pad": "U1",
+      "constrained": "YES"
+    },
+    "mem_ck_n": {
+      "pad": "U5",
+      "constrained": "YES"
+    },
+    "mem_cas_n": {
+      "pad": "T7",
+      "constrained": "YES"
+    }
+  },
+  "route_final_unrouted_overused": [
+    0,
+    0
+  ],
+  "route_success_counts": [
+    "96337",
+    "96337"
+  ],
+  "io_signoff": "PENDING_REAL_EXTERNAL_CONTRACTS",
+  "drc": "PENDING_INDEPENDENT_SUPPORTED_CHECK",
+  "bitstream": "NOT_GENERATED",
+  "board": "NOT_RUN"
+}

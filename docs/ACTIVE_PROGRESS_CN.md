@@ -2,6 +2,16 @@
 
 SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
 
+## 当前：首次上板准备与HDMI最小物理修复
+
+SSH只读登录肖俊电脑成功，sshd/Tailscale正常、CP210x COM7及FTDI设备Present/OK。远端仍有PDS/NPU Python进程，锁文件存在不代表可用；未扫描JTAG、打开UART、确认供电或取得占用者许可。远端V1 bitstream SHA与验收归档匹配；本地冻结V1分支526项源码/产物、独立CPU175 bitstream及RC2实际153管脚/IO标准/VCCIO已核验，当前C10源码快照不能用于重建V1。
+
+HDMI同相故障诊断保留：27输出双角完整覆盖，原Hold最差−2.102/−1.692ns。唯一隔离`rc2_hdmi_centered_r1`实际反相转发时钟，两工具各两帧1843200像素采样/OSD通过，同相负向被拒绝；自己的综合/实际Boot INIT/Map/Place/Route/Hold优化及显式Slow/Fast STA已结束。55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM，相对原RC2为−69LUT/−865FF；Place最坏279.47→258.06%，超100窗口50→44、超200窗口8→9、线长823868→738328（−10.383%）。Route原日志96337/96337、0未布线/过用，265.938秒；Hold优化91.515秒。27端点×四组正常rise-rise/6.734ns检查全部无失败：Slow Setup/Hold+5.549/+3.117ns、Fast+5.146/+4.591ns。CPU/NPU慢角Setup+0.513/+1.004ns、快角Hold+0.027/+0.021ns；全部已报告Setup/Hold/Recovery/Removal/MPW/skew无失败，视频/原CDC覆盖通过。14条旧综合RAM别名启动诊断与首次拒绝完整保留，只收集已完成报告，未重STA。IO仍含未经PCB确认的±0.5ns预算，不冒充外部正式签核。
+
+RC2专用SRAM小程序：718964真实CPU周期、24次指令读突发，两个4KiB模式写入/uncached读回，AW/AR/B2048/2048/2048，UART61字节及独立CRC48715463、物理DDR逐字节/guard/B排空全部通过。只测试SRAM入口（仿真INIT安装诊断程序），没有测试实际UART下载、原Boot→新应用、SD/NPU或板卡。旧库优先级、临时目录和终止匹配失败均保留；最终正常$finish触发旧onbreak退出3，依唯一完成标记/全部断言/原日志零错误严格只读收集，不重跑以改变退出码，后续wrapper已修正。新程序位于外部`first_smoke_r1/smoke.bin`，禁止直接运行旧自动编程/旧NPU寄存器bring-up脚本。
+
+结论KEEP HDMI物理修复版本；尚无新bitstream/BOARD资格。153脚绑定及配置VCCIO核验通过；6个RGMII TX实际常0，首次Boot/UART/DDR可排除网口、保持网线断开，RGMII正式签核仍PENDING。Map122条约束零诊断并非整个Map日志零critical，DeviceMap2011/2018/2009原件保留；Router合法性检查有证据，独立DRC入口仍未核实，不伪造PASS。当前真正待办为工具最终检查处置、实际板卡修订/DDR兼容性和维护窗口许可；SD/HDMI完整实板及face模型属于后续分级，不阻塞冻结V1健康检查。RC1/原RC2及CPU175 GUI63304不动，新增清理0文件/0B。证据`C10_RC2_BOARD_READINESS_20261031/DELIVERY.json`及`C10_RC2_HDMI_CENTERED_20261031`。
+
 ## 2026-10-31：同次真实CPU/NPU/R0/HDMI及连续控制通过
 
 联合r2耗时1970.156秒，三帧222算子/189卷积、CPU实读检测4/4/0、IRQ/EOI222，真实R0 DDR读回及每帧921600像素画框通过。连续INFERENCE_RUN固件另以2040.765秒完成同样三帧、三次rearm，第四次CPU start等待新W0租约；CPU/NPU周期258319029/103327612、AW=B398132，未重启CPU/Cache/DDR或静态权重。原图完整数值Golden保留，RGB565/零图仅独立预处理参考及计算响应/协议资格。静态权重仍SIM_ONLY，无同次SD、CAM0网络/物理摄像头或BOARD资格。首轮bench复位态idle误判的FAIL原件保留，生产RTL未改。见`CPU_HDMI_JOINT_r2.json`、`CPU_HDMI_CONTINUOUS.json`。

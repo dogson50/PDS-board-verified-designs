@@ -4,7 +4,9 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。
 
-当前[视频RC2候选](evidence/C10_VIDEO_RC2_20261031/SUMMARY_CN.md)保留CPU125/NPU50及全部外设，实测55672LUT/49200FF/241.5DRM/156APM/5501LUTRAM，Boot INIT与153管脚核对通过。自己的Seed5 Place最坏279.47%、超100/200窗口50/8；Route288.782秒、97569网络全通、0未布线/过用。Slow/Fast已报告内部检查零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。**外部IO与独立DRC未签核，不生成bitstream、不上板。** 自主资料审计发现HDMI约束相位与实际输出不一致、RGMII TX缺外部输出合同，见[BOARD_IO_CONTRACTS](evidence/C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json)。冻结[RC1](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)及更早数据库保持不变。
+当前[首次上板准备](evidence/C10_RC2_BOARD_READINESS_20261031/SUMMARY_CN.md)已在独立HDMI修复版本取得实际相位正确的27端点双角Setup/Hold完整覆盖：Slow+5.549/+3.117ns、Fast+5.146/+4.591ns，Route96337网络全通。55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM；专用SRAM/UART/DDR小程序也通过真实CPU组件短测。SSH、COM7/FTDI及冻结V1/CPU175产物身份已核查，尚未确认JTAG链/电源/占用许可。**没有新bitstream或BOARD资格**，最终合法性/DRC及实际板卡/DDR/IO兼容性仍分级待办；实际编程需用户及占用者批准。没有重跑长联合仿真或旧架构实验。
+
+冻结的原[视频RC2](evidence/C10_VIDEO_RC2_20261031/SUMMARY_CN.md)保留CPU125/NPU50及全部外设，实测55672LUT/49200FF/241.5DRM/156APM/5501LUTRAM，Boot INIT与153管脚核对通过。自己的Seed5 Place最坏279.47%、超100/200窗口50/8；Route288.782秒、97569网络全通、0未布线/过用。Slow/Fast已报告内部检查零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。其原始HDMI同相错误诊断及[BOARD_IO_CONTRACTS](evidence/C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json)不覆盖，修复版使用自己的独立物理证据。原RC2、[RC1](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)及更早数据库保持不变。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。统一RC唯一同次全SD→Full74执行在10800秒预算耗尽，最后采样仍在scratch真实写零（68,629,540/72,378,368B、0算子），未通过完整装载或Full74；未重启、未修改断言。终态和592项SHA见[交付清单](evidence/C10_UNIFIED_RC_20261031/DELIVERY.json)。另从真实Boot PC0x2000到UART启动前缀已通过，但仍不是Boot到新应用或实板资格。
 

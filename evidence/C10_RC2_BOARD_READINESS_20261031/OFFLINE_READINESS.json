@@ -1,0 +1,1306 @@
+{
+  "status": "PASS_FROZEN_BINARIES_AND_153_PAD_BINDINGS_NOT_BOARD_SIGNOFF",
+  "v1": {
+    "frozen_commit": "4ba248f84eda5eb36e253f6efbb7a9de60730d91",
+    "verified_source_count": 526,
+    "accepted_manifest_sha256": "15d5ff805a8819cb719872640f9739c46a3889976f51bb9ef18a5f62a602f496",
+    "artifacts": {
+      "d750_b044_lcd_touch_integration.sbit": {
+        "bytes": 9188552,
+        "sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+        "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\artifacts\\soc125_field_accepted_20261023\\d750_b044_lcd_touch_integration.sbit"
+      },
+      "d750_b044_lcd_touch_integration_pnr.adf": {
+        "bytes": 21813565,
+        "sha256": "79c9c651b82499b2ed731da7af6e3a7abce5d40c5f019edaf68919c7ad89df52",
+        "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\artifacts\\soc125_field_accepted_20261023\\d750_b044_lcd_touch_integration_pnr.adf"
+      },
+      "loader.bin": {
+        "bytes": 16193,
+        "sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+        "load_address": "0x00000000",
+        "entry": "0x00002000",
+        "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\artifacts\\soc125_field_accepted_20261023\\loader.bin"
+      },
+      "gui125_r4.bin": {
+        "bytes": 132060,
+        "sha256": "2e4d1ff2360787dce0614257657ce1e41ed71c7dc403663d10d6a28e9b7a0ab5",
+        "format": "XSFWDDR1 bundle containing SRAM loader and DDR application; do not send as raw DDR bytes",
+        "application_entry": "0x84300000",
+        "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\artifacts\\soc125_field_accepted_20261023\\gui125_r4.bin"
+      }
+    },
+    "current_c10_worktree_is_not_v1_source_snapshot": [
+      "snapshot/npu/integration/npu50_pll.v",
+      "snapshot/npu/tests/shared_dma_fixture.sv",
+      "snapshot/source/colorbar2hdmi_ddr_test_125.sv",
+      "snapshot/source/soc/soc_address_map.h",
+      "snapshot/source/soc/soc_address_map.vh",
+      "snapshot/source/soc/soc_irq_controller.v",
+      "snapshot/source/soc/soc_machine_timer.v"
+    ],
+    "preferred_health_check": "Use frozen accepted bitstream/loader; never rebuild from the C10-modified project source."
+  },
+  "cpu175": {
+    "bitstream": "A:\\PDS-D750-lab-20261020\\real175-seed2-decon0-route-h20-10\\prj_tasks\\pnr_1\\generate_bitstream\\colorbar2hdmi_ddr_test.sbit",
+    "sha256": "3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3",
+    "qualification": "Separate historical CPU/CoreMark board reference. No inherited C10 status.",
+    "board_reference": {
+      "qualification": "BOARD_AND_PNR_VERIFIED_IN_SEPARATE_PROJECT",
+      "run": "real175-seed2-decon0-route-h20-10",
+      "pll_output_hz_measured": 175014607,
+      "pds_estimated_fmax_hz": 177611000,
+      "slow_setup_slack_ns": 0.084,
+      "minimum_setup_slack_ns": 0.015,
+      "minimum_hold_slack_ns": 0.008,
+      "coremark_per_mhz_performance": 5.351276755,
+      "coremark_per_mhz_validation": 5.325321794,
+      "bitstream_sha256": "3ed5eb78f6299e6759d26742ea4a6b84cdc6d808a352cdbb091a0aca0f078ac3",
+      "cpu175_pll_sha256": "803dd8c8298069b8658b86bdb51cbc942617c51dd5090b946c7b236fb497f4d3"
+    }
+  },
+  "rc2": {
+    "pins": [
+      {
+        "port": "sdcmd",
+        "pad": "H14",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sddat[0]",
+        "pad": "F18",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxctrl",
+        "pad": "H16",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[6]",
+        "pad": "C17",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxd[1]",
+        "pad": "E16",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[4]",
+        "pad": "A17",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxd[3]",
+        "pad": "B19",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sys_clk",
+        "pad": "D18",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxc",
+        "pad": "D19",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txd[0]",
+        "pad": "E20",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txd[2]",
+        "pad": "C21",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_mdio",
+        "pad": "E21",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "rst_in",
+        "pad": "C22",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "uart_txd",
+        "pad": "C24",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sddat[2]",
+        "pad": "H17",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sddat[3]",
+        "pad": "H15",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sdclk",
+        "pad": "F19",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "sddat[1]",
+        "pad": "F20",
+        "bank": "BANKL3",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txc",
+        "pad": "G16",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[7]",
+        "pad": "B17",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxd[0]",
+        "pad": "D16",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[5]",
+        "pad": "A18",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_rxd[2]",
+        "pad": "A19",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[3]",
+        "pad": "E18",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[1]",
+        "pad": "C18",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[2]",
+        "pad": "C19",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txctrl",
+        "pad": "D20",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "led[0]",
+        "pad": "A20",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txd[1]",
+        "pad": "B21",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_txd[3]",
+        "pad": "D21",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "phy0_mdc",
+        "pad": "A25",
+        "bank": "BANKL3",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "uart_rxd",
+        "pad": "B24",
+        "bank": "BANKL3",
+        "direction": "input",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "hd_scl",
+        "pad": "K22",
+        "bank": "BANKL4",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "rstn_out",
+        "pad": "G25",
+        "bank": "BANKL4",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "hd_sda",
+        "pad": "K23",
+        "bank": "BANKL4",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[6]",
+        "pad": "K25",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[4]",
+        "pad": "L24",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[2]",
+        "pad": "L22",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[4]",
+        "pad": "M21",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[0]",
+        "pad": "N21",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[2]",
+        "pad": "P20",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[6]",
+        "pad": "N23",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[0]",
+        "pad": "P19",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[4]",
+        "pad": "P23",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "hs_out",
+        "pad": "R20",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[2]",
+        "pad": "R25",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "pixclk_out",
+        "pad": "T24",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[7]",
+        "pad": "T22",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[7]",
+        "pad": "P16",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[5]",
+        "pad": "N18",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[5]",
+        "pad": "K26",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[3]",
+        "pad": "L25",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "r_out[1]",
+        "pad": "L23",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[3]",
+        "pad": "M22",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[7]",
+        "pad": "N22",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[1]",
+        "pad": "P21",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[5]",
+        "pad": "N24",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "de_out",
+        "pad": "N19",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[3]",
+        "pad": "P24",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "vs_out",
+        "pad": "R21",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[1]",
+        "pad": "P25",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "g_out[0]",
+        "pad": "T25",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "b_out[6]",
+        "pad": "R22",
+        "bank": "BANKL5",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_dc",
+        "pad": "W26",
+        "bank": "BANKL6",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_blk",
+        "pad": "AC26",
+        "bank": "BANKL6",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "touch_scl",
+        "pad": "AA25",
+        "bank": "BANKL6",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "touch_sda",
+        "pad": "W24",
+        "bank": "BANKL6",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[7]",
+        "pad": "V22",
+        "bank": "BANKL6",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_cs",
+        "pad": "U19",
+        "bank": "BANKL6",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_res",
+        "pad": "U16",
+        "bank": "BANKL6",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[1]",
+        "pad": "AC23",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[0]",
+        "pad": "AD26",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[5]",
+        "pad": "AF20",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[4]",
+        "pad": "AE20",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[6]",
+        "pad": "AB20",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "touch_int",
+        "pad": "AD19",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[3]",
+        "pad": "AF18",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_rd",
+        "pad": "AF17",
+        "bank": "BANKL7",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_wr",
+        "pad": "AD17",
+        "bank": "BANKL7",
+        "direction": "output",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "lcd_d[2]",
+        "pad": "W15",
+        "bank": "BANKL7",
+        "direction": "inout",
+        "io_standard": "LVCMOS33",
+        "vccio": "3.3"
+      },
+      {
+        "port": "mem_dq[13]",
+        "pad": "E6",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[10]",
+        "pad": "H8",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs[1]",
+        "pad": "H7",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[9]",
+        "pad": "F8",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[8]",
+        "pad": "H6",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[14]",
+        "pad": "H9",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[1]",
+        "pad": "J6",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[3]",
+        "pad": "L8",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs[0]",
+        "pad": "J4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[5]",
+        "pad": "K7",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[4]",
+        "pad": "G4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[0]",
+        "pad": "G5",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[17]",
+        "pad": "D4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs[2]",
+        "pad": "B5",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[22]",
+        "pad": "B4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[23]",
+        "pad": "D3",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[21]",
+        "pad": "F3",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[31]",
+        "pad": "C2",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[29]",
+        "pad": "A3",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs[3]",
+        "pad": "C1",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[24]",
+        "pad": "F2",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[28]",
+        "pad": "E1",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[30]",
+        "pad": "G2",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[11]",
+        "pad": "D6",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[12]",
+        "pad": "G8",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs_n[1]",
+        "pad": "G7",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dm[1]",
+        "pad": "F7",
+        "bank": "BANKR4",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[15]",
+        "pad": "G6",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[7]",
+        "pad": "J5",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs_n[0]",
+        "pad": "H4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dm[0]",
+        "pad": "K6",
+        "bank": "BANKR4",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[6]",
+        "pad": "F4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[2]",
+        "pad": "F5",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dm[2]",
+        "pad": "D5",
+        "bank": "BANKR4",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[16]",
+        "pad": "C4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs_n[2]",
+        "pad": "A5",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[18]",
+        "pad": "A4",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[20]",
+        "pad": "C3",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[19]",
+        "pad": "E3",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[27]",
+        "pad": "A2",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dqs_n[3]",
+        "pad": "B1",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dm[3]",
+        "pad": "E2",
+        "bank": "BANKR4",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[25]",
+        "pad": "D1",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_dq[26]",
+        "pad": "G1",
+        "bank": "BANKR4",
+        "direction": "inout",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[7]",
+        "pad": "K1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[1]",
+        "pad": "L3",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[14]",
+        "pad": "N1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_odt",
+        "pad": "H2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[13]",
+        "pad": "M2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "clk_p",
+        "pad": "N3",
+        "bank": "BANKR5",
+        "direction": "input",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ba[0]",
+        "pad": "P4",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_cke",
+        "pad": "R1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[12]",
+        "pad": "T4",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[4]",
+        "pad": "T2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[8]",
+        "pad": "U2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ras_n",
+        "pad": "P6",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ba[2]",
+        "pad": "T5",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ck",
+        "pad": "U6",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_we_n",
+        "pad": "T8",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[0]",
+        "pad": "J1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[9]",
+        "pad": "K2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[5]",
+        "pad": "M1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_rst_n",
+        "pad": "H1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[2]",
+        "pad": "L2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "clk_n",
+        "pad": "N2",
+        "bank": "BANKR5",
+        "direction": "input",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[3]",
+        "pad": "P3",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_cs_n",
+        "pad": "N4",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[11]",
+        "pad": "P1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[10]",
+        "pad": "T3",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ba[1]",
+        "pad": "R2",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_a[6]",
+        "pad": "U1",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_ck_n",
+        "pad": "U5",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15D_I",
+        "vccio": "1.5"
+      },
+      {
+        "port": "mem_cas_n",
+        "pad": "T7",
+        "bank": "BANKR5",
+        "direction": "output",
+        "io_standard": "HSTL15_I",
+        "vccio": "1.5"
+      }
+    ],
+    "pin_constraint_sources": {
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc": "854734c87269a9f43c0d5e51b3bcd6b3fba8a7eaee1defaa53eb371ec0c5fad2",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\D635_GSHARE_DECONGESTION.fdc": "9076dc0164310ae35dcf90d01c64e16b2c5268d12befad306d0824718cc1caaf",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\lcd_touch_pins.fdc": "808bd59274f97d36a58c8424521d1e08be230df21ed247bdf74bba4d9cad1ed5"
+    },
+    "physical_pin_report_sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+    "bank_voltage_qualification": "Configured IO standard/VCCIO only. Actual rails/revision not freshly measured.",
+    "resources": {
+      "lut": 55672.0,
+      "ff": 49200.0,
+      "lutram": 5501.0,
+      "drm": 241.5,
+      "apm": 156.0
+    }
+  },
+  "hardware_accessed": false,
+  "programming_mode": "Future authorized volatile JTAG SRAM only; no Flash/SD write or cfg_reset_fpga in this audit."
+}

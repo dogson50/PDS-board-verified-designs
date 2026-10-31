@@ -1,0 +1,485 @@
+{
+  "status": "PASS_REAL_RC2_CPU_SRAM_UART_DDR_COMPONENT_NOT_BOARD",
+  "steps": {
+    "firmware": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O2",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-T",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/link.ld",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/start.S",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/smoke.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/smoke.elf"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T22:11:36.499119+08:00",
+      "exit_code": 0,
+      "seconds": 0.781,
+      "log_sha256": "76bb4377476b84c8a55c11a243f07f6c35d5900e1ce2a3921f338517778aa5ce"
+    },
+    "image": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/smoke.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/first_smoke_r1/smoke.bin"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T22:11:37.290095+08:00",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "library": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T22:13:52.158150+08:00",
+      "exit_code": 0,
+      "seconds": 0.063,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "+incdir+A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\include",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke_ddr_fixture.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\tb_rc2_smoke.sv"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T22:18:12.142709+08:00",
+      "exit_code": 0,
+      "seconds": 0.078,
+      "log_sha256": "23fe86d9e16a791cfedb18619ab993ac433527639591832a0d76616b0d3d6659"
+    },
+    "run": {
+      "status": "FAIL_TOOL_EXIT",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "-L",
+        "work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "work.tb_rc2_smoke",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run.do"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-31T22:18:12.227280+08:00",
+      "exit_code": 3,
+      "seconds": 30.125,
+      "log_sha256": "39002cac75e0756a983a168d6579565bdd9a91dedee77b93f7dec99f6641c30b"
+    }
+  },
+  "files": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\compile.json": "b424c6770236ccc0f1204c600a7ce0c09896900d50614cf4e03c39a3fb5eb99d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\compile.log": "23fe86d9e16a791cfedb18619ab993ac433527639591832a0d76616b0d3d6659",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\expected_uart.memh": "86aca6d0cd17bfbda7848581f85303dc599395f2361e298864dfa2c67389380b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\firmware.json": "e611e6da5b7188ab6193c5fd25c505738cef85b49607a28ca2d653d39cdabb72",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\firmware.log": "76bb4377476b84c8a55c11a243f07f6c35d5900e1ce2a3921f338517778aa5ce",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\image.json": "c18da86a9ffeaa1e9008bb7da3d6ad6809676ccf387977c0b0f36ba4d1a8ae57",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\image.log": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\library.json": "8db5fecbeb8c5566e6813947ad73ed7695e8c676957c4d55775fef4a44e92e53",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\link.ld": "0989592bfdc5d9d5207fe44993c89e8b198a1b6f564587bff832e33ec8275458",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\qualification.done": "464bbbdeaabeba0d014e1047ec691e5cf37d5d75f8decfb941dc8b51abd8bf64",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run.do": "960c3fea0d733d2a087391331fe4750b336a2b13df202843a432c3eee7d1113d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run.json": "79a64d764d815c204c72400a2b4a4346d157369754552d7d52486e99fcad9672",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run.log": "39002cac75e0756a983a168d6579565bdd9a91dedee77b93f7dec99f6641c30b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run_first_temp_failure.json": "d1871b97cd0cb674e538043f800514664486f4e39fb778e446eea6f1b2d7d3ec",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\run_first_temp_failure.log": "fd854631ef1098c838c18b03c47218aacca26cdd7981f5e58e2b438e72274ac3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.bin": "2373aa59688c06038bbf8dda526bd070c588d511a4af8c40b5adbf2b93ca45e5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.c": "bf05f8ec0fcffa96915ddfba3065373145d7667869f3e9d3624a1bb40112a328",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.elf": "3fa7f4117f930c65a97c7107f7caf97a882c3254d2f86d272d1f75ae40202f6d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.memh": "fc1868530cb069ba69e35468e3e3952e95612a70bd609a63546ad043ce4ed85d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke_ddr_fixture.sv": "a0bc886b047a88c95a28a556303cbcb2dfc4d1e6afbbfbecfdf0cc13c2deb70f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke_uart.bin": "cafc5a3b5fac3b8b509bd87086eb8959fb0bcf1a8911f1380b239dafb3c5c170",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\SOURCE_LIBRARY_AUDIT.json": "072b0aed6dade019d6c79d92c79019d3de74324dcc133de266cb40cc09f151b6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\start.S": "3bd903e098ff75606c27423be7104312357ee305cbf69e6d0c9241ba4ca94088",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\tb_rc2_smoke.sv": "34b4f5fcb499aa57fb043b03c4d452d17f9279bec0ffcfd4b201a531619f3e52",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\transcript": "6e63ce0a109864fce2f6b4d21a99aed8f5811155705c1729f88a68bb55b440ff",
+    "experiments\\vision_video\\first_smoke.py": "bbe23d1162874a3d14fc6ae2d14c155895c08f9120441fda8617411cc01d2448",
+    "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\tools\\build_soc_bringup.py": "b3960e16d264ae6a23306ce1e2bdcc174c3f85bf54e60347961de0078d59af7b"
+  },
+  "compiled_cpu_source_identity": {
+    "sources": [
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi32_async_cdc.v",
+        "sha256": "f4ad0c1fca1840139c82cfdb0412fbdb6f182f166c8e64f3561faa92ae0b22cb",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi32_async_cdc.v",
+        "compiled_sha256": "2bca7dfe422a87e3a0ce76e2f5a07658d952b271570bf9c83c1ae983447dcd85",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\cpu_axi_quiesce_ctrl.v",
+        "sha256": "8edc312fe100847729430bec88ed348731b1ef1625df72147909eb26a8f9d530",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\cpu_axi_quiesce_ctrl.v",
+        "compiled_sha256": "7e7df2de5d6ff5b19299c07ea388b757c065327e3e7c48fa94e73d609913b2bc",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\l2_axi_unified.v",
+        "sha256": "e86fe4345403e2e255c6cb373bc3707403ecc18fd5a512821348e647ea21d534",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\l2_axi_unified.v",
+        "compiled_sha256": "4de62ea3cd43b922d621305d6afc6e47d186db1dfdee65e30037b248c1affd48",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\l2_cache_core.v",
+        "sha256": "3c868f8ade87cd9afe38bc4368b3949c38d4239974c0eaa0f5644c40642dd8f3",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\l2_cache_core.v",
+        "compiled_sha256": "75d42483409e34377665f1a422f78f29457cea5fd08f6f1b642b651bcb9a90e9",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\l2_line_axi_bridge.v",
+        "sha256": "ec3770e4b6d3349d6cadc5c34c9a9ab5d7ed31d42987b803a8fd10a4155854d4",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\l2_line_axi_bridge.v",
+        "compiled_sha256": "49ae057d8d56aa1d4a31d8ca47ce8b5ec57fdf34143f36d50beacbac24572a8f",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\D2elAxiMerge.v",
+        "sha256": "eb2d51e36573e2be221b147723ce47b9328e11292537b35953a3e6a62714a154",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\D2elAxiMerge.v",
+        "compiled_sha256": "25d7e00c6cb5bfc82279fac900ff0d8e49d904ae3cdcc3f6cfba491ebfa09c28",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\D2elCpuAxi.sv",
+        "sha256": "c40a49542275ceeaa6c4ba1f25b21379693bf745ca05a48d5d3ac09a71dba5e3",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\D2elCpuAxi.sv",
+        "compiled_sha256": "5215c57ac7bcb50b7a457534ee49ee7c4d2d23fbb89e4ae30bf455815b3dfd79",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\VexiiRiscv.v",
+        "sha256": "f4f11cd3b093037e0e75eb734b03cdf8602d54e5dbd2354b549817187f6b0ab6",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\VexiiRiscv.v",
+        "compiled_sha256": "f23eba417800be32f4f0201f7618c06197e17edbee2c0edeb820e04ae3b8fd46",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\d2el_axi64_l2_bridge.sv",
+        "sha256": "9f959f89e3b04b1c635a86992ef65e37bb0b4c343410070fc208649633bcf97e",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\d2el_axi64_l2_bridge.sv",
+        "compiled_sha256": "460bef0952a6f3250f99fe4c641327423417490c7fa014877020b75001400b7a",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\d2el_l2_maint_csr.sv",
+        "sha256": "814e8e5c435125affaf88ac23e1b42fbc1f77ac0befefc67d5652634093d5439",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\d2el_l2_maint_csr.sv",
+        "compiled_sha256": "cf3aebc70831f8fd8f0c2fd3ab04d48244854901da7e9cca7406cca4132c4687",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\Dmemory_subsystem.v",
+        "sha256": "b252e234e403a3e4558e6931ffac3058de04327015fee4c751da6bcd4f2de2e4",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\Dmemory_subsystem.v",
+        "compiled_sha256": "9f2954ed1f75ca8a742dcccf6d0508f8a0562bf98c54ad736750f41884a61d00",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\Imemory_subsystem.v",
+        "sha256": "fb0c45a73f6237266dd7f7d964cce99212833c63797a056bcd201e2569e1fe80",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\Imemory_subsystem.v",
+        "compiled_sha256": "fa8b5e29c095f5fc27b5921949f1d71c0d513f585b25682395a92c36a1363c6e",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi32_dma_axis_adapter.v",
+        "sha256": "1e81926950016f5f71146db18f34f5ad6154e238d3c6679e98fbfcbeaf3c370d",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi32_dma_axis_adapter.v",
+        "compiled_sha256": "a4fb948a896f18c7084ae395122fe9c63c29b1a9119fd8e1cde851111c02dea9",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi32_loader_write_adapter.v",
+        "sha256": "d0f747e5d79a27f18a5c1df68b686befced59d932142b52796bbd492133a4078",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi32_loader_write_adapter.v",
+        "compiled_sha256": "461f9f81b13c2146d45ed6009e8ae8032fcfac025141ae98943782d992cb328e",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi32_sync_drain_port.v",
+        "sha256": "9f1db17496f94cf2634a1baa87da228fc239fa4b4859b3820fbcd929580d14ea",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi32_sync_drain_port.v",
+        "compiled_sha256": "91347eade3e6ca4b52e6991d0001e040018d5c640ba53148f02cd2492c07cc5e",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\cpu_ddr_storage_subsystem.v",
+        "sha256": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\cpu_ddr_storage_subsystem.v",
+        "compiled_sha256": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_axi_addr_decoder.v",
+        "sha256": "b2959e0171d7b0e1765d85f0c4177bd86ff948108ce5c8cc6bbc765b784c9e15",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_axi_addr_decoder.v",
+        "compiled_sha256": "1b04c55683e9b31130952a1b4731dff04be24e2f0d5b2ba1f602ef6882e1e71b",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_axi_master_mux.v",
+        "sha256": "0d8971dd39cf2552c95f12038a9ca3ee3925885b9764b71cf11b0c888aa90314",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_axi_master_mux.v",
+        "compiled_sha256": "e4fecc3c85c3f08c1aaa8b065c81857696092da689a45636aff05666aa11fbf2",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_boot_sram.v",
+        "sha256": "b6c49cf8d796f46ea007ff0b72429ff8b9a9a2dcc8f2ceeedc115f1ad1e16dfb",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_boot_sram.v",
+        "compiled_sha256": "d4a2ad3b3686f58fcda9c283876e75cb45286df15f9a9864da2e8d0f5ef3d406",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_interconnect.v",
+        "sha256": "5e44d7acec57423f3a03d5f38c6e51b0a5b223c694707a39a49558cd1e346d6e",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_interconnect.v",
+        "compiled_sha256": "1aef3b2f3d409614e6d0bef92aea875e91e21dc383f1f97d1657fa4a7a31d113",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_peripheral_subsystem.v",
+        "sha256": "950bfe1f269f7b88b49ffabc26ceeb2882d7bbc8472a33f6d9ca92047d6b5615",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_peripheral_subsystem.v",
+        "compiled_sha256": "950bfe1f269f7b88b49ffabc26ceeb2882d7bbc8472a33f6d9ca92047d6b5615",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_uart_axi.v",
+        "sha256": "b2b1f081fd939cc4de4f390091c9bf753978818978e875958522c541ab111b92",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_uart_axi.v",
+        "compiled_sha256": "5ac9190904d03ba6123bc19dd9e7bc855e4eff8b44dbb79968c00a6ba4416430",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uart_loader.v",
+        "sha256": "75afc0261f14e3673262733869b12f626cc7050a820c00322564e494b3d096b4",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uart_loader.v",
+        "compiled_sha256": "ce08479761789570aef58c708be244c8ba2f15aa5a9631731a6f7273ffdfc5e1",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uart_remote_entry.v",
+        "sha256": "0eaa486c348d4dcdfd405fdde86acd6b5834f877641bc516dcb928a38aa9736a",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uart_remote_entry.v",
+        "compiled_sha256": "049bf07344d075b6f88b55b07b1843efdde82e4e2c183b8c4172aaac48468609",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uart_rx_phy.v",
+        "sha256": "10dcfd8be1614d0bf2d28064f51645de1b20ba363b60ac0ee913edd5c10f66b4",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uart_rx_phy.v",
+        "compiled_sha256": "c15631e65c4f4be19f619c34a02adac60a6ff2d2fb8f675b6bdf1aa65c6141ca",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uart_tx_arbiter.v",
+        "sha256": "1fc55fba6ae1134e6d0d89600cc791e1bfe2fb3d49054572675723e182ee2e28",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uart_tx_arbiter.v",
+        "compiled_sha256": "3478c03dbe2f3062f3a53e25410af4b6a6c110f8b5a5e1fa1fe88c753ec6c647",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uart_tx_phy.v",
+        "sha256": "915167ba16e2c1e120b731c3f6c4134c45469a6dd998a1e54d08c570a0ba4ec4",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uart_tx_phy.v",
+        "compiled_sha256": "70bcd7171d7e2e53982262d4e2c1d24bd6d0443bed799873b78d17c649266315",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_machine_timer.v",
+        "sha256": "52d622651912a9dfda60b9c8d2b23cfe7523eaa812faa30cc7cc6ec3490aecce",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_machine_timer.v",
+        "compiled_sha256": "b9968409aa0449eeefc41afa5b19bf0fdb13f7983eed88713d1d76777eaeb15e",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_touch_irq.v",
+        "sha256": "f7d60591690e1ff7d137fd7fca77acdaea619d7afe2bee212f4e122b062b7b57",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_touch_irq.v",
+        "compiled_sha256": "f1448dd9c7443d00f2e980d4e5c46c630dbd6a0c01aae7008039fa6415fdc046",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\soc_irq_controller.v",
+        "sha256": "71f7de26402f179254bea593da7897c975c0f93ebb3fc31d0ec2af6aa0085d44",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\soc_irq_controller.v",
+        "compiled_sha256": "2d77946a47ec97db3bf4cae0f18f815e36970dcc2b2491e60d00c69b3eebe3c2",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+        "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\DMA4DDR_ctrl_v1.v",
+        "compiled_sha256": "292a04fd8b4bc9660f1c7aabeebb1c3adefd6e62355819f590b510ff84c68474",
+        "comparison": "Different RC2 module: freshly compile and override old library"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uiFDMA.v",
+        "sha256": "84b8b72fb11bbda33fbf3e8c238f79c12a2a3de74d315903879498a0987d5e6f",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uiFDMA.v",
+        "compiled_sha256": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFOdma_v1.v",
+        "sha256": "e9919858722335b1d4dc9e5908e3f6402fcbd215bb087e842af9c625ee7cae32",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v",
+        "compiled_sha256": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFOdma_v1.v",
+        "sha256": "1a9ee47983dad55ca1107a74d5679577569a8c35d528c5d53edaecba0cb7a95b",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFOdma_v1.v",
+        "compiled_sha256": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\sfifo.v",
+        "sha256": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v",
+        "compiled_sha256": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\dma_stream_packer.v",
+        "sha256": "a9530f5479f24fd88afd2c83657d9b6f15f284b3d78d9bc5dcdcd2504e4c6781",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v",
+        "compiled_sha256": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\uisetvbuf.v",
+        "sha256": "aa709d588b5d699de1604561c9b54dc1ae8cfc95ae6cffe37d5430fdfb06e4d2",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\uisetvbuf.v",
+        "compiled_sha256": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+        "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFO_VIDEO.v",
+        "compiled_sha256": "7511a59e60ebd0b11b22580b8f2c6ced289a8e6021bc79569cab4d6b48be5b58",
+        "comparison": "Different RC2 module: freshly compile and override old library"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+        "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\RFIFO_VIDEO.v",
+        "compiled_sha256": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\AXI2SD.v",
+        "sha256": "4dc514ae4fb72366f4372fb036c72aa8ce3832f4d0ac82780d35048ae7a193d7",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\AXI2SD.v",
+        "compiled_sha256": "f7a2a8dc47e00beed8069323f074aaee82eac6b4ca376617214961591745619d",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\sd_sectors_high.v",
+        "sha256": "e0c98f5c743b4d3029dd26331397bde3d73a1f70c5bcbcb3a46e76c7bf53c61f",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sd_sectors_high.v",
+        "compiled_sha256": "45d57b6879319140749bd4c790694ae83bbb23d7a14fcf375c58f5c8a3e9fec2",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\sdcmd_ctrl.v",
+        "sha256": "d5edf0950da03c2273f51f3743d0561762e70e95cdb70dfee6f0f500f6ca3dac",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sdcmd_ctrl.v",
+        "compiled_sha256": "90788b8b00a9bd8362f097aebffd2d0f415e9275f489cabe388cb2de5ace80b1",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\sd_dma_axis_writer.v",
+        "sha256": "6287cf802eb3d5388957dea11a7c4d28222d626cdb878af33c4b88a1cbc25900",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sd_dma_axis_writer.v",
+        "compiled_sha256": "dbf528f815bc14d051ef7cc3f406ba44375192831aa85f7595e5addbafe9d407",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi_cdc_channel.sv",
+        "sha256": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\axi_cdc_channel.sv",
+        "compiled_sha256": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      },
+      {
+        "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\async_fifo_gray.sv",
+        "sha256": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+        "compiled_source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\async_fifo_gray.sv",
+        "compiled_sha256": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+        "comparison": "Exact text, normalized CRLF/LF and UTF8 BOM only"
+      }
+    ],
+    "fresh_modules": [
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v"
+    ],
+    "initial_strict_rejections": [
+      "Byte SHA rejected CRLF/LF-only axi32_async_cdc difference before simulation",
+      "Text comparison rejected real DMA4DDR/WFIFO_VIDEO video error-path changes; these require fresh candidate compilation, not inherited RC1 modules"
+    ]
+  },
+  "terminal": {
+    "cycles": 718964,
+    "fetches": 24,
+    "aw": 2048,
+    "ar": 2048,
+    "b": 2048,
+    "uart_bytes": 61,
+    "simulator_exit_code": 3,
+    "collection": "Read-only completed final marker + exact61 UART bytes + zero simulator errors + physical bytes/guards/B-drain assertions. First onbreak handler also returned3 on $finish; archived raw code retained. Future wrapper distinguishes the unique final marker. No simulation rerun to change exit code."
+  },
+  "image": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.bin",
+  "load_address": "0x2000",
+  "cpu_hz": 125000000,
+  "ddr_cpu": "0x90020000..0x90020fff",
+  "ddr_local": "0x10020000..0x10020fff",
+  "expected_final_crc32": "48715463",
+  "uart": "RC2_SMOKE_BEGIN\r\nRC2_SMOKE_PASS bytes=00001000 crc=48715463\r\n",
+  "scope": "Exact candidate CPU/Cache/UART/shared DMA, two4KiB patterns, uncached CPU readback and independent physical bytes/guards/B-drain. SRAM image installed as simulated INIT solely for entry test; actual UART loader transaction and original Boot-to-app NOT exercised. No SD, NPU start, video, PHY or BOARD qualification.",
+  "board_mutation": false
+}

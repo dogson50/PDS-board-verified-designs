@@ -1,8 +1,29 @@
 ﻿{
-  "updated_at": "2026-10-31T19:51:00+08:00",
+  "updated_at": "2026-10-31T22:24:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "RC2_JOINT_CONTINUOUS_DELIVERY_VERIFIED_EXTERNAL_IO_BLOCKED_RC1_FROZEN",
+  "phase": "FIRST_BOARD_READINESS_HDMI_REPAIRED_ROUTE_STA_AND_SRAM_SMOKE_COMPLETE_NO_BOARD_ACCESS",
+  "board_readiness": {
+    "authorization":"Latest user first-controlled-board task; no resumed long-term Goal",
+    "ssh":"PASS_READ_ONLY_xj_desktop@xiaojun.tail1d9244.ts.net",
+    "usb_uart":"CP210X_COM7_AND_FTDI_PRESENT_OK; no UART open or fresh921600 traffic test",
+    "jtag_power_occupancy":"NOT_CONFIRMED; existing PDS/NPU Python processes, lock file present, no exclusive lease or permission",
+    "frozen_health":"PASS_V1_BRANCH526_SOURCE_INPUTS_ACCEPTED_BINARIES_REMOTE_BIT_SHA_CPU175_BIT_SHA",
+    "rc2_pins":"PASS153_UNIQUE_ACTUAL_PADS_CONFIGURED_IO_STANDARD_AND_VCCIO; not fresh physical rail measurement",
+    "hdmi_actual_event":"HISTORICAL_ORIGINAL_RC2_DIAGNOSIS:27of27 Slow/Fast Setup/Hold; setup11.000/11.462ns,hold-2.102/-1.692ns. Diagnostic clock_fall selected physical rising event of retained inverted reference. Repaired candidate results are hdmi_repaired; original evidence retained",
+    "phase_repair":"KEEP_rc2_hdmi_centered_r1; OWN_SYNTH_INIT_MAP_PLACE_ROUTE_OPTIMIZE_EXPLICIT_SLOW_FAST_COMPLETE. LUT55603 FF48335 DRM241.5 APM156 LUTRAM5501; actual mapped LUT1 inverter matches generated invert clock. Both tools2x720p sampling/OSD PASS, original same-phase negative rejected. Original RC1/RC2 unchanged",
+    "placement":{"seed":5,"decongestion":1,"worst_percent":258.06,"over100":44,"over200":9,"wirelength":738328,"baseline_worst_percent":279.47,"baseline_over100":50,"baseline_over200":8,"baseline_wirelength":823868},
+    "route":{"routed_nets":96337,"total_nets":96337,"unrouted":0,"overused":0,"seconds":265.938,"hold_optimize_seconds":91.515},
+    "hdmi_repaired":"PASS27X4; Slow setup/hold5.549/3.117ns,Fast5.146/4.591ns; actual rising SDR sample,6.734ns requirement, no HDMI exceptions. Unchanged1.379/-0.720ns includes unverified+/-0.5ns PCB allowance; not PCB signoff",
+    "internal_sta":"PASS_ALL_REPORTED_SLOW_FAST_SETUP_HOLD_RECOVERY_REMOVAL_MPW_SKEW_AND_CDC_COVERAGE; CPU/NPU slowSetup0.513/1.004ns,fastHold0.027/0.021ns.14 stale synth RAM aliases classified; strict initial rejection retained, completed reports collected without rerun",
+    "first_smoke":"PASS_REAL_RC2_CPU_SRAM_UART_DDR_COMPONENT;718964cycles,24fetches,AW/AR/B2048/2048/2048,61actualUARTbytes,CRC48715463,physicalbytes/guards/Bdrain. SRAM simulation INIT installs diagnostic, not originalBoot-to-app or actualUARTloader/SD/NPU/BOARD. Final simulator exit3 from original onbreak on normal finish retained; explicit final proof/zero errors strictly collected",
+    "first_test_scope":"Frozen V1 health check ready offline; actualJTAG/power/UART require user AND occupant permission. New RC2 SRAM diagnostic ready; newbitstream not generated pending final legality/DRC disposition and actualboard/DDR compatibility. Ethernet excluded,6mappedTXoutputs constant0,keep cable disconnected; noRGMII signoff",
+    "evidence":"evidence/C10_RC2_BOARD_READINESS_20261031",
+    "candidate_evidence":"evidence/C10_RC2_HDMI_CENTERED_20261031",
+    "bitstream":"NOT_GENERATED",
+    "active_run":null,
+    "board_mutation":false
+  },
   "video_delivery": {
     "status":"KEEP_RC2_ROUTE_INTERNAL_REPORTED_SLOW_FAST_AND_CPU_R0_HDMI_CONTINUOUS_PASS_EXTERNAL_IO_AUDIT_COMPLETE_BLOCKED",
     "authorization":"2026-10-31 latest user reply; no active long-term Goal",
@@ -26,7 +47,7 @@
     "actual_r0_scanout":"PASS_MODELSIM_VERILATOR_W0_AXI_DDR_R0_HDMI_OSD_THREE_RASTERS; CPU detection records replayed only, not same-run CPU/HDMI qualification",
     "board":"NOT_AUTHORIZED"
   },
-  "state_authority": {"current":"video_delivery","frozen_history_sections":["unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Historical records remain scoped to their original RTL/firmware. RC1 frozen; RC2 has its own synthesis/Place/Route/reported internal Slow/Fast qualification; external IO/independent DRC are open. Application-entry CPU simulation and the separate Boot UART prefix are not Boot-to-application or BOARD PASS."},
+  "state_authority": {"current":"board_readiness","frozen_history_sections":["video_delivery","unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Latest first-board authorization governs. Original RC1/RC2 and three-frame qualification retained; new physical phase repair has no inherited route/STA. Application-entry CPU simulation and separate Boot UART prefix are not Boot-to-application or BOARD PASS."},
   "unified_rc": {
     "status":"KEEP_ROUTED_RC_EXTERNAL_IO_DRC_AND_DEPLOYMENT_BLOCKED",
     "external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1",

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_readout_osd",
+        "--Mdir",
+        "/tmp/c10-phase_verilator_r3-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/hdmi_readout.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/vision_detection_osd.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3/tb_readout_osd.sv"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T21:31:50.096776+08:00",
+      "exit_code": 0,
+      "seconds": 4.188,
+      "log_sha256": "31fdc70c79c7416ba2cd838fde7a2981bc56957020389524fffa07aab250a08c"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_hdmi_centered_r1/phase_verilator_r3",
+        "--",
+        "/tmp/c10-phase_verilator_r3-obj/Vtb_readout_osd"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T21:31:54.308144+08:00",
+      "exit_code": 0,
+      "seconds": 5.578,
+      "log_sha256": "a16f40957a391d9733c4c723b2f199d6bad34a93dd0f1a82d375f35ece6bac46"
+    }
+  ],
+  "scope": "Actual production readout/OSD, two complete720p rasters, physical forwarded-clock expression extracted from candidate top. Sampled pixels and SDR edge setup/hold; ideal RTL delays, not routed STA.",
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_verilator_r3\\hdmi_readout.sv": "018d4b7a62b39f6dea9c37b4bfc2d87260166c1e774a184990871426a5c09dbf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_verilator_r3\\vision_detection_osd.sv": "b9a1cda5d0aefdf75afb98465761140435b233f7d2d9b940ff26366d19596a5d",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\phase_verilator_r3\\tb_readout_osd.sv": "99bcc359edc9e382279cedb4ee83bc40ef2b21e22fe23738780073a60197ca0d"
+  }
+}
