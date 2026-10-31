@@ -2,7 +2,7 @@
 
 ## 2026-10-31：视频DDR直读原型
 
-RC1完整冻结。隔离`vision_video_r1`新增W0格式直读器与三域帧租约，两工具定向通过：每帧230400 RGB pairs/1843200B/360行/3600 native bursts，覆盖两种不同RGB565展开输入、背压、4KiB、坏keep/last、读错、超时、非法bank和中途复位。租约复用真实`pc_w0_admission`，验证延迟提交/abort ACK、错误帧拒绝、稳定frame ID与NPU复位fail-closed；W0完成事件仍由bench驱动，尚非实际视频写入闭环。原RGB888 Full74数值资格不自动转给RGB565图像。下一步接真实W0响应错误与结果OSD；RC2尚未建立。证据`C10_VIDEO_DDR_20261031`。
+RC1完整冻结。隔离`vision_video_r1`已完成两工具实际W0→AXI DDR→帧租约→共享DMA→新32bit reader→原letterbox/量化/TILE4的两帧验证，每帧921600视频像素、409600预处理像素、7200AW/B及3600AR，输入数据来自W0真实事务而非DDR预填。组件覆盖4KiB、背压、坏keep/last、读错/超时/非法bank、中途复位、延迟最终B和abort ACK。新增整帧sticky BRESP错误可拒绝中间burst失败；新8框OSD的裁剪/原子帧边界更新/空结果清框两工具通过，但尚非CPU/NPU真实结果连接。新增reader+lease+OSD模块PDS实测1277LUT/1309FF/0DRM/0APM/0LUTRAM。RC2仅准备隔离源码差异，未整机综合/P&R；原RGB888 Full74数值资格不自动转给RGB565图像。证据`C10_VIDEO_DDR_20261031`。
 
 ## 2026-10-31：统一交付候选有界冲刺收尾
 

@@ -1,0 +1,82 @@
+{
+  "status": "PASS_VERILATOR_ACTUAL_W0_DMA_AXI_DDR_COMMIT_AND_BRESP",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_w0_commit",
+        "--Mdir",
+        "/tmp/c10-w0_verilator_r2-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/video_dma_fixture.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/DMA4DDR_ctrl_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/WFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/uiFDMA.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/WFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/RFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/RFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/sfifo.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/dma_stream_packer.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/uisetvbuf.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2/tb_w0_commit.sv"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T16:00:30.021778+08:00",
+      "exit_code": 0,
+      "seconds": 4.078,
+      "log_sha256": "059e94eb8661030224243dc666cd68aaeba17af93507a77b75597cd86e291f35"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/w0_verilator_r2",
+        "--",
+        "/tmp/c10-w0_verilator_r2-obj/Vtb_w0_commit"
+      ],
+      "budget_seconds": 60,
+      "started": "2026-10-31T16:00:34.118875+08:00",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log_sha256": "8858f4cc1a80eec9a1de6c74e8eae87fda03cb7414f1ec61a8e92d43137d04c7"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\video_dma_fixture.sv": "76b95db9be6fcc8b24b67bc331252716e589466369d5c35d615153ab892e2e57",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\DMA4DDR_ctrl_v1.v": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\WFIFO_VIDEO.v": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\uiFDMA.v": "1aaf28f9ed0936f07b1b9091bc1de23dcdd25a5223093e1811624f3e3b785047",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\RFIFOdma_v1.v": "693c5b6eab7bb2ba6ad5718d8b8ba8f89dd8f7690477f7a18675daec8db245dd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\RFIFO_VIDEO.v": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\uisetvbuf.v": "9dd729263a01ed83c6a01f9976b093058442fcb9c9d1d40421d099ce8f683661",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\w0_verilator_r2\\tb_w0_commit.sv": "c12447f45814640ceaea1f794017fbaae406bcaa9f957af56b4c059865dfe19a"
+  },
+  "scope": "1280x4 bounded video window, real WFIFO_VIDEO/sfifo/DMA4DDR/uiFDMA,3 physical banks, delayed B, byte/CRC checks and midframe BRESP failure. Not full720-row Camera/NPU or BOARD",
+  "bytes_per_frame": 20480,
+  "frames": 3,
+  "fdma_descriptors_per_frame": 8,
+  "aw_b_per_frame": [
+    40,
+    40
+  ],
+  "negative": "only third burst in middle frame returns SLVERR; whole-frame error must survive following successful bursts"
+}

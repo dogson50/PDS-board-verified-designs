@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-31T15:30:00+08:00",
+  "updated_at": "2026-10-31T16:20:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "VIDEO_DDR_NPU_FRAME_OWNERSHIP_AND_POST_OSD_DEVELOPMENT_RC1_FROZEN",
@@ -8,10 +8,12 @@
     "authorization":"2026-10-31 latest user reply; no active long-term Goal",
     "rc1":"FROZEN_ROUTE_INTERNAL_SLOW_FAST_REPORTED_CHECKS_PASS",
     "sd_full":"TERMINAL_EXIT124_ARCHIVED_NO_RESTART",
-    "pixel_adapter":"NOT_YET_TESTED",
-    "frame_ownership":"NOT_YET_TESTED",
-    "post_osd":"NOT_YET_CONNECTED",
-    "rc2":"NOT_CREATED",
+    "pixel_adapter":"PASS_MODELSIM_VERILATOR_FULL_VIDEO_W0_AXI_DDR_READER_LETTERBOX_QUANT_TILE4_TWO_DISTINCT_FRAMES",
+    "frame_ownership":"PASS_TWO_TOOL_THREE_CLOCK_COMPONENT_DELAYED_B_ABORT_ACK_ERROR_RESET_TIMEOUT; actual W0 full-frame ownership integrated in pipeline test",
+    "post_osd":"PASS_TWO_TOOL_RENDERING_ATOMIC_FRAME_COMMIT_COMPONENT; CPU/NPU result connection not yet tested",
+    "module_resources":{"lut":1277,"ff":1309,"drm":0,"apm":0,"lutram":0},
+    "evidence":"evidence/C10_VIDEO_DDR_20261031",
+    "rc2":"SOURCE_DELTAS_PREPARED_NOT_FULL_SOC_QUALIFIED",
     "board":"NOT_AUTHORIZED"
   },
   "state_authority": {"current":"unified_rc","frozen_history_sections":["native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Historical records remain scoped to their original RTL/firmware. Unified RC has its own synthesis/Place/Route/reported internal Slow/Fast qualification; external IO/independent DRC are open. Application-entry CPU simulation and the separate Boot UART prefix are not Boot-to-application or BOARD PASS."},

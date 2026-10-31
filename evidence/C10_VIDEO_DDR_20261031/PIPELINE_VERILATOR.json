@@ -1,0 +1,103 @@
+{
+  "status": "PASS_VERILATOR_ACTUAL_VIDEO_W0_DDR_LEASE_PREPROCESS_TWO_FRAMES",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_video_pipeline",
+        "--Mdir",
+        "/tmp/c10-pipeline_verilator_r1-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/video_dma_fixture.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/DMA4DDR_ctrl_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/WFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/uiFDMA.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/WFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/RFIFOdma_v1.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/RFIFO_VIDEO.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/sfifo.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/dma_stream_packer.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/uisetvbuf.v",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/pc_w0_admission.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/p125_unified_tagged_read_engine.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/axi_cdc_channel.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/async_fifo_gray.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/p125_frozen_ingress.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/vision_video32_reader.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/vision_video_lease.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1/tb_video_pipeline.sv"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T16:06:48.811837+08:00",
+      "exit_code": 0,
+      "seconds": 5.562,
+      "log_sha256": "aca5a88ee711c03e435ca3a9383c2af0aba267b037ea690034e8364dce7cc787"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/pipeline_verilator_r1",
+        "--",
+        "/tmp/c10-pipeline_verilator_r1-obj/Vtb_video_pipeline",
+        "+DATA=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/data"
+      ],
+      "budget_seconds": 300,
+      "started": "2026-10-31T16:06:54.386942+08:00",
+      "exit_code": 0,
+      "seconds": 26.015,
+      "log_sha256": "223added7e686545804ea1c05419a26384816838cff03eddebeced71eec8f561"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\video_dma_fixture.sv": "66cd1bd0e34c9ec8ef67acd5b26f991ca23c5e32435af1423f7f0621d2c7d507",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\DMA4DDR_ctrl_v1.v": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\WFIFO_VIDEO.v": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\uiFDMA.v": "84b8b72fb11bbda33fbf3e8c238f79c12a2a3de74d315903879498a0987d5e6f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\WFIFOdma_v1.v": "e9919858722335b1d4dc9e5908e3f6402fcbd215bb087e842af9c625ee7cae32",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\RFIFOdma_v1.v": "1a9ee47983dad55ca1107a74d5679577569a8c35d528c5d53edaecba0cb7a95b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\RFIFO_VIDEO.v": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\dma_stream_packer.v": "a9530f5479f24fd88afd2c83657d9b6f15f284b3d78d9bc5dcdcd2504e4c6781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\uisetvbuf.v": "aa709d588b5d699de1604561c9b54dc1ae8cfc95ae6cffe37d5430fdfb06e4d2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\pc_w0_admission.sv": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\p125_unified_tagged_read_engine.sv": "e79e5819f5cf8343d45c2701aac96d882f58475d403f21ddc36d9e97803a86e2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\p125_frozen_ingress.sv": "e3d11e41b8d505100daf12deae399a2d68f62c4386009e79056c7880755371cd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\vision_video32_reader.sv": "1423a08c598938c6bac2394fce7ed8459427dabaea5257b125b40a82cb41f911",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\vision_video_lease.sv": "9819831127dbbacb49fc79ec92f57c7102749cfd3a1d84cc2e197532ffd4fa9e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_verilator_r1\\tb_video_pipeline.sv": "a23f3a267ed306c46946c23d6011057246a57b01294803c55903ae67a9754ccf"
+  },
+  "scope": "Actual W0/DMA4DDR/uiFDMA/AXI DDR model, admission+lease, tagged DMA reader, frozen letterbox/quantization/TILE4. Two distinct full RGB565-expanded frames; not Graph74 compute, CPU, OSD, live packet capture or BOARD.",
+  "full_source_pixels_per_frame": 921600,
+  "preprocess_pixels_per_frame": 409600,
+  "actual_source_read_bytes_per_frame": 1843200,
+  "axi_aw_b_ar_per_frame": [
+    7200,
+    7200,
+    3600
+  ],
+  "input_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\video0.hex": "26dbb51bd18f5fcbb8bed6642b86f235cf5fa380af599dce941c18a77d9dcbb6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\pairs0.hex": "f68794705d4db142674874d1421a509fbc581be6d00da269cc375303f69a56d8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\video1.hex": "a3efef57b48df8fbb05d53d4d5f2fe4a9abb39fbf3c20d16fbc32bc300681edb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\data\\pairs1.hex": "a2ce04d315dc8678c2add0519afbcada7674e24da850f1a6afc522bfd53b891d"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "status": "PASS_VERILATOR_OSD_RENDERING_AND_ATOMIC_COMMIT_COMPONENT",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/osd_verilator_r1",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_detection_osd",
+        "--Mdir",
+        "/tmp/c10-video-osd-r1-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/osd_verilator_r1/vision_detection_osd.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/osd_verilator_r1/tb_detection_osd.sv"
+      ],
+      "budget_seconds": 120,
+      "started": "2026-10-31T15:54:22.660010+08:00",
+      "exit_code": 0,
+      "seconds": 2.625,
+      "log_sha256": "dc5a2c502b8aa4756b4c29453d9687a8ef19b48a6ea1d57f8caea81a83b2695a"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/osd_verilator_r1",
+        "--",
+        "/tmp/c10-video-osd-r1-obj/Vtb_detection_osd"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T15:54:25.291430+08:00",
+      "exit_code": 0,
+      "seconds": 0.109,
+      "log_sha256": "2e1e2af12754a264e0825b11af6e4f6f57cb8e973c2960136f89c2e1f38ea8f1"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\osd_verilator_r1\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\osd_verilator_r1\\tb_detection_osd.sv": "43bc22b6d4f574055f5fb6ac6827e230ee2e79508b5cf873f654159977f2356a"
+  },
+  "scope": "Input records driven by testbench, no NPU inference or CPU execution in this component test",
+  "display_limit": 8,
+  "npu_output_limit_unchanged": 64,
+  "coordinates": "model640 -> x*2; clip((y-140)*2,0,720); half-open boxes;2pixel border",
+  "policy": "Latest complete inference at next display boundary; frame ID retained, display-age increments per refresh; not same-frame tracking claim"
+}

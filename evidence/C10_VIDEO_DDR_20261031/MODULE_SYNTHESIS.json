@@ -1,0 +1,51 @@
+{
+  "status": "PASS_MODULE_SYNTHESIS_NOT_SOC_OR_PHYSICAL",
+  "resources": {
+    "lut": 1277.0,
+    "lutram": 0.0,
+    "ff": 1309.0,
+    "drm": 0.0,
+    "apm": 0.0
+  },
+  "step": {
+    "status": "FINISHED",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\synth.tcl"
+    ],
+    "budget_seconds": 360,
+    "started": "2026-10-31T16:01:17.644754+08:00",
+    "exit_code": 0,
+    "seconds": 13.813,
+    "log_sha256": "f2ce659c3ce9bfa76a40610207ad4fdf4235a466cd0e729c4128dd88b1759f3c"
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\vision_video32_reader.sv": "1423a08c598938c6bac2394fce7ed8459427dabaea5257b125b40a82cb41f911",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\vision_video_lease.sv": "9819831127dbbacb49fc79ec92f57c7102749cfd3a1d84cc2e197532ffd4fa9e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\vision_video_frontend.sv": "f9a1f0c7f82f8d8b1d2706211719924b6c4ac86ed2350d7061f27633d8dfd882",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\synth.tcl": "a1556cfa551e41dccc13c252ee2cade4d876ac71a0be5618f622e331db955c46",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\clocks.fdc": "2dfdffb26e0b84cca32f6ae006ff623cf01f910c5e4ab231e58f489447f5f4dd"
+  },
+  "netlist": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\prj_tasks\\syn_1\\synthesize\\vision_video_frontend_syn.vm",
+    "sha256": "f326bfbb7cff131ccb55ef766769f4f62afba0ad87bde9cf027cc551d3bad70e"
+  },
+  "reports": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\prj_tasks\\syn_1\\synthesize\\vision_video_frontend.snr": "edf317a4c500adc64e8cceba84769c166254f280d8bf90ba3d4b4209613c7d9e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\frontend_synthesis\\prj_tasks\\syn_1\\synthesize\\vision_video_frontend_exception.snr": "226fbd28dfef56dc7699e457c7c3b51d1b2d00745ec4c1815ad8302c3d755a27"
+  },
+  "qualification_sha256": {
+    "MODELSIM": "85703f2a5847b2f3abae8319ef4d146a024c4319c4b56cd45869f1a28c1c9864",
+    "VERILATOR": "d3be7c341614c8882b5fb328001d965391df85f06ecc1e4730f25d1a5e3ed6e5",
+    "LEASE_MODELSIM": "cd5542dea4dcff55ed475134b7731cc83d7af3936fce441fc23bff8ee7200201",
+    "LEASE_VERILATOR": "c8307bb0b1d4e9ae31067b0c283e04cc77c72aea9a0f9e63d3a1f33c62d29e8a",
+    "OSD_MODELSIM": "bff075b70d702230a63ee89c32023e8fcfee10d8af9fb038d853d5730550871f",
+    "OSD_VERILATOR": "459cc9ebe12e1e27727b7494deef7d36a1464afc333372b9506c6a8de98eb2e6",
+    "W0_MODELSIM": "91d1953e9e057faea054db9214e3ea7b6dce330a041ee95ce526bd417ae6f002",
+    "W0_VERILATOR": "e013541f23ea88fdf543c26727c25a622661edbd7e005a94b0da3df9d6f7d9f0"
+  },
+  "scope": "New reader+three-domain lease+8box double-buffer OSD only; excluded existing shared engine and production W0. No arithmetic subtraction claiming RC2 resources.",
+  "sta": "Synthesis clock estimates only, cross-domain bundle/control constraints require RC2 mapped endpoints and routed checks"
+}
