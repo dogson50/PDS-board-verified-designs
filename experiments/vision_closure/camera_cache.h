@@ -5,7 +5,8 @@
 
 /* Isolated fallback for this exact RC's 64-set, 4-way, 64-byte L1D and
  * video-bypass L2. Not a generic RISC-V cache-maintenance API.
- * Caller owns an immutable video frame, excludes concurrent video reads,
+ * Caller owns an immutable video frame, excludes concurrent cached accesses
+ * during the sweep,
  * and reserves a disjoint, cacheable 32KiB eviction buffer. Eight distinct
  * tags per set force out every prior line under the RC's tree-PLRU policy.
  * This must be repeated after each DMA update, before reading any video.
@@ -19,5 +20,20 @@ static inline int vision_camera_evict_l1(const volatile uint32_t *buffer, size_t
         (void)buffer[offset];
     __asm__ volatile("fence iorw,iorw" ::: "memory");
     return 0;
+}
+
+/* Single-hart M-mode adapter. Restore only the caller's interrupt-enable bit;
+ * an already-disabled caller must stay disabled, including on invalid input.
+ * The reserved buffer and immutable frame lease remain caller obligations.
+ */
+static inline int vision_camera_evict_l1_irq_guarded(
+    const volatile uint32_t *buffer, size_t bytes)
+{
+    uint32_t previous;
+    __asm__ volatile("csrrci %0,mstatus,8" : "=r"(previous) :: "memory");
+    int status = vision_camera_evict_l1(buffer, bytes);
+    previous &= 8u;
+    __asm__ volatile("csrs mstatus,%0" :: "r"(previous) : "memory");
+    return status;
 }
 #endif

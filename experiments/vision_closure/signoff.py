@@ -108,13 +108,15 @@ def collect():
         'final_model': 'Current640x640/80-class COCO reference is not a face checkpoint. Finite filename search, including ignored files, under A:/npu_schedule_26研究生数模 found no .pt/.onnx/face YAML/JSON. Teammate must identify a real checkpoint; no model fabricated.',
         'isolated_pixel_adapter': {'evidence': 'CAMERA_PIXELS.json',
             'qualification': 'Full1280x720 packing,65536 source colors,ASAN/UBSAN,7 negative cases andRV32 object PASS. Not linked to RC firmware, no CPU RTL/frame lease/DMA/Camera/HDMI claim.',
-            'full_frame_read_write_bytes': [3686400,2764800], 'uncached_word_transactions': 1612800,
+            'full_frame_read_write_bytes': [3686400,2764800], 'cpu_word_accesses_not_axi_transactions': 1612800,
+            'transaction_correction': 'Earlier all-uncached estimate is invalid for video source: L1 line reads observed. Full-frame AXI count and throughput remain unmeasured.',
             'performance': 'CPU cost not measured, explicit minimal functional fallback only; not a realtime throughput claim.'},
         'cpu_coherency': {
             'first_copy': 'CAMERA_CPU_COPY.json: FAIL, only8 video DDR beats for64 source words; original uncached coverage assertion retained',
             'negative': 'CAMERA_CACHE_PROBE.json:192 stale bytes after external update, zero second-frame video reads despite fence',
             'isolated_workaround': 'CAMERA_EVICTION_PROBE.json: two fresh192B CPU copies with8 new DDR beats each, independent physical bytes/guards and all B responses drained',
             'replacement_proof': 'CAMERA_CACHE_POLICY.json:95040 initial full-set tag/policy states, exact locked RC tree-PLRU equations',
+            'interrupt_guard': 'CAMERA_IRQ_PROBE.json: real mtime expires during masked sweep and is serviced after restore; disabled/enabled MIE and invalid-input return preserved, two fresh192B CPU copies. App-entry component only, not FreeRTOS integration.',
             'scope': 'App-entry CPU component, not production RC integration, FreeRTOS Camera scheduling, full-frame performance, HDMI or BOARD',
             'production_rtl_or_rc_firmware_changed': False},
         'board': 'NOT_RUN', 'rtl_changed_by_this_audit': False
@@ -145,7 +147,8 @@ def collect():
         hashes[str(path)] = c.sha(path)
     for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json',
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
-                 'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json']:
+                 'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
+                 'CAMERA_IRQ_PROBE.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)

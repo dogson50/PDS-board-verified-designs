@@ -18,6 +18,9 @@ struct Bench {
  bool ractive=false,rv=false,last=false,wactive=false,bpending=false,bv=false,done=false,wstall=false;
  bool cache_probe=false,updated=false;
  bool evict_probe=false;
+ bool irq_probe=false,masked_pending=false;
+ unsigned timer_handlers=0;
+ uint64_t irq_high_cycles=0;
  unsigned fresh_frames=0;
  uint64_t warm_video_reads=0;
  uint8_t *address(uint32_t a) {
@@ -40,6 +43,7 @@ struct Bench {
   d.eval();
   if(d.rst_n){
    if(d.cpu_trap&&d.cpu_trap_exception)throw std::runtime_error("real CPU access/illegal-instruction trap");
+   if(irq_probe&&d.timer_irq)++irq_high_cycles;
    check(!wstall||(d.wvalid&&d.wstrb==heldstrb&&!std::memcmp(d.wdata.data(),wheld.data(),32)),"W unstable under backpressure");
    wstall=d.wvalid&&!d.wready;heldstrb=d.wstrb;std::memcpy(wheld.data(),d.wdata.data(),32);
    if(d.bvalid&&d.bready){bv=false;bpending=false;++bcount;}
@@ -62,6 +66,14 @@ struct Bench {
     rv=false;ra+=32;if(--rl==0)ractive=false;
    }
    if(d.wr_valid_i&&d.wr_ready_o&&d.wr_addr_i==0xf0){
+    if(irq_probe&&d.wr_data_i==0xca110001){
+     check(!masked_pending&&timer_handlers==0&&d.timer_irq,"pending timer must remain masked across eviction");
+     masked_pending=true;
+     std::cout<<"CAMERA_EVICT_MASKED_TIMER_PENDING cycles="<<ui<<std::endl;
+    }else if(irq_probe&&(d.wr_data_i==0xca100001||d.wr_data_i==0xca100002)){
+     check(masked_pending&&d.wr_data_i==0xca100001+timer_handlers,"timer handler order/count");
+     ++timer_handlers;
+    }else{
     check(d.wr_data_i==0xca000001||d.wr_data_i==0x600dca00||
       (cache_probe&&(d.wr_data_i==0xca000002||d.wr_data_i==0x600dca01))||
       (evict_probe&&(d.wr_data_i==0xca000003||d.wr_data_i==0xca000004||
@@ -109,7 +121,14 @@ struct Bench {
      ++fresh_frames;
      std::cout<<"CAMERA_EVICT_FRESH_FRAME generation="<<fresh_frames<<" video_AR="<<video_reads
       <<" AW/B="<<aw<<"/"<<bcount<<" cycles="<<ui<<std::endl;
-     if(fresh_frames==2){std::cout<<"CAMERA_REAL_CPU_EVICTION_COPY_PASS fresh_frames=2 stale_negative=1 bytes=384"<<std::endl;done=true;}
+     if(fresh_frames==2){
+      if(irq_probe){
+       check(timer_handlers==2&&masked_pending&&irq_high_cycles>1000,"masked/preserved interrupt coverage");
+       std::cout<<"CAMERA_REAL_CPU_IRQ_EVICTION_PASS handlers="<<timer_handlers
+        <<" pending_cycles="<<irq_high_cycles<<" fresh_frames=2 stale_negative=1 bytes=384"<<std::endl;
+      }else std::cout<<"CAMERA_REAL_CPU_EVICTION_COPY_PASS fresh_frames=2 stale_negative=1 bytes=384"<<std::endl;
+      done=true;
+     }
     }
     if(d.wr_data_i==0x600dca00){
      std::cout<<"CAMERA_CPU_COUNTS writes="<<writes<<" video_AR="<<video_reads<<" input_AR="<<input_reads
@@ -120,6 +139,7 @@ struct Bench {
      for(unsigned n=192;n<input.size();++n)check(input[n]==0xa5,"destination guard modified");
      std::cout<<"CAMERA_REAL_CPU_COPY_PASS pixels=64 bytes="<<writes<<" video_AR="<<video_reads
       <<" input_AR="<<input_reads<<" AW/B="<<aw<<"/"<<bcount<<" cycles="<<ui<<std::endl;done=true;
+    }
     }
    }
    check(ui<1000000,"bounded camera CPU watchdog");
@@ -136,6 +156,8 @@ int main(int argc,char **argv){try{
  Verilated::commandArgs(argc,argv);check(argc>=2,"firmware path required");Bench b;
  b.cache_probe=argc>=3&&std::strcmp(argv[2],"cache_probe")==0;
  b.evict_probe=argc>=3&&std::strcmp(argv[2],"evict_probe")==0;
+ b.irq_probe=argc>=3&&std::strcmp(argv[2],"irq_probe")==0;
+ b.evict_probe=b.evict_probe||b.irq_probe;
  b.cache_probe=b.cache_probe||b.evict_probe;
  std::ifstream f(argv[1],std::ios::binary);check(bool(f),"missing application");
  f.read(reinterpret_cast<char *>(b.priv.data()+0x300000),65536);check(f.gcount()>0,"empty application");

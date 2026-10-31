@@ -3,11 +3,54 @@
 #include "camera_cache.h"
 #endif
 
+#ifdef CAMERA_IRQ_PROBE
+static volatile unsigned camera_timer_count;
+
+static uint32_t camera_mstatus(void)
+{
+    uint32_t value;
+    __asm__ volatile("csrr %0,mstatus" : "=r"(value));
+    return value;
+}
+
+static void camera_timer_arm(void)
+{
+    volatile uint32_t *timer = (volatile uint32_t *)0x10007000u;
+    uint32_t hi, lo, again;
+    do {
+        hi = timer[1]; lo = timer[0]; again = timer[1];
+    } while (hi != again);
+    uint64_t compare = (((uint64_t)hi << 32) | lo) + 4096u;
+    timer[2] = UINT32_MAX;
+    timer[3] = (uint32_t)(compare >> 32);
+    timer[2] = (uint32_t)compare;
+    __asm__ volatile("fence iorw,iorw\ncsrs mie,%0" :: "r"(128u) : "memory");
+}
+
+void __attribute__((interrupt("machine"), aligned(4))) camera_timer_trap(void)
+{
+    uint32_t cause;
+    __asm__ volatile("csrr %0,mcause" : "=r"(cause));
+    if (cause != 0x80000007u) {
+        *(volatile uint32_t *)0x100030f0u = 0xbad0ca08u;
+        for (;;) {}
+    }
+    __asm__ volatile("csrc mie,%0" :: "r"(128u) : "memory");
+    ((volatile uint32_t *)0x10007000u)[2] = UINT32_MAX;
+    ((volatile uint32_t *)0x10007000u)[3] = UINT32_MAX;
+    ++camera_timer_count;
+    *(volatile uint32_t *)0x100030f0u = 0xca100000u + camera_timer_count;
+}
+#endif
+
 void camera_cpu_main(void)
 {
     volatile uint32_t *marker = (volatile uint32_t *)0x100030f0u;
     const volatile uint32_t *video = (const volatile uint32_t *)0x80000000u;
     volatile uint32_t *input = (volatile uint32_t *)0x92800000u;
+#ifdef CAMERA_IRQ_PROBE
+    __asm__ volatile("csrw mtvec,%0\ncsrci mstatus,8" :: "r"(camera_timer_trap) : "memory");
+#endif
     *marker = 0xca000001u;
     if (vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {
         *marker = 0xbad0ca02u;
@@ -57,8 +100,40 @@ void camera_cpu_main(void)
     for (unsigned generation = 0; generation < 2u; ++generation) {
         /* Host consumes each previous result before updating video here. */
         *marker = 0xca000003u + generation;
+#ifdef CAMERA_IRQ_PROBE
+        camera_timer_arm();
+        if (vision_camera_evict_l1_irq_guarded(
+                (const volatile uint32_t *)0x84600000u, 32768u) != 0 ||
+            (camera_mstatus() & 8u) != (generation ? 8u : 0u)) {
+            *marker = 0xbad0ca09u;
+            return;
+        }
+        if (!generation) {
+            uint32_t pending;
+            __asm__ volatile("csrr %0,mip" : "=r"(pending));
+            if (camera_timer_count != 0u || !(pending & 128u)) {
+                *marker = 0xbad0ca0au;
+                return;
+            }
+            *marker = 0xca110001u;
+            __asm__ volatile("csrsi mstatus,8" ::: "memory");
+        }
+        for (unsigned limit = 0; camera_timer_count != generation + 1u; ++limit) {
+            if (limit == 10000u) {
+                *marker = 0xbad0ca0bu;
+                return;
+            }
+        }
+        if (vision_camera_evict_l1_irq_guarded(NULL, 32768u) != -1 ||
+            !(camera_mstatus() & 8u)) {
+            *marker = 0xbad0ca0cu;
+            return;
+        }
+        if (vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {
+#else
         if (vision_camera_evict_l1((const volatile uint32_t *)0x84600000u, 32768u) != 0 ||
             vision_copy_xrgb_to_rgb(input, 48u, video, 64u) != 0) {
+#endif
             *marker = 0xbad0ca06u;
             return;
         }

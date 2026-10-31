@@ -33,7 +33,7 @@ def main():
         'actual_video_format': 'CAM0 RGB565 big-endian wire -> parser 00RRGGBB -> 32-bit W0 DDR; CPU little-endian memory B,G,R,0.',
         'npu_input_format': 'Packed R,G,B at offset0x02800000; CPU alias0x92800000, DDR-local0x12800000.',
         'full_frame_copy_bytes': {'read': 3686400, 'write': 2764800},
-        'performance': 'Not measured on CPU.1,612,800 uncached word transactions per full copy; substantial CPU/DDR cost, not a realtime claim.',
+        'performance': '1,612,800 CPU word accesses per full copy; not an AXI count. Real CPU probes subsequently proved L1-cached video reads. Full-frame CPU/DDR performance unmeasured, not a realtime claim.',
         'remaining': ['Atomic completed-video buffer/frame_id lease interface', 'uncached ownership transfer/fence and real CPU copy execution',
             'results frame_id/generation and production OSD commit', 'Camera/HDMI/DDR contention and board qualification']}
     c.write(folder / 'RESULT.json', record)

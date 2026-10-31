@@ -1,0 +1,181 @@
+{
+  "status": "PASS_REAL_CPU_GUARDED_EVICTION_COMPONENT",
+  "scope": "Real app-entry D750/cache/timer/DDR model. Preserve stale negative and two fresh192B copies. Timer expires during masked sweep, deferred handler runs after explicit enable; second sweep restores enabled MIE, invalid argument preserves MIE. Not FreeRTOS integration, frame lease, full-frame performance, Camera/HDMI or BOARD.",
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_start.S": "c480f9fff5fccb2212242024b3066fe32084ab528c46243eff807a9150b9b457",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_main.c": "730a45fd3de9d71171212b4e065e5706c938fb917d2f735286f4963a03c0119e",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu.ld": "2565103f38dc354c1001d09127985146975749df8c2e29cbc41b4213d9d9624f",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.c": "177e8b902415bdebbf6f740b46bf9c90a79464aadc5ec081e32844b1a8917412",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.h": "2b56b6d9b3fecfb8bfde545f9ba4d8ab84c855d056e1cd210c470056adf143c0",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_compare.cpp": "10afc543276d102d651d2b03a9eef60e6268e2e02caa50ffe5e84790ca70bc39",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cache.h": "7d881bd783865ab46cfd92e16593df30c2e6281fa3845dad1fc2f8836eb69a98"
+  },
+  "rc_prepared": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\PREPARED.json",
+    "sha256": "5fe17fe0025faba8d435df54b6c69331aa088f3484b637d7358934087e159b6c"
+  },
+  "shared_generated_rtl_archive": {
+    "path": "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+    "sha256": "f309007885d718f2a13f69890f61246a27b2065a9016edb915b5a9d08d168a97"
+  },
+  "firmware_sha256": {
+    "elf": "b132eda7f81ab7a795e169e86f8c8efe0d28d1dbb5344595e239bead97b896f1",
+    "app": "8d629d1e3430a820f5d964826dc10662524792584dc08de46bb47ed4d38c612f"
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O3",
+        "-ffreestanding",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-DCAMERA_CACHE_PROBE=1",
+        "-DCAMERA_EVICT_PROBE=1",
+        "-T",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu.ld",
+        "-DCAMERA_IRQ_PROBE=1",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_start.S",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_main.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_pixels.c",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/copy.elf"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:41:13.537275+08:00",
+      "exit_code": 0,
+      "seconds": 0.281,
+      "log_sha256": "4d52678ac23e34df24dcff4fae329b1f999f2c8ade298910111bd639d003d69c"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/copy.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/copy.bin"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:41:13.834128+08:00",
+      "exit_code": 0,
+      "seconds": 0.125,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-I/tmp/c10-unified-rc1-sd-fifo-r4-obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_compare.cpp",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_timing.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/sim"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T13:41:13.963208+08:00",
+      "exit_code": 0,
+      "seconds": 1.343,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    }
+  ],
+  "run": {
+    "status": "FINISHED",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/tmp/c10-unified-rc1-sd-runtime-fifo-r4",
+      "--",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/sim",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/copy.bin",
+      "irq_probe",
+      "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
+    ],
+    "budget_seconds": 20,
+    "started": "2026-10-31T13:41:15.307403+08:00",
+    "exit_code": 0,
+    "seconds": 1.219,
+    "log_sha256": "e8f38e9217d77b11bdd3bcd97b469c13a2899da9d8f626b527f19a3ad6420dc0"
+  },
+  "milestones": [
+    "CAMERA_STALE_FRAME_REPRODUCED pixels=64 stale_bytes=192 second_frame_video_AR=0 input_AR=96 AW/B=96/96 cycles=86552",
+    "CAMERA_EVICT_MASKED_TIMER_PENDING cycles=150317",
+    "CAMERA_EVICT_FRESH_FRAME generation=1 video_AR=16 AW/B=144/144 cycles=160898",
+    "CAMERA_EVICT_FRESH_FRAME generation=2 video_AR=24 AW/B=192/192 cycles=196639",
+    "CAMERA_REAL_CPU_IRQ_EVICTION_PASS handlers=2 pending_cycles=81513 fresh_frames=2 stale_negative=1 bytes=384"
+  ],
+  "rc_rtl_or_firmware_changed": false,
+  "first_failure_evidence": "CAMERA_CPU_COPY.json",
+  "root_cause": {
+    "physical_cpu": "0x80000000",
+    "ddr_local": "0x00000000",
+    "l1_cached": true,
+    "l2_video_bypass_does_not_bypass_l1": true,
+    "uncached_0x90000000_is_not_an_alias": "maps distinct DDR0x10000000",
+    "required_fix": "Verified L1 maintenance or a production DMA repack path; immutable frame ownership still required."
+  },
+  "cache_contract": {
+    "l1_sets": 64,
+    "ways": 4,
+    "line_bytes": 64,
+    "eviction_buffer_cpu": "0x84600000",
+    "bytes": 32768,
+    "reads_per_eviction": 512,
+    "l2_video_bypass": true,
+    "not_portable_maintenance": true,
+    "preconditions": "Exclusive immutable completed-video lease, reserved32KiB buffer, single-hart M-mode; no concurrent cached accesses during sweep. MIE guard is local, not a frame/DMA ownership lock."
+  },
+  "disassembly": {
+    "step": {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objdump",
+        "-d",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_irq_probe/copy.elf"
+      ],
+      "budget_seconds": 20,
+      "started": "2026-10-31T13:42:46.107601+08:00",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log_sha256": "54dee6f11834e4608f5ed7b317a13531ea49ca50402eaf377490198dd50e53ce"
+    },
+    "sha256": "54dee6f11834e4608f5ed7b317a13531ea49ca50402eaf377490198dd50e53ce",
+    "sweep_loop_pc": [
+      "0x84300464",
+      "0x8430046c"
+    ],
+    "body": "lw a3,0(a5); addi a5,a5,64; bne a5,a4,loop. No stack access/call inside512-read sweep."
+  }
+}

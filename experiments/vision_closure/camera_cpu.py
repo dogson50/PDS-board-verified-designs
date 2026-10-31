@@ -12,11 +12,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache-probe', action='store_true')
     parser.add_argument('--evict-probe', action='store_true')
+    parser.add_argument('--irq-probe', action='store_true')
     args = parser.parse_args()
+    args.evict_probe = args.evict_probe or args.irq_probe
     args.cache_probe = args.cache_probe or args.evict_probe
     folder = rc.OUT / 'camera_cpu_copy'
     if args.cache_probe:
         folder = rc.OUT / ('camera_cpu_evict_probe' if args.evict_probe else 'camera_cpu_cache_probe')
+        if args.irq_probe:
+            folder = rc.OUT / 'camera_cpu_irq_probe'
     elif folder.exists():
         if c.read(folder / 'RESULT.json')['status'] != 'FAIL':
             raise RuntimeError('do not repeat successful CPU copy')
@@ -42,6 +46,7 @@ def main():
         '-mno-relax', '-msmall-data-limit=0', '-Wl,--no-relax',
         *(['-DCAMERA_CACHE_PROBE=1'] if args.cache_probe else []),
         *(['-DCAMERA_EVICT_PROBE=1'] if args.evict_probe else []), '-T', cpu.wsl(here / 'camera_cpu.ld'),
+        *(['-DCAMERA_IRQ_PROBE=1'] if args.irq_probe else []),
         *[cpu.wsl(here / n) for n in ['camera_cpu_start.S', 'camera_cpu_main.c', 'camera_pixels.c']], '-o', cpu.wsl(elf)]
     commands = [('firmware', compile_fw), ('image', ['wsl', '-d', 'Ubuntu-A', '--',
         'riscv64-unknown-elf-objcopy', '-O', 'binary', cpu.wsl(elf), cpu.wsl(app)]),
@@ -63,11 +68,11 @@ def main():
             shutil.copy2(rc.OUT / 'camera_cpu_copy' / name, folder / name)
     command = ['wsl', '-d', 'Ubuntu-A', '--cd', '/tmp/c10-unified-rc1-sd-runtime-fifo-r4', '--',
         cpu.wsl(folder / 'sim'), cpu.wsl(app),
-        *(['evict_probe' if args.evict_probe else 'cache_probe'] if args.cache_probe else []),
+        *(['irq_probe' if args.irq_probe else 'evict_probe' if args.evict_probe else 'cache_probe'] if args.cache_probe else []),
         '+SD_IMAGE=' + cpu.wsl(Path(sd['card']['path']))]
     run = c.step(folder, 'run', command, 20)
     log = (folder / 'run.log').read_text(errors='replace')
-    marker = 'CAMERA_REAL_CPU_EVICTION_COPY_PASS' if args.evict_probe else (
+    marker = 'CAMERA_REAL_CPU_IRQ_EVICTION_PASS' if args.irq_probe else 'CAMERA_REAL_CPU_EVICTION_COPY_PASS' if args.evict_probe else (
         'CAMERA_STALE_FRAME_REPRODUCED' if args.cache_probe else 'CAMERA_REAL_CPU_COPY_PASS')
     passed = run['exit_code'] == 0 and marker in log and '$readmem file not found' not in log
     proof = {'status': ('PASS_REAL_CPU_RC_SPECIFIC_EVICTION_COMPONENT' if args.evict_probe else
@@ -93,8 +98,15 @@ def main():
             'eviction_buffer_cpu': '0x84600000', 'bytes': 32768, 'reads_per_eviction': 512,
             'l2_video_bypass': True, 'not_portable_maintenance': True,
             'preconditions': 'Exclusive immutable completed-video lease; no concurrent CPU/video access; reserved disjoint cacheable buffer; validate replacement policy before any CPU change.'}
+    if args.irq_probe:
+        proof['status'] = 'PASS_REAL_CPU_GUARDED_EVICTION_COMPONENT' if passed else 'FAIL'
+        proof['scope'] = 'Real app-entry D750/cache/timer/DDR model. Preserve stale negative and two fresh192B copies. Timer expires during masked sweep, deferred handler runs after explicit enable; second sweep restores enabled MIE, invalid argument preserves MIE. Not FreeRTOS integration, frame lease, full-frame performance, Camera/HDMI or BOARD.'
+        proof['milestones'] = [v for v in log.splitlines() if v.startswith('CAMERA_')]
+        proof['cache_contract']['preconditions'] = 'Exclusive immutable completed-video lease, reserved32KiB buffer, single-hart M-mode; no concurrent cached accesses during sweep. MIE guard is local, not a frame/DMA ownership lock.'
     c.write(folder / 'RESULT.json', proof)
     name = 'CAMERA_EVICTION_PROBE.json' if args.evict_probe else ('CAMERA_CACHE_PROBE.json' if args.cache_probe else 'CAMERA_CPU_COPY.json')
+    if args.irq_probe:
+        name = 'CAMERA_IRQ_PROBE.json'
     c.write(rc.EVIDENCE / name, proof)
     print(proof['status'], flush=True)
     if not passed:

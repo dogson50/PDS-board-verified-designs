@@ -1,5 +1,5 @@
 ﻿{
-  "updated_at": "2026-10-31T13:01:00+08:00",
+  "updated_at": "2026-10-31T13:42:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
   "phase": "UNIFIED_RC_ROUTE_REPORTED_STA_PASS_SD_FULL_PRODUCTION_W2_RUNNING",
@@ -27,6 +27,7 @@
     "delivery_sha_manifest":"evidence/C10_UNIFIED_RC_20261031/DELIVERY.json",
     "camera_pixel_adapter":"PASS_ISOLATED_HOST_ASAN_UBSAN_1280x720_AND_RV32_OBJECT; parser stores00RRGGBB, repack to packedRGB888. Not linked to RC; real frame lease, CPU copy, results/OSD and live Camera still pending. CAMERA_PIXELS.json",
     "camera_cpu_coherency":"FAIL_ORIGINAL_UNCACHED_ASSUMPTION; L1 caches0x80000000 despite L2 video bypass. Fence-only192B stale-frame reproduction retained. Isolated RC-specific32KiB eviction gives two fresh192B real-CPU copies/DDR bytes and95040-case PLRU model PASS. Not RC-integrated, no full-frame throughput/frame lease/live Camera/HDMI qualification. CAMERA_CACHE_PROBE.json,CAMERA_EVICTION_PROBE.json,CAMERA_CACHE_POLICY.json",
+    "camera_irq_eviction":"PASS_APP_ENTRY_CPU_COMPONENT_196639_CYCLES; pending real mtime deferred through disabled-MIE eviction, enabled MIE and invalid-argument state preserved,2 handlers and2 fresh192B copies. No FreeRTOS/frame lease/full-frame/production RC integration. CAMERA_IRQ_PROBE.json",
     "same_run_sd_full74":"RUNNING_sd_full_fifo_r4; r3 stopped at first confirmed stall: harness256word W2 ->32 packed beats and5bit count cannot reach64beat burst. Production2048word W2 restored; two-tool2560B capacity/root regression PASS. Read-only diagnostics and1M CPU-cycle no-source-progress watchdog added; RC RTL/application/oracle/assertions unchanged. ROM-path/CMD18/r3-stall retained",
     "board":"NOT_RUN"
   },

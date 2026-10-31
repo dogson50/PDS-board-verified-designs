@@ -2,9 +2,11 @@
 
 ## 2026-10-31：统一交付候选进行中
 
+隔离缓存后备新增真实mtime中断保护短测：196639 CPU周期，保留192B旧帧负例，MIE原为0时驱逐过程中timer到期但不进入ISR，显式恢复后正常处理；MIE原为1及非法参数返回也保持原状态。两次新帧分别8个新DDR beat、CPU读回/独立字节/guard及AW/B排空通过，共两次真实timer ISR。反汇编确认512次驱逐读循环无栈读写。证据`CAMERA_IRQ_PROBE.json`；仍是app-entry组件，未接FreeRTOS/正式RC，不代替不可变帧租约、全帧吞吐或Camera/HDMI资格。SD原进程已完成47212544B权重初始化并进入CPU CRC，未重启。
+
 真实CPU小测发现视频缓存合同缺陷：`0x80000000`虽绕过L2，仍被L1缓存，不能称uncached；`0x90000000`映射另一个DDR区，不能当别名。原定向断言FAIL保留，暖缓存后更新物理视频复现192字节全旧且零新DDR读取，fence无效。隔离后备使用保留32KiB私有缓冲驱逐当前64组/4路/64B行L1，两次更新分别8个新DDR beat、192字节CPU拷贝/读回/独立字节及guard和AW/B排空PASS；95040种替换初态穷举通过。仅为当前RC的有条件软件组件，不是通用cache维护；尚未链接RC，要求独占帧/排除并发cache访问/预留buffer，未获全帧性能、Camera、OSD或BOARD资格。证据`CAMERA_CPU_COPY.json`、`CAMERA_CACHE_PROBE.json`、`CAMERA_EVICTION_PROBE.json`、`CAMERA_CACHE_POLICY.json`。
 
-Camera格式审查纠错：CAM0线上RGB565在parser内已展开为32-bit`00RRGGBB`，DDR不是RGB565；NPU需要packed RGB888。隔离像素适配器以对齐字访问实现重排，1280×720/2,764,800字节、65536种源颜色、7项非法调用、guard、ASAN/UBSAN及RV32对象编译通过；完整拷贝需读3,686,400B、写2,764,800B，共1,612,800个uncached字事务，尚未测CPU性能。没有链接进当前RC，不能冒充真实CPU/Camera/显示PASS；仍缺原子帧租约、结果frame_id/generation和OSD提交。详见`CAMERA_PIXELS.json`、`CAMERA_DELIVERY_GAPS.json`。
+Camera格式审查纠错：CAM0线上RGB565在parser内已展开为32-bit`00RRGGBB`，DDR不是RGB565；NPU需要packed RGB888。隔离像素适配器以对齐字访问实现重排，1280×720/2,764,800字节、65536种源颜色、7项非法调用、guard、ASAN/UBSAN及RV32对象编译通过；完整拷贝需读3,686,400B、写2,764,800B，共1,612,800次CPU字访问，不是DDR事务实测（源端有L1行读取，旧全uncached预算不成立），尚未测全帧CPU性能。没有链接进当前RC，不能冒充真实Camera/显示PASS；仍缺原子帧租约、结果frame_id/generation和OSD提交。详见`CAMERA_PIXELS.json`、`CAMERA_DELIVERY_GAPS.json`。
 
 同次SD联合验证新增定位：`sd_full_cmd18_r3`已完成真实CMD18/CMD12，但125M至150M CPU周期均停在`disk_read`的DMA状态轮询，初始化131072B、SD15扇区、DMA2/1、AW/B54097/54097。首因是仿真继承W2_BUFDEPTH=256，换算仅32个256-bit beat/5位占用计数，无法达到WFIFOdma首个64beat发起阈值；正式RC默认2048，不是生产RTL故障。ModelSim和Verilator同激励分别复现缩深度阻塞并验证正式深度完成2560B/64+16beat/顺序/掩码/背压。r3有序停止、日志与源码SHA保留；`sd_full_fifo_r4`只恢复测试平台W2正式容量并增加只读状态及1M CPU周期无进展失败检测，12:26启动，预算10800秒，当前未PASS。证据`SD_FIFO_CAPACITY.json`、`SD_FULL_FIFO_STALL.json`及`SD_FULL.json`。不重跑物理流程。
 
