@@ -1,0 +1,61 @@
+{
+  "status": "OBSERVED_ZERO_STORE_LOOP_WITH_DDR_PROGRESS",
+  "elf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\firmware\\sd_golden\\freertos_demo.elf",
+    "sha256": "7269e2496bfaaf5e76d2144190dd52f5d860d295d2e47569d26616d9b03ecff9",
+    "bytes": 727640
+  },
+  "disassembly": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\terminal_objdump.log",
+    "sha256": "22851db061ba652a1cae42bb849aacf0e2b84a7f0cfbdb6a71cc3dd667ca750c",
+    "bytes": 2796
+  },
+  "execution": {
+    "status": "FINISHED",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "riscv64-unknown-elf-objdump",
+      "-d",
+      "--start-address=0x84308140",
+      "--stop-address=0x84308200",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/firmware/sd_golden/freertos_demo.elf"
+    ],
+    "budget_seconds": 20,
+    "started": "2026-10-31T15:27:05.088278+08:00",
+    "exit_code": 0,
+    "seconds": 0.094,
+    "log_sha256": "22851db061ba652a1cae42bb849aacf0e2b84a7f0cfbdb6a71cc3dd667ca750c"
+  },
+  "sample": {
+    "CPU": 1775000000,
+    "PC": 2217771408,
+    "completed": 0,
+    "load_bytes": 68629540,
+    "CRC_beats": 12494336,
+    "AR": 12536584,
+    "AW": 12628945,
+    "B": 12628944
+  },
+  "sample_delta": {
+    "CPU": 25000000,
+    "load_bytes": 1657832,
+    "CRC_beats": 0,
+    "AR": 0,
+    "AW": 414458,
+    "completed": 0
+  },
+  "sampled_zero_initialization_cost": {
+    "cpu_cycles_per_initialized_byte": 15.079935723281974,
+    "initialized_bytes_per_new_aw": 4.0
+  },
+  "source": {
+    "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.6.0-d750-175-camera-touch-integration\\software\\c10_payload.c",
+    "sha256": "0c12ab9f9e0d27ad895a59067c7ca186a7f466d66cea603e3cbb7f7fb7208149",
+    "bytes": 17881
+  },
+  "instruction_check_scope": "Exact archived firmware only; sampled PC and all three loop opcodes checked against its ELF.",
+  "limits": "Read-only terminal diagnosis, not a final DDR snapshot, full payload CRC, Full74 or BOARD PASS."
+}

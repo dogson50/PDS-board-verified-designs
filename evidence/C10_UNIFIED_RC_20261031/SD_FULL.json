@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING_SAME_EXECUTION_FULL_MODEL_THEN_GRAPH",
+  "status": "FAIL_OR_BUDGET_NO_JOINT_PASS",
   "build": {
     "status": "FINISHED",
     "command": [
@@ -151,5 +151,39 @@
     "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/firmware/sd_golden/freertos_demo.app.bin",
     "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN",
     "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
-  ]
+  ],
+  "execute": {
+    "status": "FAIL_TOOL_EXIT",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/tmp/c10-unified-rc1-sd-runtime-fifo-r4",
+      "--",
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "10800s",
+      "/tmp/c10-unified-rc1-sd-fifo-r4-obj/sim",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_graph_r1/graph_fixtures_v2",
+      "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload",
+      "0",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/firmware/sd_golden/freertos_demo.app.bin",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/sd_model_only/C10/MODEL.BIN",
+      "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
+    ],
+    "budget_seconds": 10830,
+    "started": "2026-10-31T12:26:39.534543+08:00",
+    "exit_code": 124,
+    "seconds": 10799.953,
+    "log_sha256": "77893ab471c0bda54bae760742057503a9e9a45027ba07636184ec8ace1ecfa4"
+  },
+  "scope": "REAL_CPU_APP_ENTRY_FREERTOS_FATFS_NATIVE_SD50_PIPE1_SHARED_DMA_RTL_DDR_MODEL_FULL_MODEL_THEN_TWO_FULL74; no Boot execution, real card/PHY, live Camera or BOARD",
+  "firmware_sha256": "20848455ac494be9623619dd34eea9d362d47e10d3ef54336e063024fce63e1c",
+  "milestones": [],
+  "last_progress": [
+    "CLOSURE_CPU_PROGRESS CPU=1775000000 PC=84308190 completed=0 load_bytes=68629540 CRC_beats=12494336 SD=15160/35874 DMA=8049/8049 SD_pos=1024 fifo=0 W2=0/0 state=b MMIO=1 IRQ_EOI=0 timer=14196 AR=12536584 AW=12628945 B=12628944"
+  ],
+  "binary_sha256": "0090449284bf833404de22243d46f49ce07fe01b02701eea968dbcdd4eae0305"
 }

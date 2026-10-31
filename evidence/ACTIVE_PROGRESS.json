@@ -1,18 +1,18 @@
 ﻿{
-  "updated_at": "2026-10-31T14:59:00+08:00",
+  "updated_at": "2026-10-31T15:30:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "UNIFIED_RC_ROUTE_REPORTED_STA_PASS_SD_FULL_PRODUCTION_W2_RUNNING",
+  "phase": "UNIFIED_RC_SPRINT_CLOSED_ROUTE_INTERNAL_CHECKS_PASS_SD_INIT_BUDGET_EXHAUSTED_IO_DRC_PENDING",
   "state_authority": {"current":"unified_rc","frozen_history_sections":["native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Historical records remain scoped to their original RTL/firmware. Unified RC has its own synthesis/Place/Route/reported internal Slow/Fast qualification; external IO/independent DRC are open. Application-entry CPU simulation and the separate Boot UART prefix are not Boot-to-application or BOARD PASS."},
   "unified_rc": {
-    "status":"IN_PROGRESS_SEE_HASHED_RESULT",
+    "status":"KEEP_ROUTED_RC_EXTERNAL_IO_DRC_AND_DEPLOYMENT_BLOCKED",
     "external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1",
     "evidence":"evidence/C10_UNIFIED_RC_20261031/RESULT.json",
     "manifest":"evidence/C10_UNIFIED_RC_20261031/MANIFEST.json",
     "correct_txd_irq_rearm":true,
     "endpoint_id":"50313703",
     "two_tool_directed":"PASS_THREE_GENERATIONS_DELAYED_B_BACKPRESSURE_TIMEOUT_RESET",
-    "real_sd_freertos_firmware":"BUILD_PASS_143460_APP_BYTES; SAME_BINARY_CMD18_RECOVERY_JOINT_EXECUTION_RUNNING_NOT_PASS",
+    "real_sd_freertos_firmware":"BUILD_PASS_143460_APP_BYTES; SAME_BINARY_JOINT_RUN_EXIT124_AFTER10800_SECONDS_BEFORE_NPU_NOT_PASS",
     "first_compile":"FAIL_IDF_RELATIVE_DEPENDENCY_PLL_UNDEFINED_6_SECONDS_ARCHIVED_NO_SYNTHESIS",
     "recovery":"ORIGINAL_IDF_SOURCE_TREES_SNAPSHOTTED_NO_RTL_CHANGE",
     "resources":{"lut":54726,"ff":47281,"drm":241.5,"apm":156,"lutram":5501},
@@ -31,7 +31,7 @@
     "camera_irq_eviction":"PASS_APP_ENTRY_CPU_COMPONENT_196639_CYCLES; pending real mtime deferred through disabled-MIE eviction, enabled MIE and invalid-argument state preserved,2 handlers and2 fresh192B copies. No FreeRTOS/frame lease/full-frame/production RC integration. CAMERA_IRQ_PROBE.json",
     "camera_rtos_eviction":"PASS_ISOLATED_REAL_D750_FREERTOS_CACHE_COMPONENT;706156 cycles,5 timer ticks,2 code11/ECALL-encoded scheduler yields, retained stale negative and2 fresh192B copies with byte/guard/readback/B-drain checks. Unchanged frozen Kernel/port; not production RC firmware or actual Camera/frame ownership/NPU/HDMI. CAMERA_RTOS_PROBE.json",
     "sd_sampling_window":"PASS_MODELSIM_UNCHANGED_RC_125MHz_PIPE1_CMD6_CHECK_SWITCH_512B_EACH_AT_ASSUMED_DAT_tOD3ns_AND16ns; actual pad31.25MHz. Reduced directed preclock only; not complete sweep, PCB timing or BOARD. SD_SAMPLING_WINDOW.json",
-    "same_run_sd_full74":"RUNNING_sd_full_fifo_r4; r3 stopped at first confirmed stall: harness256word W2 ->32 packed beats and5bit count cannot reach64beat burst. Production2048word W2 restored; two-tool2560B capacity/root regression PASS. Read-only diagnostics and1M CPU-cycle no-source-progress watchdog added; RC RTL/application/oracle/assertions unchanged. ROM-path/CMD18/r3-stall retained",
+    "same_run_sd_full74":"NOT_PASS_BUDGET_EXHAUSTED_WITH_DATA_PROGRESS; sd_full_fifo_r4 exit124 after10799.953s. Last bounded sample CPU1775000000, PC84308190, initialized68629540B/72378368B, CRC12494336words, DMA8049/8049, AR12536584/AW12628945/B12628944,0ops. Exact ELF verifies scratch sw-zero loop,15.07994CPUcycles/B and4B/AW. Model-ready/two-Full74 markers absent. No restart/budget extension or DUT/Golden/assertion change; prior ROM/CMD18/W2 failures retained. DELIVERY.json and SD_FULL_TERMINAL_DIAGNOSIS.json",
     "board":"NOT_RUN"
   },
   "native_closure": {
@@ -150,7 +150,9 @@
     "video_touch_concurrency": "PENDING",
     "user_field_acceptance": "PENDING"
   },
-  "active_run": {"experiment":"unified_rc1/sd_full_fifo_r4","status":"RUNNING","linux_pid":1194424,"timeout_pid":1194423,"budget_seconds":10800,"started_at":"2026-10-31T12:26:00+08:00","evidence":"evidence/C10_UNIFIED_RC_20261031/SD_FULL.json","qualification":"NOT_PASS_UNTIL_MODEL_READY_AND_TWO_FULL74_MARKERS"},
+  "active_run": null,
+  "last_bounded_run": {"experiment":"unified_rc1/sd_full_fifo_r4","status":"BUDGET_EXHAUSTED_WITH_DATA_PROGRESS_NOT_FULL74_PASS","budget_seconds":10800,"exit_code":124,"seconds":10799.953,"started_at":"2026-10-31T12:26:39.534543+08:00","ended_at":"2026-10-31T15:26:39+08:00","evidence":"evidence/C10_UNIFIED_RC_20261031/SD_FULL.json","diagnosis":"evidence/C10_UNIFIED_RC_20261031/SD_FULL_TERMINAL_DIAGNOSIS.json","last_sample_not_final_snapshot":true,"no_restart_or_extension":true},
+  "unified_rc_cleanup": {"status":"PRESERVE_REFERENCED_CACHES_NO_DELETION","removed_files":0,"released_bytes":0,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261031_UNIFIED_RC.json","protected_cpu175_pid":63304},
   "vision_native_cleanup": {"status":"PASS_WHITELIST_AND_READONLY_POST_AUDIT","removed_files":86,"removed_logical_bytes":3416440,"removed_allocated_bytes":3653632,"ext4_free_increase_bytes":3653632,"windows_released_bytes":null,"retained_files_rehashed":68,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261030_VISION_NATIVE.json","audit":"evidence/EXPERIMENT_CLEANUP_AUDIT_20261030_VISION_NATIVE.json","final_observed_free_bytes":{"A":220953538560,"C":46276972544,"D":80963457024},"volume_deltas_not_attributed_to_cleanup":true},
   "folded_soc_synthesis": {"status":"PASS_SYNTHESIS_INIT_NOT_ROUTE_STA","seconds":892.266,"evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SOC_SYNTHESIS.json","resources":{"lut":113698,"ff":124171,"drm":392.5,"lutram":9521,"apm":313},"deltas":{"lut":11380,"ff":23452,"drm":0,"lutram":0,"apm":-256},"ram_hierarchy_changes":0,"boot_init_used_words":13354,"boot_init_evidence":"evidence/C10_FOLDED_MAC_FEEDBACK_20261030/BOOT_INIT_AUDIT.json","same_domain_setup_estimate_ns":{"cpu125":0.592,"npu50":8.994},"ddr_state_window_bytes":{"read":25025088,"write":40198400,"equal_baseline":true},"place":"PASS_PLACE_ONLY_PHYSICAL_GAIN_REJECTED","route":"NOT_RUN_REJECTED"},
   "folded_physical_decision": {
@@ -303,14 +305,14 @@
   "current_blockers": [
     "Unified RC correct-TXD IRQ/CDC/production-rearm SoC has its own synthesis, Route/Hold Optimize and Slow/Fast reported checks with zero failures at241.5DRM/156APM. External IO contracts and independent DRC remain open; not complete STA signoff",
     "Real D750/Cache/FreeRTOS same-input and original/zero two-frame rearm qualification is matched to RC functional sources; zero has no independent numeric Golden. CPU tests start at app entry; separate Boot UART prefix PASS does not prove Boot-to-application loading",
-    "Same-run FreeRTOS/FatFs/SD fragment -> native op0/op1 with BRESP/CRC rejection PASS. Existing bounded full-model SD -> Full74 run is not PASS; production Camera ownership/cache integration, result-to-HDMI and BOARD remain PENDING",
+    "Same-run FreeRTOS/FatFs/SD fragment -> native op0/op1 with BRESP/CRC rejection PASS. Full-model joint run ended at10800s budget during real scratch ZERO,0ops and no model-ready marker; not PASS or a demonstrated arithmetic failure. Production Camera ownership/cache integration, result-to-HDMI and BOARD remain PENDING",
     "All153 RC ports including four TXD pads are correctly bound. TX pad generated clock/output delay, PHY delay bounds, PCB skew and classified47/112 missing IO delays remain unsigned. Explicit final mapped STA entry is required; default GUI/startup aliases are not signed off",
     "Video0x80000000 bypasses L2 but is cached by L1; fence-only stale-frame failure retained. Isolated32KiB eviction/IRQ/FreeRTOS components PASS, but production immutable frame lease, full-frame cost and RC integration are unverified",
     "Final face checkpoint is missing; current80-class reference workload is not face detection or board evidence"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "New STA strict collector rejected14 old synthesis-alias SDC-2039 startup diagnostics; actual explicit mapped constraints and all FIFO14/Gray32/IRQ coverage verified from the same reports, no STA rerun. SCF IO attribute and rearm declaration first failures also preserved; no unresolved numeric test failure.",
-  "next_action": "Collect the existing bounded SD run terminal outcome without restart; close real PHY/board/vendor IO contracts and independent DRC/STA of unified_rc1 before bitstream. Preserve qualified rearm Route, and keep same-run full SD inference and BOARD separately unqualified.",
+  "last_failure": "Bounded same-execution SD model -> Full74 exit124 after10800s, still making scratch ZERO/DDR write progress; exact firmware PC/opcodes and cost recorded. No model-ready or NPU completion. Prior harness ROM-path/CMD18/W2 failures and14 stale STA startup-alias diagnostics preserved; no restart or softened assertion.",
+  "next_action": "Prioritize real PHY/board/vendor external IO contracts and independent DRC/STA signoff of unified_rc1, then form a matched bitstream candidate. No new architecture/Seed/Route experiments. Same-execution SD Full74, Boot-to-application loading, production Camera/OSD, face checkpoint and BOARD remain separately unqualified.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

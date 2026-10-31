@@ -1,6 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 2026-10-31：统一交付候选进行中
+## 2026-10-31：统一交付候选有界冲刺收尾
+
+**KEEP统一RC，Route及内部已报告双角检查通过；外部IO/独立DRC未签核，无bitstream/BOARD。** 本候选包含正确TXD、IRQ/CDC和生产rearm，资源54726LUT/47281FF/241.5DRM/156APM/5501LUTRAM，95112网络全通。592项同源输入/产物SHA及阶段资格见`C10_UNIFIED_RC_20261031/DELIVERY.json`，下方细节保留各自时间与验证范围。
+
+原同次SD→Full74进程已按10800秒上限退出124，未重启或延长。最后样本CPU1775000000、PC0x84308190、初始化68629540/72378368B、CRC12494336word，DMA8049/8049、AR/AW/B=12536584/12628945/12628944；0算子、无MODEL_READY及双帧完成标记。ELF独立反汇编核对三条写零循环指令，相邻样本新增1657832B/414458AW，约15.07994CPU周期/B、4B/AW，证实仍有数据进展；不是最终内存快照、完整CRC或Full74 PASS，也不能据此宣称算术错误。原ROM/CMD18/测试W2容量首因及全部断言保留，详见`SD_FULL_TERMINAL_DIAGNOSIS.json`。
+
+本轮清理0文件/0B，保留被复现入口引用的共享obj、Linux路径别名和全部物理数据库；计数/清单/释放量一致，报告`EXPERIMENT_CLEANUP_REPORT_20261031_UNIFIED_RC.json`。原sim/timeout均已退出，CPU175 GUI63304仍在。下一项优先完成统一RC的真实外部IO及独立DRC/最终STA，再生成匹配bitstream；不追加Route或新架构。Camera生产帧租约/L1一致性集成/全帧成本/OSD、同次SD Full74、Boot到新应用及最终face模型继续独立阻塞。
+
+### 本轮里程碑与失败定位（以下RUNNING均为当时记录，以上方终态为准）
 
 Boot新增真实执行前缀检查：ModelSim采用RC原CPU/Cache/Boot/UART与正式参数、复位PC`0x2000`，无应用预装；134114周期、14次取指burst后，从物理UART TX独立解码出13字节`FREERTOS_BOOT`，退出码0。28项未使用DMA端口的零常量位宽警告保留；首次测试声明、Unicode临时目录和正常finish退出码误判均归档，未修改RTL/ROM来绕过。仅补齐该Boot镜像能启动到UART的资格，不是Boot→新应用装载、完整NPU或BOARD。见`BOOT_PREFIX.json`。
 

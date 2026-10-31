@@ -6,7 +6,7 @@
 
 当前[统一交付候选](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)已整合正确TXD、IRQ/CDC和生产rearm，实测54726LUT/47281FF/241.5DRM/156APM/5501LUTRAM，Boot INIT实际lane/地址审计通过。自己的Seed5 Place最坏281.28%、超100/200窗口42/4；Route264.047秒、95112网络全通、0未布线/过用。Hold优化后的显式mapped约束入口下，Slow/Fast已报告Setup/Hold/Recovery/Removal及脉宽/skew零失败；CPU/NPU慢角Setup +0.229/+0.876ns、快角Hold +0.021/+0.020ns。**外部IO合同和独立DRC未签核，不生成bitstream、不上板。** 旧RAM别名启动诊断及首次收集失败保留，默认GUI入口未签核；[IO矩阵](evidence/C10_UNIFIED_RC_20261031/IO_SIGNOFF.json)逐组记录真实缺口。旧正确管脚和[d3a2b9f Route证据](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)不覆盖、不删除。
 
-[完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
+[完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。统一RC唯一同次全SD→Full74执行在10800秒预算耗尽，最后采样仍在scratch真实写零（68,629,540/72,378,368B、0算子），未通过完整装载或Full74；未重启、未修改断言。终态和592项SHA见[交付清单](evidence/C10_UNIFIED_RC_20261031/DELIVERY.json)。另从真实Boot PC0x2000到UART启动前缀已通过，但仍不是Boot到新应用或实板资格。
 
 历史通用C10物理参照DRM392.5/415、Place297.40%，旧诊断Route中止；native已取得自己的Route资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)及Operand Groups、DMA owner、serial retirement、K Replay均已停止投入，全部成功/失败证据保留，不重试。
 

@@ -4,7 +4,11 @@
 
 最新附件9c55f8f5覆盖下方旧“仅IO优先”：在独立`vision_closure_r1/unified_rc1`整合正确TXD、IRQ/CDC和已验证rearm，复用哈希一致的CPU双帧资格，补定向验证后完成本候选综合、Boot INIT审计、Seed5/decon1 Place、Route、Hold优化及双角STA。同步有界补外部IO/DRC证据；随后推进同次FreeRTOS/SD全模型→Full74。旧Route不签核新rearm；应用入口CPU仿真不等于Boot执行PASS。预算4–6小时，不重开架构筛选、不上板、不发布。
 
-统一候选物理里程碑已完成：54726LUT/47281FF/241.5DRM/156APM，95112网络全部布通，显式mapped约束入口的双角已报告检查零失败；外部IO/独立DRC仍阻塞bitstream。同次FreeRTOS全模型SD→双帧Graph74正在执行，原ROM路径与旧卡模型缺CMD18失败均归档，只替换已验证的外部卡模型；不重跑已通过物理流程。终态以`C10_UNIFIED_RC_20261031/SD_FULL.json`为准。
+本轮有界冲刺已收尾，保留统一RC：54726LUT/47281FF/241.5DRM/156APM，95112网络全部布通，显式mapped约束入口的双角已报告检查零失败；外部IO/独立DRC仍阻塞bitstream。真实Boot从PC0x2000到UART前缀通过，但不等于Boot装载新应用。功能源码与真实CPU双帧资格逐份核对；原图数值Golden、零图仅metamorphic。
+
+唯一同次FreeRTOS全模型SD→Full74执行按10800秒上限结束，退出124：最后样本初始化68629540/72378368B，PC0x84308190在真实scratch逐字清零循环，DDR持续推进、0算子；未到完整CRC/READY，不是联合PASS，也未证明算术错误。未重启、未放宽ZERO/CRC或断言。终态、ELF诊断及592项SHA见`C10_UNIFIED_RC_20261031/DELIVERY.json`。共享obj/全部证据保留，本轮清理0文件/0B，无研发重任务残留，CPU175 GUI63304保护。
+
+下一项交付优先闭合统一RC的外部IO合同与独立DRC/最终STA，再形成bitstream候选；不重开架构或盲目P&R。Camera视频L1一致性已有真实陈旧反例及隔离FreeRTOS驱逐组件验证，仍缺生产帧租约、全帧成本、RC集成与结果到HDMI；最终face模型和BOARD未通过。完整一页结论见`../evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md`。下方所有旧范围保持历史身份。
 
 ## 历史授权：已布通 native SoC 的 STA 与真实 CPU 执行闭环
 

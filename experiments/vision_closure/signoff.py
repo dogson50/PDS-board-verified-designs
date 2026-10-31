@@ -15,6 +15,19 @@ def file_record(path):
     return {'path': str(path), 'sha256': c.sha(path), 'bytes': path.stat().st_size}
 
 
+def unique_windows_hashes(records):
+    seen, result = {}, {}
+    for name, digest in records.items():
+        key = str(Path(name).resolve()).casefold()
+        if key in seen:
+            if result[seen[key]] != digest:
+                raise RuntimeError('conflicting hashes for Windows path aliases: ' + name)
+        else:
+            seen[key] = name
+            result[name] = digest
+    return result
+
+
 def verify_firmware(result):
     build = result['stages']['firmware']
     records = [build['actual_service']] + build['artifacts']
@@ -367,7 +380,7 @@ def collect():
         'firmware_matches_recorded_build': verified_firmware,
         'isolated_camera_archive_qualification': camera_archives,
         'experiment_cleanup_report': cleanup,
-        'inputs_and_outputs_sha256': hashes,
+        'inputs_and_outputs_sha256': unique_windows_hashes(hashes),
         'firmware_metadata_correction': 'Compiled service is isolated unified_rc1/firmware/npu_service.c, SHA listed here and in RESULT.stages.firmware.actual_service. Old packager input_sha256 also lists formal SW/npu_service.c but it was not the selected compilation unit.',
         'cpu_qualification': manifest['qualification'], 'cpu_reset_boundary': manifest['cpu_entry_boundary'],
         'tools': {'pds_shell': file_record(c.PDS), 'riscv_gcc': build['toolchain'],
