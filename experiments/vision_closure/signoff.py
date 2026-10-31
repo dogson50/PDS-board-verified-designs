@@ -165,6 +165,47 @@ def sd_terminal_outcome(sd):
         'qualification': prepared['scope'], 'no_restart_or_budget_extension': True}
 
 
+def sd_terminal_diagnosis(outcome):
+    sample = outcome['last_sample']
+    pc = sample.get('PC')
+    if pc is None:
+        return {'status': 'NO_SAMPLED_PC_NO_INSTRUCTION_DIAGNOSIS'}
+    elf = Path(outcome['firmware']['path']).with_name('freertos_demo.elf')
+    first = max(0, (pc & ~63) - 64)
+    command = ['wsl', '-d', 'Ubuntu-A', '--', 'riscv64-unknown-elf-objdump',
+               '-d', '--start-address=' + hex(first), '--stop-address=' + hex(first + 192),
+               '/mnt/' + elf.drive[0].lower() + '/' + elf.as_posix()[3:]]
+    folder = rc.OUT / 'sd_full_fifo_r4'
+    execution = c.step(folder, 'terminal_objdump', command, 20)
+    if execution['exit_code'] != 0:
+        raise RuntimeError('terminal ELF disassembly failed')
+    log = folder / 'terminal_objdump.log'
+    instructions = log.read_text(errors='replace')
+    zero_loop = all(re.search(pattern, instructions) for pattern in [
+        r'84308188:\s+0007a023\s+sw\s+zero,0\(a5\)',
+        r'8430818c:\s+00478793\s+addi\s+a5,a5,4',
+        r'84308190:\s+fee79ce3\s+bne\s+a5,a4,84308188'])
+    active_zero = (zero_loop and pc in [0x84308188, 0x8430818c, 0x84308190]
+                   and outcome['phase_at_last_sample'] == 'SCRATCH_ZERO_INITIALIZATION'
+                   and outcome['last_sample_delta'].get('load_bytes', 0) > 0
+                   and outcome['last_sample_delta'].get('AW', 0) > 0)
+    delta = outcome['last_sample_delta']
+    cost = ({'cpu_cycles_per_initialized_byte': delta['CPU'] / delta['load_bytes'],
+             'initialized_bytes_per_new_aw': delta['load_bytes'] / delta['AW']}
+            if active_zero else None)
+    row = {'status': 'OBSERVED_ZERO_STORE_LOOP_WITH_DDR_PROGRESS' if active_zero else
+                     'INSTRUCTION_WINDOW_RECORDED_NO_ZERO_LOOP_CLASSIFICATION',
+        'elf': file_record(elf), 'disassembly': file_record(log), 'execution': execution,
+        'sample': sample, 'sample_delta': outcome['last_sample_delta'],
+        'sampled_zero_initialization_cost': cost,
+        'source': file_record(c.REPO / 'designs/v0.6.0-d750-175-camera-touch-integration/software/c10_payload.c'),
+        'instruction_check_scope': 'Exact archived firmware only; sampled PC and all three loop opcodes checked against its ELF.',
+        'limits': 'Read-only terminal diagnosis, not a final DDR snapshot, full payload CRC, Full74 or BOARD PASS.'}
+    path = rc.EVIDENCE / 'SD_FULL_TERMINAL_DIAGNOSIS.json'
+    c.write(path, row)
+    return file_record(path)
+
+
 def collect():
     manifest = rc.check_locked()
     result = c.read(rc.OUT / 'RESULT.json')
@@ -173,6 +214,7 @@ def collect():
         raise RuntimeError('wait for the existing bounded SD execution before final delivery collection')
     sd_outcome = sd_terminal_outcome(sd)
     verified_firmware = verify_firmware(result)
+    sd_diagnosis = sd_terminal_diagnosis(sd_outcome)
     camera_archives = camera_source_archives()
     cleanup = record_cleanup()
     source = rc.OUT / 'source'
@@ -312,7 +354,8 @@ def collect():
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
                  'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
                  'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json', 'SD_SAMPLING_WINDOW.json',
-                 'CAMERA_SOURCE_ARCHIVES.json', 'BOOT_PREFIX.json']:
+                 'CAMERA_SOURCE_ARCHIVES.json', 'BOOT_PREFIX.json', 'SD_FULL.json',
+                 'SD_FULL_TERMINAL_DIAGNOSIS.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)
@@ -331,6 +374,7 @@ def collect():
                   'cpu_workload_qualification': file_record(c.EVIDENCE / 'CPU_QUALIFICATION.json')},
         'full_sd_execution': c.read(rc.EVIDENCE / 'SD_FULL.json') if (rc.EVIDENCE / 'SD_FULL.json').exists() else 'NOT_RUN',
         'full_sd_terminal': sd_outcome,
+        'full_sd_terminal_diagnosis': sd_diagnosis,
         'bitstream': 'BLOCKED_IO_DRC_SIGNOFF_NOT_GENERATED', 'board': 'NOT_RUN'}
     c.write(rc.EVIDENCE / 'DELIVERY.json', delivery)
     print('RC_DELIVERY_HASH_AND_PENDING_IO_MATRIX_SAVED', len(hashes), flush=True)
