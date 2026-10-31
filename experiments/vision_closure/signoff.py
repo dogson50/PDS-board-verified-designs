@@ -207,7 +207,7 @@ def collect():
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
                  'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
                  'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json', 'SD_SAMPLING_WINDOW.json',
-                 'CAMERA_SOURCE_ARCHIVES.json']:
+                 'CAMERA_SOURCE_ARCHIVES.json', 'BOOT_PREFIX.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)

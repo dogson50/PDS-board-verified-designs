@@ -2,6 +2,8 @@
 
 ## 2026-10-31：统一交付候选进行中
 
+Boot新增真实执行前缀检查：ModelSim采用RC原CPU/Cache/Boot/UART与正式参数、复位PC`0x2000`，无应用预装；134114周期、14次取指burst后，从物理UART TX独立解码出13字节`FREERTOS_BOOT`，退出码0。28项未使用DMA端口的零常量位宽警告保留；首次测试声明、Unicode临时目录和正常finish退出码误判均归档，未修改RTL/ROM来绕过。仅补齐该Boot镜像能启动到UART的资格，不是Boot→新应用装载、完整NPU或BOARD。见`BOOT_PREFIX.json`。
+
 SD外部合同补充定向证据：ModelSim复用当前RC的125MHz/PIPE1控制器，CMD6 CHECK/SWITCH、HS_STATUS选组1/无错误，实测pad周期32ns；DAT tOD=3ns及16ns两个假设点各完成512B逐字节独立文件对照。仅测试专用上电preclock64000→8，DUT源码不改；不是完整delay sweep、PCB延迟、CPU/DDR或BOARD资格，详见`SD_SAMPLING_WINDOW.json`。缓存后备同时明确只适用于CPU从不写入的DMA视频缓冲，不可把脏行驱逐当invalidate；正式RC仍未链接该组件。
 
 缓存后备在隔离真实FreeRTOS任务中通过：706156 CPU周期、5次mtime tick、2次原因码11且实际指令为ECALL的合法调度调用；保留旧帧反例，两次192B新帧拷贝/CPU读回/独立物理字节/guard及全部B响应通过。使用原Kernel/port/启动与链接脚本，临界区内驱逐后MIE仍关闭且tick不变，退出后调度恢复。原监视器将合法ECALL误判的首次FAIL、头文件快照及编译失败均保留，未改固件/RTL来绕过异常。见`CAMERA_RTOS_PROBE.json`；不是正式RC Camera集成，host只提供64像素不可变帧租约，仍无真实生产者所有权、全帧性能、NPU/HDMI或BOARD资格。
