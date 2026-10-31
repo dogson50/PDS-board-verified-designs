@@ -1,5 +1,6 @@
 """Hash the actual RC signoff inputs and preserve unclosed external contracts."""
 from pathlib import Path, PurePosixPath
+import hashlib
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -12,9 +13,63 @@ def file_record(path):
     return {'path': str(path), 'sha256': c.sha(path), 'bytes': path.stat().st_size}
 
 
+def verify_firmware(result):
+    build = result['stages']['firmware']
+    records = [build['actual_service']] + build['artifacts']
+    for item in records:
+        if c.sha(item['path']) != item['sha256']:
+            raise RuntimeError('compiled firmware artifact changed: ' + item['path'])
+    if c.sha(rc.OUT / 'firmware/build.sh') != build['build_script_sha256']:
+        raise RuntimeError('compiled firmware build script changed')
+    return records
+
+
+def camera_source_archives():
+    folders = {'CAMERA_CPU_COPY.json': 'camera_cpu_copy_counts_r2',
+               'CAMERA_CACHE_PROBE.json': 'camera_cpu_cache_probe',
+               'CAMERA_EVICTION_PROBE.json': 'camera_cpu_evict_probe',
+               'CAMERA_IRQ_PROBE.json': 'camera_cpu_irq_probe',
+               'CAMERA_RTOS_PROBE.json': 'camera_rtos_r5'}
+    records = {}
+    for name, directory in folders.items():
+        proof = c.read(rc.EVIDENCE / name)
+        folder = rc.OUT / directory
+        snapshots, missing = {}, []
+        for original, digest in proof['inputs'].items():
+            basename = Path(original).name
+            prefix = hashlib.sha256(original.encode()).hexdigest()[:8] + '_'
+            matches = [p for p in [folder / 'source' / basename,
+                       folder / 'source' / (prefix + basename)] if p.exists() and c.sha(p) == digest]
+            if matches:
+                snapshots[original] = file_record(matches[0])
+            else:
+                missing.append({'original': original, 'expected_sha256': digest})
+        if missing and name not in ['CAMERA_CPU_COPY.json', 'CAMERA_CACHE_PROBE.json']:
+            raise RuntimeError('qualified camera source snapshot missing: ' + name)
+        binaries = []
+        for filename, key in [('copy.elf', 'elf'), ('copy.bin', 'app')]:
+            path = folder / filename
+            if c.sha(path) != proof['firmware_sha256'][key]:
+                raise RuntimeError('camera binary changed: ' + str(path))
+            binaries.append(file_record(path))
+        if c.sha(folder / 'run.log') != proof['run']['log_sha256']:
+            raise RuntimeError('camera log changed: ' + directory)
+        records[name] = {'evidence': file_record(rc.EVIDENCE / name),
+            'source_snapshots': snapshots, 'firmware': binaries, 'run_log': file_record(folder / 'run.log'),
+            'missing_exact_source_snapshots': missing,
+            'status': 'PASS_EXACT_SOURCE_BINARY_LOG_ARCHIVE' if not missing else
+                      'LEGACY_SOURCE_SNAPSHOT_GAP_BINARY_AND_LOG_REPLAY_RETAINED'}
+    result = {'scope': 'Read-only archive check; no functional rerun or replacement of original results.',
+              'records': records}
+    c.write(rc.EVIDENCE / 'CAMERA_SOURCE_ARCHIVES.json', result)
+    return result
+
+
 def collect():
     manifest = rc.check_locked()
     result = c.read(rc.OUT / 'RESULT.json')
+    verified_firmware = verify_firmware(result)
+    camera_archives = camera_source_archives()
     source = rc.OUT / 'source'
     fdc = rc.OUT / 'constraints/board_with_tx_pins.fdc'
     phy = rc.OUT / 'rtl8211f_datasheet.pdf'
@@ -151,7 +206,8 @@ def collect():
     for name in ['TIMING.json', 'CONSTRAINT_COVERAGE.json', 'IO_SIGNOFF.json', 'BOOT_INIT.json',
                  'CAMERA_DELIVERY_GAPS.json', 'CAMERA_PIXELS.json', 'CAMERA_CPU_COPY.json',
                  'CAMERA_CACHE_PROBE.json', 'CAMERA_EVICTION_PROBE.json', 'CAMERA_CACHE_POLICY.json',
-                 'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json', 'SD_SAMPLING_WINDOW.json']:
+                 'CAMERA_IRQ_PROBE.json', 'CAMERA_RTOS_PROBE.json', 'SD_SAMPLING_WINDOW.json',
+                 'CAMERA_SOURCE_ARCHIVES.json']:
         path = rc.EVIDENCE / name
         if path.exists():
             hashes[str(path)] = c.sha(path)
@@ -160,6 +216,8 @@ def collect():
     delivery = {'status': result['status'], 'git_evidence_commit': subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=c.REPO, text=True).strip(),
         'rc_manifest': file_record(rc.OUT / 'MANIFEST.json'), 'result': file_record(rc.OUT / 'RESULT.json'),
+        'firmware_matches_recorded_build': verified_firmware,
+        'isolated_camera_archive_qualification': camera_archives,
         'inputs_and_outputs_sha256': hashes,
         'firmware_metadata_correction': 'Compiled service is isolated unified_rc1/firmware/npu_service.c, SHA listed here and in RESULT.stages.firmware.actual_service. Old packager input_sha256 also lists formal SW/npu_service.c but it was not the selected compilation unit.',
         'cpu_qualification': manifest['qualification'], 'cpu_reset_boundary': manifest['cpu_entry_boundary'],
