@@ -28,11 +28,11 @@
     }
   ],
   "video_producer": "Top395-448 and pc_video_udp_rx.v13-16,303-318: CAM0 RGB565 big-endian wire -> parser bit replication -> 32-bit00RRGGBB W0 words -> three video buffers. DDR little-endian bytes are B,G,R,0, NOT packedRGB565. W0 DMA completion commits display buffer. Historical host box rendering remains described in the source.",
-  "npu_input": "p125_camera_reader CAMERA=0x02800000, fixed1280x720 RGB888; reads even rows and ingress generates640x640 letterbox/TILE4. Not physically connected to W0 RGB565.",
+  "npu_input": "p125_camera_reader CAMERA=0x02800000, fixed1280x720 RGB888; reads even rows and ingress generates640x640 letterbox/TILE4. Not physically connected to W0 expanded00RRGGBB.",
   "actual_cpu_results": "RC npu_service reads post MMIO six words per actual detection into soc_npu_result; no production result-to-video renderer is called.",
   "minimal_missing_steps": [
     "Acquire a completed video frame with atomic frame_id/buffer ownership; prevent producer reuse until snapshot completes.",
-    "Repack video32-bit00RRGGBB words into canonical packedR,G,B NPU input using a verified uncached/DMA path. Video local0 maps to CPU0x80000000 through subtraction of0x80000000; NPU input offset0x02800000 maps to DDR0x12800000 / CPU0x92800000. Frame lease still missing; fence is not cache maintenance.",
+    "Repack video32-bit00RRGGBB words into packedR,G,B NPU input. Video CPU0x80000000 is actually L1-cacheable despite L2 bypass; CPU0x90000000 is a different DDR region, not a video alias. NPU input0x92800000 is uncached. RC-specific32KiB eviction fallback passed two tiny CPU frame updates but requires exclusive cached access/frame lease/reserved buffer and full-frame validation before integration. Fence alone fails.",
     "Run NPU against the immutable snapshot, tag actual results with frame_id/generation, copy results before post ACK and rearm.",
     "Render actual boxes into an owned display frame or frame-tagged overlay and commit at a frame boundary; explicitly handle stale/late results.",
     "Test Camera+display+NPU DDR contention, dropped frames and recovery; do not equate video refresh rate with inference FPS."
@@ -48,6 +48,14 @@
     ],
     "uncached_word_transactions": 1612800,
     "performance": "CPU cost not measured, explicit minimal functional fallback only; not a realtime throughput claim."
+  },
+  "cpu_coherency": {
+    "first_copy": "CAMERA_CPU_COPY.json: FAIL, only8 video DDR beats for64 source words; original uncached coverage assertion retained",
+    "negative": "CAMERA_CACHE_PROBE.json:192 stale bytes after external update, zero second-frame video reads despite fence",
+    "isolated_workaround": "CAMERA_EVICTION_PROBE.json: two fresh192B CPU copies with8 new DDR beats each, independent physical bytes/guards and all B responses drained",
+    "replacement_proof": "CAMERA_CACHE_POLICY.json:95040 initial full-set tag/policy states, exact locked RC tree-PLRU equations",
+    "scope": "App-entry CPU component, not production RC integration, FreeRTOS Camera scheduling, full-frame performance, HDMI or BOARD",
+    "production_rtl_or_rc_firmware_changed": false
   },
   "board": "NOT_RUN",
   "rtl_changed_by_this_audit": false

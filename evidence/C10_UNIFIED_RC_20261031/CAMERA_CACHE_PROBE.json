@@ -1,0 +1,139 @@
+{
+  "status": "PASS_REPRODUCTION_UNSAFE_CACHED_VIDEO_PATH",
+  "scope": "Real RC D750 app-entry instructions, first video frame warms L1; physical DDR changes after ordered CPU marker; second frame copies192 stale bytes despite fence, zero source DDR reads. This is a reproduced coherency FAILURE, not Camera integration PASS. No production RTL/firmware change.",
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_start.S": "c480f9fff5fccb2212242024b3066fe32084ab528c46243eff807a9150b9b457",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_main.c": "f5279afc957e6ccbd66552576cad0aa74840588bf5e90c06e4a457f621c13b7b",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu.ld": "2565103f38dc354c1001d09127985146975749df8c2e29cbc41b4213d9d9624f",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.c": "177e8b902415bdebbf6f740b46bf9c90a79464aadc5ec081e32844b1a8917412",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_pixels.h": "2b56b6d9b3fecfb8bfde545f9ba4d8ab84c855d056e1cd210c470056adf143c0",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\camera_cpu_compare.cpp": "6fe6ba5502e8e7881c6fdb141f527e7a75f149d4d7be61987faf865054be57bd"
+  },
+  "rc_prepared": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\sd_full_fifo_r4\\PREPARED.json",
+    "sha256": "5fe17fe0025faba8d435df54b6c69331aa088f3484b637d7358934087e159b6c"
+  },
+  "shared_generated_rtl_archive": {
+    "path": "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+    "sha256": "f309007885d718f2a13f69890f61246a27b2065a9016edb915b5a9d08d168a97"
+  },
+  "firmware_sha256": {
+    "elf": "9a214bbcee42252c5c758a5e20981693d80dcf18b78d8d64b8d5aa1db00004f9",
+    "app": "fac85884cb42722ce1b1ea68df1a41fa2fd6fbbdea39adcb2492cafebe561ffb"
+  },
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O3",
+        "-ffreestanding",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-DCAMERA_CACHE_PROBE=1",
+        "-T",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu.ld",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_start.S",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_main.c",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_pixels.c",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/copy.elf"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T12:55:53.013666+08:00",
+      "exit_code": 0,
+      "seconds": 0.218,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/copy.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/copy.bin"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T12:55:53.247633+08:00",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-I/tmp/c10-unified-rc1-sd-fifo-r4-obj",
+        "-I/usr/share/verilator/include",
+        "-I/usr/share/verilator/include/vltstd",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/camera_cpu_compare.cpp",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/Vvision_native_sim__ALL.a",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_timing.o",
+        "/tmp/c10-unified-rc1-sd-fifo-r4-obj/verilated_threads.o",
+        "-pthread",
+        "-latomic",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/sim"
+      ],
+      "budget_seconds": 45,
+      "started": "2026-10-31T12:55:53.349713+08:00",
+      "exit_code": 0,
+      "seconds": 1.297,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    }
+  ],
+  "run": {
+    "status": "FINISHED",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--cd",
+      "/tmp/c10-unified-rc1-sd-runtime-fifo-r4",
+      "--",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/sim",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/camera_cpu_cache_probe/copy.bin",
+      "cache_probe",
+      "+SD_IMAGE=/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/deployment_r1/native_full_card_r1/fat16.img"
+    ],
+    "budget_seconds": 20,
+    "started": "2026-10-31T12:55:54.644636+08:00",
+    "exit_code": 0,
+    "seconds": 0.578,
+    "log_sha256": "643f7306d83ef52d1c29c070029c66acd59e6fc1953156221046804856e41d83"
+  },
+  "milestones": [
+    "\u0000CAMERA_EXTERNAL_FRAME_UPDATED old_video_AR=8",
+    "CAMERA_STALE_FRAME_REPRODUCED pixels=64 stale_bytes=192 second_frame_video_AR=0 input_AR=96 AW/B=96/96 cycles=86350"
+  ],
+  "rc_rtl_or_firmware_changed": false,
+  "first_failure_evidence": "CAMERA_CPU_COPY.json",
+  "root_cause": {
+    "physical_cpu": "0x80000000",
+    "ddr_local": "0x00000000",
+    "l1_cached": true,
+    "l2_video_bypass_does_not_bypass_l1": true,
+    "uncached_0x90000000_is_not_an_alias": "maps distinct DDR0x10000000",
+    "required_fix": "Verified L1 maintenance or a production DMA repack path; immutable frame ownership still required."
+  }
+}

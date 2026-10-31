@@ -1,0 +1,20 @@
+{
+  "status": "PASS_EXHAUSTIVE_RC_REPLACEMENT_MODEL_NOT_NEW_RTL_SIM",
+  "cases": 95040,
+  "distinct_buffer_tags_per_set": 8,
+  "source": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\VexiiRiscv.v": "f23eba417800be32f4f0201f7618c06197e17edbee2c0edeb820e04ae3b8fd46",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\cpu_ddr_storage_subsystem.v": "02db163b7f361c12dbc3a9a8a0e1ddc8f973d66631d845d5b948011c047ce848"
+  },
+  "equations": [
+    "evict_sel_0 = (! LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_evict_logic_0_state);",
+    "evict_logic_1_state = LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_io_context_state_1[LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_evict_logic_1_stateSel];",
+    "evict_sel_1 = (! LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_evict_logic_1_state);",
+    "io_update_state_0[0] = LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_io_update_id[1];",
+    "io_update_state_1[LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_update_logic_1_sel] = LsuL1Plugin_logic_lsu_ctrl_plruLogic_core_io_update_id[0];"
+  ],
+  "scope": "Exact RC tree-PLRU equations, full valid4-way sets, every initial resident-tag order and3-bit policy state. No concurrent cached access or video access during sweep. Actual CPU two-update bytes/transactions checked separately.",
+  "cpu_evidence": "CAMERA_EVICTION_PROBE.json",
+  "not_generic_riscv_cache_operation": true,
+  "not_linked_to_rc": true
+}
