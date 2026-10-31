@@ -1,0 +1,403 @@
+{
+  "status": "BLOCKED_IMPLEMENTED_CLOCK_PHASE_MISMATCH_AND_DIAGNOSTIC_ENDPOINT_COVERAGE_FAIL",
+  "physical_mutation": false,
+  "protected_inputs_unchanged": true,
+  "proof": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "line": 368,
+      "text": "assign pixclk_out = pix_clk;"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\vision_detection_osd.sv",
+      "line": 85,
+      "text": "always @(posedge pclk or negedge prst_n)begin"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\vision_detection_osd.sv",
+      "line": 98,
+      "text": "de_o<=de_i;hs_o<=hs_i;vs_o<=vs_i;"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\vision_detection_osd.sv",
+      "line": 99,
+      "text": "rgb_o<=de_i?(hit?24'h20ff40:rgb_i):24'd0;"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc",
+      "line": 946,
+      "text": "create_generated_clock -name {hdmi_pix_pad} -source [get_pins {u_pll/clkout0}] [get_ports {pixclk_out}] -master_clock [get_clocks {pix_clk}] -divide_by {1} -invert"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc",
+      "line": 949,
+      "text": "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -max 1.379 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc",
+      "line": 950,
+      "text": "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -min -0.720 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc",
+      "line": 980,
+      "text": "set_clock_groups -name pix_clk -asynchronous -group [get_clocks {pix_clk hdmi_pix_pad}]"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+      "line": 1254855,
+      "text": ".CLKOUT0 (nt_pixclk_out),"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+      "line": 1263430,
+      "text": "pixclk_out_obuf ("
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+      "line": 1263432,
+      "text": ".I (nt_pixclk_out));"
+    }
+  ],
+  "expected_ports": [
+    "r_out[0]",
+    "r_out[1]",
+    "r_out[2]",
+    "r_out[3]",
+    "r_out[4]",
+    "r_out[5]",
+    "r_out[6]",
+    "r_out[7]",
+    "g_out[0]",
+    "g_out[1]",
+    "g_out[2]",
+    "g_out[3]",
+    "g_out[4]",
+    "g_out[5]",
+    "g_out[6]",
+    "g_out[7]",
+    "b_out[0]",
+    "b_out[1]",
+    "b_out[2]",
+    "b_out[3]",
+    "b_out[4]",
+    "b_out[5]",
+    "b_out[6]",
+    "b_out[7]",
+    "de_out",
+    "hs_out",
+    "vs_out"
+  ],
+  "actual_report_clock": {
+    "Clock Name": "hdmi_pix_pad_actual",
+    "Type": "Generated",
+    "Period": "13.4680",
+    "Frequency": "74.2501MHz",
+    "Rise": "0.0000",
+    "Fall": "6.7340",
+    "Clock Load": "0",
+    "Non-clock Load": "1",
+    "Source": "pix_clk",
+    "Targets": "{ pixclk_out }"
+  },
+  "coverage": {
+    "slow/setup": {
+      "summaries": [],
+      "endpoints": 0,
+      "expected_endpoints": 27
+    },
+    "slow/hold": {
+      "summaries": [],
+      "endpoints": 0,
+      "expected_endpoints": 27
+    },
+    "fast/setup": {
+      "summaries": [],
+      "endpoints": 0,
+      "expected_endpoints": 27
+    },
+    "fast/hold": {
+      "summaries": [],
+      "endpoints": 0,
+      "expected_endpoints": 27
+    }
+  },
+  "actual_phase_external_sta": "NOT_QUALIFIED_NO_HDMI_PATHS",
+  "old_phase_report": {
+    "qualification": "INVALID_FOR_EXTERNAL_SIGNOFF_UNIMPLEMENTED_HALF_CYCLE",
+    "summaries": {
+      "slow/setup": [
+        {
+          "Launch Clock": "pix_clk",
+          "Capture Clock": "hdmi_pix_pad",
+          "WNS(ns)": "4.647",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "27"
+        }
+      ],
+      "slow/hold": [
+        {
+          "Launch Clock": "pix_clk",
+          "Capture Clock": "hdmi_pix_pad",
+          "WHS(ns)": "4.367",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "27"
+        }
+      ],
+      "fast/setup": [
+        {
+          "Launch Clock": "pix_clk",
+          "Capture Clock": "hdmi_pix_pad",
+          "WNS(ns)": "4.630",
+          "TNS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "27"
+        }
+      ],
+      "fast/hold": [
+        {
+          "Launch Clock": "pix_clk",
+          "Capture Clock": "hdmi_pix_pad",
+          "WHS(ns)": "5.252",
+          "THS(ns)": "0.000",
+          "Failing Endpoints": "0",
+          "Total Endpoints": "27"
+        }
+      ]
+    }
+  },
+  "attempts": {
+    "query": {
+      "process": {
+        "status": "FINISHED",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\query.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:22:20.585926+08:00",
+        "exit_code": 0,
+        "seconds": 16.703,
+        "log_sha256": "3974736a832e243d44302bb72caafa40967022f52dedf86e90a7acc1d91f1824"
+      },
+      "qualification": "HELP_ONLY_NOT_ENDPOINT_PASS",
+      "errors": [
+        "E: Flow-0160: Invalid command name or the command is not supported here: {remove_clock}."
+      ]
+    },
+    "sta": {
+      "process": {
+        "status": "FAIL_TOOL_EXIT",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:25:32.596461+08:00",
+        "exit_code": 1,
+        "seconds": 20.141,
+        "log_sha256": "702fca8ac6c2c2f281c59b90136bf293154853faf11d9d8399a6fbf6531feac3"
+      },
+      "qualification": "FAIL_TOOL_DIAGNOSIS",
+      "errors": [
+        "E: CommandTiming-0012: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 0)] Clock 'hdmi_pix_pad' has been declared already."
+      ]
+    },
+    "sta_actual": {
+      "process": {
+        "status": "FAIL_TOOL_EXIT",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_actual.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:30:00.301973+08:00",
+        "exit_code": 1,
+        "seconds": 20.265,
+        "log_sha256": "ec3db7bf297a21167ea98557d5f1104b573d7dfc6f8f0e6567b824715ef25bb3"
+      },
+      "qualification": "FAIL_TOOL_DIAGNOSIS",
+      "errors": [
+        "E: Timing-0073: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2/constraints/exact_synth.scf(line number: 0)] Clock group pix_clk already exists."
+      ]
+    },
+    "sta_report": {
+      "process": {
+        "status": "FINISHED",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_report.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:32:09.226239+08:00",
+        "exit_code": 0,
+        "seconds": 109.313,
+        "log_sha256": "b78576f8152ffb8e1cd4bf379824aa52b925276b4aabc34604146814b54f7bb4"
+      },
+      "qualification": "REPORT_COMPLETE_REQUIRES_ENDPOINT_COVERAGE",
+      "errors": []
+    },
+    "commands": {
+      "process": {
+        "status": "FINISHED",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\commands.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:37:24.580576+08:00",
+        "exit_code": 0,
+        "seconds": 16.266,
+        "log_sha256": "9db4b14fbde899b1f1e5aeaf92d8cc5a8d36856a418ad416c43bebe2e033dd02"
+      },
+      "qualification": "SUPPORTED_COMMAND_INVENTORY_ONLY",
+      "errors": []
+    },
+    "sta_related": {
+      "process": {
+        "status": "FINISHED",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_related.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-10-31T19:39:13.512546+08:00",
+        "exit_code": 0,
+        "seconds": 108.531,
+        "log_sha256": "b6ff3e9082b7232eb138ae8bab67823dd1c81a82174d24eb1df816f1bf48eaa9"
+      },
+      "qualification": "REPORT_COMPLETE_REQUIRES_ENDPOINT_COVERAGE",
+      "errors": []
+    }
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\colorbar2hdmi_ddr_test_125.sv": "cfcfd3cad50875e0c0af8aef799a78405b5dc420e7dabfa9aa01949b3cc508a5",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\source\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc": "854734c87269a9f43c0d5e51b3bcd6b3fba8a7eaee1defaa53eb371ec0c5fad2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm": "9d4aa8a22386fd419b07093af73995acba3c92a151bc3a32bf30bbbb6eba72cd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\query.log": "3974736a832e243d44302bb72caafa40967022f52dedf86e90a7acc1d91f1824",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\query.tcl": "5374baf4d56af3700d5ad3d84c7f1e381799f78382ca1b53ff9bcad055de3bd8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta.log": "702fca8ac6c2c2f281c59b90136bf293154853faf11d9d8399a6fbf6531feac3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta.tcl": "d562db08033b357b4673c822e2095c0b912c891791143aacbe88dfb81b1ac65e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_actual.log": "ec3db7bf297a21167ea98557d5f1104b573d7dfc6f8f0e6567b824715ef25bb3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_actual.tcl": "93677a084f0f923d431acf5a4bb8b2d6ccbb0ddc0f53a735b2cc2e40ba39866c",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_report.log": "b78576f8152ffb8e1cd4bf379824aa52b925276b4aabc34604146814b54f7bb4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_report.tcl": "78778db2ff420e8d44a7a04979c99625c6eca06836ffac63fc70d8661c77fbab",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\commands.log": "9db4b14fbde899b1f1e5aeaf92d8cc5a8d36856a418ad416c43bebe2e033dd02",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\commands.tcl": "72bd299c4bc7eb4b40c8ca98fd37645f46b1e0e358945b6ecc6f72e452adf0ed",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_related.log": "b6ff3e9082b7232eb138ae8bab67823dd1c81a82174d24eb1df816f1bf48eaa9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\sta_related.tcl": "94a001431f71060de0a1f0a6f496e8ce1eafc68e721fd6caa9044e8a92e6fd88",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_clock_summary.db": "fe91efc0f7becfad48c47afa9db53156fa62a7008ec5b52e0172b1be6c71979b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_setup.db": "4395f15b6be214ed2ffa2f2a7417f11d0de68aa7770a156f3f910232e8c1e38a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_hold.db": "3944ea7da0325cc28db6e06ae4970103a502099ba214d848bfa96ff2a87738f8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_setup.db": "a5d61dc5a80399d0b7bdeaf6c26a3149dcd863ef25ef546bc229969a85f5e169",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_hold.db": "74f76d2bc13d8679c95e07c1b3171d0378e134221526a4c0e0abac7b0e33cab2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\check_timing_summary.db": "d02bc66d29bc0b0ab711042162c11a4627d3776415174b8661d72e0ea58723e0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_false_path_hold.db": "cba673618912333bdb774d11bb7c3b813a167a89c29b4451e9e3c27d75b9e60b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_false_path_recovery.db": "9ab5301360100bab9aa0e2506781894623c2b57ab9f15b0c03b8e9b78cce69b3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_false_path_removal.db": "37ed211c353e28e8fa36207cf66f971cf457588a8d80631e0c067d0f416daba1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_false_path_setup.db": "a66dd428cf3c27062b45b8e3cc61f639ca9ba0263cb3ac9e8fef00534e7e3f19",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_max_delay_setup.db": "87e3513bd24d5fd7661639e066eb8961fa7a0bbab623cf609699905060ac8ed4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_multicycle_path_hold.db": "f1fde087c7e8b134cf4c3017c8e5cf0aeaff06f496e64c9b94ebbe15ea648a30",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_fast_set_multicycle_path_setup.db": "c44301ab0dfd88c5fa641362e65b13b9e2531092ccdbec818acf193dd3f57a85",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_false_path_hold.db": "a3d510e7ce0dec36e410f9f375d1088ed522f2a8b646de04062f9b3417a5ef24",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_false_path_recovery.db": "c0ce595b377f0939b977254e44c8da3e1cefc66a8de05d38c38f65c78ec530bc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_false_path_removal.db": "1c3169cec72e63787ec174c083d0718348163384447f60a8f8041d0e93a295b3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_false_path_setup.db": "7509d910b4c79a8a51a7744196225258d73424fdd2d35857563b315f96e21ef1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_max_delay_setup.db": "7d3263926ef9eda8dc96253d4216fae9df2819713b62a158c63feadbc5167c91",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_multicycle_path_hold.db": "9deabaa368453f0770492014aa7d39cd0719b93572f0dacd44d252f1f5b00151",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\exception_report_slow_set_multicycle_path_setup.db": "672bee42aa931c65498228ed9336912aafa78e60c9bf5d807084db79baaac0b2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_clock_interaction.db": "1b07fa455666f5bdbeb158d1eb0aa58b82874cada55b0c56f583fcceac4b1894",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_clock_network_fast.db": "64a1775d079958fcb323ba919efd491ee2fde8fbdd3b75dda618e653865a38f0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_clock_network_slow.db": "5505195dc2b5b329110a3dde898af56a3ac2846c958315a1ccb9a320a97df980",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_mpw.db": "45c784ad8caa51dbc03bc2acbae7ba5f17af014b9066929c206e7362f50cef44",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_hold.db": "916158d1bf4e6aa542f358e86239fc9a1d3071e2dee841f41158af009de87ead",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_max_skew.db": "6e8482a31512e3e6752d730e6ca603fdafe1a80a99f9314155912b21c38579fd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_mpw.db": "e762005929e7cd026dbbf711090802d85cd568750706e5d302b1024543f0b14e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_recovery.db": "34347f3298f17d7797eb0cb1c0582c6684a3eeda7a16b989e70790db2f227821",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_removal.db": "4dc499f5a64522a208fa83fe92446668120aa5fbb9b218dad97c3e80e81b98b9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_setup.db": "aab4fd6a55e8fa51a8e6230dc41c9aaf8c89a88b840f1876a6ce9960bbffdf0f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_path_skew.db": "763e777ffbe63b2dcefe63e003dbbca8819134a6e74c0825733f35ebe42a09fe",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_recovery.db": "5b2de70871eda4923d38beaacd4c6fc9d1b04db5776e437a94228860086056de",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_removal.db": "70d32e2a848331fba887ba3b90a1a3818eb37c0c5d934f3e4f1836bc8c5668cb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fast_skew.db": "27da5c08b05066bd712479df0dd84d2bb6f6e70394d3c986971d2649924715c1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_fmax.db": "032a115795f8caff47c8a5507439cd3648f9fd2c00fc3ba74f3dd645f83f2f03",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_settings.db": "fe8d95a0f850d2e3ef38041a2eb1d06cb4307ebb475a57cd84b584ed33279a34",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_mpw.db": "1be54050a9e17e39770c5b6204fdd0ee6d915d002abe61de0e7c85fc2e770491",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_hold.db": "51932663bdf9b79a2c7d65adbeb9897bf577d8c08b608a2049b046b50f95e836",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_max_skew.db": "d5316615ceada20d33359eb322f67f1006af6b006016c36c919f7060eb091032",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_mpw.db": "eb1718aa93503ff34fbefaf3d720fa5b7a32581659ac65740e83df2a6a816023",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_recovery.db": "d27c132beddb6e5bf39cfb2d37a0842a6983aea2f872f6b757ebf591bc12811b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_removal.db": "9a68e1ac87d8dee071fd65f4d34fde7296c726f04325ad2ac499e63fa4adcafc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_setup.db": "8f3dc51405150f2e5e4b79c2a5ba7c64df3fe8cf75c5011ab475fd6e5dc9a6f6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_path_skew.db": "4bbeaed5df6c45eca53e60813c7b402ec851fbe0a1df15f37fb6dfa056467939",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_recovery.db": "b0ca3481738e73e819f3ce6d0b39e6f9626525ae994a25cfd5a552c3b22e7c70",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_removal.db": "dd88f1572aa1a3df2550e551f854314030d4b9e87f92642ce16016f712cbc817",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\design_workspace\\pnr_1\\route_optimize\\report_path_timing\\report_db\\report_timing_slow_skew.db": "e77762da206049af143749693e05749d7df40f5f12d2ea6ab83e2e1285693389",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\check_timing_summary.db": "d02bc66d29bc0b0ab711042162c11a4627d3776415174b8661d72e0ea58723e0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_false_path_hold.db": "cba673618912333bdb774d11bb7c3b813a167a89c29b4451e9e3c27d75b9e60b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_false_path_recovery.db": "9ab5301360100bab9aa0e2506781894623c2b57ab9f15b0c03b8e9b78cce69b3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_false_path_removal.db": "37ed211c353e28e8fa36207cf66f971cf457588a8d80631e0c067d0f416daba1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_false_path_setup.db": "a66dd428cf3c27062b45b8e3cc61f639ca9ba0263cb3ac9e8fef00534e7e3f19",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_max_delay_setup.db": "87e3513bd24d5fd7661639e066eb8961fa7a0bbab623cf609699905060ac8ed4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_multicycle_path_hold.db": "f1fde087c7e8b134cf4c3017c8e5cf0aeaff06f496e64c9b94ebbe15ea648a30",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_fast_set_multicycle_path_setup.db": "c44301ab0dfd88c5fa641362e65b13b9e2531092ccdbec818acf193dd3f57a85",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_false_path_hold.db": "a3d510e7ce0dec36e410f9f375d1088ed522f2a8b646de04062f9b3417a5ef24",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_false_path_recovery.db": "c0ce595b377f0939b977254e44c8da3e1cefc66a8de05d38c38f65c78ec530bc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_false_path_removal.db": "1c3169cec72e63787ec174c083d0718348163384447f60a8f8041d0e93a295b3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_false_path_setup.db": "7509d910b4c79a8a51a7744196225258d73424fdd2d35857563b315f96e21ef1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_max_delay_setup.db": "7d3263926ef9eda8dc96253d4216fae9df2819713b62a158c63feadbc5167c91",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_multicycle_path_hold.db": "9deabaa368453f0770492014aa7d39cd0719b93572f0dacd44d252f1f5b00151",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\exception_report_slow_set_multicycle_path_setup.db": "672bee42aa931c65498228ed9336912aafa78e60c9bf5d807084db79baaac0b2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_clock_interaction.db": "1b07fa455666f5bdbeb158d1eb0aa58b82874cada55b0c56f583fcceac4b1894",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_clock_network_fast.db": "64a1775d079958fcb323ba919efd491ee2fde8fbdd3b75dda618e653865a38f0",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_clock_network_slow.db": "5505195dc2b5b329110a3dde898af56a3ac2846c958315a1ccb9a320a97df980",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_clock_summary.db": "fe91efc0f7becfad48c47afa9db53156fa62a7008ec5b52e0172b1be6c71979b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_hold.db": "74f76d2bc13d8679c95e07c1b3171d0378e134221526a4c0e0abac7b0e33cab2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_mpw.db": "45c784ad8caa51dbc03bc2acbae7ba5f17af014b9066929c206e7362f50cef44",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_hold.db": "916158d1bf4e6aa542f358e86239fc9a1d3071e2dee841f41158af009de87ead",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_max_skew.db": "6e8482a31512e3e6752d730e6ca603fdafe1a80a99f9314155912b21c38579fd",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_mpw.db": "e762005929e7cd026dbbf711090802d85cd568750706e5d302b1024543f0b14e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_recovery.db": "34347f3298f17d7797eb0cb1c0582c6684a3eeda7a16b989e70790db2f227821",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_removal.db": "4dc499f5a64522a208fa83fe92446668120aa5fbb9b218dad97c3e80e81b98b9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_setup.db": "aab4fd6a55e8fa51a8e6230dc41c9aaf8c89a88b840f1876a6ce9960bbffdf0f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_path_skew.db": "763e777ffbe63b2dcefe63e003dbbca8819134a6e74c0825733f35ebe42a09fe",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_recovery.db": "5b2de70871eda4923d38beaacd4c6fc9d1b04db5776e437a94228860086056de",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_removal.db": "70d32e2a848331fba887ba3b90a1a3818eb37c0c5d934f3e4f1836bc8c5668cb",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_setup.db": "a5d61dc5a80399d0b7bdeaf6c26a3149dcd863ef25ef546bc229969a85f5e169",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fast_skew.db": "27da5c08b05066bd712479df0dd84d2bb6f6e70394d3c986971d2649924715c1",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_fmax.db": "032a115795f8caff47c8a5507439cd3648f9fd2c00fc3ba74f3dd645f83f2f03",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_settings.db": "fe8d95a0f850d2e3ef38041a2eb1d06cb4307ebb475a57cd84b584ed33279a34",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_hold.db": "3944ea7da0325cc28db6e06ae4970103a502099ba214d848bfa96ff2a87738f8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_mpw.db": "1be54050a9e17e39770c5b6204fdd0ee6d915d002abe61de0e7c85fc2e770491",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_hold.db": "51932663bdf9b79a2c7d65adbeb9897bf577d8c08b608a2049b046b50f95e836",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_max_skew.db": "d5316615ceada20d33359eb322f67f1006af6b006016c36c919f7060eb091032",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_mpw.db": "eb1718aa93503ff34fbefaf3d720fa5b7a32581659ac65740e83df2a6a816023",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_recovery.db": "d27c132beddb6e5bf39cfb2d37a0842a6983aea2f872f6b757ebf591bc12811b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_removal.db": "9a68e1ac87d8dee071fd65f4d34fde7296c726f04325ad2ac499e63fa4adcafc",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_setup.db": "8f3dc51405150f2e5e4b79c2a5ba7c64df3fe8cf75c5011ab475fd6e5dc9a6f6",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_path_skew.db": "4bbeaed5df6c45eca53e60813c7b402ec851fbe0a1df15f37fb6dfa056467939",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_recovery.db": "b0ca3481738e73e819f3ce6d0b39e6f9626525ae994a25cfd5a552c3b22e7c70",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_removal.db": "dd88f1572aa1a3df2550e551f854314030d4b9e87f92642ce16016f712cbc817",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_setup.db": "4395f15b6be214ed2ffa2f2a7417f11d0de68aa7770a156f3f910232e8c1e38a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\no_hdmi_paths_report\\report_timing_slow_skew.db": "e77762da206049af143749693e05749d7df40f5f12d2ea6ab83e2e1285693389",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\actual_phase_effective.fdc": "3a04e2b6353186f2beff313b88b67fd5eec9eb2ef8a47748517fd0fcb379a14a",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\NO_HDMI_PATHS.json": "3bff5f5a8035255e23597096a72d37124ff6f07ac3beaedbff3812bf6a6f1455",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_phase_audit_r1\\PREPARED.json": "fcb87ae0b8c835b96a21326f8284a7ce8c6a6591f314bd110f89da5991dc56ce",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\TIMING.json": "9a7731789fe51b241bdbca72ea1d107d0b02be42459203add1ddd9aaa5ba66f6",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\BOOT_INIT.json": "c887a190d87cae6406daa8a72944a7d0387116b4fae0fde10d44e3aedff8a7e6"
+  },
+  "diagnostic_limit": "New clock is present with rise0/fall6.734ns. PDS still omits pix_clk-to-pad endpoints after the supported allow_paths attempt; exported group omits allow_paths. Do not infer real WNS/TNS or PASS from exit0. No more tool-option retries this round.",
+  "peripheral_contract": "MS7210 B/0 PDF13-14 SDR rising edge, setup0.879ns/hold0.22ns (simulated characterization). Current public register information does not establish a sampling-edge override. PCB +/-0.5ns remains unproven.",
+  "next_action": "In an isolated constraint-only clone, load a corrected source-consistent clock/clock-group contract before timing analysis, require all27 endpoints in both corners, then select a physical phase/hold fix only if actual violations require it. Do not alter frozen RC2 or manufacture false-path/multicycle exemptions.",
+  "board": "NOT_RUN",
+  "bitstream": "NOT_GENERATED"
+}

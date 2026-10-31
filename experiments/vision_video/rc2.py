@@ -294,6 +294,87 @@ def routed_video_constraints():
     print('ROUTED_VIDEO_EXACT_CONTRACTS', len(groups), len(selected))
 
 
+def delivery():
+    """Read-only qualification/index; never launch or inherit an EDA result."""
+    no_other_heavy()
+    rc.check_locked()
+    physical = c.read(EVIDENCE / 'RESULT.json')
+    if physical['status'] != 'PASS_ROUTE_REPORTED_STA_IO_DRC_PENDING':
+        raise RuntimeError('RC2 internal physical qualification incomplete')
+    records = {}
+    for label, path in [('joint', c.REPO / 'evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_JOINT_r2.json'),
+                        ('continuous', c.REPO / 'evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_CONTINUOUS.json')]:
+        record = c.read(path)
+        if record['status'] != 'PASS_REAL_CPU_VIDEO_GRAPH74_ACTUAL_HDMI_R0_OSD' or not record.get('source_and_workload_hashes_rechecked'):
+            raise RuntimeError('same-run functional gate incomplete: ' + label)
+        for p, digest in record['source_sha256'].items():
+            if c.sha(p) != digest:
+                raise RuntimeError('qualified functional input changed')
+        critical = ['vision_soc_endpoint.sv', 'p125_unified_tagged_read_engine.sv', 'p125_mirror_writeback.sv',
+                    'vision_video32_reader.sv', 'vision_video_lease.sv', 'vision_detection_osd.sv',
+                    'DMA4DDR_ctrl_v1.v', 'hdmi_readout.sv']
+        identity = {}
+        for name in critical:
+            actual = [Path(p) for p in record['source_sha256'] if Path(p).name == name]
+            if len(actual) != 1 or c.sha(actual[0]) != c.sha(OUT / 'source' / name):
+                raise RuntimeError('functional/physical source identity mismatch: ' + name)
+            identity[name] = c.sha(actual[0])
+        records[label] = {'path': str(path), 'sha256': c.sha(path), 'counters': record['counters'],
+                          'firmware_sha256': record['firmware_sha256'], 'functional_rc2_identity': identity}
+    for item in physical['artifacts']:
+        if c.sha(item['path']) != item['sha256']:
+            raise RuntimeError('physical result changed')
+    inputs = [EVIDENCE / name for name in ['MANIFEST.json', 'RESULT.json', 'BOOT_INIT.json', 'TIMING.json',
+              'ROUTED_VIDEO_CONSTRAINTS.json', 'CONSTRAINT_COVERAGE.json', 'VIDEO_CDC_COVERAGE.json',
+              'BOARD_IO_CONTRACTS.json', 'HDMI_PHASE_AUDIT.json']]
+    phase = c.read(EVIDENCE / 'HDMI_PHASE_AUDIT.json')
+    if not phase['protected_inputs_unchanged'] or phase['physical_mutation']:
+        raise RuntimeError('IO audit mutated original physical inputs')
+    for item in ['BOARD_IO_CONTRACTS.json', 'HDMI_PHASE_AUDIT.json']:
+        audit = c.read(EVIDENCE / item)
+        for path, digest in audit.get('input_sha256', audit.get('source_sha256', {})).items():
+            if c.sha(path) != digest:
+                raise RuntimeError('IO audit source changed: ' + path)
+    inputs += [c.REPO / 'evidence/C10_VIDEO_DDR_20261031' / name for name in
+               ['CONTINUOUS_FIRMWARE.json', 'OPEN_DELIVERY_CONTRACTS.json']]
+    cleanup = []
+    removed_paths = set()
+    for name in ['EXPERIMENT_CLEANUP_REPORT.json', 'EXPERIMENT_CLEANUP_REPORT_SCANOUT.json', 'EXPERIMENT_CLEANUP_REPORT_REARM.json']:
+        path = c.REPO / 'evidence/C10_VIDEO_DDR_20261031' / name
+        ledger = c.read(path)
+        if ledger['status'] != 'COMPLETED_WHITELIST_FILE_CLEANUP' or len(ledger['removed']) != ledger['removed_count'] or sum(v['bytes'] for v in ledger['removed']) != ledger['freed_file_bytes']:
+            raise RuntimeError('cleanup census mismatch')
+        for item in ledger['removed']:
+            p = item['path'].lower()
+            if p in removed_paths or Path(item['path']).exists():
+                raise RuntimeError('duplicate/regenerated cleanup item')
+            removed_paths.add(p)
+        for item in ledger['retained_proof']:
+            if c.sha(item['path']) != item['sha256']:
+                raise RuntimeError('cleanup retained evidence changed')
+        cleanup.append({'path': str(path), 'sha256': c.sha(path), 'removed_count': ledger['removed_count'],
+                        'freed_file_bytes': ledger['freed_file_bytes']})
+    c.write(EVIDENCE / 'EXPERIMENT_CLEANUP_REPORT.json', {
+        'status': 'PASS_RECONCILED_FILE_LEDGER_NO_ADDITIONAL_DELETION', 'reports': cleanup,
+        'removed_count': sum(v['removed_count'] for v in cleanup),
+        'freed_file_bytes': sum(v['freed_file_bytes'] for v in cleanup),
+        'retained': 'All RC1/RC2 physical databases/source/ROM/firmware/Golden/logs; current/reusable Verilator builds; Frozen V1/CPU175/main/Git/Codex/board assets.',
+        'note': 'Per-file SHA/path/size and disk free before/after are in the three immutable ledgers. Logical deleted bytes are exact; free-volume changes also include concurrent generated output.'})
+    c.write(EVIDENCE / 'DELIVERY.json', {
+        'status': 'KEEP_VIDEO_RC2_ROUTED_INTERNAL_REPORTED_STA_AND_SAME_RUN_CPU_R0_HDMI; EXTERNAL_IO_DRC_SD_JOINT_FACE_BOARD_OPEN',
+        'resources': physical['resources'], 'placement': physical['placement'],
+        'route_nets': physical['route_success_counts'], 'unrouted_overused': physical['route_final_unrouted_overused'],
+        'qualification': records, 'evidence_sha256': {str(p): c.sha(p) for p in inputs},
+        'physical_adf': [v for v in physical['artifacts'] if v['path'].endswith('.adf')],
+        'external_io': {'status': 'NOT_SIGNED_OFF', 'hdmi_phase': phase['status'],
+                        'actual_phase_path_coverage': phase['actual_phase_external_sta'],
+                        'other_blocks': ['RGMII_TX_OUTPUT_CONTRACT', 'MATCHING_BOARD_PCB_AND_PARTS', 'SD_INPUT_AND_CMD_CONTRACT', 'INDEPENDENT_DRC']},
+        'rc1_preserved': True, 'bitstream': 'NOT_GENERATED', 'board': 'NOT_AUTHORIZED_NOT_RUN',
+        'limits': 'Static model weights SIM_ONLY; actual W0/AXI DDR/R0/HDMI RTL and real D750/FreeRTOS post records in one execution. CAM0 Ethernet transport and DDR PHY are not modeled here. Original reference image has full numeric Golden; RGB565/zero have independent preprocessing oracle and compute response/protocol qualification only. SD-required continuous binary is build-only; no same-run SD/Full74 claim.',
+        'next_delivery': 'First resolve HDMI implemented-clock/constraint mismatch and require actual27 endpoint Slow/Fast coverage in an isolated timing clone; preserve RC2. Close RGMII TX/board/SD contracts and independent DRC before any matching bitstream. Same-run SD/Full74, Boot-to-application, CAM0 transport and final face model remain separate functional gates.'})
+    print('RC2_DELIVERY_QUALIFICATIONS_AND_CLEANUP_RECONCILED_NO_EDA')
+
+
 def query_video_names(all_pins=False, data_inputs=False, all_ports=False):
     no_other_heavy()
     rc.check_locked()
@@ -424,7 +505,7 @@ def repair_bundle_map():
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'repair_bundle_map', 'query_video_names', 'query_video_pins', 'query_video_inputs', 'query_video_ports', 'export_video_physical', 'export_video_physical_fdc', 'routed_video_constraints', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
+    p.add_argument('stage', choices=['prepare', 'synth', 'map_constraints', 'repair_bundle_map', 'query_video_names', 'query_video_pins', 'query_video_inputs', 'query_video_ports', 'export_video_physical', 'export_video_physical_fdc', 'routed_video_constraints', 'delivery', 'dev_map', 'place', 'route', 'route_optimize', 'sta', 'collect_sta', 'verify'])
     a = p.parse_args()
     if a.stage == 'prepare':
         prepare()
@@ -450,6 +531,8 @@ if __name__ == '__main__':
             export_video_physical(repair_format=True)
         elif a.stage == 'routed_video_constraints':
             routed_video_constraints()
+        elif a.stage == 'delivery':
+            delivery()
         elif a.stage in ['dev_map', 'place', 'route', 'route_optimize']:
             no_other_heavy()
             rc.physical(a.stage)

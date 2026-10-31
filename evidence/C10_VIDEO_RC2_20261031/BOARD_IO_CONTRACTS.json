@@ -1,0 +1,763 @@
+{
+  "status": "READ_ONLY_AUDIT_EXTERNAL_SIGNOFF_NOT_PASS",
+  "updated": "2026-10-31T19:52:38.996285+08:00",
+  "board_identity": {
+    "configured_device": "PG2L200H-6FBB676",
+    "family_evidence": "Historical board FDC and public MES2L676-200HP/200Pro+ product information agree at family/package level",
+    "exact_core_base_hardware_revision": "NOT_IDENTIFIED_FROM_AVAILABLE_DOCUMENTS",
+    "excluded": [
+      "MES2L200HP V1.0 484-package/RTL8211E manual",
+      "Pango2532 FFBG1156/64bitDDR board"
+    ]
+  },
+  "input_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2\\constraints\\board_with_tx_pins.fdc": "854734c87269a9f43c0d5e51b3bcd6b3fba8a7eaee1defaa53eb371ec0c5fad2",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\TIMING.json": "9a7731789fe51b241bdbca72ea1d107d0b02be42459203add1ddd9aaa5ba66f6",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\RESULT.json": "a905c3830da93e72b415fd42baa25554979c6f043929a616011b0e69424fd2a2"
+  },
+  "research_source_manifest": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_io_research\\SOURCES.json",
+    "sha256": "981fb4d4cfc119391f80017e9ff00ecaeb852709294e4f5c3c89d2d86a14329a",
+    "scope": "Original URLs, hashes, retrieval failures and excluded board documents; no cross-board pin or PCB reuse"
+  },
+  "reviewed_sources": {
+    "rtl8211f_public.pdf": {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_io_research\\rtl8211f_public.pdf",
+      "sha256": "107ed3bf788468be666cc4320f7e92ba587a91ba585758b2b5fa510b810dc07e",
+      "pdf_pages_visually_reviewed": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "source": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5CoreMP135/RTL8211F.pdf",
+      "use": "Rev1.4 Table60: delayed RGMII output setup/hold >=1.2ns, input >=1.0ns; 2ns is typical."
+    },
+    "ms7210_datasheet.pdf": {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_io_research\\ms7210_datasheet.pdf",
+      "sha256": "be817ef43ceafac1178a734c21081295fef005a783e99a6f52ef666c146931d2",
+      "pdf_pages_visually_reviewed": [
+        13,
+        14
+      ],
+      "source": "https://atta.szlcsc.com/upload/public/pdf/source/20250210/F9D260B56C012EF9FE01981CE05F62D9.pdf",
+      "use": "HJ-BMJL-PD-002 B/0 Table11.1 and SDR waveform: rising sampling, setup0.879ns/hold0.22ns; simulation-only characterization footnote."
+    },
+    "sd_v910_official.pdf": {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_io_research\\sd_v910_official.pdf",
+      "sha256": "ee86b20ec02b30797f14ceaf9f760feadb321de12cceb278b917aab7a65380e3",
+      "pdf_pages_visually_reviewed": [
+        300,
+        301,
+        307,
+        308
+      ],
+      "source": "https://www.sdcard.org/wp-content/themes/sdcard-org/dl.php?f=Part1PhysicalLayerSimplifiedSpecificationVer9.10Fin_20231201.pdf",
+      "use": "Official v9.10: Figure6-13 retains tOD<=14ns/tOH>=2.5ns despite omitted table prose; card input setup/hold numbers are not given by this figure."
+    },
+    "pango_hmic_s.pdf": {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_io_research\\pango_hmic_s.pdf",
+      "sha256": "bfa5eca9a4305dd59a35db3709457e0d918b262a94f0103afde8d0708b7921c1",
+      "pdf_pages_visually_reviewed": [
+        66,
+        67
+      ],
+      "source": "local installed vendor IP guide",
+      "use": "UG042003 V1.15: use generated ADS PHY clocks, fixed locations, SSTL15/VREF/termination and priority RCF. Not board/BOM proof."
+    }
+  },
+  "contracts": [
+    {
+      "id": "DDR_PHY_INTERNAL",
+      "status": "PASS_REPORTED_INTERNAL_CHECKS_ONLY",
+      "pins": {
+        "mem_dq[13]": "E6",
+        "mem_dq[10]": "H8",
+        "mem_dqs[1]": "H7",
+        "mem_dq[9]": "F8",
+        "mem_dq[8]": "H6",
+        "mem_dq[14]": "H9",
+        "mem_dq[1]": "J6",
+        "mem_dq[3]": "L8",
+        "mem_dqs[0]": "J4",
+        "mem_dq[5]": "K7",
+        "mem_dq[4]": "G4",
+        "mem_dq[0]": "G5",
+        "mem_dq[17]": "D4",
+        "mem_dqs[2]": "B5",
+        "mem_dq[22]": "B4",
+        "mem_dq[23]": "D3",
+        "mem_dq[21]": "F3",
+        "mem_dq[31]": "C2",
+        "mem_dq[29]": "A3",
+        "mem_dqs[3]": "C1",
+        "mem_dq[24]": "F2",
+        "mem_dq[28]": "E1",
+        "mem_dq[30]": "G2",
+        "mem_dq[11]": "D6",
+        "mem_dq[12]": "G8",
+        "mem_dqs_n[1]": "G7",
+        "mem_dm[1]": "F7",
+        "mem_dq[15]": "G6",
+        "mem_dq[7]": "J5",
+        "mem_dqs_n[0]": "H4",
+        "mem_dm[0]": "K6",
+        "mem_dq[6]": "F4",
+        "mem_dq[2]": "F5",
+        "mem_dm[2]": "D5",
+        "mem_dq[16]": "C4",
+        "mem_dqs_n[2]": "A5",
+        "mem_dq[18]": "A4",
+        "mem_dq[20]": "C3",
+        "mem_dq[19]": "E3",
+        "mem_dq[27]": "A2",
+        "mem_dqs_n[3]": "B1",
+        "mem_dm[3]": "E2",
+        "mem_dq[25]": "D1",
+        "mem_dq[26]": "G1",
+        "mem_a[7]": "K1",
+        "mem_a[1]": "L3",
+        "mem_a[14]": "N1",
+        "mem_odt": "H2",
+        "mem_a[13]": "M2",
+        "clk_p": "N3",
+        "mem_ba[0]": "P4",
+        "mem_cke": "R1",
+        "mem_a[12]": "T4",
+        "mem_a[4]": "T2",
+        "mem_a[8]": "U2",
+        "mem_ras_n": "P6",
+        "mem_ba[2]": "T5",
+        "mem_ck": "U6",
+        "mem_we_n": "T8",
+        "mem_a[0]": "J1",
+        "mem_a[9]": "K2",
+        "mem_a[5]": "M1",
+        "mem_rst_n": "H1",
+        "mem_a[2]": "L2",
+        "clk_n": "N2",
+        "mem_a[3]": "P3",
+        "mem_cs_n": "N4",
+        "mem_a[11]": "P1",
+        "mem_a[10]": "T3",
+        "mem_ba[1]": "R2",
+        "mem_a[6]": "U1",
+        "mem_ck_n": "U5",
+        "mem_cas_n": "T7"
+      },
+      "peripheral": "HMIC_S V1.15, PG2L200H-6 FBB676; IDF selects MT41K256M16XX, not confirmed physical suffix",
+      "clock_edge": "125MHz DFI (8000ps); generated DDR PHY/byte-lane clocks, source-synchronous DQ/DQS",
+      "source": "pango_hmic_s.pdf pp66-67 and RC2 IP/IDF/generated constraints",
+      "internal_adjustment": "Vendor PLL/DLL/PHY phase and training; retain original PHY location/RCF/constraints",
+      "pcb": "No matching 676 revision schematic/length report found; external DQ/DQS/CK flight and skew unknown",
+      "pds": "Retain generated ddrphy_sysclk/phy_dq_sysclk/rst_clk and vendor PHY exceptions; internal reports do not sign external DDR timing",
+      "objects": "Existing Slow/Fast DDR clock rows and physical endpoint reports; external input/output-delay absence needs vendor PHY interpretation",
+      "external_status": "PENDING_ACTUAL_PART_AND_BOARD_TOPOLOGY"
+    },
+    {
+      "id": "RGMII_RX",
+      "status": "PENDING_BOARD_AND_PHY_ID",
+      "pins": {
+        "phy0_rxctrl": "H16",
+        "phy0_rxd[1]": "E16",
+        "phy0_rxd[3]": "B19",
+        "phy0_rxc": "D19",
+        "phy0_rxd[0]": "D16",
+        "phy0_rxd[2]": "A19"
+      },
+      "peripheral": "RTL8211F assumed by RTL; physical suffix/ID2/strap not read on board",
+      "clock_edge": "Gigabit DDR, both edges; conservative period7.2ns, direct RXC IO capture",
+      "source": "rtl8211f_public.pdf Table60/PDF67; Linux realtek_main.c exact supplied commit",
+      "internal_adjustment": "RC2 MDIO writes page0xd08 reg0x15 bit3=1, reg0x11 bit8=1 and reads back after BMCR reset. 2ns is not an extra FPGA delay.",
+      "pcb": "FDC assumes +/-0.25ns skew plus0.10ns uncertainty; no measured/PCB bound found",
+      "pds": "Both-edge input min-2.65/max-0.95ns; same-edge setup/next-opposite hold association is explicit and input-only",
+      "objects": {
+        "slow/setup": [
+          {
+            "Launch Clock": "phy0_rx_launch",
+            "Capture Clock": "phy0_rx_io",
+            "WNS(ns)": "0.177",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "slow/hold": [
+          {
+            "Launch Clock": "phy0_rx_launch",
+            "Capture Clock": "phy0_rx_io",
+            "WHS(ns)": "0.421",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "fast/setup": [
+          {
+            "Launch Clock": "phy0_rx_launch",
+            "Capture Clock": "phy0_rx_io",
+            "WNS(ns)": "0.429",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "fast/hold": [
+          {
+            "Launch Clock": "phy0_rx_launch",
+            "Capture Clock": "phy0_rx_io",
+            "WHS(ns)": "0.639",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ]
+      },
+      "reason": "Table60 supports external bounds conditional on correct RX-ID; physical device/configuration and PCB skew remain unproven"
+    },
+    {
+      "id": "RGMII_TX",
+      "status": "BLOCKED_MISSING_OUTPUT_CONTRACT",
+      "pins": {
+        "phy0_txd[0]": "E20",
+        "phy0_txd[2]": "C21",
+        "phy0_txc": "G16",
+        "phy0_txctrl": "D20",
+        "phy0_txd[1]": "B21",
+        "phy0_txd[3]": "D21"
+      },
+      "peripheral": "RTL8211F conditional on exact physical model/ID",
+      "clock_edge": "125MHz DDR TX clock/data, both edges",
+      "source": "rtl8211f_public.pdf Table60 input setup/hold>=1.0ns; RTL and Linux confirm TX-ID register bit",
+      "internal_adjustment": "TX-ID is explicitly enabled; must derive external clock/data relation from actual TXC output and PHY input contract, never blindly add2ns twice",
+      "pcb": "Actual TXC-to-TXD/TXCTRL skew unknown",
+      "pds": "Requires matched forwarded TXC clock and both-edge output delay; no TX set_output_delay exists in current RC2 FDC",
+      "objects": "Pin binding present; no external TX timing endpoints signed",
+      "reason": "An internal TX clock report cannot substitute for missing external PHY capture contract"
+    },
+    {
+      "id": "HDMI_PARALLEL",
+      "status": "BLOCKED_FORWARDED_CLOCK_PHASE_MISMATCH",
+      "pins": {
+        "r_out[6]": "K25",
+        "r_out[4]": "L24",
+        "r_out[2]": "L22",
+        "b_out[4]": "M21",
+        "r_out[0]": "N21",
+        "b_out[2]": "P20",
+        "g_out[6]": "N23",
+        "b_out[0]": "P19",
+        "g_out[4]": "P23",
+        "hs_out": "R20",
+        "g_out[2]": "R25",
+        "pixclk_out": "T24",
+        "b_out[7]": "T22",
+        "r_out[7]": "P16",
+        "b_out[5]": "N18",
+        "r_out[5]": "K26",
+        "r_out[3]": "L25",
+        "r_out[1]": "L23",
+        "b_out[3]": "M22",
+        "g_out[7]": "N22",
+        "b_out[1]": "P21",
+        "g_out[5]": "N24",
+        "de_out": "N19",
+        "g_out[3]": "P24",
+        "vs_out": "R21",
+        "g_out[1]": "P25",
+        "g_out[0]": "T25",
+        "b_out[6]": "R22"
+      },
+      "peripheral": "MS7210, public B/0 data sheet; exact board revision still unknown",
+      "clock_edge": "74.25MHz SDR; public waveform samples rising PCLK; RC2 OSD launches rising pix_clk",
+      "source": "ms7210_datasheet.pdf PDF13-14, actual RC2 RTL and mapped GTP_OUTBUF",
+      "internal_adjustment": "MS7210 register table programs0x000b=0x11/0x050a=0x82; no authoritative public register bit definition found to prove sampling-edge override",
+      "pcb": "FDC +/-0.5ns allowance unproven",
+      "pds": "Current hdmi_pix_pad has -invert, output max1.379/min-0.720ns. Source assign and mapped buffer are non-inverting. Isolated actual-clock diagnostic completed but omitted all27 HDMI endpoints; not a timing PASS.",
+      "objects": {
+        "slow/setup": [
+          {
+            "Launch Clock": "pix_clk",
+            "Capture Clock": "hdmi_pix_pad",
+            "WNS(ns)": "4.647",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "27"
+          }
+        ],
+        "slow/hold": [
+          {
+            "Launch Clock": "pix_clk",
+            "Capture Clock": "hdmi_pix_pad",
+            "WHS(ns)": "4.367",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "27"
+          }
+        ],
+        "fast/setup": [
+          {
+            "Launch Clock": "pix_clk",
+            "Capture Clock": "hdmi_pix_pad",
+            "WNS(ns)": "4.630",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "27"
+          }
+        ],
+        "fast/hold": [
+          {
+            "Launch Clock": "pix_clk",
+            "Capture Clock": "hdmi_pix_pad",
+            "WHS(ns)": "5.252",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "27"
+          }
+        ]
+      },
+      "reason": "Existing positive HDMI margins use an unimplemented half-cycle phase. Preserve reports; cannot sign them as physical interface timing."
+    },
+    {
+      "id": "SD_READ",
+      "status": "PENDING_CARD_AND_PCB",
+      "pins": {
+        "sdcmd": "H14",
+        "sddat[0]": "F18",
+        "sddat[2]": "H17",
+        "sddat[3]": "H15",
+        "sdclk": "F19",
+        "sddat[1]": "F20"
+      },
+      "peripheral": "4-bit SD, actual card model/CID unknown",
+      "clock_edge": "Actual CPU125/4=31.25MHz after CMD6 HS negotiation; initialization clock is slower",
+      "source": "sd_v910_official.pdf Figure6-13/PDF308: output14ns max/2.5ns min; CMD6 and two tOD points proven by independent controller test",
+      "internal_adjustment": "SD_INPUT_PIPE1 real IO sampling then pipeline; not a fabricated half-cycle capture",
+      "pcb": "FDC roundtrip max2ns/min0ns not derived from PCB",
+      "pds": "sd_hs_clk_50 legacy name, actual divide_by4; input min2.5/max16ns",
+      "objects": {
+        "slow/setup": [
+          {
+            "Launch Clock": "sd_hs_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "WNS(ns)": "15.710",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "slow/hold": [
+          {
+            "Launch Clock": "sd_hs_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "WHS(ns)": "1.634",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "fast/setup": [
+          {
+            "Launch Clock": "sd_hs_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "WNS(ns)": "17.013",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ],
+        "fast/hold": [
+          {
+            "Launch Clock": "sd_hs_clk_50",
+            "Capture Clock": "soc_clk_125",
+            "WHS(ns)": "0.638",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "5"
+          }
+        ]
+      },
+      "reason": "Protocol source now supports tOD/tOH; PCB roundtrip and actual HS capability/card identity still need closure"
+    },
+    {
+      "id": "SD_CMD_WRITE",
+      "status": "PENDING_CARD_INPUT_NUMBERS_AND_PCB",
+      "pins": {
+        "sdcmd": "H14",
+        "sdclk": "F19"
+      },
+      "peripheral": "SD CMD during host drive; DAT write path is not the model-loader read workload",
+      "clock_edge": "31.25MHz SDR, both host launch and card sampling must be checked from implemented edge",
+      "source": "Official v9.10 Figure6-12 names tISU/tIH but numerical card input table omitted",
+      "internal_adjustment": "Preserve actual controller drive/sample states",
+      "pcb": "Clock-to-CMD relative flight unknown",
+      "pds": "Existing output max7/min-3ns remains an assumption until card input numbers and PCB skew are sourced",
+      "objects": {
+        "slow/setup": [
+          {
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "sd_hs_clk_50",
+            "WNS(ns)": "8.568",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "1"
+          }
+        ],
+        "slow/hold": [
+          {
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "sd_hs_clk_50",
+            "WHS(ns)": "12.330",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "1"
+          }
+        ],
+        "fast/setup": [
+          {
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "sd_hs_clk_50",
+            "WNS(ns)": "8.584",
+            "TNS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "1"
+          }
+        ],
+        "fast/hold": [
+          {
+            "Launch Clock": "soc_clk_125",
+            "Capture Clock": "sd_hs_clk_50",
+            "WHS(ns)": "12.644",
+            "THS(ns)": "0.000",
+            "Failing Endpoints": "0",
+            "Total Endpoints": "1"
+          }
+        ]
+      },
+      "reason": "Do not replace the missing contract with zero delay or assume data-output timing proves command-input timing"
+    }
+  ],
+  "actual_pin_count": 153,
+  "all_actual_pins": {
+    "sdcmd": "H14",
+    "sddat[0]": "F18",
+    "phy0_rxctrl": "H16",
+    "led[6]": "C17",
+    "phy0_rxd[1]": "E16",
+    "led[4]": "A17",
+    "phy0_rxd[3]": "B19",
+    "sys_clk": "D18",
+    "phy0_rxc": "D19",
+    "phy0_txd[0]": "E20",
+    "phy0_txd[2]": "C21",
+    "phy0_mdio": "E21",
+    "rst_in": "C22",
+    "uart_txd": "C24",
+    "sddat[2]": "H17",
+    "sddat[3]": "H15",
+    "sdclk": "F19",
+    "sddat[1]": "F20",
+    "phy0_txc": "G16",
+    "led[7]": "B17",
+    "phy0_rxd[0]": "D16",
+    "led[5]": "A18",
+    "phy0_rxd[2]": "A19",
+    "led[3]": "E18",
+    "led[1]": "C18",
+    "led[2]": "C19",
+    "phy0_txctrl": "D20",
+    "led[0]": "A20",
+    "phy0_txd[1]": "B21",
+    "phy0_txd[3]": "D21",
+    "phy0_mdc": "A25",
+    "uart_rxd": "B24",
+    "hd_scl": "K22",
+    "rstn_out": "G25",
+    "hd_sda": "K23",
+    "r_out[6]": "K25",
+    "r_out[4]": "L24",
+    "r_out[2]": "L22",
+    "b_out[4]": "M21",
+    "r_out[0]": "N21",
+    "b_out[2]": "P20",
+    "g_out[6]": "N23",
+    "b_out[0]": "P19",
+    "g_out[4]": "P23",
+    "hs_out": "R20",
+    "g_out[2]": "R25",
+    "pixclk_out": "T24",
+    "b_out[7]": "T22",
+    "r_out[7]": "P16",
+    "b_out[5]": "N18",
+    "r_out[5]": "K26",
+    "r_out[3]": "L25",
+    "r_out[1]": "L23",
+    "b_out[3]": "M22",
+    "g_out[7]": "N22",
+    "b_out[1]": "P21",
+    "g_out[5]": "N24",
+    "de_out": "N19",
+    "g_out[3]": "P24",
+    "vs_out": "R21",
+    "g_out[1]": "P25",
+    "g_out[0]": "T25",
+    "b_out[6]": "R22",
+    "lcd_dc": "W26",
+    "lcd_blk": "AC26",
+    "touch_scl": "AA25",
+    "touch_sda": "W24",
+    "lcd_d[7]": "V22",
+    "lcd_cs": "U19",
+    "lcd_res": "U16",
+    "lcd_d[1]": "AC23",
+    "lcd_d[0]": "AD26",
+    "lcd_d[5]": "AF20",
+    "lcd_d[4]": "AE20",
+    "lcd_d[6]": "AB20",
+    "touch_int": "AD19",
+    "lcd_d[3]": "AF18",
+    "lcd_rd": "AF17",
+    "lcd_wr": "AD17",
+    "lcd_d[2]": "W15",
+    "mem_dq[13]": "E6",
+    "mem_dq[10]": "H8",
+    "mem_dqs[1]": "H7",
+    "mem_dq[9]": "F8",
+    "mem_dq[8]": "H6",
+    "mem_dq[14]": "H9",
+    "mem_dq[1]": "J6",
+    "mem_dq[3]": "L8",
+    "mem_dqs[0]": "J4",
+    "mem_dq[5]": "K7",
+    "mem_dq[4]": "G4",
+    "mem_dq[0]": "G5",
+    "mem_dq[17]": "D4",
+    "mem_dqs[2]": "B5",
+    "mem_dq[22]": "B4",
+    "mem_dq[23]": "D3",
+    "mem_dq[21]": "F3",
+    "mem_dq[31]": "C2",
+    "mem_dq[29]": "A3",
+    "mem_dqs[3]": "C1",
+    "mem_dq[24]": "F2",
+    "mem_dq[28]": "E1",
+    "mem_dq[30]": "G2",
+    "mem_dq[11]": "D6",
+    "mem_dq[12]": "G8",
+    "mem_dqs_n[1]": "G7",
+    "mem_dm[1]": "F7",
+    "mem_dq[15]": "G6",
+    "mem_dq[7]": "J5",
+    "mem_dqs_n[0]": "H4",
+    "mem_dm[0]": "K6",
+    "mem_dq[6]": "F4",
+    "mem_dq[2]": "F5",
+    "mem_dm[2]": "D5",
+    "mem_dq[16]": "C4",
+    "mem_dqs_n[2]": "A5",
+    "mem_dq[18]": "A4",
+    "mem_dq[20]": "C3",
+    "mem_dq[19]": "E3",
+    "mem_dq[27]": "A2",
+    "mem_dqs_n[3]": "B1",
+    "mem_dm[3]": "E2",
+    "mem_dq[25]": "D1",
+    "mem_dq[26]": "G1",
+    "mem_a[7]": "K1",
+    "mem_a[1]": "L3",
+    "mem_a[14]": "N1",
+    "mem_odt": "H2",
+    "mem_a[13]": "M2",
+    "clk_p": "N3",
+    "mem_ba[0]": "P4",
+    "mem_cke": "R1",
+    "mem_a[12]": "T4",
+    "mem_a[4]": "T2",
+    "mem_a[8]": "U2",
+    "mem_ras_n": "P6",
+    "mem_ba[2]": "T5",
+    "mem_ck": "U6",
+    "mem_we_n": "T8",
+    "mem_a[0]": "J1",
+    "mem_a[9]": "K2",
+    "mem_a[5]": "M1",
+    "mem_rst_n": "H1",
+    "mem_a[2]": "L2",
+    "clk_n": "N2",
+    "mem_a[3]": "P3",
+    "mem_cs_n": "N4",
+    "mem_a[11]": "P1",
+    "mem_a[10]": "T3",
+    "mem_ba[1]": "R2",
+    "mem_a[6]": "U1",
+    "mem_ck_n": "U5",
+    "mem_cas_n": "T7"
+  },
+  "remaining_pins": {
+    "led[6]": "C17",
+    "led[4]": "A17",
+    "sys_clk": "D18",
+    "phy0_mdio": "E21",
+    "rst_in": "C22",
+    "uart_txd": "C24",
+    "led[7]": "B17",
+    "led[5]": "A18",
+    "led[3]": "E18",
+    "led[1]": "C18",
+    "led[2]": "C19",
+    "led[0]": "A20",
+    "phy0_mdc": "A25",
+    "uart_rxd": "B24",
+    "hd_scl": "K22",
+    "rstn_out": "G25",
+    "hd_sda": "K23",
+    "lcd_dc": "W26",
+    "lcd_blk": "AC26",
+    "touch_scl": "AA25",
+    "touch_sda": "W24",
+    "lcd_d[7]": "V22",
+    "lcd_cs": "U19",
+    "lcd_res": "U16",
+    "lcd_d[1]": "AC23",
+    "lcd_d[0]": "AD26",
+    "lcd_d[5]": "AF20",
+    "lcd_d[4]": "AE20",
+    "lcd_d[6]": "AB20",
+    "touch_int": "AD19",
+    "lcd_d[3]": "AF18",
+    "lcd_rd": "AF17",
+    "lcd_wr": "AD17",
+    "lcd_d[2]": "W15"
+  },
+  "clock_and_io_constraint_lines": [
+    {
+      "line": 932,
+      "text": "create_clock -name {sys_clk} [get_ports {sys_clk}] -period {37.037} -waveform {0.000 18.518}"
+    },
+    {
+      "line": 934,
+      "text": "create_clock -name {ref_clk} [get_ports {clk_p}] -period {8.0} -waveform {0 4.0}"
+    },
+    {
+      "line": 940,
+      "text": "create_generated_clock -name {pix_clk}  -source [get_pins {u_pll/clkin1}] [get_pins {u_pll/clkout0}] -master_clock [get_clocks {sys_clk}]"
+    },
+    {
+      "line": 941,
+      "text": "create_generated_clock -name {cfg_clk}  -source [get_pins {u_pll/clkin1}] [get_pins {u_pll/clkout1}] -master_clock [get_clocks {sys_clk}]"
+    },
+    {
+      "line": 942,
+      "text": "create_generated_clock -name {clk_25M}  -source [get_pins {u_pll/clkin1}] [get_pins {u_pll/clkout2}] -master_clock [get_clocks {sys_clk}]"
+    },
+    {
+      "line": 946,
+      "text": "create_generated_clock -name {hdmi_pix_pad} -source [get_pins {u_pll/clkout0}] [get_ports {pixclk_out}] -master_clock [get_clocks {pix_clk}] -divide_by {1} -invert"
+    },
+    {
+      "line": 949,
+      "text": "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -max 1.379 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]"
+    },
+    {
+      "line": 950,
+      "text": "set_output_delay -clock [get_clocks {hdmi_pix_pad}] -min -0.720 [get_ports {r_out[*] g_out[*] b_out[*] de_out hs_out vs_out}]"
+    },
+    {
+      "line": 954,
+      "text": "create_generated_clock -name {rst_clk} -source [get_ports {clk_p}] [get_pins {u_ddr3_ip.u_ddrphy_top.rst_clk_gpll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {16} -divide_by {16}"
+    },
+    {
+      "line": 955,
+      "text": "create_generated_clock -name {ddrphy_sysclk} -source [get_ports {clk_p}] [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_gpll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {16} -divide_by {16}"
+    },
+    {
+      "line": 956,
+      "text": "create_generated_clock -name {phy_dq_clk_0} -source [get_ports {clk_p}] [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks {ref_clk}] -multiply_by {16} -divide_by {2}"
+    },
+    {
+      "line": 957,
+      "text": "create_generated_clock -name {phy_dq_clk_1} -source [get_ports {clk_p}] [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks {ref_clk}] -multiply_by {16} -divide_by {2}"
+    },
+    {
+      "line": 960,
+      "text": "create_generated_clock -name {phy_dq_sysclk_0} -source [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks {phy_dq_clk_0}] -edges {5 13 21} -edge_shift {0 0 0}"
+    },
+    {
+      "line": 961,
+      "text": "create_generated_clock -name {phy_dq_sysclk_1} -source [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] [get_pins {u_ddr3_ip.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks {phy_dq_clk_1}] -edges {5 13 21} -edge_shift {0 0 0}"
+    },
+    {
+      "line": 985,
+      "text": "create_generated_clock -name {soc_clk_125} -source [get_ports {clk_p}] [get_pins {u_soc_pll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {1} -divide_by {1}"
+    },
+    {
+      "line": 986,
+      "text": "create_generated_clock -name {npu_clk_50} -source [get_ports {clk_p}] [get_pins {g_npu.u_npu_pll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {2} -divide_by {5}"
+    },
+    {
+      "line": 1058,
+      "text": "create_generated_clock -name {sd_hs_clk_50} -source [get_pins {u_soc_pll/clkout0}] [get_ports {sdclk}] -master_clock [get_clocks {soc_clk_125}] -divide_by {4}"
+    },
+    {
+      "line": 1062,
+      "text": "set_input_delay -clock [get_clocks {sd_hs_clk_50}] -max 16.0 [get_ports {sdcmd sddat[*]}]"
+    },
+    {
+      "line": 1063,
+      "text": "set_input_delay -clock [get_clocks {sd_hs_clk_50}] -min 2.5 [get_ports {sdcmd sddat[*]}]"
+    },
+    {
+      "line": 1064,
+      "text": "set_output_delay -clock [get_clocks {sd_hs_clk_50}] -max 7.0 [get_ports {sdcmd}]"
+    },
+    {
+      "line": 1065,
+      "text": "set_output_delay -clock [get_clocks {sd_hs_clk_50}] -min -3.0 [get_ports {sdcmd}]"
+    },
+    {
+      "line": 1122,
+      "text": "create_clock -name {phy0_rxc} [get_ports {phy0_rxc}] -period {7.2} -waveform {0 3.6}"
+    },
+    {
+      "line": 1131,
+      "text": "create_generated_clock -name {phy0_rx_io} -source [get_ports {phy0_rxc}] [get_pins {u_ethernet_video_link.u_pc_rgmii_rx.g_io_capture_clk.u_rx_ioclk/CLKOUT}] -master_clock [get_clocks {phy0_rxc}] -multiply_by {1} -divide_by {1}"
+    },
+    {
+      "line": 1140,
+      "text": "create_clock -name {phy0_rx_launch} -period {7.2} -waveform {0 3.6}"
+    },
+    {
+      "line": 1152,
+      "text": "set_input_delay -clock [get_clocks {phy0_rx_launch}] -min -2.65 [get_ports {phy0_rxd[*] phy0_rxctrl}]"
+    },
+    {
+      "line": 1153,
+      "text": "set_input_delay -clock [get_clocks {phy0_rx_launch}] -max -0.95 [get_ports {phy0_rxd[*] phy0_rxctrl}]"
+    },
+    {
+      "line": 1154,
+      "text": "set_input_delay -clock [get_clocks {phy0_rx_launch}] -clock_fall -add_delay -min -2.65 [get_ports {phy0_rxd[*] phy0_rxctrl}]"
+    },
+    {
+      "line": 1155,
+      "text": "set_input_delay -clock [get_clocks {phy0_rx_launch}] -clock_fall -add_delay -max -0.95 [get_ports {phy0_rxd[*] phy0_rxctrl}]"
+    }
+  ],
+  "local_search_scope": [
+    "A: verified PDS/FDC/IP/V1/CPU-work/history/PDF/archive listings",
+    "Rubber user Desktop/Downloads/ziguang and available D: board documents",
+    "Installed Pango HMIC_S IP guide and generated FDC/IDF/RCF"
+  ],
+  "public_search_scope": [
+    "User five specified URLs and supplied Linux commit",
+    "Meyesemi484/676 board product/manual searches; only484 schematic-class manual available",
+    "Manufacturer MS7210 page plus original B/0 PDF via LCSC",
+    "SD Association official v9.10 physical layer PDF"
+  ],
+  "mutations": "None to RC1/RC2 RTL/constraints/ADF. This matrix does not generate signoff constraints.",
+  "actual_hdmi_phase_diagnosis": {
+    "path": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\HDMI_PHASE_AUDIT.json",
+    "sha256": "9c17741d8f3744f0e1d90671261e2438838565bbb1bb9aec5afb5aee06bea66c",
+    "status": "BLOCKED_IMPLEMENTED_CLOCK_PHASE_MISMATCH_AND_DIAGNOSTIC_ENDPOINT_COVERAGE_FAIL"
+  }
+}

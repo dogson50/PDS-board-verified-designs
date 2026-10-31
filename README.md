@@ -4,13 +4,13 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。
 
-当前[统一交付候选](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)已整合正确TXD、IRQ/CDC和生产rearm，实测54726LUT/47281FF/241.5DRM/156APM/5501LUTRAM，Boot INIT实际lane/地址审计通过。自己的Seed5 Place最坏281.28%、超100/200窗口42/4；Route264.047秒、95112网络全通、0未布线/过用。Hold优化后的显式mapped约束入口下，Slow/Fast已报告Setup/Hold/Recovery/Removal及脉宽/skew零失败；CPU/NPU慢角Setup +0.229/+0.876ns、快角Hold +0.021/+0.020ns。**外部IO合同和独立DRC未签核，不生成bitstream、不上板。** 旧RAM别名启动诊断及首次收集失败保留，默认GUI入口未签核；[IO矩阵](evidence/C10_UNIFIED_RC_20261031/IO_SIGNOFF.json)逐组记录真实缺口。旧正确管脚和[d3a2b9f Route证据](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)不覆盖、不删除。
+当前[视频RC2候选](evidence/C10_VIDEO_RC2_20261031/SUMMARY_CN.md)保留CPU125/NPU50及全部外设，实测55672LUT/49200FF/241.5DRM/156APM/5501LUTRAM，Boot INIT与153管脚核对通过。自己的Seed5 Place最坏279.47%、超100/200窗口50/8；Route288.782秒、97569网络全通、0未布线/过用。Slow/Fast已报告内部检查零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。**外部IO与独立DRC未签核，不生成bitstream、不上板。** 自主资料审计发现HDMI约束相位与实际输出不一致、RGMII TX缺外部输出合同，见[BOARD_IO_CONTRACTS](evidence/C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json)。冻结[RC1](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)及更早数据库保持不变。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。统一RC唯一同次全SD→Full74执行在10800秒预算耗尽，最后采样仍在scratch真实写零（68,629,540/72,378,368B、0算子），未通过完整装载或Full74；未重启、未修改断言。终态和592项SHA见[交付清单](evidence/C10_UNIFIED_RC_20261031/DELIVERY.json)。另从真实Boot PC0x2000到UART启动前缀已通过，但仍不是Boot到新应用或实板资格。
 
 历史通用C10物理参照DRM392.5/415、Place297.40%，旧诊断Route中止；native已取得自己的Route资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)及Operand Groups、DMA owner、serial retirement、K Replay均已停止投入，全部成功/失败证据保留，不重试。
 
-[生产native rearm](evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json)已通过真实FreeRTOS同输入两帧完整Golden：148算子/126卷积/8检测，CPU/Cache/DDR不复位、帧间毒化Tensor、静态权重CRC保持。统一RC逐份核对功能源码并完成自己的综合/Route及上述报告时序；CPU验证从应用入口执行，不等于Boot执行或BOARD。真实Camera连续帧及HDMI检测结果画框仍待验证，具体缺口见[Camera交付核对](evidence/C10_UNIFIED_RC_20261031/CAMERA_DELIVERY_GAPS.json)。
+[生产native rearm](evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json)已通过真实FreeRTOS同输入两帧完整Golden：148算子/126卷积/8检测，CPU/Cache/DDR不复位、帧间毒化Tensor、静态权重CRC保持。统一RC逐份核对功能源码并完成自己的综合/Route及上述报告时序；CPU验证从应用入口执行，不等于Boot执行或BOARD。RC2现已取得下方同次视频DDR/真实检测/HDMI画框仿真资格，物理CAM0/HDMI及同次SD仍待验证，旧缺口清单保持历史身份。
 
 [原图→零图连续两帧](evidence/C10_VISION_CLOSURE_20261030/DYNAMIC_TWO_FRAME.json)也已实际通过：148算子/126卷积、CPU检测记录4→0、IRQ/EOI148，978.390秒；原图保留完整数值Golden，零图仅metamorphic，不冒称独立Golden。仍是SIM_ONLY原始RGB/静态模型，不是SD同次全图或板载Camera。
 
@@ -18,7 +18,7 @@
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
-新增[视频DDR直读联合验证](evidence/C10_VIDEO_DDR_20261031/CPU_JOINT.json)：真实W0/共享DMA/DDR→帧租约→NPU预处理/Graph74→FreeRTOS实读post→OSD，三帧222算子/189卷积、检测4/4/0，实际像素检查通过；原图完整Golden，RGB565/零图仅独立预处理参考与计算响应资格。像素不经CPU L1。实际hdmi_readout到OSD同步另经两工具通过；仍无真实R0 DDR显示整链路、同次SD或BOARD资格。隔离RC2将取得自己的物理结果，RC1保持冻结。
+新增[同次真实CPU/R0/HDMI联合验证](evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_JOINT_r2.json)：真实W0/DDR→帧租约→NPU Graph74→FreeRTOS实读post→OSD→生产R0 DDR/HDMI，三帧222算子/189卷积、检测4/4/0及每帧921600像素通过。[连续控制固件](evidence/C10_VIDEO_DDR_20261031/CPU_HDMI_CONTINUOUS.json)另外通过三次rearm和第四次start等待新租约。原图完整Golden，RGB565/零图仅独立预处理参考与计算响应资格；像素不经CPU L1，权重仍SIM_ONLY，无同次SD、CAM0网络/物理摄像头或BOARD资格。
 
 ## 冻结V1历史成果
 

@@ -4,6 +4,8 @@
 
 本轮授权替代已结束的统一RC冲刺，不恢复长期Goal。保留RC1 Route/双角内部资格和SD超时终态；不重跑全量SD仿真。优先在隔离工程实现视频32bit像素→NPU RGB语义、完成帧租约/跨域ACK及真实post→显示边界OSD。定向像素/协议与模块映射合格后才建立独立RC2综合/必要P&R，RC1不覆盖。外部IO/DRC及最终face模型继续如实标为阻塞；不操作板卡。
 
+最新终态：RC2自己的Route/内部已报告双角检查、同次真实CPU/W0/NPU/post/R0/HDMI三帧及连续控制固件通过；第四次start等待新帧租约。静态权重SIM_ONLY，不能继承独立SD装载资格。同源交付核验及板级约束自主调查已完成本轮收集：HDMI真实同相与FDC反相冲突，实际相位只读STA缺全部27端点，覆盖FAIL；RGMII TX缺输出合同，真实PCB与独立DRC未闭合。保留RC1/RC2原件，无新P&R或正式bitstream。下一项先在隔离约束副本修正HDMI clock/clock-group加载并取得27端点双角覆盖，不恢复旧Goal。
+
 ## 历史已结束：2026-10-31 同源统一候选交付收敛
 
 最新附件9c55f8f5覆盖下方旧“仅IO优先”：在独立`vision_closure_r1/unified_rc1`整合正确TXD、IRQ/CDC和已验证rearm，复用哈希一致的CPU双帧资格，补定向验证后完成本候选综合、Boot INIT审计、Seed5/decon1 Place、Route、Hold优化及双角STA。同步有界补外部IO/DRC证据；随后推进同次FreeRTOS/SD全模型→Full74。旧Route不签核新rearm；应用入口CPU仿真不等于Boot执行PASS。预算4–6小时，不重开架构筛选、不上板、不发布。

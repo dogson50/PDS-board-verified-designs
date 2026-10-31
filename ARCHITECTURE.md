@@ -1,6 +1,6 @@
 # D750 / C10 RISC-V Vision SoC — 架构基线与演进章程
 
-> **版本**：ARCH-v0.3（2026-10-31）　**状态**：RC1冻结；独立视频RC2已Route及内部Slow/Fast报告通过，实际CPU/R0/HDMI同次联合尚在验证；外部签核/bitstream/板测未完成，本文件不构成新增任务授权。
+> **版本**：ARCH-v0.3（2026-10-31）　**状态**：RC1冻结；独立视频RC2已Route及内部Slow/Fast报告通过，同次CPU/R0/HDMI三帧及连续固件rearm通过；HDMI实际相位与约束冲突、只读STA缺27端点，RGMII TX漏约束，外部IO未签核/未生成bitstream/未板测，本文件不构成新增任务授权。
 > **工程**：A:/PDS-D750-175-camera-touch　**开发分支**：feat/d750-soc-p125-c10-integration
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。
@@ -49,7 +49,8 @@
 | 当前分类 | 80 类 COCO 参考头，Golden 检测包括 class 0、5；**没有单独 face 类别** | 不得声称已实现人脸检测 |
 | 模型部署 | 72,378,368 B 逻辑初始化，18,342,912 B 实际 SD 数据，54,035,456 B ZERO | CPU125 + FatFs + 原生 SD/共享 DMA/RTL DDR 模型全字节/CRC PASS，非实板 |
 | NPU 计算 | CPU/FreeRTOS 预加载模型的 Full74 数值 Golden、双输入响应有独立 PASS | SIM_ONLY，不可与独立 SD 装载拼为同次 PASS |
-| 连续真实运行 | 同次 FreeRTOS SD 装载 → Graph74、连续实帧、真实 HDMI 检测框 | **待验证** |
+| 连续计算与显示 | 同次真实CPU/W0 DDR/Graph74/post/R0/HDMI三帧，连续固件三次rearm后第四次start等待新租约 | RTL_DDR_MODEL，静态权重SIM_ONLY；未包含同次SD、CAM0网络或物理摄像头 |
+| 完整部署 | 同次 FreeRTOS SD 装载 → Graph74、真实摄像头及 HDMI 检测框 | **待验证；不可拼接独立PASS** |
 
 **模型冻结门 G-MODEL**：必须独立核验实际 checkpoint SHA、类别索引、输入尺寸/色彩、训练/验证数据、检测精度、量化尺度/溢出/舍入规则、后处理映射，产生可重现参考输出。演示若要求“人脸检测”，必须找到/训练并验证真正的 face checkpoint；当前 person 参考模型可继续服务 RTL 设计，但不能被当成最终应用验收。
 

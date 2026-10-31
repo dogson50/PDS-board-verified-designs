@@ -2,11 +2,19 @@
 
 SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
 
+## 2026-10-31：同次真实CPU/NPU/R0/HDMI及连续控制通过
+
+联合r2耗时1970.156秒，三帧222算子/189卷积、CPU实读检测4/4/0、IRQ/EOI222，真实R0 DDR读回及每帧921600像素画框通过。连续INFERENCE_RUN固件另以2040.765秒完成同样三帧、三次rearm，第四次CPU start等待新W0租约；CPU/NPU周期258319029/103327612、AW=B398132，未重启CPU/Cache/DDR或静态权重。原图完整数值Golden保留，RGB565/零图仅独立预处理参考及计算响应/协议资格。静态权重仍SIM_ONLY，无同次SD、CAM0网络/物理摄像头或BOARD资格。首轮bench复位态idle误判的FAIL原件保留，生产RTL未改。见`CPU_HDMI_JOINT_r2.json`、`CPU_HDMI_CONTINUOUS.json`。
+
+板级资料已自主搜索本地已验证工程/历史/IP及公开厂商、Linux、SD协会原件，建立`C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json`。676与484/1156板资料严格区分。SD官方波形支持14ns/2.5ns输出界限，仍缺真实PCB参数。HDMI约束`-invert`与当前源/综合网表同相输出不符，RGMII TX缺外部输出合同。只读诊断已结束：实际同相clock存在，但两角Setup/Hold均0/27 HDMI端点，明确覆盖FAIL而非Timing PASS；旧半周期正裕量无外部签核资格，失败和无路径原报告均保留。见`HDMI_PHASE_AUDIT.json`，未重P&R、未改RC1/RC2原件。
+
+同源交付核验`rc2.py delivery`通过：联合/连续固件8项关键RTL与RC2快照、全部原物理artifact SHA及清理保留项一致。三账本合计198文件/21,688,339逻辑字节，实际删除清单/计数/字节一致，本次审计新增删除0；不占板、不生成bitstream。下一项先解决隔离HDMI真实clock/clock-group加载与27端点双角覆盖，再按实测决定物理修复，不能用补报告替代签核。
+
 ## 2026-10-31：RC2视频集成物理验证
 
 RC1冻结不变。RC2独立综合、Boot INIT实际解码、153管脚及唯一Seed5/decon1 Place通过：55672 LUT、49200 FF、241.5 DRM、156 APM、5501 LUTRAM，相对RC1增加946 LUT/1919 FF。Place最坏281.28→279.47%，超100/200窗口42/4→50/8，线长+10.4031%，不宣称拥塞收益。唯一Route288.782秒，97569/97569网络全通、0未布线/过用；Hold优化96.093秒。自己的显式Slow/Fast Setup/Hold/Recovery/Removal/MPW/skew零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。10组新增CDC逐物理端点覆盖通过；首次STA对象名失败与14条旧RAM别名诊断保留。外部IO/独立DRC未签核，无bitstream或板级资格。见`C10_VIDEO_RC2_20261031/SUMMARY_CN.md`。
 
-真实W0→DDR→生产R0→hdmi_readout→OSD已经ModelSim/Verilator完成两种输入、三个完整720p raster逐像素检查，AW/B14400/14400、AR28800；检测记录为已保存CPU结果的MMIO重放，仅分层资格。同次CPU联合r1的原图Full74及实读4检测通过，但新增bench在rearm复位态误要求运行态idle而FAIL。两工具真实读写引擎/最终B/反压/两次rearm已证明正确合同；修bench观测与分阶段断言后r2正执行，限2700秒，未PASS。不改生产RTL/固件，所有首次失败保留。
+真实W0→DDR→生产R0→hdmi_readout→OSD已经ModelSim/Verilator完成两种输入、三个完整720p raster逐像素检查，AW/B14400/14400、AR28800；检测记录为已保存CPU结果的MMIO重放，仅分层资格。同次CPU联合r1的原图Full74及实读4检测通过，但新增bench在rearm复位态误要求运行态idle而FAIL。两工具真实读写引擎/最终B/反压/两次rearm已证明正确合同；仅修bench观测与分阶段断言后，r2及连续固件终态均PASS，见上方最新里程碑。不改生产RTL，首次失败保留。
 
 ## 2026-10-31：真实CPU视频推理与OSD功能门禁通过
 
