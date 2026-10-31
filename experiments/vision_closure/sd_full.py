@@ -85,6 +85,122 @@ def card_probe():
         raise RuntimeError('card probe failed')
 
 
+def fifo_recovery():
+    """Restore W2's production capacity, not a new DUT optimization."""
+    global OUT, OBJ
+    previous = rc.OUT / 'sd_full_cmd18_r3'
+    prior = c.read(previous / 'RESULT.json')
+    log = previous / 'execute_paths_r2/execute.log'
+    if prior['status'] != 'FAIL_OR_BUDGET_NO_JOINT_PASS' or 'CPU=150000000 PC=84306f90 completed=0 load_bytes=131072' not in log.read_text(errors='replace'):
+        raise RuntimeError('preserve diagnosed first W2 stall before recovery')
+    c.write(rc.EVIDENCE / 'SD_FULL_FIFO_STALL.json', prior)
+    original = c.read(previous / 'PREPARED.json')
+    for path, digest in original['inputs'].items():
+        if c.sha(path) != digest:
+            raise RuntimeError('failed joint input changed')
+    OUT = rc.OUT / 'sd_full_fifo_r4'
+    OBJ = '/tmp/c10-unified-rc1-sd-fifo-r4-obj'
+    OUT.mkdir(exist_ok=False)
+    (OUT / 'source').mkdir()
+    rewritten = {}
+    for path, digest in original['inputs'].items():
+        path = Path(path)
+        if path.parent != previous / 'source':
+            rewritten[str(path)] = digest
+            continue
+        target = OUT / 'source' / path.name
+        if path.name == 'vision_native_sim.sv':
+            text = cpu.replace(path.read_text(), '.W2_BUFDEPTH(256)', '.W2_BUFDEPTH(2048)')
+            text = cpu.replace(text, 'sd_starts,sd_dones', 'sd_starts,sd_dones,sd_position,sd_fifo_level,sd_w2_count,sd_w2_burst,sd_state')
+            text = cpu.replace(text, ' assign sd_starts=starts,sd_dones=dones;', ''' assign sd_starts=starts,sd_dones=dones;
+ assign sd_position=cpu.u_peripherals.u_axi2sd.u_sd_dma_axis_writer.position_q;
+ assign sd_fifo_level=cpu.u_peripherals.u_axi2sd.fifo_level;
+ assign sd_w2_count=u_ddr.g_w2_enabled.u_wfifo_dma_w2.W0_rcnt_r2;
+ assign sd_w2_burst=u_ddr.g_w2_enabled.u_wfifo_dma_w2.w0_burst_size_m;
+ assign sd_state={24'd0,cpu.u_peripherals.u_axi2sd.dma_active_q,cpu.u_peripherals.u_axi2sd.sd_card_done_q,
+   cpu.u_peripherals.u_axi2sd.dma_ddr_done_q,1'b0,cpu.u_peripherals.u_axi2sd.card_stat};''')
+            target.write_text(text)
+        elif path.name == 'sd_full_compare.cpp':
+            text = cpu.replace(path.read_text(), 'uint32_t weights_crc=0,camera_crc=0;',
+                'uint32_t weights_crc=0,camera_crc=0;uint64_t last_sd_activity=0,sd_stamp=0;')
+            text = cpu.replace(text, '   if(ui&&ui%25000000', '''   uint64_t stamp=(uint64_t(d.sd_position)<<32)|d.sd_dones;
+   if(stamp!=sd_stamp||d.sd_starts==d.sd_dones){sd_stamp=stamp;last_sd_activity=ui;}
+   if(ui-last_sd_activity>1000000&&d.sd_starts>d.sd_dones){
+    std::cerr<<"SD_FIRST_STALL PC="<<std::hex<<d.cpu_pc<<" state="<<d.sd_state<<std::dec
+     <<" pos="<<d.sd_position<<" fifo="<<d.sd_fifo_level<<" W2_count="<<d.sd_w2_count
+     <<" burst="<<d.sd_w2_burst<<" DMA="<<d.sd_starts<<"/"<<d.sd_dones<<std::endl;
+    check(false,"SD DMA no source progress for1M CPU cycles");
+   }
+   if(ui&&ui%25000000''')
+            text = cpu.replace(text, '<<" MMIO="<<mmio_r',
+                '<<" SD_pos="<<d.sd_position<<" fifo="<<d.sd_fifo_level<<" W2="<<d.sd_w2_count<<"/"<<d.sd_w2_burst<<" state="<<std::hex<<d.sd_state<<std::dec<<" MMIO="<<mmio_r')
+            target.write_text(text)
+        else:
+            shutil.copy2(path, target)
+        rewritten[str(target)] = c.sha(target)
+    original.update(inputs=rewritten, fifo_recovery={
+        'previous_prepared': {'path': str(previous / 'PREPARED.json'), 'sha256': c.sha(previous / 'PREPARED.json')},
+        'failure_log': {'path': str(log), 'sha256': c.sha(log)},
+        'root': 'Harness W2_BUFDEPTH256 -> packed capacity32 beats,5bit count cannot reach required64. Native production default2048 -> packed capacity256 beats.',
+        'change': 'Only harness W2 depth restored to production2048 plus read-only diagnostics and fail-closed1M CPU-cycle no-progress watchdog. RC RTL/firmware/Golden/assertions unchanged.'})
+    c.write(OUT / 'PREPARED.json', original)
+    shutil.copy2(previous / 'CARD_PROBE.json', OUT / 'CARD_PROBE.json')
+    save({'status': 'PREPARED_NOT_EXECUTED', 'prepared_sha256': c.sha(OUT / 'PREPARED.json')})
+
+
+def fix_observer():
+    if (OUT / 'build.json').exists():
+        raise RuntimeError('never rewrite compiled test source')
+    m = verify()
+    top = OUT / 'source/vision_native_sim.sv'
+    if top.read_text().count('cpu.u_peripherals.u_sd.') != 6:
+        raise RuntimeError('expected prebuild-only observer typo')
+    folder = OUT / 'prebuild_observer_alias'
+    folder.mkdir(exist_ok=False)
+    shutil.copy2(top, folder / top.name)
+    shutil.copy2(OUT / 'PREPARED.json', folder / 'PREPARED.json')
+    top.write_text(top.read_text().replace('cpu.u_peripherals.u_sd.', 'cpu.u_peripherals.u_axi2sd.'))
+    m['inputs'][str(top)] = c.sha(top)
+    c.write(OUT / 'PREPARED.json', m)
+    save({'status': 'PREPARED_NOT_EXECUTED', 'prepared_sha256': c.sha(OUT / 'PREPARED.json')})
+
+
+def fifo_probe():
+    m = verify()
+    tb = Path(__file__).resolve().with_name('tb_sd_fifo_capacity.sv')
+    files = [tb] + [rc.OUT / 'source' / n for n in ['WFIFOdma_v1.v', 'sfifo.v', 'dma_stream_packer.v']]
+    folder = OUT / 'fifo_probe'
+    if folder.exists():
+        folder = OUT / 'fifo_probe_keyword_r2'
+    folder.mkdir(exist_ok=False)
+    results = {}
+    for tool in ['verilator', 'modelsim']:
+        dest = folder / tool
+        dest.mkdir()
+        if tool == 'verilator':
+            cmd = ['wsl', '-d', 'Ubuntu-A', '--', 'verilator', '--binary', '--timing', '--assert', '-Wno-fatal',
+                '--top-module', 'tb_sd_fifo_capacity', '--Mdir', '/tmp/c10-unified-fifo-capacity-obj', '-j', '2', *[cpu.wsl(p) for p in files]]
+            built = [c.step(dest, 'build', cmd, 90)]
+            command = ['wsl', '-d', 'Ubuntu-A', '--', '/tmp/c10-unified-fifo-capacity-obj/Vtb_sd_fifo_capacity']
+        else:
+            bin_dir = Path('A:/modletech64_2020.4/win64')
+            built = [c.step(dest, 'vlib', [bin_dir / 'vlib.exe', 'work'], 20),
+                c.step(dest, 'vlog', [bin_dir / 'vlog.exe', '-sv', '-work', 'work', *files], 30)]
+            command = [bin_dir / 'vsim.exe', '-batch', '-onfinish', 'stop', 'work.tb_sd_fifo_capacity',
+                '-do', 'onerror {quit -code 1}; run -all; quit -code 0']
+        if any(v['exit_code'] for v in built):
+            raise RuntimeError('FIFO probe compilation failed, preserve evidence')
+        row = c.step(dest, 'run', command, 30)
+        passed = row['exit_code'] == 0 and 'W2_CAPACITY_ROOT_CAUSE_PASS' in (dest / 'run.log').read_text(errors='replace')
+        results[tool] = dict(build=built, run=row, passed=passed)
+        if not passed:
+            raise RuntimeError('FIFO probe failed, preserve evidence')
+    proof = {'status': 'PASS_TWO_TOOLS_HARNESS_CAPACITY_ROOT_CAUSE', 'inputs': {str(p): c.sha(p) for p in files},
+        'results': results, 'production_w2_words': 2048, 'scope': '2560B FIFO protocol regression; negative reduced256 deadlock reproduced, unchanged production2048 completes64+16 beats with ordered payload/masks/backpressure. Not Full74 or BOARD.'}
+    c.write(OUT / 'FIFO_PROBE.json', proof)
+    c.write(rc.EVIDENCE / 'SD_FIFO_CAPACITY.json', proof)
+
+
 def save(row):
     c.write(OUT / 'RESULT.json', row)
     c.write(rc.EVIDENCE / 'SD_FULL.json', row)
@@ -239,11 +355,13 @@ def run(path_recovery=False):
     no_other_heavy()
     m = verify()
     result = c.read(OUT / 'RESULT.json')
-    if path_recovery and OUT.name == 'sd_full_cmd18_r3':
+    if path_recovery and OUT.name in ['sd_full_cmd18_r3', 'sd_full_fifo_r4']:
         if result['status'] != 'BUILT_NOT_EXECUTED':
             raise RuntimeError('one corrected joint execution only')
         if c.read(OUT / 'CARD_PROBE.json')['status'] != 'PASS_CARD_MODEL_ONLY':
             raise RuntimeError('CMD18/CMD12 recovery probe not qualified')
+        if OUT.name == 'sd_full_fifo_r4' and c.read(OUT / 'FIFO_PROBE.json')['status'] != 'PASS_TWO_TOOLS_HARNESS_CAPACITY_ROOT_CAUSE':
+            raise RuntimeError('production W2 capacity recovery not qualified')
     elif path_recovery:
         log = (OUT / 'execute/execute.log').read_text(errors='replace')
         if result['status'] != 'FAIL_OR_BUDGET_NO_JOINT_PASS' or '$readmem file not found' not in log or result['milestones']:
@@ -261,7 +379,7 @@ def run(path_recovery=False):
     if path_recovery:
         # Linux interprets "A:/..." as a relative path. Resolve the exact RC
         # ROM spelling without editing source, ROM bytes or the built binary.
-        working = '/tmp/c10-unified-rc1-sd-runtime-' + ('cmd18-r3' if OUT.name == 'sd_full_cmd18_r3' else 'r2')
+        working = '/tmp/c10-unified-rc1-sd-runtime-' + {'sd_full_cmd18_r3': 'cmd18-r3', 'sd_full_fifo_r4': 'fifo-r4'}.get(OUT.name, 'r2')
         code = ('from pathlib import Path; p=Path("' + working + '"); '
                 'p.mkdir(exist_ok=False); (p/"A:").symlink_to("/mnt/a",target_is_directory=True)')
         setup = c.step(folder, 'runtime_alias', ['wsl', '-d', 'Ubuntu-A', '--', 'python3', '-c', code], 20)
@@ -294,13 +412,17 @@ def run(path_recovery=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['prepare', 'cmd18_recovery', 'card_probe', 'build', 'run', 'verify'])
+    parser.add_argument('stage', choices=['prepare', 'cmd18_recovery', 'card_probe', 'fifo_recovery', 'fix_observer', 'fifo_probe', 'build', 'run', 'verify'])
     parser.add_argument('--path-recovery', action='store_true')
     parser.add_argument('--cmd18', action='store_true', help='select preserved CMD18 recovery build')
+    parser.add_argument('--production-fifo', action='store_true', help='select production W2 depth recovery')
     args = parser.parse_args()
     if args.cmd18:
         OUT = rc.OUT / 'sd_full_cmd18_r3'
         OBJ = '/tmp/c10-unified-rc1-sd-cmd18-r3-obj'
+    if args.production_fifo:
+        OUT = rc.OUT / 'sd_full_fifo_r4'
+        OBJ = '/tmp/c10-unified-rc1-sd-fifo-r4-obj'
     if args.stage == 'run':
         run(args.path_recovery)
     else:

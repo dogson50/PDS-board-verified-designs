@@ -1,8 +1,8 @@
 ﻿{
-  "updated_at": "2026-10-31T12:06:00+08:00",
+  "updated_at": "2026-10-31T12:27:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "UNIFIED_RC_ROUTE_REPORTED_STA_PASS_SD_FULL_CMD18_RECOVERY_RUNNING",
+  "phase": "UNIFIED_RC_ROUTE_REPORTED_STA_PASS_SD_FULL_PRODUCTION_W2_RUNNING",
   "state_authority": {"current":"unified_rc","frozen_history_sections":["native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Historical records remain scoped to their original RTL/firmware. The unified RC must acquire its own physical qualification; application-entry CPU simulation is not Boot execution or BOARD."},
   "unified_rc": {
     "status":"IN_PROGRESS_SEE_HASHED_RESULT",
@@ -25,7 +25,7 @@
     "sta_entry":"Explicit mapped constraint source,14 stale synth RAM alias diagnostics preserved; default GUI not signed off",
     "io_matrix":"evidence/C10_UNIFIED_RC_20261031/IO_SIGNOFF.json",
     "delivery_sha_manifest":"evidence/C10_UNIFIED_RC_20261031/DELIVERY.json",
-    "same_run_sd_full74":"RUNNING_sd_full_cmd18_r3; external model SHA matches earlier full-volume PASS,31.25MHz 1536B CMD18/CMD12 probe PASS_CARD_MODEL_ONLY. Prior ROM-path and unsupported-CMD18 failures retained; RC RTL/application/oracle/assertions unchanged",
+    "same_run_sd_full74":"RUNNING_sd_full_fifo_r4; r3 stopped at first confirmed stall: harness256word W2 ->32 packed beats and5bit count cannot reach64beat burst. Production2048word W2 restored; two-tool2560B capacity/root regression PASS. Read-only diagnostics and1M CPU-cycle no-source-progress watchdog added; RC RTL/application/oracle/assertions unchanged. ROM-path/CMD18/r3-stall retained",
     "board":"NOT_RUN"
   },
   "native_closure": {

@@ -1,0 +1,114 @@
+{
+  "status": "PASS_TWO_TOOLS_HARNESS_CAPACITY_ROOT_CAUSE",
+  "inputs": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_sd_fifo_capacity.sv": "80dca31f15be53b5af1e8a5cae32558f9db71ceeb35d37d4ddf86ecff9a75e43",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v": "232da7014d56417e8f443612d711e41b097031512e4efac08882ed3e2336f781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v": "c943b1a72783cfb402070a13eba6b2c6878cffdb73bd9ed07f9d90a9f07dc189"
+  },
+  "results": {
+    "verilator": {
+      "build": [
+        {
+          "status": "FINISHED",
+          "command": [
+            "wsl",
+            "-d",
+            "Ubuntu-A",
+            "--",
+            "verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_sd_fifo_capacity",
+            "--Mdir",
+            "/tmp/c10-unified-fifo-capacity-obj",
+            "-j",
+            "2",
+            "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_closure/tb_sd_fifo_capacity.sv",
+            "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/WFIFOdma_v1.v",
+            "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/sfifo.v",
+            "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1/source/dma_stream_packer.v"
+          ],
+          "budget_seconds": 90,
+          "started": "2026-10-31T12:25:03.755132+08:00",
+          "exit_code": 0,
+          "seconds": 3.719,
+          "log_sha256": "7b63180ccd4bc5be508976d0d7642fbca00d54911851094b914994a92d3583c5"
+        }
+      ],
+      "run": {
+        "status": "FINISHED",
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--",
+          "/tmp/c10-unified-fifo-capacity-obj/Vtb_sd_fifo_capacity"
+        ],
+        "budget_seconds": 30,
+        "started": "2026-10-31T12:25:07.496642+08:00",
+        "exit_code": 0,
+        "seconds": 0.125,
+        "log_sha256": "05c4fc5b1f70955cf594d16facd54bfff50337ff6182448bc56de558c45ae057"
+      },
+      "passed": true
+    },
+    "modelsim": {
+      "build": [
+        {
+          "status": "FINISHED",
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlib.exe",
+            "work"
+          ],
+          "budget_seconds": 20,
+          "started": "2026-10-31T12:25:07.640065+08:00",
+          "exit_code": 0,
+          "seconds": 0.047,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "status": "FINISHED",
+          "command": [
+            "A:\\modletech64_2020.4\\win64\\vlog.exe",
+            "-sv",
+            "-work",
+            "work",
+            "A:\\PDS-D750-175-camera-touch\\experiments\\vision_closure\\tb_sd_fifo_capacity.sv",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\WFIFOdma_v1.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\sfifo.v",
+            "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\source\\dma_stream_packer.v"
+          ],
+          "budget_seconds": 30,
+          "started": "2026-10-31T12:25:07.681103+08:00",
+          "exit_code": 0,
+          "seconds": 0.062,
+          "log_sha256": "5915a5574cfc0f2d78e7f9cae9ddf85d311fc987f293abac6b1a9e550a1675eb"
+        }
+      ],
+      "run": {
+        "status": "FINISHED",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-batch",
+          "-onfinish",
+          "stop",
+          "work.tb_sd_fifo_capacity",
+          "-do",
+          "onerror {quit -code 1}; run -all; quit -code 0"
+        ],
+        "budget_seconds": 30,
+        "started": "2026-10-31T12:25:07.755877+08:00",
+        "exit_code": 0,
+        "seconds": 1.297,
+        "log_sha256": "9be2fbbf7bd8a36240a536e43bc6c128f1a6afcca2e9ae1300ea2b509544d098"
+      },
+      "passed": true
+    }
+  },
+  "production_w2_words": 2048,
+  "scope": "2560B FIFO protocol regression; negative reduced256 deadlock reproduced, unchanged production2048 completes64+16 beats with ordered payload/masks/backpressure. Not Full74 or BOARD."
+}

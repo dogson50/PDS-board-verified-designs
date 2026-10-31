@@ -17,7 +17,7 @@ Slow/Fast已报告Setup/Hold/Recovery/Removal、MPW及skew无失败；实际14 F
 
 两工具相同rearm激励通过3代、512B、4负向；与真实CPU同输入双帧148/126/8及原图→零图4→0的功能源码逐份核对，除哈希一致ROM路径外不变。原图完整数值Golden；零图仅metamorphic。应用入口CPU验证不等于Boot执行或BOARD。
 
-同一启用SD的FreeRTOS ELF/app/Boot bundle已构建，app143460B。首次运行ROM路径错误、随后旧卡模型缺CMD18失败均保留。新`sd_full_cmd18_r3`只更换为历史完整装载已验证的卡模型，31.25MHz/1536B/两代CMD18-CMD12取消及CRC短测通过；无DUT模型/Camera/Tensor预载的全SD模型→两帧Graph74正在执行。RC RTL、固件、Golden和断言不变，10800秒上限，终态以`SD_FULL.json`为准，不提前PASS。
+同一启用SD的FreeRTOS ELF/app/Boot bundle已构建，app143460B。ROM路径、旧卡模型缺CMD18及r3首次W2停滞均保留。后者是测试平台把W2缩为256字，32beat容量无法达到64beat阈值，非生产RC故障；两工具已复现并验证正式2048字容量完成2560B。`sd_full_fifo_r4`恢复这一正式参数、增加只读状态及1M CPU周期无进展失败检测，继续无DUT模型/Camera/Tensor预载的全SD模型→两帧Graph74；RC RTL、固件、Golden和原断言不变，10800秒上限，终态以`SD_FULL.json`为准。
 
 **决策：KEEP统一架构与新物理候选，正式bitstream阻塞。** `IO_SIGNOFF.json`逐组列出DDR外部合同、RGMII RX假设PCB偏斜、TX pad时序、SD/HDMI板级界限及独立DRC缺口。内部正余量不能替代这些签核；不生成正式bitstream，不上板。
 

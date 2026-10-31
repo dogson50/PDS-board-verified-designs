@@ -4,13 +4,13 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。
 
-当前正确TXD板脚的独立物理版本实测54391LUT/46859FF/241.5DRM/156APM/5501LUTRAM，Boot INIT实际RAM解码通过。自己的Route已完成，94359网络全通、0未布线；[新数据库时序](evidence/C10_VISION_CLOSURE_20261030/PIN_REPAIR_TIMING.json)Slow/Fast Setup/Hold/Recovery/Removal及脉宽/skew零报告失败，CPU/NPU慢角Setup +0.551/+1.104ns、快角Hold +0.020/+0.033ns。**47/112项缺input/output delay及真实外部IO合同仍阻塞完整签核，无bitstream/板测。** 新管脚Place最坏345.65%，虽比旧IRQ版本更差，但实际Router成功；不将Place估计或缺约束的绿色报告当作交付。该Route包含IRQ修复，不含新的rearm原型，原始[d3a2b9f Route证据](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)保留。
+当前[统一交付候选](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)已整合正确TXD、IRQ/CDC和生产rearm，实测54726LUT/47281FF/241.5DRM/156APM/5501LUTRAM，Boot INIT实际lane/地址审计通过。自己的Seed5 Place最坏281.28%、超100/200窗口42/4；Route264.047秒、95112网络全通、0未布线/过用。Hold优化后的显式mapped约束入口下，Slow/Fast已报告Setup/Hold/Recovery/Removal及脉宽/skew零失败；CPU/NPU慢角Setup +0.229/+0.876ns、快角Hold +0.021/+0.020ns。**外部IO合同和独立DRC未签核，不生成bitstream、不上板。** 旧RAM别名启动诊断及首次收集失败保留，默认GUI入口未签核；[IO矩阵](evidence/C10_UNIFIED_RC_20261031/IO_SIGNOFF.json)逐组记录真实缺口。旧正确管脚和[d3a2b9f Route证据](evidence/C10_VISION_NATIVE_20261030/SUMMARY_CN.md)不覆盖、不删除。
 
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。尚未在同一次执行中完成FreeRTOS全模型SD装载→Full74，更不是实板资格。
 
 历史通用C10物理参照DRM392.5/415、Place297.40%，旧诊断Route中止；native已取得自己的Route资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)及Operand Groups、DMA owner、serial retirement、K Replay均已停止投入，全部成功/失败证据保留，不重试。
 
-新的[隔离native rearm](evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json)已通过真实FreeRTOS同输入两帧完整Golden：148算子/126卷积/8检测，CPU/Cache/DDR不复位、帧间毒化Tensor、静态权重CRC保持。该新RTL尚未综合/Route，不能继承当前IRQ版本物理资格；真实Camera连续帧及HDMI检测结果画框仍待验证。
+[生产native rearm](evidence/C10_VISION_CLOSURE_20261030/NATIVE_REARM_CPU.json)已通过真实FreeRTOS同输入两帧完整Golden：148算子/126卷积/8检测，CPU/Cache/DDR不复位、帧间毒化Tensor、静态权重CRC保持。统一RC逐份核对功能源码并完成自己的综合/Route及上述报告时序；CPU验证从应用入口执行，不等于Boot执行或BOARD。真实Camera连续帧及HDMI检测结果画框仍待验证，具体缺口见[Camera交付核对](evidence/C10_UNIFIED_RC_20261031/CAMERA_DELIVERY_GAPS.json)。
 
 [原图→零图连续两帧](evidence/C10_VISION_CLOSURE_20261030/DYNAMIC_TWO_FRAME.json)也已实际通过：148算子/126卷积、CPU检测记录4→0、IRQ/EOI148，978.390秒；原图保留完整数值Golden，零图仅metamorphic，不冒称独立Golden。仍是SIM_ONLY原始RGB/静态模型，不是SD同次全图或板载Camera。
 

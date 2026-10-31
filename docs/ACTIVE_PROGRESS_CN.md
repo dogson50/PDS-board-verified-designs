@@ -2,9 +2,11 @@
 
 ## 2026-10-31：统一交付候选进行中
 
+同次SD联合验证新增定位：`sd_full_cmd18_r3`已完成真实CMD18/CMD12，但125M至150M CPU周期均停在`disk_read`的DMA状态轮询，初始化131072B、SD15扇区、DMA2/1、AW/B54097/54097。首因是仿真继承W2_BUFDEPTH=256，换算仅32个256-bit beat/5位占用计数，无法达到WFIFOdma首个64beat发起阈值；正式RC默认2048，不是生产RTL故障。ModelSim和Verilator同激励分别复现缩深度阻塞并验证正式深度完成2560B/64+16beat/顺序/掩码/背压。r3有序停止、日志与源码SHA保留；`sd_full_fifo_r4`只恢复测试平台W2正式容量并增加只读状态及1M CPU周期无进展失败检测，12:26启动，预算10800秒，当前未PASS。证据`SD_FIFO_CAPACITY.json`、`SD_FULL_FIFO_STALL.json`及`SD_FULL.json`。不重跑物理流程。
+
 统一候选取得自己的完整综合与Boot INIT逐lane/地址解码PASS：54726 LUT、47281 FF、241.5 DRM、156 APM、5501 LUTRAM，相对正确管脚旧版增加335 LUT/422 FF，其余不变。唯一Seed5/decon1 Place最坏281.28%、超100/200窗口42/4、线长746236；Route264.047秒，95112/95112网络完成且0未布线/0过用，Hold优化93.078秒。新Slow/Fast已报告Setup/Hold/Recovery/Removal、MPW、skew均无失败，实际14 FIFO/32 Gray/IRQ及新增rearm首级覆盖通过；CPU/NPU慢角Setup+0.229/+0.876ns、快角Hold+0.021/+0.020ns。14条旧RAM综合别名启动诊断及收集器首次拒绝保留，仅收集已完成报告，未重Route/STA；最终显式mapped入口有效，默认GUI不签核。外部IO/独立DRC仍PENDING，未生成bitstream。
 
-隔离`unified_rc1`整合正确TXD、IRQ和真实endpoint rearm；ModelSim/Verilator同激励验证三代排空/握手、延迟BRESP、背压、非法请求、超时和Reset均通过。启用真实SD的新FreeRTOS应用143460B，正在同次全SD模型→Graph74验证，尚非PASS。首次ROM路径失败、随后卡模型缺CMD18的失败均保留；后者发生在100M CPU周期后，22条SD命令/10扇区，非DUT功能错误结论。只更换为已通过完整装载、SHA一致的CMD18/CMD12卡模型；31.25MHz下1536B/两代多块读取、取消及CRC短测通过后，`sd_full_cmd18_r3`使用相同RC RTL、固件和所有断言运行，10800秒上限，无模型预载。首次IDF依赖失败也保留。原`pin_repair_r2`数据库不变。CPU仿真应用入口与正式Boot复位向量差异已在manifest明确记录。当前权威证据为`C10_UNIFIED_RC_20261031/RESULT.json`与`SD_FULL.json`，下方记录为各自历史版本。
+隔离`unified_rc1`整合正确TXD、IRQ和真实endpoint rearm；ModelSim/Verilator同激励验证三代排空/握手、延迟BRESP、背压、非法请求、超时和Reset均通过。启用真实SD的新FreeRTOS应用143460B，正在同次全SD模型→Graph74验证，尚非PASS。首次ROM路径失败、随后卡模型缺CMD18的失败均保留；后者发生在100M CPU周期后，22条SD命令/10扇区，非DUT功能错误结论。只更换为已通过完整装载、SHA一致的CMD18/CMD12卡模型；31.25MHz下1536B/两代多块读取、取消及CRC短测通过后，r3使用相同RC RTL、固件和所有断言启动，随后因测试平台W2容量问题停止，见上方新增定位。首次IDF依赖失败也保留。原`pin_repair_r2`数据库不变。CPU仿真应用入口与正式Boot复位向量差异已在manifest明确记录。当前权威证据为`C10_UNIFIED_RC_20261031/RESULT.json`与`SD_FULL.json`，下方记录为各自历史版本。
 
 ## 历史：正确管脚的新Route及真实CPU连续帧
 
