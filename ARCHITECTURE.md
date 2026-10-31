@@ -1,6 +1,6 @@
 # D750 / C10 RISC-V Vision SoC — 架构基线与演进章程
 
-> **版本**：ARCH-v0.2（2026-10-30）　**状态**：生效的工程架构方向，非已布通的芯片实现，也不构成执行新实验/Route/上板的授权。
+> **版本**：ARCH-v0.3（2026-10-31）　**状态**：RC1 已 Route/内部双角报告通过，RC2 视频集成为独立候选；外部签核/bitstream/板测未完成，本文件不构成新增任务授权。
 > **工程**：A:/PDS-D750-175-camera-touch　**开发分支**：feat/d750-soc-p125-c10-integration
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。
@@ -246,15 +246,16 @@ ADR-YYYYMMDD-NN  标题：
 | ARCH-v0.1 | 2026-10-30 | 冻结比赛/系统不变量；**KEEP 专用化方向，DEFER 正式切换单 Tile**；把计算/数据流/DDR/物理协同作为研发方法 | evidence/C10_VISION_SOC_LITE_REVIEW_20261030；触发条件为最终模型身份、真实 tile/DDR 微基准及模块 PDS 资源/时序证据 |
 | ADR-02 | 2026-10-30 | 保留整条带Burst+环形输入复用，**REJECT rowtile-r1整机集成**；不因缺face权重停止参考模型RTL工程 | C10_VISION_ROWTILE_20261030：52480数值检查、两工具一致、一次PDS163APM/61.5DRM；下一步针对35个顶层APM做静态地址步进，不追加旧候选或直接Place |
 | ADR-03 | 2026-10-30 | **ACCEPTED_MODULE_ONLY**：四项独立候选实测，KEEP M16组合版进入图级适配；M8为面积备选，旧150APM单指标门槛被Pareto取代 | experiments/vision_rowtile_pareto/ADR.md；20例两工具一致、输出实际少8个RAM实例/7.5DRM、顶层APM少19；没有完整图/共享AXI/SoC/Place资格 |
+| ADR-04 | 2026-10-31 | **TRIAL_RC2**：W0 真实完成帧直接由 NPU DDR 客户端读取，CPU 只处理检测记录；原子 OSD，不改计算 Tile | experiments/vision_video/ADR.md；两工具 W0/预处理及模块映射通过，完整 CPU/Graph74/OSD 新联合验证与 RC2 独立物理资格分别记录；RC1 的 95112 网络 Route/内部报告通过且冻结 |
 
 **维护纪律**：优先修改受影响的章节与一条 ADR，不要每轮在顶部堆时间线；状态记录写 evidence/ACTIVE_PROGRESS.json，不把本文件改成每小时更新的日志。过时的数值标记 SUPERSEDED 并给出链接；不能删除当时支持决策的原始证据。
 
 ## 12. 当前建议的下一步（指导选择，不构成新任务授权）
 
-1. **先明确比赛最终目标**：最终 face/person 任务与真实权重。以已有可复现 Graph74 做硬件参考测试，但尽快验证真实 face checkpoint 或明确允许的其他模型，锁定模型生成合同。
-2. **做最小的“DDR Burst + 片上 patch 重用”定向原型**：选真实的 top0 3×3、1×1/高通道层与两个不同 K，测字节、burst、请求数、SRAM 端口、MAC 利用率、视频共享仲裁压力；不要立刻铺开新的完整 Graph74。
-3. **再用 PDS 映射决定 Tile 数量**：在单 Tile 与少量局部 Tile 之间按性能与实际 DRM/APM/拥塞取舍；未证明局部性/DDR 命令率改善就不进入重 SoC Place。
-4. **保持交付主线并行可推进**：已有同源 CPU/SD/DDR 模型装载证据不可丢；下一次端到端闭环必须将真正的模型 SD 装载与 CPU/FreeRTOS→C10 同一次执行接起来，不允许持续只做分离的小测试。
+1. **保留已布通 RC1**：54726 LUT/47281 FF/241.5 DRM/156 APM；Route 95112/95112，内部已报告 Slow/Fast 检查通过。外部 IO/独立 DRC 未签核，不能写成 bitstream/BOARD PASS。不恢复已结束的 Tile/Folding/Seed 搜索。
+2. **优先真实视频与结果显示**：按 ADR-04 接通 W0 完成帧→NPU native DDR reader→原预处理/Graph74→CPU 实际 post→帧边界 OSD。CPU fence 不代替缓存维护，正式视频数据不经 CPU L1。
+3. **新功能取得自己的物理资格**：RC2 必须保存独立源/约束/Boot/固件/ADF，先功能与模块映射，再必要整机综合、Place/Route 和双角检查；不复用 RC1 报告签核修改版。
+4. **保留真实交付缺口**：10800 秒 FreeRTOS 全 SD 联合运行在有进展的 ZERO 阶段预算退出，未完成；不得无新证据重启。最终 face checkpoint、同次 SD→完整推理、真实外部 IO/DRC、匹配 bitstream/板测继续独立闭合，不能拼接不同 PASS。
 
 ## 13. 参考资料与适用边界
 

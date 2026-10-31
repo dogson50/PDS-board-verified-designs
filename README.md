@@ -18,6 +18,8 @@
 
 入口：[当前进度](docs/ACTIVE_PROGRESS_CN.md) · [机器进度](evidence/ACTIVE_PROGRESS.json) · [DMA候选结论与交付距离](evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md) · [唯一Place对照](evidence/C10_OPERAND_GROUPS_20261029/SUMMARY_CN.md) · [CPU/SD/DDR证据](evidence/C10_SD_CPU_PAYLOAD_20261029/SUMMARY_CN.md)。本地研发，不Push、不合并main、不自动上板。
 
+新增[视频DDR直读联合验证](evidence/C10_VIDEO_DDR_20261031/CPU_JOINT.json)：真实W0/共享DMA/DDR→帧租约→NPU预处理/Graph74→FreeRTOS实读post→OSD，三帧222算子/189卷积、检测4/4/0，实际像素检查通过；原图完整Golden，RGB565/零图仅独立预处理参考与计算响应资格。像素不经CPU L1。实际hdmi_readout到OSD同步另经两工具通过；仍无真实R0 DDR显示整链路、同次SD或BOARD资格。隔离RC2将取得自己的物理结果，RC1保持冻结。
+
 ## 冻结V1历史成果
 
 独立封存分支：`feat/d750-soc125-host-yunet-v1`。V1已通过真实 FPGA 测试，用户现场确认 HDMI 实时视频、动态人脸框、连续画面和 LCD/GT911 触摸操作正常。`main`保留原正式版本，不合并、不创建Tag/Release。

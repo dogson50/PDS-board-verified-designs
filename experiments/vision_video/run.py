@@ -283,6 +283,27 @@ def run_component(folder, sources, top, engine, budget=60, plusargs=None):
         checked_step(folder, 'run', ['wsl', '-d', 'Ubuntu-A', '--cd', cpu.wsl(folder), '--', obj + '/V' + top, *plusargs], budget)]
 
 
+def readout(engine, attempt):
+    no_other_heavy()
+    rc.check_locked()
+    folder = OUT / ('readout_' + engine + '_r' + str(attempt))
+    folder.mkdir(exist_ok=False)
+    sources = []
+    for origin in [OUT / 'rc2/source/hdmi_readout.sv', HERE / 'vision_detection_osd.sv', HERE / 'tb_readout_osd.sv']:
+        target = folder / origin.name
+        shutil.copy2(origin, target)
+        sources.append(target)
+    steps = run_component(folder, sources, 'tb_readout_osd', engine, 90)
+    if 'READOUT_OSD_PASS frames=2 pixels=1843200' not in (folder / 'run.log').read_text(errors='replace'):
+        raise RuntimeError('no complete readout-to-OSD qualification')
+    row = {'status': 'PASS_' + engine.upper() + '_ACTUAL_READOUT_OSD_PIXEL_SYNC_ALIGNMENT',
+        'steps': steps, 'source_sha256': {str(p): closure.sha(p) for p in sources},
+        'scope': 'Actual modified production hdmi_readout -> actual OSD for two complete720p rasters. Input stream and MMIO records are test stimuli; no R0 DDR DMA, CPU or NPU in this boundary test.'}
+    closure.write(folder / 'RESULT.json', row)
+    closure.write(EVIDENCE / ('READOUT_' + engine.upper() + '.json'), row)
+    print(row['status'])
+
+
 def pipeline(engine, attempt):
     no_other_heavy()
     rc.check_locked()
@@ -459,7 +480,7 @@ exit
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['prepare', 'modelsim', 'verilator', 'lease-modelsim', 'lease-verilator', 'osd-modelsim', 'osd-verilator', 'w0-modelsim', 'w0-verilator', 'pipeline-modelsim', 'pipeline-verilator', 'synth'])
+    parser.add_argument('action', choices=['prepare', 'modelsim', 'verilator', 'lease-modelsim', 'lease-verilator', 'osd-modelsim', 'osd-verilator', 'w0-modelsim', 'w0-verilator', 'pipeline-modelsim', 'pipeline-verilator', 'readout-modelsim', 'readout-verilator', 'synth'])
     parser.add_argument('--attempt', type=int, default=1)
     args = parser.parse_args()
     if args.action == 'prepare':
@@ -474,5 +495,7 @@ if __name__ == '__main__':
         w0(args.action.split('-')[1], args.attempt)
     elif args.action.startswith('pipeline-'):
         pipeline(args.action.split('-')[1], args.attempt)
+    elif args.action.startswith('readout-'):
+        readout(args.action.split('-')[1], args.attempt)
     else:
         directed(args.action)

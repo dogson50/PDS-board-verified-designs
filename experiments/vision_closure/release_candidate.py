@@ -563,7 +563,7 @@ def collect_route():
     print('PASS_ROUTE_READ_ONLY_COLLECTION', row['route_success_counts'], flush=True)
 
 
-def sta(collect_only=False):
+def sta(collect_only=False, extra_skew_ns=()):
     imp.no_other_heavy()
     check_locked()
     row = c.read(OUT / 'RESULT.json')
@@ -617,7 +617,7 @@ def sta(collect_only=False):
     actual = c.read(EVIDENCE / 'TIMING.json')
     root = Path(actual['database_root'])
     from pin_repair import audit_reported_constraints
-    coverage = audit_reported_constraints(root)
+    coverage = audit_reported_constraints(root, extra_skew_ns=extra_skew_ns)
     c.write(EVIDENCE / 'CONSTRAINT_COVERAGE.json', coverage)
     boundary_checks = {}
     for corner in ['slow', 'fast']:

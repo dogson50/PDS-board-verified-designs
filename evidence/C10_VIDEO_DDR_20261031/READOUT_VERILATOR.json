@@ -1,0 +1,58 @@
+{
+  "status": "PASS_VERILATOR_ACTUAL_READOUT_OSD_PIXEL_SYNC_ALIGNMENT",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/readout_verilator_r1",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_readout_osd",
+        "--Mdir",
+        "/tmp/c10-readout_verilator_r1-obj",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/readout_verilator_r1/hdmi_readout.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/readout_verilator_r1/vision_detection_osd.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/readout_verilator_r1/tb_readout_osd.sv"
+      ],
+      "budget_seconds": 180,
+      "started": "2026-10-31T16:52:47.165203+08:00",
+      "exit_code": 0,
+      "seconds": 2.407,
+      "log_sha256": "89398082e8e37fddd007e37b5461c34751a8706b46cce3a7f71321065ee741e7"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/readout_verilator_r1",
+        "--",
+        "/tmp/c10-readout_verilator_r1-obj/Vtb_readout_osd"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T16:52:49.580342+08:00",
+      "exit_code": 0,
+      "seconds": 4.047,
+      "log_sha256": "72106ca78beb1afee61758312492d5617be8bbeea4a9990233d14b613bf4a5b8"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_verilator_r1\\hdmi_readout.sv": "018d4b7a62b39f6dea9c37b4bfc2d87260166c1e774a184990871426a5c09dbf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_verilator_r1\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_verilator_r1\\tb_readout_osd.sv": "e1aae0abff6e093e68868ea43314fb9acf0d665324dc6cb3e94aa2663a4932c4"
+  },
+  "scope": "Actual modified production hdmi_readout -> actual OSD for two complete720p rasters. Input stream and MMIO records are test stimuli; no R0 DDR DMA, CPU or NPU in this boundary test."
+}

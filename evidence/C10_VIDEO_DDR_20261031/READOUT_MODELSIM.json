@@ -1,0 +1,57 @@
+{
+  "status": "PASS_MODELSIM_ACTUAL_READOUT_OSD_PIXEL_SYNC_ALIGNMENT",
+  "steps": [
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-10-31T16:52:31.030260+08:00",
+      "exit_code": 0,
+      "seconds": 0.047,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\hdmi_readout.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\vision_detection_osd.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\tb_readout_osd.sv"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T16:52:31.078888+08:00",
+      "exit_code": 0,
+      "seconds": 0.063,
+      "log_sha256": "c3c1ed6edbdd606bff201bda11150bb209aace61c4b8c526524c241de35c2b46"
+    },
+    {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "work.tb_readout_osd",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\run.do"
+      ],
+      "budget_seconds": 90,
+      "started": "2026-10-31T16:52:31.151429+08:00",
+      "exit_code": 0,
+      "seconds": 4.375,
+      "log_sha256": "c0f6377a6981868d538121adb90455aa1ada8741c90ca35ca2120ff75832bb87"
+    }
+  ],
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\hdmi_readout.sv": "018d4b7a62b39f6dea9c37b4bfc2d87260166c1e774a184990871426a5c09dbf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\readout_modelsim_r1\\tb_readout_osd.sv": "e1aae0abff6e093e68868ea43314fb9acf0d665324dc6cb3e94aa2663a4932c4"
+  },
+  "scope": "Actual modified production hdmi_readout -> actual OSD for two complete720p rasters. Input stream and MMIO records are test stimuli; no R0 DDR DMA, CPU or NPU in this boundary test."
+}

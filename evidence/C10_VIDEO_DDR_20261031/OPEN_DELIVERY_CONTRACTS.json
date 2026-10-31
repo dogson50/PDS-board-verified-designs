@@ -1,0 +1,33 @@
+{
+  "status": "OPEN_EXTERNAL_IO_DRC_AND_FINAL_FACE_MODEL",
+  "date": "2026-10-31",
+  "io_authority": "evidence/C10_UNIFIED_RC_20261031/IO_SIGNOFF.json",
+  "external_missing": [
+    "Installed DDR device/BOM, DQ/DQS/CA PCB skew and vendor external signoff procedure",
+    "RTL8211F revision, TXDLY/RXDLY board readback, bounded PCB skew and both-edge TX pad timing",
+    "Installed HDMI transmitter identity/PCB skew and actual SD card/board timing bounds",
+    "Independent supported PDS DRC entry and clean result"
+  ],
+  "no_new_board_access": true,
+  "limited_local_model_check": {
+    "searched": [
+      "A:/PDS-D750-175-camera-touch/third_party",
+      "A:/PDS-D750-c10-golden-inputs-20261028",
+      "D:/Code",
+      "D:/pythonProject",
+      "D:/pythonProject1",
+      "D:/pythonProject2",
+      "D:/pythonProject3",
+      "D:/pythonProject4"
+    ],
+    "method": "rg --files filtered to checkpoint/pt/pth/onnx/tflite; source and frozen-input roots also checked for face metadata. No remote fetch or broad disk crawl.",
+    "result": "NO_FINAL_FACE_CHECKPOINT_FOUND_IN_THESE_SEARCH_ROOTS; not a claim that no model exists elsewhere",
+    "current_workload": "Frozen YOLOv8n Graph74,80 COCO classes,bus.jpg reference; not a face detector",
+    "team_inputs_required": [
+      "Actual face checkpoint bytes and SHA, architecture/classes/source/license",
+      "Input RGB/resize/letterbox and calibration set",
+      "INT8 scales/rounding/activation/head/post contract with independent numeric Golden and detection accuracy"
+    ]
+  },
+  "qualification_limits": "RC1 internal Slow/Fast and video RTL tests cannot close external I/O, DRC, SD same-run, final face model, bitstream or BOARD. Missing contracts do not stop the authorized video data path implementation."
+}

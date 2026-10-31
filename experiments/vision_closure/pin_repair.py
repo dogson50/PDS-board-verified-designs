@@ -173,7 +173,7 @@ set_option -options {fix_hold_violation_in_route TRUE fix_hold_violation_thresho
         raise RuntimeError('stop at first physical stage failure')
 
 
-def audit_reported_constraints(root):
+def audit_reported_constraints(root, extra_skew_ns=()):
     import timing
     payloads = {'u_ddr_axi_cdc/u_' + channel + '/u_fifo'
                 for channel in ['aw', 'w', 'b', 'ar', 'r']}
@@ -212,8 +212,14 @@ def audit_reported_constraints(root):
                    ('Slack' in r and float(r['Slack']) < 0)]
             if bad or not summary['rows']:
                 raise RuntimeError('missing/failing actual ' + corner + '/' + name)
-            if name == 'path_max_skew' and len(summary['rows']) != len(pointers):
-                raise RuntimeError('Gray skew coverage changed')
+            if name == 'path_max_skew':
+                if len(summary['rows']) != len(pointers) + len(extra_skew_ns):
+                    raise RuntimeError('Gray/explicit additional skew coverage changed')
+                if extra_skew_ns:
+                    extra_bounds = Counter(float(v) for v in extra_skew_ns)
+                    actual_bounds = Counter(float(r['Required Skew']) for r in summary['rows'])
+                    if any(actual_bounds[v] != count for v, count in extra_bounds.items()):
+                        raise RuntimeError('explicit additional skew bounds missing')
             extra[name] = summary
         checks[corner] = {'payload_fifo_paths': dict(actual_payloads),
                           'gray_first_stage_paths': dict(actual_pointers),
