@@ -1,0 +1,324 @@
+{
+  "status": "READY_TO_REQUEST_V1_CONTROLLED_HEALTH_CHECK_AUTHORIZATION_NO_BOARD_ACCESS",
+  "recorded_at": "2026-11-02T03:23:56.7839083+08:00",
+  "authority": "Latest 2026-11-02 user request: recover accepted 2026-10-23 remote workflow; no resumed Goal",
+  "baseline_commit": "e8024951a4169182b4b3bbc268d615d0d01756f6",
+  "ssh": {
+    "status": "PASS",
+    "exit_code": 0,
+    "identity_file": "~/.ssh/id_ed25519_a800",
+    "public_key_fingerprint": "SHA256:KPu1UNJ1eu78I8b87hFUKmt6AWNUTXqSeDp2dweuhOs",
+    "host_key_fingerprint": "SHA256:HS8zlVxhHfj0Dxc1RXeMoMeBmlRExBH+4fUwSfs1Ngk",
+    "host": "xiaojun.tail1d9244.ts.net",
+    "address": "100.107.193.58",
+    "remote_machine": "Xiaojun",
+    "remote_account": "xiaojun\\xj_desktop",
+    "authentication": "explicit publickey, IdentitiesOnly=yes, BatchMode=yes, StrictHostKeyChecking=yes",
+    "budget_seconds_per_query": 25
+  },
+  "shared_lock": {
+    "path": "E:/PDS_CPU/handoff_20261009/work/soc200_scratch/volatile_board_access.lock",
+    "mechanism": "msvcrt.locking(fd,LK_NBLCK,1) at offset0; lock-file existence is not ownership",
+    "probe_results": [
+      "FREE_AT_PROBE",
+      "FREE_AT_PROBE"
+    ],
+    "released_immediately": true,
+    "file_created": false,
+    "file_written": false,
+    "file_deleted": false,
+    "size_bytes": 1,
+    "size_and_mtime_unchanged": true,
+    "lease_held_after_probe": false,
+    "limitation": "Point-in-time observation only; acquire the same real lock again for the entire authorized board session"
+  },
+  "occupancy": {
+    "active_board_task_observed": false,
+    "active_cdt_cfg_shell": 0,
+    "active_cdt_js": 0,
+    "active_openocd": 0,
+    "port65420_listeners": 0,
+    "pds_gui_pids": [
+      51668,
+      90092
+    ],
+    "background_mcp_pids": [
+      90928,
+      69184
+    ],
+    "quartus_jtagserver": {
+      "pid": 38700,
+      "owner": "NT AUTHORITY\\SYSTEM",
+      "active_cable_use": "NOT_PROVEN; background service alone is not evidence of an occupied Pango board"
+    },
+    "teammate_task": {
+      "pid": 76964,
+      "owner": "XIAOJUN\\xj_desktop",
+      "command": "tools/i10c_p89_frontend_route_local.py screen --variant read_banks8",
+      "classification": "OFFLINE_MODULE_SYNTHESIS_NOT_BOARD_ACCESS",
+      "child_pds_shell": 10096,
+      "tcl_operations": [
+        "compile",
+        "synthesize",
+        "save_project"
+      ],
+      "status_at_final_snapshot": "PID76964_AND_CHILD_NO_LONGER_PRESENT"
+    },
+    "limitation": "No UART open or intrusive device-handle test; absence of cooperating tasks does not reserve the board or authorize configuration"
+  },
+  "devices": {
+    "cp210x": "Present OK COM7 USB VID10C4/PIDEA60 serial0001",
+    "ftdi": "Present OK VID0403/PID6010 A+B COM8/COM9",
+    "pyserial_version": "3.5",
+    "cable_ii_current_jtag_identity": "NOT_SCANNED_NOT_AUTHORIZED",
+    "fpga_power_current": "NOT_INFERRED_FROM_USB_ENUMERATION"
+  },
+  "frozen_v1": {
+    "status": "MATCH_LOCAL_REMOTE_ACCEPTED_20261023",
+    "cpu_hz": 125000000,
+    "npu_hz": 50000000,
+    "not_cpu175": true,
+    "remote_directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1",
+    "bitstream": "d750_b044_lcd_touch_integration.sbit",
+    "bitstream_bytes": 9188552,
+    "bitstream_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+    "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+    "loader_metadata_sha256": "40f8f5ff96460f4593ee9cf7db94ad7d29a4a3224e14b086f3bca602df676498",
+    "selected_build_sha256": "11f491ebfe0f6364cfff95bb3c3f75e12ed89000eae102145ed650c348a02505",
+    "qualified_runner_sha256": "605e1203ee895b898053bb1bdba59049e8ee6c95d6d4935c16d194995548e99a",
+    "qualified_runner_equals_local_bytes": true,
+    "avoid_stale_runner": "designs/v0.6.0-d750-175-camera-touch-integration/host/run_soc_bringup.py on remote is an older 15505d8d... version without qualified post-program re-scan; use qualified-r1 runner with explicit --tools",
+    "historical_board_evidence": {
+      "root": "designs/v0.6.0-d750-175-camera-touch-integration/evidence/soc125_hdmi180_20261023",
+      "jtag": "board-bringup-r6/scan.log; program.log; post_program_scan.log: USB Cable II, PG2L200H, DONE=1",
+      "uart_ddr": "board-bringup-r6/bringup.uart: DDR_CACHED_RW_PASS and DDR_STRESS_PASS bytes=00020000 patterns=2 uncached_address=90020000",
+      "coremark": "live-demo-field-accepted/live.uart:3325,3326; r11 RESULT.json: 11000 iterations per mode, valid=1, CoreMark/MHz5.390546746/5.360303618",
+      "field": "USER_FIELD_CHECK_20261023.json; accepted manifest confirms physical HDMI/touch; host YuNet is not C10 NPU face qualification"
+    },
+    "reusable": "YES unchanged binary/workflow for the same compatible physical board, after maintenance authorization and on-site confirmation of unchanged safe power/jumpers/accessories"
+  },
+  "rc2": {
+    "status": "SAME_SOURCE_ROUTED_STA_CANDIDATE_NO_BITSTREAM",
+    "candidate": "rc2_hdmi_centered_r1",
+    "source_baseline": "c665d5a",
+    "locked_inputs_verified": 533,
+    "protected_entries_verified": 321,
+    "physical_artifacts_verified": 13,
+    "optimized_adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+    "resources": {
+      "lut": 55603,
+      "ff": 48335,
+      "drm": 241.5,
+      "apm": 156,
+      "lutram": 5501
+    },
+    "route": {
+      "routed": 96337,
+      "total": 96337,
+      "unrouted": 0,
+      "overused": 0
+    },
+    "hdmi_27_endpoints": {
+      "slow_setup_ns": 5.549,
+      "slow_hold_ns": 3.117,
+      "fast_setup_ns": 5.146,
+      "fast_hold_ns": 4.591,
+      "tns_ns": 0
+    },
+    "uart_boot_ddr": "PASS_RTL_DDR_MODEL_ONLY original Boot real921600 loader 839B,2x4KiB CRC48715463; not BOARD",
+    "ethernet": "Excluded first smoke;6 TX outputs constant0; cable disconnected by authorized on-site operator; RGMII external signoff remains PENDING",
+    "map_warning_comparison": {
+      "identical_after_fdc_path_normalization": true,
+      "count_v1": 13,
+      "count_rc2": 13,
+      "sources": [
+        {
+          "path": "A:\\PDS-D750-soc125-hdmi180-20261022-b4d128\\prj_tasks\\pnr_1\\device_map\\run.log",
+          "sha256": "39639cf926211bb169b3bb7a1623514e6fae5cb95e1f65ec116714f610a64622"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\device_map\\run.log",
+          "sha256": "0e158fcccc1857fa42b90fdd5521a241e31ec5f576f76b27b8c2db98f432aada"
+        }
+      ],
+      "classification": {
+        "DeviceMap-2011": "Inherited DDR ref_clk buffered/unbuffered clock-load diagnostic; same wording/hierarchy as accepted V1, not newly introduced. Historical success is not independent RC2 electrical signoff.",
+        "DeviceMap-2018": "Inherited IO register-pack requests not implemented; actual HDMI endpoint STA already covers routed implementation.",
+        "DeviceMap-2009": "Inherited redundant PAP_IO_REGISTER attributes ignored by mapper; no false zero-critical-warning claim."
+      }
+    },
+    "drc": "NO_VERIFIED_INDEPENDENT_DRC_PASS. Existing Map/Router checks retain their scope. Inherited warning comparison is completed; any final bit-generator diagnostics still need actual tool disposition, not invented external PCB prerequisites.",
+    "bitstream": "NOT_GENERATED",
+    "remaining_offline": "Finalize supported legality/bit-generator checks and generate/hash a same-source SRAM sbit in an isolated output directory without resynthesis/Place/Route; no user-held generic documents needed"
+  },
+  "approval_requested": {
+    "scope": "One 5-10 minute frozen-V1 volatile JTAG health window, with on-site occupant release and confirmation that same accepted board, supply/jumpers/accessories are unchanged/safe",
+    "operations": [
+      "Recheck and hold shared first-byte lock for session",
+      "Scan exactly one PG2L200H via USB Cable II",
+      "Volatile configure only the frozen b4a55ebb...sbit and check post-program DONE=1",
+      "Open unique CP210x COM7 at921600, run matched frozen loader, verify UART/cached+uncached128KiB DDR markers and clock probe",
+      "Save fresh logs; leave agreed V1 health state or restore occupant-designated SHA-verified image only if rollback is included in authorization"
+    ],
+    "not_authorized": [
+      "Flash writes",
+      "SD writes",
+      "RC2 programming",
+      "Board jumper changes",
+      "Stopping teammate processes"
+    ]
+  },
+  "protections": {
+    "new_pds_jobs": 0,
+    "new_simulations": 0,
+    "jtag_scans": 0,
+    "uart_opens": 0,
+    "fpga_reset_or_program": 0,
+    "deleted_files": 0,
+    "push": false,
+    "merge": false,
+    "tag": false,
+    "cpu175_gui": "NOT_TOUCHED",
+    "frozen_databases": "READ_ONLY_SHA_VERIFIED",
+    "remote_original_evidence": "UNMODIFIED"
+  },
+  "raw_workspace": "A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/remote_recovery_20261102",
+  "raw_queries": [
+    {
+      "name": "byte_lock_final",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\byte_lock_final\\RESULT.json",
+      "sha256": "c4dbb8913fc05ba859e71771b79b6c70cda40d41146066d56065a92b1e996b24",
+      "exit_code": 0,
+      "seconds": 0.937,
+      "recorded_at": "2026-11-02T03:23:18.679727+08:00",
+      "stdout_sha256": "bf623e64bc891dc87906162d70ff84f110a2ea2e7914c1fbb3945c2af105fbff",
+      "stderr_sha256": "49bdb83f7bffc220dd7961a683d2b8480ff8caad3239f0212edb0a7f9ab775c7"
+    },
+    {
+      "name": "byte_lock_probe",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\byte_lock_probe\\RESULT.json",
+      "sha256": "81e793e819a9d6f9451cab568a8c103aec9ae403a91a9995ed5bdf43c30c799e",
+      "exit_code": 0,
+      "seconds": 2.453,
+      "recorded_at": "2026-11-02T03:14:09.287500+08:00",
+      "stdout_sha256": "6b87423089fb266e55e1532e1b1e87310193f64a908de70592f9ec85ca2bcdd3",
+      "stderr_sha256": "663037f137f912f5290f1bf9d7f3a2b9e2c9718e0a02c1e62b3cd2693ea23598"
+    },
+    {
+      "name": "devices",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\devices\\RESULT.json",
+      "sha256": "9d9fa9d9643a213d5d13eaaee79793ed09a3cfb00cbb200a30e1453e793d7d27",
+      "exit_code": 0,
+      "seconds": 1.375,
+      "recorded_at": "2026-11-02T03:13:56.874268+08:00",
+      "stdout_sha256": "b7795e3ff21d84014e762101177472003d4ecb781310e7b52de5f018cd0c5012",
+      "stderr_sha256": "28f73bf5c70aa791a226816e48ecc7ce13cd1cb8fc9401d1b07291fbc9956cba"
+    },
+    {
+      "name": "final_readonly",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\final_readonly\\RESULT.json",
+      "sha256": "a27cf11e01f481e36ef5d5b34990b2b660a6dc394b8f603a9493a81afe23a062",
+      "exit_code": 0,
+      "seconds": 1.766,
+      "recorded_at": "2026-11-02T03:16:15.400349+08:00",
+      "stdout_sha256": "25c5c1c971c57bd566a36ac2a63adf288f28010f464544d31f0edd246e2bf304",
+      "stderr_sha256": "4eb9b6d9869f99f00748e68f7ec73dcc8add7db5eb7c3d8ffcf9090c47b1fdea"
+    },
+    {
+      "name": "final_status",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\final_status\\RESULT.json",
+      "sha256": "4da31b1f324c104f65a433ac823ed7aae0390f3f626ae6bcf1780738c99b1bcf",
+      "exit_code": 0,
+      "seconds": 1.75,
+      "recorded_at": "2026-11-02T03:22:34.562609+08:00",
+      "stdout_sha256": "36c94fc6ea3f0210393b42f363ec014b2f0080210c205c75d4c2b325ce60fcba",
+      "stderr_sha256": "f01b0eb619bfaa084fabdf6bb5530d35e838d0c736abee8f6915e1291d261a25"
+    },
+    {
+      "name": "frozen_tools",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\frozen_tools\\RESULT.json",
+      "sha256": "e4e82c5d34c4b54265bc7400b3e44edd1b4d696013a74179f85c5c64ae546d97",
+      "exit_code": 0,
+      "seconds": 1.094,
+      "recorded_at": "2026-11-02T03:13:55.500883+08:00",
+      "stdout_sha256": "0d41f6c4e453d30452f938e1e7ae34222c0fe20b22f7fd5a5de8773d80496d37",
+      "stderr_sha256": "bfd0a888663acd1335825bac8a42c2d758b9f3e05e298912b43d1c925a7ff9a3"
+    },
+    {
+      "name": "guard_source",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\guard_source\\RESULT.json",
+      "sha256": "e6e37ac01968f30291354c776189358d1aadbe99c67b05b464a79e878c516c2a",
+      "exit_code": 0,
+      "seconds": 2.187,
+      "recorded_at": "2026-11-02T03:13:54.403616+08:00",
+      "stdout_sha256": "2e94dcf8df0e6b0998e8d7d87d066f5fac5e462e64d8791d337828cf670fafd0",
+      "stderr_sha256": "41dcbe44ebe2372b6e6ec60893113bc6d1a71fd8afa1bea2382b8764210fad96"
+    },
+    {
+      "name": "health_dependencies",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\health_dependencies\\RESULT.json",
+      "sha256": "3d8903a8d8935d0d2fb9a6f3b45c148b776170b513e18be10cd0deb25038c8a5",
+      "exit_code": 0,
+      "seconds": 0.906,
+      "recorded_at": "2026-11-02T03:23:17.438396+08:00",
+      "stdout_sha256": "e63610730d8c2806d663e2ea77c699ede05384f5396520f6bc088c4622ad429e",
+      "stderr_sha256": "dd221e4ce7c952c53a03041cca8bad89a2a4e6286c864fb494580e433f3f9f18"
+    },
+    {
+      "name": "health_scripts",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\health_scripts\\RESULT.json",
+      "sha256": "f7149f22351d1ef58176e56aceff53e41bb1c5211515861b6160b7b025f70d8f",
+      "exit_code": 0,
+      "seconds": 0.907,
+      "recorded_at": "2026-11-02T03:17:20.994294+08:00",
+      "stdout_sha256": "bf9e17a7602c21734463e99af3522a1437254805739dda071ce191517f9e3823",
+      "stderr_sha256": "4f77329e75b2d1b97c4417a0039dbccb2a71532465a0b8cda7b3d8171feff0c7"
+    },
+    {
+      "name": "identity",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\identity\\RESULT.json",
+      "sha256": "d1527ff8c95c91edab966759a6bce6f9f7f9a90aa26d395545ca2cf98287bd4c",
+      "exit_code": 0,
+      "seconds": 1.047,
+      "recorded_at": "2026-11-02T03:13:50.013880+08:00",
+      "stdout_sha256": "f9791cbbdb35a2124d26291a95784eff883f1a506b9fc13bd4afc55ed88b737b",
+      "stderr_sha256": "0585d1fbba7e3c8af5d3b12e997589e7b310742d7e46ad76af62bb558dfc581f"
+    },
+    {
+      "name": "processes",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\processes\\RESULT.json",
+      "sha256": "785e3492c83dd05b09423a2a2cfe350e6600ff583ad0b85474298520f3e32ce2",
+      "exit_code": 0,
+      "seconds": 2.203,
+      "recorded_at": "2026-11-02T03:13:52.222580+08:00",
+      "stdout_sha256": "05587624b78d3173da7dd096739a71028d9176231ddf235adf97d260fa9a73b7",
+      "stderr_sha256": "5997ea91d8950491512ddcb7f37873beb540383a0e76ebf5b7d78589ce953281"
+    },
+    {
+      "name": "task_detail",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\task_detail\\RESULT.json",
+      "sha256": "627af0ee0e9fb0f7b03cefb48da8c6010843e6c83fa0ee301fe82660910ec856",
+      "exit_code": 1,
+      "seconds": 1.891,
+      "recorded_at": "2026-11-02T03:14:37.438197+08:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2e4e2c0d36a89421ed2f15931a7bc00f764d22f72222c87110b9c4194430053e"
+    },
+    {
+      "name": "task_detail_r2",
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\remote_recovery_20261102\\task_detail_r2\\RESULT.json",
+      "sha256": "30745272a48dde741677ecd6b0a648d82f3f264c8713b3b8e5539f26156ae4d4",
+      "exit_code": 0,
+      "seconds": 11.296,
+      "recorded_at": "2026-11-02T03:15:02.282219+08:00",
+      "stdout_sha256": "c6855ca392f582e1e24f1adba690686495e20faba75ae2998e49e52d9f1c6d56",
+      "stderr_sha256": "f54f9d7ea54f98e834edb50984c6e824d483cd76a2dac07797f1e1250947877c"
+    }
+  ],
+  "preserved_failure": {
+    "query": "task_detail",
+    "exit_code": 1,
+    "cause": "Local PowerShell expansion removed variables in an inline command. SSH publickey authentication succeeded; remote query had ParserError. Fixed by using the file-backed static task-detail action; r2 succeeded. No board action."
+  },
+  "active_run": null
+}

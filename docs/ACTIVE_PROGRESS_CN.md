@@ -1,8 +1,18 @@
 ﻿# D750 v0.6 SoC 当前进度
 
+## 当前：远端流程已恢复，申请冻结V1健康窗口
+
+2026-11-02使用`id_ed25519_a800`限时SSH公钥认证退出0，远端Xiaojun/xj_desktop。两次首字节`LK_NBLCK`取得并立即释放，锁文件1B、size/mtime不变；锁文件存在不代表占板。最后无cdt_cfg_shell/cdt_js/openocd、65420无监听；PDS GUI51668/90092、MCP90928/69184及Quartus后台服务保留。队友read_banks8是离线模块综合，最终其Python/PDS子进程已退出，未发现活动占板者。
+
+V1 bitstream `b4a55ebb...`、loader `007e65e8...`、qualified runner `605e1203...`远端SHA匹配归档，旧designs/host脚本较早，不调用。10/23 Cable II/PG2L200H/DONE=1、cached+uncached128KiB DDR和双模式CoreMark原日志已复核。V1为CPU125，不冒充CPU175/C10。当前只需用户/肖俊确认一次维护窗口及同一板安全供电/跳线附件未变，再实际扫描/易失配置/921600UART；本轮尚未执行，不要求新增通用板卡资料。
+
+修复RC2的533输入、321保护项、13物理产物SHA通过；96337/96337 Route与27端点双角资格不变。2011/2018/2009共13条Map告警与验收V1相同（只归一化FDC路径），已完成继承归因，不是独立DRC PASS。RC2仍无位流，剩余工具最终合法性/位流诊断处置与同源SRAM镜像。证据与待授权命令：`C10_REMOTE_BOARD_RECOVERY_20261102`。无新PDS/仿真/板卡操作或清理，原物理数据库及CPU175 GUI不动。
+
+## 历史：SD初始化成本
+
 SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
 
-## 当前：USB依据已核对，首测等待现场安全确认与许可
+## 历史：USB依据核对及首次测试准备
 
 USB V1.2手册/CORE及BASE定位图是676设计依据，客户版SCH仅`07_JTAG_IO/08_FX0/09_FX1`，不是完整外围BOM/CORE DDR原理图。153实际绑定与候选FDC一致；USB例程独立对照128端口。DDR两处参考时钟IO标准差异已追溯到冻结已验收V1，本轮不改；IP几何/1000MT/s一致，现场颗粒未观察。
 
