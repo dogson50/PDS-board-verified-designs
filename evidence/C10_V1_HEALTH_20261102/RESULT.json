@@ -1,0 +1,110 @@
+{
+  "updated_at": "2026-11-02T03:40:05+08:00",
+  "status": "FAIL_JTAG_CHAIN_NO_DEVICE_STOPPED_NO_RETRY",
+  "scope": "AUTHORIZED_BOARD_JTAG_SCAN_NOT_V1_HEALTH_PASS_NOT_RC2_BOARD",
+  "source_parent_commit": "8c29002",
+  "authorization": "User authorized one frozen V1 volatile JTAG/UART/DDR health session if the board was free and hardware conditions matched; stop on any anomaly, no automatic retry.",
+  "remote_host": "xj_desktop@xiaojun.tail1d9244.ts.net",
+  "remote_output": "C:/Users/xj_desktop/v1_health_scan_20261102_r1",
+  "external_evidence": "A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_health_20261102/scan_r1",
+  "ssh": {
+    "identity": "~/.ssh/id_ed25519_a800",
+    "authentication": "PASS",
+    "session_exit_code": 1,
+    "exit_reason": "Remote Python stopped after cfg_scan_chain exit 1; not SSH authentication failure.",
+    "post_stop_readonly_ssh_exit_code": 0,
+    "transport_seconds": 7.906,
+    "budget_seconds": 180,
+    "clock_note": "Local and remote wall clocks differ by approximately 25 seconds; original timestamps retained separately."
+  },
+  "ownership": {
+    "guard_path": "C:/Users/xj_desktop/d750_v06_runtime_20261022/designs/v0.5.0-d750-lcd-touch-freertos-o3/tools/board_access_guard.py",
+    "guard_sha256": "5ecef4d5887dc6c345d7b0a3970a00fdb618d6ddb1a2a04e459a4beb0e7585fe",
+    "lock_path": "E:/PDS_CPU/handoff_20261009/work/soc200_scratch/volatile_board_access.lock",
+    "mechanism": "Original guard exclusive msvcrt first-byte runtime lock; file existence is not occupancy.",
+    "held_during_scan": true,
+    "released": true,
+    "existing_configuration_service_before_scan": false,
+    "own_configuration_server_pid": 96248,
+    "own_configuration_server_stopped": true,
+    "post_stop_active_pango_configuration_processes": [],
+    "post_stop_port_65420_listening": false,
+    "remote_gui_pids_preserved": [51668, 90092],
+    "remote_mcp_pids_preserved": [90928, 69184],
+    "local_cpu175_gui_pid_preserved": 63304,
+    "com7_open": false,
+    "com7_exclusive_availability": "NOT_TESTED_AFTER_SCAN_FAILURE"
+  },
+  "jtag": {
+    "attempts": 1,
+    "command": "cfg_scan_chain",
+    "tool_exit_code": 1,
+    "cable": "USB Cable II/fffffffffffffffe",
+    "scanned_devices": [],
+    "errors": ["JtagServer-0306", "Configuration-0008", "Configuration-0012"],
+    "first_error": "No devices were detected while scanning the JTAG chain, failed to detect the JTAG device chain.",
+    "server_diagnostics": "server.stdout also records JtagServer-0612 client socket connect errors. The harness opens/closes readiness sockets; attribution is not proved. Successful cfg_connect/cable enumeration does not establish target-side hardware health or rule out cable/tool communication faults.",
+    "done": null,
+    "done_status": "UNKNOWN_NOT_READ",
+    "raw_result_interpretation": "Original done_bit_1=false means no DONE=1 evidence was obtained; it does not establish DONE=0.",
+    "diagnosis": "Cable/server responds but no target FPGA is detected. Target power, JTAG reference voltage, cable/header connection and cable/tool communication faults cannot be distinguished remotely from this error.",
+    "same_accepted_board_identity": "NOT_CONFIRMED_BY_SCAN"
+  },
+  "tests": {
+    "volatile_v1_configuration": "NOT_RUN",
+    "qualified_r1_run_soc_bringup": "NOT_RUN",
+    "uart_921600": "NOT_RUN_NO_UART_OUTPUT_CAPTURED",
+    "ddr_cached_uncached_128kib_crc": "NOT_RUN",
+    "rc2_bitstream_generation": "NOT_RUN_V1_PASS_CONDITION_UNMET"
+  },
+  "safety": {
+    "fpga_programmed": false,
+    "fpga_reset_command_issued": false,
+    "flash_written": false,
+    "sd_written": false,
+    "jumpers_changed": false,
+    "teammate_processes_killed": false,
+    "rollback": "NOT_REQUIRED_NO_NEW_CONFIGURATION_WRITTEN",
+    "prior_configuration": "NOT_REPROGRAMMED_NOT_IDENTIFIED_OR_READ_BACK",
+    "onsite_response": "User cannot currently confirm unchanged power, J20/J24 and accessory voltage configuration.",
+    "automatic_retry": false
+  },
+  "qualified_v1": {
+    "directory": "C:/Users/xj_desktop/d750_v06_runtime_20261022/soc125-hdmi180-qualified-r1",
+    "bitstream": "d750_b044_lcd_touch_integration.sbit",
+    "bitstream_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+    "runner_sha256": "605e1203ee895b898053bb1bdba59049e8ee6c95d6d4935c16d194995548e99a",
+    "qualification": "Historical 2026-10-23 accepted CPU125/NPU50 V1 only; no new health PASS. Not CPU175 or C10."
+  },
+  "rc2": {
+    "candidate": "rc2_hdmi_centered_r1",
+    "resources": {"lut": 55603, "ff": 48335, "drm": 241.5, "apm": 156, "lutram": 5501},
+    "route": "96337/96337, zero unrouted/overused; frozen evidence unchanged",
+    "hdmi_slow_setup_hold_ns": [5.549, 3.117],
+    "hdmi_fast_setup_hold_ns": [5.146, 4.591],
+    "hdmi_endpoint_coverage": "27/27 in each Slow/Fast Setup/Hold report; frozen qualification only",
+    "optimized_adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+    "bitstream": "NOT_GENERATED",
+    "board": "NOT_RUN",
+    "next_after_v1_health_pass": "Finish supported final legality/bit-generator diagnostics and generate a separately hashed same-source SRAM image; obtain separate RC2 programming authorization. No repeated synthesis, Place or Route."
+  },
+  "next_single_action": "Onsite inspect the accepted PG2L200H target power, JTAG cable/header and target reference voltage, and confirm unchanged J20/J24/accessory voltages before any new scan or configuration. No generic PCB document request or repeated usage-permission request.",
+  "active_run": null,
+  "cleanup": {"deleted_files": 0, "deleted_bytes": 0},
+  "artifacts": [
+    {"path": "raw/scan.log", "sha256": "57ce9975e061283aa9e1f45852dbe4e9acbc89fd54f90e49897b18708472daec"},
+    {"path": "raw/REMOTE_RESULT.json", "sha256": "dccb2335492287348f6960572b54a9acc6dd8fcc6c9e30d39b0618bca5cdec2a"},
+    {"path": "raw/scan.tcl", "sha256": "da9a3a0016a92183405d833ee7de1169b19078c795bd300dd76d6c84e3da817f"},
+    {"path": "raw/server.stdout.log", "sha256": "a86406408c98e4cb445dafe49333f49071976f0dda4aa15130c818a917902080"},
+    {"path": "raw/server.stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "raw/TRANSPORT.json", "sha256": "15e143c5e2c804519266e1c665173a9745d44b0a2052f27af30887490e3e1a1e"},
+    {"path": "raw/POST_STOP_RESULT.json", "sha256": "6f1d086faca4892e65f2e746d47d4b7076e038c8ccbf9a08828e1cb08507205d"},
+    {"path": "raw/post_stop.stdout.log", "sha256": "c331e1a183feb3d15dce9d1f25d4305cc4ebdab17d527a4f715ebbb6edf8779f"}
+  ],
+  "execution_source": {
+    "path": "experiments/vision_video/board_session_probe.py",
+    "sha256": "530a3e027da1512170836802ff369ca5fc47685032ded7a247a0f0c9c9f5b594",
+    "entry": "experiments/vision_video/board_remote_run.py",
+    "reproduction": "Historical action only; do not rerun while stop condition and onsite uncertainty remain. Original remote directory is intentionally non-overwritable."
+  }
+}

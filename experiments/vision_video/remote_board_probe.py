@@ -161,6 +161,17 @@ exit $LASTEXITCODE
 """)
 
 
+def post_stop():
+    return query('authorized_post_stop_r1', r"""
+Get-Date -Format o;Get-CimInstance Win32_Process |
+Where-Object {$_.Name -match 'cdt|pds|python|openocd'} |
+Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Depth 3;
+'PORT65420';netstat -ano | Select-String ':65420';
+Get-Content -LiteralPath 'C:\Users\xj_desktop\v1_health_scan_20261102_r1\RESULT.json' -Raw;
+Get-FileHash -LiteralPath 'C:\Users\xj_desktop\v1_health_scan_20261102_r1\scan.log' -Algorithm SHA256 | Select-Object Path,Hash | ConvertTo-Json -Compress
+""")
+
+
 def lock_probe(label):
     source = r'''
 import datetime, errno, json, msvcrt, os, time
@@ -203,7 +214,7 @@ finally:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['inventory', 'lock', 'task-detail', 'final-check', 'health-scripts', 'status', 'dependencies'])
+    parser.add_argument('action', choices=['inventory', 'lock', 'task-detail', 'final-check', 'health-scripts', 'status', 'dependencies', 'post-stop'])
     parser.add_argument('--label', default='byte_lock_probe')
     args = parser.parse_args()
     if args.action == 'inventory':
@@ -218,5 +229,7 @@ if __name__ == '__main__':
         raise SystemExit(status())
     elif args.action == 'dependencies':
         raise SystemExit(dependencies())
+    elif args.action == 'post-stop':
+        raise SystemExit(post_stop())
     else:
         raise SystemExit(lock_probe(args.label))
