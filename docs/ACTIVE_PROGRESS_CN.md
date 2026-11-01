@@ -1,6 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前：授权健康检查已实际扫描，目标JTAG无响应后停机
+## 当前：RC2本地位流与首测包完成；板卡操作暂停
+
+2026-11-02最新授权下，直接从优化ADF `1af6bf51...`生成RC2 HDMI修复版SRAM位流：9,188,552B，SHA256 `fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d`。PDS退出0、67.64秒，仅Generate Bitstream；没有重综合/Place/Route。533项输入、321保护项、153管脚、实际Boot INIT与反相HDMI时钟身份通过，冻结候选787文件不变；资源仍55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM，原Route96337/96337与27端点四组时序保持。
+
+13条Map诊断按2011一条、2018四条、2009八条逐项归因，与已验收V1归一化FDC路径后相同；本次生成无Error/Critical。独立DRC没有已核实入口/PASS，不能用工具正常退出替代；RGMII/PCB和完整外部IO仍保留限定范围。help探索中的不支持命令错误另存，不当作位流失败，也不隐去。
+
+独立首测包包括原V1、RC2、839B固件、预期UART/CRC、运行/回滚入口及一页现场清单，ZIP SHA `605ca33bb9266697413e219d2258693172e22f91afce1c044a06f5edff55fedd`。完整包SHA/ZIP CRC/AST及7项离线安全测试通过，未上传远端。原JTAG空链失败保持原件；今晚新增SSH/JTAG/UART/板卡配置均0、删除0。明早唯一等待现场确认安全上电/连接/跳线附件及释放；之后先已授权V1健康检查，失败即停，V1通过后单独申请RC2编程。证据：`C10_RC2_OFFLINE_DELIVERY_20261102/`。
+
+## 历史：授权健康检查已实际扫描，目标JTAG无响应后停机
 
 2026-11-02以历史私钥SSH成功，在原首字节独占锁下执行一次JTAG扫描。Cable II被识别，但目标器件为空，`JtagServer-0306`、配置shell退出1；不是SSH失败或锁冲突。没有重试、配置/复位FPGA、打开COM7或写Flash/SD。DONE未读，不是DONE=0；UART、128KiB DDR/CRC及原runner均NOT_RUN，不宣称本次健康PASS。
 

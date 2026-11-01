@@ -1,0 +1,70 @@
+{
+  "status": "PASS_COMPLETE_OFFLINE_PRECHECK_NO_BOARD_ACCESS",
+  "steps": [
+    {
+      "name": "precheck",
+      "command": [
+        "C:\\Users\\黄诗鑫\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "board_handoff.py",
+        "precheck",
+        "--pds-bin",
+        "A:/pango/PDS_2025.2-ads/bin"
+      ],
+      "exit_code": 0,
+      "seconds": 0.188,
+      "log": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_offline_delivery_20261102\\offline_validation_r1\\precheck.log",
+        "bytes": 372,
+        "sha256": "7f47a1751bf12a86c3a329c0634a082d880ea837ddfcb653ba83f91bfb713516"
+      }
+    },
+    {
+      "name": "safety_tests",
+      "command": [
+        "C:\\Users\\黄诗鑫\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "test_offline.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.265,
+      "log": {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_offline_delivery_20261102\\offline_validation_r1\\safety_tests.log",
+        "bytes": 648,
+        "sha256": "f4f6b9057059218c7c39f4755054540dbd7dab60ef915ea703a1467d567e426a"
+      }
+    }
+  ],
+  "package_manifest_sha256": "60b53c93c82e46abb84c5c64ebc60c011da5ae9cd60ed948078b2cbb3a7ab469",
+  "package_archive": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_offline_delivery_20261102\\c10_rc2_first_board_20261102.zip",
+    "bytes": 5072715,
+    "sha256": "605ca33bb9266697413e219d2258693172e22f91afce1c044a06f5edff55fedd"
+  },
+  "bitgen_processes": [
+    "Generate Bitstream"
+  ],
+  "pds_shell": {
+    "path": "A:\\pango\\PDS_2025.2-ads\\bin\\pds_shell.exe",
+    "bytes": 130911744,
+    "sha256": "32983ea8e0cf0498481e5ae8ff75fcdd4ee329f2efb83dea9d8eee85583931cc"
+  },
+  "bitgen_output_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+  "adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+  "jtag_scans": 0,
+  "ssh_connections": 0,
+  "uart_opens": 0,
+  "synthesis_place_route_runs": 0,
+  "deleted_files": 0,
+  "independent_drc": "NOT_PROVEN; no public standalone DRC command found in prior loaded-design inventory or current help inventory. No hidden checker was invoked.",
+  "help_inventory": {
+    "log": {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_offline_delivery_20261102\\tool_help\\commands.stdout.log",
+      "bytes": 23418,
+      "sha256": "24951b4539f41b8abafa50e24571cca56518596aae13e20d826b11259d11e75e"
+    },
+    "unsupported_help_command": "set_device: Flow-0160 during help-only query; not a bit-generator error. Retained, not used.",
+    "gen_bit_stream_help": "SUPPORTED and used successfully with input_db_file/create_bit_file/write_drm_data/CRC options"
+  },
+  "only_remaining_onsite_node": "Confirm same accepted board powered, safe rails/J20/J24/accessories and JTAG connection, board released; then execute the authorized V1 health stage. RC2 programming separately authorized after V1 PASS."
+}
