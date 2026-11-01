@@ -5,6 +5,8 @@
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。
 
+**2026-11-01板级合同补充**：USB V1.2手册/CORE与BASE定位图提供676设计依据，客户版BASE SCH仅连接器三页，不能推定完整BOM/CORE DDR拓扑或现场修订。PCB的RTL8211E-VB与手册RTL8211F-CG存在未解码的实例/库差异，须通过顶标/PHY ID区分；无可信几何/介电参数时不发布走线时延。RC2的17个L6/L7 LCD/Touch脚配置3.3V，须核对J20/J24和附件，FMC摄像头2.5V建议不可直接混用。当前矩阵为`evidence/C10_BOARD_USB_20261101/BOARD_IO_CONTRACTS.json`，冻结旧矩阵不覆盖。首测CPU/UART/DDR可排除Ethernet，不授予RGMII/SD/完整IO/BOARD资格。原Boot→UART下载→CPU uncached DDR组件PASS，未改变正式RTL/约束。
+
 ## 0. 怎样使用本文件
 
 **本文件是架构决策基线（Architecture Charter），不是一份持续运行的 Codex Goal，也不是可绕过任务授权的操作命令。** 每个重大 RTL、模型、存储、时钟或 P&R 方案必须先检查这里的系统契约，再在单独明确的执行任务中验证；发现证据与架构冲突时按第 11 节修订，不得默默背离、也不得把它当作永不变化的教条。

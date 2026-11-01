@@ -1,0 +1,256 @@
+{
+  "status": "KEEP_HDMI_RC2_PREPARED_NOT_BITSTREAM_OR_BOARD_RELEASE",
+  "baseline_commit": "c665d5a70a6886e167eb3f653a237d68f5cad139",
+  "resources": {
+    "lut": 55603.0,
+    "ff": 48335.0,
+    "lutram": 5501.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "route_success_counts": [
+    "96337",
+    "96337"
+  ],
+  "route_final_unrouted_overused": [
+    0,
+    0
+  ],
+  "optimized_adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_pnr.adf",
+    "sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+    "bytes": 14907499
+  },
+  "source_manifest_verified": true,
+  "hdmi_checks": {
+    "slow/setup": {
+      "distinct_endpoints": 27,
+      "worst_slack_ns": 5.549,
+      "tns_ns": 0,
+      "failing_endpoints": 0
+    },
+    "slow/hold": {
+      "distinct_endpoints": 27,
+      "worst_slack_ns": 3.117,
+      "tns_ns": 0,
+      "failing_endpoints": 0
+    },
+    "fast/setup": {
+      "distinct_endpoints": 27,
+      "worst_slack_ns": 5.146,
+      "tns_ns": 0,
+      "failing_endpoints": 0
+    },
+    "fast/hold": {
+      "distinct_endpoints": 27,
+      "worst_slack_ns": 4.591,
+      "tns_ns": 0,
+      "failing_endpoints": 0
+    }
+  },
+  "uart_boot_smoke": {
+    "cpu_cycles": 2217091,
+    "fetch_bursts": 24,
+    "ack": 7,
+    "nak": 1,
+    "downloaded_bytes": 839,
+    "aw": 2048,
+    "ar": 2048,
+    "b": 2048,
+    "uart_bytes": 61,
+    "crc32": "48715463"
+  },
+  "previous_failures": [
+    {
+      "label": "uart_boot_smoke_r1",
+      "cause": "Fixture modeled only smoke local0x10000000 window and rejected legitimate originalBoot DDR0x04000000 window; testbench scope error.",
+      "run": {
+        "status": "FAIL_TOOL_EXIT",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-c",
+          "-onfinish",
+          "stop",
+          "-t",
+          "1ps",
+          "-L",
+          "work",
+          "-L",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+          "-L",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+          "work.tb_uart_boot_smoke",
+          "-do",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\run.do"
+        ],
+        "budget_seconds": 150,
+        "started": "2026-11-01T17:36:37.828084+08:00",
+        "exit_code": 3,
+        "seconds": 4.328,
+        "log_sha256": "606d9da2caa8ad76d55348f677ad45ae7aa01cbf8eb76fdf5326ab039d5513dc"
+      },
+      "files": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\run.log",
+          "bytes": 20188,
+          "sha256": "606d9da2caa8ad76d55348f677ad45ae7aa01cbf8eb76fdf5326ab039d5513dc"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\tb_uart_boot_smoke.sv",
+          "bytes": 11972,
+          "sha256": "66e7594e9b28aa40247a00d793641e7eb6527d4cc1bd69b59df5528d4c612fb6"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\raw_uart.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "uart_boot_smoke_r2",
+      "cause": "BREAK followed by only3-bit idle; receiver still terminating trailing framing-error frame, PING not recognized, Boot F(0x46) received. Production tool uses5ms settle. Legal20-bit idle in r3 fixes stimulus, no DUT change.",
+      "run": {
+        "status": "FAIL_TOOL_EXIT",
+        "command": [
+          "A:\\modletech64_2020.4\\win64\\vsim.exe",
+          "-c",
+          "-onfinish",
+          "stop",
+          "-t",
+          "1ps",
+          "-L",
+          "work",
+          "-L",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+          "-L",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+          "work.tb_uart_boot_smoke",
+          "-do",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r2\\run.do"
+        ],
+        "budget_seconds": 150,
+        "started": "2026-11-01T17:42:27.327468+08:00",
+        "exit_code": 3,
+        "seconds": 4.766,
+        "log_sha256": "449861e4b81e456fa7441eea4df4c6779304921b3e35de3a01d8851cdc158e89"
+      },
+      "files": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r2\\run.log",
+          "bytes": 20543,
+          "sha256": "449861e4b81e456fa7441eea4df4c6779304921b3e35de3a01d8851cdc158e89"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r2\\tb_uart_boot_smoke.sv",
+          "bytes": 12059,
+          "sha256": "d6809777793fd577011b87d059c36b2a12b5e5c60a52bacf504baa0e652eaccf"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r2\\raw_uart.bin",
+          "bytes": 1,
+          "sha256": "f67ab10ad4e4c53121b6a5fe4da9c10ddee905b978d3788d2723d7bfacbe28a9"
+        }
+      ]
+    }
+  ],
+  "remote_readonly": {
+    "queries": {
+      "identity_occupancy": {
+        "exit_code": 0,
+        "seconds": 2.297,
+        "query": "whoami; [Environment]::MachineName; Get-Service sshd,Tailscale -ErrorAction SilentlyContinue | Select-Object Name,Status; Get-CimInstance Win32_Process | Where-Object Name -match 'pds|cdt_|openocd|putty|tera|python' | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Depth 3; $p='E:\\PDS_CPU\\handoff_20261009\\work\\soc200_scratch\\volatile_board_access.lock'; 'LOCK_EXISTS='+(Test-Path -LiteralPath $p); if(Test-Path -LiteralPath $p){Get-Item -LiteralPath $p | Select-Object Length,LastWriteTime; Get-Content -LiteralPath $p -Raw}",
+        "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\usb_board_audit_20261101\\remote_readonly_r1\\identity_occupancy.stdout",
+        "stdout_sha256": "5da8b8cd744a002b596c554dd00960979f4dcf4ae242a252d6268c1bf2ef95fb",
+        "stderr_sha256": "018966bf53cb60e3be45739d0b615e36ec0cd64fb2dc331e24320ce44f76ddff"
+      },
+      "usb_drivers": {
+        "exit_code": 0,
+        "seconds": 5.609,
+        "query": "Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_0403|VID_10C4|VID_0547|VID_09FB' -or $_.FriendlyName -match 'Cable II|Pango|JTAG|Blaster' } | Select-Object Class,Status,FriendlyName,InstanceId | ConvertTo-Json -Depth 3; [IO.Ports.SerialPort]::GetPortNames(); Get-CimInstance Win32_PnPSignedDriver | Where-Object DeviceID -match 'VID_0403|VID_10C4|VID_0547|VID_09FB' | Select-Object DeviceName,DeviceID,DriverProviderName,DriverVersion,InfName | ConvertTo-Json -Depth 3",
+        "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\usb_board_audit_20261101\\remote_readonly_r1\\usb_drivers.stdout",
+        "stdout_sha256": "1b5f01e3353a90a5a9124e5f6b682b0a111067ece1a2f238cf9543edd0cbcaf4",
+        "stderr_sha256": "06bd5a308c042f6535998eabfd4efa278e5da00a9652e5eceb7acb30dafebd96"
+      },
+      "frozen_and_tools": {
+        "exit_code": 0,
+        "seconds": 1.156,
+        "query": "$r='C:\\Users\\xj_desktop\\d750_v06_runtime_20261022'; foreach($n in @('soc125-hdmi180-qualified-r1\\d750_b044_lcd_touch_integration.sbit','soc125-hdmi180-qualified-r1\\selected_build.json')){$p=Join-Path $r $n; if(Test-Path -LiteralPath $p){Get-FileHash -LiteralPath $p -Algorithm SHA256 | Format-List}}; foreach($n in @('pds.exe','cdt_js.exe','cdt_cfg_shell.exe')){$p=Join-Path 'D:\\pango\\PDS_2025.2-ads\\bin' $n; if(Test-Path -LiteralPath $p){Get-Item -LiteralPath $p | Select-Object FullName,Length,@{n='Version';e={$_.VersionInfo.FileVersion}}}}; netstat -ano | Select-String ':65420'",
+        "stdout": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\usb_board_audit_20261101\\remote_readonly_r1\\frozen_and_tools.stdout",
+        "stdout_sha256": "cc9d6fe863febe28d6cbf9aaf19e423fc96ad747218e31740625887dce61b345",
+        "stderr_sha256": "2ce70d6c8c9ad6726c794690c8b14a2b83673648cac88edf4ff1acc50ec46348"
+      }
+    },
+    "board_mutation": false,
+    "uart_open": false,
+    "jtag_scan": false,
+    "power": "UNCONFIRMED",
+    "occupant_permission": "UNCONFIRMED"
+  },
+  "first_test_packet": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_board_packet_20261101\\MANIFEST.json",
+    "bytes": 2383,
+    "sha256": "2feaf35ec185b80dfed166abc8e6954873341d8d5e98a754e2ecd01694c9fe71"
+  },
+  "device_identity": {
+    "document_phy": "RTL8211F-CG",
+    "pcb_string": "RTL8211E-VB at offsets4606300,4611739; library/instance relationship not decoded",
+    "phy_ids": {
+      "RTL8211E": "0x001cc915",
+      "RTL8211F": "0x001cc916"
+    },
+    "distinction": "Different Linux delay register protocols; never substitute based on a part-library string. Live ID/strap/delay readback NOT_RUN."
+  },
+  "pcb_lengths": {
+    "status": "NOT_EXTRACTED_NATIVE_BINARY_NO_VERIFIED_PARSER",
+    "txc_mm": null,
+    "txd_skew_mm": null,
+    "delay_ps": null,
+    "reason": "No trustworthy net/segment decoding, CORE interconnect and dielectric stackup; no guessed lengths or ps."
+  },
+  "drc": {
+    "status": "PENDING_NO_VERIFIED_INDEPENDENT_DRC_ENTRY",
+    "observed": "Map constraint122 checks clean; route0unrouted/overused; DeviceMap2011 clock-buffer and2018/2009 packing/redundant-attribute diagnostics retained. No independentDRC PASS.",
+    "evidence": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\usb_board_audit_20261101\\PDS_DOCUMENTATION.json",
+    "new_pds_invocations": 0
+  },
+  "remaining_first_smoke": [
+    "Actual CORE/BASE revision, DDR/PHY top marks, J20/J24 and attached-accessory voltage confirmation",
+    "User AND occupant maintenance permission; active remote i10c_p81_system_refresh/PDS synthesis means no exclusive lease",
+    "After permission: real supply/JTAG identity/UART health check with frozen rollback; before NEW RC2 configuration: final legality disposition and independently generated hashed volatile bitstream"
+  ],
+  "ethernet": "EXCLUDED; mapped6TXconstant0, keep cable disconnected; not RGMII PASS",
+  "bitstream": "NOT_GENERATED",
+  "board": "NOT_TOUCHED",
+  "new_pnr": false,
+  "cache_cleanup": {
+    "files": 0,
+    "bytes": 0
+  },
+  "protected": {
+    "rc1_rc2": [
+      {
+        "evidence": "C10_UNIFIED_RC_20261031",
+        "manifest": {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_UNIFIED_RC_20261031\\MANIFEST.json",
+          "bytes": 307364,
+          "sha256": "28a021dc2d2683b373a00b6694b3f284099e237710781a02fa6cd7f212b49fbe"
+        },
+        "adfs_verified": 4
+      },
+      {
+        "evidence": "C10_VIDEO_RC2_20261031",
+        "manifest": {
+          "path": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_VIDEO_RC2_20261031\\MANIFEST.json",
+          "bytes": 435846,
+          "sha256": "8aa59d0b47c183450ff3f1e250d74868779803a009b6632541774121f0c0aeeb"
+        },
+        "adfs_verified": 4
+      }
+    ],
+    "hdmi_centered": "All locked inputs/artifacts SHA verified",
+    "v1_cpu175": "Accepted local artifacts SHA verified; frozen V1 FDC read from Git object",
+    "gui63304": "Not touched"
+  },
+  "active_run": null
+}

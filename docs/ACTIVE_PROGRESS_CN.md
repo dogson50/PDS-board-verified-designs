@@ -2,7 +2,17 @@
 
 SD终态成本已从原日志只读量化：54,035,456B ZERO中scratch为22,401,024B、静态权重零洞为31,634,432B，Camera的2,764,800B为DATA。125MHz模型下逐字清零约6.519秒，全72,378,368B物理读回CRC约8.548秒；每次32B AXI仅服务4B有效字。该估计不是实板延迟，也没有Host profiler资格。保留全部初始化/CRC语义，不新增清零DMA，不重启10800秒仿真。复现`experiments/vision_video/sd_cost.py`，证据`C10_UNIFIED_RC_20261031/SD_INITIALIZATION_COST.json`。
 
-## 当前：首次上板准备与HDMI最小物理修复
+## 当前：USB依据已核对，首测等待现场安全确认与许可
+
+USB V1.2手册/CORE及BASE定位图是676设计依据，客户版SCH仅`07_JTAG_IO/08_FX0/09_FX1`，不是完整外围BOM/CORE DDR原理图。153实际绑定与候选FDC一致；USB例程独立对照128端口。DDR两处参考时钟IO标准差异已追溯到冻结已验收V1，本轮不改；IP几何/1000MT/s一致，现场颗粒未观察。
+
+手册RTL8211F-CG与PCB尾部RTL8211E-VB未能关联到实际实例；E/F的PHY ID和延时寄存器不同。未取得可信TXC/TXD长度/ps，RGMII保持PENDING并排除首测。新增安全门禁：RC2 L6/L7的17个LCD/Touch脚为3.3V，而USB摄像头说明要求附件2.5V；必须现场核对J20/J24及附件，不能照搬跳线。
+
+原Boot INIT→真实921600串行BREAK/PING/HALT→839B下载→RUN→CPU两遍4KiB uncached DDR读回PASS：2217091周期，ACK/NAK7/1，AW/AR/B2048/2048/2048，CRC48715463，61字节UART、物理数据/guard/B排空通过。31.718秒定向运行，仅修fixture两窗口和BREAK尾部空闲期；原两轮失败保留，生产RTL/Boot/固件不变。小包在外部`vision_video_r1/first_board_packet_20261101`，未上传/上板。
+
+HDMI修复55603LUT/48335FF/241.5DRM/156APM、Route96337/96337及27端点四组全覆盖保持；无新PDS/P&R/Full74。独立DRC/最终合法性尚未闭合，无新bitstream。SSH/COM7/FTDI只读核验成功，远端有`i10c_p81_system_refresh.py measure`及PDS综合，不能认定空闲。新首测还需身份/电压、维护许可、合法性与同源位流；最终face模型不混入首测阻塞。证据`C10_BOARD_USB_20261101`，历史段落不代表当前RUNNING。清理0文件，RC1/原RC2/V1/CPU175保留，不Push/Merge/Tag。
+
+## 历史：首次上板准备与HDMI最小物理修复
 
 SSH只读登录肖俊电脑成功，sshd/Tailscale正常、CP210x COM7及FTDI设备Present/OK。远端仍有PDS/NPU Python进程，锁文件存在不代表可用；未扫描JTAG、打开UART、确认供电或取得占用者许可。远端V1 bitstream SHA与验收归档匹配；本地冻结V1分支526项源码/产物、独立CPU175 bitstream及RC2实际153管脚/IO标准/VCCIO已核验，当前C10源码快照不能用于重建V1。
 

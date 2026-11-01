@@ -1,0 +1,61 @@
+{
+  "status": "FAIL",
+  "steps": {
+    "library": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-01T17:36:37.166493+08:00",
+      "exit_code": 0,
+      "seconds": 0.172,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "+incdir+A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\include",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\tb_uart_boot_smoke.sv"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-01T17:36:37.337457+08:00",
+      "exit_code": 0,
+      "seconds": 0.484,
+      "log_sha256": "a2beded4ed63d4d1ce726608253648cff1271370d31bbf0743640efafbfcceb4"
+    },
+    "run": {
+      "status": "FAIL_TOOL_EXIT",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "-L",
+        "work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "work.tb_uart_boot_smoke",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r1\\run.do"
+      ],
+      "budget_seconds": 150,
+      "started": "2026-11-01T17:36:37.828084+08:00",
+      "exit_code": 3,
+      "seconds": 4.328,
+      "log_sha256": "606d9da2caa8ad76d55348f677ad45ae7aa01cbf8eb76fdf5326ab039d5513dc"
+    }
+  },
+  "board_mutation": false
+}

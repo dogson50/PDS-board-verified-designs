@@ -1,0 +1,108 @@
+{
+  "status": "PASS_COMPONENT_RTL_DDR_MODEL_NOT_BOARD",
+  "steps": {
+    "library": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-01T17:46:04.875368+08:00",
+      "exit_code": 0,
+      "seconds": 0.046,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "+incdir+A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\include",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\uart_boot_ddr_fixture.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\tb_uart_boot_smoke.sv"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-01T17:46:04.915997+08:00",
+      "exit_code": 0,
+      "seconds": 0.079,
+      "log_sha256": "84c144737d4e291815bb0a58464c08088b729c21a23b2f424343f2d02495d2bf"
+    },
+    "run": {
+      "status": "FINISHED",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "-L",
+        "work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\work",
+        "-L",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_closure_r1\\unified_rc1\\boot_prefix_r1\\work",
+        "work.tb_uart_boot_smoke",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\run.do"
+      ],
+      "budget_seconds": 150,
+      "started": "2026-11-01T17:46:04.999939+08:00",
+      "exit_code": 0,
+      "seconds": 31.718,
+      "log_sha256": "141ace8b6387d8bed75252135d19cd1dcb32df64502530b68be70b72997b4836"
+    }
+  },
+  "original_boot": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\snapshot\\source\\soc\\boot_image.memh",
+    "sha256": "28792cacd4e3b8fc0b0278017c2f88f9004f6ee1406317aa0e087fca2993e3c5"
+  },
+  "diagnostic": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\first_smoke_r1\\smoke.bin",
+    "sha256": "2373aa59688c06038bbf8dda526bd070c588d511a4af8c40b5adbf2b93ca45e5",
+    "bytes": 839
+  },
+  "production_uart_helper": {
+    "path": "A:\\PDS-D750-175-camera-touch\\designs\\v0.5.0-d750-lcd-touch-freertos-o3\\tools\\uart_download.py",
+    "sha256": "c0bb31395363cb78fba936f64f528a727cdd6aa0da4487432a2e5bb1c5c6cad8"
+  },
+  "coverage": "Original Boot INIT; real serial BREAK/PING/HALT; bad WRITE CRC NAK and zero commits; 4 valid WRITE frames; RUN ACK; CPU two4KiB DDR patterns and physical bytes/guards/CRC/B-drain; no SD/NPU/HDMI or board claim",
+  "terminal": {
+    "cpu_cycles": 2217091,
+    "fetch_bursts": 24,
+    "ack": 7,
+    "nak": 1,
+    "downloaded_bytes": 839,
+    "aw": 2048,
+    "ar": 2048,
+    "b": 2048,
+    "uart_bytes": 61,
+    "crc32": "48715463"
+  },
+  "serial_timing": "921600 baud, unchanged12-bit BREAK detector; test32-bit BREAK plus20-bit idle lets trailing framing-error frame finish; production helper uses20ms BREAK/5ms settle",
+  "uart": "RC2_SMOKE_BEGIN\r\nRC2_SMOKE_PASS bytes=00001000 crc=48715463\r\n",
+  "files": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\application_uart.bin": "cafc5a3b5fac3b8b509bd87086eb8959fb0bcf1a8911f1380b239dafb3c5c170",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\compile.json": "0eeac902941529ea09a26a19b067649ebb854d19e73858cb544c5e206b72ed19",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\compile.log": "84c144737d4e291815bb0a58464c08088b729c21a23b2f424343f2d02495d2bf",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\expected_uart.memh": "86aca6d0cd17bfbda7848581f85303dc599395f2361e298864dfa2c67389380b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\library.json": "024848e22bbeb1c07a0648349b56a5b3ca3cf77ebb11e853bbfa31deecbf3b04",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\library.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\qualification.done": "365a9081b4d4aec1218b89cc38da962b7d338e07b9b34a38ca08860911534970",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\raw_uart.bin": "e3b2b9b46214fef662db1f60b74161c8aa6df53c13ae64786dee023e5b79a430",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\run.do": "931cdf2c91456d2748fa24add1e27687faa00ca533af8d489addfee859888aed",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\run.json": "efb1a940c710724bde0831a73afaa931fe26b213cb9d25b9c7b5f36c7bcec525",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\run.log": "141ace8b6387d8bed75252135d19cd1dcb32df64502530b68be70b72997b4836",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\stimulus.memh": "a5bd4a31485e2587c30e4fa4ce50e8f73b1a592edc30a366933c7f5bd1ce7300",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\tb_uart_boot_smoke.sv": "654114227a865234ae4c08947ed2677c716e51befb8fc2aa8d245524ba0f2a36",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\transcript": "ba461991471a3571c4948424c7f0a17ff06f8aa420d12a695ec4a097125bc88e",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\uart_boot_smoke_r3\\uart_boot_ddr_fixture.sv": "c78d3a7df40de2648ddc8f6d37c54d45875044dea2e2870cfaa64ead50677557"
+  },
+  "library_reference": "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_HDMI_CENTERED_20261031\\FIRST_SMOKE.json",
+  "board_mutation": false
+}
