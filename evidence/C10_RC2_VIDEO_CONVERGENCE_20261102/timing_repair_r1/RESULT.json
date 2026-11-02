@@ -1,0 +1,428 @@
+{
+  "status": "READY_FOR_AUTHORIZED_BOARD_DIAGNOSIS",
+  "stages": {
+    "map": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\map.tcl"
+      ],
+      "budget_seconds": 360,
+      "started": "2026-11-02T13:14:45.693400+08:00",
+      "exit_code": 0,
+      "seconds": 50.922,
+      "log_sha256": "4a7335da89382e74de3aff091c61dfda1bfe7845fc581f1011ec3ac42d511300",
+      "script_sha256": "a471365500da162fb65d954e9571608ac1499b523158b8770973d7c2fea14fa3",
+      "expected_constraint_check": "Found 0 error(s), 0 critical warning(s), 0 warning(s), out of 151 constraint(s)",
+      "constraint_check_sha256": "30a625d067c74b6fe873a9715e0936182bd7124d3a1727cc549cde6a0fee9c02"
+    },
+    "route": {
+      "status": "FAIL_UNSUPPORTED_OPTION_BEFORE_ROUTER",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\route.tcl"
+      ],
+      "budget_seconds": 1860,
+      "started": "2026-11-02T13:19:43.991881+08:00",
+      "exit_code": 1,
+      "seconds": 2.047,
+      "log_sha256": "c386f46e29bdf72b9e404275d3792d2ee187153375ba30fbb98a1de1ff508ac5",
+      "script_sha256": "37aa9cbe562dddaf2f824bc92efcac764fa8a713e0919260e5ca44e834f16946",
+      "router_launched": false,
+      "reason": "This PGL200H tool entry accepts fast/normal only despite generic manual performance example."
+    },
+    "supported_route": {
+      "status": "FAIL_TOOL_EXIT",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\supported_route.tcl"
+      ],
+      "budget_seconds": 1860,
+      "started": "2026-11-02T13:22:30.001369+08:00",
+      "exit_code": 1,
+      "seconds": 3.578,
+      "log_sha256": "f24f6601f29a5100948a228337cec68effd7cff1bb3d253a78e005666843d3aa",
+      "script_sha256": "0d2b32f596670d8c7f55f8639727b28bb30a33b65d821857e44d70d7262e3b45",
+      "route_counts": null,
+      "final_unrouted_overused": null
+    },
+    "recovery_place": {
+      "status": "FAIL_TOOL_EXIT",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\recovery_place.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-11-02T13:27:33.597140+08:00",
+      "exit_code": 1,
+      "seconds": 2.093,
+      "log_sha256": "8fd175385dc86d34156f2ae77cc2a8c2ac884f99295a008d13ce209f83684ea2",
+      "script_sha256": "df878a6d674f9ada50493354c85bca47c69119b44f64e04a566fd7ad4a792ee2"
+    },
+    "entry_place": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\entry_place.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-11-02T13:29:54.705215+08:00",
+      "exit_code": 0,
+      "seconds": 333.984,
+      "log_sha256": "9009f57cc30cf092873a9f8ebb6e48fe472dbf3f7c1d88920b4674a33941c864",
+      "script_sha256": "3bee311114db73aed96c3c4170c4575743253777eab6c5fef9764c225d1e88df"
+    },
+    "recovery_route": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\recovery_route.tcl"
+      ],
+      "budget_seconds": 1860,
+      "started": "2026-11-02T13:39:56.835059+08:00",
+      "exit_code": 0,
+      "seconds": 423.359,
+      "log_sha256": "fb1f51955763878bd5c3f95f89c005f91c5769c1279d7cc9de81b9fa072f190b",
+      "script_sha256": "323d5d3efad7b62051807f60a153fa708f79589799996af552decfc8ac977fb4",
+      "route_counts": [
+        "100033",
+        "100033"
+      ],
+      "final_unrouted_overused": [
+        "0",
+        "0"
+      ]
+    },
+    "hold": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\hold.tcl"
+      ],
+      "budget_seconds": 960,
+      "started": "2026-11-02T13:48:05.132474+08:00",
+      "exit_code": 0,
+      "seconds": 137.172,
+      "log_sha256": "9af0df00298aee7bb6644d74ccecea35a806054609cdee12bf2e557711595da7",
+      "script_sha256": "55777303e532a2326dc94ebb36f126cb7e33a587405628fb02c18ac3fb868164"
+    },
+    "sta": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\explicit_sta_physical_payload\\report.tcl"
+      ],
+      "budget_seconds": 420,
+      "started": "2026-11-02T14:15:33.776932+08:00",
+      "exit_code": 0,
+      "seconds": 112.516,
+      "log_sha256": "31b70f49475b202d999ca17cb63c7b21cbed812bb173dca24b2ef428b781c9f1",
+      "boundaries": [
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\constraints\\cdc_boundaries.fdc",
+          "sha256": "788127cad1524cbf204627f1bb17cc12b330ca91aefc9074d98a5d5b29ed70ff"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\constraints\\irq_boundary.fdc",
+          "sha256": "a622e921bbb6c87d8619df5b779cb3b666de87d4ab5e2c24b513653eacc1cbc0"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\constraints\\rearm_boundary.fdc",
+          "sha256": "1f4bf3b2812d8bf1f1ca69c98c50dce3bac5c59aa4af4007b8e664fbd62f9892"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\constraints\\diag_boundary_routed.fdc",
+          "sha256": "90b574a037f7bd65e93a595ce1ffbd41ed2841ac01e81998896e63715dfae8b0"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\constraints\\video_boundary_routed.fdc",
+          "sha256": "2b8198dd5a0eea2ee7250dac9f26b11aa748806d43ee14e6287d5ef7aad8b12e"
+        },
+        {
+          "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\constraints\\extra_boundaries_physical.fdc",
+          "sha256": "dc1737965ca62d426ce77bfe2f59436c8b9eac9d2be41a902791971a5ba27ca7"
+        }
+      ],
+      "export": {
+        "status": "FINISHED",
+        "command": [
+          "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+          "-file",
+          "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\explicit_sta_local_entry\\export.tcl"
+        ],
+        "budget_seconds": 180,
+        "started": "2026-11-02T13:58:06.909951+08:00",
+        "exit_code": 0,
+        "seconds": 16.469,
+        "log_sha256": "3f7b942c2365234746e909aecfbc87a9ea359011981b8f11456e5dcbba79a787"
+      },
+      "report_dir": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\explicit_sta_physical_payload",
+      "startup_diagnostics": [
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 12)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 32)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 48)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 64)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 72)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 80)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 88)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 156)] In command 'set_max_delay -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 13)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 33)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 49)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 65)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 73)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 81)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 89)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria.",
+        "C: SDC-2039: [A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/rc2_video_diag_r1/timing_repair_r1/constraints/exact_synth_repair.scf(line number: 157)] In command 'set_false_path -from' no valid startpoint is found, the specified object may have been optimized away or do not meet the criteria."
+      ]
+    }
+  },
+  "bitstream": {
+    "status": "PASS_LOCAL_DIAGNOSTIC_SRAM_BITSTREAM_NOT_BOARD",
+    "step": {
+      "status": "FINISHED",
+      "command": [
+        "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+        "-file",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\bitgen_r1\\generate.tcl"
+      ],
+      "budget_seconds": 600,
+      "started": "2026-11-02T14:21:00.013228+08:00",
+      "exit_code": 0,
+      "seconds": 63.453,
+      "log_sha256": "d564b991c4cb06b91bea39ef657691b43e6a76a18abafbaaf6cd96b38a056901"
+    },
+    "input_adf_sha256": "a0c2cfa7d825923a2c41b961efec9cc688ce1797338ed704a4bcd2a27935eeba",
+    "bitstreams": [
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\bitgen_r1\\prj_tasks\\pnr_1\\generate_bitstream\\d750_b044_lcd_touch_integration.sbit",
+        "sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+        "bytes": 9188552
+      }
+    ]
+  },
+  "board": "NOT_RUN_NEW_CONFIGURATION_AUTHORIZATION_REQUIRED",
+  "artifacts": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "sha256": "8205d6297d1b23e7916cfe53a61b6fe4d868cbcbcd181d6e02a1a76a2231d5c6",
+      "bytes": 1753738
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "sha256": "af62a84ebc781050092006f8715a798ac9b76dfd86244d33e497b5febdc16e82",
+      "bytes": 19125
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "sha256": "c237e026527d159fcae4f81ada41eeaed0a59ad51269d4a51730ce60a79b0d3e",
+      "bytes": 5044159
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.ror",
+      "sha256": "5b447d7557f654ff16bcb939e2306e3e4f884169cfa2d58387eccb228b1f735a",
+      "bytes": 348456
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "89cfa9d40e3bef6532e4d84ddd4c55ece335d25bbeb8cbcb5119bf17fa01cd88",
+      "bytes": 5820965
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_pnr.adf",
+      "sha256": "a0c2cfa7d825923a2c41b961efec9cc688ce1797338ed704a4bcd2a27935eeba",
+      "bytes": 15648271
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route_optimize.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+      "bytes": 21272
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "sha256": "9d86475e9009c469fc6c367a9f6a038771dd5087a77b3867bfda2a70ae12c63b",
+      "bytes": 15868765
+    }
+  ],
+  "output_path_incident_sha256": "acf6e787802d371a1fc5c9b84cb88fb14dd3d633503ec4b01b29d1d39956d0ce",
+  "placement_input": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\milestones\\route_pre_hold.adf",
+    "sha256": "b94180b7275846c1da3c9be807664089fde6f3e3633d909497bb1ba1c74fd5a7"
+  },
+  "placement": {
+    "worst_percent": 306.87,
+    "over100": 35,
+    "over200": 9,
+    "wirelength": 895154
+  },
+  "route_precheck": {
+    "pads": 153,
+    "same_frozen_bindings": true,
+    "free_memory_kib": 11812668,
+    "plc_sha256": "89cfa9d40e3bef6532e4d84ddd4c55ece335d25bbeb8cbcb5119bf17fa01cd88",
+    "placement": {
+      "worst_percent": 306.87,
+      "over100": 35,
+      "over200": 9,
+      "wirelength": 895154
+    },
+    "logic_resources": {
+      "lut": 57971.0,
+      "ff": 51416.0,
+      "lutram": 5517.0,
+      "drm": 241.5,
+      "apm": 156.0
+    }
+  },
+  "pre_recovery_route_milestones": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "sha256": "8205d6297d1b23e7916cfe53a61b6fe4d868cbcbcd181d6e02a1a76a2231d5c6"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "sha256": "af62a84ebc781050092006f8715a798ac9b76dfd86244d33e497b5febdc16e82"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "sha256": "c237e026527d159fcae4f81ada41eeaed0a59ad51269d4a51730ce60a79b0d3e"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "sha256": "f6264b09e5601b2d19d6782c7093ac263211a16c4e7189155a24221892626295"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "89cfa9d40e3bef6532e4d84ddd4c55ece335d25bbeb8cbcb5119bf17fa01cd88"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_recovery_route\\place_route\\place.cgs",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\place.cgs",
+      "sha256": "85786d8128bea6b5082f6405162a65717831fe2176e3b0c2ad2a21485133236a"
+    }
+  ],
+  "pre_hold_milestones": [
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration.dmr",
+      "sha256": "8205d6297d1b23e7916cfe53a61b6fe4d868cbcbcd181d6e02a1a76a2231d5c6"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_dmr.prt",
+      "sha256": "af62a84ebc781050092006f8715a798ac9b76dfd86244d33e497b5febdc16e82"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\d750_b044_lcd_touch_integration_map.adf",
+      "sha256": "c237e026527d159fcae4f81ada41eeaed0a59ad51269d4a51730ce60a79b0d3e"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration.plr",
+      "sha256": "f6264b09e5601b2d19d6782c7093ac263211a16c4e7189155a24221892626295"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_plc.adf",
+      "sha256": "89cfa9d40e3bef6532e4d84ddd4c55ece335d25bbeb8cbcb5119bf17fa01cd88"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_place.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route.prt",
+      "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_route.adf",
+      "sha256": "9d86475e9009c469fc6c367a9f6a038771dd5087a77b3867bfda2a70ae12c63b"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\place.cgs",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\place.cgs",
+      "sha256": "85786d8128bea6b5082f6405162a65717831fe2176e3b0c2ad2a21485133236a"
+    },
+    {
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\milestones\\before_hold\\place_route\\pre_route.cgs",
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\pre_route.cgs",
+      "sha256": "fb2e74f66cba06e6c5464c2b13ae61094855f0f12e40308e95e2f1665e9aad1f"
+    }
+  ],
+  "resources": {
+    "lut": 57971.0,
+    "ff": 51416.0,
+    "lutram": 5517.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "package": {
+    "status": "PASS_OFFLINE_PACKAGE_NO_BOARD_ACTION",
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\board_package",
+    "manifest_sha256": "7261d65001148bdd9f1c9c6bf7213442346ebaaa2ce87ed5c41b5008499be1fa",
+    "precheck": {
+      "status": "FINISHED",
+      "command": [
+        "py",
+        "-3",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\board_package\\video_diag_board_run.py",
+        "precheck"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-02T14:23:22.129061+08:00",
+      "exit_code": 0,
+      "seconds": 0.172,
+      "log_sha256": "4e672890186fc2aff591690447ffde7a1b4673db259604028549f6fc860ae2a9"
+    },
+    "authorization_negative": {
+      "status": "FAIL_TOOL_EXIT",
+      "command": [
+        "py",
+        "-3",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\board_package\\video_diag_board_run.py",
+        "run"
+      ],
+      "budget_seconds": 30,
+      "started": "2026-11-02T14:23:22.307358+08:00",
+      "exit_code": 1,
+      "seconds": 0.094,
+      "log_sha256": "d1467aca8051d41fde216a308b27677b3792efa389e201b89db4a0f9c7fba16c"
+    },
+    "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+    "firmware_sha256": "afd7f1b3ff1605998fcebced76d585d7c17629d287f479c072e3f3af8d2f61a1",
+    "programming_authorized": false
+  },
+  "audit_sha256": "afe14d6c89cb5a3f2da0dad34292ebaedb90313fa1c83982606cd708602b99f2"
+}

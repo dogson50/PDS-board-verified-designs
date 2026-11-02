@@ -3,8 +3,6 @@ import argparse
 from datetime import datetime
 import shutil
 import json
-import re
-import subprocess
 from pathlib import Path
 import video_diag_impl as b
 
@@ -35,23 +33,30 @@ def main():
     b.rc.check_locked()
     progress=b.c.read(b.d.REPO/'evidence/ACTIVE_PROGRESS.json')
     row=b.c.read(b.OUT/'RESULT.json')
+    repair=b.OUT/'timing_repair_r1/RESULT.json'
+    repair_row=b.c.read(repair) if repair.exists() else None
+    live_status=repair_row['status'] if repair_row else row['status']
     progress['updated_at']=datetime.now().astimezone().isoformat()
-    progress['phase']='RC2_VIDEO_CONVERGENCE_'+row['status']
-    progress['current_authorization'].update(status=row['status'],experiment=str(b.OUT),
-        evidence=str(b.EVIDENCE.relative_to(b.d.REPO)),
-        active_run=row['status'] if row['status'].startswith('RUNNING_') else None)
-    # Keep the compact historical records byte-for-byte in their existing layout.
-    original=subprocess.check_output(['git','show','HEAD:evidence/ACTIVE_PROGRESS.json'],cwd=b.d.REPO).decode('utf-8')
-    previous=json.loads(original)
-    changing={'phase','updated_at','current_authorization'}
-    if any(progress[k]!=v for k,v in previous.items() if k not in changing):
-        raise RuntimeError('unrelated progress data changed; preserve for review')
-    for key in ['phase','updated_at']:
-        original=re.sub(r'^  "'+key+r'":.*$', '  "'+key+'": '+json.dumps(progress[key])+',',original,flags=re.M)
-    original=re.sub(r'^  "current_authorization": \{.*?^  \},\n','',original,flags=re.M|re.S)
-    insertion='  "current_authorization": '+json.dumps(progress['current_authorization'],ensure_ascii=False,indent=2).replace('\n','\n  ')+',\n'
-    original=original.replace('  "phase":',insertion+'  "phase":',1)
-    b.d.write(b.d.REPO/'evidence/ACTIVE_PROGRESS.json',original)
+    progress['phase']='RC2_VIDEO_CONVERGENCE_'+live_status
+    progress['current_authorization']=dict(
+        scope='Continuous real720p video convergence: directed boundary test,one isolated Seed5/decon1 diagnostic implementation and ownSTA/bitgen; no unrelated work',
+        old_goal_cancelled=True,status=live_status,experiment=str(repair.parent if repair_row else b.OUT),
+        evidence=str(b.EVIDENCE.relative_to(b.d.REPO)),board_programming_authorized=False,
+        final_gate='REAL720P_ETHERNET_DDR_CLEAN_W0_COMMIT_COMPLETE_R0_VISIBLE_HDMI_COLORBARS',
+        active_run=live_status if live_status.startswith('RUNNING_') else None,
+        hardware_changes_require='New explicit volatile diagnostic configuration authorization; true exclusive lock, noFlashSD, nopeerinterference',
+        legacy_reference='45498ee:evidence/ACTIVE_PROGRESS.json preserves historical authorization/status fields')
+    report=b.OUT/'explicit_sta_routed_names/report.json'
+    if report.exists() and b.c.read(report)['status']=='RUNNING':
+        progress['current_authorization']['active_run']='STA'
+    progress['current_status_rules']='Latest current_authorization overrides historical stages. FrozenRC2/V1 realBootUARTDDR and greenOSD PASS retained; complete720p video remainsFAIL/unqualified. No new boardconfiguration without permission. Prior SD/model/NPU/IO results keep original scope.'
+    progress['next_action']=('Request one new diagnostic SRAM configuration authorization, then hold original exclusive lock for one complete720p frame, snapshots and first coldDDR scan; real visibleHDMI still required.'
+        if live_status=='READY_FOR_AUTHORIZED_BOARD_DIAGNOSIS' else
+        'Finish own diagnostic Route/STA/Boot/pin/SHA/bitgen/package gates, then request one volatile configuration and single-frame720p diagnosis; never call localPASS overall completion.')
+    progress['current_blockers']=([] if live_status=='READY_FOR_AUTHORIZED_BOARD_DIAGNOSIS' else
+        ['Diagnostic offline qualification not yet complete: '+live_status]) + [
+        'Real board firstfault and complete720p display unqualified; new diagnostic SRAM configuration requires explicit permission']
+    b.c.write(b.d.REPO/'evidence/ACTIVE_PROGRESS.json',progress)
     manifest=b.OUT/'MANIFEST.json'
     locked=b.c.read(manifest)
     b.c.write(b.EVIDENCE/'MANIFEST.json',dict(path=str(manifest),sha256=b.c.sha(manifest),

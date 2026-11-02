@@ -1,0 +1,78 @@
+{
+  "status": "PASS_EXACT_CDC_RESET_AND_MAILBOX_COVERAGE",
+  "checks": {
+    "slow": {
+      "overrun": [
+        {
+          "Slack": "2.621",
+          "Logic Levels": "0",
+          "High Fanout": "1",
+          "Start Point": "u_ethernet_video_link/u_gmii_packet_cdc/storage_overrun/opit_0_inv/CLK",
+          "End Point": "u_ethernet_video_link/u_gmii_packet_cdc/overrun_sync[0]/opit_0_inv/D",
+          "Exception": "MaxDelay Path 3.600ns -datapath_only",
+          "Line Num": "148",
+          "Launch Clock": "phy0_rxc",
+          "Capture Clock": "ref_clk",
+          "Clock Edges": "rise-rise",
+          "Clock Skew": "",
+          "Launch Clock Delay": "",
+          "Capture Clock Delay": "",
+          "Clock Pessimism Removal": "",
+          "Requirement": "3.600",
+          "Data delay": "0.836",
+          "Logic delay": "0.213 (25.5%)",
+          "Route delay": "0.623 (74.5%)"
+        }
+      ],
+      "held_paths": 32,
+      "worst_max_delay_slack_ns": 0.636
+    },
+    "fast": {
+      "overrun": [
+        {
+          "Slack": "3.079",
+          "Logic Levels": "0",
+          "High Fanout": "1",
+          "Start Point": "u_ethernet_video_link/u_gmii_packet_cdc/storage_overrun/opit_0_inv/CLK",
+          "End Point": "u_ethernet_video_link/u_gmii_packet_cdc/overrun_sync[0]/opit_0_inv/D",
+          "Exception": "MaxDelay Path 3.600ns -datapath_only",
+          "Line Num": "148",
+          "Launch Clock": "phy0_rxc",
+          "Capture Clock": "ref_clk",
+          "Clock Edges": "rise-rise",
+          "Clock Skew": "",
+          "Launch Clock Delay": "",
+          "Capture Clock Delay": "",
+          "Clock Pessimism Removal": "",
+          "Requirement": "3.600",
+          "Data delay": "0.447",
+          "Logic delay": "0.125 (28.0%)",
+          "Route delay": "0.322 (72.0%)"
+        }
+      ],
+      "held_paths": 32,
+      "worst_max_delay_slack_ns": 1.863
+    }
+  },
+  "reset_sync_clear_pins": [
+    "u_video_diag/nr[0]/opit_0/RS",
+    "u_video_diag/nr[1]/opit_0/RS",
+    "u_video_diag/parser_bank/reset_sync[0]/opit_0/RS",
+    "u_video_diag/parser_bank/reset_sync[1]/opit_0/RS",
+    "u_video_diag/pixel_bank/reset_sync[0]/opit_0/RS",
+    "u_video_diag/pixel_bank/reset_sync[1]/opit_0/RS",
+    "u_video_diag/pr[0]/opit_0/RS",
+    "u_video_diag/pr[1]/opit_0/RS",
+    "u_video_diag/rr[0]/opit_0/RS",
+    "u_video_diag/rr[1]/opit_0/RS",
+    "u_video_diag/rx_bank/reset_sync[0]/opit_0/RS",
+    "u_video_diag/rx_bank/reset_sync[1]/opit_0/RS",
+    "u_video_diag/ui_bank/reset_sync[0]/opit_0/RS",
+    "u_video_diag/ui_bank/reset_sync[1]/opit_0/RS",
+    "u_video_diag/ur[0]/opit_0/RS",
+    "u_video_diag/ur[1]/opit_0/RS",
+    "u_video_diag/xr[0]/opit_0/RS",
+    "u_video_diag/xr[1]/opit_0/RS"
+  ],
+  "stage2_and_functional_paths": "Remain normally timed"
+}

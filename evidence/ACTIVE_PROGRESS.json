@@ -1,24 +1,20 @@
 {
-  "updated_at": "2026-11-02T12:18:34.929002+08:00",
+  "updated_at": "2026-11-02T14:28:44.443824+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "RC2_VIDEO_CONVERGENCE_RUNNING_SYNTH",
   "current_authorization": {
-    "scope": "AUTHORIZED_SINGLE_FROZEN_V1_VOLATILE_JTAG_UART_DDR_HEALTH_SESSION_20261102_STOPPED_AT_FIRST_JTAG_FAILURE",
+    "scope": "Continuous real720p video convergence: directed boundary test,one isolated Seed5/decon1 diagnostic implementation and ownSTA/bitgen; no unrelated work",
     "old_goal_cancelled": true,
-    "necessary_reimplementation": "NONE; preserve HDMI-centered ownRoute96337and27x4STA,originalRC2 three-frame qualification,andallfailures",
-    "architecture_search": false,
-    "repeat_full_sd_model_load": false,
-    "one_same_execution_freertos_sd_full_model_then_graph_attempt": false,
-    "prior_sd_attempt": "FINISHED_EXIT124_NOT_PASS_NO_RESTART",
-    "repeat_old_route_or_seed_sweep": false,
-    "board": true,
-    "hardware_changes_require": "Already authorized limited session; first scan failed, so no retry/programming/UART. Onsite power/JTAG/reference voltage and unchanged safe configuration must be inspected before further action. No Flash/SD/jumper changes. RC2 programming remains outside this V1 authorization.",
-    "status": "RUNNING_SYNTH",
-    "experiment": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1",
+    "status": "READY_FOR_AUTHORIZED_BOARD_DIAGNOSIS",
+    "experiment": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1",
     "evidence": "evidence\\C10_RC2_VIDEO_CONVERGENCE_20261102",
-    "active_run": "RUNNING_SYNTH"
+    "board_programming_authorized": false,
+    "final_gate": "REAL720P_ETHERNET_DDR_CLEAN_W0_COMMIT_COMPLETE_R0_VISIBLE_HDMI_COLORBARS",
+    "active_run": null,
+    "hardware_changes_require": "New explicit volatile diagnostic configuration authorization; true exclusive lock, noFlashSD, nopeerinterference",
+    "legacy_reference": "45498ee:evidence/ACTIVE_PROGRESS.json preserves historical authorization/status fields"
   },
+  "phase": "RC2_VIDEO_CONVERGENCE_READY_FOR_AUTHORIZED_BOARD_DIAGNOSIS",
   "video_diagnostics": {
     "status": "KEEP_DIAGNOSTIC_FOR_ONE_ISOLATED_IMPLEMENTATION_PROPOSAL_NOT_EXECUTED",
     "evidence": "evidence/C10_RC2_VIDEO_DIAG_20261102/RESULT.json",
@@ -692,7 +688,7 @@
     "cache_removed_files": 0,
     "cache_freed_bytes": 0
   },
-  "current_status_rules": "board_smoke is current authority. V1 fresh health and separately authorized newRC2 actual volatileBoot/UART/2x4KiBDDR/CPU CRC48715463 passed; scope limited, not Graph74/SD/HDMI/Camera or independentDRC. All raw logs retained and SHA verified. Original byte lock held during each session, released, config services and COM7 closed. Board now retains successfulRC2 diagnostic, noFlashSD write or automatic rollback. User confirms HDMI cable connected only; lock and raster unconfirmed. Historical no-target failure remains unchanged. No automatic extra test or PNR; active_run null.",
+  "current_status_rules": "Latest current_authorization overrides historical stages. FrozenRC2/V1 realBootUARTDDR and greenOSD PASS retained; complete720p video remainsFAIL/unqualified. No new boardconfiguration without permission. Prior SD/model/NPU/IO results keep original scope.",
   "vision_soc_lite_review": {
     "status": "COMPLETE_ARCHITECTURE_BUDGET_NOT_RTL_OR_PDS_PROOF",
     "decision": "KEEP_ARCHITECTURAL_DIRECTION_REJECT_IMMEDIATE_PRODUCTION_SWITCH",
@@ -1492,147 +1488,6 @@
     "scope": "BAREMETAL_REAL_SD_PINS_DDR_MODEL_OP0_OTHER_ASSETS_SIM_ONLY_CPU_UI170_NPU100_NOT_BOARD",
     "evidence": "evidence/C10_DEPLOYMENT_20261029/SD_WEIGHT_SUITE.json"
   },
-  "latest_deployment": {
-    "evidence": "evidence/C10_DEPLOYMENT_20261029",
-    "first_current_service_firmware": "PASS_NEW_FIRMWARE_SIM_ONLY_FULL74",
-    "ops": 74,
-    "convolutions": 63,
-    "detections": 4,
-    "hardware_cycles": 5336941,
-    "ddr_aw_b_ar": [
-      18440,
-      18440,
-      43533
-    ],
-    "sim_clocks_mhz": {
-      "cpu_ui": 170,
-      "npu": 100
-    },
-    "sd_model_file_bytes": 72378368,
-    "reference_feature_rgb_loaded": false,
-    "sd_fatfs_full_model_transfer": "PENDING",
-    "two_actual_input_rtl_runs": "PASS_SIM_ONLY_ORIGINAL_NUMERIC_ZERO_INPUT_RESPONSE",
-    "endpoint_rearm": "ONE_SHOT_UNTIL_RESET",
-    "board": "PENDING"
-  },
-  "latest_serial_retire": {
-    "candidate_sha256": "5ee3555d7da0fdfc890d5401b2dc401ec2fc5a37767654132fcadddef18b6007",
-    "status": "REJECT_NO_SYSTEMIC_PHYSICAL_GAIN_NO_ROUTE",
-    "directed": "PASS_416_TRANSACTION_EQUIVALENT_OUTPUTS_ALL3_MODES_K1_TO2304_RESET_BACKPRESSURE",
-    "module": {
-      "lut": 13949,
-      "ff": 8915,
-      "drm": 0,
-      "apm": 515,
-      "lutram": 0
-    },
-    "module_delta": {
-      "lut": -202,
-      "ff": -27657,
-      "drm": 0,
-      "apm": 0,
-      "lutram": 0
-    },
-    "full74": {
-      "status": "PASS_NUMERIC_GOLDEN_SERIAL_LIFETIME",
-      "hardware_cycles": 5646131,
-      "cycle_delta_percent": 5.7934,
-      "ddr_aw_b_ar": [
-        18440,
-        18440,
-        43533
-      ],
-      "original_final_coverage_fail_preserved": true
-    },
-    "soc": {
-      "seconds": 808.344,
-      "lut": 102385,
-      "ff": 73140,
-      "drm": 392.5,
-      "lutram": 9521,
-      "apm": 569,
-      "ff_delta": -27579,
-      "lut_delta": 67,
-      "mapped_shadow_ff": 0,
-      "boot_init": "PASS_STATIC_USED_WORDS_LANES_ADDRESSES",
-      "ram_hierarchy_changes": 0,
-      "same_domain_setup_estimate_ns": {
-        "cpu125": 0.785,
-        "npu50": 8.643
-      }
-    },
-    "physical": {
-      "place": "PASS_PLACE_ONLY",
-      "seconds": 553.25,
-      "seed": 5,
-      "decongestion": 1,
-      "worst_percent": [
-        297.4,
-        316.14
-      ],
-      "over100": [
-        82,
-        93
-      ],
-      "over200": [
-        21,
-        27
-      ],
-      "wirelength": [
-        2499214,
-        2193534
-      ],
-      "wirelength_delta_percent": -12.231,
-      "drm_apm_sites": [
-        396,
-        290
-      ],
-      "coarse_cpu_npu_setup_ns": [
-        0.77,
-        1.546
-      ],
-      "coarse_npu_cpu_setup_ns": -0.268,
-      "coarse_cpu_ddr_hold_ns": -1.775,
-      "route": "NOT_RUN_REJECTED",
-      "sta_bitstream_board": "PENDING"
-    },
-    "physical_gain": false,
-    "formal_rtl_changed": false,
-    "evidence": "evidence/C10_SERIAL_RETIRE_20261029"
-  },
-  "latest_dma_owner": {
-    "status": "REJECTED_NO_MODULE_RESOURCE_TIMING_NET_GAIN",
-    "evidence": "evidence/C10_DMA_OWNER_20261029/SUMMARY_CN.md",
-    "decision": "evidence/C10_DMA_OWNER_20261029/DECISION.json",
-    "formal_rtl_changed": false,
-    "directed": "PASS_MODULE_PROTOCOL_38_COMMANDS_161648_CHECKS_FAULTS_BACKPRESSURE_RESET",
-    "soc_parameter_module_baseline": {
-      "drm": 25,
-      "lut": 3976,
-      "ff": 5575,
-      "lutram": 16,
-      "apm": 0,
-      "seconds": 28.344
-    },
-    "soc_parameter_module_candidate": {
-      "drm": 25,
-      "lut": 4122,
-      "ff": 5596,
-      "lutram": 16,
-      "apm": 0,
-      "seconds": 27.812
-    },
-    "cpu_module_synthesis_setup_ns": [
-      1.132,
-      1.104
-    ],
-    "full74_soc_synthesis_place": "NOT_RUN_MODULE_GATE_REJECTED",
-    "new_route": "NOT_RUN_NOT_AUTHORIZED",
-    "archived": "evidence/C10_DMA_OWNER_20261029/ARCHIVE_INDEX.json",
-    "cleanup": "evidence/EXPERIMENT_CLEANUP_REPORT_20261029_DMA_OWNER.json",
-    "cleanup_removed_files": 56,
-    "cleanup_removed_bytes": 5923727
-  },
   "latest_diagnostic_route": {
     "status": "STOPPED_DIAGNOSTIC_NOT_FINAL_ROUTE_FAIL",
     "evidence": "evidence/C10_DIAGNOSTIC_ROUTE_20261029/RESULT.json",
@@ -1829,14 +1684,11 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "HDMI cable connected per user; actual monitor720p60 lock/raster/OSD not confirmed, current839B firmware has no video frame source",
-    "RC2 SD full-model load and Graph74 inference in same board execution not tested; Camera frame ownership and real NPU-to-HDMI boxes remain simulation-only",
-    "Independent DRC not proven and complete external IO/PCB/RGMII not signed off; RGMII excluded from completed CPU/UART/DDR smoke",
-    "Final face checkpoint/quantized Golden not delivered; reference COCO model cannot claim face qualification. Not a blocker to the completed limited board smoke"
+    "Real board firstfault and complete720p display unqualified; new diagnostic SRAM configuration requires explicit permission"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
   "last_failure": "HISTORICAL_EARLY_MORNING_JTAG_NO_TARGET: scan found Cable II but no FPGA, JtagServer-0306 exit1; stopped without retry/programming/UART/DDR. Original failure remains archived unchanged. Subsequent user-powered2026-11-02 V1 health and separately authorized RC2 smoke both PASS; previous fault cause not independently measured. Earlier SD exit124 and other failures retain historical scope.",
-  "next_action": "Archive and locally commit the successful authorized V1/RC2 board session. Next concrete delivery task is controlled RC2 production-video/HDMI lock and frame-scan qualification, then true SD model loading and NPU inference. Current completed839B diagnostic is retained, no automatic new firmware/programming or rollback. No architecture/Seed/PNR/longSD repeat.",
+  "next_action": "Request one new diagnostic SRAM configuration authorization, then hold original exclusive lock for one complete720p frame, snapshots and first coldDDR scan; real visibleHDMI still required.",
   "latest_serial_cleanup": {
     "status": "PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE",
     "removed_files": 562,
@@ -2534,10 +2386,10 @@
     "feature_window_probe_status": "PASS_ISOLATED_PROTOCOL_ONLY"
   },
   "frozen_v1_history": {
-    "updated_at": "2026-10-23",
+    "updated_at": "2026-11-02T12:21:25.372282+08:00",
     "worktree": "A:\\PDS-D750-175-camera-touch",
     "branch": "feat/d750-soc125-host-yunet-v1",
-    "phase": "V1_FROZEN_CLEANUP_COMPLETE_FINAL_SYNC_NO_V2",
+    "phase": "RC2_VIDEO_CONVERGENCE_RUNNING_SYNTH",
     "accepted_commit": "bc651eec2a025d032d32694437caea03b991dbbf",
     "first_pushed_commit": "32426aac6037e38ac19a07c424e97366e53a8581",
     "current_commit_source": "git rev-parse HEAD; compare with origin/feat/d750-soc125-host-yunet-v1",

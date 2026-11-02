@@ -1,0 +1,78 @@
+{
+  "status": "PASS_LIMITED_DIAGNOSTIC_OFFLINE_NOT_BOARD_OR_INDEPENDENT_DRC",
+  "adf": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_pnr.adf",
+    "sha256": "a0c2cfa7d825923a2c41b961efec9cc688ce1797338ed704a4bcd2a27935eeba"
+  },
+  "part": {
+    "family": "Logos2",
+    "device": "PG2L200H",
+    "speedgrade": "-6",
+    "package": "FBB676"
+  },
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "enable_npu": 1,
+  "resources": {
+    "lut": 57971.0,
+    "ff": 51416.0,
+    "lutram": 5517.0,
+    "drm": 241.5,
+    "apm": 156.0
+  },
+  "pins": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\d750_b044_lcd_touch_integration_prr_route_optimize.prt",
+    "sha256": "178dd04d5756dfa8d1ccf7e07f22c98904fcfb0db8440909fac69fd13c309b76",
+    "count": 153
+  },
+  "reused_synthesis": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.adf",
+    "sha256": "0ecebf495c70aba24490a0afb58fef826abdbc7e70f5a4b82e52da13938094a5",
+    "bytes": 5857649
+  },
+  "rtl_changes_from_validated_diagnostic": "NONE",
+  "boot_evidence_sha256": "b31245968515248c65fc3832f6caca6df8b29fb6e247eaf637d4218b34118d26",
+  "route": {
+    "status": "FINISHED",
+    "command": [
+      "A:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-file",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\recovery_route.tcl"
+    ],
+    "budget_seconds": 1860,
+    "started": "2026-11-02T13:39:56.835059+08:00",
+    "exit_code": 0,
+    "seconds": 423.359,
+    "log_sha256": "fb1f51955763878bd5c3f95f89c005f91c5769c1279d7cc9de81b9fa072f190b",
+    "script_sha256": "323d5d3efad7b62051807f60a153fa708f79589799996af552decfc8ac977fb4",
+    "route_counts": [
+      "100033",
+      "100033"
+    ],
+    "final_unrouted_overused": [
+      "0",
+      "0"
+    ]
+  },
+  "timing_sha256": "6a462e7f3a0faeb3f04327a6aa0a047c53593d33f69a6ed756678ccd8aa91474",
+  "hdmi_sha256": "0c65aac6b8277c59bcc8fbf314e0faffd2bf0c8900984cf6f3661980d49b8bd3",
+  "cdc_sha256": "2fdaa80aaf63ab412546544a4112d7c171485e30e226c3851b30160a01ae08b6",
+  "inherited_map_diagnostics": [
+    "C: DeviceMap-2011: Net ref_clk has clock buffer u_ddr3_ip/u_ddrphy_top/u_clkbufm(GTP_CLKBUFM) and other clock pin loaders, these clock pin loaders have no clock buffer.",
+    "C: DeviceMap-2018: Port: hd_sda can not pack TFF into IO register with contraints in [FDC(line number: 849)].",
+    "C: DeviceMap-2018: Port: pixclk_out can not pack OFF into IO register with contraints in [FDC(line number: 853)].",
+    "C: DeviceMap-2018: Port: rstn_out can not pack OFF into IO register with contraints in [FDC(line number: 854)].",
+    "C: DeviceMap-2018: Port: sys_clk can not pack IFF into IO register with contraints in [FDC(line number: 856)].",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst pixclk_out_obuf/opit_0 (gopOBUF) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst rstn_out_obuf/opit_0 (gopOBUF) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst sys_clk_ibuf/opit_0 (gopIBUF) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/u_sdcmd_ctrl/sdclk/opit_0_inv (gopQ) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/u_sdcmd_ctrl/sdcmd_t/opit_0_inv (gopQ) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst pixclk_out_obuf/opit_1 (gopIOL) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst rstn_out_obuf/opit_1 (gopIOL) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute.",
+    "C: DeviceMap-2009: Attribute \"PAP_IO_REGISTER\" set on inst sys_clk_ibuf/opit_1 (gopIOL) is ignored and the packing process continues, because the attribute is redundant, please delete the attribute."
+  ],
+  "independent_drc": "NOT_PROVEN_NO_VERIFIED_STANDALONE_COMMAND",
+  "external_io": "Receive-only diagnostic; inherited board contract, TX held idle. Not full PCB/externalIO signoff.",
+  "original_diagnostic_output_incident_sha256": "acf6e787802d371a1fc5c9b84cb88fb14dd3d633503ec4b01b29d1d39956d0ce"
+}

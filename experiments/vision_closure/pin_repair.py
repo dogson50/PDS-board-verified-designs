@@ -173,7 +173,7 @@ set_option -options {fix_hold_violation_in_route TRUE fix_hold_violation_thresho
         raise RuntimeError('stop at first physical stage failure')
 
 
-def audit_reported_constraints(root, extra_skew_ns=()):
+def audit_reported_constraints(root, extra_skew_ns=(), extra_native=(), extra_pointer_only=()):
     import timing
     payloads = {'u_ddr_axi_cdc/u_' + channel + '/u_fifo'
                 for channel in ['aw', 'w', 'b', 'ar', 'r']}
@@ -182,9 +182,10 @@ def audit_reported_constraints(root, extra_skew_ns=()):
         'control_cdc/u_rrsp', 'shared_reads/command_cdc', 'writer/packets',
         'writer/acknowledgments', 'shared_reads/clients[0].response_cdc',
         'shared_reads/clients[1].response_cdc', 'shared_reads/clients[5].response_cdc']}
+    native.update(extra_native)
     payloads.update(native - {'g_npu.u_npu_endpoint/control_cdc/u_wrsp/u_fifo'})
     pointers = {fifo + '/' + name for fifo in
-                ({'u_ddr_axi_cdc/u_' + ch + '/u_fifo' for ch in ['aw', 'w', 'b', 'ar', 'r']} | native)
+                ({'u_ddr_axi_cdc/u_' + ch + '/u_fifo' for ch in ['aw', 'w', 'b', 'ar', 'r']} | native | set(extra_pointer_only))
                 for name in ['wr_gray_rd_sync1', 'rd_gray_wr_sync1']}
     pointers.update({'u_ethernet_video_link/u_gmii_packet_cdc/' + name
                      for name in ['wptr_gray_rsync1', 'rptr_gray_wsync1']})
