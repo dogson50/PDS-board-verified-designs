@@ -128,10 +128,10 @@ def fixture(out):
       ' output wire[31:0]w0_input_debug,w0_state_debug,diag_w0_addr,\n'
       ' output wire[7:0]diag_w0_native,diag_w0_bufn,')
     t = replace(t, '.ENABLE_VSYNC(0)', '.ENABLE_VSYNC(1)')
-    # Bounded four-line window: full width, FIFO depth, FDMA/AXI burst sizes unchanged.
-    t = replace(t, '.W0_YSIZE(720)', '.W0_YSIZE(4)')
+    # Cross the measured pixel5760 boundary; production FIFO and bursts unchanged.
+    t = replace(t, '.W0_YSIZE(720)', '.W0_YSIZE(10)')
     t = replace(t, '.ENABLE_R0(0)', '.ENABLE_R0(1),.R0_FRAME_DESCRIPTOR_ENABLE(1),.R0_DATAWIDTH(32),'
-                '.R0_XSIZE(1280),.R0_XSTRIDE(1280),.R0_YSIZE(4),.R0_XDIV(2),.R0_BUFSIZE(3),.R0_BASEADDR(0)')
+                '.R0_XSIZE(1280),.R0_XSTRIDE(1280),.R0_YSIZE(10),.R0_XDIV(2),.R0_BUFSIZE(3),.R0_BASEADDR(0)')
     t = replace(t, ".I_W0_abort_toggle(1'b0),.O_W0_abort_done_toggle(),",
       '.I_W0_abort_toggle(abort_toggle),.O_W0_abort_done_toggle(abort_ack),\n'
       ' .O_diag_w0_input(w0_input_debug),.O_diag_w0_state(w0_state_debug),\n'
@@ -202,7 +202,7 @@ def main():
         spec=importlib.util.spec_from_file_location('diag_decode',HERE/'video_diag_decode.py')
         decoder=importlib.util.module_from_spec(spec);spec.loader.exec_module(decoder)
         records=decoder.parse(read(out/'snapshots_uart.txt'))
-        decoded=decoder.compare(records[0],records[1],5120)
+        decoded=decoder.compare(records[0],records[1],12800)
         if not decoded['complete_counter_chain']:raise RuntimeError('decoder did not recognize actual good second frame')
         for corrupted in [read(out/'snapshots_uart.txt').split('VDG_END')[0],
                           read(out/'snapshots_uart.txt').split('VDG_END')[0]+'VDG_END\nVDG ADDR=00000900 DATA=00000000\n',

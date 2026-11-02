@@ -1,7 +1,10 @@
 `timescale 1ns/1ps
 module tb_video_diag;
+ localparam integer WIDTH=1280,HEIGHT=10,PIXELS=WIDTH*HEIGHT;
+ localparam integer PAYLOAD=1400,PACKETS=(PIXELS*2+PAYLOAD-1)/PAYLOAD;
+ localparam integer AW_PER_FRAME=PIXELS/128;
  reg rst_n=0,rx_clk=0,pc_clk=0,ui_clk=0,pix_clk=0,npu_clk=0,rx_run=1;
- always #3.9 if(rx_run)rx_clk=~rx_clk;
+ always #4.0 if(rx_run)rx_clk=~rx_clk;
  always #4.0 pc_clk=~pc_clk;
  always #4.3 ui_clk=~ui_clk;
  always #6.7 pix_clk=~pix_clk;
@@ -43,7 +46,8 @@ module tb_video_diag;
   .filtered_packets(mac_filtered_packets),.storage_drops(mac_storage_drops),.status());
  gmii_fcs_monitor gated_fcs(.clk(pc_clk),.rst_n,.data(parser_data),.valid(parser_valid),.error(parser_error),
   .good_count(),.bad_count(gated_fcs_bad),.malformed_count(gated_fcs_malformed),.packet_good());
- pc_video_udp_rx #(.H_ACTIVE(1280),.V_ACTIVE(4),.MAX_PAYLOAD(1400)) parser(.clk(pc_clk),.rst_n,
+ pc_video_udp_rx #(.LOCAL_IP(32'ha9fe5202),.BROADCAST_IP(32'ha9feffff),
+  .H_ACTIVE(WIDTH),.V_ACTIVE(HEIGHT),.MAX_PAYLOAD(PAYLOAD)) parser(.clk(pc_clk),.rst_n,
   .rx_data(parser_data),.rx_valid(parser_valid),.rx_error(parser_error),
   .w0_tuser(pfirst),.w0_tvalid(pvalid),.w0_tdata(pdata),.w0_tlast(plast),
   .frame_start_pulse(start_pulse),.frame_done_pulse(done_pulse),.frame_bad_pulse(bad_pulse),
@@ -93,12 +97,18 @@ module tb_video_diag;
   .r0_frame_sequence_valid(r0_sequence_valid),.r0_frame_sequence(r0_sequence),.tx_init_done(1'b1),.init_fail(1'b0));
  integer clean=0,bad=0,aborts=0,acks=0,overflows=0,aw=0,bt=0,be=0,nt=0,nd=0,takes=0;
  integer expected_frame=0,read_index=0;
+ integer trace_file,boundary_aw=0,injected_aw=0;reg normal_phase=0;
+ reg aw_stalled=0,w_stalled=0;reg[29:0]held_aw;reg[7:0]held_len;
+ reg[255:0]held_data;reg[31:0]held_strb;reg held_last;
  reg lastabort=0,lastack=0,lastbusy=0;
  always @(posedge pc_clk)if(rst_n)begin
   if(admission.abort_pending&&!admission.aborted&&slot_ready)$fatal(1,"slot reused before real abort ACK");
   if(admission.abort_pending&&wvalid)$fatal(1,"pixels admitted during abort");
   if(abort_toggle!=lastabort)aborts++;lastabort=abort_toggle;
   if(overflow)overflows++;
+  if(overflow || abort_toggle!=lastabort || (pvalid&&pc_pixel_count>=5700&&pc_pixel_count<=6460))
+   $fdisplay(trace_file,"%0t,PC,pixel=%0d,full=%b,gate=%h,input=%h,abort=%b,ack=%b",$time,pc_pixel_count,overflow,pc_gate_debug,w0_input_debug,abort_toggle,abort_ack);
+  if(memory.u_ddr.g_w0_enabled.u_W0FIFO_VIDEO.O_W0_tready!==1'b1)$fatal(1,"fixed-ready contract changed");
  end
  always @(posedge ui_clk)if(rst_n)begin
   if(wdone)begin
@@ -107,8 +117,21 @@ module tb_video_diag;
    if(werror)bad++;else clean++;
   end
   if(abort_ack!=lastack)acks++;lastack=abort_ack;
-  if(memory.awvalid&&memory.awready&&diag_w0_native[4])aw++;
-  if(memory.bvalid&&memory.bready&&diag_w0_native[4])begin bt++;if(memory.bresp)be++;end
+  if(aw_stalled&&(!memory.awvalid||memory.awaddr!==held_aw||memory.awlen!==held_len))$fatal(1,"AW changed under backpressure");
+  if(w_stalled&&(!memory.wvalid||memory.wdata!==held_data||memory.wstrb!==held_strb||memory.wlast!==held_last))$fatal(1,"W changed under backpressure");
+  aw_stalled=memory.awvalid&&!memory.awready;held_aw=memory.awaddr;held_len=memory.awlen;
+  w_stalled=memory.wvalid&&!memory.wready;held_data=memory.wdata;held_strb=memory.wstrb;held_last=memory.wlast;
+  if(memory.awvalid&&memory.awready&&diag_w0_native[4])begin
+   if(inject&&memory.aw_count%8==2)injected_aw++;
+   if(normal_phase)begin
+    if(memory.awaddr!==30'((aw/AW_PER_FRAME)*'h1000000+(aw%AW_PER_FRAME)*512))$fatal(1,"noncontiguous W0 AW n=%0d addr=%h",aw,memory.awaddr);
+    if(aw%AW_PER_FRAME>=40&&aw%AW_PER_FRAME<55)boundary_aw++;
+   end
+   $fdisplay(trace_file,"%0t,AW,index=%0d,addr=%h,len=%0d,desc=%0d,native=%0d,state=%h,flags=%h",$time,aw,memory.awaddr,memory.awlen,nd,nt,w0_state_debug,diag_w0_native);aw++;
+  end
+  if(memory.bvalid&&memory.bready&&diag_w0_native[4])begin
+   $fdisplay(trace_file,"%0t,B,index=%0d,resp=%b,desc=%0d,state=%h",$time,bt,memory.bresp,nd,w0_state_debug);bt++;if(memory.bresp)be++;
+  end
   if(diag_w0_native[0])nt++;
   if(diag_w0_native[4]&&lastbusy&&!diag_w0_native[2])nd++;
   lastbusy=diag_w0_native[2];
@@ -165,6 +188,7 @@ module tb_video_diag;
    repeat(20)@(negedge ui_clk);
    clean=0;bad=0;aborts=0;acks=0;overflows=0;aw=0;bt=0;be=0;nt=0;nd=0;takes=0;
    lastabort=0;lastack=0;lastbusy=0;read_index=0;
+   aw_stalled=0;w_stalled=0;injected_aw=0;
    rst_n=1;repeat(40)@(negedge pc_clk);
   end
  endtask
@@ -173,57 +197,64 @@ module tb_video_diag;
  endfunction
  reg [7:0] packet[0:1500];
  task send_packet(input integer f,input integer p,input bit corrupt);
-  reg [31:0] crc;reg [15:0] v;
+  reg [31:0] crc;reg [15:0] v;integer bytes,body,total,iplen,udplen;
   begin
-   for(integer i=0;i<1346;i++)packet[i]=0;
+   bytes=(p==PACKETS-1)?PIXELS*2-p*PAYLOAD:PAYLOAD;
+   body=62+bytes;total=body+4;iplen=48+bytes;udplen=28+bytes;
+   for(integer i=0;i<total;i++)packet[i]=0;
    for(integer i=0;i<6;i++)packet[i]=255;
-   packet[6]=2;packet[12]=8;packet[14]='h45;packet[16]=5;packet[17]='h30;packet[22]=64;packet[23]=17;
-   packet[30]=192;packet[31]=168;packet[32]=137;packet[33]=2;
-   packet[36]='h13;packet[37]='h88;packet[38]=5;packet[39]=28;
+   packet[6]=2;packet[12]=8;packet[14]='h45;packet[16]=8'(iplen>>8);packet[17]=8'(iplen);packet[22]=64;packet[23]=17;
+   packet[30]=169;packet[31]=254;packet[32]=82;packet[33]=2;
+   packet[36]='h13;packet[37]='h88;packet[38]=8'(udplen>>8);packet[39]=8'(udplen);
    packet[42]="C";packet[43]="A";packet[44]="M";packet[45]="0";
    packet[46]=8'(f>>24);packet[47]=8'(f>>16);packet[48]=8'(f>>8);packet[49]=8'(f);
-   packet[50]=0;packet[51]=8'(p);packet[52]=0;packet[53]=8;
-   packet[54]=5;packet[55]=0;packet[56]=0;packet[57]=4;packet[58]=1;packet[60]=5;packet[61]=0;
-   for(integer i=0;i<640;i++)begin v=pixel565(f,p*640+i);packet[62+i*2]=v[15:8];packet[63+i*2]=v[7:0];end
-   crc='1;for(integer i=0;i<1342;i++)crc=crc_byte(crc,packet[i]);crc=~crc;
-   for(integer i=0;i<4;i++)packet[1342+i]=crc[8*i+:8];
+   packet[50]=8'(p>>8);packet[51]=8'(p);packet[52]=8'(PACKETS>>8);packet[53]=8'(PACKETS);
+   packet[54]=8'(WIDTH>>8);packet[55]=8'(WIDTH);packet[56]=8'(HEIGHT>>8);packet[57]=8'(HEIGHT);packet[58]=1;
+   packet[60]=8'(bytes>>8);packet[61]=8'(bytes);
+   for(integer i=0;i<bytes/2;i++)begin v=pixel565(f,p*(PAYLOAD/2)+i);packet[62+i*2]=v[15:8];packet[63+i*2]=v[7:0];end
+   crc='1;for(integer i=0;i<body;i++)crc=crc_byte(crc,packet[i]);crc=~crc;
+   for(integer i=0;i<4;i++)packet[body+i]=crc[8*i+:8];
    if(corrupt)packet[100]=packet[100]^1;
    for(integer i=0;i<8;i++)begin @(negedge rx_clk);rx_valid=1;rx_data=i==7?'hd5:'h55;end
-   for(integer i=0;i<1346;i++)begin @(negedge rx_clk);rx_data=packet[i];end
+   for(integer i=0;i<total;i++)begin @(negedge rx_clk);rx_data=packet[i];end
    @(negedge rx_clk);rx_valid=0;
-   repeat(30)@(negedge rx_clk);
+   // Actual sender uses a20us packet period, including the wire frame.
+   repeat(2500-total-8)@(negedge rx_clk);
   end
  endtask
  task send_frame(input integer f,input integer missing,input integer corrupted);
-  begin for(integer p=0;p<8;p++)if(p!=missing)send_packet(f,p,p==corrupted);
+  begin for(integer p=0;p<PACKETS;p++)if(p!=missing)send_packet(f,p,p==corrupted);
    repeat(4500)@(negedge pc_clk);end
  endtask
  task read_frame(input integer f);
   begin
    expected_frame=f;read_index=0;
    @(negedge pix_clk);r0_request=1;repeat(12)@(negedge pix_clk);r0_request=0;
-   while(read_index<5120)begin @(negedge pix_clk);r0_ready=(read_index%11!=3)||($time%3==0);end
+   while(read_index<PIXELS)begin @(negedge pix_clk);r0_ready=(read_index%11!=3)||($time%3==0);end
    @(negedge pix_clk);r0_ready=0;
   end
  endtask
  integer fd;
  initial begin
   snapshot_file=$fopen("snapshots_uart.txt","w");
+  trace_file=$fopen("boundary_transactions.csv","w");
+  normal_phase=1;
   reset_case();send_frame(1,-1,-1);wait(clean==1);read_frame(1);snapshot();
-  if(snap[0][3]!=10832||snap[0][4]!=8||snap[1][16]!=8||snap[1][17]!=5120||
-     snap[1][3]!=1||snap[1][4]!=0||snap[1][5]!=1||snap[1][6]!=5120||nt!=640||aw!=40||bt!=40||be!=0||takes!=5120)
+  if(snap[0][3]!=PIXELS*2+PACKETS*74||snap[0][4]!=PACKETS||snap[1][16]!=PACKETS||snap[1][17]!=PIXELS||
+     snap[1][3]!=1||snap[1][4]!=0||snap[1][5]!=1||snap[1][6]!=PIXELS||nt!=PIXELS/8||aw!=AW_PER_FRAME||bt!=AW_PER_FRAME||be!=0||takes!=PIXELS||nd!=20||boundary_aw!=15)
    $fatal(1,"normal coverage");
-  $display("VIDEO_DIAG_NORMAL_PASS pixels=5120 packets=8 W0_native=640 AXI_AW_B=40 R0_take=5120");
+  $display("VIDEO_DIAG_NORMAL_PASS pixels=12800 packets=19 payload=1400 W0_native=1600 AXI_AW_B=100 descriptors=20 R0_take=12800 boundary_AW=15");
   send_frame(8,-1,-1);wait(clean==2);read_frame(8);snapshot();
-  if(aw!=80||bt!=80||nt!=1280||takes!=10240||snap[2][13]!==32'h01000000||snap[3][7]!==32'd2)
+  if(aw!=200||bt!=200||nt!=3200||takes!=25600||boundary_aw!=30||snap[2][13]!==32'h01000000||snap[3][7]!==32'd2)
    $fatal(1,"second bank or snapshot continuity");
-  $display("VIDEO_DIAG_SECOND_FRAME_PASS bank=1 W0_address=01000000 sequence=2 total_R0_take=10240");
+  $display("VIDEO_DIAG_SECOND_FRAME_PASS bank=1 W0_address=01000000 sequence=2 total_R0_take=25600");
+  normal_phase=0;
   reset_case();send_frame(2,3,-1);snapshot();
   if(clean||bad||aborts!=1||acks!=1||snap[1][4]==0||snap[0][10]!=0||snap[0][8]!=0)$fatal(1,"loss diagnosis");
   $display("VIDEO_DIAG_LOSS_PASS abort=%0d ack=%0d clean=%0d raw_FCS_bad=%0d",aborts,acks,clean,snap[0][8]);
   send_frame(3,-1,-1);wait(clean==1);read_frame(3);snapshot();
-  if(aborts!=1||acks!=1||takes!=5120)$fatal(1,"abort recovery");
-  $display("VIDEO_DIAG_ABORT_RECOVERY_PASS clean=1 R0_take=5120");
+  if(aborts!=1||acks!=1||takes!=PIXELS)$fatal(1,"abort recovery");
+  $display("VIDEO_DIAG_ABORT_RECOVERY_PASS clean=1 R0_take=12800");
   reset_case();send_frame(4,-1,3);snapshot();
   if(clean||aborts!=1||acks!=1||snap[0][8]!=1||snap[1][22]!=1||snap[1][4]==0)$fatal(1,"FCS diagnosis raw=%0d filtered=%0d",snap[0][8],snap[1][22]);
   $display("VIDEO_DIAG_FCS_PASS raw_bad=1 slot_filtered=1 parser_gap=1 abort_ack=1 clean=0");
@@ -236,12 +267,13 @@ module tb_video_diag;
   if(clean||overflows==0||aborts!=1||acks!=1)$fatal(1,"overflow diagnosis");
   $display("VIDEO_DIAG_OVERFLOW_PASS overflow_cycles=%0d abort=1 ack=1 clean=0",overflows);
   send_frame(6,-1,-1);wait(clean==1);read_frame(6);snapshot();
-  $display("VIDEO_DIAG_OVERFLOW_RECOVERY_PASS clean=1 R0_take=5120");
+  $display("VIDEO_DIAG_OVERFLOW_RECOVERY_PASS clean=1 R0_take=12800");
   reset_case();inject=1;send_frame(7,-1,-1);wait(bad==1);
   @(negedge pix_clk);r0_request=1;repeat(12)@(negedge pix_clk);r0_request=0;
   repeat(200)@(negedge pix_clk);snapshot();
-  if(clean||bad!=1||be!=5||takes||snap[2][2]==0)$fatal(1,"BRESP diagnosis clean=%0d bad=%0d Be=%0d take=%0d",clean,bad,be,takes);
-  $display("VIDEO_DIAG_BRESP_PASS failed_frame=1 AXI_B_errors=5 clean=0 R0_take=0");
+  if(clean||bad!=1||be!=injected_aw||injected_aw==0||aw!=AW_PER_FRAME||bt!=AW_PER_FRAME||takes||snap[2][2]==0)
+   $fatal(1,"BRESP diagnosis clean=%0d bad=%0d Be=%0d injectedAW=%0d take=%0d",clean,bad,be,injected_aw,takes);
+  $display("VIDEO_DIAG_BRESP_PASS failed_frame=1 AXI_B_errors=%0d independently_injectedAW=%0d clean=0 R0_take=0",be,injected_aw);
   reset_case();@(negedge rx_clk);rx_run=0;cpu_read('h800,rv);
   // A read of the trigger during acquisition must not issue another request.
   cpu_read('h800,rv);cpu_read('h808,rv);
@@ -262,7 +294,8 @@ module tb_video_diag;
   $display("VIDEO_DIAG_TIMEOUT_PASS missing_rx_mask=1 invalid_reads_zero=1 late_ack_failstop=1");
   $display("VIDEO_DIAG_SUITE_PASS real_packet_FCS_admission_W0_AXI_DDR_R0_MMIO=1");
   $fclose(snapshot_file);
+  $fclose(trace_file);
   fd=$fopen("tb_video_diag.done","w");$fdisplay(fd,"tb_video_diag_PASS");$fclose(fd);$finish;
  end
- initial begin #6000000;$fatal(1,"bounded watchdog W0=%h gate=%h clean=%0d bad=%0d abort=%0d ack=%0d",w0_state_debug,pc_gate_debug,clean,bad,aborts,acks);end
+ initial begin #12000000;$fatal(1,"bounded watchdog W0=%h gate=%h clean=%0d bad=%0d abort=%0d ack=%0d",w0_state_debug,pc_gate_debug,clean,bad,aborts,acks);end
 endmodule
