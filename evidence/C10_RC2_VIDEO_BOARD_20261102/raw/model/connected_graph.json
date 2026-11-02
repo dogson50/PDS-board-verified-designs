@@ -1,0 +1,3990 @@
+{
+  "schema": 2,
+  "revision": "q7_hw_input_round_nearest_v1",
+  "oracle_tensors": [
+    {
+      "key": "top0",
+      "upstream": "model.0",
+      "occurrence": 0,
+      "bytes": 1638400
+    },
+    {
+      "key": "top1",
+      "upstream": "model.1",
+      "occurrence": 0,
+      "bytes": 819200
+    },
+    {
+      "key": "top2.cv1",
+      "upstream": "model.2.cv1",
+      "occurrence": 0,
+      "bytes": 819200
+    },
+    {
+      "key": "top2.b0.cv1",
+      "upstream": "model.2.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top2.b0.cv2",
+      "upstream": "model.2.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top2.b0.add",
+      "upstream": "model.2.m.0",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top2.cv2",
+      "upstream": "model.2.cv2",
+      "occurrence": 0,
+      "bytes": 819200
+    },
+    {
+      "key": "top3",
+      "upstream": "model.3",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top4.cv1",
+      "upstream": "model.4.cv1",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top4.b0.cv1",
+      "upstream": "model.4.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.b0.cv2",
+      "upstream": "model.4.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.b0.add",
+      "upstream": "model.4.m.0",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.b1.cv1",
+      "upstream": "model.4.m.1.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.b1.cv2",
+      "upstream": "model.4.m.1.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.b1.add",
+      "upstream": "model.4.m.1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top4.cv2",
+      "upstream": "model.4.cv2",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top5",
+      "upstream": "model.5",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top6.cv1",
+      "upstream": "model.6.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top6.b0.cv1",
+      "upstream": "model.6.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.b0.cv2",
+      "upstream": "model.6.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.b0.add",
+      "upstream": "model.6.m.0",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.b1.cv1",
+      "upstream": "model.6.m.1.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.b1.cv2",
+      "upstream": "model.6.m.1.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.b1.add",
+      "upstream": "model.6.m.1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top6.cv2",
+      "upstream": "model.6.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top7",
+      "upstream": "model.7",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top8.cv1",
+      "upstream": "model.8.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top8.b0.cv1",
+      "upstream": "model.8.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top8.b0.cv2",
+      "upstream": "model.8.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top8.b0.add",
+      "upstream": "model.8.m.0",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top8.cv2",
+      "upstream": "model.8.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top9.cv1",
+      "upstream": "model.9.cv1",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top9.pool0",
+      "upstream": "model.9.m",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top9.pool1",
+      "upstream": "model.9.m",
+      "occurrence": 1,
+      "bytes": 51200
+    },
+    {
+      "key": "top9.pool2",
+      "upstream": "model.9.m",
+      "occurrence": 2,
+      "bytes": 51200
+    },
+    {
+      "key": "top9.cv2",
+      "upstream": "model.9.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top10.up",
+      "upstream": "model.10",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top12.cv1",
+      "upstream": "model.12.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top12.b0.cv1",
+      "upstream": "model.12.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top12.b0.cv2",
+      "upstream": "model.12.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top12.cv2",
+      "upstream": "model.12.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top13.up",
+      "upstream": "model.13",
+      "occurrence": 0,
+      "bytes": 819200
+    },
+    {
+      "key": "top15.cv1",
+      "upstream": "model.15.cv1",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top15.b0.cv1",
+      "upstream": "model.15.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top15.b0.cv2",
+      "upstream": "model.15.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top15.cv2",
+      "upstream": "model.15.cv2",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "top16",
+      "upstream": "model.16",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top18.cv1",
+      "upstream": "model.18.cv1",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top18.b0.cv1",
+      "upstream": "model.18.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top18.b0.cv2",
+      "upstream": "model.18.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top18.cv2",
+      "upstream": "model.18.cv2",
+      "occurrence": 0,
+      "bytes": 204800
+    },
+    {
+      "key": "top19",
+      "upstream": "model.19",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top21.cv1",
+      "upstream": "model.21.cv1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "top21.b0.cv1",
+      "upstream": "model.21.m.0.cv1",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top21.b0.cv2",
+      "upstream": "model.21.m.0.cv2",
+      "occurrence": 0,
+      "bytes": 51200
+    },
+    {
+      "key": "top21.cv2",
+      "upstream": "model.21.cv2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "d0.box0",
+      "upstream": "model.22.cv2.0.0",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "d0.box1",
+      "upstream": "model.22.cv2.0.1",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "d0.box",
+      "upstream": "model.22.cv2.0.2",
+      "occurrence": 0,
+      "bytes": 409600
+    },
+    {
+      "key": "d0.cls0",
+      "upstream": "model.22.cv3.0.0",
+      "occurrence": 0,
+      "bytes": 512000
+    },
+    {
+      "key": "d0.cls1",
+      "upstream": "model.22.cv3.0.1",
+      "occurrence": 0,
+      "bytes": 512000
+    },
+    {
+      "key": "d0.cls",
+      "upstream": "model.22.cv3.0.2",
+      "occurrence": 0,
+      "bytes": 512000
+    },
+    {
+      "key": "d1.box0",
+      "upstream": "model.22.cv2.1.0",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "d1.box1",
+      "upstream": "model.22.cv2.1.1",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "d1.box",
+      "upstream": "model.22.cv2.1.2",
+      "occurrence": 0,
+      "bytes": 102400
+    },
+    {
+      "key": "d1.cls0",
+      "upstream": "model.22.cv3.1.0",
+      "occurrence": 0,
+      "bytes": 128000
+    },
+    {
+      "key": "d1.cls1",
+      "upstream": "model.22.cv3.1.1",
+      "occurrence": 0,
+      "bytes": 128000
+    },
+    {
+      "key": "d1.cls",
+      "upstream": "model.22.cv3.1.2",
+      "occurrence": 0,
+      "bytes": 128000
+    },
+    {
+      "key": "d2.box0",
+      "upstream": "model.22.cv2.2.0",
+      "occurrence": 0,
+      "bytes": 25600
+    },
+    {
+      "key": "d2.box1",
+      "upstream": "model.22.cv2.2.1",
+      "occurrence": 0,
+      "bytes": 25600
+    },
+    {
+      "key": "d2.box",
+      "upstream": "model.22.cv2.2.2",
+      "occurrence": 0,
+      "bytes": 25600
+    },
+    {
+      "key": "d2.cls0",
+      "upstream": "model.22.cv3.2.0",
+      "occurrence": 0,
+      "bytes": 32000
+    },
+    {
+      "key": "d2.cls1",
+      "upstream": "model.22.cv3.2.1",
+      "occurrence": 0,
+      "bytes": 32000
+    },
+    {
+      "key": "d2.cls",
+      "upstream": "model.22.cv3.2.2",
+      "occurrence": 0,
+      "bytes": 32000
+    }
+  ],
+  "post_reference": {
+    "positions": 8400,
+    "candidates": 28,
+    "pre_nms": 28,
+    "kept": 4,
+    "pairs": 41,
+    "signature": 1797171503,
+    "checksum": 579111,
+    "detections": [
+      {
+        "x1": 200,
+        "y1": 271,
+        "x2": 267,
+        "y2": 444,
+        "score": 57723,
+        "cls": 0,
+        "anchor": 7294
+      },
+      {
+        "x1": 260,
+        "y1": 273,
+        "x2": 300,
+        "y2": 424,
+        "score": 42687,
+        "cls": 0,
+        "anchor": 7217
+      },
+      {
+        "x1": 194,
+        "y1": 216,
+        "x2": 455,
+        "y2": 384,
+        "score": 38840,
+        "cls": 5,
+        "anchor": 8210
+      },
+      {
+        "x1": 410,
+        "y1": 281,
+        "x2": 455,
+        "y2": 429,
+        "score": 34813,
+        "cls": 0,
+        "anchor": 7347
+      }
+    ]
+  },
+  "model": "YOLOv8n",
+  "ultralytics": "8.0.196",
+  "model_sha256": "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95",
+  "input_sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63",
+  "input_contract": {
+    "camera_shape": [
+      720,
+      1280,
+      3
+    ],
+    "camera_addr": 41943040,
+    "resize_shape": [
+      360,
+      640
+    ],
+    "pad_top": 140,
+    "resize_in_frame": true,
+    "source": "bus.jpg",
+    "letterbox": [
+      640,
+      640
+    ],
+    "q_scale": "1/128",
+    "prepared_input_preloaded": false,
+    "raw_input_addr": 37748736,
+    "raw_input_bytes": 1228800,
+    "raw_input_stride": 1920,
+    "input_addr": 4194304,
+    "input_bytes": 6553600
+  },
+  "quantization": {
+    "activation_scale": "1/8",
+    "weight_scale": "2^weight_exp (per layer)",
+    "bias_q": "round(fused_bias*2^(input_exp+weight_exp))+2^(shift-1)",
+    "requant": "shift=input_exp+weight_exp-3; floor shift with folded nearest/+infinity offset; int8 saturation",
+    "silu": "uint8 two-complement index table; golden uses direct SiLU mathematics",
+    "input_exp": 7,
+    "activation_exp": 3
+  },
+  "memory": {
+    "mem_bytes": 134217728,
+    "feature_end": 35662336,
+    "weight_base": 67108864,
+    "bias_base": 114294784,
+    "bias_end": 114320960,
+    "panel": 50331648
+  },
+  "ops": [
+    {
+      "kind": 1,
+      "id": 0,
+      "h": 320,
+      "w": 320,
+      "src_h": 640,
+      "src_w": 640,
+      "cin": 3,
+      "cout": 16,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        4194304,
+        0,
+        0,
+        0
+      ],
+      "segs": 1,
+      "offs": 0,
+      "src1": 0,
+      "dst": 18088192,
+      "weight": 67108864,
+      "bias": 114294784,
+      "shift": 6,
+      "bytes": 1638400,
+      "hash": 855105819,
+      "gold_offset": 6553600,
+      "name": "top0",
+      "source_views": {
+        "h": 640,
+        "w": 640,
+        "c": 3,
+        "segments": [
+          {
+            "tensor": "input",
+            "groups": 1,
+            "offset": 0,
+            "base": 4194304
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 1,
+      "h": 160,
+      "w": 160,
+      "src_h": 320,
+      "src_w": 320,
+      "cin": 16,
+      "cout": 32,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        18088192,
+        0,
+        0,
+        0
+      ],
+      "segs": 1,
+      "offs": 0,
+      "src1": 0,
+      "dst": 19726848,
+      "weight": 67239936,
+      "bias": 114295040,
+      "shift": 5,
+      "bytes": 819200,
+      "hash": 567157368,
+      "gold_offset": 8192000,
+      "name": "top1",
+      "source_views": {
+        "h": 320,
+        "w": 320,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top0",
+            "groups": 1,
+            "offset": 0,
+            "base": 18088192
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 2,
+      "h": 160,
+      "w": 160,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 32,
+      "cout": 32,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        19726848,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 20546304,
+      "weight": 67502080,
+      "bias": 114295296,
+      "shift": 6,
+      "bytes": 819200,
+      "hash": 4116409072,
+      "gold_offset": 9011200,
+      "name": "top2.cv1",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top1",
+            "groups": 2,
+            "offset": 0,
+            "base": 19726848
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 3,
+      "h": 160,
+      "w": 160,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 16,
+      "cout": 16,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        20546304,
+        0,
+        0,
+        0
+      ],
+      "segs": 1,
+      "offs": 1,
+      "src1": 0,
+      "dst": 21365760,
+      "weight": 67764224,
+      "bias": 114295552,
+      "shift": 5,
+      "bytes": 409600,
+      "hash": 1832569386,
+      "gold_offset": 9830400,
+      "name": "top2.b0.cv1",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 4,
+      "h": 160,
+      "w": 160,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 16,
+      "cout": 16,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        21365760,
+        0,
+        0,
+        0
+      ],
+      "segs": 1,
+      "offs": 0,
+      "src1": 0,
+      "dst": 21775616,
+      "weight": 67895296,
+      "bias": 114295808,
+      "shift": 7,
+      "bytes": 409600,
+      "hash": 698478855,
+      "gold_offset": 10240000,
+      "name": "top2.b0.cv2",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.b0.cv1",
+            "groups": 1,
+            "offset": 0,
+            "base": 21365760
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 5,
+      "h": 160,
+      "w": 160,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 16,
+      "cout": 16,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        20955904,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 21775616,
+      "dst": 22185472,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 409600,
+      "hash": 4180997708,
+      "gold_offset": 10649600,
+      "name": "top2.b0.add",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 160,
+        "w": 160,
+        "c": 16,
+        "segments": [
+          {
+            "tensor": "top2.b0.cv2",
+            "groups": 1,
+            "offset": 0,
+            "base": 21775616
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 6,
+      "h": 160,
+      "w": 160,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 48,
+      "cout": 32,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        20546304,
+        20546304,
+        22185472,
+        0
+      ],
+      "segs": 65793,
+      "offs": 256,
+      "src1": 0,
+      "dst": 22595328,
+      "weight": 68026368,
+      "bias": 114296064,
+      "shift": 6,
+      "bytes": 819200,
+      "hash": 1092653960,
+      "gold_offset": 11059200,
+      "name": "top2.cv2",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 48,
+        "segments": [
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 0,
+            "base": 20546304
+          },
+          {
+            "tensor": "top2.cv1",
+            "groups": 1,
+            "offset": 1,
+            "base": 20546304
+          },
+          {
+            "tensor": "top2.b0.add",
+            "groups": 1,
+            "offset": 0,
+            "base": 22185472
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 7,
+      "h": 80,
+      "w": 80,
+      "src_h": 160,
+      "src_w": 160,
+      "cin": 32,
+      "cout": 64,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        22595328,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 23414784,
+      "weight": 68288512,
+      "bias": 114296320,
+      "shift": 7,
+      "bytes": 409600,
+      "hash": 1407576239,
+      "gold_offset": 11878400,
+      "name": "top3",
+      "source_views": {
+        "h": 160,
+        "w": 160,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top2.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 22595328
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 8,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        23414784,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 23824640,
+      "weight": 68812800,
+      "bias": 114296576,
+      "shift": 6,
+      "bytes": 409600,
+      "hash": 1778738305,
+      "gold_offset": 12288000,
+      "name": "top4.cv1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top3",
+            "groups": 4,
+            "offset": 0,
+            "base": 23414784
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 9,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        23824640,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 2,
+      "src1": 0,
+      "dst": 24234496,
+      "weight": 69337088,
+      "bias": 114296832,
+      "shift": 7,
+      "bytes": 204800,
+      "hash": 3392426718,
+      "gold_offset": 12697600,
+      "name": "top4.b0.cv1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 10,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        24234496,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 24439552,
+      "weight": 69599232,
+      "bias": 114297088,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 393614698,
+      "gold_offset": 12902400,
+      "name": "top4.b0.cv2",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 24234496
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 11,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        24029440,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 24439552,
+      "dst": 24644608,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 204800,
+      "hash": 1503328467,
+      "gold_offset": 13107200,
+      "name": "top4.b0.add",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 24439552
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 12,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        24644608,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 24849664,
+      "weight": 69861376,
+      "bias": 114297344,
+      "shift": 7,
+      "bytes": 204800,
+      "hash": 2896692700,
+      "gold_offset": 13312000,
+      "name": "top4.b1.cv1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 13,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        24849664,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 25054720,
+      "weight": 70123520,
+      "bias": 114297600,
+      "shift": 5,
+      "bytes": 204800,
+      "hash": 1726137867,
+      "gold_offset": 13516800,
+      "name": "top4.b1.cv2",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b1.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 24849664
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 14,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        24644608,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 25054720,
+      "dst": 25259776,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 204800,
+      "hash": 1192546611,
+      "gold_offset": 13721600,
+      "name": "top4.b1.add",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top4.b1.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 25054720
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 15,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 128,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        23824640,
+        23824640,
+        24644608,
+        25259776
+      ],
+      "segs": 33686018,
+      "offs": 512,
+      "src1": 0,
+      "dst": 25464832,
+      "weight": 70385664,
+      "bias": 114297856,
+      "shift": 7,
+      "bytes": 409600,
+      "hash": 3880558124,
+      "gold_offset": 13926400,
+      "name": "top4.cv2",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 23824640
+          },
+          {
+            "tensor": "top4.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 23824640
+          },
+          {
+            "tensor": "top4.b0.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 24644608
+          },
+          {
+            "tensor": "top4.b1.add",
+            "groups": 2,
+            "offset": 0,
+            "base": 25259776
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 16,
+      "h": 40,
+      "w": 40,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 128,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        25464832,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 25874688,
+      "weight": 70909952,
+      "bias": 114298112,
+      "shift": 7,
+      "bytes": 204800,
+      "hash": 891328394,
+      "gold_offset": 14336000,
+      "name": "top5",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top4.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 25464832
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 17,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        25874688,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 26079744,
+      "weight": 71958528,
+      "bias": 114298624,
+      "shift": 5,
+      "bytes": 204800,
+      "hash": 130280215,
+      "gold_offset": 14540800,
+      "name": "top6.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top5",
+            "groups": 8,
+            "offset": 0,
+            "base": 25874688
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 18,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        26079744,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 4,
+      "src1": 0,
+      "dst": 26284800,
+      "weight": 73007104,
+      "bias": 114299136,
+      "shift": 6,
+      "bytes": 102400,
+      "hash": 2536019024,
+      "gold_offset": 14745600,
+      "name": "top6.b0.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 19,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        26284800,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 26387456,
+      "weight": 73531392,
+      "bias": 114299392,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 3485256226,
+      "gold_offset": 14848000,
+      "name": "top6.b0.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26284800
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 20,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        26182144,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 26387456,
+      "dst": 26490112,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 102400,
+      "hash": 4005599927,
+      "gold_offset": 14950400,
+      "name": "top6.b0.add",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 26387456
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 21,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        26490112,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 26592768,
+      "weight": 74055680,
+      "bias": 114299648,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 2645890115,
+      "gold_offset": 15052800,
+      "name": "top6.b1.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 22,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        26592768,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 26695424,
+      "weight": 74579968,
+      "bias": 114299904,
+      "shift": 5,
+      "bytes": 102400,
+      "hash": 1476382758,
+      "gold_offset": 15155200,
+      "name": "top6.b1.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b1.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26592768
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 23,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        26490112,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 26695424,
+      "dst": 26798080,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 102400,
+      "hash": 813873168,
+      "gold_offset": 15257600,
+      "name": "top6.b1.add",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top6.b1.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 26695424
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 24,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 256,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        26079744,
+        26079744,
+        26490112,
+        26798080
+      ],
+      "segs": 67372036,
+      "offs": 1024,
+      "src1": 0,
+      "dst": 26900736,
+      "weight": 75104256,
+      "bias": 114300160,
+      "shift": 7,
+      "bytes": 204800,
+      "hash": 225203069,
+      "gold_offset": 15360000,
+      "name": "top6.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 26079744
+          },
+          {
+            "tensor": "top6.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 26079744
+          },
+          {
+            "tensor": "top6.b0.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26490112
+          },
+          {
+            "tensor": "top6.b1.add",
+            "groups": 4,
+            "offset": 0,
+            "base": 26798080
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 25,
+      "h": 20,
+      "w": 20,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 256,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        26900736,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27105792,
+      "weight": 76152832,
+      "bias": 114300672,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 2554879692,
+      "gold_offset": 15564800,
+      "name": "top7",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top6.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 26900736
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 26,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 256,
+      "cout": 256,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27105792,
+        0,
+        0,
+        0
+      ],
+      "segs": 16,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27208448,
+      "weight": 78249984,
+      "bias": 114301696,
+      "shift": 6,
+      "bytes": 102400,
+      "hash": 976220287,
+      "gold_offset": 15667200,
+      "name": "top8.cv1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top7",
+            "groups": 16,
+            "offset": 0,
+            "base": 27105792
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 27,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27208448,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 8,
+      "src1": 0,
+      "dst": 27311104,
+      "weight": 80347136,
+      "bias": 114302720,
+      "shift": 7,
+      "bytes": 51200,
+      "hash": 4286124399,
+      "gold_offset": 15769600,
+      "name": "top8.b0.cv1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 28,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27311104,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27362560,
+      "weight": 81395712,
+      "bias": 114303232,
+      "shift": 6,
+      "bytes": 51200,
+      "hash": 2089098791,
+      "gold_offset": 15820800,
+      "name": "top8.b0.cv2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.b0.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27311104
+          }
+        ]
+      }
+    },
+    {
+      "kind": 2,
+      "id": 29,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 0,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        27259648,
+        0,
+        0,
+        0
+      ],
+      "segs": 0,
+      "offs": 0,
+      "src1": 27362560,
+      "dst": 27414016,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 51200,
+      "hash": 707609425,
+      "gold_offset": 15872000,
+      "name": "top8.b0.add",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          }
+        ]
+      },
+      "source1_view": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top8.b0.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 27362560
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 30,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 384,
+      "cout": 256,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27208448,
+        27208448,
+        27414016,
+        0
+      ],
+      "segs": 526344,
+      "offs": 2048,
+      "src1": 0,
+      "dst": 27465472,
+      "weight": 82444288,
+      "bias": 114303744,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 3807530765,
+      "gold_offset": 15923200,
+      "name": "top8.cv2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27208448
+          },
+          {
+            "tensor": "top8.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 27208448
+          },
+          {
+            "tensor": "top8.b0.add",
+            "groups": 8,
+            "offset": 0,
+            "base": 27414016
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 31,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 256,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27465472,
+        0,
+        0,
+        0
+      ],
+      "segs": 16,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27568128,
+      "weight": 84541440,
+      "bias": 114304768,
+      "shift": 6,
+      "bytes": 51200,
+      "hash": 479475473,
+      "gold_offset": 16025600,
+      "name": "top9.cv1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top8.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27465472
+          }
+        ]
+      }
+    },
+    {
+      "kind": 3,
+      "id": 32,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 5,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        27568128,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27619584,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 51200,
+      "hash": 3179347530,
+      "gold_offset": 16076800,
+      "name": "top9.pool0",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27568128
+          }
+        ]
+      }
+    },
+    {
+      "kind": 3,
+      "id": 33,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 5,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        27619584,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27671040,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 51200,
+      "hash": 346098367,
+      "gold_offset": 16128000,
+      "name": "top9.pool1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.pool0",
+            "groups": 8,
+            "offset": 0,
+            "base": 27619584
+          }
+        ]
+      }
+    },
+    {
+      "kind": 3,
+      "id": 34,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 5,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        27671040,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27722496,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 51200,
+      "hash": 2649157728,
+      "gold_offset": 16179200,
+      "name": "top9.pool2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top9.pool1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27671040
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 35,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 512,
+      "cout": 256,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27568128,
+        27619584,
+        27671040,
+        27722496
+      ],
+      "segs": 134744072,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27773952,
+      "weight": 85590016,
+      "bias": 114305280,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 1319554879,
+      "gold_offset": 16230400,
+      "name": "top9.cv2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 512,
+        "segments": [
+          {
+            "tensor": "top9.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27568128
+          },
+          {
+            "tensor": "top9.pool0",
+            "groups": 8,
+            "offset": 0,
+            "base": 27619584
+          },
+          {
+            "tensor": "top9.pool1",
+            "groups": 8,
+            "offset": 0,
+            "base": 27671040
+          },
+          {
+            "tensor": "top9.pool2",
+            "groups": 8,
+            "offset": 0,
+            "base": 27722496
+          }
+        ]
+      }
+    },
+    {
+      "kind": 4,
+      "id": 36,
+      "h": 40,
+      "w": 40,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 256,
+      "cout": 256,
+      "k": 0,
+      "stride": 2,
+      "activation": 0,
+      "src": [
+        27773952,
+        0,
+        0,
+        0
+      ],
+      "segs": 16,
+      "offs": 0,
+      "src1": 0,
+      "dst": 27876608,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 409600,
+      "hash": 1183396541,
+      "gold_offset": 16332800,
+      "name": "top10.up",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top9.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27773952
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 37,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 384,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        27876608,
+        26900736,
+        0,
+        0
+      ],
+      "segs": 2064,
+      "offs": 0,
+      "src1": 0,
+      "dst": 28286464,
+      "weight": 87687168,
+      "bias": 114306304,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 785797314,
+      "gold_offset": 16742400,
+      "name": "top12.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top10.up",
+            "groups": 16,
+            "offset": 0,
+            "base": 27876608
+          },
+          {
+            "tensor": "top6.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 26900736
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 38,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        28286464,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 4,
+      "src1": 0,
+      "dst": 28491520,
+      "weight": 88735744,
+      "bias": 114306816,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 2752473205,
+      "gold_offset": 16947200,
+      "name": "top12.b0.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 28286464
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 39,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        28491520,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 28594176,
+      "weight": 89260032,
+      "bias": 114307072,
+      "shift": 6,
+      "bytes": 102400,
+      "hash": 2695099307,
+      "gold_offset": 17049600,
+      "name": "top12.b0.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top12.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 28491520
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 40,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 192,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        28286464,
+        28286464,
+        28594176,
+        0
+      ],
+      "segs": 263172,
+      "offs": 1024,
+      "src1": 0,
+      "dst": 28696832,
+      "weight": 89784320,
+      "bias": 114307328,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 2273049544,
+      "gold_offset": 17152000,
+      "name": "top12.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 28286464
+          },
+          {
+            "tensor": "top12.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 28286464
+          },
+          {
+            "tensor": "top12.b0.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 28594176
+          }
+        ]
+      }
+    },
+    {
+      "kind": 4,
+      "id": 41,
+      "h": 80,
+      "w": 80,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 128,
+      "k": 0,
+      "stride": 2,
+      "activation": 0,
+      "src": [
+        28696832,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 28901888,
+      "weight": 0,
+      "bias": 0,
+      "shift": 0,
+      "bytes": 819200,
+      "hash": 2105343285,
+      "gold_offset": 17356800,
+      "name": "top13.up",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top12.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 28696832
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 42,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 192,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        28901888,
+        25464832,
+        0,
+        0
+      ],
+      "segs": 1032,
+      "offs": 0,
+      "src1": 0,
+      "dst": 29721344,
+      "weight": 90832896,
+      "bias": 114307840,
+      "shift": 6,
+      "bytes": 409600,
+      "hash": 1548045371,
+      "gold_offset": 18176000,
+      "name": "top15.cv1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top13.up",
+            "groups": 8,
+            "offset": 0,
+            "base": 28901888
+          },
+          {
+            "tensor": "top4.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 25464832
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 43,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        29721344,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 2,
+      "src1": 0,
+      "dst": 30131200,
+      "weight": 91357184,
+      "bias": 114308096,
+      "shift": 7,
+      "bytes": 204800,
+      "hash": 3915059261,
+      "gold_offset": 18585600,
+      "name": "top15.b0.cv1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 29721344
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 44,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        30131200,
+        0,
+        0,
+        0
+      ],
+      "segs": 2,
+      "offs": 0,
+      "src1": 0,
+      "dst": 30336256,
+      "weight": 91619328,
+      "bias": 114308352,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 4183478518,
+      "gold_offset": 18790400,
+      "name": "top15.b0.cv2",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 32,
+        "segments": [
+          {
+            "tensor": "top15.b0.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 30131200
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 45,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 96,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        29721344,
+        29721344,
+        30336256,
+        0
+      ],
+      "segs": 131586,
+      "offs": 512,
+      "src1": 0,
+      "dst": 30541312,
+      "weight": 91881472,
+      "bias": 114308608,
+      "shift": 6,
+      "bytes": 409600,
+      "hash": 3262042239,
+      "gold_offset": 18995200,
+      "name": "top15.cv2",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 96,
+        "segments": [
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 0,
+            "base": 29721344
+          },
+          {
+            "tensor": "top15.cv1",
+            "groups": 2,
+            "offset": 2,
+            "base": 29721344
+          },
+          {
+            "tensor": "top15.b0.cv2",
+            "groups": 2,
+            "offset": 0,
+            "base": 30336256
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 46,
+      "h": 40,
+      "w": 40,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        30541312,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 30951168,
+      "weight": 92405760,
+      "bias": 114308864,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 3947370363,
+      "gold_offset": 19404800,
+      "name": "top16",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 47,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 192,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        30951168,
+        28696832,
+        0,
+        0
+      ],
+      "segs": 2052,
+      "offs": 0,
+      "src1": 0,
+      "dst": 31053824,
+      "weight": 92930048,
+      "bias": 114309120,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 1247483313,
+      "gold_offset": 19507200,
+      "name": "top18.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top16",
+            "groups": 4,
+            "offset": 0,
+            "base": 30951168
+          },
+          {
+            "tensor": "top12.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 28696832
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 48,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31053824,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 4,
+      "src1": 0,
+      "dst": 31258880,
+      "weight": 93978624,
+      "bias": 114309632,
+      "shift": 7,
+      "bytes": 102400,
+      "hash": 1709982165,
+      "gold_offset": 19712000,
+      "name": "top18.b0.cv1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 31053824
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 49,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31258880,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 31361536,
+      "weight": 94502912,
+      "bias": 114309888,
+      "shift": 5,
+      "bytes": 102400,
+      "hash": 287509483,
+      "gold_offset": 19814400,
+      "name": "top18.b0.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top18.b0.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 31258880
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 50,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 192,
+      "cout": 128,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31053824,
+        31053824,
+        31361536,
+        0
+      ],
+      "segs": 263172,
+      "offs": 1024,
+      "src1": 0,
+      "dst": 31464192,
+      "weight": 95027200,
+      "bias": 114310144,
+      "shift": 6,
+      "bytes": 204800,
+      "hash": 3253976380,
+      "gold_offset": 19916800,
+      "name": "top18.cv2",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 192,
+        "segments": [
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 0,
+            "base": 31053824
+          },
+          {
+            "tensor": "top18.cv1",
+            "groups": 4,
+            "offset": 4,
+            "base": 31053824
+          },
+          {
+            "tensor": "top18.b0.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 31361536
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 51,
+      "h": 20,
+      "w": 20,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 128,
+      "k": 3,
+      "stride": 2,
+      "activation": 1,
+      "src": [
+        31464192,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 31669248,
+      "weight": 96075776,
+      "bias": 114310656,
+      "shift": 8,
+      "bytes": 51200,
+      "hash": 1268480468,
+      "gold_offset": 20121600,
+      "name": "top19",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 52,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 384,
+      "cout": 256,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31669248,
+        27773952,
+        0,
+        0
+      ],
+      "segs": 4104,
+      "offs": 0,
+      "src1": 0,
+      "dst": 31720704,
+      "weight": 97124352,
+      "bias": 114311168,
+      "shift": 6,
+      "bytes": 102400,
+      "hash": 793740496,
+      "gold_offset": 20172800,
+      "name": "top21.cv1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top19",
+            "groups": 8,
+            "offset": 0,
+            "base": 31669248
+          },
+          {
+            "tensor": "top9.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 27773952
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 53,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31720704,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 8,
+      "src1": 0,
+      "dst": 31823360,
+      "weight": 99221504,
+      "bias": 114312192,
+      "shift": 7,
+      "bytes": 51200,
+      "hash": 2850630174,
+      "gold_offset": 20275200,
+      "name": "top21.b0.cv1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 31720704
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 54,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 128,
+      "cout": 128,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31823360,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 31874816,
+      "weight": 100270080,
+      "bias": 114312704,
+      "shift": 6,
+      "bytes": 51200,
+      "hash": 3888475347,
+      "gold_offset": 20326400,
+      "name": "top21.b0.cv2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top21.b0.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 31823360
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 55,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 384,
+      "cout": 256,
+      "k": 1,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31720704,
+        31720704,
+        31874816,
+        0
+      ],
+      "segs": 526344,
+      "offs": 2048,
+      "src1": 0,
+      "dst": 31926272,
+      "weight": 101318656,
+      "bias": 114313216,
+      "shift": 5,
+      "bytes": 102400,
+      "hash": 2500665129,
+      "gold_offset": 20377600,
+      "name": "top21.cv2",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 384,
+        "segments": [
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 0,
+            "base": 31720704
+          },
+          {
+            "tensor": "top21.cv1",
+            "groups": 8,
+            "offset": 8,
+            "base": 31720704
+          },
+          {
+            "tensor": "top21.b0.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31874816
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 56,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        30541312,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 32028928,
+      "weight": 103415808,
+      "bias": 114314240,
+      "shift": 6,
+      "bytes": 409600,
+      "hash": 3049761080,
+      "gold_offset": 20480000,
+      "name": "d0.box0",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 57,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        32028928,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 32438784,
+      "weight": 103940096,
+      "bias": 114314496,
+      "shift": 4,
+      "bytes": 409600,
+      "hash": 736630027,
+      "gold_offset": 20889600,
+      "name": "d0.box1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d0.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 32028928
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 58,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        32438784,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 32848640,
+      "weight": 104464384,
+      "bias": 114314752,
+      "shift": 8,
+      "bytes": 409600,
+      "hash": 574451014,
+      "gold_offset": 21299200,
+      "name": "d0.box",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d0.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 32438784
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 59,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 64,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        30541312,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 33258496,
+      "weight": 104988672,
+      "bias": 114315008,
+      "shift": 7,
+      "bytes": 512000,
+      "hash": 2336937112,
+      "gold_offset": 21708800,
+      "name": "d0.cls0",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "top15.cv2",
+            "groups": 4,
+            "offset": 0,
+            "base": 30541312
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 60,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 80,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        33258496,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 33770752,
+      "weight": 105644032,
+      "bias": 114315520,
+      "shift": 3,
+      "bytes": 512000,
+      "hash": 4276118342,
+      "gold_offset": 22220800,
+      "name": "d0.cls1",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d0.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 33258496
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 61,
+      "h": 80,
+      "w": 80,
+      "src_h": 80,
+      "src_w": 80,
+      "cin": 80,
+      "cout": 80,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        33770752,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 34283008,
+      "weight": 106299392,
+      "bias": 114316032,
+      "shift": 9,
+      "bytes": 512000,
+      "hash": 1535845657,
+      "gold_offset": 22732800,
+      "name": "d0.cls",
+      "source_views": {
+        "h": 80,
+        "w": 80,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d0.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 33770752
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 62,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31464192,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 34795264,
+      "weight": 106954752,
+      "bias": 114316544,
+      "shift": 5,
+      "bytes": 102400,
+      "hash": 1278621036,
+      "gold_offset": 23244800,
+      "name": "d1.box0",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 63,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        34795264,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 34897920,
+      "weight": 107479040,
+      "bias": 114316800,
+      "shift": 5,
+      "bytes": 102400,
+      "hash": 2663107753,
+      "gold_offset": 23347200,
+      "name": "d1.box1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d1.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 34795264
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 64,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 64,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        34897920,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35000576,
+      "weight": 108003328,
+      "bias": 114317056,
+      "shift": 8,
+      "bytes": 102400,
+      "hash": 428162743,
+      "gold_offset": 23449600,
+      "name": "d1.box",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d1.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 34897920
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 65,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 128,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31464192,
+        0,
+        0,
+        0
+      ],
+      "segs": 8,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35103232,
+      "weight": 108527616,
+      "bias": 114317312,
+      "shift": 6,
+      "bytes": 128000,
+      "hash": 3955568757,
+      "gold_offset": 23552000,
+      "name": "d1.cls0",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 128,
+        "segments": [
+          {
+            "tensor": "top18.cv2",
+            "groups": 8,
+            "offset": 0,
+            "base": 31464192
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 66,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 80,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        35103232,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35231488,
+      "weight": 109182976,
+      "bias": 114317824,
+      "shift": 3,
+      "bytes": 128000,
+      "hash": 3899872793,
+      "gold_offset": 23680000,
+      "name": "d1.cls1",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d1.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 35103232
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 67,
+      "h": 40,
+      "w": 40,
+      "src_h": 40,
+      "src_w": 40,
+      "cin": 80,
+      "cout": 80,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        35231488,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35359744,
+      "weight": 109838336,
+      "bias": 114318336,
+      "shift": 8,
+      "bytes": 128000,
+      "hash": 1188979081,
+      "gold_offset": 23808000,
+      "name": "d1.cls",
+      "source_views": {
+        "h": 40,
+        "w": 40,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d1.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 35231488
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 68,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 256,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31926272,
+        0,
+        0,
+        0
+      ],
+      "segs": 16,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35488000,
+      "weight": 110493696,
+      "bias": 114318848,
+      "shift": 6,
+      "bytes": 25600,
+      "hash": 456881320,
+      "gold_offset": 23936000,
+      "name": "d2.box0",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top21.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 31926272
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 69,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 64,
+      "cout": 64,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        35488000,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35513856,
+      "weight": 111017984,
+      "bias": 114319104,
+      "shift": 5,
+      "bytes": 25600,
+      "hash": 1058850932,
+      "gold_offset": 23961600,
+      "name": "d2.box1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d2.box0",
+            "groups": 4,
+            "offset": 0,
+            "base": 35488000
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 70,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 64,
+      "cout": 64,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        35513856,
+        0,
+        0,
+        0
+      ],
+      "segs": 4,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35539712,
+      "weight": 111542272,
+      "bias": 114319360,
+      "shift": 8,
+      "bytes": 25600,
+      "hash": 2367520052,
+      "gold_offset": 23987200,
+      "name": "d2.box",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 64,
+        "segments": [
+          {
+            "tensor": "d2.box1",
+            "groups": 4,
+            "offset": 0,
+            "base": 35513856
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 71,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 256,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        31926272,
+        0,
+        0,
+        0
+      ],
+      "segs": 16,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35565568,
+      "weight": 112066560,
+      "bias": 114319616,
+      "shift": 5,
+      "bytes": 32000,
+      "hash": 3126833554,
+      "gold_offset": 24012800,
+      "name": "d2.cls0",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 256,
+        "segments": [
+          {
+            "tensor": "top21.cv2",
+            "groups": 16,
+            "offset": 0,
+            "base": 31926272
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 72,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 80,
+      "cout": 80,
+      "k": 3,
+      "stride": 1,
+      "activation": 1,
+      "src": [
+        35565568,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35597824,
+      "weight": 112721920,
+      "bias": 114320128,
+      "shift": 3,
+      "bytes": 32000,
+      "hash": 1257341805,
+      "gold_offset": 24044800,
+      "name": "d2.cls1",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d2.cls0",
+            "groups": 5,
+            "offset": 0,
+            "base": 35565568
+          }
+        ]
+      }
+    },
+    {
+      "kind": 1,
+      "id": 73,
+      "h": 20,
+      "w": 20,
+      "src_h": 20,
+      "src_w": 20,
+      "cin": 80,
+      "cout": 80,
+      "k": 1,
+      "stride": 1,
+      "activation": 0,
+      "src": [
+        35597824,
+        0,
+        0,
+        0
+      ],
+      "segs": 5,
+      "offs": 0,
+      "src1": 0,
+      "dst": 35630080,
+      "weight": 113377280,
+      "bias": 114320640,
+      "shift": 8,
+      "bytes": 32000,
+      "hash": 278581907,
+      "gold_offset": 24076800,
+      "name": "d2.cls",
+      "source_views": {
+        "h": 20,
+        "w": 20,
+        "c": 80,
+        "segments": [
+          {
+            "tensor": "d2.cls1",
+            "groups": 5,
+            "offset": 0,
+            "base": 35597824
+          }
+        ]
+      }
+    }
+  ],
+  "heads": [
+    {
+      "h": 80,
+      "w": 80,
+      "stride": 8,
+      "box": 32848640,
+      "classes": 34283008,
+      "box_bytes": 409600,
+      "class_bytes": 512000
+    },
+    {
+      "h": 40,
+      "w": 40,
+      "stride": 16,
+      "box": 35000576,
+      "classes": 35359744,
+      "box_bytes": 102400,
+      "class_bytes": 128000
+    },
+    {
+      "h": 20,
+      "w": 20,
+      "stride": 32,
+      "box": 35539712,
+      "classes": 35630080,
+      "box_bytes": 25600,
+      "class_bytes": 32000
+    }
+  ],
+  "counts": {
+    "conv": 63,
+    "ops": 74
+  },
+  "reference": "binary64 exact bounded integer conv; direct mathematical SiLU; byte-for-byte passive checks; separate upstream graph reference required"
+}

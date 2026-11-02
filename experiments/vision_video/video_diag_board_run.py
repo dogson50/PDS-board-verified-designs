@@ -46,11 +46,18 @@ def ready_state(record):
             words[0xc20]&0x10!=0)
 
 
-def geometry_ok(delta,record):
-    # The frozen sender starts at frame0; zero is valid when sequence_seen=1.
+def geometry_ok(delta,record,before):
+    # CAM0 carries a host frame ID. RFIFO_VIDEO independently numbers clean
+    # commits from one; it does not transport that CAM0 header into descriptors.
+    # This runner requires a fresh reset and exactly one frame, so both identities
+    # can be checked independently instead of incorrectly equating them.
     return (delta['a00.parser_packets']==1317 and delta['a00.parser_pixels']==921600 and
-            delta['b00.w0_descriptors']==1440 and record['words'][0xc1c]==0 and
-            record['words'][0xc20]&0x40!=0)
+            delta['b00.w0_descriptors']==1440 and
+            before['words'][0xb0c]==0 and before['words'][0xb10]==0 and
+            before['words'][0xa40]==0 and before['words'][0xc0c]==0 and
+            before['words'][0xc20]&0x40==0 and
+            record['words'][0xa4c]==0 and record['words'][0xb0c]==1 and
+            record['words'][0xc1c]==1 and record['words'][0xc20]&0x40!=0)
 
 
 def precheck():
@@ -148,7 +155,7 @@ def run(args):
                 require(quiet['words'][0xb38]&4==0,'W0 native still busy; noDDR readback')
                 row['counter_chain']=decoder.compare(before,quiet)
                 delta=row['counter_chain']['counter_delta']
-                row['frame_geometry_counts']=geometry_ok(delta,quiet)
+                row['frame_geometry_counts']=geometry_ok(delta,quiet,before)
                 # First DDR access since fresh FPGA reset, after input stops. Never repeat d.
                 port.write(b'd');ddr=receive('cold_ddr',b'VDG_END\r\n',120)
                 matches=re.findall(r'VDG_DDR BANK=([0-9a-f]{8}) MATCHES=([0-9a-f]{8}) FIRST_BAD=([0-9a-f]{8}) ACTUAL=([0-9a-f]{8}) EXPECTED=([0-9a-f]{8}) CRC=([0-9a-f]{8})',ddr)

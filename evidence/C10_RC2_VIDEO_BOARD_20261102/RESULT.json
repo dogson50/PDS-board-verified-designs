@@ -1,0 +1,313 @@
+{
+  "status": "PASS_SINGLE_FRAME_720P_DDR_COMMIT_R0_VISIBLE_USER_REPORTED",
+  "recorded_at": "2026-11-02T15:29:59.682395+08:00",
+  "source_commit": "d0a36ff4dde068b14ed8160180f6f9278bba2839",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "firmware_sha256": "afd7f1b3ff1605998fcebced76d585d7c17629d287f479c072e3f3af8d2f61a1",
+  "adf_sha256": "a0c2cfa7d825923a2c41b961efec9cc688ce1797338ed704a4bcd2a27935eeba",
+  "programmed_once": true,
+  "submitted_frames": 1,
+  "done_bit_1": true,
+  "bank": 0,
+  "chain": {
+    "before": 0,
+    "after": 2,
+    "counter_delta": {
+      "900.rx_byte_cycles": 1945115,
+      "900.rx_packets": 1356,
+      "900.rx_error_cycles": 0,
+      "900.staged_bad_packets": 0,
+      "900.recovered_fcs_bad": 0,
+      "900.staged_fcs_bad": 0,
+      "900.staged_malformed": 0,
+      "900.slot_storage_drops": 0,
+      "a00.frame_start": 1,
+      "a00.frame_bad": 0,
+      "a00.frame_done": 1,
+      "a00.admitted_pixels": 921600,
+      "a00.fifo_overflow_cycles": 0,
+      "a00.abort_requests": 0,
+      "a00.post_fcs_good": 1356,
+      "a00.post_fcs_bad": 0,
+      "a00.post_malformed": 0,
+      "a00.mac_filtered": 0,
+      "a00.mac_storage_drops": 0,
+      "a00.gated_fcs_bad": 0,
+      "a00.gated_malformed": 0,
+      "a00.parser_packets": 1317,
+      "a00.parser_pixels": 921600,
+      "a00.header_rejects": 0,
+      "a00.slot_filtered": 0,
+      "b00.clean_commit": 1,
+      "b00.failed_commit": 0,
+      "b00.abort_ack": 0,
+      "b00.w0_native_beats": 115200,
+      "b00.w0_axi_aw": 7200,
+      "b00.w0_axi_b": 7200,
+      "b00.w0_axi_b_errors": 0,
+      "b00.w0_descriptors": 1440,
+      "b00.all_axi_b_errors": 0,
+      "c00.r0_take": 20082259,
+      "c00.r0_first_take": 22,
+      "c00.r0_request_cycles": 1139,
+      "c00.r0_backpressure_cycles": 6709477
+    },
+    "fault_deltas": {},
+    "complete_counter_chain": true,
+    "qualification": "COUNTERS_ONLY_NOT_VISUAL_OR_BOARD_PASS; domain ticks are not globally ordered"
+  },
+  "complete_ddr_pixels": 921600,
+  "crc32": "1a0dabc3",
+  "identities": {
+    "cam0_wire_frame_id": 0,
+    "r0_local_commit_sequence": 1,
+    "sequence_seen": true,
+    "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\source\\RFIFO_VIDEO.v",
+    "source_sha256": "4318b947e4206c54ac4ff71eb251dcfca7641fbb77fd272f4f39f5acc24d0b16",
+    "rule": "RFIFO_VIDEO.v:165 reset0;170 increments on I_R0_frame_done;124 queues into descriptor;142 exposes sequence. CAM0 frame ID is independent"
+  },
+  "original_runner_status": "FAIL_VIDEO_CHAIN_CAPTURED_NO_RETRY",
+  "original_failure": "Test oracle wrongly required local R0 commit sequence1 == CAM0 wireID0; raw FAIL/exit1 retained unchanged",
+  "correction": "No RTL/bitstream/stimulus/Golden change; independent networkID0, cleancommit1 and descriptor1 checked with 7 offline tests and prior twoframe RTL IDs1/8 -> sequences1/2",
+  "visual": {
+    "source": "User conversation",
+    "exact_feedback": "现场反馈，屏幕出现彩色条纹",
+    "observed": "Color stripes visible",
+    "photo_sha256": null,
+    "limit": "Human confirms stripes, not automated per-HDMI-pixel colorimetry or multi-frame reliability"
+  },
+  "prior_failure": "Original fae3063e 600-frame run only5760pixel prefix remains FAIL; this single-frame diagnostic run does not prove its historical rootcause",
+  "first_proven_abnormality": "HOST_TEST_ORACLE_IDENTITY_CONFLATION; no hardware fault counter observed in this run",
+  "safety": {
+    "shared_lock_released": true,
+    "config_service_active": false,
+    "uart_closed": true,
+    "configuration_retained": "39f00f93 diagnostic SRAM",
+    "rollback_not_executed": true,
+    "flash_written": false,
+    "sd_written": false,
+    "board_writes_after_failure": 0
+  },
+  "limits": [
+    "Single controlled test; not sustained video or production ownership under NPU competition",
+    "No NPU inference/SD/face board qualification; no new externalIO or independentDRC signoff"
+  ],
+  "files": [
+    {
+      "path": "raw/board/after_frame.uart",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\after_frame.uart",
+      "bytes": 2100,
+      "sha256": "c2b3c019dc1367331d7606fa7cf6168492369d32e2614cbb0f5970e30b4185b3"
+    },
+    {
+      "path": "raw/board/cold_ddr.uart",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\cold_ddr.uart",
+      "bytes": 2469,
+      "sha256": "987dc8b7f01aa092d54e5b4fa09b18973575275cba62388d8864190c9d15e999"
+    },
+    {
+      "path": "raw/board/combined.uart",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\combined.uart",
+      "bytes": 8839,
+      "sha256": "804511f31688b071adacc0543ed72fbca055601dff5f1dd800548085de84fd49"
+    },
+    {
+      "path": "raw/board/configuration_tcl.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\configuration_tcl.log",
+      "bytes": 626,
+      "sha256": "fd82f2d103f2c2d2b957ef8d82f01db1dc23f6b40ff5c52062f6226650ba4251"
+    },
+    {
+      "path": "raw/board/initial.uart",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\initial.uart",
+      "bytes": 2170,
+      "sha256": "9cd6849debc6577bedf2b038b0bd4f570f9e5e5ebf2850f306dc624a81349785"
+    },
+    {
+      "path": "raw/board/log/js.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\log\\js.log",
+      "bytes": 999,
+      "sha256": "56c48fd52ce1c6ecb247c7d12c43984829f30a3f6ddb89fac50dad66d81cd92e"
+    },
+    {
+      "path": "raw/board/log/jtagserver.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\log\\jtagserver.log",
+      "bytes": 13346,
+      "sha256": "6787afe426c71b66cc3c0b8354ca43c9c386a3f09a3a23d490c681aafa0294a2"
+    },
+    {
+      "path": "raw/board/post_program_scan.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\post_program_scan.log",
+      "bytes": 875,
+      "sha256": "e1d53d6f64aa5e34269870cee5c96faa564e75e1b2c56fa1333fa9c2c90561b4"
+    },
+    {
+      "path": "raw/board/post_program_scan.tcl",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\post_program_scan.tcl",
+      "bytes": 214,
+      "sha256": "0a8edae704418f8f23904ef18aed7c9d786d45d4d263762f2c19a449298b7df9"
+    },
+    {
+      "path": "raw/board/program.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\program.log",
+      "bytes": 2477,
+      "sha256": "3846d0d5b02bb834e28929309f89c1a8547cc25fd10838c7b81eccea6ef8a5dc"
+    },
+    {
+      "path": "raw/board/program.tcl",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\program.tcl",
+      "bytes": 398,
+      "sha256": "ea62c5261ffca65869da32726e59a84451c384e534268f7efff770e349521a27"
+    },
+    {
+      "path": "raw/board/quiescent.uart",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\quiescent.uart",
+      "bytes": 2100,
+      "sha256": "45e40c93191dfb844f0956dba7d8cc11c4ceb00ec52973ad2df9a4d329d285b1"
+    },
+    {
+      "path": "raw/board/RESULT.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\RESULT.json",
+      "bytes": 6531,
+      "sha256": "dbd1fbf86475add5638ee7193ec0c14d68e2ce23d5bcea43f3ffc9bc9739aa8b"
+    },
+    {
+      "path": "raw/board/scan.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\scan.log",
+      "bytes": 862,
+      "sha256": "8d922c725dc775143c6d5bc9f05e54c982a33ea8f6cdaab5f7edc0f21ca0e72d"
+    },
+    {
+      "path": "raw/board/scan.tcl",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\scan.tcl",
+      "bytes": 201,
+      "sha256": "9de85dce661832fbe75ac9dc3ecc5b98e2a2789beebe0aad2f3f2cff6f673f62"
+    },
+    {
+      "path": "raw/board/sender.stderr",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\sender.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/board/sender.stdout",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\sender.stdout",
+      "bytes": 455,
+      "sha256": "3c880c53f6f1b50be6ef96e100c04e5460f54ec29647eee03affa5be8c9913b4"
+    },
+    {
+      "path": "raw/board/server_stderr.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\server_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/board/server_stdout.log",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\board_result\\server_stdout.log",
+      "bytes": 843,
+      "sha256": "eead4bb27fe959c625d7b552c5de10183a27c65a3b18fe2ca1a4478f011ab16b"
+    },
+    {
+      "path": "raw/REMOTE_FILES.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_diag_20261102_r1\\REMOTE_FILES.json",
+      "bytes": 6489,
+      "sha256": "f611e9d567de52504491bcb460d1c4725656d2c6f7bc94b6df6d8140b8d5d4d8"
+    },
+    {
+      "path": "raw/transport/preflight/TRANSPORT.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_preflight_r1\\TRANSPORT.json",
+      "bytes": 1072,
+      "sha256": "01ebe9b7036ab11e4ec6a690dcf61243bab5d95418c7aa2eeb6b809ea52a4a43"
+    },
+    {
+      "path": "raw/transport/preflight/stdout",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_preflight_r1\\stdout",
+      "bytes": 3976,
+      "sha256": "64d187c8909cae39ed720fc01ebdfe2ebd177ab7bd0746a256a087413bcbc64f"
+    },
+    {
+      "path": "raw/transport/preflight/stderr",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_preflight_r1\\stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/control/hdmi_colorbar_preflight.py",
+      "source": "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\hdmi_colorbar_preflight.py",
+      "bytes": 1931,
+      "sha256": "818ba21880cfbe94ed125becfaf8857e368c655b8e11fd03087ac79e2cfa5889"
+    },
+    {
+      "path": "raw/transport/prepare/TRANSPORT.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_prepare_r1\\TRANSPORT.json",
+      "bytes": 1074,
+      "sha256": "516c36454fa7f9e07227defae358a5391d22a9e0bb0ab4f72515ed59185b95d9"
+    },
+    {
+      "path": "raw/transport/prepare/stdout",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_prepare_r1\\stdout",
+      "bytes": 2179,
+      "sha256": "2c35af678d17253d7ce34cfb4fe254e8898bae6c9e5e11feb00a45cafb0bbeb4"
+    },
+    {
+      "path": "raw/transport/prepare/stderr",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_prepare_r1\\stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/control/video_diag_remote_prepare.py",
+      "source": "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag_remote_prepare.py",
+      "bytes": 1406,
+      "sha256": "14b5be0a193e59eab8c96c7404806da46a14fcab8735fa8476eb4785ceaff8da"
+    },
+    {
+      "path": "raw/transport/execute/TRANSPORT.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_execute_r1\\TRANSPORT.json",
+      "bytes": 1077,
+      "sha256": "74d5716bdd717a8599ee988a6a7d5145e5bff28eff4419b57d53efdf046e67ab"
+    },
+    {
+      "path": "raw/transport/execute/stdout",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_execute_r1\\stdout",
+      "bytes": 7197,
+      "sha256": "43867b9f32cd2bbe78a5ce1f68781499b3500ee6724c193cdbb115761050c0bc"
+    },
+    {
+      "path": "raw/transport/execute/stderr",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_execute_r1\\stderr",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "raw/control/video_diag_remote_execute.py",
+      "source": "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag_remote_execute.py",
+      "bytes": 1624,
+      "sha256": "7be7d274f390e6b9dd0d1031873f6a47e3013db388c7eed4796b337711ae0ef5"
+    },
+    {
+      "path": "raw/transport/postcheck/TRANSPORT.json",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_postcheck_r1\\TRANSPORT.json",
+      "bytes": 1076,
+      "sha256": "d400ecf2de956ea1e419ad5863885b6228aefb3ac5f5ca5224960aa235678f62"
+    },
+    {
+      "path": "raw/transport/postcheck/stdout",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_postcheck_r1\\stdout",
+      "bytes": 522,
+      "sha256": "657ab879a45889cf6e09a8c4760a947185017f638ddf6b3d61e0b12e9498f8b8"
+    },
+    {
+      "path": "raw/transport/postcheck/stderr",
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_health_20261102\\video_diag_authorized_postcheck_r1\\stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/control/video_diag_remote_postcheck.py",
+      "source": "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag_remote_postcheck.py",
+      "bytes": 1390,
+      "sha256": "64f73afb852d29a7682e2b592fd9f9a77a06c87d8cdfc6933294961098fcf215"
+    }
+  ]
+}

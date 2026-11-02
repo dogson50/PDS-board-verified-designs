@@ -1,0 +1,232 @@
+{
+  "status": "FAIL_VIDEO_CHAIN_CAPTURED_NO_RETRY",
+  "started": "2026-11-02T15:19:51.135630+08:00",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "firmware_sha256": "afd7f1b3ff1605998fcebced76d585d7c17629d287f479c072e3f3af8d2f61a1",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "flash_written": false,
+  "sd_written": false,
+  "automatic_retry": false,
+  "automatic_rollback": false,
+  "visual_acceptance": "NOT_OBSERVED",
+  "rollback": "Frozen priorRC2 retained as file; never automatically programmed",
+  "config_server_started_pid": 17560,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true,
+  "done_bit_1": true,
+  "download": {
+    "staged": false,
+    "loader_bytes": 3444,
+    "application_bytes": 0,
+    "application_address": 0,
+    "application_started": true
+  },
+  "ready_baseline_snapshot": 0,
+  "link": {
+    "prefix": 16,
+    "ip": "169.254.188.46",
+    "neighbor": {
+      "ip": "169.254.82.2",
+      "mac": "02-00-00-00-56-40",
+      "state": "Permanent"
+    },
+    "adapter": {
+      "speed": "1 Gbps",
+      "status": "Up",
+      "mac": "A4-0C-66-16-EE-E1",
+      "index": 14
+    },
+    "policy_modified": false
+  },
+  "sender_command": [
+    "C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\designs\\v0.2.0-r0-ethernet-camera-720p\\tools\\native_winsock_wirepaced_v2_sender.exe",
+    "--target-ip",
+    "169.254.82.2",
+    "--target-port",
+    "5000",
+    "--bind-ip",
+    "169.254.188.46",
+    "--width",
+    "1280",
+    "--height",
+    "720",
+    "--fps",
+    "10",
+    "--frames",
+    "1",
+    "--payload-size",
+    "1400",
+    "--send-buffer-bytes",
+    "262144",
+    "--packet-gap-us",
+    "0",
+    "--packet-period-us",
+    "20",
+    "--wait-mode",
+    "high-res"
+  ],
+  "submitted_frames": 1,
+  "counter_chain": {
+    "before": 0,
+    "after": 2,
+    "counter_delta": {
+      "900.rx_byte_cycles": 1945115,
+      "900.rx_packets": 1356,
+      "900.rx_error_cycles": 0,
+      "900.staged_bad_packets": 0,
+      "900.recovered_fcs_bad": 0,
+      "900.staged_fcs_bad": 0,
+      "900.staged_malformed": 0,
+      "900.slot_storage_drops": 0,
+      "a00.frame_start": 1,
+      "a00.frame_bad": 0,
+      "a00.frame_done": 1,
+      "a00.admitted_pixels": 921600,
+      "a00.fifo_overflow_cycles": 0,
+      "a00.abort_requests": 0,
+      "a00.post_fcs_good": 1356,
+      "a00.post_fcs_bad": 0,
+      "a00.post_malformed": 0,
+      "a00.mac_filtered": 0,
+      "a00.mac_storage_drops": 0,
+      "a00.gated_fcs_bad": 0,
+      "a00.gated_malformed": 0,
+      "a00.parser_packets": 1317,
+      "a00.parser_pixels": 921600,
+      "a00.header_rejects": 0,
+      "a00.slot_filtered": 0,
+      "b00.clean_commit": 1,
+      "b00.failed_commit": 0,
+      "b00.abort_ack": 0,
+      "b00.w0_native_beats": 115200,
+      "b00.w0_axi_aw": 7200,
+      "b00.w0_axi_b": 7200,
+      "b00.w0_axi_b_errors": 0,
+      "b00.w0_descriptors": 1440,
+      "b00.all_axi_b_errors": 0,
+      "c00.r0_take": 20082259,
+      "c00.r0_first_take": 22,
+      "c00.r0_request_cycles": 1139,
+      "c00.r0_backpressure_cycles": 6709477
+    },
+    "fault_deltas": {},
+    "complete_counter_chain": true,
+    "qualification": "COUNTERS_ONLY_NOT_VISUAL_OR_BOARD_PASS; domain ticks are not globally ordered"
+  },
+  "frame_geometry_counts": false,
+  "ddr": [
+    {
+      "bank": 0,
+      "matches": 921600,
+      "first_bad": 921600,
+      "actual": 0,
+      "expected": 0,
+      "crc": 437103555
+    },
+    {
+      "bank": 1,
+      "matches": 18522,
+      "first_bad": 0,
+      "actual": 4012387484,
+      "expected": 0,
+      "crc": 571413061
+    },
+    {
+      "bank": 2,
+      "matches": 19790,
+      "first_bad": 0,
+      "actual": 34103372,
+      "expected": 0,
+      "crc": 3833475656
+    }
+  ],
+  "selected_bank": 0,
+  "ddr_complete": true,
+  "ended": "2026-11-02T15:20:58.193166+08:00",
+  "files": [
+    {
+      "path": "after_frame.uart",
+      "bytes": 2100,
+      "sha256": "c2b3c019dc1367331d7606fa7cf6168492369d32e2614cbb0f5970e30b4185b3"
+    },
+    {
+      "path": "cold_ddr.uart",
+      "bytes": 2469,
+      "sha256": "987dc8b7f01aa092d54e5b4fa09b18973575275cba62388d8864190c9d15e999"
+    },
+    {
+      "path": "combined.uart",
+      "bytes": 8839,
+      "sha256": "804511f31688b071adacc0543ed72fbca055601dff5f1dd800548085de84fd49"
+    },
+    {
+      "path": "configuration_tcl.log",
+      "bytes": 626,
+      "sha256": "fd82f2d103f2c2d2b957ef8d82f01db1dc23f6b40ff5c52062f6226650ba4251"
+    },
+    {
+      "path": "initial.uart",
+      "bytes": 2170,
+      "sha256": "9cd6849debc6577bedf2b038b0bd4f570f9e5e5ebf2850f306dc624a81349785"
+    },
+    {
+      "path": "post_program_scan.log",
+      "bytes": 875,
+      "sha256": "e1d53d6f64aa5e34269870cee5c96faa564e75e1b2c56fa1333fa9c2c90561b4"
+    },
+    {
+      "path": "post_program_scan.tcl",
+      "bytes": 214,
+      "sha256": "0a8edae704418f8f23904ef18aed7c9d786d45d4d263762f2c19a449298b7df9"
+    },
+    {
+      "path": "program.log",
+      "bytes": 2477,
+      "sha256": "3846d0d5b02bb834e28929309f89c1a8547cc25fd10838c7b81eccea6ef8a5dc"
+    },
+    {
+      "path": "program.tcl",
+      "bytes": 398,
+      "sha256": "ea62c5261ffca65869da32726e59a84451c384e534268f7efff770e349521a27"
+    },
+    {
+      "path": "quiescent.uart",
+      "bytes": 2100,
+      "sha256": "45e40c93191dfb844f0956dba7d8cc11c4ceb00ec52973ad2df9a4d329d285b1"
+    },
+    {
+      "path": "scan.log",
+      "bytes": 862,
+      "sha256": "8d922c725dc775143c6d5bc9f05e54c982a33ea8f6cdaab5f7edc0f21ca0e72d"
+    },
+    {
+      "path": "scan.tcl",
+      "bytes": 201,
+      "sha256": "9de85dce661832fbe75ac9dc3ecc5b98e2a2789beebe0aad2f3f2cff6f673f62"
+    },
+    {
+      "path": "sender.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sender.stdout",
+      "bytes": 455,
+      "sha256": "3c880c53f6f1b50be6ef96e100c04e5460f54ec29647eee03affa5be8c9913b4"
+    },
+    {
+      "path": "server_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "server_stdout.log",
+      "bytes": 843,
+      "sha256": "eead4bb27fe959c625d7b552c5de10183a27c65a3b18fe2ca1a4478f011ab16b"
+    }
+  ]
+}

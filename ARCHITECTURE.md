@@ -1,6 +1,6 @@
 # D750 / C10 RISC-V Vision SoC — 架构基线与演进章程
 
-> **版本**：ARCH-v0.3（2026-10-31；状态更新2026-11-02）　**状态**：RC1/原视频RC2冻结，原RC2同次CPU/R0/HDMI三帧及连续rearm通过；独立HDMI实际反相修复版本已Route96337网络全通，27端点双角Setup/Hold完整覆盖且全正，原同相故障证据保留。独立SRAM位流`fae3063e...`已真实配置/DONE=1，原Boot/UART/两种4KiB DDR及CRC冒烟PASS，同一位流现已显示真实绿色诊断框。完整网络DDR视频仍FAIL：0号缓冲连续正确前缀5760像素，完整帧交付/R0未通过，具体FCS/admission/W0原因尚未读出。无SD/Graph74/Camera/NPU检测画框实板资格，外部IO/独立DRC未正式签核。当前证据见`evidence/C10_RC2_HDMI_BOARD_20261102/`，基础冒烟及离线位流索引保持。本文件不构成新增任务授权。
+> **版本**：ARCH-v0.3（2026-10-31；状态更新2026-11-02）　**状态**：RC1/原视频RC2冻结；原RC2同次CPU/R0/HDMI三帧及rearm为SIM资格。独立诊断位流`39f00f93...`已真实配置/DONE=1，完整Ethernet720p单帧→W0 clean commit→DDR逐像素/CRC→R0→HDMI彩条实板通过，用户确认可见。原`fae3063e...`600帧实验5760像素前缀失败保持，未证明历史根因；持续视频/NPU竞争尚无实板资格。无SD→Graph74、Camera/NPU检测框实板资格，外部IO/独立DRC未正式签核。当前证据`evidence/C10_RC2_VIDEO_BOARD_20261102/`，旧基础冒烟及所有失败原件保持。本文件不构成新增任务授权。
 > **工程**：A:/PDS-D750-175-camera-touch　**开发分支**：feat/d750-soc-p125-c10-integration
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。
@@ -8,6 +8,8 @@
 **2026-11-01板级合同补充**：USB V1.2手册/CORE与BASE定位图提供676设计依据，客户版BASE SCH仅连接器三页，不能推定完整BOM/CORE DDR拓扑或现场修订。PCB的RTL8211E-VB与手册RTL8211F-CG存在未解码的实例/库差异，须通过顶标/PHY ID区分；无可信几何/介电参数时不发布走线时延。RC2的17个L6/L7 LCD/Touch脚配置3.3V，须核对J20/J24和附件，FMC摄像头2.5V建议不可直接混用。当前矩阵为`evidence/C10_BOARD_USB_20261101/BOARD_IO_CONTRACTS.json`，冻结旧矩阵不覆盖。首测CPU/UART/DDR可排除Ethernet，不授予RGMII/SD/完整IO/BOARD资格。原Boot→UART下载→CPU uncached DDR组件PASS，未改变正式RTL/约束。
 
 **2026-11-02隔离视频诊断**：接收、W0及R0增加被动四域快照候选，CPU只读`0x10003800`触发观察器锁存，`0x10003900`起读四个域的保持银行；不清计数、不控制FIFO/DMA/commit。每域请求/ACK两级同步，完整应答后发布，缺时钟超时锁定失败；帧序号只采集实际有效take。1280×10真实1400B包/FCS及两帧逐像素/故障回归通过，未复现实板5760首错。诊断版57971 LUT/51416 FF/241.5 DRM/156 APM；首次Route后Setup失败，独立时序修复版已100033网络全通、双角Setup/Hold/Recovery/Removal及HDMI27×4通过，位流39f00f93...已生成，等待新易失配置授权。最后一次Seed5/decon1布局最坏306.87%、>100窗口35、>200窗口9、线长895154，较冻结版拥塞/线长恶化，不能称物理优化；保留用于故障观察的合格实现。2/3/4号读客户端RTL恒不发请求，布线后无响应RAM/rd_data，仅残留指针；只对其真实Gray首级施加4ns界限，级2及普通路径正常计时。冻结RC2不变；本次实验三个中间ADF因输出隔离错误丢失，原报告及独立pre-hold Route存档保留，恢复记录可追溯。证据见`evidence/C10_RC2_VIDEO_CONVERGENCE_20261102/`，均不升级实板视频或独立DRC/外部I/O资格。
+
+**2026-11-02单帧实板闭环**：诊断位流同次收到1317个CAM0包、921600像素、1440个W0分块、115200 native beats、7200 AW/B，clean commit=1，所有故障计数增量0；bank0全帧逐像素正确、CRC `1a0dabc3`，R0实际take=20082259，用户确认彩条。网络Frame ID0与RFIFO_VIDEO本地commit序号1独立；主机原判据误将两者相等导致FAIL，原日志及退出码不覆盖，仅离线修复判据并保留7项回归。未修改RTL/位流/刺激/Golden。真实综合可达性审计保留CPU/Cache/Boot/SD/DDR/Ethernet/Video/HDMI/Touch/NPU及DMA，Tile为128个packed dual-INT8 MAC实例（256MAC/周期）；156个APM总量不等于MAC实例数。综合57971LUT/51416FF与Route Opt62320LUT/50758FF为不同统计阶段，DRM241.5/APM156一致。下一验证为现有位流有界三帧，其后最小真实NPU计算；不据单帧结果宣称旧连续故障根因已消除。
 
 ## 0. 怎样使用本文件
 

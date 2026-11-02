@@ -1,0 +1,918 @@
+{
+  "status": "PASS_REACHABLE_SYNTHESIZED_FUNCTION_INVENTORY_NOT_NEW_FUNCTIONAL_QUALIFICATION",
+  "netlist": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\syn_1\\synthesize\\d750_b044_lcd_touch_integration_syn.vm",
+    "sha256": "ce06cae0d40f078a1d9c3fc700cafc65680c852be0059945e3d7acbd94b4e1a0",
+    "modules": 518,
+    "reachable": 518,
+    "method": "Restricted structural emitted-netlist hierarchy inventory; macro totals crosscheck156APM. Not formal output-cone equivalence"
+  },
+  "features": {
+    "cpu": {
+      "module": "VexiiRiscv",
+      "declaration_line": 616182,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "D2elCpuAxi",
+        "VexiiRiscv"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 879036,
+          "header": "D2elCpuAxi u_cpu ("
+        },
+        {
+          "line": 749084,
+          "header": "VexiiRiscv core ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 25,
+        "GTP_DRM18K_E1": 11,
+        "GTP_APM_E2": 4
+      }
+    },
+    "l2": {
+      "module": "l2_cache_core",
+      "declaration_line": 769436,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "l2_axi_unified",
+        "l2_cache_core"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 879296,
+          "header": "l2_axi_unified u_l2_unified ("
+        },
+        {
+          "line": 830996,
+          "header": "l2_cache_core u_l2_core ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 30,
+        "GTP_DRM18K_E1": 2
+      }
+    },
+    "boot": {
+      "module": "soc_boot_sram",
+      "declaration_line": 583229,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "soc_boot_sram"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 878916,
+          "header": "soc_boot_sram u_boot_sram ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 48
+      }
+    },
+    "sd": {
+      "module": "AXI2SD",
+      "declaration_line": 845465,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "soc_peripheral_subsystem",
+        "AXI2SD"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 879539,
+          "header": "soc_peripheral_subsystem u_peripherals ("
+        },
+        {
+          "line": 858990,
+          "header": "AXI2SD u_axi2sd ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 1
+      }
+    },
+    "ddr_phy": {
+      "module": "ddr3_bist_ddrphy_top",
+      "declaration_line": 935760,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "ddr3_bist",
+        "ddr3_bist_ddrphy_top"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1320266,
+          "header": "ddr3_bist u_ddr3_ip ("
+        },
+        {
+          "line": 1082939,
+          "header": "ddr3_bist_ddrphy_top u_ddrphy_top ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "ethernet": {
+      "module": "ethernet_video_link",
+      "declaration_line": 1263761,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "ethernet_video_link"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1320628,
+          "header": "ethernet_video_link u_ethernet_video_link ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM18K_E1": 1,
+        "GTP_DRM36K_E1": 32
+      }
+    },
+    "camera_input": {
+      "module": "vision_video32_reader",
+      "declaration_line": 513349,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "vision_video32_reader"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 579937,
+          "header": "vision_video32_reader \\video_camera.camera  ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "ingress": {
+      "module": "p125_frozen_ingress",
+      "declaration_line": 10111,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "p125_frozen_ingress"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 577998,
+          "header": "p125_frozen_ingress ingress ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "hdmi": {
+      "module": "hdmi_readout",
+      "declaration_line": 1268113,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "hdmi_readout"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1320797,
+          "header": "hdmi_readout u_readout ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "osd": {
+      "module": "vision_detection_osd",
+      "declaration_line": 1111287,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "vision_detection_osd"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1320389,
+          "header": "vision_detection_osd u_detection_osd ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "lcd_touch_mmio": {
+      "module": "soc_peripheral_subsystem",
+      "declaration_line": 855513,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "soc_peripheral_subsystem"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 879539,
+          "header": "soc_peripheral_subsystem u_peripherals ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 1
+      }
+    },
+    "touch_irq": {
+      "module": "soc_touch_irq",
+      "declaration_line": 864057,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "cpu_ddr_storage_subsystem",
+        "soc_touch_irq"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1319970,
+          "header": "cpu_ddr_storage_subsystem u_cpu_ddr_storage ("
+        },
+        {
+          "line": 879837,
+          "header": "soc_touch_irq u_touch_irq ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "npu": {
+      "module": "p125_graph74_cpu_endpoint",
+      "declaration_line": 549929,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM18K_E1": 5,
+        "GTP_APM_E2": 152,
+        "GTP_DRM36K_E1": 75
+      }
+    },
+    "compute_tile": {
+      "module": "vision_rowtile_core",
+      "declaration_line": 101814,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "vision_graph_kernel",
+        "vision_rowtile_core"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 578045,
+          "header": "vision_graph_kernel kernel ("
+        },
+        {
+          "line": 262311,
+          "header": "vision_rowtile_core tile ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_APM_E2": 136,
+        "GTP_DRM36K_E1": 53,
+        "GTP_DRM18K_E1": 2
+      },
+      "packed_dual_int8_mac_instances": 128
+    },
+    "graph_rom": {
+      "module": "vision_graph_config",
+      "declaration_line": 13238,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "vision_graph_kernel",
+        "vision_graph_config"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 578045,
+          "header": "vision_graph_kernel kernel ("
+        },
+        {
+          "line": 259592,
+          "header": "vision_graph_config config_rom ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM18K_E1": 3
+      }
+    },
+    "vector_ops": {
+      "module": "vision_vector_ops",
+      "declaration_line": 227847,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "vision_graph_kernel",
+        "vision_vector_ops"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 578045,
+          "header": "vision_graph_kernel kernel ("
+        },
+        {
+          "line": 262977,
+          "header": "vision_vector_ops vector_unit ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 4
+      }
+    },
+    "post": {
+      "module": "npu_yolo_post_candidate",
+      "declaration_line": 332039,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "npu_yolo_post_candidate"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 578862,
+          "header": "npu_yolo_post_candidate post ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_APM_E2": 16,
+        "GTP_DRM36K_E1": 7
+      }
+    },
+    "npu_read_dma": {
+      "module": "p125_unified_tagged_read_engine",
+      "declaration_line": 445125,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "p125_unified_tagged_read_engine"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 579223,
+          "header": "p125_unified_tagged_read_engine shared_reads ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "npu_write_dma": {
+      "module": "p125_mirror_writeback",
+      "declaration_line": 530309,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "p125_mirror_writeback"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 579971,
+          "header": "p125_mirror_writeback writer ("
+        }
+      ],
+      "macro_cells": {}
+    },
+    "video_dma": {
+      "module": "DMA4DDR_ctrl_v1",
+      "declaration_line": 1206423,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "DMA4DDR_ctrl_v1"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1320441,
+          "header": "DMA4DDR_ctrl_v1 u_dma ("
+        }
+      ],
+      "macro_cells": {
+        "GTP_DRM36K_E1": 19,
+        "GTP_DRM18K_E1": 2
+      }
+    },
+    "rearm": {
+      "module": "vision_frame_rearm",
+      "declaration_line": 263876,
+      "top_reachable_path": [
+        "d750_b044_lcd_touch_integration",
+        "p125_graph74_cpu_endpoint",
+        "vision_frame_rearm"
+      ],
+      "edge_witnesses": [
+        {
+          "line": 1318179,
+          "header": "p125_graph74_cpu_endpoint \\g_npu.u_npu_endpoint  ("
+        },
+        {
+          "line": 578201,
+          "header": "vision_frame_rearm lifecycle ("
+        }
+      ],
+      "macro_cells": {}
+    }
+  },
+  "all_macro_cells": {
+    "GTP_DRM18K_E1": 23,
+    "GTP_APM_E2": 156,
+    "GTP_DRM36K_E1": 230
+  },
+  "pds_resource_rows": [
+    [
+      "CLMA",
+      "13575",
+      "30075",
+      "46"
+    ],
+    [
+      "FF",
+      "40758",
+      "240600",
+      "17"
+    ],
+    [
+      "LUT",
+      "47442",
+      "120300",
+      "40"
+    ],
+    [
+      "LUT as Logic",
+      "42375",
+      "",
+      ""
+    ],
+    [
+      "LUT as Const",
+      "1800",
+      "",
+      ""
+    ],
+    [
+      "LUT as Bypass",
+      "3267",
+      "",
+      ""
+    ],
+    [
+      "CLMS",
+      "4181",
+      "9875",
+      "43"
+    ],
+    [
+      "FF",
+      "10000",
+      "79000",
+      "13"
+    ],
+    [
+      "LUT",
+      "14878",
+      "39500",
+      "38"
+    ],
+    [
+      "LUT as Logic",
+      "9037",
+      "",
+      ""
+    ],
+    [
+      "LUT as Memory",
+      "5122",
+      "",
+      ""
+    ],
+    [
+      "LUT as Distributed RAM",
+      "3854",
+      "",
+      ""
+    ],
+    [
+      "LUT as Const",
+      "288",
+      "",
+      ""
+    ],
+    [
+      "LUT as Bypass",
+      "431",
+      "",
+      ""
+    ],
+    [
+      "IO",
+      "153",
+      "400",
+      "39"
+    ],
+    [
+      "IOBD",
+      "67",
+      "192",
+      "35"
+    ],
+    [
+      "IOBS",
+      "86",
+      "208",
+      "42"
+    ],
+    [
+      "ADC",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "ANALOG",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "APM(grid)",
+      "80",
+      "370",
+      "22"
+    ],
+    [
+      "APM",
+      "156",
+      "740",
+      "22"
+    ],
+    [
+      "BKCL",
+      "7",
+      "10",
+      "70"
+    ],
+    [
+      "CCS",
+      "1",
+      "1",
+      "100"
+    ],
+    [
+      "DDRPHY_CPD",
+      "1",
+      "20",
+      "5"
+    ],
+    [
+      "DDRPHY_IOCLK_DIV",
+      "2",
+      "10",
+      "20"
+    ],
+    [
+      "DDR_PHY",
+      "7",
+      "40",
+      "18"
+    ],
+    [
+      "DRM(grid)",
+      "244",
+      "415",
+      "59"
+    ],
+    [
+      "DRM18K",
+      "23",
+      "830",
+      "3"
+    ],
+    [
+      "DRM36K",
+      "230",
+      "415",
+      "56"
+    ],
+    [
+      "GCLK_INBUF_SYN",
+      "0",
+      "40",
+      "0"
+    ],
+    [
+      "GPLL",
+      "5",
+      "10",
+      "50"
+    ],
+    [
+      "GSEB",
+      "0",
+      "512",
+      "0"
+    ],
+    [
+      "HARD0",
+      "6582",
+      "25050",
+      "27"
+    ],
+    [
+      "HCKB",
+      "32",
+      "120",
+      "27"
+    ],
+    [
+      "HCKB as Bypass",
+      "32",
+      "",
+      ""
+    ],
+    [
+      "HSSTLP",
+      "0",
+      "2",
+      "0"
+    ],
+    [
+      "HSSTLP_LANE",
+      "0",
+      "8",
+      "0"
+    ],
+    [
+      "HSSTLP_PLL",
+      "0",
+      "4",
+      "0"
+    ],
+    [
+      "IOCKB",
+      "1",
+      "40",
+      "3"
+    ],
+    [
+      "IOLHR",
+      "152",
+      "500",
+      "31"
+    ],
+    [
+      "KEYRAM",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "MRCKB",
+      "1",
+      "20",
+      "5"
+    ],
+    [
+      "PCIE",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "PPLL",
+      "2",
+      "10",
+      "20"
+    ],
+    [
+      "RCKB",
+      "4",
+      "40",
+      "10"
+    ],
+    [
+      "RCKB as Bypass",
+      "1",
+      "",
+      ""
+    ],
+    [
+      "SCANCHAIN",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "SPAD",
+      "0",
+      "8",
+      "0"
+    ],
+    [
+      "TSERDES",
+      "14",
+      "80",
+      "18"
+    ],
+    [
+      "USCM",
+      "8",
+      "32",
+      "25"
+    ],
+    [
+      "USCM as Bypass",
+      "0",
+      "",
+      ""
+    ]
+  ],
+  "resource_summary": {
+    "LUT": 62320.0,
+    "FF": 50758.0,
+    "APM": 156.0,
+    "DRM18K": 23.0,
+    "DRM36K": 230.0,
+    "DRM(grid)": 244.0,
+    "LUT as Memory": 5122.0,
+    "DRM36K_equivalent": 241.5
+  },
+  "resources_source": {
+    "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\report_db\\route_opt_resource_usage.db",
+    "sha256": "f043e2ea36c46144879e87dc6b17355f7e714e8118408d3120a0fec45d7b6615"
+  },
+  "resource_stages": {
+    "synthesis": {
+      "lut": 57971,
+      "ff": 51416,
+      "drm": 241.5,
+      "apm": 156,
+      "lutram": 5517,
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\prj_tasks\\syn_1\\synthesize\\report_db\\synthesize_resource_usage.db",
+      "sha256": "a006fb5528adcf9cd4179c9f6749afcc7996860a8fdd10f6e5dd0e711aed5594"
+    },
+    "device_map": {
+      "resources": {
+        "APM": 156.0,
+        "FF": 50168.0,
+        "LUT": 55036.5,
+        "Distributed RAM": 3854.0,
+        "DRM": 241.5,
+        "IO": 153.0
+      },
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\device_map\\report_db\\device_map_resource_usage.db",
+      "sha256": "11c2a8e7d0694db2ba1ae0d849d22c08b50a8071e59afcf4f1bdccc31904095e"
+    },
+    "route_opt": {
+      "resources": {
+        "LUT": 62320.0,
+        "FF": 50758.0,
+        "APM": 156.0,
+        "DRM18K": 23.0,
+        "DRM36K": 230.0,
+        "DRM(grid)": 244.0,
+        "LUT as Memory": 5122.0,
+        "DRM36K_equivalent": 241.5
+      },
+      "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\timing_repair_r1\\prj_tasks\\pnr_1\\place_route\\report_db\\route_opt_resource_usage.db",
+      "sha256": "f043e2ea36c46144879e87dc6b17355f7e714e8118408d3120a0fec45d7b6615"
+    },
+    "interpretation": "Report stages differ: synthesized logical counts, mapped packing and routed physical LUT including const/bypass. Do not mix stage totals or call physical buffers new functional logic"
+  },
+  "candidate_inputs_sha_verified": 172,
+  "inference_evidence": {
+    "native_reference": {
+      "ops": 74,
+      "conv": 63,
+      "detections": 4,
+      "npu_cycles": 32566571,
+      "ui_cycles": 81416428,
+      "read_bytes": 103668288,
+      "write_bytes": 25337600,
+      "AR": 221543,
+      "AW": 119106,
+      "B": 119106,
+      "raw_words": 943600,
+      "products": 4371456000,
+      "W_stalls": 863523,
+      "R_stalls": 0
+    },
+    "native_evidence_sha256": "287513f61af1e72e86aab31682dba9162c7c0ec276c34039c3dc6e8e19eb0922",
+    "continuous_status": "PASS_REAL_CPU_VIDEO_GRAPH74_ACTUAL_HDMI_R0_OSD",
+    "continuous_sha256": "b244049a2b7bb3a3c7d0715585a507a68600bdeff7877ebf793f83d01c5ec31f",
+    "scope": "74ops/63convs/raw_quant_activation/post from existing simulation, not board inference; no test repeated"
+  },
+  "removal": {
+    "compute": "Old four-array1024MAC parallel fabric replaced by one local256MAC/cycle Tile (128 packed dualINT8 APM); no model operators removed",
+    "storage": "Old general frontend/window/retirement/intermediate scratch structures replaced by local line/weight/psum stores, static graph map and streamed native bridges",
+    "unused": "Read clients2/3/4 constant no-request: response RAM/data optimized away; used kernel0/video1/post5 remain reachable",
+    "qualification": "No claim that arbitrary legacy GEMM/configuration API remains; full referenceGraph74 and post are the supported workload"
+  },
+  "frequency": {
+    "cpu_hz": 125000000,
+    "npu_hz": 50000000,
+    "slow_setup_ns": {
+      "cpu": 0.354,
+      "npu": 0.293,
+      "rx": 0.183,
+      "ddr": 0.023
+    },
+    "fast_ddr_hold_ns": 0.009,
+    "higher_frequency": "175/100 not qualified; periods8->5.714ns and20->10ns exceed current slack. Requires actual path optimization, PLL/CDC/reset recheck, fullSTA/physical and real throughput"
+  },
+  "performance": {
+    "reference_macs": 4371456000,
+    "reference_cycles": 32566571,
+    "model_mac_utilization": 0.5243413560488146,
+    "ideal_reference_fps_at50MHz": 1.5353166902342896,
+    "board_fps": null,
+    "board_cpu_coremark": null,
+    "limits": "Reference exclusive NPU simulation. No measured concurrent DDR/video/cache stalls, power or end-to-end model loading FPS"
+  },
+  "model": {
+    "upstream": "dogson50/p125-npu-yolov8-d750",
+    "inspected_main_sha": "ad736a5ea126b0224f4c5ed36041dc438f7321cd",
+    "tree_entries": 676,
+    "matching_checkpoint_or_face_paths": [],
+    "metadata": [
+      {
+        "path": "LATEST_NPU.json",
+        "sha256": "98c2677d1ab4c05a7373525cfd346626f2ef46fa98f4fbabb8b266cfad2fdce4"
+      },
+      {
+        "path": "sim/deps/workload/RAW_ORACLE.json",
+        "sha256": "7ca13ea9115ae31a557ed19a0a12c288a75034cd50f1b30cbd9582d86b8ca10b"
+      },
+      {
+        "path": "sim/deps/workload/connected_graph.json",
+        "sha256": "28c7dd34bea7a3b248ca5326d3e2b74a642c2422cc4c649adb12b7722d6db584"
+      }
+    ],
+    "final_face_qualification": "NOT_PRESENT_IN_INSPECTED_TREE; reference COCO80,not face",
+    "minimum_team_input": "Face checkpoint+classes+preprocess, INT8 calibration/scale/rounding, descriptors and independent numeric/post/accuracy Golden"
+  },
+  "unqualified_board": [
+    "SD model load then same-run Graph74",
+    "NPU real learned-weight arithmetic",
+    "Continuous frames and rearm under DDR/video contention",
+    "NPU detections to OSD",
+    "LCD/touch in RC2",
+    "Ethernet TX and complete externalIO/independentDRC",
+    "Final face model"
+  ]
+}
