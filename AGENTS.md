@@ -1,11 +1,12 @@
 # D750 当前生效规则
 
-## 2026-11-02 当前：NPU op0/op1实板优先，三帧基线冻结
+## 2026-11-02 当前：完整Graph74单帧实板已PASS，三帧基线冻结
 
 - 诊断位流39f00f93...已按授权配置一次，真实完整720p单帧的1317包、921600像素、1440分块、7200 AW/B、clean commit、DDR逐像素/CRC及R0取数均通过；用户确认彩条可见。证据`evidence/C10_RC2_VIDEO_BOARD_20261102/`。
 - 原始runner FAIL/退出1保持：网络Frame ID0与本地commit序号1独立，原判据混淆，已仅修复主机判据并通过7项离线回归；旧600帧/5760像素失败的历史根因未证明，不升级持续视频资格。
 - 单帧成果已提交61c29c6/4c7f059。本次另获授权的三帧已PASS：同一39f00f93...重装一次，3032B只读固件，网络ID0/1/2、本地序号1/2/3、bank0/1/2全帧像素/CRC/commit/R0检查正确，故障增量0。证据`evidence/C10_RC2_VIDEO_THREE_FRAME_20261102/`，58份远端文件SHA核对。会话授权已消耗，串口/配置服务关闭，真实锁释放；下一板测须新授权。不含持续10FPS、bank2→0回绕或故意丢包实板资格，不重P&R、不写Flash/SD。
-- 真实CPU→NPU op0/op1已PASS：162201600次MAC，2457600B全部输出逐字节Golden一致，3675293个NPU计数周期（含预处理），权重/预处理CRC及IRQ领取清除通过；证据`evidence/C10_RC2_NPU_PREFIX_BOARD_20261102/board_r2/`。首次主机网卡查询超时、零输入/零NPU启动的FAIL独立保存在board_r1。仅修复主机顺序，RTL/位流/固件/Golden不变；两次授权已消耗，锁释放、串口/配置服务关闭。现在离线推进Graph74单帧，不重复prefix或视频；新板测须新授权。face缺件不阻断参考模型计算。保持CPU125/NPU50，不提频、不增PE、不改架构、不重P&R、不Push/Merge/Tag。精简入口为`docs/ACTIVE_GOAL_CN.md`及`evidence/ACTIVE_PROGRESS.json`；长历史已归档，下方不是当前授权。
+- 真实CPU→NPU op0/op1已PASS：162201600次MAC，2457600B全部输出逐字节Golden一致，3675293个NPU计数周期（含预处理），权重/预处理CRC及IRQ领取清除通过；证据`evidence/C10_RC2_NPU_PREFIX_BOARD_20261102/board_r2/`。首次主机网卡查询超时、零输入/零NPU启动的FAIL独立保存在board_r1。两次授权已消耗，不重复prefix或视频。保持CPU125/NPU50，不提频、不增PE、不改架构、不重P&R、不Push/Merge/Tag。
+- 完整Graph74另获单次授权并实板PASS：CPU加载3169088B真实权重/Bias、4367段读回CRC正确，真实CAM0/W0输入，74层CRC全部一致、六个检测头1209600B逐字节一致，4371456000次MAC及实际后处理零检测与彩条Golden一致。证据`evidence/C10_RC2_NPU_FULL74_BOARD_20261102/board_r1/`，49份远端文件SHA核对。36505911活动周期不是生产FPS；不授予SD/face/连续rearm/非零框资格。未改RTL/位流，授权已消耗，锁释放、串口/配置服务关闭，保留N74_PASS。下一任务为真实目标参考图像→NPU非零检测→OSD，先离线准备再单独授权板测。face缺件不阻断参考模型。精简入口为`docs/ACTIVE_GOAL_CN.md`及`evidence/ACTIVE_PROGRESS.json`；长历史及下方阶段不是当前授权。
 
 ## 历史：唯一诊断镜像及完整单帧授权（已执行）
 

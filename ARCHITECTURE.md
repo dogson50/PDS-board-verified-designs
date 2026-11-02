@@ -5,7 +5,7 @@
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。
 
-**2026-11-02当前资格补充**：39f00f93...已通过真实720p三帧bank0/1/2；同一位流随后由CPU加载5232B实际权重/Bias、读取真实W0输入，NPU完成op0/op1共162201600次MAC，CPU返回的2457600B全部输出逐字节Golden一致。3675293个NPU计数周期包含预处理与两层，在配置50MHz下约73.506ms；不是完整模型帧率。IRQ为MIE关闭的轮询领取，不是ISR重入资格。原主机查询超时FAIL独立保留，未改RTL/Golden。证据`evidence/C10_RC2_NPU_PREFIX_BOARD_20261102/board_r2/RESULT.json`。完整74层及新输入后处理的独立参考和9280B固件已离线准备，尚无Graph74实板资格；本次两层PASS不迁移为Full74、SD、连续NPU帧或face模型PASS。
+**2026-11-02当前资格补充**：39f00f93...已通过真实720p三帧bank0/1/2及CPU→NPU op0/op1全部2457600B逐字节数值板测。随后完整Graph74单帧另获授权并实板PASS：9280B固件、CPU装载3169088B真实权重/Bias，4367段物理读回CRC正确，仅另清零2368B事务尾部、不预填计算输出；真实CAM0/W0输入、74层CRC全部一致、六个头1209600B逐字节一致，实际4371456000次MAC及后处理8400位置/零检测与彩条Golden一致。活动36505911周期、整次757530390周期（包含CPU逐层CRC/命令/日志），不宣称生产FPS。49份远端文件SHA及原始UART重建通过；IRQ为MIE关闭轮询领取，不是ISR重入资格。证据`evidence/C10_RC2_NPU_FULL74_BOARD_20261102/board_r1/RESULT.json`；prefix失败/成功独立原件保留。未改RTL/位流/P&R，锁与串口已释放、保留N74_PASS。尚无SD装载、连续NPU rearm、非零检测框或最终face模型实板资格。
 
 **2026-11-01板级合同补充**：USB V1.2手册/CORE与BASE定位图提供676设计依据，客户版BASE SCH仅连接器三页，不能推定完整BOM/CORE DDR拓扑或现场修订。PCB的RTL8211E-VB与手册RTL8211F-CG存在未解码的实例/库差异，须通过顶标/PHY ID区分；无可信几何/介电参数时不发布走线时延。RC2的17个L6/L7 LCD/Touch脚配置3.3V，须核对J20/J24和附件，FMC摄像头2.5V建议不可直接混用。当前矩阵为`evidence/C10_BOARD_USB_20261101/BOARD_IO_CONTRACTS.json`，冻结旧矩阵不覆盖。首测CPU/UART/DDR可排除Ethernet，不授予RGMII/SD/完整IO/BOARD资格。原Boot→UART下载→CPU uncached DDR组件PASS，未改变正式RTL/约束。
 
