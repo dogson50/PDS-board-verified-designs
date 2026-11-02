@@ -1,8 +1,28 @@
 ﻿{
-  "updated_at": "2026-11-02T04:11:27+08:00",
+  "updated_at": "2026-11-02T09:43:05+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "RC2_OFFLINE_SRAM_BITSTREAM_PACKAGE_PRECHECK_PASS_WAIT_ONSITE_V1_HEALTH_NO_BOARD_ACTIONS",
+  "phase": "V1_BOARD_HEALTH_AND_AUTHORIZED_RC2_BOOT_UART_4KIB_DDR_CRC_PASS_HDMI_CONNECTED_LOCK_UNCONFIRMED",
+  "board_smoke": {
+    "status": "PASS_RC2_REAL_BOARD_BOOT_UART_4KIB_DDR_CRC_LIMITED_SCOPE",
+    "evidence": "evidence/C10_RC2_BOARD_SMOKE_20261102/RESULT.json",
+    "authorization": "User2026-11-02 onsite power-on and execute plan; after freshV1 PASS separately authorized RC2 volatile configuration and UART/DDR smoke",
+    "host": "xj_desktop@xiaojun.tail1d9244.ts.net",
+    "ssh": "PASS_explicit_id_ed25519_a800_strict_hostkey",
+    "package": "SHA_VERIFIED_INSTALLED_FRESH_REMOTE_C:/Users/xj_desktop/c10_rc2_first_board_20261102",
+    "v1": "PASS_UNIQUE_PG2L200H_DONE1_UART_128KiB_CACHED_UNCACHED_DDR_AND_ORIGINAL_NPU_MICROTESTS; original qualified runner exit0,84.062s; no CoreMark or C10 Graph74 board qualification",
+    "v1_cpu_hz": {"min":124994388.2771213,"max":125028172.09135173,"mid":125011280.18423653},
+    "rc2_bitstream_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+    "rc2": "PASS_UNIQUE_PG2L200H_VOLATILE_PROGRAM_DONE1_ORIGINAL_BOOT_839B_DOWNLOAD_ENTRY2000_REAL_CPU_2x4KiB_DDR90020000_READBACK_CRC48715463_UART61B; exit0,35.329s",
+    "hdmi": "USER_CONFIRMED_CONNECTED_ONLY; monitor720p60 lock, raster and OSD not confirmed; diagnostic firmware has no video frame source",
+    "lock": "ORIGINAL_EXCLUSIVE_FIRST_BYTE_HELD_FOR_EACH_FULL_SESSION_RELEASED_AND_POSTPROBE_FREE_FILE_UNCHANGED",
+    "terminal_state": "RC2_DIAGNOSTIC_RETAINED_SERVICES_AND_COM7_CLOSED; no automatic rollback, no Flash/SD writes, no jumper change",
+    "evidence_archive": "32original_board_files_SHA_match_remote; six transport records and executed sources;56raw_files_total",
+    "unchanged": "RC1_originalRC2_repairedRC2_databases_V1_CPU175_main_all_prior_success_failure_evidence; no new synthesisPlaceRoute or simulation",
+    "qualification_limits": "No RC2 SD/Graph74/Camera/face/HDMI box board PASS; independentDRC and complete externalIO still unsigned",
+    "next": "Controlled RC2 production-video/HDMI board qualification, then SD model and NPU workload; no additional board action under completed narrow smoke scope",
+    "active_run": null
+  },
   "offline_delivery": {
     "status": "PASS_OFFLINE_BITSTREAM_PACKAGE_AND_SAFETY_TESTS_NOT_BOARD",
     "evidence": "evidence/C10_RC2_OFFLINE_DELIVERY_20261102/RESULT.json",
@@ -130,7 +150,7 @@
     "actual_r0_scanout":"PASS_MODELSIM_VERILATOR_W0_AXI_DDR_R0_HDMI_OSD_THREE_RASTERS; CPU detection records replayed only, not same-run CPU/HDMI qualification",
     "board":"NOT_AUTHORIZED"
   },
-  "state_authority": {"current":"offline_delivery","frozen_history_sections":["board_health","remote_recovery","board_usb","board_readiness","video_delivery","unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Latest authorization completed offline RC2 bitstream and delivery package from unchanged optimizedADF. Historical JTAG no-target attempt remains FAIL and unmodified. No new SSH/JTAG/UART or board changes. Wait for one onsite safe-power/connection/voltage/release confirmation before authorized V1 health; separate RC2 programming authorization after V1 PASS. No BOARD or independentDRC inheritance."},
+  "state_authority": {"current":"board_smoke","frozen_history_sections":["offline_delivery","board_health","remote_recovery","board_usb","board_readiness","video_delivery","unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Onsite user power-on and requested plan; V1 fresh health PASS, then separate explicit RC2 permission obtained and RC2 realBoot/UART/4KiBDDR/CRC PASS. Historical no-target failure and all other scopes retained unchanged. HDMI user confirms cable connected only, not lock/pixels/OSD. No independentDRC or full-model board qualification inheritance. Both sessions complete and locks released; current authorized RC2 diagnostic retained."},
   "unified_rc": {
     "status":"KEEP_ROUTED_RC_EXTERNAL_IO_DRC_AND_DEPLOYMENT_BLOCKED",
     "external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1",
@@ -226,7 +246,7 @@
   "vision_graph": {"status":"PASS_SIM_ONLY_NEW_GRAPH74_AND_PDS_MODULE","evidence":"evidence/C10_VISION_GRAPH_20261030/RESULT.json","vector_directed":"PASS_TWO_TOOLS_22_CASES_EXACT","graph_compile_r1":"FAIL_VERILATOR_UNROLL_LIMIT_PRESERVED","graph_r2":"FAIL_OP37_1X1_ROW_CAPACITY","graph_r3":"PASS_74_63_4_REAL_POST_RAW_QUANT_ACT_DDR","cycles":31900342,"read_bytes":101076272,"write_bytes":17555200,"AR_AW_B":[58452,8316,8316],"post_read_bytes":1209600,"module_resources":{"lut":12098,"ff":3577,"drm":59.5,"apm":135,"lutram":0},"module_setup_hold_estimate_ns":[1.071,0.619],"intermediate_preload":false,"cpu_shared_axi_cdc":"NOT_CONNECTED","soc_synthesis_place_route":"NOT_STARTED_NATIVE_AND_CAMERA_INGRESS_PENDING","production_rtl_changed":false},
   "vision_rowtile_pareto": {"status":"FOUR_CANDIDATES_TWO_TOOL20_AND_PDS_COMPLETE","evidence":"evidence/C10_ROWTILE_PARETO_20261030/COMPARISON.json","source_base_commit":"50d0e110a66858f7f1fd69f88107ea31db743e85","start_free_bytes":{"A":224873971712,"C":46312960000,"D":81181560832},"old_150apm_hard_screen":"SUPERSEDED_BY_USER_PARETO_AUTHORIZATION","selected":"agu_port_m16","selected_module":{"lut":10970,"ff":3333,"drm":54,"apm":144,"lutram":0},"selected_synthesis_setup_estimate_ns":1.594,"area_fallback_m8":{"lut":6674,"ff":2405,"drm":54,"apm":80},"production_rtl_changed":false,"full74_soc_place_route":"NOT_STARTED_REQUIRES_GRAPH_AND_SHARED_TRANSPORT"},
   "vision_rowtile": {"status":"PASS_TWO_TOOL_MODULE_AND_PDS_REJECT_R1_FOR_SOC_INTEGRATION","evidence":"evidence/C10_VISION_ROWTILE_20261030/RESULT.json","summary":"evidence/C10_VISION_ROWTILE_20261030/SUMMARY_CN.md","decision":"KEEP_ROW_REUSE_PRINCIPLE_REJECT_R1_FOR_SOC_INTEGRATION","independent_raw_quant_act_checks":52480,"directed_cases":11,"cross_tool_cycles_transactions_crc_equal":true,"actual_resources":{"lut":11366,"ff":3354,"drm":61.5,"apm":163,"lutram":0},"mac_apm":128,"top_other_apm":35,"predeclared_apm_cap":150,"synthesis_seconds":83.454,"slow_setup_estimate_ns":0.684,"slow_hold_estimate_ns":0.619,"new_full74_soc_place_route":"NOT_RUN_MODULE_SCREEN_REJECTED","production_rtl_changed":false,"next_single_task":"STATIC_LAYER_ADDRESS_INCREMENTS_REPLACE_RUNTIME_GEOMETRY_MULTIPLIERS","cleanup_removed_files":1,"cleanup_freed_logical_bytes":2912005,"cleanup_freed_allocated_bytes":null,"cache_removed_files":0,"cache_freed_bytes":0},
-  "current_status_rules": "offline_delivery is current authority. RC2 same-source SRAM bitstream generated and hashed locally; no synth/Place/Route. Package and7offline safety tests PASS, notBOARD or independentDRC PASS. Prior authorized scan held byte lock and failed no-target; historical DONE unknown/UART DDR NOT_RUN remain true for that attempt. No SSH/JTAG/COM7/reset/programming tonight; wait for onsite safety confirmation. Then execute already-authorized V1 health once and stop on anomaly; RC2 requires separate authorization after V1 PASS. No repeated board-usage question or unrelated model/PCB prerequisite. Historical scope does not revive old tasks; active_run null.",
+  "current_status_rules": "board_smoke is current authority. V1 fresh health and separately authorized newRC2 actual volatileBoot/UART/2x4KiBDDR/CPU CRC48715463 passed; scope limited, not Graph74/SD/HDMI/Camera or independentDRC. All raw logs retained and SHA verified. Original byte lock held during each session, released, config services and COM7 closed. Board now retains successfulRC2 diagnostic, noFlashSD write or automatic rollback. User confirms HDMI cable connected only; lock and raster unconfirmed. Historical no-target failure remains unchanged. No automatic extra test or PNR; active_run null.",
   "vision_soc_lite_review": {"status":"COMPLETE_ARCHITECTURE_BUDGET_NOT_RTL_OR_PDS_PROOF","decision":"KEEP_ARCHITECTURAL_DIRECTION_REJECT_IMMEDIATE_PRODUCTION_SWITCH","evidence":"evidence/C10_VISION_SOC_LITE_REVIEW_20261030/SUMMARY_CN.md","machine_budget":"evidence/C10_VISION_SOC_LITE_REVIEW_20261030/MODEL.json","ops":74,"macs":4371456000,"final_face_checkpoint":"NOT_QUALIFIED_80CLASS_BUS_REFERENCE","tile_products_per_feed":256,"estimated_frame_ddr_bytes":204889344,"estimated_short_row_commands_per_frame":1489650,"planning_fps_not_measured":[1,1.5385],"soc_drm_budget_not_mapped":[228,260],"soc_apm_cap_not_measured":220,"budget_recomputation":"PASS_READ_ONLY_INPUT_SHA_AND_74_LAYER_RECOMPUTATION","prototype":"SUPERSEDED_BY_vision_rowtile_TWO_TOOL_AND_MODULE_SYNTHESIS_REJECT_R1","production_rtl_changed":false,"new_eda_or_route":false,"next_single_task":"SUPERSEDED_BY_vision_rowtile_STATIC_ADDRESS_INCREMENTS","cleanup_this_review":{"removed_files":0,"freed_bytes":0,"scope":"NO_NEW_BUILD_CACHE_CREATED_OR_REMOVED_PRIOR_CLEANUP_NOT_RECOUNTED"}},
   "full_model_cpu_sd": {"status":"PASS_BAREMETAL_CPU_NATIVE_SD_FULL_MODEL_PARTS_DDR_MODEL","evidence":"evidence/C10_FULL_MODEL_CPU_SD_20261030/ARCHIVE.json","cpu_hz":125000000,"seconds":9036.968,"cycles":3145554319,"verified_bytes":72378368,"sd_data_bytes":18342912,"actual_zero_bytes":54035456,"sd_dma_start_done":[8049,8049],"cpu_crc_words":18094592,"axi_aw_b_ar":[13544690,13544690,18094592],"partition_crc32":["bf804191","4b2b75e3","12487262"],"full_address_no_alias":true,"dut_preloaded":false,"full_model_freertos_sd_npu":"PENDING","board":"PENDING"},
   "frame_rearm_irq": {"status":"PASS_REAL_IRQ_CONTROLLER_REARM_MODEL_NOT_CPU_OR_FULL74","evidence":"evidence/C10_FRAME_REARM_IRQ_20261030/RESULT.json","git_commit":"f6e968c","generations":3,"pending_claim_eoi":3,"sticky_level_rearmed":3,"cpu_freertos_isr_reentry":"PENDING","actual_two_full_frames":"PENDING","production_changes":false},
@@ -430,14 +450,14 @@
     "board": "PENDING"
   },
   "current_blockers": [
-    "Onsite confirmation still required: same accepted board safely powered, indicators/JTAG/reference connection and J20/J24/accessories safe, board released. Prior JtagServer-0306 no-target cause not yet resolved; no SSH/JTAG/COM7 retry before this confirmation",
-    "V1 fresh single-scan/DONE/UART/128KiB cached+uncached DDR health still NOT_RUN after prior scan failure; current FPGA configuration not rewritten. Stop on first anomaly, no loop",
-    "RC2 independent SRAM bitstream/package are ready. Actual RC2 programming requires separate explicit authorization after fresh V1 health PASS; no new BOARD result yet",
-    "Independent DRC not proven, complete external IO/PCB/RGMII not signed off. These limitations are explicit and are not falsely relabeled PASS; RGMII excluded from limited CPU/UART/DDR smoke"
+    "HDMI cable connected per user; actual monitor720p60 lock/raster/OSD not confirmed, current839B firmware has no video frame source",
+    "RC2 SD full-model load and Graph74 inference in same board execution not tested; Camera frame ownership and real NPU-to-HDMI boxes remain simulation-only",
+    "Independent DRC not proven and complete external IO/PCB/RGMII not signed off; RGMII excluded from completed CPU/UART/DDR smoke",
+    "Final face checkpoint/quantized Golden not delivered; reference COCO model cannot claim face qualification. Not a blocker to the completed limited board smoke"
   ],
   "route_failure_evidence": "evidence/C10_POST64_ROUTE_STOP_20261028.json",
-  "last_failure": "Authorized V1 health: one real cfg_scan_chain found Cable II but no target FPGA, JtagServer-0306 exit1. Stopped without retry/programming/UART/DDR; DONE unknown. Own server stopped, lock released, original configuration not rewritten. Earlier SD exit124 and all prior failures retained in historical sections.",
-  "next_action": "Deliver frozen local RC2 bitstream/package and wait for the single onsite safe-power/connection/voltage/release confirmation. Then transfer into a fresh remote directory, precheck, hold real lock, scan once and run authorized frozenV1 volatile health. Failure stops immediately. After V1 PASS request only separate RC2 programming authorization and use prepared839B UART/DDR stage. No SSH tonight, no architecture/Seed/PNR/longSD or unrelated document request.",
+  "last_failure": "HISTORICAL_EARLY_MORNING_JTAG_NO_TARGET: scan found Cable II but no FPGA, JtagServer-0306 exit1; stopped without retry/programming/UART/DDR. Original failure remains archived unchanged. Subsequent user-powered2026-11-02 V1 health and separately authorized RC2 smoke both PASS; previous fault cause not independently measured. Earlier SD exit124 and other failures retain historical scope.",
+  "next_action": "Archive and locally commit the successful authorized V1/RC2 board session. Next concrete delivery task is controlled RC2 production-video/HDMI lock and frame-scan qualification, then true SD model loading and NPU inference. Current completed839B diagnostic is retained, no automatic new firmware/programming or rollback. No architecture/Seed/PNR/longSD repeat.",
   "latest_serial_cleanup": {"status":"PASS_WHITELIST_REMOVAL_HASHES_COUNTS_BYTES_ABSENCE","removed_files":562,"removed_file_bytes":446473942,"evidence":"evidence/EXPERIMENT_CLEANUP_REPORT_20261029_SERIAL_RETIRE.json","retained":"SOURCE_GENERATED_CPP_MAKEFILES_EXECUTABLES_LOGS_ALL_PDS_DATABASES_GOLDEN_AND_FAILURES"},
   "latest_capture_fanout": {
     "scope": "MODULE_SOC_MAPPING_LOCAL_CONTROL_AND_SINGLE_PLACEMENT_COMPARISON_NOT_ROUTE_STA",

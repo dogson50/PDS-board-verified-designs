@@ -1,0 +1,111 @@
+{
+  "updated_at": "2026-11-02T09:36:37.523067+08:00",
+  "status": "UART_BRINGUP_PASS_NOT_COMPLETE_SOC_ACCEPTANCE",
+  "volatile_only": true,
+  "flash_written": false,
+  "sd_modified": false,
+  "github_push_allowed": false,
+  "user_field_acceptance": "PENDING",
+  "coremark": "PENDING",
+  "camera_hdmi": "PENDING",
+  "lcd_touch": "PENDING",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "done_bit_1": true,
+  "tests": {
+    "sram_loader": {
+      "status": "PASS",
+      "bytes": 16193,
+      "address": 0
+    },
+    "ddr_stress": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_arithmetic": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_raw_gemm": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "npu_native_dma_irq_pending": {
+      "status": "PASS",
+      "evidence": "bringup.uart"
+    },
+    "cpu_clock": {
+      "status": "PASS",
+      "min_hz": 124994388.2771213,
+      "max_hz": 125028172.09135173,
+      "mid_hz": 125011280.18423653,
+      "counter_span": 5001430882,
+      "samples": [
+        {
+          "sequence": 1,
+          "cycles": 13777811,
+          "before_ns": 1120032266984500,
+          "after_ns": 1120032268365200
+        },
+        {
+          "sequence": 2,
+          "cycles": 1264129396,
+          "before_ns": 1120042268913400,
+          "after_ns": 1120042270262600
+        },
+        {
+          "sequence": 3,
+          "cycles": 2514491385,
+          "before_ns": 1120052270904600,
+          "after_ns": 1120052272258400
+        },
+        {
+          "sequence": 4,
+          "cycles": 3764832196,
+          "before_ns": 1120062272696100,
+          "after_ns": 1120062274108700
+        },
+        {
+          "sequence": 5,
+          "cycles": 5015208693,
+          "before_ns": 1120072274847000,
+          "after_ns": 1120072276209800
+        }
+      ],
+      "bounds": [
+        {
+          "min_hz": 124994184.15649167,
+          "max_hz": 125028304.44835015,
+          "delta_cycles": 1250351585
+        },
+        {
+          "min_hz": 124994388.2771213,
+          "max_hz": 125028172.09135173,
+          "delta_cycles": 1250361989
+        },
+        {
+          "min_hz": 124994031.76228304,
+          "max_hz": 125028608.59780167,
+          "delta_cycles": 1250340811
+        },
+        {
+          "min_hz": 124993730.6528605,
+          "max_hz": 125028418.85183617,
+          "delta_cycles": 1250376497
+        }
+      ],
+      "independent_timebase": "Windows QPC; UART/OS round-trip uncertainty included"
+    }
+  },
+  "bit_sha256": "b4a55ebb7e06d7176e6a20d9362d78fe4471b2e851bf4ecfb7f4f5e053a4b2e9",
+  "loader_sha256": "007e65e8170141e34a2eab55e96acad3d3ec7cafa88032b728ae7193491bf23d",
+  "target_cpu_hz": 125000000,
+  "selected_build": "C:\\Users\\xj_desktop\\c10_rc2_first_board_20261102\\v1\\selected_build.json",
+  "uart_port": "COM7",
+  "config_server_started_pid": 89472,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true
+}

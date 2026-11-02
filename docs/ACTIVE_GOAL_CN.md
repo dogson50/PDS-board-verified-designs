@@ -1,6 +1,14 @@
-# 当前目标：D750+C10 离线首测交付完成，等待现场安全确认
+# 当前目标：D750+C10 首次受控实板检查完成
 
-## 当前：2026-11-02 RC2独立SRAM位流与完整首测包已就绪
+## 当前：2026-11-02 V1健康检查与新RC2 UART/DDR实板通过
+
+用户现场上电并要求按计划执行后，SSH/占用/串口身份和独立包SHA核验通过。冻结V1在真实排他锁下完成唯一PG2L200H识别、易失配置/DONE=1、真实UART及128KiB cached/uncached DDR、原NPU微测试，实测CPU约125.011MHz。V1退出0后，用户另行授权RC2易失配置及UART/DDR首测；新位流`fae3063e...`DONE=1，839B程序经原Boot下载运行，两种4KiB uncached DDR读回/CRC `48715463`PASS。新RC2首次实板资格成立，但范围仅限Boot/UART/4KiB DDR。
+
+用户确认HDMI已接线，尚未确认显示器720p60锁定；无视频帧源，不能认定画框或HDMI完整功能PASS。未运行SD、Graph74、Camera或人脸模型实板验收；独立DRC/完整外部IO亦未升级。会话已结束，配置服务/串口关闭、字节锁释放，当前保留成功RC2诊断态，不自动回滚或追加新测试。
+
+原始板卡32文件及全部传输/脚本SHA归档见`../evidence/C10_RC2_BOARD_SMOKE_20261102/`；凌晨空链失败、冻结V1/RC1/原RC2/CPU175及离线包均保留。下一项最直接任务为RC2生产视频/HDMI实板验证，再进入真实SD模型装载与NPU推理。本轮只收尾本地提交，不Push/Merge/Tag或追加EDA。
+
+## 历史：2026-11-02 RC2独立SRAM位流与完整首测包已就绪
 
 按最新授权完成纯本地准备，不恢复旧Goal，不再SSH/扫描/打开COM7，不重跑综合/Place/Route或长仿真。冻结HDMI修复ADF SHA `1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811`生成9,188,552B SRAM位流，SHA `fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d`；PDS退出0，只有Generate Bitstream。Boot/153脚/CPU125/NPU50及输入身份核对通过，原候选787个文件未变。13条继承Map诊断已处置，独立DRC未证明，外部IO和BOARD资格不升级。
 

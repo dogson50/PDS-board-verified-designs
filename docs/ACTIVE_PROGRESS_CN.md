@@ -1,6 +1,14 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前：RC2本地位流与首测包完成；板卡操作暂停
+## 当前：V1健康及RC2首次实板UART/DDR冒烟通过
+
+2026-11-02早间用户现场上电后，恢复显式历史私钥SSH，实时无活动Pango下载/串口占用任务。独立包上传新目录并核对SHA，原真实字节锁覆盖两次完整会话。V1唯一PG2L200H、DONE=1、真实921600 UART、128KiB cached/uncached DDR及原NPU微测试通过；独立QPC测量CPU124.994388–125.028172MHz，中值125.011280MHz。原runner退出0，用时84.062秒；未运行CoreMark长测。
+
+在V1通过后取得用户独立RC2授权，新位流`fae3063e...`实际配置易失SRAM/DONE=1，原Boot下载839B到0x2000，真实CPU对0x90020000执行两种4KiB写入/读回，61B UART完整输出`RC2_SMOKE_BEGIN`及`RC2_SMOKE_PASS bytes=00001000 crc=48715463`；退出0、35.329秒。不是Graph74/SD/Camera/HDMI画框实板PASS，不把V1结果迁移给RC2。
+
+用户确认HDMI接线，锁定/帧像素仍待验收。自己的配置服务/串口正常关闭，原字节锁释放且后探针FREE；保留成功RC2诊断态，未回滚、未写Flash/SD或改跳线。19份V1与13份RC2原始文件均与远端SHA一致，另归档6次传输及执行源，总56份原始证据；凌晨失败/离线包/全部冻结物理成果不变。本轮无新PDS/仿真/清理。证据`C10_RC2_BOARD_SMOKE_20261102/RESULT.json`、`SUMMARY_CN.md`；下一步优先RC2生产视频/HDMI基础验收。
+
+## 历史：RC2本地位流与首测包完成；板卡操作暂停
 
 2026-11-02最新授权下，直接从优化ADF `1af6bf51...`生成RC2 HDMI修复版SRAM位流：9,188,552B，SHA256 `fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d`。PDS退出0、67.64秒，仅Generate Bitstream；没有重综合/Place/Route。533项输入、321保护项、153管脚、实际Boot INIT与反相HDMI时钟身份通过，冻结候选787文件不变；资源仍55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM，原Route96337/96337与27端点四组时序保持。
 
