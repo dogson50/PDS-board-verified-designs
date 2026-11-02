@@ -23,13 +23,16 @@ class Safety(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'HDMI'):
             board.ready_state(record(flags=0x30))
 
-    def test_frame_zero_requires_a_consumed_sequence(self):
+    def test_frame_zero_requires_independent_local_commit_sequence(self):
         delta={'a00.parser_packets':1317,'a00.parser_pixels':921600,'b00.w0_descriptors':1440}
-        record={'words':{0xc1c:0,0xc20:0x40}}
-        self.assertTrue(board.geometry_ok(delta,record))
-        self.assertFalse(board.geometry_ok(delta,{'words':{0xc1c:0,0xc20:0}}))
-        self.assertFalse(board.geometry_ok(delta,{'words':{0xc1c:1,0xc20:0x40}}))
-        self.assertFalse(board.geometry_ok(dict(delta,**{'a00.parser_packets':1316}),record))
+        before={'words':dict.fromkeys([0xb0c,0xb10,0xa40,0xc0c,0xc20],0)}
+        record={'words':{0xa4c:0,0xb0c:1,0xc1c:1,0xc20:0x40}}
+        self.assertTrue(board.geometry_ok(delta,record,before))
+        for key,value in [(0xc20,0),(0xc1c,0),(0xa4c,1)]:
+            changed={'words':dict(record['words'])}
+            changed['words'][key]=value
+            self.assertFalse(board.geometry_ok(delta,changed,before))
+        self.assertFalse(board.geometry_ok(dict(delta,**{'a00.parser_packets':1316}),record,before))
 
     def test_missing_authorization_stops_before_package_and_runtime(self):
         with patch.object(board,'precheck',side_effect=AssertionError('package accessed')):

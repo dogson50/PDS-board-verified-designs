@@ -1,0 +1,113 @@
+{
+  "status": "PASS_OFFLINE_THREE_FRAME_PACKAGE_NOT_BOARD",
+  "built_at": "2026-11-02T16:07:05.659868+08:00",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "adf_sha256": "a0c2cfa7d825923a2c41b961efec9cc688ce1797338ed704a4bcd2a27935eeba",
+  "firmware_sha256": "fb778baddd8cd0af4bdf2ffa7910b5828e09c932e2db378c0eb9f9a84aacf4d8",
+  "firmware_bytes": 3032,
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "inputs": [
+    {
+      "frame_id": 0,
+      "phase": 0,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "49aae6dd245466044d774add11bc8b0a46803f29650bb193092c5e0345e761d8",
+      "expanded_crc32": "1a0dabc3"
+    },
+    {
+      "frame_id": 1,
+      "phase": 1,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "9918cf14812b22887b7c6ba327ec5e5499076991c16352d493eb13ef4795d350",
+      "expanded_crc32": "6144d529"
+    },
+    {
+      "frame_id": 2,
+      "phase": 2,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "ea1e56a895ae4284aa6fd7c00f739d00701f45da25add1b89426dcef2be5340b",
+      "expanded_crc32": "56a4c0a3"
+    }
+  ],
+  "qualified_runtime": {
+    "board_handoff.py": "23513c153ed87aebd287715295056dd355dca62dc08608515d51fb6dc97fb9e3",
+    "test_offline.py": "05a647c98e06b2ffe57b38503da5a0d13ca8447405188b1ee33f14abc518e0ea",
+    "tools/board_access_guard.py": "5ecef4d5887dc6c345d7b0a3970a00fdb618d6ddb1a2a04e459a4beb0e7585fe",
+    "tools/package_firmware.py": "ac90c5a881839e1eb2af7321ef8c751602c25581da9880320b8bf4cece59a456",
+    "tools/uart_download.py": "c0bb31395363cb78fba936f64f528a727cdd6aa0da4487432a2e5bb1c5c6cad8",
+    "v1/run_soc_bringup.py": "605e1203ee895b898053bb1bdba59049e8ee6c95d6d4935c16d194995548e99a"
+  },
+  "board_link_sha256": "cbb54a9a051aaf33cc27a034c73dd44af813bbff95e3796113141621d59f9ef8",
+  "native_sender_sha256": "e906ecf11ad2c30fc20ccca411efee33f75605c9d87b0398f3ad48feb84b6ff7",
+  "execution": "One authorized same-image volatile configuration clears saturating counters; three good frames in one unchanged native sender process, ACK-gated input with no FPGA/CPU reset between frames; one stopped-input cold read per bank",
+  "limits": "Not sustained10FPS. No deliberate packet-loss injection on board; zero-loss counters and offline negative gates required. Not NPU inference or final face qualification.",
+  "programming_authorized": false,
+  "files": [
+    {
+      "path": "link.ld",
+      "bytes": 400,
+      "sha256": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8"
+    },
+    {
+      "path": "rc2_video_diag.sbit",
+      "bytes": 9188552,
+      "sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b"
+    },
+    {
+      "path": "rollback_prior_rc2.sbit",
+      "bytes": 9188552,
+      "sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d"
+    },
+    {
+      "path": "start.S",
+      "bytes": 322,
+      "sha256": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5"
+    },
+    {
+      "path": "video_diag_board_run.py",
+      "bytes": 11834,
+      "sha256": "3b4d5aa9afeed3bedf59f60d5a1eab4ecb2e3700ae3831b30a7cf492eafaae14"
+    },
+    {
+      "path": "video_diag_decode.py",
+      "bytes": 4998,
+      "sha256": "148d15aabe67ff76d8ea060a64d5d2d577f053e621574e843aca0e8c0b39415c"
+    },
+    {
+      "path": "video_diag_snapshot.c",
+      "bytes": 1743,
+      "sha256": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4"
+    },
+    {
+      "path": "video_three_frame.bin",
+      "bytes": 3032,
+      "sha256": "fb778baddd8cd0af4bdf2ffa7910b5828e09c932e2db378c0eb9f9a84aacf4d8"
+    },
+    {
+      "path": "video_three_frame.c",
+      "bytes": 1329,
+      "sha256": "5a276e3dd490195e60a9daa488863cfa1982444875825fd0408ef145d9c5f4a8"
+    },
+    {
+      "path": "video_three_frame.elf",
+      "bytes": 8200,
+      "sha256": "98c4fd290d7ab1b1a3a3acdfe881607487cfbff15c6effd283bd73bff117803f"
+    },
+    {
+      "path": "video_three_frame.py",
+      "bytes": 3074,
+      "sha256": "0a1b504b8a6ae02bfe62f8e9c65e0f68379f467c065147049b916bea617b584a"
+    },
+    {
+      "path": "video_three_frame_core.h",
+      "bytes": 1055,
+      "sha256": "1c58e48680146ab88b17cc89af5604b7b137b266b448e7986017162775f19bfa"
+    },
+    {
+      "path": "video_three_frame_run.py",
+      "bytes": 13264,
+      "sha256": "62f93c728bbe38b7b8b46e59ecaa615489465433d850121a0f821801d20e4c68"
+    }
+  ]
+}

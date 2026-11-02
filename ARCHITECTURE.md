@@ -11,6 +11,8 @@
 
 **2026-11-02单帧实板闭环**：诊断位流同次收到1317个CAM0包、921600像素、1440个W0分块、115200 native beats、7200 AW/B，clean commit=1，所有故障计数增量0；bank0全帧逐像素正确、CRC `1a0dabc3`，R0实际take=20082259，用户确认彩条。网络Frame ID0与RFIFO_VIDEO本地commit序号1独立；主机原判据误将两者相等导致FAIL，原日志及退出码不覆盖，仅离线修复判据并保留7项回归。未修改RTL/位流/刺激/Golden。真实综合可达性审计保留CPU/Cache/Boot/SD/DDR/Ethernet/Video/HDMI/Touch/NPU及DMA，Tile为128个packed dual-INT8 MAC实例（256MAC/周期）；156个APM总量不等于MAC实例数。综合57971LUT/51416FF与Route Opt62320LUT/50758FF为不同统计阶段，DRM241.5/APM156一致。下一验证为现有位流有界三帧，其后最小真实NPU计算；不据单帧结果宣称旧连续故障根因已消除。
 
+**2026-11-02三帧实板**：同一39f00f93...诊断SRAM镜像、3032B只读固件、同一sender进程，网络ID0/1/2分别commit到bank0/1/2，本地序号1/2/3。三帧各921600像素全匹配，CRC为1a0dabc3/6144d529/56a4c0a3，故障增量0且新描述符稳定R0完整区间通过；58份远端文件SHA核验。串口/服务关闭、字节锁释放。此为ACK门控好帧，不授予持续10FPS、bank2→0回绕、坏帧恢复或NPU资格；旧600帧失败原件及未定根因保持。证据`evidence/C10_RC2_VIDEO_THREE_FRAME_20261102/RESULT.json`。下一项只推进真实权重CPU→NPU prefix数值板测准备，不改当前RTL/频率/物理实现。
+
 ## 0. 怎样使用本文件
 
 **当前视频收敛范围（2026-11-02）**：45498ee的1280×4诊断资格不足以覆盖5760像素首错；扩展到至少10行、实际1400B包与异步DDR协议，记录第9→10分块。无法复现时允许在独立候选完成一次Seed5/decon1综合/实现/双角STA及位流，保留冻结RC2。只读观察不改变固定tready、overflow→abort→真实ACK、clean commit和R0所有权语义。完整720p实板彩条才是视频验收，新位流实配仍须明确授权；历史阶段不构成停止安全离线工作的门禁。

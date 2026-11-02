@@ -1,0 +1,377 @@
+{
+  "status": "PASS_OFFLINE_THREE_FRAME_PACKAGE_NOT_BOARD",
+  "package": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_three_frame_20261102_r1\\board_package",
+  "package_manifest_sha256": "31e8368b3b19c734ab5dfaf2aadbef42babc55ca9a6f6c1e341aaf94f14431d8",
+  "inputs": [
+    {
+      "frame_id": 0,
+      "phase": 0,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "49aae6dd245466044d774add11bc8b0a46803f29650bb193092c5e0345e761d8",
+      "expanded_crc32": "1a0dabc3"
+    },
+    {
+      "frame_id": 1,
+      "phase": 1,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "9918cf14812b22887b7c6ba327ec5e5499076991c16352d493eb13ef4795d350",
+      "expanded_crc32": "6144d529"
+    },
+    {
+      "frame_id": 2,
+      "phase": 2,
+      "rgb565_bytes": 1843200,
+      "input_sha256": "ea1e56a895ae4284aa6fd7c00f739d00701f45da25add1b89426dcef2be5340b",
+      "expanded_crc32": "56a4c0a3"
+    }
+  ],
+  "firmware_bytes": 3032,
+  "firmware_sha256": "fb778baddd8cd0af4bdf2ffa7910b5828e09c932e2db378c0eb9f9a84aacf4d8",
+  "steps": {
+    "firmware": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O2",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-T",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/link.ld",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/start.S",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/video_three_frame.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/video_three_frame.elf"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7b07400947494baa5d66460dded70c00c3cb35eb916723e1f8cbbf3a61627e60"
+    },
+    "binary": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/video_three_frame.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/board_package/video_three_frame.bin"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "host_compile": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video/video_three_frame_host.c",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "0_good": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_0_good.bin",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2a2811d631fb783edd6820dc952f1f7d1113a8fbe1f61348fbd7f3addab4a925",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "0_bad_0": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_0_bad_0.bin",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f4570170d008d975a076eccd20073a6d7896a3556d4aa529aaa10e6c77f967d5",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "0_bad_5760": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_0_bad_5760.bin",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3314625a0d75248d995fc372e8aaa493bf2b7a519f109316abc44f9a3f914abe",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "0_bad_921599": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_0_bad_921599.bin",
+        "0"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a639de14fa6c469659e54968f868d65e0fc9e2da831eb4e367198c8ff6ad8e4f",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "1_good": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_1_good.bin",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8b5fa3426621f8de7d21aae5fe8bc516ad0649ecf822b3a6b4add7cc068ce20f",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "1_bad_0": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_1_bad_0.bin",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5605065cb87648f10fb27aa235cfafe39ab83e6ad898c36f2fb1cb599db8500f",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "1_bad_5760": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_1_bad_5760.bin",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "989b34dbd9976205fcc3f10940837c66b1cc6dca08c13b6a41d60e65995fc457",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "1_bad_921599": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_1_bad_921599.bin",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d7985908de7417dc979686bfa5f5fd0eb486973bbcebf9e5266fe1f445e32964",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "2_good": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_2_good.bin",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7a3a2076744f9a603224e2487a2fb7d0f3671df0a53cdcb6228a236fb15f55f5",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "2_bad_0": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_2_bad_0.bin",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "556267fb4a0fbd986a5e4b007bc02ad1db845d23649d9db1f14a8e9b6025b311",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "2_bad_5760": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_2_bad_5760.bin",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4c7efb09e0143332efb213c4f07b310612fe6dc60aaa8d2bd63b880dfc2b4cfd",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "2_bad_921599": {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/host_check",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_three_frame_20261102_r1/input_2_bad_921599.bin",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3f987a8f37ec9529ba1ee92912f7482c7ed3c82ba521e9e106c66492b7614c96",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "python_tests": {
+      "command": [
+        "C:\\Users\\\u9ec4\u8bd7\u946b\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\test_video_three_frame.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "41a01473b0bb9cfd1685bed43460f567c52e68cbec4eb957ebc5491a75780c9e"
+    },
+    "precheck": {
+      "command": [
+        "C:\\Users\\\u9ec4\u8bd7\u946b\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\board_three_frame_20261102_r1\\board_package\\video_three_frame_run.py",
+        "precheck"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "36b36e40fa28627bdc5a181c089ba9643a1b621184b1a321b0fe629d6c13506b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "c_scan_cases": [
+    {
+      "case": "0_good",
+      "matches": 921600,
+      "first_bad": 921600,
+      "crc32": "1a0dabc3"
+    },
+    {
+      "case": "0_bad_0",
+      "matches": 921599,
+      "first_bad": 0,
+      "crc32": "fd1eb940"
+    },
+    {
+      "case": "0_bad_5760",
+      "matches": 921599,
+      "first_bad": 5760,
+      "crc32": "93057d7e"
+    },
+    {
+      "case": "0_bad_921599",
+      "matches": 921599,
+      "first_bad": 921599,
+      "crc32": "6d0a9b55"
+    },
+    {
+      "case": "1_good",
+      "matches": 921600,
+      "first_bad": 921600,
+      "crc32": "6144d529"
+    },
+    {
+      "case": "1_bad_0",
+      "matches": 921599,
+      "first_bad": 0,
+      "crc32": "8657c7aa"
+    },
+    {
+      "case": "1_bad_5760",
+      "matches": 921599,
+      "first_bad": 5760,
+      "crc32": "e84c0394"
+    },
+    {
+      "case": "1_bad_921599",
+      "matches": 921599,
+      "first_bad": 921599,
+      "crc32": "1643e5bf"
+    },
+    {
+      "case": "2_good",
+      "matches": 921600,
+      "first_bad": 921600,
+      "crc32": "56a4c0a3"
+    },
+    {
+      "case": "2_bad_0",
+      "matches": 921599,
+      "first_bad": 0,
+      "crc32": "b1b7d220"
+    },
+    {
+      "case": "2_bad_5760",
+      "matches": 921599,
+      "first_bad": 5760,
+      "crc32": "dfac161e"
+    },
+    {
+      "case": "2_bad_921599",
+      "matches": 921599,
+      "first_bad": 921599,
+      "crc32": "21a3f035"
+    }
+  ],
+  "authorization_negative_exit": 1,
+  "hardware_access": false,
+  "board_test": "NOT_AUTHORIZED_NOT_RUN",
+  "source_sha256": {
+    "video_three_frame.c": "5a276e3dd490195e60a9daa488863cfa1982444875825fd0408ef145d9c5f4a8",
+    "video_three_frame_core.h": "1c58e48680146ab88b17cc89af5604b7b137b266b448e7986017162775f19bfa",
+    "video_diag_snapshot.c": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4",
+    "video_three_frame.py": "0a1b504b8a6ae02bfe62f8e9c65e0f68379f467c065147049b916bea617b584a",
+    "video_diag_decode.py": "148d15aabe67ff76d8ea060a64d5d2d577f053e621574e843aca0e8c0b39415c",
+    "video_three_frame_run.py": "e889528f221ff0f95f334477f6f4191f86e9424de35b71f63bf1428996fb1498",
+    "video_diag_board_run.py": "3b4d5aa9afeed3bedf59f60d5a1eab4ecb2e3700ae3831b30a7cf492eafaae14"
+  }
+}
