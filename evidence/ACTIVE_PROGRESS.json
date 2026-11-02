@@ -1,16 +1,17 @@
 {
   "schema": 2,
-  "updated_at": "2026-11-02T16:58:00+08:00",
+  "updated_at": "2026-11-02T17:30:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "REAL_NPU_OP0_OP1_EXACT_BOARD_PASS_FULL74_OFFLINE_PREPARATION",
+  "phase": "REAL_NPU_OP0_OP1_EXACT_BOARD_PASS_FULL74_SINGLE_BOARD_AUTHORIZED",
   "current_authorization": {
-    "scope": "Second explicitly authorized prefix session PASS; both board authorizations consumed. Continue Full74 offline preparation; new board operation needs permission.",
+    "scope": "User separately authorized one full Graph74 board session: same frozen SRAM,9280B firmware,real weights,one colorbar,CRC74 and exact6heads/post; no retries or Flash/SD writes.",
     "old_goal_cancelled": true,
-    "board_programming_authorized": false,
+    "board_programming_authorized": true,
+    "full74_authorization_consumed": false,
     "last_prefix_authorization_consumed": true,
     "last_three_frame_authorization_consumed": true,
-    "active_run": null,
+    "active_run": "npu_full74_board_20261102_r1",
     "prohibited": "No repeatvideo,PNR,frequency/PE changes,Flash/SD write,push/merge/tag or frozen-input changes"
   },
   "frozen_board_baseline": {
@@ -59,7 +60,20 @@
     "new_rtl_or_bitstream_required": false,
     "next": "Prepare complete Graph74 static real-weight transport,necessary initialization and74operator numerical oracle; do not repeat prefix or reconfigure without authorization"
   },
-  "full74_board": {"status": "NOT_EXECUTED", "next_after_prefix": "Existing static weight transport,required scratch initialization,original-image full numerical Golden and post; no simulated SD qualification transfer"},
-  "final_face": {"status": "NO_FACE_CHECKPOINT_IN_LAST_INSPECTED_UPSTREAM_AD736A5", "required": "Actual checkpoint,classes,preprocessing,INT8 calibration/quantization,descriptors and independent Golden", "blocks_prefix": false},
+  "full74_board": {
+    "status": "LOCAL_AND_REMOTE_OFFLINE_PACKAGE_PASS_SINGLE_BOARD_SESSION_AUTHORIZED_NOT_YET_PASS",
+    "package_manifest_sha256": "cc22395ceb582558685bb239b53d7c9ebf062d9533dd72ace02f0afd00b972b2",
+    "firmware_bytes": 9280,
+    "firmware_sha256": "a994f989fd41b057c991e8205dc775ab6d90fec1f8f68ee020ae99cd2e5d1191",
+    "remote_package": "C:/Users/xj_desktop/c10_npu_full74_20261102_r1/board_package",
+    "real_weight_transport_bytes": 3169088,
+    "transport_spans": 4367,
+    "transaction_tail_zero_bytes": 2368,
+    "computed_output_preload_bytes": 0,
+    "golden": "Independent INT64 original74 RAW/quant/ACT and post all match frozen oracle before generating same-colorbar74 reference; expected detections0,not final face",
+    "next_test": "Same39f00f93 SRAM,9280B CPU firmware,real weights via UART,one real CAM0 frame,CRC74,1209600 exact head bytes and real post results; notSD/face/rearm",
+    "limits": "New firmware compiled and host8fault/gate tests passed; not executed in CPU simulation or on board yet. No productionFPS claim from debug command/CRC schedule. Separate one-shot board authorization received."
+  },
+  "final_face": {"status": "NO_FACE_CHECKPOINT_IN_LAST_INSPECTED_UPSTREAM_AD736A5", "current_main_sha_readonly_rechecked": "ad736a5ea126b0224f4c5ed36041dc438f7321cd", "required": "Actual checkpoint,classes,preprocessing,INT8 calibration/quantization,descriptors and independent Golden", "blocks_prefix": false},
   "history": "evidence/history/ACTIVE_PROGRESS_20261102_PRE_NPU.json; immutable original results remain in their experiment directories"
 }
