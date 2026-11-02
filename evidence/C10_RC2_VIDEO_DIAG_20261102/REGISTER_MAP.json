@@ -1,0 +1,409 @@
+{
+  "cpu_base": "0x10003000",
+  "trigger_read": "0x800",
+  "status": "0x804: bit0 busy,bit1 valid,bit2 failed",
+  "generation": "0x808",
+  "ack_mask": "0x80c: rx,parser,UI,pixel bits0..3",
+  "shape": "0x810=0x090f1a0b",
+  "timeout_mask": "0x814: retained even after late ACK",
+  "banks": {
+    "0x900": {
+      "0x900": "ticks",
+      "0x904": "first_fault_tick",
+      "0x908": "first_fault_mask",
+      "0x90c": "rx_byte_cycles",
+      "0x910": "rx_packets",
+      "0x914": "rx_error_cycles",
+      "0x918": "staged_bad_packets",
+      "0x91c": "recovered_fcs_bad",
+      "0x920": "staged_fcs_bad",
+      "0x924": "staged_malformed",
+      "0x928": "slot_storage_drops"
+    },
+    "0xa00": {
+      "0xa00": "ticks",
+      "0xa04": "first_fault_tick",
+      "0xa08": "first_fault_mask",
+      "0xa0c": "frame_start",
+      "0xa10": "frame_bad",
+      "0xa14": "frame_done",
+      "0xa18": "admitted_pixels",
+      "0xa1c": "fifo_overflow_cycles",
+      "0xa20": "abort_requests",
+      "0xa24": "post_fcs_good",
+      "0xa28": "post_fcs_bad",
+      "0xa2c": "post_malformed",
+      "0xa30": "mac_filtered",
+      "0xa34": "mac_storage_drops",
+      "0xa38": "gated_fcs_bad",
+      "0xa3c": "gated_malformed",
+      "0xa40": "parser_packets",
+      "0xa44": "parser_pixels",
+      "0xa48": "header_rejects",
+      "0xa4c": "active_frame_id",
+      "0xa50": "admission_state",
+      "0xa54": "w0_input_state",
+      "0xa58": "slot_filtered",
+      "0xa5c": "slot_state",
+      "0xa60": "phy_status",
+      "0xa64": "phy_delays"
+    },
+    "0xb00": {
+      "0xb00": "ticks",
+      "0xb04": "first_fault_tick",
+      "0xb08": "first_fault_mask",
+      "0xb0c": "clean_commit",
+      "0xb10": "failed_commit",
+      "0xb14": "abort_ack",
+      "0xb18": "w0_native_beats",
+      "0xb1c": "w0_axi_aw",
+      "0xb20": "w0_axi_b",
+      "0xb24": "w0_axi_b_errors",
+      "0xb28": "w0_descriptors",
+      "0xb2c": "all_axi_b_errors",
+      "0xb30": "w0_state",
+      "0xb34": "w0_address",
+      "0xb38": "w0_flags_bank"
+    },
+    "0xc00": {
+      "0xc00": "ticks",
+      "0xc04": "first_fault_tick",
+      "0xc08": "first_fault_mask",
+      "0xc0c": "r0_take",
+      "0xc10": "r0_first_take",
+      "0xc14": "r0_request_cycles",
+      "0xc18": "r0_backpressure_cycles",
+      "0xc1c": "r0_sequence",
+      "0xc20": "r0_flags"
+    }
+  },
+  "semantics": {
+    "W0_native": "bit0 native take,bit1 native error,bit2 busy,bit3 request,bit4 W0 owner; bits7:5 zero",
+    "W0_address": "W0_BASEADDR+{O_fdma_w0bufn,W0_addr}; real active buffer, not last retired buffer",
+    "W0_flags_bank": "bits7:0 native flags,bits15:8 last retired buffer",
+    "R0_sequence": "last actual take with valid descriptor; zero/seen=0 before first take",
+    "R0_flags": "bit0 valid,1 ready,2 request,3 descriptor_valid,4 tx_init_done synchronized,5 DDR PHY init_fail synchronized,6 sequence_seen",
+    "R0_request_cycles": "high cycles, NOT number of request edges",
+    "counts": "observer event counters saturate at 0xffffffff; inherited counters retain original reset/wrap semantics; subtract only same epoch",
+    "ticks": "local 32-bit wrapping timestamps; no exact global ordering",
+    "read_only": "read0x800 affects observer only; no hardware write, clear, FIFO reset or datapath signal output"
+  },
+  "source_origins": [
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_pc_rgmii_rx (",
+      "matches": [
+        {
+          "line": 161,
+          "text": ") u_pc_rgmii_rx ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_staged_fcs_monitor (",
+      "matches": [
+        {
+          "line": 214,
+          "text": "gmii_fcs_monitor u_staged_fcs_monitor ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_gmii_packet_cdc (",
+      "matches": [
+        {
+          "line": 222,
+          "text": ") u_gmii_packet_cdc ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_pc_gmii_fcs_monitor (",
+      "matches": [
+        {
+          "line": 241,
+          "text": "gmii_fcs_monitor u_pc_gmii_fcs_monitor ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_mac_packet_filter (",
+      "matches": [
+        {
+          "line": 248,
+          "text": "gmii_mac_packet_filter #(.FRAME_ADMISSION_FENCE(1)) u_mac_packet_filter ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "anchor": "u_pc_video_udp_rx (",
+      "matches": [
+        {
+          "line": 266,
+          "text": ") u_pc_video_udp_rx ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\pc_w0_admission.sv",
+      "sha256": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+      "anchor": "wire do_abort =",
+      "matches": [
+        {
+          "line": 23,
+          "text": "wire do_abort = (frame_bad || fifo_overflow ||"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\pc_w0_admission.sv",
+      "sha256": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+      "anchor": "assign debug_word =",
+      "matches": [
+        {
+          "line": 31,
+          "text": "assign debug_word = {accepts, drops, tails,"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\pc_w0_admission.sv",
+      "sha256": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+      "anchor": "if (aborted) begin",
+      "matches": [
+        {
+          "line": 49,
+          "text": "if (aborted) begin"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+      "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+      "anchor": "assign O_diag_full",
+      "matches": [
+        {
+          "line": 126,
+          "text": "assign O_diag_full = O_W0_full && w0fifo_wen;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+      "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+      "anchor": "assign O_diag_input",
+      "matches": [
+        {
+          "line": 140,
+          "text": "assign O_diag_input = {input_used_12,input_at_eof};"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+      "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+      "anchor": "assign O_diag_state",
+      "matches": [
+        {
+          "line": 141,
+          "text": "assign O_diag_state = {abort_state,I_fdma_wbusy,W0_empty,W0_MS,W0_bcnt,read_used_10};"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+      "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+      "anchor": "O_abort_done_toggle<=~",
+      "matches": [
+        {
+          "line": 89,
+          "text": "abort_state<=0; O_abort_done_toggle<=~O_abort_done_toggle;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+      "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+      "anchor": "O_W0_frame_error<=frame_write_error",
+      "matches": [
+        {
+          "line": 267,
+          "text": "O_W0_frame_error<=frame_write_error|I_fdma_werror;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+      "anchor": "assign I_fdma_w0valid=",
+      "matches": [
+        {
+          "line": 527,
+          "text": "assign I_fdma_w0valid=(ddr_write_mode==isp2ddr_mode)?I_fdma_wvalid:0;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+      "anchor": "u_W0FIFO_VIDEO (",
+      "matches": [
+        {
+          "line": 594,
+          "text": ") u_W0FIFO_VIDEO ("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+      "anchor": "I_R0_frame_done",
+      "matches": [
+        {
+          "line": 958,
+          "text": ".I_R0_frame_done      (O_w0_frame_done&&!O_w0_frame_error),"
+        },
+        {
+          "line": 1029,
+          "text": ".I_R0_frame_done      (O_w3_frame_done),"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+      "anchor": "M_AXI_BRESP",
+      "matches": [
+        {
+          "line": 294,
+          "text": "input  wire [1:0]   M_AXI_BRESP,"
+        },
+        {
+          "line": 1456,
+          "text": ".M_AXI_BRESP(M_AXI_BRESP),"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+      "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+      "anchor": "if (I_R0_frame_done) begin",
+      "matches": [
+        {
+          "line": 167,
+          "text": "if (I_R0_frame_done) begin"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+      "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+      "anchor": "r0_committed_valid))",
+      "matches": [
+        {
+          "line": 179,
+          "text": "((STRICT_FRAME_COMMIT == 0) || r0_committed_valid)) begin"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+      "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+      "anchor": "assign        O_R0_tvalid",
+      "matches": [
+        {
+          "line": 227,
+          "text": "assign        O_R0_tvalid      = ~R0_empty && descriptor_ready;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+      "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+      "anchor": "assign       R0_pop",
+      "matches": [
+        {
+          "line": 228,
+          "text": "assign       R0_pop          = O_R0_tvalid & I_R0_tready;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c",
+      "anchor": "assign video_w0_tvalid",
+      "matches": [
+        {
+          "line": 457,
+          "text": "assign video_w0_tvalid= pc_w0_tvalid && pc_w0_frame_enable;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c",
+      "anchor": "if (diag_w0_done)",
+      "matches": [
+        {
+          "line": 917,
+          "text": "end else if (diag_w0_done) begin"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c",
+      "anchor": "hdmi_readout #(",
+      "matches": [
+        {
+          "line": 519,
+          "text": "hdmi_readout #("
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c",
+      "anchor": "assign pixclk_out =",
+      "matches": [
+        {
+          "line": 368,
+          "text": "assign pixclk_out = ~pix_clk;"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_soc_endpoint.sv",
+      "sha256": "061ea51e8b7159131f4c9bdc551add6039c64abffee7c30d682921121f12b83f",
+      "anchor": "npu_mmio_cdc control_cdc",
+      "matches": [
+        {
+          "line": 26,
+          "text": "npu_mmio_cdc control_cdc(.clk(clk),.rst_n(rst_n),.npu_clk(npu_clk),.npu_rst_n(npu_rst_n),"
+        }
+      ]
+    },
+    {
+      "source": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_soc_endpoint.sv",
+      "sha256": "061ea51e8b7159131f4c9bdc551add6039c64abffee7c30d682921121f12b83f",
+      "anchor": "default:n_rd_data=",
+      "matches": [
+        {
+          "line": 77,
+          "text": "default:n_rd_data=n_rd_addr[11:8]==6?post_cfg_data:n_rd_addr[11:8]==7?osd_cfg_rd_data_i:0;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "status": "KEEP_DIAGNOSTIC_FOR_ONE_ISOLATED_IMPLEMENTATION_PROPOSAL_NOT_EXECUTED",
+  "baseline_commit": "6d3039fd139261e3d15b8d0468d1a39825db8cc7",
+  "baseline_bitstream_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+  "baseline_adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+  "experiment": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r8",
+  "qualified_run_result_sha256": "0f597ffe8bd9571499e1b9891bcd01ad085e50a160888bcb943c24f31e3c9971",
+  "scope": "REAL_FROZEN_PACKET/FCS/ADMISSION/W0_AXI_RAM/R0/MMIO_CDC_DIRECTED_SIMULATION; 1280x4 bounded height, clocks asynchronous. No PHY pin model, CPU execution, full720p, PDS, or BOARD claim.",
+  "checks": [
+    "VIDEO_DIAG_NORMAL_PASS pixels=5120 packets=8 W0_native=640 AXI_AW_B=40 R0_take=5120",
+    "VIDEO_DIAG_SECOND_FRAME_PASS bank=1 W0_address=01000000 sequence=2 total_R0_take=10240",
+    "VIDEO_DIAG_LOSS_PASS abort=1 ack=1 clean=0 raw_FCS_bad=0",
+    "VIDEO_DIAG_ABORT_RECOVERY_PASS clean=1 R0_take=5120",
+    "VIDEO_DIAG_FCS_PASS raw_bad=1 slot_filtered=1 parser_gap=1 abort_ack=1 clean=0",
+    "VIDEO_DIAG_OVERFLOW_PASS overflow_cycles=1 abort=1 ack=1 clean=0",
+    "VIDEO_DIAG_OVERFLOW_RECOVERY_PASS clean=1 R0_take=5120",
+    "VIDEO_DIAG_BRESP_PASS failed_frame=1 AXI_B_errors=5 clean=0 R0_take=0",
+    "VIDEO_DIAG_BUSY_PASS rejected_retrigger=1 generation=1",
+    "VIDEO_DIAG_TIMEOUT_PASS missing_rx_mask=1 invalid_reads_zero=1 late_ack_failstop=1",
+    "VIDEO_DIAG_SUITE_PASS real_packet_FCS_admission_W0_AXI_DDR_R0_MMIO=1"
+  ],
+  "cdc": "31 generic mailbox captures, held stability, async reset; integrated all-domain ACK, repeated snapshot, busy trigger rejection, absentRX timeout/lateACK failstop",
+  "unknown_rejection": "r7 raw log exposed invalid empty R0 descriptor head; r8 observer latches only accepted valid sequence; every MMIO response rejects X/Z",
+  "firmware": {
+    "bytes": 1940,
+    "sha256": "fbde052808f2cc690d20eafc47337ef318f8f9cb0b0e74a1f26a1b9774359072",
+    "source_sha256": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4",
+    "scope": "BUILD_ONLY_NOT_CPU_EXECUTED_OR_BOARD_TESTED"
+  },
+  "decoder": {
+    "before": 0,
+    "after": 1,
+    "counter_delta": {
+      "900.rx_byte_cycles": 10832,
+      "900.rx_packets": 8,
+      "900.rx_error_cycles": 0,
+      "900.staged_bad_packets": 0,
+      "900.recovered_fcs_bad": 0,
+      "900.staged_fcs_bad": 0,
+      "900.staged_malformed": 0,
+      "900.slot_storage_drops": 0,
+      "a00.frame_start": 1,
+      "a00.frame_bad": 0,
+      "a00.frame_done": 1,
+      "a00.admitted_pixels": 5120,
+      "a00.fifo_overflow_cycles": 0,
+      "a00.abort_requests": 0,
+      "a00.post_fcs_good": 8,
+      "a00.post_fcs_bad": 0,
+      "a00.post_malformed": 0,
+      "a00.mac_filtered": 0,
+      "a00.mac_storage_drops": 0,
+      "a00.gated_fcs_bad": 0,
+      "a00.gated_malformed": 0,
+      "a00.parser_packets": 8,
+      "a00.parser_pixels": 5120,
+      "a00.header_rejects": 0,
+      "a00.slot_filtered": 0,
+      "b00.clean_commit": 1,
+      "b00.failed_commit": 0,
+      "b00.abort_ack": 0,
+      "b00.w0_native_beats": 640,
+      "b00.w0_axi_aw": 40,
+      "b00.w0_axi_b": 40,
+      "b00.w0_axi_b_errors": 0,
+      "b00.w0_descriptors": 8,
+      "b00.all_axi_b_errors": 0,
+      "c00.r0_take": 5120,
+      "c00.r0_first_take": 1,
+      "c00.r0_request_cycles": 12,
+      "c00.r0_backpressure_cycles": 1865
+    },
+    "fault_deltas": {},
+    "complete_counter_chain": true,
+    "qualification": "COUNTERS_ONLY_NOT_VISUAL_OR_BOARD_PASS; domain ticks are not globally ordered"
+  },
+  "warnings": {
+    "codes": {
+      "vopt-2241": 18,
+      "vopt-2685": 10,
+      "vopt-2718": 32
+    },
+    "classification": "18 vopt-2241: disabled fixture zero constants use32bits;10 vopt-2685 and32 vopt-2718: omitted output-only FIFO occupancy/completion/debug and fixture response ports. No missing input; no observer warning. Raw retained. SRAM linker RWX and WSL proxy warnings do not qualify CPU execution."
+  },
+  "edits": {
+    "DMA4DDR_ctrl_v1.v": {
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+      "original_sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade",
+      "patched_sha256": "5ac90f4d301df95730aa7d6d57122cea9d665f7785b85e20938a6f132b4cb582"
+    },
+    "ethernet_video_link.sv": {
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+      "original_sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a",
+      "patched_sha256": "8cc5ed1bd537e275c82a69e6e19cc5187196460bf2200752e962801a155d1ce3"
+    },
+    "vision_soc_endpoint.sv": {
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_soc_endpoint.sv",
+      "original_sha256": "061ea51e8b7159131f4c9bdc551add6039c64abffee7c30d682921121f12b83f",
+      "patched_sha256": "7fd58893ce572877822a8121ebaadcb0d2aa2ef428bf38de34eec72029b480d4"
+    },
+    "colorbar2hdmi_ddr_test_125.sv": {
+      "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+      "original_sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c",
+      "patched_sha256": "fa1f8f6b9714a639476e5c2d5d71a7d261f77fecbb1ba444a71560a73ad44976"
+    }
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\vision_video_diag.sv": "8e6168ec5911f2a1bad9f753746604b13427912ccfb5ffa34af6458d8f83c8c7",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag.py": "5978b3df4b68285af5598efdccabbad9e28471ee86cbefa441fc14191cfaf02c",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag_snapshot.c": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\tb_video_diag.sv": "7cbd7fce4a0045ef948a0cba985248c410cdf9ae696933bb33ee3fee06869735",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\tb_video_diag_cdc.sv": "10694d0ce0601457856a5ab341c52144aa42ec1bda979e92fa3faf668fb53724",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\video_diag_decode.py": "148d15aabe67ff76d8ea060a64d5d2d577f053e621574e843aca0e8c0b39415c",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\finalize_video_diag.py": "dde519663a4459a63ad79a7c630d423dcb8659c40d68e12dc668fbd637945b1a"
+  },
+  "frozen_candidate_files_verified_unchanged": 787,
+  "hardware_root_cause": "UNRESOLVED: board measured correct prefix5760 only; frozen image has no diagnostic CPU page. Directed faults are not board root-cause proof.",
+  "cost": "Static estimate about3.2k FF for counters/held banks/control, plus mux/counter LUT; no functional APM/DRM added. Not PDS measured. No changed functional bus/arbiter/FIFO/commit.",
+  "board_actions": 0,
+  "synthesis_place_route_bitgen": 0,
+  "active_run": null,
+  "next": "One isolated sameSeed5/decon1 diagnostic implementation proposed in SUMMARY_CN.md; programming requires new explicit approval after new artifacts/STA/identity checks."
+}

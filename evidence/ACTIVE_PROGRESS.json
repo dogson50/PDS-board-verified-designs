@@ -1,8 +1,25 @@
 ﻿{
-  "updated_at": "2026-11-02T10:42:00+08:00",
+  "updated_at": "2026-11-02T11:53:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "RC2_REAL_HDMI_GREEN_OSD_PASS_FULL_VIDEO_FAIL_PARTIAL_W0_TO_COMPLETE_FRAME_BOUNDARY",
+  "phase": "RC2_PASSIVE_VIDEO_DIAGNOSTICS_DIRECTED_PASS_BOARD_FIRST_FAULT_UNMEASURED",
+  "video_diagnostics": {
+    "status": "KEEP_DIAGNOSTIC_FOR_ONE_ISOLATED_IMPLEMENTATION_PROPOSAL_NOT_EXECUTED",
+    "evidence": "evidence/C10_RC2_VIDEO_DIAG_20261102/RESULT.json",
+    "experiment": "A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r8",
+    "scope": "SIM_ONLY real packet/FCS/admission/W0/uiFDMA/AXI DDR model/R0/MMIO CDC;1280x4 bounded height,full width/FIFO/bursts. No actual PHY pins,CPU execution or board claim",
+    "functional": "PASS normal twoframes bank0to1,packetloss,badFCS,FIFOoverflow,realabortACK recovery,BRESPerror rejects cleancommit/R0; actual5120pixels/frame matched independently",
+    "cdc": "PASS 31 held-bank captures,asyncreset,MMIObackpressure,all-domain ACK,busytrigger rejection,missingRX clock timeout and retained source mask,lateACK failstop; no X/Z words accepted",
+    "minimal_delta": "one passive observer plus four isolated glue file overlays; no functional FIFO/parser/arbiter/commit/R0/HDMI change",
+    "firmware": "1940B BUILD_ONLY sha256 fbde052808f2cc690d20eafc47337ef318f8f9cb0b0e74a1f26a1b9774359072; not CPU or board qualified",
+    "resources": "about3.2kFF static estimate only; no PDS mapping/physical qualification",
+    "board_rootcause": "UNRESOLVED;5760pixel prefix does not identify DMA; frozen image lacks these CPU counters",
+    "protected": "787 frozen HDMI repairedRC2 files SHA unchanged; all prior raw board evidence untouched",
+    "next": "One new isolated diagnostic implementation proposed; after own Route/STA/INIT/pin/SHA checks request new volatile configuration authorization. No automatic EDA or board action",
+    "board_actions": 0,
+    "synthesis_place_route_bitgen": 0,
+    "active_run": null
+  },
   "hdmi_board": {
     "status": "HDMI_OSD_VISIBLE_PASS_FULL_VIDEO_FAIL_FIRST_BOUNDARY_PARTIAL_W0_TO_COMPLETE_FRAME",
     "evidence": "evidence/C10_RC2_HDMI_BOARD_20261102/RESULT.json",

@@ -1,0 +1,168 @@
+{
+  "status": "PASS_DIRECTED_DIAGNOSTICS_NOT_BOARD_ROOTCAUSE",
+  "started": "2026-11-02T11:39:08.837203+08:00",
+  "out": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6",
+  "steps": [
+    {
+      "name": "firmware",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O2",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-T",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/link.ld",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/start.S",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/video_diag_snapshot.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/snapshot.elf"
+      ],
+      "exit_code": 0,
+      "log_sha256": "1ae524367f7df912441cd43f8a814cf080b918f71d266413878ff5845e9665a1"
+    },
+    {
+      "name": "image",
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/snapshot.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/video_diag_r6/snapshot.bin"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "name": "library",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlib.exe",
+        "work"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vlog.exe",
+        "-sv",
+        "+incdir+A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\vision_video_diag.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\video_dma_fixture.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\DMA4DDR_ctrl_v1.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\WFIFO_VIDEO.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\uiFDMA.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\WFIFOdma_v1.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\RFIFOdma_v1.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\RFIFO_VIDEO.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\sfifo.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\dma_stream_packer.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\uisetvbuf.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\pc_w0_admission.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_rx_stage.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_fcs_monitor.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_packet_slot_cdc.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_mac_packet_filter.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\pc_video_udp_rx.v",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\npu_mmio_cdc.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\axi_cdc_channel.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\async_fifo_gray.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\colorbar2hdmi_ddr_test_125.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\ethernet_video_link.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\vision_soc_endpoint.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag.sv",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag_cdc.sv"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ca25d865a2fd6decc05e71d9c2fb09bee7cf8c4b8235f32b6429c9e68558b635"
+    },
+    {
+      "name": "tb_video_diag_cdc",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "work.tb_video_diag_cdc",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag_cdc.do"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b313197ae0227a84531ff6b46f78c1dd1f7e254183f0fe5e1a90ef37f09c51ca"
+    },
+    {
+      "name": "tb_video_diag",
+      "command": [
+        "A:\\modletech64_2020.4\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-t",
+        "1ps",
+        "work.tb_video_diag",
+        "-do",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag.do"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5a14dbe25d0c4b3f755723582bdc12180eb70eb2bee63d909227a84dca72d0ba"
+    }
+  ],
+  "overlay_sha256": "1ad2f47182d1c1b9002de45d07f477e952d46f0d11b8a4b9753b9bed1a33cfd2",
+  "fixture": {
+    "origin": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\pipeline_modelsim_r1\\video_dma_fixture.sv",
+    "sha256": "66cd1bd0e34c9ec8ef67acd5b26f991ca23c5e32435af1423f7f0621d2c7d507",
+    "patched_sha256": "1c7d7a741dd700b2571074600e75c38d621b501c67a0c539ffb34a8218a65a92"
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\vision_video_diag.sv": "9238f84ac3f82c12a6e4ff0a897bf9fcb34b6bbe7afba08fb3dc19e2db6e8ad8",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\video_dma_fixture.sv": "1c7d7a741dd700b2571074600e75c38d621b501c67a0c539ffb34a8218a65a92",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\DMA4DDR_ctrl_v1.v": "5ac90f4d301df95730aa7d6d57122cea9d665f7785b85e20938a6f132b4cb582",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\WFIFO_VIDEO.v": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\uiFDMA.v": "84b8b72fb11bbda33fbf3e8c238f79c12a2a3de74d315903879498a0987d5e6f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\WFIFOdma_v1.v": "e9919858722335b1d4dc9e5908e3f6402fcbd215bb087e842af9c625ee7cae32",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\RFIFOdma_v1.v": "1a9ee47983dad55ca1107a74d5679577569a8c35d528c5d53edaecba0cb7a95b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\RFIFO_VIDEO.v": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\sfifo.v": "318aafc28701b6559a18d6e36a00434fa17e6ac5e82a759b3da2ffdc98e0f472",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\dma_stream_packer.v": "a9530f5479f24fd88afd2c83657d9b6f15f284b3d78d9bc5dcdcd2504e4c6781",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\uisetvbuf.v": "aa709d588b5d699de1604561c9b54dc1ae8cfc95ae6cffe37d5430fdfb06e4d2",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\pc_w0_admission.sv": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_rx_stage.sv": "608adb5071b521d13a2ac6b749236390b7a12b2e0c7fb3de4f71a840f6a23524",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_fcs_monitor.v": "478f31953df4964d33d55ccf93b601bb930a3574d7ad42d2e4b90b234c5768aa",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_packet_slot_cdc.sv": "0a4d4bfe88c3fef69e45cdaec47af0eb3ee132428f8a42c6dbf9be3b4f5ab482",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\gmii_mac_packet_filter.sv": "2f1eb05963e8c1cf6cd74404446b7b448d29efb26376afcd61f3e86fae1671d4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\pc_video_udp_rx.v": "46a87966907011295bf218effbde5d462e889a215aa2347eaf034d54208e3598",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\npu_mmio_cdc.sv": "8cd2e975421028413813d190d133801f55c44f8b22560e5ef5b7f254ecacfb6b",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\axi_cdc_channel.sv": "2430e51cea57fb6cc571960fe0765d6e68701f07cdd81b2deeea5c9a5b0243da",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\async_fifo_gray.sv": "8c50cede2f4cb0cdaa0575146ec971dcaade9af2ee1db2a87deec168aecf2309",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\colorbar2hdmi_ddr_test_125.sv": "fa1f8f6b9714a639476e5c2d5d71a7d261f77fecbb1ba444a71560a73ad44976",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\ethernet_video_link.sv": "8cc5ed1bd537e275c82a69e6e19cc5187196460bf2200752e962801a155d1ce3",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\source\\vision_soc_endpoint.sv": "7fd58893ce572877822a8121ebaadcb0d2aa2ef428bf38de34eec72029b480d4",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag.sv": "1ba6625dbf17a637ded0242c9d3d13de24facb33b67150a5919c735924742afe",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\video_diag_r6\\tb_video_diag_cdc.sv": "10694d0ce0601457856a5ab341c52144aa42ec1bda979e92fa3faf668fb53724"
+  },
+  "firmware": {
+    "bytes": 1940,
+    "sha256": "fbde052808f2cc690d20eafc47337ef318f8f9cb0b0e74a1f26a1b9774359072",
+    "source_sha256": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4",
+    "scope": "BUILD_ONLY_NOT_CPU_EXECUTED_OR_BOARD_TESTED"
+  },
+  "frozen_unchanged": true,
+  "finished": "2026-11-02T11:39:25.227933+08:00"
+}

@@ -1,0 +1,202 @@
+--- a/DMA4DDR_ctrl_v1.v
++++ b/DMA4DDR_ctrl_v1.v
+@@ -128,6 +128,8 @@
+     input  wire            sys_rst_n,
+     output wire O_diag_w0_done, O_diag_w0_flush, O_diag_w0_full,
+     output wire O_diag_w0_error,
++    output wire [31:0] O_diag_w0_addr,
++    output wire [7:0] O_diag_w0_native,
+     output wire [31:0] O_diag_w0_input, O_diag_w0_state,
+     output wire [7:0] O_diag_w0_bufn,
+     input wire I_W0_abort_toggle,
+@@ -645,6 +647,8 @@
+ endgenerate
+ 
+ 
++assign O_diag_w0_addr = W0_BASEADDR+{O_fdma_w0bufn,W0_addr};
++assign O_diag_w0_native = {3'd0,(ddr_write_mode==isp2ddr_mode),W0_REQ,I_fdma_wbusy,I_fdma_werror,I_fdma_w0valid};
+ assign O_diag_w0_done = O_w0_frame_done;
+ assign O_diag_w0_error=O_w0_frame_error;
+ assign O_diag_w0_bufn = O_w0_frame_bufn;
+--- a/ethernet_video_link.sv
++++ b/ethernet_video_link.sv
+@@ -64,7 +64,8 @@
+     output wire [31:0] phy_status,
+     output wire [31:0] phy_delays,
+     output wire [31:0] rx_filtered_packets,
+-    output wire [31:0] gmii_cdc_status,
++    output wire [31:0] gmii_cdc_status,slot_storage_drops,
++    output wire diag_staged_valid,diag_staged_good,
+ 
+     output wire        pc_rx_valid,
+     output wire        pc_rx_error,
+@@ -206,6 +207,7 @@
+     // Full/oversize packets are dropped atomically; no permanent quarantine.
+     wire [7:0] staged_data;
+     wire staged_valid, staged_error, staged_packet_good;
++    assign diag_staged_valid=staged_valid;assign diag_staged_good=staged_packet_good;
+     gmii_rx_stage u_rx_shared_stage (
+         .clk(recovered_rx_clk),.rst_n(rst_n),
+         .data_in(recovered_rx_data),.valid_in(recovered_rx_valid),.error_in(recovered_rx_error),
+@@ -224,7 +226,8 @@
+         .rx_data(staged_data), .rx_valid(staged_valid),
+         .rx_error(staged_error), .rx_packet_good(staged_packet_good),
+         .filtered_packets(rx_filtered_packets), .mac_data(pc_rx_data),
+-        .mac_valid(pc_rx_valid), .mac_error(pc_rx_error), .status(gmii_cdc_status)
++        .mac_valid(pc_rx_valid), .mac_error(pc_rx_error), .status(gmii_cdc_status),
++        .storage_drop_count(slot_storage_drops)
+     );
+ 
+     gmii_fcs_monitor u_recovered_fcs_monitor (
+--- a/vision_soc_endpoint.sv
++++ b/vision_soc_endpoint.sv
+@@ -1,6 +1,7 @@
+ // Candidate replacement only. Original MMIO/CDC/native DDR interfaces retained.
+ module p125_graph74_cpu_endpoint #(parameter VIDEO_INPUT=0)(
+  output wire video_request_o,video_release_o,
++ output wire diag_rd_en_o,output wire[11:0]diag_rd_addr_o,input wire[31:0]diag_rd_data_i,
+  input wire video_frame_valid_i,video_fault_i,input wire[31:0]video_frame_base_i,video_frame_id_i,
+  output wire osd_cfg_wr_o,output wire[11:0]osd_cfg_addr_o,osd_cfg_rd_addr_o,
+  output wire[31:0]osd_cfg_data_o,input wire[31:0]osd_cfg_rd_data_i,
+@@ -22,6 +23,7 @@
+  output wire[31:0]obs_pixel,output wire[511:0]obs_raw,
+  output wire[127:0]obs_quant,obs_activated
+ );
++ wire pre_done;
+  wire n_wr_en,n_rd_en;wire[11:0]n_wr_addr,n_rd_addr;wire[31:0]n_wr_data;reg[31:0]n_rd_data;
+  npu_mmio_cdc control_cdc(.clk(clk),.rst_n(rst_n),.npu_clk(npu_clk),.npu_rst_n(npu_rst_n),
+   .wr_valid_i(wr_valid_i),.wr_ready_o(wr_ready_o),.wr_addr_i(wr_addr_i),.wr_data_i(wr_data_i),.wr_rsp_valid_o(wr_rsp_valid_o),.wr_rsp_ready_i(wr_rsp_ready_i),
+@@ -39,13 +41,14 @@
+  reg[31:0]source_frame_base,source_frame_id;
+  assign video_request_o=VIDEO_INPUT!=0&&started&&lifecycle_n;
+  assign video_release_o=VIDEO_INPUT!=0&&pre_done&&!protocol_error;
++ assign diag_rd_en_o=n_rd_en;assign diag_rd_addr_o=n_rd_addr;
+  assign osd_cfg_wr_o=n_wr_en&&n_wr_addr[11:8]==7;
+  assign osd_cfg_addr_o=n_wr_addr;assign osd_cfg_data_o=n_wr_data;assign osd_cfg_rd_addr_o=n_rd_addr;
+  always@(posedge npu_clk)begin
+   if(!npu_rst_n||!lifecycle_n)begin source_frame_base<=0;source_frame_id<=0;end
+   else if(started&&!pre_done&&video_frame_valid_i)begin source_frame_base<=video_frame_base_i;source_frame_id<=video_frame_id_i;end
+  end
+- wire pre_done,pre_error,k_ready,k_done,k_error;wire[3:0]k_code;wire[63:0]k_products;
++ wire pre_error,k_ready,k_done,k_error;wire[3:0]k_code;wire[63:0]k_products;
+  wire post_done,post_ready,post_busy;wire[31:0]post_cfg_data;
+  wire writer_error,bridge_error;
+  wire[5:0]tr_cmd,tr_cmd_ready,tr_wide,tr_quad,tr_valid,tr_take,tr_last,tr_error;
+@@ -74,7 +77,7 @@
+    12'h040:n_rd_data=256;
+    12'h0b0:n_rd_data={29'd0,video_fault_i,video_frame_valid_i,1'(VIDEO_INPUT!=0)};
+    12'h0b4:n_rd_data=source_frame_base;12'h0b8:n_rd_data=source_frame_id;
+-   default:n_rd_data=n_rd_addr[11:8]==6?post_cfg_data:n_rd_addr[11:8]==7?osd_cfg_rd_data_i:0;
++   default:n_rd_data=n_rd_addr[11:8]==6?post_cfg_data:n_rd_addr[11:8]==7?osd_cfg_rd_data_i:n_rd_addr[11:8]>=8&&n_rd_addr[11:8]<=12?diag_rd_data_i:0;
+   endcase
+  end
+  always@(posedge npu_clk)begin
+--- a/colorbar2hdmi_ddr_test_125.sv
++++ b/colorbar2hdmi_ddr_test_125.sv
+@@ -154,6 +154,9 @@
+     // Application clock comes from the separately verified 125-to-200 GPLL.
+     wire video_request,video_release,video_frame_valid,video_fault,video_pause,video_quiet;
+     wire[31:0]video_frame_base,video_frame_id;
++    wire diag_rd_en;wire[11:0]diag_rd_addr;wire[31:0]diag_rd_data;
++    wire[31:0]slot_storage_drops,diag_w0_addr;wire[7:0]diag_w0_native;
++    wire diag_staged_valid,diag_staged_good;
+     wire osd_cfg_wr;wire[11:0]osd_cfg_addr,osd_cfg_rd_addr;wire[31:0]osd_cfg_data,osd_cfg_rd_data;
+     wire[10:0]video_pixel_x,video_pixel_y;
+     wire raw_vs,raw_hs,raw_de;wire[7:0]raw_r,raw_g,raw_b;
+@@ -200,6 +203,7 @@
+     p125_graph74_cpu_endpoint #(.VIDEO_INPUT(1)) u_npu_endpoint(
+       .video_request_o(video_request),.video_release_o(video_release),.video_frame_valid_i(video_frame_valid),
+       .video_fault_i(video_fault),.video_frame_base_i(video_frame_base),.video_frame_id_i(video_frame_id),
++      .diag_rd_en_o(diag_rd_en),.diag_rd_addr_o(diag_rd_addr),.diag_rd_data_i(diag_rd_data),
+       .osd_cfg_wr_o(osd_cfg_wr),.osd_cfg_addr_o(osd_cfg_addr),.osd_cfg_data_o(osd_cfg_data),
+       .osd_cfg_rd_addr_o(osd_cfg_rd_addr),.osd_cfg_rd_data_i(osd_cfg_rd_data),
+       .clk(core_clk),.rst_n(npu_link_rst_n),.npu_clk(npu_clk_50),.npu_rst_n(npu_rst_n),
+@@ -228,6 +232,7 @@
+ .op0_visible(),.op1_visible(),.protocol_error(),.useful_products(),.products());
+     end else begin : g_no_npu
+         // DDR/DMA resets must not depend on a removed NPU PLL/link.
++        assign diag_rd_en=0;assign diag_rd_addr=0;
+         assign video_request=0;assign video_release=0;assign osd_cfg_wr=0;
+         assign osd_cfg_addr=0;assign osd_cfg_data=0;assign osd_cfg_rd_addr=0;
+         assign npu_clk_50 = 1'b0;
+@@ -489,6 +494,7 @@
+         .gated_fcs_malformed(gated_fcs_malformed), .phy_init_done(phy_init_done),
+         .phy_found(phy_found), .phy_status(phy_status_ref), .phy_delays(phy_delays_ref),
+         .rx_filtered_packets(rx_filtered_packets), .gmii_cdc_status(gmii_cdc_status),
++        .slot_storage_drops(slot_storage_drops),.diag_staged_valid(diag_staged_valid),.diag_staged_good(diag_staged_good),
+         .pc_rx_valid(pc_rx_valid), .pc_rx_error(pc_rx_error), .pc_rx_data(pc_rx_data),
+         .pc_rx_clock_count(pc_rx_clock_count), .pc_fcs_good_count(pc_fcs_good_count),
+         .pc_fcs_bad_count(pc_fcs_bad_count), .pc_fcs_malformed_count(pc_fcs_malformed_count),
+@@ -1100,6 +1106,7 @@
+         .O_diag_w0_full   (diag_w0_full),
+         .O_diag_w0_input  (w0_input_debug),
+         .O_diag_w0_state  (w0_state_debug),
++        .O_diag_w0_addr(diag_w0_addr),.O_diag_w0_native(diag_w0_native),
+         .O_diag_w0_bufn   (diag_w0_bufn),
+ 
+         // ---- R0 pixel stream (to the HDMI readout) ----------------------
+@@ -1237,6 +1244,64 @@
+ 
+     assign ddr_error = ddr_lock_fault_q || init_failed || ddr_cdc_source_error || ddr_cdc_destination_error;
+ 
++    vision_video_diag u_video_diag(
++      .reset_n(rst_in&&core_clk_rst_n&&pix_reset_n&&npu_rst_n),.npu_clk(npu_clk_50),
++      .rd_en(diag_rd_en),.rd_addr(diag_rd_addr),.rd_data(diag_rd_data),
++      .staged_valid(diag_staged_valid),.staged_packet_good(diag_staged_good),
++      .recovered_rx_clk(recovered_rx_clk),
++      .pc_rx_clk(pc_rx_clk),
++      .core_clk(core_clk),
++      .pix_clk(pix_clk),
++      .recovered_rx_valid(recovered_rx_valid),
++      .recovered_rx_error(recovered_rx_error),
++      .recovered_fcs_bad(recovered_fcs_bad),
++      .staged_fcs_bad(staged_fcs_bad),
++      .staged_fcs_malformed(staged_fcs_malformed),
++      .rx_filtered_packets(rx_filtered_packets),
++      .slot_storage_drops(slot_storage_drops),
++      .gmii_cdc_status(gmii_cdc_status),
++      .phy_status_ref(phy_status_ref),
++      .phy_delays_ref(phy_delays_ref),
++      .pc_fcs_good_count(pc_fcs_good_count),
++      .pc_fcs_bad_count(pc_fcs_bad_count),
++      .pc_fcs_malformed_count(pc_fcs_malformed_count),
++      .mac_filtered_packets(mac_filtered_packets),
++      .mac_storage_drops(mac_storage_drops),
++      .gated_fcs_bad(gated_fcs_bad),
++      .gated_fcs_malformed(gated_fcs_malformed),
++      .pc_packet_count(pc_packet_count),
++      .pc_pixel_count(pc_pixel_count),
++      .pc_header_reject_count(pc_header_reject_count),
++      .pc_active_frame_id(pc_active_frame_id),
++      .pc_gate_debug(pc_gate_debug),
++      .w0_input_debug(w0_input_debug),
++      .pc_frame_start_pulse(pc_frame_start_pulse),
++      .pc_frame_done_pulse(pc_frame_done_pulse),
++      .pc_frame_bad_pulse(pc_frame_bad_pulse),
++      .video_w0_tvalid(video_w0_tvalid),
++      .diag_w0_full(diag_w0_full),
++      .pc_w0_abort_toggle(pc_w0_abort_toggle),
++      .pc_w0_abort_done_toggle(pc_w0_abort_done_toggle),
++      .diag_w0_done(diag_w0_done),
++      .diag_w0_error(diag_w0_error),
++      .diag_w0_bufn(diag_w0_bufn),
++      .w0_state_debug(w0_state_debug),
++      .diag_w0_addr(diag_w0_addr),
++      .diag_w0_native(diag_w0_native),
++      .dma_axi_awvalid(dma_axi_awvalid),
++      .dma_axi_awready(dma_axi_awready),
++      .dma_axi_bvalid(dma_axi_bvalid),
++      .dma_axi_bready(dma_axi_bready),
++      .dma_axi_bresp(dma_axi_bresp),
++      .r0_tvalid(r0_tvalid),
++      .r0_tready(r0_tready),
++      .r0_tuser(r0_tuser),
++      .r0_en(r0_en),
++      .r0_frame_sequence_valid(r0_frame_sequence_valid),
++      .r0_frame_sequence(r0_frame_sequence),
++      .tx_init_done(tx_init_done),
++      .init_fail(dbg_ddrphy_init_fail));
++
+ endmodule
+ 
+ 

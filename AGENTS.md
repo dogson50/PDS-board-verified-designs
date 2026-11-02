@@ -4,7 +4,7 @@
 
 - 同一RC2位流`fae3063e...`经1194B UART固件提交绿色粗框，用户照片确认实际画面；这是诊断框，不是NPU检测框或完整DDR视频PASS。
 - 彩条600帧发送完成但画面黑屏，保留FAIL，不再重复发送。只读DDR诊断确认0号缓冲前5760像素正确，首错字节23040，只有4个完整正确行；未测得FCS、W0 commit或R0 take计数，禁止把边界对齐推断成具体根因。
-- 下一步仅针对接收/admission/W0完整帧交付的诊断可观测性；本轮不新综合/Place/Route、重配置FPGA或重复健康/长仿真。证据`evidence/C10_RC2_HDMI_BOARD_20261102/`，原始成功失败日志分开保留。
+- 隔离只读诊断快照已通过真实收包/FCS/admission/W0/AXI DDR模型/R0/MMIO CDC定向验证，含丢包、溢出、abort恢复、BRESP错误及缺时钟超时；实板根因仍未测得。证据`evidence/C10_RC2_VIDEO_DIAG_20261102/`；仅提出一次同Seed5/decon1诊断实现计划，本轮未执行综合/Place/Route或板卡操作，不自动沿计划启动EDA。
 - 原RC2/RC1/V1/CPU175保持；板卡串口关闭、真实字节锁释放，CPU为完成后的只读快照固件。只本地提交，不Push/Merge/Tag，不恢复旧Goal。
 
 ## 历史：V1健康检查及新RC2首次实板冒烟通过

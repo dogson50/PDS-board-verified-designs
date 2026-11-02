@@ -8,6 +8,8 @@
 
 冻结的原[视频RC2](evidence/C10_VIDEO_RC2_20261031/SUMMARY_CN.md)保留CPU125/NPU50及全部外设，实测55672LUT/49200FF/241.5DRM/156APM/5501LUTRAM，Boot INIT与153管脚核对通过。自己的Seed5 Place最坏279.47%、超100/200窗口50/8；Route288.782秒、97569网络全通、0未布线/过用。Slow/Fast已报告内部检查零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。其原始HDMI同相错误诊断及[BOARD_IO_CONTRACTS](evidence/C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json)不覆盖，修复版使用自己的独立物理证据。原RC2、[RC1](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)及更早数据库保持不变。
 
+[隔离视频只读诊断](evidence/C10_RC2_VIDEO_DIAG_20261102/SUMMARY_CN.md)已通过真实包/FCS/admission/W0/AXI DDR模型/R0与CDC定向验证，能够区分丢包、溢出、abort恢复及BRESP错误。尚未综合或上板，不能当作实板根因；仅提出一次必要诊断实现计划，原RC2位流不变。
+
 [完整72,378,368B模型装载](evidence/C10_FULL_MODEL_CPU_SD_20261030/SUMMARY_CN.md)已通过真实CPU125/FatFs/SD引脚/共享DMA及CPU读回CRC，资格为裸机RTL_DDR_MODEL。FreeRTOS动态双输入Full74是独立SIM_ONLY：原图完整Golden/4检测，零图0检测且仅响应资格；[SD到实际op0](evidence/C10_FATFS_ACTUAL_OP0_20261030/SUMMARY_CN.md)及BRESP/CRC拒绝是另一独立验证。统一RC唯一同次全SD→Full74执行在10800秒预算耗尽，最后采样仍在scratch真实写零（68,629,540/72,378,368B、0算子），未通过完整装载或Full74；未重启、未修改断言。终态和592项SHA见[交付清单](evidence/C10_UNIFIED_RC_20261031/DELIVERY.json)。另从真实Boot PC0x2000到UART启动前缀已通过，但仍不是Boot到新应用或实板资格。
 
 历史通用C10物理参照DRM392.5/415、Place297.40%，旧诊断Route中止；native已取得自己的Route资格。[两行APM反馈Folding](evidence/C10_FOLDED_MAC_FEEDBACK_20261030/SUMMARY_CN.md)及Operand Groups、DMA owner、serial retirement、K Replay均已停止投入，全部成功/失败证据保留，不重试。
