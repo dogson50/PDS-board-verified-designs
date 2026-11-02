@@ -1,6 +1,10 @@
-# 当前目标：D750+C10 首次受控实板检查完成
+# 当前目标：D750+C10 RC2完整视频帧故障定位
 
-## 当前：2026-11-02 V1健康检查与新RC2 UART/DDR实板通过
+同一RC2位流已显示用户照片确认的绿色诊断框；彩条经网络发送后仍黑屏，完整视频FAIL。只读DDR证明0号缓冲前5760像素正确、后续不完整，首次异常边界在部分W0写入到完整帧交付/R0扫描。当前并未读取到commit/FCS/overflow计数，不把假设写成根因。优先准备最小只读接收/admission/W0/BRESP/R0快照及故障定向验证；本轮不新综合/Place/Route或重编程，不重复发彩条/基础冒烟/长模型仿真。
+
+成功/失败原件、SHA、脚本及范围见`../evidence/C10_RC2_HDMI_BOARD_20261102/RESULT.json`和`SUMMARY_CN.md`。当前会话结束，原RC2位流及绿色OSD保持，CPU2156B只读固件完成，COM7关闭、锁释放。只本地提交，保护所有冻结成果和队友；后续仍需真实视频完整帧，再推进SD/NPU实板，不恢复旧长期Goal。
+
+## 历史：2026-11-02 V1健康检查与新RC2 UART/DDR实板通过
 
 用户现场上电并要求按计划执行后，SSH/占用/串口身份和独立包SHA核验通过。冻结V1在真实排他锁下完成唯一PG2L200H识别、易失配置/DONE=1、真实UART及128KiB cached/uncached DDR、原NPU微测试，实测CPU约125.011MHz。V1退出0后，用户另行授权RC2易失配置及UART/DDR首测；新位流`fae3063e...`DONE=1，839B程序经原Boot下载运行，两种4KiB uncached DDR读回/CRC `48715463`PASS。新RC2首次实板资格成立，但范围仅限Boot/UART/4KiB DDR。
 

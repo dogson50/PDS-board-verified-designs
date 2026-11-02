@@ -1,6 +1,6 @@
 # D750 / C10 RISC-V Vision SoC — 架构基线与演进章程
 
-> **版本**：ARCH-v0.3（2026-10-31；状态更新2026-11-02）　**状态**：RC1/原视频RC2冻结，原RC2同次CPU/R0/HDMI三帧及连续rearm通过；独立HDMI实际反相修复版本已Route96337网络全通，27端点双角Setup/Hold完整覆盖且全正，原同相故障证据保留。6个RGMII TX映射常0，可排除首次网口测试；独立SRAM位流`fae3063e...`现已真实配置/DONE=1，原Boot/UART/两种4KiB DDR及CRC冒烟PASS，未取得SD/Graph74/Camera/HDMI画框实板资格，外部IO/独立DRC未正式签核。证据见`evidence/C10_RC2_BOARD_SMOKE_20261102/`及离线位流索引。本文件不构成新增任务授权。
+> **版本**：ARCH-v0.3（2026-10-31；状态更新2026-11-02）　**状态**：RC1/原视频RC2冻结，原RC2同次CPU/R0/HDMI三帧及连续rearm通过；独立HDMI实际反相修复版本已Route96337网络全通，27端点双角Setup/Hold完整覆盖且全正，原同相故障证据保留。独立SRAM位流`fae3063e...`已真实配置/DONE=1，原Boot/UART/两种4KiB DDR及CRC冒烟PASS，同一位流现已显示真实绿色诊断框。完整网络DDR视频仍FAIL：0号缓冲连续正确前缀5760像素，完整帧交付/R0未通过，具体FCS/admission/W0原因尚未读出。无SD/Graph74/Camera/NPU检测画框实板资格，外部IO/独立DRC未正式签核。当前证据见`evidence/C10_RC2_HDMI_BOARD_20261102/`，基础冒烟及离线位流索引保持。本文件不构成新增任务授权。
 > **工程**：A:/PDS-D750-175-camera-touch　**开发分支**：feat/d750-soc-p125-c10-integration
 > **使命**：让 D750 RISC-V CPU 与真正执行目标视觉模型的 FPGA NPU 构成可验证、可布通、可上板、可演示的 SoC；V1 仅是保底交付。
 > **核心原则**：战略稳定、接口清晰、微架构可证据驱动地演化。不能“想一出是一出”，也不能因既有设计沉没成本而拒绝必要变更。

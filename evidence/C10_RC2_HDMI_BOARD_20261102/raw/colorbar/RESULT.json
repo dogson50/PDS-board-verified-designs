@@ -1,0 +1,111 @@
+{
+  "status": "PASS_HOST_COLORBAR_SUBMISSION_ONLY_DISPLAY_PENDING",
+  "started_at": "2026-11-02T09:59:24.920510+08:00",
+  "candidate": "rc2_hdmi_centered_r1",
+  "bitstream_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+  "source": "fixed_eight_bar_host_pixels_no_host_inference",
+  "expected_left_to_right": [
+    "black",
+    "white",
+    "red",
+    "green",
+    "blue",
+    "yellow",
+    "cyan",
+    "magenta"
+  ],
+  "geometry": [
+    1280,
+    720
+  ],
+  "programmed": false,
+  "reset": false,
+  "uart_opened": false,
+  "flash_written": false,
+  "sd_written": false,
+  "network_modified": false,
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "display_acceptance": "PENDING_PHYSICAL_OBSERVATION",
+  "link": {
+    "prefix": 16,
+    "ip": "169.254.188.46",
+    "neighbor": {
+      "ip": "169.254.82.2",
+      "mac": "02-00-00-00-56-40",
+      "state": "Permanent"
+    },
+    "adapter": {
+      "speed": "1 Gbps",
+      "status": "Up",
+      "mac": "A4-0C-66-16-EE-E1",
+      "index": 14
+    },
+    "policy_modified": false
+  },
+  "nic_before": {
+    "Name": "\u4ee5\u592a\u7f51 2",
+    "SentBytes": 45574183183,
+    "SentUnicastPackets": 31168123,
+    "SentBroadcastPackets": 27152,
+    "SentMulticastPackets": 227847,
+    "OutboundDiscardedPackets": 0,
+    "OutboundPacketErrors": 243
+  },
+  "command": [
+    "C:\\Users\\xj_desktop\\d750_v06_runtime_20261022\\designs\\v0.2.0-r0-ethernet-camera-720p\\tools\\native_winsock_wirepaced_v2_sender.exe",
+    "--target-ip",
+    "169.254.82.2",
+    "--target-port",
+    "5000",
+    "--bind-ip",
+    "169.254.188.46",
+    "--width",
+    "1280",
+    "--height",
+    "720",
+    "--fps",
+    "10",
+    "--frames",
+    "600",
+    "--payload-size",
+    "1400",
+    "--send-buffer-bytes",
+    "262144",
+    "--packet-gap-us",
+    "0",
+    "--packet-period-us",
+    "20",
+    "--wait-mode",
+    "high-res"
+  ],
+  "native_sha256": "e906ecf11ad2c30fc20ccca411efee33f75605c9d87b0398f3ad48feb84b6ff7",
+  "owned_sender_pid": 33716,
+  "sender_exit_code": 0,
+  "sender_seconds": 60.235,
+  "nic_after": {
+    "Name": "\u4ee5\u592a\u7f51 2",
+    "SentBytes": 46729098400,
+    "SentUnicastPackets": 31958323,
+    "SentBroadcastPackets": 27155,
+    "SentMulticastPackets": 227882,
+    "OutboundDiscardedPackets": 0,
+    "OutboundPacketErrors": 243
+  },
+  "submitted_frames": 600,
+  "submitted_datagrams": 790200,
+  "nobufs_retries": 0,
+  "ended_at": "2026-11-02T10:00:32.094172+08:00",
+  "files": [
+    {
+      "path": "sender.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sender.stdout",
+      "bytes": 2730,
+      "sha256": "523e78eb90ef665a1be9db270e371edd9edf548f760300aad021ace8db9c1e2b"
+    }
+  ]
+}

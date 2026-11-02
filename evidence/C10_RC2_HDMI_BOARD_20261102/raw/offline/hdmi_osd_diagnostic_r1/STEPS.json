@@ -1,0 +1,86 @@
+[
+  {
+    "name": "firmware",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "riscv64-unknown-elf-gcc",
+      "-march=rv32im_zicsr",
+      "-mabi=ilp32",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-nostdlib",
+      "-mno-relax",
+      "-msmall-data-limit=0",
+      "-Wl,--no-relax",
+      "-T",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/link.ld",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/start.S",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/diagnostic.c",
+      "-lgcc",
+      "-o",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/diagnostic.elf"
+    ],
+    "exit_code": 0,
+    "log_sha256": "9420f2027d2ccf0a50311611053829838f1bedd58bf01c4aa9ad5dc7a3ba6ec7"
+  },
+  {
+    "name": "image",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "riscv64-unknown-elf-objcopy",
+      "-O",
+      "binary",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/diagnostic.elf",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_osd_diagnostic_r1/diagnostic.bin"
+    ],
+    "exit_code": 0,
+    "log_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+  },
+  {
+    "name": "library",
+    "command": [
+      "A:\\modletech64_2020.4\\win64\\vlib.exe",
+      "work"
+    ],
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "compile",
+    "command": [
+      "A:\\modletech64_2020.4\\win64\\vlog.exe",
+      "-sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\async_fifo_gray.sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\axi_cdc_channel.sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\npu_mmio_cdc.sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\hdmi_readout.sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_detection_osd.sv",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_osd_diagnostic_r1\\tb_hdmi_osd_diagnostic.sv"
+    ],
+    "exit_code": 0,
+    "log_sha256": "f05d21ffa254cb2e0d50c1bb81506cf18b98205155a8ca541d099343b4eed9b8"
+  },
+  {
+    "name": "run",
+    "command": [
+      "A:\\modletech64_2020.4\\win64\\vsim.exe",
+      "-c",
+      "-onfinish",
+      "stop",
+      "-t",
+      "1ps",
+      "work.tb_hdmi_osd_diagnostic",
+      "-do",
+      "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\hdmi_osd_diagnostic_r1\\run.do"
+    ],
+    "exit_code": 0,
+    "log_sha256": "430ffdbbd235626241751758244dff987ccffdd3150daa5a1696bcdcc9a31f2a"
+  }
+]

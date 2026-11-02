@@ -4,7 +4,7 @@
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。
 
-当前[首次上板准备](evidence/C10_RC2_BOARD_READINESS_20261031/SUMMARY_CN.md)已在独立HDMI修复版本取得实际相位正确的27端点双角Setup/Hold完整覆盖：Slow+5.549/+3.117ns、Fast+5.146/+4.591ns，Route96337网络全通。55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM；专用SRAM/UART/DDR小程序也通过真实CPU组件短测。SSH、COM7/FTDI及冻结V1/CPU175产物身份已核查，尚未确认JTAG链/电源/占用许可。**没有新bitstream或BOARD资格**，最终合法性/DRC及实际板卡/DDR/IO兼容性仍分级待办；实际编程需用户及占用者批准。没有重跑长联合仿真或旧架构实验。
+独立HDMI修复RC2已有27端点双角Setup/Hold覆盖（Slow+5.549/+3.117ns、Fast+5.146/+4.591ns），Route96337网络全通，55603LUT/48335FF/241.5DRM/156APM/5501LUTRAM。SRAM位流`fae3063e...`已获授权实际配置，JTAG/DONE/原Boot/UART/两种4KiB DDR及CRC首测通过。同一位流现已显示用户照片确认的**绿色诊断框**；网络彩条仍黑屏，DDR仅前5760像素连续正确，完整帧交付/R0尚未通过。不是SD/Graph74/Camera/NPU检测框实板PASS，独立DRC/完整外部IO也未签核。当前[实板分段证据](evidence/C10_RC2_HDMI_BOARD_20261102/SUMMARY_CN.md)与[基础冒烟](evidence/C10_RC2_BOARD_SMOKE_20261102/SUMMARY_CN.md)独立保存；未重跑P&R或长联合仿真。
 
 冻结的原[视频RC2](evidence/C10_VIDEO_RC2_20261031/SUMMARY_CN.md)保留CPU125/NPU50及全部外设，实测55672LUT/49200FF/241.5DRM/156APM/5501LUTRAM，Boot INIT与153管脚核对通过。自己的Seed5 Place最坏279.47%、超100/200窗口50/8；Route288.782秒、97569网络全通、0未布线/过用。Slow/Fast已报告内部检查零失败，CPU/NPU慢角Setup+0.510/+0.897ns、快角Hold+0.021/+0.031ns。其原始HDMI同相错误诊断及[BOARD_IO_CONTRACTS](evidence/C10_VIDEO_RC2_20261031/BOARD_IO_CONTRACTS.json)不覆盖，修复版使用自己的独立物理证据。原RC2、[RC1](evidence/C10_UNIFIED_RC_20261031/SUMMARY_CN.md)及更早数据库保持不变。
 

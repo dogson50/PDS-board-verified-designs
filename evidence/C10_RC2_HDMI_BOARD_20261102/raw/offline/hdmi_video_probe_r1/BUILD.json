@@ -1,0 +1,48 @@
+{
+  "status": "BUILT_READ_ONLY_VIDEO_SNAPSHOT_NOT_BOARD_PASS",
+  "bytes": 2040,
+  "sha256": "a26589fccbd76dcdfb0743ceecec9cf75941a5fd76595f36fcdeb4cee8642539",
+  "commands": [
+    [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "riscv64-unknown-elf-gcc",
+      "-march=rv32im_zicsr",
+      "-mabi=ilp32",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-nostdlib",
+      "-mno-relax",
+      "-msmall-data-limit=0",
+      "-Wl,--no-relax",
+      "-T",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/link.ld",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/start.S",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/hdmi_video_probe.c",
+      "-lgcc",
+      "-o",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/probe.elf"
+    ],
+    [
+      "wsl",
+      "-d",
+      "Ubuntu-A",
+      "--",
+      "riscv64-unknown-elf-objcopy",
+      "-O",
+      "binary",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/probe.elf",
+      "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/hdmi_video_probe_r1/probe.bin"
+    ]
+  ],
+  "scope": "72 cold video pixel samples only; no video DDR writes, NPU start, JTAG, FPGA reset or network send",
+  "cache_contract": "First CPU video reads since RC2 configuration; all previous RC2 firmware touched only SRAM/MMIO or uncached 0x90020000. No 0x800/0x900 alias assumption and no fence-as-invalidate claim.",
+  "sources": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\hdmi_video_probe.c": "5ca331848083e38e1d0ef38cbbb34e2e33ab2d2b7ec20b0b247d93745ac0999c",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\hdmi_osd_diagnostic.c": "94fd1473ada3d9abd7e150eae769b5377c3110dc25666f2f2c7459bcf9f6e3c4",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\hdmi_video_probe_remote.py": "b3e5fb6b959df7ef8151ce1eb007da0250d2b7e72fe72c41898da085ee3518db"
+  }
+}

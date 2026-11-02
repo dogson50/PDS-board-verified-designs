@@ -1,8 +1,28 @@
 ﻿{
-  "updated_at": "2026-11-02T09:43:05+08:00",
+  "updated_at": "2026-11-02T10:42:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "V1_BOARD_HEALTH_AND_AUTHORIZED_RC2_BOOT_UART_4KIB_DDR_CRC_PASS_HDMI_CONNECTED_LOCK_UNCONFIRMED",
+  "phase": "RC2_REAL_HDMI_GREEN_OSD_PASS_FULL_VIDEO_FAIL_PARTIAL_W0_TO_COMPLETE_FRAME_BOUNDARY",
+  "hdmi_board": {
+    "status": "HDMI_OSD_VISIBLE_PASS_FULL_VIDEO_FAIL_FIRST_BOUNDARY_PARTIAL_W0_TO_COMPLETE_FRAME",
+    "evidence": "evidence/C10_RC2_HDMI_BOARD_20261102/RESULT.json",
+    "bitstream_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+    "adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+    "colorbar": "HOST_SUBMISSION600frames790200datagrams_exit0_no_new_NIC_errors; USER_BLACK_SCREEN_FAIL_NOT_REPEATED",
+    "osd": "PASS_REAL_CPU_MMIO_PIXEL_COMMIT_ID48444d31_GEN1_STATUS0_AND_USER_PHOTO_VISIBLE_GREEN_RECTANGLE; diagnostic boxes,not NPU detections or fullDDRvideo",
+    "directed_sim": "PASS_FROZEN_CDC_READOUT_OSD_921600active_52736green_44writes; registerBFM,noCPU_DDR_PHY_claim",
+    "video_snapshot": "72static_samples8match_exact_bank0_row0_color_centers; some ingressW0data,not wholeframePASS",
+    "video_boundary": {"sampled_pixels":2764800,"bank0_contiguous_correct_pixels":5760,"first_bad_byte":23040,"first_bad_row":4,"first_bad_column":640,"complete_correct_rows":4,"other_banks_first_bad_pixel":0},
+    "first_failure_boundary": "PARTIAL_W0_DDR_DATA_TO_CORRECT_COMPLETE_FRAME_AND_R0_SCANOUT; not yet a measured zero commit count",
+    "root_cause": "UNRESOLVED_BETWEEN_RGMII_FCS_PACKETLOSS_SLOT_ADMISSION_ABORT_RECOVERY_FIFO_OVERFLOW_FDMA_BRESP; no CPU MMIO exports these counters. DMAblock alignment alone is not rootcause proof",
+    "cache": "Sender stopped and no video writes across static snapshots; not production cache-coherence qualification,no0x800/0x900alias or fence-invalidate assumption",
+    "archive": "46original_and15boundary_raw_files_SHA_verified; original indices/results unchanged; conversationphoto_has_no_local_original_SHA",
+    "identity": "171candidate_design_inputs_321protected_files_and_ADF_bitstream_SHA_verified_unchanged",
+    "terminal_state": "RC2_CONFIGURATION_RETAINED_CPU_COMPLETED2156B_READ_ONLY_PROBE_GREEN_OSD_RETAINED_COM7_CLOSED_TRUE_BYTE_LOCK_RELEASED",
+    "next": "Minimal CDC-safe read-only ingress_FCS_admission_W0_BRESP_R0 snapshot with directed drop_overflow_abort_response-error checks; no new synthesisPlaceRoute or programming in current task",
+    "new_fpga_configuration_reset_pnr_flash_sd": 0,
+    "active_run": null
+  },
   "board_smoke": {
     "status": "PASS_RC2_REAL_BOARD_BOOT_UART_4KIB_DDR_CRC_LIMITED_SCOPE",
     "evidence": "evidence/C10_RC2_BOARD_SMOKE_20261102/RESULT.json",
@@ -150,7 +170,7 @@
     "actual_r0_scanout":"PASS_MODELSIM_VERILATOR_W0_AXI_DDR_R0_HDMI_OSD_THREE_RASTERS; CPU detection records replayed only, not same-run CPU/HDMI qualification",
     "board":"NOT_AUTHORIZED"
   },
-  "state_authority": {"current":"board_smoke","frozen_history_sections":["offline_delivery","board_health","remote_recovery","board_usb","board_readiness","video_delivery","unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Onsite user power-on and requested plan; V1 fresh health PASS, then separate explicit RC2 permission obtained and RC2 realBoot/UART/4KiBDDR/CRC PASS. Historical no-target failure and all other scopes retained unchanged. HDMI user confirms cable connected only, not lock/pixels/OSD. No independentDRC or full-model board qualification inheritance. Both sessions complete and locks released; current authorized RC2 diagnostic retained."},
+  "state_authority": {"current":"hdmi_board","frozen_history_sections":["board_smoke","offline_delivery","board_health","remote_recovery","board_usb","board_readiness","video_delivery","unified_rc","native_closure","vision_native_soc","vision_native","latest_deployment"],"note":"Current real HDMI diagnostic rectangle is visible on sameRC2, but network colorbar display FAIL. Static DDR correct prefix5760pixels narrows firstboundary; FCS/admission/W0 error cause remains unobserved. Underlying historic smoke and raw pending-at-capture records retained unchanged; do not inherit fullvideo/NPU/SD/DRC qualification. Sessions ended, COM7 closed, lockreleased; no new FPGA configuration/reset/PNR."},
   "unified_rc": {
     "status":"KEEP_ROUTED_RC_EXTERNAL_IO_DRC_AND_DEPLOYMENT_BLOCKED",
     "external":"A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_closure_r1/unified_rc1",

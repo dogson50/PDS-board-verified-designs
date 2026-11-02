@@ -1,0 +1,166 @@
+{
+  "status": "HDMI_OSD_VISIBLE_PASS_FULL_VIDEO_FAIL_FIRST_BOUNDARY_PARTIAL_W0_TO_COMPLETE_FRAME",
+  "at": "2026-11-02T10:41:50.386060+08:00",
+  "source_commit": "284ee7ea7130e7f02c8cce26fb0732b1d73926ef",
+  "bitstream_sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d",
+  "adf_sha256": "1af6bf51138c90e1e2f6048644cb2f73bc2da4e9038fda48752ca02ad319f811",
+  "physical_observations": [
+    {
+      "source": "User message in current conversation after colorbar submission",
+      "result": "Monitor powered but black"
+    },
+    {
+      "source": "User supplied photograph and reply after OSD firmware execution",
+      "result": "Visible bright green rectangular frame on black; confirms actual OSD HDMI picture, not full RGB/video/continuous-stability qualification",
+      "raw_photo": "Conversation image only; no local original bytes available for SHA, no synthetic hash assigned"
+    }
+  ],
+  "colorbar": {
+    "host_submission": "COMPLETED_600_FRAMES_790200_DATAGRAMS_EXIT0_NO_NEW_NIC_ERRORS",
+    "physical_display": "FAIL_USER_BLACK_SCREEN",
+    "evidence": "raw/colorbar/RESULT.json"
+  },
+  "osd": {
+    "result": "PASS_REAL_CPU_MMIO_PIXEL_COMMIT_AND_VISIBLE_GREEN_RECTANGLE_ON_SAME_RC2",
+    "frame_id": "48444d31",
+    "generation": 1,
+    "firmware_bytes": 1194,
+    "firmware_sha256": "3c78818fe7c115e947222bca34036b7d09b1035832c977009d06af12942b7f1f",
+    "evidence": "raw/osd/diagnostic.uart",
+    "limits": "Fixed diagnostic boxes, not NPU detections or video DDR scanout; no full RGB or long-duration stability claim"
+  },
+  "simulation": {
+    "result": "PASS_921600_ACTIVE_PIXELS_52736_GREEN_44_CDC_WRITES",
+    "evidence": "raw/offline/hdmi_osd_diagnostic_r1/RESULT.json",
+    "scope": "Real frozen CDC/readout/OSD; register BFM, no CPU/DDR/PHY/physical HDMI qualification"
+  },
+  "video_snapshot": {
+    "evidence": "raw/video_snapshot/snapshot.uart",
+    "matches": 8,
+    "samples": 72,
+    "interpretation": "Exact eight color centers in bank0 row0 prove some ingress/W0 DDR writes, not complete RX/W0/R0 qualification"
+  },
+  "video_boundary": {
+    "evidence": "raw/video_boundary/snapshot.uart",
+    "firmware_sha256": "a2b74aed1811a1f9a355773c6eb096c75c61b515eefdd2f0c787ca10cf473f5f",
+    "sampled_pixels": 2764800,
+    "banks": [
+      {
+        "bank": 0,
+        "matches": 25552,
+        "first_bad_pixel": 5760,
+        "actual": 35924006,
+        "expected": 255,
+        "last_match": 920469,
+        "nonzero_high_byte": 594750,
+        "complete_rows": 4
+      },
+      {
+        "bank": 1,
+        "matches": 18528,
+        "first_bad_pixel": 0,
+        "actual": 4012387484,
+        "expected": 0,
+        "last_match": 920478,
+        "nonzero_high_byte": 597917,
+        "complete_rows": 0
+      },
+      {
+        "bank": 2,
+        "matches": 19795,
+        "first_bad_pixel": 0,
+        "actual": 34103372,
+        "expected": 0,
+        "last_match": 920476,
+        "nonzero_high_byte": 596411,
+        "complete_rows": 0
+      }
+    ],
+    "prefix_bytes": 23040,
+    "first_bad_row": 4,
+    "first_bad_column": 640,
+    "fdma_block_equivalents": 9,
+    "alignment_is_not_measured_descriptor_count": true,
+    "cache_contract": "Sender stopped before both probes; no video writes since prior snapshot. Existing cached lines and new cold lines refer to the same static memory epoch. Not a live-video cache coherency solution."
+  },
+  "diagnosis": {
+    "proven": [
+      "839B firmware provides no video source and no NPU start; R0 requests automatically and requires successful W0 whole-frame commit",
+      "Same RC2 physical output displays a CPU-configured green rectangle; complete HDMI output failure is excluded for this observation",
+      "Some expected video pixels reached DDR, but retained buffers are not correct complete frames"
+    ],
+    "first_failed_boundary": "Accepted partial W0 pixels -> valid complete video buffer / R0 scanout; exact first retained mismatch bank0 pixel5760,byte23040",
+    "not_yet_distinguished": [
+      "RGMII/FCS/packet losses",
+      "packet slot/admission abort or recovery",
+      "W0 FIFO overflow, FDMA stall or BRESP error",
+      "R0 state after a potential prior commit"
+    ],
+    "telemetry_gap": "No CPU MMIO exposes raw/post-slot FCS, packet/filter/admission counters, W0 state/abort/commit/BRESP or R0 take. Do not infer live values from RTL names or an ambiguous LED photo.",
+    "next": "One isolated read-only diagnostic snapshot interface for ingress/FCS/admission/W0/BRESP/R0, with CDC-safe capture and directed drop/overflow/abort/BRESP tests. No new synthesis/place/route/programming in this task."
+  },
+  "verification": {
+    "original_raw_files": 46,
+    "boundary_raw_files": 15,
+    "original_raw_sha_unchanged": true,
+    "candidate_inputs_sha_verified": 171,
+    "protected_files_sha_verified": 321,
+    "python_ast_checked": 9,
+    "source_references": [
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ms7210_ctl.v",
+        "sha256": "ab4e58be6f740e76b1f36f1c904bf5a9c7886d28c789f06fdceeecd7aa9f958b"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\DMA4DDR_ctrl_v1.v",
+        "sha256": "db87a176f43a1783936edae9354ceb3fe613fd4578042ce81c8b91dc1beedade"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\RFIFO_VIDEO.v",
+        "sha256": "66625496bcf9b0e0fe9d5534701913460c351c4203acdd81254c26300d66e500"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\WFIFO_VIDEO.v",
+        "sha256": "d4f5394c4e5b5456f821b0ff8dc31423259963290f64335058dbbf3648ab4bd9"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\colorbar2hdmi_ddr_test_125.sv",
+        "sha256": "4c078402cf07e31c03e397904ca1bcb181fe3bebfe3004ac734f904f64daeb9c"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\hdmi_readout.sv",
+        "sha256": "018d4b7a62b39f6dea9c37b4bfc2d87260166c1e774a184990871426a5c09dbf"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\pc_w0_admission.sv",
+        "sha256": "f72a912033689dfab400ee83196d66c153227813a2e9de771a975b2f5df9ac35"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\pc_video_udp_rx.v",
+        "sha256": "46a87966907011295bf218effbde5d462e889a215aa2347eaf034d54208e3598"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\ethernet_video_link.sv",
+        "sha256": "a0aecc0de1dfc96b2646006563ac98c36fd41fe80144e9b9f79041479d662c5a"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_soc_endpoint.sv",
+        "sha256": "061ea51e8b7159131f4c9bdc551add6039c64abffee7c30d682921121f12b83f"
+      },
+      {
+        "path": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_hdmi_centered_r1\\source\\vision_detection_osd.sv",
+        "sha256": "b9a1cda5d0aefdf75afb98465761140435b233f7d2d9b940ff26366d19596a5d"
+      }
+    ]
+  },
+  "terminal_state": "Original RC2 SRAM bitstream retained; CPU runs completed read-only2156B probe, OSD green rectangle retained. COM7 closed and real byte lock released.",
+  "rollback": "Not performed; FPGA configuration unchanged. Frozen V1 rollback package retained, no unrequested programming.",
+  "actions": {
+    "fpga_configuration": 0,
+    "fpga_reset": 0,
+    "new_synthesis_place_route": 0,
+    "flash_sd_writes": 0,
+    "cache_deletions": 0
+  },
+  "active_run": null
+}
