@@ -1,0 +1,259 @@
+{
+  "status": "PASS_OFFLINE_REFERENCE_AND_FIRMWARE_BUILD_NOT_CPU_OR_BOARD",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "firmware_bytes": 9808,
+  "firmware_sha256": "0ccaa1106634876e2e5bc612e7ce29d72efa0168cdd4c97992d002363430ecf4",
+  "real_weights_bytes": 5232,
+  "weights_sha256": "e543d8524be5f8392511db0ae47f192e3d78e6b3feb0472a666f17de0cd0059c",
+  "model_sha256": "f3b54a80a6f1c29405c601aca384d027f5a8ad1470eed93a30f50200fbbaf145",
+  "input_contract": {
+    "frame_id": 0,
+    "phase": 0,
+    "rgb565_bytes": 1843200,
+    "input_sha256": "49aae6dd245466044d774add11bc8b0a46803f29650bb193092c5e0345e761d8",
+    "expanded_crc32": "1a0dabc3"
+  },
+  "golden": [
+    {
+      "op": 0,
+      "offset": 18088192,
+      "bytes": 1638400,
+      "crc32": "10c28185",
+      "sha256": "d930b65c63984f58c93eb1f52b6537b7df8e1712c0d457979815dd43c0cdc84f"
+    },
+    {
+      "op": 1,
+      "offset": 19726848,
+      "bytes": 819200,
+      "crc32": "ce451e02",
+      "sha256": "b4915d86fc23bcb43e394cf362300524205e7eeecb61e3b18cde4597a9b48191"
+    }
+  ],
+  "segments": [
+    {
+      "offset": 67108864,
+      "words": 108,
+      "index": 0
+    },
+    {
+      "offset": 114294784,
+      "words": 16,
+      "index": 108
+    },
+    {
+      "offset": 67239936,
+      "words": 576,
+      "index": 124
+    },
+    {
+      "offset": 67371008,
+      "words": 576,
+      "index": 700
+    },
+    {
+      "offset": 114295040,
+      "words": 16,
+      "index": 1276
+    },
+    {
+      "offset": 114295104,
+      "words": 16,
+      "index": 1292
+    }
+  ],
+  "steps": {
+    "reference_compile": {
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video/npu_prefix_reference.cpp",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/reference"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "reference": {
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/reference",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2",
+        "/mnt/a/PDS-D750-c10-golden-inputs-20261028/sim/deps/workload"
+      ],
+      "stdout_sha256": "c2a4c2903ab37dbd8e9d9a30dd3bf278953394a7be01fac7ffd237fb59331c3e",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "firmware": {
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O2",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-T",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/link.ld",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/start.S",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/npu_prefix.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/npu_prefix.elf"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "154f8587598ececb5f5f10dd19a1e1ce19f58796f57b4bafe89aa187160aaf0b"
+    },
+    "binary": {
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/npu_prefix.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_prefix_board_20261102_r2/board_package/npu_prefix.bin"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    "package_precheck": {
+      "exit_code": 0,
+      "command": [
+        "C:\\Users\\\u9ec4\u8bd7\u946b\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\npu_prefix_board_20261102_r2\\board_package\\npu_prefix_board_run.py",
+        "precheck"
+      ],
+      "stdout_sha256": "c4593b9fb1624f78243c785c8e02867dedbbbd1f7be6fca1fbc2d22cdcdf67d4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "preprocess_crc32": {
+    "tile": "08442aa6",
+    "resize": "79d63371"
+  },
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\npu_prefix.c": "2c4f7fb1e69df5ac8db7b46c1a888946d3fe5a141af43ee3474b5dbf6bf277aa",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\npu_prefix_reference.cpp": "c9814a4a9898075a180d7361e8e9d0454e471188893dd33773259529ed18f4cf",
+    "experiments\\vision_video\\prepare_npu_prefix.py": "cdf31b223c30e394f584100d87f68f09bbd64b86b956105d1bc819a7d30e831c"
+  },
+  "descriptor_sha256": "5551c2821b43faa4ef3d9b7dfee058cabd189e2135139fe7e9b32eef73787768",
+  "address_contract": "CPU0x90000000+offset -> DDRlocal0x10000000+offset; distinct physical window,not0x80000000 cache alias. NPU video client uses W0 bank0 directly.",
+  "original_golden": "Scalar INT64 checks every RAW,quant andACT byte for original frozenop0/op1 before creating colorbar oracle",
+  "scope": "Firmware loads only real weights/bias,never precomputed tensor; NPU start automatically executesop0/op1. UART-loaded small-prefix diagnostic,not replacement SD loader.",
+  "limits": "Build/reference only; no new CPU simulation or board execution. Not full74,SD,post,NMS,face or rearm qualification.",
+  "board_gate": "New explicit authorization for same-image SRAM configuration,firmware download,one frame and NPU start; stop first failure,no retry/Flash/SD",
+  "qualified_runtime": {
+    "board_handoff.py": "23513c153ed87aebd287715295056dd355dca62dc08608515d51fb6dc97fb9e3",
+    "test_offline.py": "05a647c98e06b2ffe57b38503da5a0d13ca8447405188b1ee33f14abc518e0ea",
+    "tools/board_access_guard.py": "5ecef4d5887dc6c345d7b0a3970a00fdb618d6ddb1a2a04e459a4beb0e7585fe",
+    "tools/package_firmware.py": "ac90c5a881839e1eb2af7321ef8c751602c25581da9880320b8bf4cece59a456",
+    "tools/uart_download.py": "c0bb31395363cb78fba936f64f528a727cdd6aa0da4487432a2e5bb1c5c6cad8",
+    "v1/run_soc_bringup.py": "605e1203ee895b898053bb1bdba59049e8ee6c95d6d4935c16d194995548e99a"
+  },
+  "native_sender_sha256": "e906ecf11ad2c30fc20ccca411efee33f75605c9d87b0398f3ad48feb84b6ff7",
+  "board_link_sha256": "cbb54a9a051aaf33cc27a034c73dd44af813bbff95e3796113141621d59f9ef8",
+  "files": [
+    {
+      "path": "link.ld",
+      "bytes": 400,
+      "sha256": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8"
+    },
+    {
+      "path": "npu_prefix.bin",
+      "bytes": 9808,
+      "sha256": "0ccaa1106634876e2e5bc612e7ce29d72efa0168cdd4c97992d002363430ecf4"
+    },
+    {
+      "path": "npu_prefix.c",
+      "bytes": 4062,
+      "sha256": "2c4f7fb1e69df5ac8db7b46c1a888946d3fe5a141af43ee3474b5dbf6bf277aa"
+    },
+    {
+      "path": "npu_prefix.elf",
+      "bytes": 15016,
+      "sha256": "8437821e2053cd301a017ac7018976ee566e5cabc70015a570f34d7419e652df"
+    },
+    {
+      "path": "npu_prefix_board_run.py",
+      "bytes": 13114,
+      "sha256": "9cadea647d80061655b9e5e74bad55dc5b45090efce670f0ac0ed90077975f81"
+    },
+    {
+      "path": "op0_act.bin",
+      "bytes": 1638400,
+      "sha256": "d930b65c63984f58c93eb1f52b6537b7df8e1712c0d457979815dd43c0cdc84f"
+    },
+    {
+      "path": "op1_act.bin",
+      "bytes": 819200,
+      "sha256": "b4915d86fc23bcb43e394cf362300524205e7eeecb61e3b18cde4597a9b48191"
+    },
+    {
+      "path": "prefix_config.h",
+      "bytes": 16663,
+      "sha256": "256ccd3020d7467254e7db6a7ddaf7842474224be9cd0755d2a9221a15186f31"
+    },
+    {
+      "path": "rc2_video_diag.sbit",
+      "bytes": 9188552,
+      "sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b"
+    },
+    {
+      "path": "rollback_prior_rc2.sbit",
+      "bytes": 9188552,
+      "sha256": "fae3063ecb407b2506f81bfc4a14d926e47ea81f7bf50267abf94125822c2b3d"
+    },
+    {
+      "path": "start.S",
+      "bytes": 322,
+      "sha256": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5"
+    },
+    {
+      "path": "video_diag_board_run.py",
+      "bytes": 11834,
+      "sha256": "3b4d5aa9afeed3bedf59f60d5a1eab4ecb2e3700ae3831b30a7cf492eafaae14"
+    },
+    {
+      "path": "video_diag_decode.py",
+      "bytes": 4998,
+      "sha256": "148d15aabe67ff76d8ea060a64d5d2d577f053e621574e843aca0e8c0b39415c"
+    },
+    {
+      "path": "video_diag_snapshot.c",
+      "bytes": 1743,
+      "sha256": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4"
+    },
+    {
+      "path": "video_three_frame.py",
+      "bytes": 3074,
+      "sha256": "0a1b504b8a6ae02bfe62f8e9c65e0f68379f467c065147049b916bea617b584a"
+    }
+  ],
+  "unauthorized_run_rejected_before_hardware_import": true,
+  "package_manifest_sha256": "4857f1f39ed5cea459a883dc0e20fdca7bbf2281a15fcd0fecb2713193870eaf"
+}

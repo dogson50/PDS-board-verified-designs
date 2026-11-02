@@ -1,0 +1,91 @@
+{
+  "status": "FAIL_STOP_NO_RETRY",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "firmware_sha256": "0ccaa1106634876e2e5bc612e7ce29d72efa0168cdd4c97992d002363430ecf4",
+  "shared_lock_acquired": true,
+  "shared_lock_released": true,
+  "board_programmed": true,
+  "submitted_frames": 0,
+  "automatic_retry": false,
+  "automatic_rollback": false,
+  "flash_written": false,
+  "sd_written": false,
+  "actual_clock_source": "Frozen same-image CPU125MHz/NPU50MHz; recorded mcycle and NPU cycle counters,not new absolute oscillator metrology",
+  "golden_comparisons": [],
+  "config_server_started_pid": 106136,
+  "scanned_pango_devices": [
+    "PG2L200H"
+  ],
+  "program_command_completed": true,
+  "done_bit_1": true,
+  "download": {
+    "staged": false,
+    "loader_bytes": 9808,
+    "application_bytes": 0,
+    "application_address": 0,
+    "application_started": true
+  },
+  "error": "TimeoutExpired: Command '['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', \"$ErrorActionPreference='Stop'\\n$ProgressPreference='SilentlyContinue'\\n$ip=@(Get-NetIPAddress -AddressFamily IPv4 -IPAddress '169.254.188.46')\\nif($ip.Count -ne 1){throw 'Expected exactly one adapter with the selected bind IP'}\\n$a=Get-NetAdapter -InterfaceIndex $ip[0].InterfaceIndex\\n$n=Get-NetNeighbor -InterfaceIndex $a.ifIndex -IPAddress '169.254.82.2' -AddressFamily IPv4 -ErrorAction SilentlyContinue\\n@{adapter=@{index=[int]$a.ifIndex;mac=[string]$a.MacAddress;status=[string]$a.Status;speed=[string]$a.LinkSpeed};\\nip=[string]$ip[0].IPAddress;prefix=[int]$ip[0].PrefixLength;\\nneighbor=if($n){@{ip=[string]$n.IPAddress;mac=[string]$n.LinkLayerAddress;state=[string]$n.State}}else{$null}} | ConvertTo-Json -Depth 4 -Compress\\n\"]' timed out after 30 seconds",
+  "files": [
+    {
+      "path": "combined.uart",
+      "bytes": 2213,
+      "sha256": "0c6f27f50eed4505a943d8c23236a06db69044bf1ceba4a52b2a75f842afe3cc"
+    },
+    {
+      "path": "configuration_tcl.log",
+      "bytes": 625,
+      "sha256": "7735a8d04280c70bb3b5d53bde23fc4f91a0d32e541fff55f538572b3e55bce7"
+    },
+    {
+      "path": "control.uart",
+      "bytes": 2213,
+      "sha256": "0c6f27f50eed4505a943d8c23236a06db69044bf1ceba4a52b2a75f842afe3cc"
+    },
+    {
+      "path": "peers.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "post_program_scan.log",
+      "bytes": 875,
+      "sha256": "0acfbfba37ec5fd23550b0a7f909fcca383cebc9d5316aa0b6e85ba15ace4bf5"
+    },
+    {
+      "path": "post_program_scan.tcl",
+      "bytes": 214,
+      "sha256": "0a8edae704418f8f23904ef18aed7c9d786d45d4d263762f2c19a449298b7df9"
+    },
+    {
+      "path": "program.log",
+      "bytes": 2443,
+      "sha256": "6276c384f14387459963af4878130cddbf54219e73452eb270196328dd707120"
+    },
+    {
+      "path": "program.tcl",
+      "bytes": 387,
+      "sha256": "8f3b34992dcfc3a23bc996237ec8c6fb79250d46e1880a0a099320fcfcc0485c"
+    },
+    {
+      "path": "scan.log",
+      "bytes": 867,
+      "sha256": "05fb68b9015cbe95e92405f39946bd78133d9fcb03ed3bea872dfa679179d407"
+    },
+    {
+      "path": "scan.tcl",
+      "bytes": 201,
+      "sha256": "9de85dce661832fbe75ac9dc3ecc5b98e2a2789beebe0aad2f3f2cff6f673f62"
+    },
+    {
+      "path": "server_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "server_stdout.log",
+      "bytes": 843,
+      "sha256": "4aae9f7b2bd36cff0c37f87aef60f9509c408ea1fdbbd7aa1b1f075d9b7a4aca"
+    }
+  ]
+}

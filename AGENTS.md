@@ -1,11 +1,11 @@
 # D750 当前生效规则
 
-## 2026-11-02 当前：三帧实板通过，准备最小NPU计算
+## 2026-11-02 当前：NPU op0/op1实板优先，三帧基线冻结
 
 - 诊断位流39f00f93...已按授权配置一次，真实完整720p单帧的1317包、921600像素、1440分块、7200 AW/B、clean commit、DDR逐像素/CRC及R0取数均通过；用户确认彩条可见。证据`evidence/C10_RC2_VIDEO_BOARD_20261102/`。
 - 原始runner FAIL/退出1保持：网络Frame ID0与本地commit序号1独立，原判据混淆，已仅修复主机判据并通过7项离线回归；旧600帧/5760像素失败的历史根因未证明，不升级持续视频资格。
 - 单帧成果已提交61c29c6/4c7f059。本次另获授权的三帧已PASS：同一39f00f93...重装一次，3032B只读固件，网络ID0/1/2、本地序号1/2/3、bank0/1/2全帧像素/CRC/commit/R0检查正确，故障增量0。证据`evidence/C10_RC2_VIDEO_THREE_FRAME_20261102/`，58份远端文件SHA核对。会话授权已消耗，串口/配置服务关闭，真实锁释放；下一板测须新授权。不含持续10FPS、bank2→0回绕或故意丢包实板资格，不重P&R、不写Flash/SD。
-- 多帧通过后优先最小真实CPU→NPU→DDR数值Golden算子；face资料只读核对不阻塞算子准备。保持CPU125/NPU50，不提频、不增PE、不改架构，不Push/Merge/Tag。下方均为历史阶段，不恢复旧Goal。
+- 真实CPU→NPU op0/op1已PASS：162201600次MAC，2457600B全部输出逐字节Golden一致，3675293个NPU计数周期（含预处理），权重/预处理CRC及IRQ领取清除通过；证据`evidence/C10_RC2_NPU_PREFIX_BOARD_20261102/board_r2/`。首次主机网卡查询超时、零输入/零NPU启动的FAIL独立保存在board_r1。仅修复主机顺序，RTL/位流/固件/Golden不变；两次授权已消耗，锁释放、串口/配置服务关闭。现在离线推进Graph74单帧，不重复prefix或视频；新板测须新授权。face缺件不阻断参考模型计算。保持CPU125/NPU50，不提频、不增PE、不改架构、不重P&R、不Push/Merge/Tag。精简入口为`docs/ACTIVE_GOAL_CN.md`及`evidence/ACTIVE_PROGRESS.json`；长历史已归档，下方不是当前授权。
 
 ## 历史：唯一诊断镜像及完整单帧授权（已执行）
 
