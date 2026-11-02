@@ -1,0 +1,136 @@
+{
+  "status": "PASS_REAL_POST_RTL_ACTUAL_RECORDS_HELPER_OSD_REPLAY_NOT_FULL_NPU_CPU_OR_BOARD",
+  "steps": [
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "verilator",
+        "--cc",
+        "--exe",
+        "--build",
+        "--assert",
+        "-Wno-fatal",
+        "--unroll-count",
+        "1024",
+        "--unroll-stmts",
+        "100000",
+        "-j",
+        "2",
+        "--top-module",
+        "npu_yolo_post_candidate",
+        "--Mdir",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/obj",
+        "-CFLAGS",
+        "-O2 -I/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/bbl_npu_yolo_post_candidate.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/post_dfl16_pipeline.sv",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/post_tile_ram128.sv",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video/npu_target_post_host.cpp"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/obj/Vnpu_yolo_post_candidate",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/actual_detections.hex"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_host",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/actual_detections.hex",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3/osd_writes.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/post_rtl_r3",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_rtl/obj/Vtb_npu_target_osd",
+        "+count=4"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "post_rtl_source_sha256": {
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\source\\bbl_npu_yolo_post_candidate.sv": "5cc13cb7a5fbdc567e4514e1203758b32e1b606007c6106bb93bfccd5234d20f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\source\\post_dfl16_pipeline.sv": "1c7c57b043fbe8e0a5b12fc404e3d3dea5a001bd91596d8f5af6e9f3f5812d4f",
+    "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\rc2_video_diag_r1\\source\\post_tile_ram128.sv": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175"
+  },
+  "rom_translation_only": true,
+  "detections": {
+    "positions": 8400,
+    "candidates": 25,
+    "pre_nms": 25,
+    "kept": 4,
+    "pairs": 35,
+    "signature": 56397930,
+    "checksum": 1044968,
+    "detections": [
+      {
+        "x1": 199,
+        "y1": 275,
+        "x2": 266,
+        "y2": 443,
+        "score": 57723,
+        "cls": 0,
+        "anchor": 7334
+      },
+      {
+        "x1": 260,
+        "y1": 273,
+        "x2": 301,
+        "y2": 422,
+        "score": 42687,
+        "cls": 0,
+        "anchor": 7217
+      },
+      {
+        "x1": 417,
+        "y1": 283,
+        "x2": 455,
+        "y2": 428,
+        "score": 32768,
+        "cls": 0,
+        "anchor": 7347
+      },
+      {
+        "x1": 195,
+        "y1": 218,
+        "x2": 452,
+        "y2": 389,
+        "score": 32768,
+        "cls": 5,
+        "anchor": 8191
+      }
+    ]
+  },
+  "actual_records_sha256": "1d3f804223387944c1d96ebcdbacbcefadd6fcd35b74f35bbf5532801f003e40",
+  "pixels": 921600,
+  "source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\npu_target_post_host.cpp": "1dc983973b3d05ecb3648fee2070ef10029a0fa11e1bc8868c76fad2877c772a",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\npu_target_osd_host.cpp": "c90fe767b2c2a604538c3cc53a7c59ea185792aeaa66fbf771ae0ff650e454e3",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\npu_target_osd.h": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\tb_npu_target_osd.sv": "81fe0745030f0b560c535e0f7ed46b4a4c2797a13f3136b6096963fd3d5d262c",
+    "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\vision_detection_osd.sv": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8"
+  },
+  "limits": "Six head tensors are independent-oracle preload to post-only RTL. Actual RTL post records go through native firmware helper and OSD RTL replay;not same-runNPU/CPU simulation or board."
+}

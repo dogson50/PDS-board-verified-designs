@@ -1,0 +1,68 @@
+"""Bounded host checks shared by offline tests and the real full-graph runner."""
+import hashlib
+import re
+import zlib
+
+
+def require(value,message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def load_weights(manifest,payload,receive,send):
+    require(len(payload)==manifest['real_weight_transport_bytes'] and
+            hashlib.sha256(payload).hexdigest()==manifest['weights_sha256'],'Weight transport identity mismatch')
+    end=0
+    for index,span in enumerate(manifest['weight_spans']):
+        require(span['payload_offset']==end and span['bytes']>0 and span['bytes']%32==0,'Weight span discontinuity/alignment')
+        data=payload[end:end+span['bytes']]
+        require(len(data)==span['bytes'] and '%08x'%zlib.crc32(data)==span['crc32'],'Weight span CRC mismatch')
+        header=('N74_LOAD index=%08x offset=%08x bytes=%08x\r\n'%(index,span['offset'],len(data))).encode()
+        receive(header,10)
+        require(send(data)==len(data),'Short UART write; no automatic retransmission')
+        receive(('N74_LOADED index=%08x crc=%s\r\n'%(index,span['crc32'])).encode(),10)
+        end+=len(data)
+    require(end==len(payload),'Unconsumed weight bytes')
+    return dict(bytes=end,spans=len(manifest['weight_spans']),all_physical_readback_crc_match=True,
+                sha256=manifest['weights_sha256'])
+
+
+def check_compute(text,manifest):
+    ops=re.findall(r'N74_OP op=([0-9a-f]{8}) cycles=([0-9a-f]{8}) products=([0-9a-f]{8}) crc=([0-9a-f]{8})',text)
+    require(len(ops)==74,'Missing/duplicate graph operator records')
+    cycles=0
+    for i,((op,elapsed,macs,crc),gold) in enumerate(zip(ops,manifest['golden'])):
+        require(int(op,16)==gold['op']==i and crc==gold['crc32'],'Operator order/numerical CRC mismatch at'+str(i))
+        require(int(macs,16)==gold['products'],'Operator MAC count mismatch at'+str(i))
+        cycles+=int(elapsed,16)
+    expected=manifest['post_reference']['target' if manifest.get('target_osd') else 'colorbar']
+    fields={0x604:'positions',0x674:'pre_nms',0x678:'candidates',0x67c:'checksum',0x680:'kept',0x69c:'pairs',0x6a0:'signature'}
+    post=re.findall(r'N74_POST addr=([0-9a-f]{8}) data=([0-9a-f]{8})',text)
+    require(len(post)==len(fields) and len({a for a,v in post})==len(fields),'Post register coverage incomplete')
+    for address,value in post:
+        require(int(address,16) in fields and int(value,16)==expected[fields[int(address,16)]],'Post result mismatch')
+    done=re.findall(r'N74_DONE active_cycles=([0-9a-f]{8}) elapsed_cycles=([0-9a-f]{8}) cpu_cycles=([0-9a-f]{8}) irq_observations=([0-9a-f]{8}) macs_lo=([0-9a-f]{8}) macs_hi=([0-9a-f]{8})',text)
+    require(len(done)==1,'Missing whole-graph execution counters')
+    active,elapsed,cpu,irq,low,high=[int(v,16) for v in done[0]]
+    require(active==cycles and 0<active<=elapsed,'Inconsistent active/elapsed cycle counts')
+    require(low+(high<<32)==manifest['macs'] and irq>0,'Whole-graph MAC or IRQ evidence missing')
+    result=dict(ops=74,numeric_crc_matches=74,macs=manifest['macs'],active_counted_cycles=active,
+                elapsed_counted_cycles=elapsed,cpu_cycles=cpu,irq_observations=irq,
+                latency_limit='Debug CRC and UART reports serialize commands; not production FPS',post=expected)
+    if manifest.get('target_osd'):
+        result['osd']=check_target_osd(text,expected)
+    return result
+
+
+def check_target_osd(text,expected):
+    rows=re.findall(r'N74_DETECTION index=([0-9a-f]{8})((?: word=[0-9a-f]{8}){6})\r?\n',text)
+    detections=expected['detections']
+    require(len(rows)==len(detections)==expected['kept'] and 0<len(rows)<=8,'Detection record coverage mismatch')
+    for i,((index,words),d) in enumerate(zip(rows,detections)):
+        actual=[int(v,16) for v in re.findall(r'word=([0-9a-f]{8})',words)]
+        wanted=[d[k] for k in ['x1','y1','x2','y2']]+[(d['cls']<<16)|d['score'],d['anchor']]
+        require(int(index,16)==i and actual==wanted,'Actual CPU detection record mismatch at'+str(i))
+    ack=re.findall(r'N74_OSD id=([0-9a-f]{8}) generation=([0-9a-f]{8}) count=([0-9a-f]{8}) status=([0-9a-f]{8})',text)
+    require(len(ack)==1 and tuple(int(v,16) for v in ack[0])==(1,1,len(rows),0),'OSD frame/generation/count/ack mismatch')
+    return dict(frame_id=1,generation=1,count=len(rows),status=0,actual_cpu_records_checked=True,
+                limit='MMIO frame-boundary ACK; physical HDMI appearance requires user observation')

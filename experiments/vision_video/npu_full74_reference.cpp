@@ -144,11 +144,11 @@ int main(int argc,char **argv) {
                     }
                 } else save(root+"/op"+std::to_string(op.id)+"_act.bin",r.act);
                 tensors[op.id+1]=std::move(r.act);
-                std::cout<<(phase?"COLORBAR_ORACLE":"ORIGINAL_RAW_QUANT_ACT_PASS")
+                std::cout<<(phase?"TARGET_INPUT_ORACLE":"ORIGINAL_RAW_QUANT_ACT_PASS")
                          <<" op="<<op.id<<" bytes="<<op.bytes<<std::endl;
             }
         }
-        std::cout<<"PASS_REFERENCE_ORIGINAL74_AND_COLORBAR74_NOT_RTL_OR_BOARD"<<std::endl;
+        std::cout<<"PASS_REFERENCE_ORIGINAL74_AND_TARGET74_NOT_RTL_OR_BOARD"<<std::endl;
     } catch(const std::exception &e) {
         std::cerr<<"REFERENCE_FAIL "<<e.what()<<std::endl;
         return 1;

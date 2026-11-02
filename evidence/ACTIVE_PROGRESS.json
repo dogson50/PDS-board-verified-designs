@@ -1,13 +1,14 @@
 {
   "schema": 2,
-  "updated_at": "2026-11-02T17:38:00+08:00",
+  "updated_at": "2026-11-02T18:47:00+08:00",
   "worktree": "A:/PDS-D750-175-camera-touch",
   "branch": "feat/d750-soc-p125-c10-integration",
-  "phase": "REAL_CPU_GRAPH74_SINGLE_FRAME_CRC74_EXACT_HEADS_POST_BOARD_PASS",
+  "phase": "TARGET_IMAGE_NONZERO_GRAPH74_POST_OSD_OFFLINE_READY_AWAIT_NEW_BOARD_AUTHORIZATION",
   "current_authorization": {
-    "scope": "Separately authorized Full74 board session completed PASS; authorization consumed. Only offline preparation/read-only evidence work remains authorized; new board test needs separate permission.",
+    "scope": "Latest user direction: close real application using sameCPU125/NPU50;target nonzero board then continuousCamera. Offline/read-only work authorized;past board permissions consumed,new target-OSD session requires separate permission.",
     "old_goal_cancelled": true,
     "board_programming_authorized": false,
+    "target_osd_authorized": false,
     "full74_authorization_consumed": true,
     "last_prefix_authorization_consumed": true,
     "last_three_frame_authorization_consumed": true,
@@ -92,5 +93,30 @@
     "limits": "Reference COCO80 colorbar single frame,not SD/face/NPU rearm/ISR or nonzero detection board qualification. Debug CPU CRC/UART command schedule is not productionFPS."
   },
   "final_face": {"status": "NO_FACE_CHECKPOINT_IN_LAST_INSPECTED_UPSTREAM_AD736A5", "current_main_sha_readonly_rechecked": "ad736a5ea126b0224f4c5ed36041dc438f7321cd", "required": "Actual checkpoint,classes,preprocessing,INT8 calibration/quantization,descriptors and independent Golden", "blocks_prefix": false},
+  "target_osd": {
+    "status": "PASS_OFFLINE_TARGET_READY_AWAIT_NEW_BOARD_AUTHORIZATION",
+    "evidence": "evidence/C10_RC2_NPU_TARGET_OSD_20261102/OFFLINE.json",
+    "package_manifest_sha256": "6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e",
+    "firmware_bytes": 10312,
+    "firmware_sha256": "7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a",
+    "input_sha256": "0c2fab25d5cf67dc6ec152a84764f83afa0ab1a3de9d43b4cc5863d47ca7749b",
+    "input_expanded_crc32": "8af2e661",
+    "remote_package": "C:/Users/xj_desktop/c10_npu_target_osd_20261102_r1/board_package",
+    "expected_detections": 4,
+    "expected_classes": [0,0,0,5],
+    "target_post_candidates": 25,
+    "post_rtl": "8400positions,25candidates,4detections and24recordfields exact;4725DMAcommands,151200beats",
+    "osd_replay": "Actual postRTL records through same firmware helper into unchangedOSD RTL;921600pixels,8192green match",
+    "helper_negative_checks": 14,
+    "host_tests": 13,
+    "post_location": "DFL/NMS insideFPGA;CPU reads actual hardware records and commitsOSD;host sends pixels only",
+    "baseline_remote_files_rechecked": 49,
+    "local_remote_package_precheck": "PASS_SAME_SHA_WITH_RUNTIME_SENDER_LINK_IDENTITY",
+    "readonly_state": "Real byte lock acquired/released;config service inactive;UART/JTAG/boardwrites0",
+    "new_rtl_or_bitstream_required": false,
+    "board_status": "NOT_RUN_PERMISSION_REQUIRED",
+    "remaining": "Explicit single-target board authorization,74CRCs/sixheadbytes/actual4records/OSDACK/R0,then physicalHDMI observation;continue differentframes/rearm/USBcapture-only continuousNPU with new bounded authorization",
+    "limits": "OfflineINT64,post-onlyRTL and hosthelper/replay are not same-runCPU/NPU simulation orBOARD.New10312Bfirmware BUILD only.Notface/SD/rearm/continuousCamera/productionFPS"
+  },
   "history": "evidence/history/ACTIVE_PROGRESS_20261102_PRE_NPU.json; immutable original results remain in their experiment directories"
 }

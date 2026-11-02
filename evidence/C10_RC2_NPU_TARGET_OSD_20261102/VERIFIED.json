@@ -1,0 +1,87 @@
+{
+  "status": "PASS_HOST_HELPER_FAULTS_AND_RTL_FULL720P_REPLAY_NOT_CPU_OR_BOARD",
+  "steps": [
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-I/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video",
+        "/mnt/a/PDS-D750-175-camera-touch/experiments/vision_video/npu_target_osd_host.cpp",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_host"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_host",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/detections.hex",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_writes.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_rtl",
+        "--",
+        "verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "-j",
+        "2",
+        "--top-module",
+        "tb_npu_target_osd",
+        "--Mdir",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_rtl/obj",
+        "vision_detection_osd.sv",
+        "tb_npu_target_osd.sv"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--cd",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_rtl",
+        "--",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/osd_rtl/obj/Vtb_npu_target_osd",
+        "+count=4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\\u9ec4\u8bd7\u946b\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "A:\\PDS-D750-175-camera-touch\\experiments\\vision_video\\test_npu_target_osd.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "osd_source_sha256": "ec4bf55f3775d021148aabe3dc802f002b8faaa826e42751478dffda633376c8",
+  "helper_sha256": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+  "pixels": 921600,
+  "detections": 4,
+  "limits": "Host mock supplies independent reference post records. Firmware helper emits writes replayed into actual RTL; not a same-runCPU/NPU/HDMI test."
+}

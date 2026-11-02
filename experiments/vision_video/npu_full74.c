@@ -22,6 +22,22 @@ static uint32_t ticks(void) {
  __asm__ volatile("csrr %0,mcycle":"=r"(value));
  return value;
 }
+#ifdef FULL74_TARGET_OSD
+static uint32_t osd_read(unsigned a){return NPU(a);}
+static void osd_write(unsigned a,uint32_t v){NPU(a)=v;}
+static uint32_t osd_ticks(void){return ticks();}
+static void osd_fence(void){__asm__ volatile("fence iorw,iorw":::"memory");}
+static void osd_record(unsigned i,const uint32_t *words) {
+ text("N74_DETECTION index=");hex(i);
+ for(unsigned w=0;w<6;++w){text(" word=");hex(words[w]);}
+ text("\r\n");
+}
+static void osd_committed(uint32_t id,uint32_t generation,uint32_t count) {
+ text("N74_OSD id=");hex(id);text(" generation=");hex(generation);
+ text(" count=");hex(count);text(" status=");hex(NPU(0x700));text("\r\n");
+}
+#include "npu_target_osd.h"
+#endif
 static unsigned get_byte(void) {
  uint32_t begin=ticks();
  while(!(REG(0x10000004u)&2u))if(ticks()-begin>625000000u)fail(0x7401);
@@ -120,6 +136,10 @@ int main(void) {
   text("N74_POST addr=");hex(a);text(" data=");hex(v);text("\r\n");
   if(v!=full74_post_expected[n][1])fail(0x7445);
  }
+#ifdef FULL74_TARGET_OSD
+ unsigned osd_error=target_submit_osd();
+ if(osd_error)fail(0x7800u+osd_error);
+#endif
  text("N74_DONE active_cycles=");hex(active_cycles);text(" elapsed_cycles=");hex(NPU(0x00c)-start);
  text(" cpu_cycles=");hex(ticks()-cpu_start);text(" irq_observations=");hex(irq_observations);
  text(" macs_lo=");hex(NPU(0x024));text(" macs_hi=");hex(NPU(0x028));text("\r\n");

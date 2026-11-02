@@ -1,5 +1,7 @@
 # D750 + P125 C10 SoC
 
+**2026-11-02当前**：CPU125/NPU50的39f00f93位流已通过三帧720p及完整Graph74彩条单帧实板数值检查。真实图片非零四框的74层Golden、post RTL与OSD离线验证及远端独立包已就绪，等待新的单次板测授权。继续推进真实NPU非零检测及连续摄像头/HDMI，尚无face或持续推理资格。当前摘要见[ACTIVE_GOAL_CN](docs/ACTIVE_GOAL_CN.md)，新证据见[OFFLINE.json](evidence/C10_RC2_NPU_TARGET_OSD_20261102/OFFLINE.json)。下方旧阶段描述按历史资格保留。
+
 **长期架构入口**：[ARCHITECTURE.md](ARCHITECTURE.md) — 系统不变量、可变的 NPU/SoC 设计空间、模型/性能/物理门禁与基于证据的 ADR 变更机制。该文档是架构基线，不是已经完成的 RTL 或自动执行授权。
 
 当前开发分支为`feat/d750-soc-p125-c10-integration`，CPU125/NPU50、`ENABLE_NPU=1`。[native交付收敛](evidence/C10_VISION_CLOSURE_20261030/SUMMARY_CN.md)已完成真实D750/Cache/FreeRTOS/mtime/IRQ控制的Full74：74算子、63卷积、4条CPU实读检测及全部原图Golden通过。输入/静态模型仍为SIM_ONLY，数据经生产共享DMA/AXI DDR模型，不是实板或同次全模型SD加载。正式RTL未替换；80类bus.jpg权重仅为参考，最终人脸checkpoint待定。

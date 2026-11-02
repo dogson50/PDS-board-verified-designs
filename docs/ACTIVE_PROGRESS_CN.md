@@ -1,6 +1,8 @@
 ﻿# D750 v0.6 SoC 当前进度
 
-## 当前：RC2真实绿色框通过，视频异常定位到完整帧交付边界
+> 2026-11-02 18:47 当前入口：`ACTIVE_GOAL_CN.md`及`../evidence/ACTIVE_PROGRESS.json`。三帧视频及完整Graph74彩条单帧实板已PASS；真实图片非零四框的74层Golden、post RTL、CPU辅助函数→OSD全720p离线验证及远端独立包SHA已通过，等待新的单次板测授权。尚无非零框BOARD或连续摄像头资格。下文为历史，不恢复旧授权。
+
+## 历史：RC2真实绿色框通过，视频异常定位到完整帧交付边界
 
 只读诊断原型现已完成并定向验证：真实收包/FCS→admission→W0/uiFDMA/AXI DDR模型→R0逐像素读回，正常两帧及丢包、坏CRC、FIFO溢出、真实abort ACK恢复、BRESP错误拒绝均PASS。四域锁存、MMIO背压、31次CDC捕获、缺时钟超时及迟到ACK拒绝通过；空R0描述符序号改为仅记录实际take，所有读数拒绝X/Z。隔离四文件overlay+新观察器，约3.2k FF仅静态估算；1940B固件只构建。原候选787文件不变，无新综合/P&R/板卡操作；仅提出一次诊断实现计划。实板根因尚未知，证据及复现见`../evidence/C10_RC2_VIDEO_DIAG_20261102/SUMMARY_CN.md`，当前无运行任务。
 

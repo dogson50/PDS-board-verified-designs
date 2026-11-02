@@ -1,0 +1,60 @@
+{
+  "status": "PASS_RV32_BUILD_NOT_CPU_SIM_OR_BOARD",
+  "firmware_bytes": 10312,
+  "firmware_sha256": "7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a",
+  "steps": [
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-gcc",
+        "-march=rv32im_zicsr",
+        "-mabi=ilp32",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-mno-relax",
+        "-msmall-data-limit=0",
+        "-Wl,--no-relax",
+        "-T",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/link.ld",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/start.S",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.c",
+        "-lgcc",
+        "-o",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.elf"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu-A",
+        "--",
+        "riscv64-unknown-elf-objcopy",
+        "-O",
+        "binary",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.elf",
+        "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.bin"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "macs": 4371456000,
+  "computed_output_preload_bytes": 0,
+  "source_sha256": {
+    "full74_config.h": "f4afc31fc17060c9043ff593805900184682b35d0541607eb8e40c8585cf3c2b",
+    "link.ld": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8",
+    "npu_full74.c": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07",
+    "npu_target_osd.h": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+    "start.S": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5",
+    "video_diag_snapshot.c": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4"
+  }
+}

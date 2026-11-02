@@ -1,0 +1,655 @@
+{
+  "status": "PASS_OFFLINE_TARGET_READY_AWAIT_NEW_BOARD_AUTHORIZATION",
+  "recorded": "2026-11-02T18:46:10.859805+08:00",
+  "baseline_commit": "bb6aecd87b2b11df34b1ff52b0c41eff823b1b2d",
+  "baseline_remote_files_rechecked": 49,
+  "package_manifest_sha256": "6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e",
+  "package": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\npu_target_osd_20261102_r1\\board_package",
+  "remote_package": "C:/Users/xj_desktop/c10_npu_target_osd_20261102_r1/board_package",
+  "bitstream_sha256": "39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b",
+  "cpu_hz": 125000000,
+  "npu_hz": 50000000,
+  "firmware": {
+    "status": "PASS_RV32_BUILD_NOT_CPU_SIM_OR_BOARD",
+    "firmware_bytes": 10312,
+    "firmware_sha256": "7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a",
+    "steps": [
+      {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--",
+          "riscv64-unknown-elf-gcc",
+          "-march=rv32im_zicsr",
+          "-mabi=ilp32",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-nostdlib",
+          "-mno-relax",
+          "-msmall-data-limit=0",
+          "-Wl,--no-relax",
+          "-T",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/link.ld",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/start.S",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.c",
+          "-lgcc",
+          "-o",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.elf"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu-A",
+          "--",
+          "riscv64-unknown-elf-objcopy",
+          "-O",
+          "binary",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.elf",
+          "/mnt/a/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/firmware/npu_full74.bin"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "macs": 4371456000,
+    "computed_output_preload_bytes": 0,
+    "source_sha256": {
+      "full74_config.h": "f4afc31fc17060c9043ff593805900184682b35d0541607eb8e40c8585cf3c2b",
+      "link.ld": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8",
+      "npu_full74.c": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07",
+      "npu_target_osd.h": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+      "start.S": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5",
+      "video_diag_snapshot.c": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4"
+    }
+  },
+  "input_contract": {
+    "frame_id": 0,
+    "rgb565_bytes": 1843200,
+    "input_sha256": "0c2fab25d5cf67dc6ec152a84764f83afa0ab1a3de9d43b4cc5863d47ca7749b",
+    "expanded_crc32": "8af2e661",
+    "expanded_sha256": "dc02c1dd8130fd5e623fdf8a5ecb794069147e7a62976d50f8c462d55215a731",
+    "preprocessing": "1280x720 network-order RGB565; bit-replicate to00RRGGBB; even XY decimation;640x360 with140px114 padding;round(pixel*128/255),sat127;TILE4x16",
+    "original_preprocess_exact": true,
+    "target_differs_from_original": true
+  },
+  "post": {
+    "positions": 8400,
+    "candidates": 25,
+    "pre_nms": 25,
+    "kept": 4,
+    "pairs": 35,
+    "signature": 56397930,
+    "checksum": 1044968,
+    "detections": [
+      {
+        "x1": 199,
+        "y1": 275,
+        "x2": 266,
+        "y2": 443,
+        "score": 57723,
+        "cls": 0,
+        "anchor": 7334
+      },
+      {
+        "x1": 260,
+        "y1": 273,
+        "x2": 301,
+        "y2": 422,
+        "score": 42687,
+        "cls": 0,
+        "anchor": 7217
+      },
+      {
+        "x1": 417,
+        "y1": 283,
+        "x2": 455,
+        "y2": 428,
+        "score": 32768,
+        "cls": 0,
+        "anchor": 7347
+      },
+      {
+        "x1": 195,
+        "y1": 218,
+        "x2": 452,
+        "y2": 389,
+        "score": 32768,
+        "cls": 5,
+        "anchor": 8191
+      }
+    ]
+  },
+  "current_source_sha256": {
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\archive_npu_target.py": "7e18b89d092abf053e0f1330a06507fc0696119d7040a719888b94393db87e3a",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_full74_config.h": "f4afc31fc17060c9043ff593805900184682b35d0541607eb8e40c8585cf3c2b",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_link.ld": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_npu_full74.c": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_npu_target_osd.h": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_start.S": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\firmware_video_diag_snapshot.c": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_full74.c": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_full74_board_run.py": "a6412ee69025e9c6e530b63e0cd29237fffcafd2333191b893e526eb153aa982",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_full74_protocol.py": "325d0c85591674bb7a309249ad8d9fac523748cbc3b408d6b270e20c182c0727",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_full74_reference.cpp": "191c2a90219c212db95594106fe7fab2894e3487c190a9fbd3e6d4047fc9fe85",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_osd.h": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_osd_host.cpp": "c90fe767b2c2a604538c3cc53a7c59ea185792aeaa66fbf771ae0ff650e454e3",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_post_host.cpp": "1dc983973b3d05ecb3648fee2070ef10029a0fa11e1bc8868c76fad2877c772a",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_preview.ps1": "97fabe2bc41c90dcc3964fe8b855f7f06abbf1acdc26b47e7197f7c610db8553",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_remote_execute.py": "d8579048fabd4aa71737c2beca8813b7435d00dd245d5a3b7f6d8b5007d6a98f",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\npu_target_remote_stage.py": "4f925cb82e70e6c044ed8acc1d941a94961e4640cb056edc55423c2273ee7116",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\prepare_npu_target.py": "e9375eebc43bbe71141d79b7c380cdd2f6ffb89bd9e939ee58ec81c7f2872804",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\tb_npu_target_osd.sv": "81fe0745030f0b560c535e0f7ed46b4a4c2797a13f3136b6096963fd3d5d262c",
+    "A:\\PDS-D750-175-camera-touch\\evidence\\C10_RC2_NPU_TARGET_OSD_20261102\\source\\test_npu_target_osd.py": "6b628688c3bc9bc6c9917ef5453351d52377b9badffd57a12fe409eb84122846"
+  },
+  "prepare_function_sha256": "ad114c9fa4f66cc2fc6d24e5ae0d1c1a282730d4d115600e3592fd23b9224420",
+  "source_note": "PREPARED records the script SHA at numerical generation; final source snapshot adds verification/packaging stages with the same prepare function.",
+  "directed_failures_preserved": {
+    "first": "post_compile: Verilator default unroll insufficient for300 reset entries; fixed using existing project1024/100000 settings",
+    "second": "post_r2: actual post RTL all fields PASS; raw text byte comparison rejected CRLF/LF; checker now parses hexadecimal records",
+    "final": "post_r3: unchanged RTL arithmetic; aggregate and all24record fields exact,actual records through helper/OSD full720pPASS"
+  },
+  "remote_check": {
+    "status": "REMOTE_TARGET_OFFLINE_PRECHECK",
+    "exit_code": 0,
+    "package_manifest_sha256": "6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e",
+    "stdout": "PASS_OFFLINE_NO_DEVICE_ACCESS 10312\r\n",
+    "stderr": "",
+    "board_actions": 0
+  },
+  "readonly_state": {
+    "lock": "ACQUIRED_AND_RELEASED_FREE_NO_DEVICE_ACCESS",
+    "config_service_active": false,
+    "processes": [
+      {
+        "ProcessId": 51668,
+        "Name": "pds.exe",
+        "CommandLine": "\"D:\\pango\\PDS_2025.2-ads\\bin\\pds.exe\" "
+      },
+      {
+        "ProcessId": 90092,
+        "Name": "pds.exe",
+        "CommandLine": "\"D:\\pango\\PDS_2025.2-ads\\bin\\pds.exe\"  \"G:\\PDS_mydesign\\SOC_Learning\\SOC_Learning.pds\""
+      }
+    ],
+    "uart_opened": false,
+    "jtag_accessed": false,
+    "board_writes": 0
+  },
+  "files": [
+    {
+      "path": "BUILT.json",
+      "bytes": 2341,
+      "sha256": "195bd2fe2229b4f33c85d3fa95d6cf9ea582e4e89073e49d627527ad94e1336f"
+    },
+    {
+      "path": "denied.stderr",
+      "bytes": 60,
+      "sha256": "f4580d52cf396a6920a8541aa827599e0efeb9444e4048b86e12278da2ff17ad"
+    },
+    {
+      "path": "denied.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "detections.hex",
+      "bytes": 240,
+      "sha256": "5d6e8a7833f7ee6d39e1989d6388e15874283ad3deb6efaf642e509842eaefcb"
+    },
+    {
+      "path": "expected_overlay.png",
+      "bytes": 558513,
+      "sha256": "ed82dc9680d3e6b65a1540dce0b0a096c32f21ab74bbc43afac2ff20e31ebbba"
+    },
+    {
+      "path": "firmware_binary.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "firmware_binary.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "firmware_compile.stderr",
+      "bytes": 383,
+      "sha256": "043e8ccfd69cf6b5f22199273c680be2ee38d17537015096f418b090242c4ed7"
+    },
+    {
+      "path": "firmware_compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "full74_config.h",
+      "bytes": 9479,
+      "sha256": "f4afc31fc17060c9043ff593805900184682b35d0541607eb8e40c8585cf3c2b"
+    },
+    {
+      "path": "host.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "host.stdout",
+      "bytes": 602,
+      "sha256": "005f0c2247adaa9a95b08c9482328ed6c2e6f94d4d564070e863b34a6ee4a350"
+    },
+    {
+      "path": "host_compile.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "host_compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mapped_boxes.hex",
+      "bytes": 160,
+      "sha256": "8d512de8be537e8bc589ba1c1d02bcd0574ed4c61e0ac923c5d61fefa926f8ba"
+    },
+    {
+      "path": "osd.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "osd.stdout",
+      "bytes": 119,
+      "sha256": "e2662d554660668354ec3e1397fe475c573a25afadbb7d9d6fe04a221ba8f24b"
+    },
+    {
+      "path": "osd_compile.stderr",
+      "bytes": 4301,
+      "sha256": "3472007a313142a68f3da7355be957308a39a6820f8f3cbd199010c106ca1ff8"
+    },
+    {
+      "path": "osd_compile.stdout",
+      "bytes": 3077,
+      "sha256": "0d10c7fe358ac16d4cfd992f592bf2828222191ae8df6700b836bd09d303650a"
+    },
+    {
+      "path": "osd_writes.txt",
+      "bytes": 173,
+      "sha256": "77367a6be4212adba585021dee8db3d065ee0fc0aa21c60dc9b613e7d9774cb0"
+    },
+    {
+      "path": "package_precheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package_precheck.stdout",
+      "bytes": 37,
+      "sha256": "9e8fe0320fcb07e686789dbdadbb2462d5d1656de5ceabf34dbd7b4ebbc04c76"
+    },
+    {
+      "path": "PACKAGED.json",
+      "bytes": 2269,
+      "sha256": "df14badedfa43d6bb642e79686fe5ea43e2d68bd96f9b55acffa60cda1bd2b48"
+    },
+    {
+      "path": "post_compile.stderr",
+      "bytes": 52081,
+      "sha256": "bd767ef11469b7d6d697b04753d1a76e201322ecf1c6a8e5d200df1f9f0c051e"
+    },
+    {
+      "path": "post_compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "post_r2_compile.stderr",
+      "bytes": 51737,
+      "sha256": "41b449e4c10e3875b7fbdec54501efb2ac15924e4e3b9e21535e024f6fc2af07"
+    },
+    {
+      "path": "post_r2_compile.stdout",
+      "bytes": 3551,
+      "sha256": "90fec017c6e80f72182a53d73b7d588be2bef2b41e01cf8ac40c8df48f20a24d"
+    },
+    {
+      "path": "post_r2_execute.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "post_r2_execute.stdout",
+      "bytes": 103,
+      "sha256": "f266d23a475b2e6ee4591340698b8e5de444570d6d670977a5d9d69e62c8bae0"
+    },
+    {
+      "path": "post_r3_actual_helper.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "post_r3_actual_helper.stdout",
+      "bytes": 602,
+      "sha256": "005f0c2247adaa9a95b08c9482328ed6c2e6f94d4d564070e863b34a6ee4a350"
+    },
+    {
+      "path": "post_r3_actual_osd.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "post_r3_actual_osd.stdout",
+      "bytes": 119,
+      "sha256": "e2662d554660668354ec3e1397fe475c573a25afadbb7d9d6fe04a221ba8f24b"
+    },
+    {
+      "path": "post_r3_compile.stderr",
+      "bytes": 51737,
+      "sha256": "9777312df7d77bf2de83b332caf31f83ea8e75fa1e11269b2d49c39822da3bad"
+    },
+    {
+      "path": "post_r3_compile.stdout",
+      "bytes": 3551,
+      "sha256": "cbc4d4811b7386d272179987292d41c9377face9438cb5344e4289426fcc751e"
+    },
+    {
+      "path": "post_r3_execute.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "post_r3_execute.stdout",
+      "bytes": 103,
+      "sha256": "f266d23a475b2e6ee4591340698b8e5de444570d6d670977a5d9d69e62c8bae0"
+    },
+    {
+      "path": "POST_REFERENCE.json",
+      "bytes": 1750,
+      "sha256": "ad417af54da6eddcf3b72338a2112840cdf95c8dfbb04574a267539361d0157a"
+    },
+    {
+      "path": "post_rtl/bbl_npu_yolo_post_candidate.sv",
+      "bytes": 50865,
+      "sha256": "0bb74e70f2d0e05c0193e513ab017467042910e85c147ae419ac8dcc36996c0b"
+    },
+    {
+      "path": "post_rtl/post_dfl16_pipeline.sv",
+      "bytes": 4866,
+      "sha256": "71e59a204a2a45ba2a377bd72f54d859f1df94b492fe8d443dfb3a679073736e"
+    },
+    {
+      "path": "post_rtl/post_tile_ram128.sv",
+      "bytes": 640,
+      "sha256": "46191230801e68f392dfa09e2fba480073d95e168b5a8f917ff9ec596d6664c9"
+    },
+    {
+      "path": "post_rtl/target_post_config.h",
+      "bytes": 1180,
+      "sha256": "3a55580c175fd36772a9c78056ed23da4a7a1c9372b83602775428eedc2f0d7f"
+    },
+    {
+      "path": "post_rtl_r2/actual_detections.hex",
+      "bytes": 216,
+      "sha256": "1d3f804223387944c1d96ebcdbacbcefadd6fcd35b74f35bbf5532801f003e40"
+    },
+    {
+      "path": "post_rtl_r2/bbl_npu_yolo_post_candidate.sv",
+      "bytes": 50865,
+      "sha256": "0bb74e70f2d0e05c0193e513ab017467042910e85c147ae419ac8dcc36996c0b"
+    },
+    {
+      "path": "post_rtl_r2/post_dfl16_pipeline.sv",
+      "bytes": 4866,
+      "sha256": "71e59a204a2a45ba2a377bd72f54d859f1df94b492fe8d443dfb3a679073736e"
+    },
+    {
+      "path": "post_rtl_r2/post_tile_ram128.sv",
+      "bytes": 640,
+      "sha256": "46191230801e68f392dfa09e2fba480073d95e168b5a8f917ff9ec596d6664c9"
+    },
+    {
+      "path": "post_rtl_r2/target_post_config.h",
+      "bytes": 1180,
+      "sha256": "3a55580c175fd36772a9c78056ed23da4a7a1c9372b83602775428eedc2f0d7f"
+    },
+    {
+      "path": "post_rtl_r3/actual_detections.hex",
+      "bytes": 216,
+      "sha256": "1d3f804223387944c1d96ebcdbacbcefadd6fcd35b74f35bbf5532801f003e40"
+    },
+    {
+      "path": "post_rtl_r3/bbl_npu_yolo_post_candidate.sv",
+      "bytes": 50865,
+      "sha256": "0bb74e70f2d0e05c0193e513ab017467042910e85c147ae419ac8dcc36996c0b"
+    },
+    {
+      "path": "post_rtl_r3/mapped_boxes.hex",
+      "bytes": 160,
+      "sha256": "8d512de8be537e8bc589ba1c1d02bcd0574ed4c61e0ac923c5d61fefa926f8ba"
+    },
+    {
+      "path": "post_rtl_r3/osd_writes.txt",
+      "bytes": 173,
+      "sha256": "77367a6be4212adba585021dee8db3d065ee0fc0aa21c60dc9b613e7d9774cb0"
+    },
+    {
+      "path": "post_rtl_r3/post_dfl16_pipeline.sv",
+      "bytes": 4866,
+      "sha256": "71e59a204a2a45ba2a377bd72f54d859f1df94b492fe8d443dfb3a679073736e"
+    },
+    {
+      "path": "post_rtl_r3/post_tile_ram128.sv",
+      "bytes": 640,
+      "sha256": "46191230801e68f392dfa09e2fba480073d95e168b5a8f917ff9ec596d6664c9"
+    },
+    {
+      "path": "post_rtl_r3/target_post_config.h",
+      "bytes": 1180,
+      "sha256": "3a55580c175fd36772a9c78056ed23da4a7a1c9372b83602775428eedc2f0d7f"
+    },
+    {
+      "path": "POST_VERIFIED.json",
+      "bytes": 5598,
+      "sha256": "4a177036b9e436b51b90554ba36f44dc83c5aa6f0c7c0fd20cab46238ad38d1a"
+    },
+    {
+      "path": "PREPARED.json",
+      "bytes": 756090,
+      "sha256": "38bc45b4ddcb4ef1d1185d1f73c0310c4ea01a5f19859c6eca10166465015434"
+    },
+    {
+      "path": "protocol_tests.stderr",
+      "bytes": 117,
+      "sha256": "9b47a71139e885a17cf850895c646bbc78b89fd393ddd87abdf20ca0e98823b2"
+    },
+    {
+      "path": "protocol_tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "readonly/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "readonly/stdout",
+      "bytes": 522,
+      "sha256": "657ab879a45889cf6e09a8c4760a947185017f638ddf6b3d61e0b12e9498f8b8"
+    },
+    {
+      "path": "readonly/TRANSPORT.json",
+      "bytes": 1076,
+      "sha256": "4536284428786149a730235c5f1b7548896be1d5e4527b662a8ca6d02e3e45b9"
+    },
+    {
+      "path": "reference.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "reference.stdout",
+      "bytes": 6370,
+      "sha256": "124a57387bb7bd22db27496124bc4f4428a04f31e8af8fff9b1f1f0f8ee82cf2"
+    },
+    {
+      "path": "reference_compile.stderr",
+      "bytes": 132,
+      "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+    },
+    {
+      "path": "reference_compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote_precheck/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote_precheck/stdout",
+      "bytes": 244,
+      "sha256": "2c7cf9a3548a18e36779c8ecfe3c344980dcf2660989094e78c2ec876dd3cc27"
+    },
+    {
+      "path": "remote_precheck/TRANSPORT.json",
+      "bytes": 1072,
+      "sha256": "7fbac0c53f059b6db7b77dea2b208aad499c74a63157286ee863d864b5bdc4d8"
+    },
+    {
+      "path": "source/archive_npu_target.py",
+      "bytes": 10397,
+      "sha256": "7e18b89d092abf053e0f1330a06507fc0696119d7040a719888b94393db87e3a"
+    },
+    {
+      "path": "source/firmware_full74_config.h",
+      "bytes": 9479,
+      "sha256": "f4afc31fc17060c9043ff593805900184682b35d0541607eb8e40c8585cf3c2b"
+    },
+    {
+      "path": "source/firmware_link.ld",
+      "bytes": 400,
+      "sha256": "7b01be5cc934b2dbc25e4a3c2857504f5480c8fbe6da877bfd379fe1715979d8"
+    },
+    {
+      "path": "source/firmware_npu_full74.c",
+      "bytes": 6323,
+      "sha256": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07"
+    },
+    {
+      "path": "source/firmware_npu_target_osd.h",
+      "bytes": 1306,
+      "sha256": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74"
+    },
+    {
+      "path": "source/firmware_start.S",
+      "bytes": 322,
+      "sha256": "2166156f93b200571a9a603876ddcf89f90435aaaa42ac487d42b6ac8db75ca5"
+    },
+    {
+      "path": "source/firmware_video_diag_snapshot.c",
+      "bytes": 1743,
+      "sha256": "ff0ceea73a866e5aa1ac04f31b80f384859ce8c030b13d301533481b8db23cc4"
+    },
+    {
+      "path": "source/npu_full74.c",
+      "bytes": 6323,
+      "sha256": "21db53550b550183825860d9af338116003e4f3e7a7fece3bb32c597309dcf07"
+    },
+    {
+      "path": "source/npu_full74_board_run.py",
+      "bytes": 12470,
+      "sha256": "a6412ee69025e9c6e530b63e0cd29237fffcafd2333191b893e526eb153aa982"
+    },
+    {
+      "path": "source/npu_full74_protocol.py",
+      "bytes": 4426,
+      "sha256": "325d0c85591674bb7a309249ad8d9fac523748cbc3b408d6b270e20c182c0727"
+    },
+    {
+      "path": "source/npu_full74_reference.cpp",
+      "bytes": 7382,
+      "sha256": "191c2a90219c212db95594106fe7fab2894e3487c190a9fbd3e6d4047fc9fe85"
+    },
+    {
+      "path": "source/npu_target_osd.h",
+      "bytes": 1306,
+      "sha256": "1d3472a54254a89a920b8822b28fc53ae93d6984c0538f14c6d0cd820f554c74"
+    },
+    {
+      "path": "source/npu_target_osd_host.cpp",
+      "bytes": 4104,
+      "sha256": "c90fe767b2c2a604538c3cc53a7c59ea185792aeaa66fbf771ae0ff650e454e3"
+    },
+    {
+      "path": "source/npu_target_post_host.cpp",
+      "bytes": 3538,
+      "sha256": "1dc983973b3d05ecb3648fee2070ef10029a0fa11e1bc8868c76fad2877c772a"
+    },
+    {
+      "path": "source/npu_target_preview.ps1",
+      "bytes": 1988,
+      "sha256": "97fabe2bc41c90dcc3964fe8b855f7f06abbf1acdc26b47e7197f7c610db8553"
+    },
+    {
+      "path": "source/npu_target_remote_execute.py",
+      "bytes": 1592,
+      "sha256": "d8579048fabd4aa71737c2beca8813b7435d00dd245d5a3b7f6d8b5007d6a98f"
+    },
+    {
+      "path": "source/npu_target_remote_stage.py",
+      "bytes": 1590,
+      "sha256": "4f925cb82e70e6c044ed8acc1d941a94961e4640cb056edc55423c2273ee7116"
+    },
+    {
+      "path": "source/prepare_npu_target.py",
+      "bytes": 20724,
+      "sha256": "e9375eebc43bbe71141d79b7c380cdd2f6ffb89bd9e939ee58ec81c7f2872804"
+    },
+    {
+      "path": "source/tb_npu_target_osd.sv",
+      "bytes": 2449,
+      "sha256": "81fe0745030f0b560c535e0f7ed46b4a4c2797a13f3136b6096963fd3d5d262c"
+    },
+    {
+      "path": "source/test_npu_target_osd.py",
+      "bytes": 1996,
+      "sha256": "6b628688c3bc9bc6c9917ef5453351d52377b9badffd57a12fe409eb84122846"
+    },
+    {
+      "path": "target_input.png",
+      "bytes": 565129,
+      "sha256": "ff0dc6c414042b366c63326dcba855e2b580943bcdfdd7a4562f3cc89b6d21ab"
+    },
+    {
+      "path": "transfer/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "transfer/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "transfer/TRANSFER.json",
+      "bytes": 722,
+      "sha256": "f2f541d285c409b901e151110f3e383d323f1f2644f9eefc9e35f2794abd685d"
+    },
+    {
+      "path": "VERIFIED.json",
+      "bytes": 2973,
+      "sha256": "85448b969b07028f07e1391ac638d83ca9773cb57f25e8ea8572161745dc9cf6"
+    }
+  ],
+  "board_actions": 0,
+  "board_status": "NOT_RUN_PERMISSION_REQUIRED",
+  "limits": "ReferenceCOCO80,notface/SD/rearm/continuousCamera or productionFPS. Host helper and post-onlyRTL replay are explicitly offline;newRV32firmware has BUILD qualification only."
+}

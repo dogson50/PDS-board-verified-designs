@@ -1,0 +1,77 @@
+{
+  "status": "PASS_OFFLINE_TARGET_PACKAGE_NOT_BOARD",
+  "package": "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\npu_target_osd_20261102_r1\\board_package",
+  "package_manifest_sha256": "6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e",
+  "firmware_bytes": 10312,
+  "firmware_sha256": "7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a",
+  "input_contract": {
+    "frame_id": 0,
+    "rgb565_bytes": 1843200,
+    "input_sha256": "0c2fab25d5cf67dc6ec152a84764f83afa0ab1a3de9d43b4cc5863d47ca7749b",
+    "expanded_crc32": "8af2e661",
+    "expanded_sha256": "dc02c1dd8130fd5e623fdf8a5ecb794069147e7a62976d50f8c462d55215a731",
+    "preprocessing": "1280x720 network-order RGB565; bit-replicate to00RRGGBB; even XY decimation;640x360 with140px114 padding;round(pixel*128/255),sat127;TILE4x16",
+    "original_preprocess_exact": true,
+    "target_differs_from_original": true
+  },
+  "detections": {
+    "positions": 8400,
+    "candidates": 25,
+    "pre_nms": 25,
+    "kept": 4,
+    "pairs": 35,
+    "signature": 56397930,
+    "checksum": 1044968,
+    "detections": [
+      {
+        "x1": 199,
+        "y1": 275,
+        "x2": 266,
+        "y2": 443,
+        "score": 57723,
+        "cls": 0,
+        "anchor": 7334
+      },
+      {
+        "x1": 260,
+        "y1": 273,
+        "x2": 301,
+        "y2": 422,
+        "score": 42687,
+        "cls": 0,
+        "anchor": 7217
+      },
+      {
+        "x1": 417,
+        "y1": 283,
+        "x2": 455,
+        "y2": 428,
+        "score": 32768,
+        "cls": 0,
+        "anchor": 7347
+      },
+      {
+        "x1": 195,
+        "y1": 218,
+        "x2": 452,
+        "y2": 389,
+        "score": 32768,
+        "cls": 5,
+        "anchor": 8191
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\\u9ec4\u8bd7\u946b\\AppData\\Local\\Programs\\Python\\Python38-32\\python.exe",
+        "-B",
+        "A:\\PDS-D750-p125-c10-integration-20261028\\experiments\\vision_video_r1\\npu_target_osd_20261102_r1\\board_package\\npu_full74_board_run.py",
+        "precheck"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "old_full74_permission_rejected": true,
+  "board_actions": 0
+}

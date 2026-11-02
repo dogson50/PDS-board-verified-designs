@@ -1,19 +1,41 @@
-# 当前状态：完整Graph74单帧真实数值实板已PASS
+# 当前：真实图像非零框→CPU→HDMI，随后连续摄像头推理
 
-基线为6f97071，CPU125/NPU50，位流SHA `39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b`。真实720p三帧bank0/1/2、clean commit、R0完整区间、全像素及CRC已PASS；证据`../evidence/C10_RC2_VIDEO_THREE_FRAME_20261102/RESULT.json`。不重复视频测试，不把它升级为持续10FPS。
+## 已继承的可靠状态
 
-第二次明确授权的NPU会话已PASS：真实W0 bank0输入，CPU启动NPU完成op0/op1共162201600次MAC，CPU回读全部2457600B与独立Golden逐字节一致，两个输出CRC为10c28185/ce451e02，预处理CRC亦正确。NPU计数3675293周期，含预处理及两层计算，在配置50MHz下约73.506ms；不是Full74帧率。SoC中断到达/领取/清除/EOI通过，MIE关闭，不授予ISR重入资格。40份远端文件SHA核对、原始二进制与控制UART交叉重建见`../evidence/C10_RC2_NPU_PREFIX_BOARD_20261102/board_r2/RESULT.json`。
+分支`feat/d750-soc-p125-c10-integration`，接班提交`bb6aecd`，接班时工作区干净。旧会话JSONL已按文件名定位（213769197B），有界读取最后600条，核对最后一次授权→实板PASS→本地提交；不复制会话入库。
 
-首次会话因主机网卡查询超过30秒而停止，零输入/零NPU启动；独立FAIL原件及35份远端SHA保存在board_r1，不覆盖。
+CPU125/NPU50，保持位流SHA256 `39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b`。三帧720p bank0/1/2全像素/CRC、commit及R0实板PASS。完整Graph74彩条单帧实板PASS：3169088B真实权重/Bias、4367段CPU读回CRC、零计算输出预载；74层CRC及六头1209600B逐字节一致，4371456000 MAC、实际post零框正确。原始49份远端文件本轮重新核对通过，见`../evidence/C10_RC2_NPU_FULL74_BOARD_20261102/board_r1/RESULT.json`。
 
-修复仅为主机网卡查询提前至板卡访问之前；RTL、位流、9808B固件、权重及Golden不变。两次板测授权均已消耗，锁已释放、串口/配置服务已关闭，CPU停在NP0_PASS。当前位流39f00f93...未回滚、未写Flash/SD。不要重复prefix板测。
+活跃36505911周期约730.118ms，不是生产FPS。MIE关闭，不是ISR重入资格。所有历史板测授权已消耗；旧prefix成功/失败、600帧FAIL、冻结物理工程、CPU175 GUI63304保持。
 
-门禁：CPU真实启动NPU、MAC计数/DDR/Fence/IRQ证据、CPU回读全部2457600B输出与独立Golden逐字节一致。失败保全现场并继续离线定位；不得改Golden或假完成值。
+## 已完成的离线准备
 
-完整Graph74随后获得独立单次授权并实际PASS；证据`../evidence/C10_RC2_NPU_FULL74_BOARD_20261102/board_r1/RESULT.json`。CPU装载3169088B真实权重/Bias，4367段均物理读回CRC正确，只另清零2368B事务尾部，没有预加载计算输出。一个真实CAM0彩条经W0/DDR/预处理进入NPU，74层CRC全部一致，六个检测头1209600B全部逐字节一致，实际后处理8400位置、零检测与独立Golden一致。实算4371456000次MAC；IRQ领取/清除观察73次；视频/AXI故障增量0。49份远端文件SHA及原始UART/回读数据重建通过。
+冻结真实图片原预处理逐字节匹配旧Golden；转换实际CAM0 RGB565、W0扩色、偶数XY采样、140像素letterbox及TILE4量化，重算目标Golden。独立INT64先核对原74层ACT/63层RAW/适用Quant，再生成目标74层输出。独立post先核对旧原图全部字段，新输入得到25候选/4框（3 person、1 bus）。
 
-Full74固件9280B、SHA a994f989...；包SHA cc22395c...，远端c10_npu_full74_20261102_r1。NPU活动窗口36505911周期（配置50MHz约730.118ms），整次计数757530390周期包含逐层CPU CRC、调试命令和日志，不能宣称生产FPS。该次授权已消耗；串口/配置服务关闭、真实锁释放，保留同一SRAM位流和N74_PASS终态，未回滚、未写Flash/SD。无需RTL修改或新综合/P&R。
+实际post RTL的8400位置、4725读命令、151200拍、全部计数/24个框字段一致。其实际记录经过固件共用辅助函数及原OSD RTL回放，全921600像素、8192绿色像素正确。14项辅助函数负向/数据响应检查及13项主机测试通过。DFL/NMS在FPGA内执行，CPU读取真实坐标提交OSD；主机仅发图像。
 
-这是真实参考COCO80模型单帧计算资格，不是SD装载、face、连续rearm、ISR重入或非零检测框实板资格。独立INT64参考先对原图74层ACT、63层RAW及适用Quant逐字节验证，后处理先对原图四个框全字段验证，再生成新彩条Golden；不能把原图四个框说成已在板上算出。下一项最有价值板测是有真实目标的参考图像→Graph74→CPU读取非零检测记录→OSD更新；先离线准备该输入的预处理/数值Golden及固件，再申请一次明确授权。最终face上游main只读复核仍为ad736a5...，没有新checkpoint，不阻断参考模型工作。
+新RV32固件10312B、SHA `7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a`，仅BUILD资格。Host mock、post-only RTL与OSD replay不是同次CPU/NPU仿真或BOARD；`expected_overlay.png`只是离线预期。
 
-不提频、不增PE、不改架构、不综合/P&R、不Push/Merge/Tag。旧600帧FAIL保留为持续负载未解问题，暂不阻断NPU。历史长状态已归档至`history/ACTIVE_GOAL_CN_20261102_PRE_NPU.md`及`../evidence/history/ACTIVE_PROGRESS_20261102_PRE_NPU.json`，不作为当前执行入口。
+独立包：`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/board_package`。Manifest SHA `6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e`，已上传新远端`C:/Users/xj_desktop/c10_npu_target_osd_20261102_r1/board_package`；全部文件及qualified runtime/sender/link SHA通过。旧Full74许可标志被拒绝。只读探针锁取得后释放、配置服务关闭，UART/JTAG/板写入均0。
+
+证据`../evidence/C10_RC2_NPU_TARGET_OSD_20261102/OFFLINE.json`，包括源码、日志、SHA和预期图。默认unroll编译失败、CRLF/LF文本判据失败保留；最终未改post算术/Golden。
+
+## 唯一当前阻塞
+
+等待**新的单次非零框板测授权**：持真实锁核对设备/网卡/SHA，重装一次同一39f00f93易失镜像、下载10312B固件、发一个目标帧，核对74层CRC、六头逐字节、CPU真实四框、OSD帧边界ACK和稳定R0。预算600秒，首错即停、不重试、不写Flash/SD、不自动回滚；成功后仍须用户确认物理HDMI目标及框。
+
+未获授权不运行：
+
+```powershell
+& 'C:/Users/黄诗鑫/AppData/Local/Programs/Python/Python38-32/python.exe' -B experiments/vision_video/board_remote_run.py experiments/vision_video/npu_target_remote_execute.py --label target_osd_board_20261102_r1 --budget 620
+```
+
+失败保留SRAM/CPU现场，关闭自己的串口/服务、释放锁。原39f00f93+9280B固件、旧RC2 fae3063e及V1 b4a55ebb恢复资产保持SHA，恢复配置另需授权。结束后用`video_diag_remote_postcheck.py`只读检查，再用`archive_npu_target.py collect-board`核对远端SHA、原始UART和六头，独立归档`board_r1/`。
+
+## 后续与结束门槛
+
+非零框实板通过并可显示后，复用V1 USB摄像头→CAM0采集传输，关闭Windows YuNet识别/画框；验证至少两帧不同图像rearm、真实框更新、HDMI移动，记录真实推理时间/有效FPS。连续测试另行准备、授权，不能沿用本单帧许可。
+
+上游main只读复核仍`ad736a5ea126b0224f4c5ed36041dc438f7321cd`，与已审计无face checkpoint的树一致。最小缺件：真实checkpoint及类别/输入合同、INT8校准/量化尺度、兼容描述符/检测头布局、独立逐层/post Golden；不阻断COCO80验证。
+
+结束门槛是真实NPU非零框实板证据并继续连续摄像头推理，当前未达。闭环前不提频、不增PE、不新架构、不PLL/Seed/P&R；不Push/Merge/Tag，不动冻结资产。闭环后才据逐层周期、DDR、MAC利用率、CoreMark和实际FPS制定性能恢复计划。

@@ -19,14 +19,21 @@ require=base.require
 
 def precheck():
     m=json.loads((ROOT/'PACKAGE.json').read_text('utf-8-sig'))
-    require(m['status']=='READY_FULL74_OFFLINE_NOT_BOARD','Unqualified package')
+    target=m.get('target_osd',False)
+    require(m['status']==('READY_TARGET_OSD_OFFLINE_NOT_BOARD' if target else 'READY_FULL74_OFFLINE_NOT_BOARD'),'Unqualified package')
     require(m['bitstream_sha256']==video.BIT_SHA,'Wrong frozen bitstream')
     for item in m['files']:
         p=ROOT/item['path']
         require(p.parent==ROOT and p.is_file() and base.sha(p)==item['sha256'],'Changed package input:'+item['path'])
         if p.suffix=='.py':
             ast.parse(p.read_text('utf-8-sig'))
-    require(m['input_contract']==video.input_contract()[0],'Changed input')
+    if target:
+        frame=ROOT/'target_frame.rgb565'
+        require(frame.stat().st_size==1280*720*2 and base.sha(frame)==m['input_contract']['input_sha256'],'Changed target input')
+        post=m['post_reference']['target']
+        require(0<post['kept']==len(post['detections'])<=8,'Invalid target detections')
+    else:
+        require(m['input_contract']==video.input_contract()[0],'Changed input')
     require(m['macs']==4371456000 and len(m['golden'])==74,'Incomplete graph')
     payload=(ROOT/'weights.bin').read_bytes()
     require(len(payload)==m['real_weight_transport_bytes'] and base.sha(ROOT/'weights.bin')==m['weights_sha256'],'Changed weight payload')
@@ -34,7 +41,9 @@ def precheck():
 
 
 def run(args):
-    require(args.authorize_full74,'Explicit new Full74 board authorization required')
+    target=json.loads((ROOT/'PACKAGE.json').read_text('utf-8-sig')).get('target_osd',False)
+    require(args.authorize_target_osd if target else args.authorize_full74,
+            'Explicit new target-OSD board authorization required' if target else 'Explicit new Full74 board authorization required')
     require(args.output is not None and not args.output.exists(),'Fresh result path required')
     m=precheck()
     for name,digest in m['qualified_runtime'].items():
@@ -142,7 +151,7 @@ def run(args):
                 row['sender_command']=command
                 streams=[(out/'sender.stdout').open('wb'),(out/'sender.stderr').open('wb')]
                 child=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=streams[0],stderr=streams[1],creationflags=subprocess.CREATE_NO_WINDOW)
-                child.communicate(video.frame565(0),timeout=5)
+                child.communicate((ROOT/'target_frame.rgb565').read_bytes() if target else video.frame565(0),timeout=5)
                 row['submitted_frames']=1
                 require(child.returncode==0,'Sender failed; no NPU start')
                 for stream in streams:
@@ -174,7 +183,10 @@ def run(args):
                 row['compute']=protocol.check_compute(text,m)
                 final=decoder.parse(text)
                 require(not decoder.compare(after,final[max(final)])['fault_deltas'],'Video/AXI fault during inference')
-                row['status']='PASS_REAL_CPU_GRAPH74_CRC74_EXACT_HEADS_POST_COLORBAR_NOT_SD_FACE_OR_REARM'
+                if target:
+                    row['display_interval']=video.stable_display(after,final[max(final)],1)
+                row['status']=('PASS_REAL_CPU_GRAPH74_NONZERO_POST_OSD_ACK_NOT_VISUAL_FACE_SD_OR_REARM' if target else
+                               'PASS_REAL_CPU_GRAPH74_CRC74_EXACT_HEADS_POST_COLORBAR_NOT_SD_FACE_OR_REARM')
     except Exception as error:
         row.update(status='FAIL_STOP_NO_RETRY',error=type(error).__name__+': '+str(error))
     finally:
@@ -192,6 +204,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['precheck','run'],default='precheck',nargs='?')
     parser.add_argument('--authorize-full74',action='store_true')
+    parser.add_argument('--authorize-target-osd',action='store_true')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--pds-bin',type=Path,default=Path('D:/pango/PDS_2025.2-ads/bin'))
     args=parser.parse_args()
