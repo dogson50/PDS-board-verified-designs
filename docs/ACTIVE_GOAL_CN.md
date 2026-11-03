@@ -1,41 +1,37 @@
-# 当前：真实图像非零框→CPU→HDMI，随后连续摄像头推理
+# 当前目标：初赛 COCO80 连续摄像头检测与 HDMI 动态框
 
-## 已继承的可靠状态
+**最新用户指令覆盖下方离线限制。** 本轮固定 CPU125/NPU50、COCO80 Graph74 与现有 DFL/NMS；暂停 Face 迁移。主机只采集、RGB565 转换与发送。完成可证明的 CRC 拒收/abort 恢复、真实 E/F PHY 识别及持续 until-stop 服务后，执行一次合格新包的受控长时间现场 session。15分钟检查点不退出；输入/显示更新/推理 FPS、capture-to-OSD、source age 与错误分类分别记录。R5 仍为原始 FAIL，物理 CRC 首因 UNKNOWN；内部 STA、OSD ACK、60Hz 扫描均不单独授予产品 PASS。
 
-分支`feat/d750-soc-p125-c10-integration`，接班提交`bb6aecd`，接班时工作区干净。旧会话JSONL已按文件名定位（213769197B），有界读取最后600条，核对最后一次授权→实板PASS→本地提交；不复制会话入库。
+安全边界、一次组合预检与全程真实锁保持；不写 Flash/SD、不改电压跳线、不抢占设备、不重跑既有数值资格、不扫 Seed。唯一状态在 ACTIVE_PROGRESS.json，取舍在 experiments/vision_async/ADR.md。以下离线审计是历史阶段。
 
-CPU125/NPU50，保持位流SHA256 `39f00f93593ebde974316a585573b2cc1737592247355489450527edae13f32b`。三帧720p bank0/1/2全像素/CRC、commit及R0实板PASS。完整Graph74彩条单帧实板PASS：3169088B真实权重/Bias、4367段CPU读回CRC、零计算输出预载；74层CRC及六头1209600B逐字节一致，4371456000 MAC、实际post零框正确。原始49份远端文件本轮重新核对通过，见`../evidence/C10_RC2_NPU_FULL74_BOARD_20261102/board_r1/RESULT.json`。
+当前已完成本候选物理实现并启动独立于 SSH 的 until-stop 现场服务，超过15分钟检查点后继续运行。用户现场确认“背景连续更新，框延迟后跟随”。保持现有服务、位流及真实排他锁，直到明确 STOP 或真实 fatal；不为归档/提交而重启。实际速率、延迟、可恢复 CRC 丢帧及未测指标只在唯一状态账本维护，不能把现场动态显示升级为 Face、低延迟实时检测或完整外部 IO 签核。
 
-活跃36505911周期约730.118ms，不是生产FPS。MIE关闭，不是ISR重入资格。所有历史板测授权已消耗；旧prefix成功/失败、600帧FAIL、冻结物理工程、CPU175 GUI63304保持。
+**当前范围：离线系统审计；覆盖下方 15:46 及历史板测授权。** 以 [需求与实物复审](REQUIREMENTS_PHYSICAL_AUDIT_20261103.md) 为验收基准。暂停扫描/JTAG/UART/重编程/板测及新 P&R；现有客户端已退出、真实锁已释放。仅复用原始记录和源码，不重跑已通过项目，不放宽故障门禁。
 
-## 已完成的离线准备
+`board_acceptance_r2` 为 `FAIL_STOP_NO_RETRY`：9 帧发送、权重读回正确、0 次已验收推理、0 OSD ACK，首错 `0x918=2`；不是 raw-only 故障。已有 r5 是另一份短区间失败记录：4 次真实完成及 OSD ACK 后，`0x918=1/0x920=1` 停止。两者均不是连续稳定、数值重验或实体 HDMI PASS；原件保留。具体数据只记入 `evidence/ACTIVE_PROGRESS.json`。
 
-冻结真实图片原预处理逐字节匹配旧Golden；转换实际CAM0 RGB565、W0扩色、偶数XY采样、140像素letterbox及TILE4量化，重算目标Golden。独立INT64先核对原74层ACT/63层RAW/适用Quant，再生成目标74层输出。独立post先核对旧原图全部字段，新输入得到25候选/4框（3 person、1 bus）。
+最终产品仍为真实单类别 Face FPGA 推理和 HDMI 动态人脸框。现在并行开展独立 Face 模型离线可行性评估，不等待视频修复结束；核实 checkpoint/许可/数据/预处理、算子与布局、INT8 和独立 Golden，未经证明不能直接替换 Graph74 权重。COCO80 class 0 是 person。官方 CPU 评分与本项目 Face/FPS 指标分开，独立 CPU175 成绩不授予当前 CPU125/NPU50 位流 CoreMark 资格。
 
-实际post RTL的8400位置、4725读命令、151200拍、全部计数/24个框字段一致。其实际记录经过固件共用辅助函数及原OSD RTL回放，全921600像素、8192绿色像素正确。14项辅助函数负向/数据响应检查及13项主机测试通过。DFL/NMS在FPGA内执行，CPU读取真实坐标提交OSD；主机仅发图像。
+## 历史范围与已冻结成果
 
-新RV32固件10312B、SHA `7b913f8393ebe0b39cf023c724f2fe5fa62c14af872ff79775eeb55958c5518a`，仅BUILD资格。Host mock、post-only RTL与OSD replay不是同次CPU/NPU仿真或BOARD；`expected_overlay.png`只是离线预期。
+**2026-11-03 15:46 用户最新范围更新（优先于下文旧轮次“不得上板/需另行批准”）：自主推进当前 raw_fcs_repair_r1，避免反复请示和保护性代码膨胀；完成已有定向 PASS 的复用、唯一一次必要的 P&R，物理资格通过且共享板卡空闲/身份/电气/真实锁检查一次后，可自主进行一个可回退 SRAM/JTAG+RAM 固件的受控实板验收窗口。真实首错立即停止并保全；无 Flash/SD 写、跳线电压修改、抢占队友或覆盖冻结历史。不得把 raw/staged FCS 分歧“被过滤”冒充物理根因已解决，也不得把单帧、OSD ACK 或 HDMI 刷新率冒充真实连续 Face FPS。只有无法自主排除的硬件/不可逆阻塞才向用户提一个准确问题。**
 
-独立包：`A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/npu_target_osd_20261102_r1/board_package`。Manifest SHA `6e9c11ccbf14060ab8588cacd17ca57f6bc2fba60e94c6e9cc8f6930ba45fd9e`，已上传新远端`C:/Users/xj_desktop/c10_npu_target_osd_20261102_r1/board_package`；全部文件及qualified runtime/sender/link SHA通过。旧Full74许可标志被拒绝。只读探针锁取得后释放、配置服务关闭，UART/JTAG/板写入均0。
+最终产品验收：真实摄像头→DDR→FPGA NPU真实单类别Face模型→DFL/NMS→CPU人脸类别筛选→OSD→HDMI动态人脸框。当前先完成异步视频，再独立进入 `FACE_MODEL_MIGRATION`，核实checkpoint/数据/类别/预处理、ONNX与INT8校准、拓扑和Tensor/权重/DMA兼容性及独立Golden；未经兼容性证明不能直接替换Graph74权重。COCO80的class_id=0是person，不能作face筛选；不得修改当前80类头、DFL/NMS、类别判定或阈值来冒充人脸。检测接口必须保留bbox、class_id、confidence、源帧序号与时间戳，模型迁移不重设计视频链路。
 
-证据`../evidence/C10_RC2_NPU_TARGET_OSD_20261102/OFFLINE.json`，包括源码、日志、SHA和预期图。默认unroll编译失败、CRLF/LF文本判据失败保留；最终未改post算术/Golden。
+2026-11-03 当前任务覆盖：解除视频与推理的串行耦合，在隔离分支 `feat/c10-async-video-r1` 实现连续latest-wins输入、DDR三缓冲所有权、独立HDMI扫描与NPU消费、带源序号/时间戳和过期规则的OSD。依次完成定向并发/故障验证、模块综合与必要整机快速综合，再据结果决定物理实现。用户已批准一次R13交接及30秒异步验收，始终只允许一个板卡客户端；下文“停止新增RTL/PDS”是上一阶段范围，不限制本次获授权的隔离原型。原始R13实测与冻结位流保留，不继承其并发资格。当前事实只记入 `evidence/ACTIVE_PROGRESS.json`；架构决议及复现入口为 `experiments/vision_async/ADR.md`。
 
-## 唯一当前阻塞
+当前 FCS 修复范围：首次异步验收因 raw/staged FCS 分歧以 0x7953 停止，OSD ACK 为零，不授予推理、后处理或显示 PASS。`raw_fcs_repair_r1` 已完成真实 CRC/RX error、最小包间隔、CAM0 丢包恢复和真实 W0/DMA 定向验证及整机综合，正在进行唯一物理实现，不扫 Seed。按顶部 15:46 最新授权，物理资格通过且共享板安全预检合格后，自主完成一次受控连续摄像头实板窗口。允许选择性提交本轮归属明确且验证通过的变更，不得 git add .、Push/Merge/Tag 或清理无关 dirty。异步链路闭合后再独立评估真实 Face 模型。原 r3、首次失败、R13 与回退包保留；具体结果只维护在唯一状态简报。
 
-等待**新的单次非零框板测授权**：持真实锁核对设备/网卡/SHA，重装一次同一39f00f93易失镜像、下载10312B固件、发一个目标帧，核对74层CRC、六头逐字节、CPU真实四框、OSD帧边界ACK和稳定R0。预算600秒，首错即停、不重试、不写Flash/SD、不自动回滚；成功后仍须用户确认物理HDMI目标及框。
+最终验收是同一真实位流连续接收USB摄像头帧到DDR，FPGA NPU执行模型及DFL/NMS、CPU读取真实记录提交OSD，HDMI随帧更新，测量逐帧延迟、稳态吞吐和掉帧。COCO80只是通路证明，不能冒充Face；单帧Graph74、OSD ACK、HDMI刷新率或估算FPS均不能替代应用验收。
 
-未获授权不运行：
+唯一状态简报为 [ACTIVE_PROGRESS.json](../evidence/ACTIVE_PROGRESS.json)。当前复用已验证位流 `09c4f5ac12d7683c3605d6a8643daa872d2865f4109e4e16332cbc750fdd010e`，CPU125/NPU50；停止新增RTL/PDS、Seed扫描及重复74CRC/完整头部采集。
 
-```powershell
-& 'C:/Users/黄诗鑫/AppData/Local/Programs/Python/Python38-32/python.exe' -B experiments/vision_video/board_remote_run.py experiments/vision_video/npu_target_remote_execute.py --label target_osd_board_20261102_r1 --budget 620
-```
+已完成：`board_repaired_r2`真实bus输入TILE4全6553600B、74CRC、六头及4个实际框一致，CPU OSD ACK4。`camera_live_r2`四张不同USB图的296CRC/全部头部/post正确、四次rearm及bank0/1/2/0通过；原始第2帧照片拍到前一帧NPU生成的物理HDMI绿色框。它证明出现/清除显示，不是移动人物或用户现场验收。原始失败及照片均保留。
 
-失败保留SRAM/CPU现场，关闭自己的串口/服务、释放锁。原39f00f93+9280B固件、旧RC2 fae3063e及V1 b4a55ebb恢复资产保持SHA，恢复配置另需授权。结束后用`video_diag_remote_postcheck.py`只读检查，再用`archive_npu_target.py collect-board`核对远端SHA、原始UART和六头，独立归档`board_r1/`。
+production-like固件已去除逐层CRC、头部dump和逐算子UART，使用同一位流完成有界连续摄像头运行。逐帧延迟、稳态FPS、输入拒收、USB最新帧覆盖和独立post抽样结果均只维护在唯一状态简报。历史r3至r7的原始FAIL及未完成资格的被动坏包记录器候选保留，不恢复PDS工作。
 
-## 后续与结束门槛
+当前主线：复用生产运行模式完成真实移动目标与实体HDMI随帧更新验收，随后迁移经过独立验证的Face模型。固件保留逐算子产品数/次序检查、整图计数、post/OSD及阶段周期；对FCS坏输入等待真实abort/drain ACK后有界丢弃，原始/暂存CRC有分歧的已提交输入也跳过NPU。网络尝试号、DDR实际提交序号、推理次数和OSD generation分别管理，CPU核对NPU真实源bank/序号；其它故障或恢复超时立即停止。USB最新帧覆盖与网络坏帧分别计数；首末/实际非零及恢复帧保留独立输入Golden抽样，不重复全面数值验收。raw/staged FCS分歧的物理成因尚未解决，软件拒收不冒充RTL修复或无限持续稳定资格。
 
-非零框实板通过并可显示后，复用V1 USB摄像头→CAM0采集传输，关闭Windows YuNet识别/画框；验证至少两帧不同图像rearm、真实框更新、HDMI移动，记录真实推理时间/有效FPS。连续测试另行准备、授权，不能沿用本单帧许可。
+安全边界：2026-11-02 19:04自主受控授权有效；复用已验收电气连接，不更改电压/跳线。每次保留共享真实字节锁、空闲/设备身份、入口manifest与必要位流固件一致性、超时及失败保全。只用易失SRAM/RAM；禁止Flash/SD持久写、抢占、干预队友、Push/Merge/Tag或覆盖冻结成果。失败关闭自己的UART/服务、释放锁，保持原始日志与回滚资产。
 
-上游main只读复核仍`ad736a5ea126b0224f4c5ed36041dc438f7321cd`，与已审计无face checkpoint的树一致。最小缺件：真实checkpoint及类别/输入合同、INT8校准/量化尺度、兼容描述符/检测头布局、独立逐层/post Golden；不阻断COCO80验证。
-
-结束门槛是真实NPU非零框实板证据并继续连续摄像头推理，当前未达。闭环前不提频、不增PE、不新架构、不PLL/Seed/P&R；不Push/Merge/Tag，不动冻结资产。闭环后才据逐层周期、DDR、MAC利用率、CoreMark和实际FPS制定性能恢复计划。
+用户已于2026-11-03到工位，12帧短测完成9帧真实person检测，独立post抽样0/6/8一致；第3个FCS坏输入超过该轮预算后安全停止，原始FAIL保留。用户现场照片确认实体HDMI绿色人物框可见，尚不把定格照片升级为移动跟随验收。用户随后明确要求一直开着便于测试：当前复用同一位流、真实锁和已验证坏帧abort/drain，在独立Windows手动任务中持续运行，直到STOP或安全异常，不重复96帧压力测试。已知FCS只在最近32次输入最多8次且不连续3次的范围内丢弃；其它错误停止，不自动重启。现场DirectShow实际可用，MSMF只作采集后备，主机不推理/画框。实体画框随目标移动仍须现场结论，不能用OSD ACK替代。Face最小缺件为真实checkpoint、类别/预处理、INT8量化/校准、兼容图描述符及独立Golden；2026-11-03只读查询HEAD/main仍为此前检查过的ad736a5，没有新上游版本。真正闭环后再依据逐算子周期/MAC利用率/DDR/CoreMark/真实FPS制定提频与并行度恢复计划。

@@ -1,7 +1,7 @@
 """Reject missing/changed actual CPU records and stale display ACK without I/O."""
 import unittest
 
-from npu_full74_protocol import check_target_osd
+from npu_full74_protocol import check_target_osd,inspect_camera_compute
 from test_npu_full74_protocol import ComputeGates,Transport
 
 
@@ -37,6 +37,32 @@ class TargetOSD(unittest.TestCase):
     def test_zero_detections_cannot_claim_nonzero(self):
         _,text=self.fixture()
         with self.assertRaises(RuntimeError):check_target_osd(text,dict(kept=0,detections=[]))
+
+    def test_second_frame_rejects_stale_first_ack(self):
+        post,text=self.fixture()
+        with self.assertRaisesRegex(RuntimeError,'ack mismatch'):
+            check_target_osd(text,post,2,2)
+        second=text.replace('id=00000001 generation=00000001','id=00000002 generation=00000002')
+        self.assertEqual(check_target_osd(second,post,2,2)['frame_id'],2)
+
+    def test_camera_zero_frame_requires_fresh_ack_and_pending_numeric(self):
+        manifest,text=ComputeGates().fixture()
+        text+='N74_OSD id=00000002 generation=00000002 count=00000000 status=00000000\r\n'
+        result=inspect_camera_compute(text,manifest,2)
+        self.assertIsNone(result['numeric_crc_matches'])
+        self.assertEqual(result['post']['kept'],0)
+        with self.assertRaisesRegex(RuntimeError,'stale/invalid'):
+            inspect_camera_compute(text.replace('generation=00000002','generation=00000001'),manifest,2)
+
+    def test_camera_actual_records_are_preserved_without_claiming_golden(self):
+        manifest,text=ComputeGates().fixture()
+        _,detection=TargetOSD().fixture()
+        text=text.replace('addr=00000680 data=00000000','addr=00000680 data=00000001')+detection
+        result=inspect_camera_compute(text,manifest,1)
+        self.assertEqual(result['post']['detections'][0]['x1'],10)
+        self.assertIsNone(result['numeric_crc_matches'])
+        with self.assertRaisesRegex(RuntimeError,'record invalid'):
+            inspect_camera_compute(text.replace('word=00000064','word=00000001'),manifest,1)
 
 
 if __name__=='__main__':

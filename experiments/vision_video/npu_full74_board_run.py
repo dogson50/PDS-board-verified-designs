@@ -21,7 +21,12 @@ def precheck():
     m=json.loads((ROOT/'PACKAGE.json').read_text('utf-8-sig'))
     target=m.get('target_osd',False)
     require(m['status']==('READY_TARGET_OSD_OFFLINE_NOT_BOARD' if target else 'READY_FULL74_OFFLINE_NOT_BOARD'),'Unqualified package')
-    require(m['bitstream_sha256']==video.BIT_SHA,'Wrong frozen bitstream')
+    if m['bitstream_sha256']!=video.BIT_SHA:
+        qualification=m.get('implementation_qualification',{})
+        require(target and qualification.get('qualified_status')=='PASS_ROUTED_STA_BOOT_PINS_BITSTREAM_NOT_BOARD'
+                and qualification.get('bitstream_sha256')==m['bitstream_sha256']
+                and (qualification.get('cpu_hz'),qualification.get('npu_hz'))==(125000000,50000000),
+                'New bitstream lacks its own implementation qualification')
     for item in m['files']:
         p=ROOT/item['path']
         require(p.parent==ROOT and p.is_file() and base.sha(p)==item['sha256'],'Changed package input:'+item['path'])
@@ -51,7 +56,7 @@ def run(args):
     require(base.sha(base.NATIVE)==m['native_sender_sha256'] and base.sha(base.LINK)==m['board_link_sha256'],'Host guard/sender changed')
     out=args.output
     out.mkdir(parents=True)
-    row=dict(status='STARTED',bitstream_sha256=video.BIT_SHA,firmware_sha256=m['firmware_sha256'],
+    row=dict(status='STARTED',bitstream_sha256=m['bitstream_sha256'],firmware_sha256=m['firmware_sha256'],
         shared_lock_acquired=False,shared_lock_released=False,board_programmed=False,submitted_frames=0,
         npu_start_requested=False,automatic_retry=False,automatic_rollback=False,flash_written=False,sd_written=False,
         head_comparisons=[])
@@ -168,6 +173,34 @@ def run(args):
                     require(time.monotonic()<deadline,'No clean input commit')
                 require(port.write(b'g')==1,'NPU start UART write failed')
                 row['npu_start_requested']=True
+                if m.get('diagnostic_input_dump'):
+                    for region in m['diagnostic_regions']:
+                        receive(('N74_DIAGNOSTIC_BEGIN region=%08x address=%08x bytes=%08x\r\n'%
+                                 (region['id'],region['address'],region['bytes'])).encode(),120)
+                        actual=binary(region['bytes'])
+                        (out/('diagnostic_region%d.bin'%region['id'])).write_bytes(actual)
+                        receive(b'\r\nN74_DIAGNOSTIC_END\r\n')
+                    receive(b'N74_DIAGNOSTIC_DONE numerical_pass_not_claimed=1\r\n')
+                    row['status']='DIAGNOSTIC_CAPTURED_NO_NUMERIC_PASS'
+                    return 0
+                if m.get('verify_tile_bytes'):
+                    dump_start=time.monotonic()
+                    receive(b'N74_DIAGNOSTIC_BEGIN region=00000001 address=90400000 bytes=00640000\r\n',120)
+                    actual=binary(6553600)
+                    (out/'input_tile_actual.bin').write_bytes(actual)
+                    receive(b'\r\nN74_DIAGNOSTIC_END\r\n')
+                    expected=(ROOT/'input_tile.bin').read_bytes()
+                    first=next((i for i,(a,b) in enumerate(zip(actual,expected)) if a!=b),len(expected))
+                    row['tile_comparison']=dict(bytes=len(actual),first_bad=first,
+                        cpu_address=hex(0x90400000+first) if first<len(expected) else None,
+                        actual_byte=actual[first] if first<len(expected) else None,
+                        expected_byte=expected[first] if first<len(expected) else None,
+                        known_failure_address='0x90560ed1',known_failure_actual=actual[0x160ed1],
+                        known_failure_expected=expected[0x160ed1])
+                    require(actual==expected,'TILE4 mismatch at CPU '+hex(0x90400000+first))
+                    require(port.write(b'v')==1,'TILE4 acceptance UART write failed')
+                    row['tile_readback_seconds']=time.monotonic()-dump_start
+                    row['cycle_timing_basis']='Input UART dump/acceptance excluded;debug inference counters,not end-to-end FPS'
                 for op in [58,61,64,67,70,73]:
                     gold=m['golden'][op]
                     receive(('N74_BINARY_BEGIN op=%08x bytes=%08x\r\n'%(op,gold['bytes'])).encode(),120)

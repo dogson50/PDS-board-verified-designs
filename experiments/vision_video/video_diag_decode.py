@@ -44,18 +44,23 @@ def parse(text):
     if current is not None or not result:raise ValueError('missing completed snapshots')
     return result
 
-def compare(before,after,pixels=921600):
+def compare(before,after,pixels=921600,allow_saturated_r0=False):
     if after['generation']<=before['generation']:raise ValueError('snapshot generation did not advance')
-    delta={}
+    delta={};lower_bounds={}
     for base,indices in COUNTERS.items():
         for i in sorted(indices):
             a,b=before['words'][base+4*i],after['words'][base+4*i]
-            if b<a or b==0xffffffff:raise ValueError('counter reset/wrap/saturation; cannot infer delta')
-            delta[f'{base:03x}.{SCHEMA[base][i]}']=b-a
+            key=f'{base:03x}.{SCHEMA[base][i]}'
+            saturated=b==0xffffffff
+            if b<a or (saturated and not (allow_saturated_r0 and base==0xc00 and i in [3,5,6])):
+                raise ValueError('counter reset/wrap/saturation; cannot infer delta')
+            delta[key]=b-a
+            if saturated:lower_bounds[key]=b-a
     d=lambda bank,name:delta[f'{bank:03x}.{name}']
-    clean=(d(0xa00,'frame_done')==1 and d(0xa00,'admitted_pixels')==pixels and
+    input_clean=(d(0xa00,'frame_done')==1 and d(0xa00,'admitted_pixels')==pixels and
            d(0xb00,'clean_commit')==1 and d(0xb00,'w0_native_beats')==pixels//8 and
-           d(0xb00,'w0_axi_aw')==pixels//128 and d(0xb00,'w0_axi_b')==pixels//128 and
+           d(0xb00,'w0_axi_aw')==pixels//128 and d(0xb00,'w0_axi_b')==pixels//128)
+    clean=(input_clean and
            d(0xc00,'r0_take')>=pixels and d(0xc00,'r0_first_take')>=1)
     fault_names=['900.rx_error_cycles','900.staged_bad_packets','900.recovered_fcs_bad',
       '900.staged_fcs_bad','900.staged_malformed','900.slot_storage_drops',
@@ -64,9 +69,12 @@ def compare(before,after,pixels=921600):
       'a00.gated_malformed','a00.header_rejects','a00.slot_filtered',
       'b00.failed_commit','b00.w0_axi_b_errors','b00.all_axi_b_errors']
     faults={k:delta[k] for k in fault_names if delta[k]}
-    return {'before':before['index'],'after':after['index'],'counter_delta':delta,
+    result={'before':before['index'],'after':after['index'],'counter_delta':delta,
             'fault_deltas':faults,'complete_counter_chain':clean and not faults,
             'qualification':'COUNTERS_ONLY_NOT_VISUAL_OR_BOARD_PASS; domain ticks are not globally ordered'}
+    if allow_saturated_r0:
+        result.update(complete_input_chain=input_clean and not faults,saturated_counter_lower_bounds=lower_bounds)
+    return result
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

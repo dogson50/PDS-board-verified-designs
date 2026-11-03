@@ -8,7 +8,10 @@ static unsigned target_submit_osd(void) {
  uint32_t records[8][6];
  uint32_t count=osd_read(0x680),id=osd_read(0x0b8);
  uint32_t generation=osd_read(0x72c),begin;
- if((osd_read(0x600)&6u)!=2u||count==0||count>8||id==0)return 1;
+ if((osd_read(0x600)&6u)!=2u||count>8||id==0)return 1;
+#ifndef FULL74_ALLOW_EMPTY_OSD
+ if(count==0)return 1;
+#endif
  if(osd_read(0x700)!=0)return 2;
  for(unsigned i=0;i<count;++i) {
   osd_write(0x650,i);

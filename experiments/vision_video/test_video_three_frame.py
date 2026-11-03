@@ -26,6 +26,14 @@ class Gates(unittest.TestCase):
     def test_frame_gate_real_log(self):
         self.assertTrue(v.committed_frame(self.before, self.after, 0, 0, 1))
 
+    def test_network_id_continues_when_bank_wraps(self):
+        after = copy.deepcopy(self.after)
+        after['words'][0xa4c] = 3
+        after['words'][0xc1c] = 4
+        self.assertTrue(v.committed_frame(self.before, after, 3, 0, 4))
+        with self.assertRaises(ValueError):
+            v.committed_frame(self.before, after, 0, 0, 4)
+
     def test_reject_wrong_identity_or_bank(self):
         for fid, bank, seq in [(1, 0, 1), (0, 1, 1), (0, 0, 0), (0, 0, 2)]:
             with self.assertRaises(ValueError):
@@ -56,6 +64,25 @@ class Gates(unittest.TestCase):
             bad['words'][address] += 1
             with self.assertRaises(ValueError):
                 v.stable_display(self.after, bad, 1)
+
+    def test_saturated_total_proves_only_a_lower_bound(self):
+        after = copy.deepcopy(self.after)
+        after['generation'] += 1
+        after['words'][0xc0c] = 0xffffffff
+        after['words'][0xc10] += 100
+        with self.assertRaises(ValueError):
+            v.stable_display(self.after, after, 1)
+        result = v.stable_display(self.after, after, 1, allow_saturated_r0=True)
+        self.assertEqual(result['saturated_counter_lower_bounds']['c00.r0_take'], 0xffffffff-self.after['words'][0xc0c])
+        before = copy.deepcopy(self.after)
+        before['words'][0xc0c] = 0xffffffff
+        with self.assertRaises(ValueError):
+            v.stable_display(before, after, 1, allow_saturated_r0=True)
+        result = v.stable_display(before, after, 1, allow_saturated_r0=True, allow_unmeasured=True)
+        self.assertEqual(result['display_qualification'], 'SATURATED_PIXEL_COUNTER_NO_FULL_R0_INTERVAL_CLAIM')
+        after['words'][0xb24] = 1
+        with self.assertRaises(ValueError):
+            v.stable_display(before, after, 1, allow_saturated_r0=True, allow_unmeasured=True)
 
 
 if __name__ == '__main__':

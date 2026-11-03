@@ -14,8 +14,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', type=Path)
 parser.add_argument('--label', required=True)
 parser.add_argument('--budget', type=int, default=180)
+parser.add_argument('--evidence-root', type=Path, default=Path(
+    'A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_health_20261102'))
 args = parser.parse_args()
-folder = Path('A:/PDS-D750-p125-c10-integration-20261028/experiments/vision_video_r1/board_health_20261102') / args.label
+folder = args.evidence_root / args.label
 folder.mkdir(parents=True, exist_ok=False)
 source = args.source.read_bytes()
 ssh = shutil.which('ssh') or str(Path(os.environ['SystemRoot']) / 'Sysnative/OpenSSH/ssh.exe')

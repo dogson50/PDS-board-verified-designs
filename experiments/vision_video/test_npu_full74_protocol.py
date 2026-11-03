@@ -3,7 +3,7 @@ import hashlib
 import unittest
 import zlib
 
-from npu_full74_protocol import check_compute,load_weights
+from npu_full74_protocol import check_compute,inspect_camera_compute,load_weights
 
 
 class Transport(unittest.TestCase):
@@ -75,6 +75,34 @@ class ComputeGates(unittest.TestCase):
         m,text=self.fixture()
         with self.assertRaisesRegex(RuntimeError,'Post result mismatch'):
             check_compute(text.replace('addr=0000067c data=00094328','addr=0000067c data=00000000'),m)
+
+    def test_live_unchecked_cannot_pass_numeric_camera_mode(self):
+        m,text=self.fixture()
+        text=text.replace('crc=12345678','crc=unchecked')
+        text+='N74_OSD id=00000001 generation=00000001 count=00000000 status=00000000\r\n'
+        with self.assertRaisesRegex(RuntimeError,'Missing camera graph'):
+            inspect_camera_compute(text,m,1)
+        live=inspect_camera_compute(text,m,1,crc_unchecked=True)
+        self.assertIsNone(live['operator_crc32'])
+        self.assertIsNone(live['numeric_crc_matches'])
+        self.assertEqual(live['qualification'],'REAL_EXECUTION_AND_ACK_CRC_UNCHECKED')
+
+    def test_compact_runtime_requires_actual_summary_and_cannot_claim_crc(self):
+        m,text=self.fixture()
+        text=text[text.index('N74_POST'):]
+        text+='N74_GRAPH ops=0000004a crc=unchecked\r\n'
+        text+='N74_STAGE prefix_cpu_cycles=00000010 graph_cpu_cycles=00000020 post_cpu_cycles=00000010 osd_cpu_cycles=00000010\r\n'
+        text+='N74_OSD id=00000001 generation=00000001 count=00000000 status=00000000\r\n'
+        m['compact_runtime']=True
+        self.assertIsNone(inspect_camera_compute(text,m,1,crc_unchecked=True)['numeric_crc_matches'])
+        with self.assertRaisesRegex(RuntimeError,'execution summary'):
+            inspect_camera_compute(text.replace('ops=0000004a','ops=00000049'),m,1,crc_unchecked=True)
+        with self.assertRaisesRegex(RuntimeError,'execution summary'):
+            inspect_camera_compute(text,m,1)
+        changed=text.replace('N74_OSD id=00000001','N74_OSD id=00000002')
+        self.assertEqual(inspect_camera_compute(changed,m,2,True,generation=1)['osd']['frame_id'],2)
+        with self.assertRaisesRegex(RuntimeError,'stale/invalid ACK'):
+            inspect_camera_compute(changed,m,1,True,generation=1)
 
 
 if __name__=='__main__':

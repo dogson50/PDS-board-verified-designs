@@ -11,12 +11,14 @@ static uint32_t crc_word(uint32_t crc,uint32_t value) {
  }
  return crc;
 }
+#ifndef FULL74_LIVE
 static uint32_t region_crc(uint32_t offset,unsigned bytes) {
  volatile const uint32_t *p=(volatile const uint32_t *)(0x90000000u+offset);
  uint32_t crc=0xffffffffu;
  for(unsigned n=0;n<bytes/4;++n)crc=crc_word(crc,p[n]);
  return ~crc;
 }
+#endif
 static uint32_t ticks(void) {
  uint32_t value;
  __asm__ volatile("csrr %0,mcycle":"=r"(value));
@@ -77,12 +79,24 @@ static void irq_ack(void) {
   REG(0x10005000u)=2u;REG(0x10005004u)=1u;
  }
 }
+#ifndef FULL74_HELPERS_ONLY
 static void check_output(unsigned op,uint32_t cycles,uint32_t products) {
  if(products!=full74_ops[op].products)fail(0x7500+op);
  uint32_t crc=region_crc(full74_ops[op].dst,full74_ops[op].bytes);
  text("N74_OP op=");hex(op);text(" cycles=");hex(cycles);text(" products=");hex(products);text(" crc=");hex(crc);text("\r\n");
  if(crc!=full74_ops[op].crc)fail(0x7600+op);
 }
+#endif
+#if defined(FULL74_INPUT_DIAGNOSTIC) || defined(FULL74_VERIFY_TILE_BYTES)
+static void diagnostic_region(unsigned region,uint32_t address,unsigned bytes) {
+ text("N74_DIAGNOSTIC_BEGIN region=");hex(region);text(" address=");hex(address);
+ text(" bytes=");hex(bytes);text("\r\n");
+ volatile const uint32_t *p=(volatile const uint32_t *)address;
+ for(unsigned i=0;i<bytes/4;++i){uint32_t v=p[i];for(unsigned b=0;b<4;++b){put(v&255u);v>>=8;}}
+ text("\r\nN74_DIAGNOSTIC_END\r\n");
+}
+#endif
+#ifndef FULL74_HELPERS_ONLY
 int main(void) {
  text("N74_BEGIN real_weights=1 output_preload=0 sd=0\r\n");
  if(NPU(0)!=0x50313704u||NPU(0x810)!=0x090f1a0bu||NPU(4)!=0)fail(0x7400);
@@ -111,9 +125,29 @@ int main(void) {
  uint32_t start=NPU(0x00c),cpu_start=ticks();
  NPU(8)=1;wait_status(2u);
  uint32_t prefix_cycles=NPU(0x00c)-start;
- check_output(0,prefix_cycles,NPU(0x018));check_output(1,0,NPU(0x01c));
+#ifdef FULL74_INPUT_DIAGNOSTIC
+ text("N74_DIAGNOSTIC_PREFIX cycles=");hex(prefix_cycles);text(" status=");hex(NPU(4));
+ text(" source_base=");hex(NPU(0x0b4));text(" source_id=");hex(NPU(0x0b8));text("\r\n");
+ /* W0 is at cached CPU0x80000000, not an alias of0x90000000. After fresh
+  * configuration this is its first CPU read, with input already stopped. */
+ diagnostic_region(0,0x80000000u,3686400u);
+ diagnostic_region(1,0x90400000u,6553600u);
+ diagnostic_region(2,0x92400000u,1228800u);
+ diagnostic_region(3,0x90000000u+full74_ops[0].dst,full74_ops[0].bytes);
+ diagnostic_region(4,0x90000000u+full74_ops[1].dst,full74_ops[1].bytes);
+ snapshot(snapshots);text("N74_DIAGNOSTIC_DONE numerical_pass_not_claimed=1\r\n");
+ for(;;){}
+#endif
+#ifdef FULL74_VERIFY_TILE_BYTES
+ uint32_t dump_npu=NPU(0x00c),dump_cpu=ticks();
+ diagnostic_region(1,0x90400000u,6553600u);
+ if(get_byte()!='v')fail(0x7446);
+ start+=NPU(0x00c)-dump_npu;cpu_start+=ticks()-dump_cpu;
+ text("N74_TIMING input_dump_excluded=1\r\n");
+#endif
  if(region_crc(0x00400000u,6553600u)!=FULL74_INPUT_CRC||
     region_crc(0x02400000u,1228800u)!=FULL74_RESIZE_CRC)fail(0x7442);
+ check_output(0,prefix_cycles,NPU(0x018));check_output(1,0,NPU(0x01c));
  irq_ack();NPU(8)=2;wait_status(4u);
  for(unsigned n=0;n<FULL74_POST_CONFIGS;++n)NPU(full74_post_config[n][0])=full74_post_config[n][1];
  uint32_t active_cycles=prefix_cycles;
@@ -155,3 +189,4 @@ int main(void) {
  text("N74_PASS ops=74 numeric_crc=74 post=1 sd=0 face=0\r\n");
  for(;;){}
 }
+#endif
