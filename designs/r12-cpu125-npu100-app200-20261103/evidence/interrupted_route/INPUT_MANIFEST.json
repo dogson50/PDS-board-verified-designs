@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-11-03T09:42:29.958486+08:00",
+  "build": "D:\\PDS_builds\\V061_20261028\\I10C_SOC_SELECTED_R12",
+  "gates": {
+    "system_manifest_sha256": "27b206289ee6edc882300d133a02c402c8d74e94bb00425462f480a603c20c9d",
+    "NPU": {
+      "endpoint_manifest": {
+        "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P178_SELECTED_NPU_QUALIFICATION_R1\\endpoint\\INPUT_MANIFEST.json",
+        "sha256": "af59489ce55457b741e74a842a931e2df654d5a5181afdafbf5d400c5006d68e"
+      },
+      "endpoint_synthesis_report": {
+        "path": "D:\\PDS_builds\\V061_20261028\\P178_SELECTED_NPU\\prj_tasks\\syn_1\\synthesize\\p125_graph74_cpu_endpoint.snr",
+        "sha256": "4a4cb2ca41ac7a4fac0542d70c978133706b61f89b261d597744706fad3839e7"
+      },
+      "full74_required_before_physical": true,
+      "full74": {
+        "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P178_SELECTED_NPU_QUALIFICATION_R1\\FULL74_REVIEW.json",
+        "sha256": "43e8b2e19f7ae764461cc1ccb66192118edaa4d0bea239b3e3bb9feaa522e5ac"
+      }
+    },
+    "synthesis_result": {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\I10C_SOC_SELECTED_R12\\RESULT.json",
+      "sha256": "b771796117afb417c4b8a59c9c52bbdf7ef702c45bf907b052499fc90855d05a"
+    },
+    "CPU_support": {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P179_SUBMISSION_SYSTEM_R1\\CPU_SUPPORT_BINDING.json",
+      "sha256": "ecdc0e24a2646d7739c6916d61916425daa0b3f0f9a1aa1475799ff3afaf7c90"
+    },
+    "historical_DDR_PHY_synthesis_negatives": [
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": -0.006,
+        "tns_ns": -9.066,
+        "failing": 1511,
+        "total": 19322
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": -1.288,
+        "tns_ns": -55.254,
+        "failing": 52,
+        "total": 420
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_0",
+          "phy_dq_sysclk_0"
+        ],
+        "wns_ns": -0.252,
+        "tns_ns": -7.812,
+        "failing": 31,
+        "total": 31
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_1",
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": -0.368,
+        "tns_ns": -17.664,
+        "failing": 48,
+        "total": 80
+      }
+    ],
+    "synthesis_negatives_must_close_after_route": true,
+    "syn_netlist": {
+      "path": "D:\\PDS_builds\\V061_20261028\\I10C_SOC_SELECTED_R12\\prj_tasks\\syn_1\\synthesize\\colorbar2hdmi_ddr_test_syn.vm",
+      "sha256": "dbd952f26a02a37776f591fbbde3854bbb0835bbf28c0b4b66d6751c32dc736b"
+    }
+  },
+  "files": {
+    "launcher.py": "d82bf31f198dc6076e2f0389902e5033954e807b3b9ab0e12c2ad106ec8ddf0c",
+    "route.tcl": "63711b7ecded92f2597b5890b4031d70dcd3c3018554c01a9d03b86a8ecab1dc"
+  },
+  "mode": "normal",
+  "threads_max": 16,
+  "CPU200_paused": true,
+  "board": false,
+  "timing_checks_waived": false
+}

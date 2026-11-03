@@ -1,0 +1,412 @@
+{
+  "timestamp": "2026-11-03T09:41:03.791644+08:00",
+  "source_manifest_sha256": "27b206289ee6edc882300d133a02c402c8d74e94bb00425462f480a603c20c9d",
+  "result": {
+    "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\I10C_SOC_SELECTED_R12\\RESULT.json",
+    "sha256": "b771796117afb417c4b8a59c9c52bbdf7ef702c45bf907b052499fc90855d05a"
+  },
+  "gates": {
+    "endpoint_manifest": {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P178_SELECTED_NPU_QUALIFICATION_R1\\endpoint\\INPUT_MANIFEST.json",
+      "sha256": "af59489ce55457b741e74a842a931e2df654d5a5181afdafbf5d400c5006d68e"
+    },
+    "endpoint_synthesis_report": {
+      "path": "D:\\PDS_builds\\V061_20261028\\P178_SELECTED_NPU\\prj_tasks\\syn_1\\synthesize\\p125_graph74_cpu_endpoint.snr",
+      "sha256": "4a4cb2ca41ac7a4fac0542d70c978133706b61f89b261d597744706fad3839e7"
+    },
+    "full74_required_before_physical": true
+  },
+  "metrics": {
+    "lut": 88466.0,
+    "ff": 112029.0,
+    "bram36eq": 312.0,
+    "apm": 541.0,
+    "bram_entities_inclusive": [
+      {
+        "instance": "colorbar2hdmi_ddr_test",
+        "lut": 88491.0,
+        "ff": 112029.0,
+        "bram36eq": 312.0
+      },
+      {
+        "instance": "g_npu.u_npu_endpoint(p125_graph74_cpu_endpoint)",
+        "lut": 62994.0,
+        "ff": 80731.0,
+        "bram36eq": 208.5
+      },
+      {
+        "instance": "engine(p125_graph74_fabric)",
+        "lut": 50981.0,
+        "ff": 69100.0,
+        "bram36eq": 201.0
+      },
+      {
+        "instance": "chain31(p125_graph74_chain_app)",
+        "lut": 4082.0,
+        "ff": 17008.0,
+        "bram36eq": 12.0
+      },
+      {
+        "instance": "sppf(p125_sppf_stream)",
+        "lut": 2955.0,
+        "ff": 15008.0,
+        "bram36eq": 12.0
+      },
+      {
+        "instance": "branches[0].align_fifo(p125_sppf_align_fifo)",
+        "lut": 123.0,
+        "ff": 179.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "original.impl/large_storage.impl(p125_stream_fifo_block_2)",
+        "lut": 123.0,
+        "ff": 179.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "branches[1].align_fifo(p125_sppf_align_fifo_1)",
+        "lut": 122.0,
+        "ff": 176.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "original.impl/large_storage.impl(p125_stream_fifo_block_3)",
+        "lut": 122.0,
+        "ff": 176.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "chain_writer(p125_mirror_writeback)",
+        "lut": 653.0,
+        "ff": 1283.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "feature_storage(p125_feature_storage_pool)",
+        "lut": 973.0,
+        "ff": 13.0,
+        "bram36eq": 28.0
+      },
+      {
+        "instance": "job(p125_graph74_job)",
+        "lut": 7364.0,
+        "ff": 4959.0,
+        "bram36eq": 10.5
+      },
+      {
+        "instance": "join_batch(p125_join_write_batch)",
+        "lut": 336.0,
+        "ff": 320.0,
+        "bram36eq": 4.5
+      },
+      {
+        "instance": "add_queue/large_storage.impl(p125_stream_fifo_block)",
+        "lut": 325.0,
+        "ff": 313.0,
+        "bram36eq": 4.5
+      },
+      {
+        "instance": "residual(p125_residual_ddr)",
+        "lut": 1518.0,
+        "ff": 1627.0,
+        "bram36eq": 2.0
+      },
+      {
+        "instance": "upsample(p125_graph74_upsample)",
+        "lut": 187.0,
+        "ff": 157.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "mirror_storage(p125_mirror_storage_pool)",
+        "lut": 1143.0,
+        "ff": 557.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "packet_pool(p125_phase_packet_merge)",
+        "lut": 2155.0,
+        "ff": 1569.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "queue[0].local_payload.fifo/large_storage.impl(p125_stream_fifo_block_1)",
+        "lut": 343.0,
+        "ff": 324.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "retirement_storage(p125_retirement_storage_pool)",
+        "lut": 809.0,
+        "ff": 13.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "runtime(p125_graph74_frontend)",
+        "lut": 10331.0,
+        "ff": 2282.0,
+        "bram36eq": 98.5
+      },
+      {
+        "instance": "upper_sppf_storage(p125_upper_sppf_storage_pool)",
+        "lut": 1767.0,
+        "ff": 189.0,
+        "bram36eq": 32.0
+      },
+      {
+        "instance": "post(npu_yolo_post_candidate)",
+        "lut": 4363.0,
+        "ff": 4868.0,
+        "bram36eq": 6.5
+      },
+      {
+        "instance": "dfl_shared(post_dfl16_pipeline)",
+        "lut": 1134.0,
+        "ff": 1872.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_cand_lookahead(post_record_sdp)",
+        "lut": 25.0,
+        "ff": 51.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "large_storage.impl(post_record_sdp_block)",
+        "lut": 25.0,
+        "ff": 51.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_cand_primary(post_record_sdp)",
+        "lut": 33.0,
+        "ff": 102.0,
+        "bram36eq": 1.5
+      },
+      {
+        "instance": "large_storage.impl(post_record_sdp_block)",
+        "lut": 33.0,
+        "ff": 102.0,
+        "bram36eq": 1.5
+      },
+      {
+        "instance": "sequencer(p125_graph74_microprogram)",
+        "lut": 234.0,
+        "ff": 114.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_cpu_ddr_storage(cpu_ddr_storage_subsystem)",
+        "lut": 14333.0,
+        "ff": 14454.0,
+        "bram36eq": 79.5
+      },
+      {
+        "instance": "u_boot_sram(soc_boot_sram)",
+        "lut": 428.0,
+        "ff": 224.0,
+        "bram36eq": 32.0
+      },
+      {
+        "instance": "d_image(boot_shared_dmem)",
+        "lut": 83.0,
+        "ff": 4.0,
+        "bram36eq": 16.0
+      },
+      {
+        "instance": "u_cpu(D2elCpuAxi)",
+        "lut": 7645.0,
+        "ff": 7006.0,
+        "bram36eq": 30.5
+      },
+      {
+        "instance": "core(VexiiRiscv)",
+        "lut": 7362.0,
+        "ff": 6299.0,
+        "bram36eq": 30.5
+      },
+      {
+        "instance": "integer_RegFilePlugin_logic_regfile_fpga/ramSyncMwMux_1(RamSyncMwMux)",
+        "lut": 97.0,
+        "ff": 32.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_l2_unified(l2_axi_unified)",
+        "lut": 2962.0,
+        "ff": 3542.0,
+        "bram36eq": 15.5
+      },
+      {
+        "instance": "u_l2_core(l2_cache_core)",
+        "lut": 1678.0,
+        "ff": 2036.0,
+        "bram36eq": 15.5
+      },
+      {
+        "instance": "u_peripherals(soc_peripheral_subsystem)",
+        "lut": 1266.0,
+        "ff": 1269.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_axi2sd(AXI2SD)",
+        "lut": 850.0,
+        "ff": 795.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_uart_loader(soc_uart_loader)",
+        "lut": 350.0,
+        "ff": 253.0,
+        "bram36eq": 0.5
+      },
+      {
+        "instance": "u_dma(DMA4DDR_ctrl_v1)",
+        "lut": 3613.0,
+        "ff": 5033.0,
+        "bram36eq": 23.0
+      },
+      {
+        "instance": "g_r0_enabled.u_r0fifo_video(RFIFO_VIDEO)",
+        "lut": 251.0,
+        "ff": 534.0,
+        "bram36eq": 3.0
+      },
+      {
+        "instance": "r0HDMIbuf_fifo(sfifo_3)",
+        "lut": 210.0,
+        "ff": 471.0,
+        "bram36eq": 3.0
+      },
+      {
+        "instance": "g_r2_enabled.u_rfifo_dma_r2(RFIFOdma_v1_1)",
+        "lut": 398.0,
+        "ff": 726.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "r0DMAbuf_fifo(sfifo_1)",
+        "lut": 258.0,
+        "ff": 599.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "g_w0_enabled.u_W0FIFO_VIDEO(WFIFO_VIDEO)",
+        "lut": 313.0,
+        "ff": 359.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "w0_ISPbuf_fifo(sfifo_2)",
+        "lut": 261.0,
+        "ff": 259.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "g_w2_enabled.u_wfifo_dma_w2(WFIFOdma_v1_1)",
+        "lut": 467.0,
+        "ff": 740.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "paired_fifo(sfifo)",
+        "lut": 80.0,
+        "ff": 80.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_RFIFOdma(RFIFOdma_v1)",
+        "lut": 399.0,
+        "ff": 726.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "r0DMAbuf_fifo(sfifo_1)",
+        "lut": 258.0,
+        "ff": 599.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_wfifo_dma_w1(WFIFOdma_v1)",
+        "lut": 439.0,
+        "ff": 708.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "paired_fifo(sfifo)",
+        "lut": 80.0,
+        "ff": 80.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_ms72xx_ctl(ms72xx_ctl)",
+        "lut": 249.0,
+        "ff": 292.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "U1_ms7200_ctl(ms7200_ctl)",
+        "lut": 114.0,
+        "ff": 166.0,
+        "bram36eq": 0.5
+      },
+      {
+        "instance": "U2_ms7210_ctl(ms7210_ctl)",
+        "lut": 66.0,
+        "ff": 62.0,
+        "bram36eq": 0.5
+      }
+    ]
+  },
+  "all_setup_nonnegative": true,
+  "negative_rows": [
+    {
+      "section": "Hold Summary(Slow Corner)",
+      "clocks": [
+        "ddrphy_sysclk",
+        "ddrphy_sysclk"
+      ],
+      "wns_ns": -0.006,
+      "tns_ns": -9.066,
+      "failing": 1511,
+      "total": 19322
+    },
+    {
+      "section": "Hold Summary(Slow Corner)",
+      "clocks": [
+        "ddrphy_sysclk",
+        "phy_dq_sysclk_1"
+      ],
+      "wns_ns": -1.288,
+      "tns_ns": -55.254,
+      "failing": 52,
+      "total": 420
+    },
+    {
+      "section": "Skew Summary(Slow Corner)",
+      "clocks": [
+        "phy_dq_clk_0",
+        "phy_dq_sysclk_0"
+      ],
+      "wns_ns": -0.252,
+      "tns_ns": -7.812,
+      "failing": 31,
+      "total": 31
+    },
+    {
+      "section": "Skew Summary(Slow Corner)",
+      "clocks": [
+        "phy_dq_clk_1",
+        "phy_dq_sysclk_1"
+      ],
+      "wns_ns": -0.368,
+      "tns_ns": -17.664,
+      "failing": 48,
+      "total": 80
+    }
+  ],
+  "physical": false,
+  "timing_closed": false
+}

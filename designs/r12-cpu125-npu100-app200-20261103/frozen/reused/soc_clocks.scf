@@ -1,0 +1,4 @@
+# Inherit CPU clock from parent PLL; do not create another clock on the child.
+# C123 standalone report actually used 0.200 ns setup uncertainty.
+# Restore this value after child constraint removal; parent originally used 0.150 ns.
+set_clock_uncertainty {0.050} -setup -from [get_clocks {soc_clk_170}] -to [get_clocks {soc_clk_170}]

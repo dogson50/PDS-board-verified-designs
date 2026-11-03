@@ -1,0 +1,106 @@
+# ZJY350P20CTG21 8-bit 8080 LCD on MES-FMC-LPC-IO J3 (3.3-V LVCMOS33).
+define_attribute {p:lcd_d[0]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[0]} {PAP_IO_LOC} {AD26}
+define_attribute {p:lcd_d[1]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[1]} {PAP_IO_LOC} {AC23}
+define_attribute {p:lcd_d[2]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[2]} {PAP_IO_LOC} {W15}
+define_attribute {p:lcd_d[3]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[3]} {PAP_IO_LOC} {AF18}
+define_attribute {p:lcd_d[4]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[4]} {PAP_IO_LOC} {AE20}
+define_attribute {p:lcd_d[5]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[5]} {PAP_IO_LOC} {AF20}
+define_attribute {p:lcd_d[6]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[6]} {PAP_IO_LOC} {AB20}
+define_attribute {p:lcd_d[7]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:lcd_d[7]} {PAP_IO_LOC} {V22}
+define_attribute {p:lcd_wr} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_wr} {PAP_IO_LOC} {AD17}
+define_attribute {p:lcd_rd} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_rd} {PAP_IO_LOC} {AF17}
+define_attribute {p:lcd_dc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_dc} {PAP_IO_LOC} {W26}
+define_attribute {p:lcd_cs} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_cs} {PAP_IO_LOC} {U19}
+define_attribute {p:lcd_res} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_res} {PAP_IO_LOC} {U16}
+define_attribute {p:lcd_blk} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:lcd_blk} {PAP_IO_LOC} {AC26}
+
+# GT911 touch interface on the same MES-FMC-LPC-IO J3 header. CRES is
+# electrically shared with LCD RES on the display module (J3-27/U16).
+define_attribute {p:touch_int} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:touch_int} {PAP_IO_LOC} {AD19}
+define_attribute {p:touch_scl} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:touch_scl} {PAP_IO_LOC} {AA25}
+define_attribute {p:touch_sda} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:touch_sda} {PAP_IO_LOC} {W24}
+
+
+
+# LCD outputs: J3 bank is 3.3-V LVCMOS33.
+define_attribute {p:lcd_d[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[0]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[0]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[1]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[1]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[2]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[2]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[3]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[3]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[4]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[4]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[4]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[4]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[5]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[5]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[5]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[5]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[6]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[6]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[6]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[6]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_d[7]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_d[7]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_d[7]} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_d[7]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_wr} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_wr} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_wr} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_wr} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_rd} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_rd} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_rd} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_rd} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_dc} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_dc} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_dc} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_dc} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_cs} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_cs} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_cs} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_cs} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_res} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_res} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_res} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_res} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:lcd_blk} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:lcd_blk} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:lcd_blk} {PAP_IO_DRIVE} {8}
+define_attribute {p:lcd_blk} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:touch_int} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:touch_int} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:touch_scl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:touch_scl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:touch_sda} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:touch_sda} {PAP_IO_STANDARD} {LVCMOS33}
+

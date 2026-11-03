@@ -1,0 +1,1963 @@
+{
+  "timestamp": "2026-11-03T09:41:03.581753+08:00",
+  "stage": "post_synthesis_full_SoC",
+  "top": "colorbar2hdmi_ddr_test",
+  "threads": 4,
+  "build": "D:\\PDS_builds\\V061_20261028\\I10C_SOC_SELECTED_R12",
+  "metrics": {
+    "lut": 88466.0,
+    "ff": 112029.0,
+    "bram36eq": 312.0,
+    "apm": 541.0,
+    "bram_entities_inclusive": [
+      {
+        "instance": "colorbar2hdmi_ddr_test",
+        "lut": 88491.0,
+        "ff": 112029.0,
+        "bram36eq": 312.0
+      },
+      {
+        "instance": "g_npu.u_npu_endpoint(p125_graph74_cpu_endpoint)",
+        "lut": 62994.0,
+        "ff": 80731.0,
+        "bram36eq": 208.5
+      },
+      {
+        "instance": "engine(p125_graph74_fabric)",
+        "lut": 50981.0,
+        "ff": 69100.0,
+        "bram36eq": 201.0
+      },
+      {
+        "instance": "chain31(p125_graph74_chain_app)",
+        "lut": 4082.0,
+        "ff": 17008.0,
+        "bram36eq": 12.0
+      },
+      {
+        "instance": "sppf(p125_sppf_stream)",
+        "lut": 2955.0,
+        "ff": 15008.0,
+        "bram36eq": 12.0
+      },
+      {
+        "instance": "branches[0].align_fifo(p125_sppf_align_fifo)",
+        "lut": 123.0,
+        "ff": 179.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "original.impl/large_storage.impl(p125_stream_fifo_block_2)",
+        "lut": 123.0,
+        "ff": 179.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "branches[1].align_fifo(p125_sppf_align_fifo_1)",
+        "lut": 122.0,
+        "ff": 176.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "original.impl/large_storage.impl(p125_stream_fifo_block_3)",
+        "lut": 122.0,
+        "ff": 176.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "chain_writer(p125_mirror_writeback)",
+        "lut": 653.0,
+        "ff": 1283.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "feature_storage(p125_feature_storage_pool)",
+        "lut": 973.0,
+        "ff": 13.0,
+        "bram36eq": 28.0
+      },
+      {
+        "instance": "job(p125_graph74_job)",
+        "lut": 7364.0,
+        "ff": 4959.0,
+        "bram36eq": 10.5
+      },
+      {
+        "instance": "join_batch(p125_join_write_batch)",
+        "lut": 336.0,
+        "ff": 320.0,
+        "bram36eq": 4.5
+      },
+      {
+        "instance": "add_queue/large_storage.impl(p125_stream_fifo_block)",
+        "lut": 325.0,
+        "ff": 313.0,
+        "bram36eq": 4.5
+      },
+      {
+        "instance": "residual(p125_residual_ddr)",
+        "lut": 1518.0,
+        "ff": 1627.0,
+        "bram36eq": 2.0
+      },
+      {
+        "instance": "upsample(p125_graph74_upsample)",
+        "lut": 187.0,
+        "ff": 157.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "mirror_storage(p125_mirror_storage_pool)",
+        "lut": 1143.0,
+        "ff": 557.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "packet_pool(p125_phase_packet_merge)",
+        "lut": 2155.0,
+        "ff": 1569.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "queue[0].local_payload.fifo/large_storage.impl(p125_stream_fifo_block_1)",
+        "lut": 343.0,
+        "ff": 324.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "retirement_storage(p125_retirement_storage_pool)",
+        "lut": 809.0,
+        "ff": 13.0,
+        "bram36eq": 8.0
+      },
+      {
+        "instance": "runtime(p125_graph74_frontend)",
+        "lut": 10331.0,
+        "ff": 2282.0,
+        "bram36eq": 98.5
+      },
+      {
+        "instance": "upper_sppf_storage(p125_upper_sppf_storage_pool)",
+        "lut": 1767.0,
+        "ff": 189.0,
+        "bram36eq": 32.0
+      },
+      {
+        "instance": "post(npu_yolo_post_candidate)",
+        "lut": 4363.0,
+        "ff": 4868.0,
+        "bram36eq": 6.5
+      },
+      {
+        "instance": "dfl_shared(post_dfl16_pipeline)",
+        "lut": 1134.0,
+        "ff": 1872.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_cand_lookahead(post_record_sdp)",
+        "lut": 25.0,
+        "ff": 51.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "large_storage.impl(post_record_sdp_block)",
+        "lut": 25.0,
+        "ff": 51.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_cand_primary(post_record_sdp)",
+        "lut": 33.0,
+        "ff": 102.0,
+        "bram36eq": 1.5
+      },
+      {
+        "instance": "large_storage.impl(post_record_sdp_block)",
+        "lut": 33.0,
+        "ff": 102.0,
+        "bram36eq": 1.5
+      },
+      {
+        "instance": "sequencer(p125_graph74_microprogram)",
+        "lut": 234.0,
+        "ff": 114.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_cpu_ddr_storage(cpu_ddr_storage_subsystem)",
+        "lut": 14333.0,
+        "ff": 14454.0,
+        "bram36eq": 79.5
+      },
+      {
+        "instance": "u_boot_sram(soc_boot_sram)",
+        "lut": 428.0,
+        "ff": 224.0,
+        "bram36eq": 32.0
+      },
+      {
+        "instance": "d_image(boot_shared_dmem)",
+        "lut": 83.0,
+        "ff": 4.0,
+        "bram36eq": 16.0
+      },
+      {
+        "instance": "u_cpu(D2elCpuAxi)",
+        "lut": 7645.0,
+        "ff": 7006.0,
+        "bram36eq": 30.5
+      },
+      {
+        "instance": "core(VexiiRiscv)",
+        "lut": 7362.0,
+        "ff": 6299.0,
+        "bram36eq": 30.5
+      },
+      {
+        "instance": "integer_RegFilePlugin_logic_regfile_fpga/ramSyncMwMux_1(RamSyncMwMux)",
+        "lut": 97.0,
+        "ff": 32.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_l2_unified(l2_axi_unified)",
+        "lut": 2962.0,
+        "ff": 3542.0,
+        "bram36eq": 15.5
+      },
+      {
+        "instance": "u_l2_core(l2_cache_core)",
+        "lut": 1678.0,
+        "ff": 2036.0,
+        "bram36eq": 15.5
+      },
+      {
+        "instance": "u_peripherals(soc_peripheral_subsystem)",
+        "lut": 1266.0,
+        "ff": 1269.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_axi2sd(AXI2SD)",
+        "lut": 850.0,
+        "ff": 795.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "u_uart_loader(soc_uart_loader)",
+        "lut": 350.0,
+        "ff": 253.0,
+        "bram36eq": 0.5
+      },
+      {
+        "instance": "u_dma(DMA4DDR_ctrl_v1)",
+        "lut": 3613.0,
+        "ff": 5033.0,
+        "bram36eq": 23.0
+      },
+      {
+        "instance": "g_r0_enabled.u_r0fifo_video(RFIFO_VIDEO)",
+        "lut": 251.0,
+        "ff": 534.0,
+        "bram36eq": 3.0
+      },
+      {
+        "instance": "r0HDMIbuf_fifo(sfifo_3)",
+        "lut": 210.0,
+        "ff": 471.0,
+        "bram36eq": 3.0
+      },
+      {
+        "instance": "g_r2_enabled.u_rfifo_dma_r2(RFIFOdma_v1_1)",
+        "lut": 398.0,
+        "ff": 726.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "r0DMAbuf_fifo(sfifo_1)",
+        "lut": 258.0,
+        "ff": 599.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "g_w0_enabled.u_W0FIFO_VIDEO(WFIFO_VIDEO)",
+        "lut": 313.0,
+        "ff": 359.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "w0_ISPbuf_fifo(sfifo_2)",
+        "lut": 261.0,
+        "ff": 259.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "g_w2_enabled.u_wfifo_dma_w2(WFIFOdma_v1_1)",
+        "lut": 467.0,
+        "ff": 740.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "paired_fifo(sfifo)",
+        "lut": 80.0,
+        "ff": 80.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_RFIFOdma(RFIFOdma_v1)",
+        "lut": 399.0,
+        "ff": 726.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "r0DMAbuf_fifo(sfifo_1)",
+        "lut": 258.0,
+        "ff": 599.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_wfifo_dma_w1(WFIFOdma_v1)",
+        "lut": 439.0,
+        "ff": 708.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "paired_fifo(sfifo)",
+        "lut": 80.0,
+        "ff": 80.0,
+        "bram36eq": 4.0
+      },
+      {
+        "instance": "u_ms72xx_ctl(ms72xx_ctl)",
+        "lut": 249.0,
+        "ff": 292.0,
+        "bram36eq": 1.0
+      },
+      {
+        "instance": "U1_ms7200_ctl(ms7200_ctl)",
+        "lut": 114.0,
+        "ff": 166.0,
+        "bram36eq": 0.5
+      },
+      {
+        "instance": "U2_ms7210_ctl(ms7210_ctl)",
+        "lut": 66.0,
+        "ff": 62.0,
+        "bram36eq": 0.5
+      }
+    ]
+  },
+  "timing": {
+    "report_sha256": "25990153ce9a74a84576eb3c6b889fbec5da0a5ff449fc25d6766094c68ad487",
+    "all_constraints_met": false,
+    "timing_rows": [
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "wns_ns": 9.313,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1145
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "pix_clk"
+        ],
+        "wns_ns": 3.194,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 10
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "wns_ns": 94.627,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 507
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "wns_ns": 4.728,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 228
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 1.476,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 19322
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 4.38,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 260
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 5.716,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 3.172,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 391
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "wns_ns": 4.38,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 196
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": 4.495,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 420
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "wns_ns": 0.218,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 45783
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk",
+          "soc_clk_170"
+        ],
+        "wns_ns": 0.806,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 70
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125",
+          "soc_clk_170"
+        ],
+        "wns_ns": 3.172,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 199
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "soc_clk_170"
+        ],
+        "wns_ns": 3.172,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 297
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk",
+          "soc_clk_170"
+        ],
+        "wns_ns": 3.194,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 10
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in",
+          "soc_clk_170"
+        ],
+        "wns_ns": 3.194,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 12
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "wns_ns": 1.763,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 5
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "cpu_clk_125"
+        ],
+        "wns_ns": 2.026,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 181
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125",
+          "cpu_clk_125"
+        ],
+        "wns_ns": 0.58,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 17314
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "wns_ns": 2.77,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in",
+          "pixclk_in"
+        ],
+        "wns_ns": 9.725,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 735
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "pixclk_in"
+        ],
+        "wns_ns": 2.873,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 12
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk",
+          "npu_clk"
+        ],
+        "wns_ns": 0.471,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 206289
+      },
+      {
+        "section": "Setup Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "npu_clk"
+        ],
+        "wns_ns": 2.851,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 66
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1145
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 507
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "wns_ns": 0.507,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 228
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": -0.006,
+        "tns_ns": -9.066,
+        "failing": 1511,
+        "total": 19322
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 0.643,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 260
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 0.324,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_0"
+        ],
+        "wns_ns": 0.0,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 196
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": -1.288,
+        "tns_ns": -55.254,
+        "failing": 52,
+        "total": 420
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "wns_ns": 0.324,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 45783
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "sd_hs_clk_50",
+          "soc_clk_170"
+        ],
+        "wns_ns": 4.088,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 5
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125",
+          "cpu_clk_125"
+        ],
+        "wns_ns": 0.324,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 17314
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "sd_hs_clk_50"
+        ],
+        "wns_ns": 6.308,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in",
+          "pixclk_in"
+        ],
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 735
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk",
+          "npu_clk"
+        ],
+        "wns_ns": 0.406,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 206289
+      },
+      {
+        "section": "Hold Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "npu_clk"
+        ],
+        "wns_ns": 0.259,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 2
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "wns_ns": 12.078,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 641
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "wns_ns": 97.791,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "wns_ns": 6.767,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 164
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 5.739,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 8003
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "wns_ns": 1.662,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 10006
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125",
+          "cpu_clk_125"
+        ],
+        "wns_ns": 6.232,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 795
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in",
+          "pixclk_in"
+        ],
+        "wns_ns": 10.772,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 232
+      },
+      {
+        "section": "Recovery Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk",
+          "npu_clk"
+        ],
+        "wns_ns": 6.347,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 5908
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk",
+          "pix_clk"
+        ],
+        "wns_ns": 0.975,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 641
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "cfg_clk",
+          "cfg_clk"
+        ],
+        "wns_ns": 1.295,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 1
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "rst_clk",
+          "rst_clk"
+        ],
+        "wns_ns": 0.89,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 164
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk",
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 0.374,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 8003
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170",
+          "soc_clk_170"
+        ],
+        "wns_ns": 0.652,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 10006
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125",
+          "cpu_clk_125"
+        ],
+        "wns_ns": 0.786,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 795
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in",
+          "pixclk_in"
+        ],
+        "wns_ns": 0.772,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 232
+      },
+      {
+        "section": "Removal Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk",
+          "npu_clk"
+        ],
+        "wns_ns": 1.102,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 5908
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_0",
+          "phy_dq_clk_0"
+        ],
+        "wns_ns": 1.056,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 31
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_1",
+          "phy_dq_clk_1"
+        ],
+        "wns_ns": 1.172,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 80
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_0",
+          "phy_dq_sysclk_0"
+        ],
+        "wns_ns": -0.252,
+        "tns_ns": -7.812,
+        "failing": 31,
+        "total": 31
+      },
+      {
+        "section": "Skew Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_1",
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": -0.368,
+        "tns_ns": -17.664,
+        "failing": 48,
+        "total": 80
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "pix_clk"
+        ],
+        "wns_ns": 5.774,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 705
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "cfg_clk"
+        ],
+        "wns_ns": 49.064,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 219
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "rst_clk"
+        ],
+        "wns_ns": 3.8,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 166
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "ddrphy_sysclk"
+        ],
+        "wns_ns": 3.8,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 10592
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_0"
+        ],
+        "wns_ns": 0.035,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 35
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_clk_1"
+        ],
+        "wns_ns": 0.035,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 84
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_0"
+        ],
+        "wns_ns": 1.85,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 35
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "phy_dq_sysclk_1"
+        ],
+        "wns_ns": 2.4,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 88
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "soc_clk_170"
+        ],
+        "wns_ns": 1.54,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 16383
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "cpu_clk_125"
+        ],
+        "wns_ns": 3.04,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 7660
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "pixclk_in"
+        ],
+        "wns_ns": 5.774,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 315
+      },
+      {
+        "section": "Minimum Pulse Width Summary(Slow Corner)",
+        "clocks": [
+          "npu_clk"
+        ],
+        "wns_ns": 4.04,
+        "tns_ns": 0.0,
+        "failing": 0,
+        "total": 79387
+      }
+    ],
+    "worst_cpu_paths": [
+      {
+        "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+        "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[0]/CE (GTP_DFF_PE)",
+        "slack_ns": 0.218
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+        "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[1]/CE (GTP_DFF_CE)",
+        "slack_ns": 0.218
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+        "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[2]/CE (GTP_DFF_CE)",
+        "slack_ns": 0.218
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+        "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[3]/CE (GTP_DFF_CE)",
+        "slack_ns": 0.218
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+        "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[4]/CE (GTP_DFF_CE)",
+        "slack_ns": 0.218
+      },
+      {
+        "startpoint": "g_npu.u_npu_endpoint/shared_reads/ui_reset_groups[3].ui_local_n[3]/CLK (GTP_DFF_C)",
+        "endpoint": "g_npu.u_npu_endpoint/shared_reads/context_registers[3].fetch_free[31]/D (GTP_DFF_P)",
+        "slack_ns": 0.271
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[0]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[1]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[2]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[3]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[4]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[5]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[6]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[7]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[8]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[9]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[10]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[11]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[12]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      },
+      {
+        "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+        "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[13]/R (GTP_DFF_R)",
+        "slack_ns": 0.291
+      }
+    ]
+  },
+  "capacity": {
+    "total_physical_APM": 541,
+    "array_dual_INT8_APM": 512,
+    "structural_INT8_lanes": 1024,
+    "full74_same_source_peak": null,
+    "full74_outputs_verified": false,
+    "target_registry_qualified": false,
+    "full74_status": "pending_for_this_source_snapshot"
+  },
+  "negative_rows": [
+    {
+      "section": "Hold Summary(Slow Corner)",
+      "clocks": [
+        "ddrphy_sysclk",
+        "ddrphy_sysclk"
+      ],
+      "wns_ns": -0.006,
+      "tns_ns": -9.066,
+      "failing": 1511,
+      "total": 19322
+    },
+    {
+      "section": "Hold Summary(Slow Corner)",
+      "clocks": [
+        "ddrphy_sysclk",
+        "phy_dq_sysclk_1"
+      ],
+      "wns_ns": -1.288,
+      "tns_ns": -55.254,
+      "failing": 52,
+      "total": 420
+    },
+    {
+      "section": "Skew Summary(Slow Corner)",
+      "clocks": [
+        "phy_dq_clk_0",
+        "phy_dq_sysclk_0"
+      ],
+      "wns_ns": -0.252,
+      "tns_ns": -7.812,
+      "failing": 31,
+      "total": 31
+    },
+    {
+      "section": "Skew Summary(Slow Corner)",
+      "clocks": [
+        "phy_dq_clk_1",
+        "phy_dq_sysclk_1"
+      ],
+      "wns_ns": -0.368,
+      "tns_ns": -17.664,
+      "failing": 48,
+      "total": 80
+    }
+  ],
+  "low_margin_rows": [],
+  "worst_paths": [
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+      "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[0]/CE (GTP_DFF_PE)",
+      "logic_levels": "2",
+      "slack": "0.218"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+      "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[1]/CE (GTP_DFF_CE)",
+      "logic_levels": "2",
+      "slack": "0.218"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+      "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[2]/CE (GTP_DFF_CE)",
+      "logic_levels": "2",
+      "slack": "0.218"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+      "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[3]/CE (GTP_DFF_CE)",
+      "logic_levels": "2",
+      "slack": "0.218"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/g_dat_core_stage.sd_dat_core_q[0]/CLK (GTP_DFF_P)",
+      "endpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/hs_rx_state_q_reg[4]/CE (GTP_DFF_CE)",
+      "logic_levels": "2",
+      "slack": "0.218"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/shared_reads/ui_reset_groups[3].ui_local_n[3]/CLK (GTP_DFF_C)",
+      "endpoint": "g_npu.u_npu_endpoint/shared_reads/context_registers[3].fetch_free[31]/D (GTP_DFF_P)",
+      "logic_levels": "7",
+      "slack": "0.271"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[0]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[1]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[2]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[3]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[4]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[5]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[6]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[7]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[8]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[9]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[10]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[11]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[12]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[13]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[14]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[15]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[16]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[17]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[18]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[19]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_remote_entry/arm_timeout_count_r[4]/CLK (GTP_DFF_R)",
+      "endpoint": "u_cpu_ddr_storage/u_uart_remote_entry/timeout_count_r[20]/R (GTP_DFF_R)",
+      "logic_levels": "7",
+      "slack": "0.291"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/shared_reads/ui_reset_groups[3].ui_local_n[3]/CLK (GTP_DFF_C)",
+      "endpoint": "g_npu.u_npu_endpoint/shared_reads/context_registers[3].fetch_free[30]/D (GTP_DFF_C)",
+      "logic_levels": "6",
+      "slack": "0.293"
+    },
+    {
+      "startpoint": "u_ddr_axi_cdc/u_r/count_q[0]/CLK (GTP_DFF_C)",
+      "endpoint": "g_npu.u_npu_endpoint/shared_reads/context_registers[4].fetch_free[39]/D (GTP_DFF_C)",
+      "logic_levels": "7",
+      "slack": "0.297"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[7]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[8]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[9]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[10]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[11]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_waddr_r[12]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "0.299"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[0]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[1]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[2]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[3]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[4]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[5]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[6]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[7]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[8]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[9]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[10]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[11]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[12]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[13]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[14]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[15]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[16]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[17]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[18]/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret_1/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret_2/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret_3/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret_4/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[19]_ret_5/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret_1/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret_2/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret_3/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret_4/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[20]_ret_5/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret_1/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret_2/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret_3/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret_4/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[21]_ret_5/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret_1/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret_2/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret_3/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret_4/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[22]_ret_5/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[23]_ret/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    },
+    {
+      "startpoint": "g_npu.u_npu_endpoint/ui_go[1]/CLK (GTP_DFF_C)",
+      "endpoint": "u_dma/O_fdma_raddr_r[23]_ret_1/CE (GTP_DFF_RE)",
+      "logic_levels": "4",
+      "slack": "0.301"
+    }
+  ],
+  "untimed_examples": [
+    {
+      "startpoint": "u_ddr3_ip/u_ddrphy_top/ddrphy_calib_top/ddrphy_main_ctrl/calib_done/CLK (GTP_DFF_C)",
+      "endpoint": "mem_rst_n (port)",
+      "logic_levels": "3",
+      "slack": null
+    },
+    {
+      "startpoint": "u_ddr3_ip/u_ips_ddrc_top/mcdq_mac_top/mcdq_cfg_apb/ddr_init_done/CLK (GTP_DFF_C)",
+      "endpoint": "led[1] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_ddr3_ip/u_ddrphy_top/u_ips2l_ddrphy_cpd_lock/ddrphy_cpd_lock/CLK (GTP_DFF_C)",
+      "endpoint": "led[4] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_ddr_axi_cdc/m_protocol_error_o/CLK (GTP_DFF_C)",
+      "endpoint": "led[2] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_ddr3_ip/u_ddrphy_top/ddrphy_reset_ctrl/training_error_d[1]/CLK (GTP_DFF_C)",
+      "endpoint": "led[7] (port)",
+      "logic_levels": "3",
+      "slack": null
+    },
+    {
+      "startpoint": "reset_count[0]/CLK (GTP_DFF_CE)",
+      "endpoint": "rstn_out (port)",
+      "logic_levels": "3",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_uart_tx_arbiter/u_tx/busy_r/CLK (GTP_DFF_R)",
+      "endpoint": "uart_txd (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/led_override_r/CLK (GTP_DFF_R)",
+      "endpoint": "led[5] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/led_override_r/CLK (GTP_DFF_R)",
+      "endpoint": "led[0] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/led_override_r/CLK (GTP_DFF_R)",
+      "endpoint": "led[6] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/led_override_r/CLK (GTP_DFF_R)",
+      "endpoint": "led[3] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[0] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[1] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[2] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[3] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[4] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[5] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[6] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_d[7] (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_cint_oe_r/CLK (GTP_DFF_R)",
+      "endpoint": "touch_int (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_ms72xx_ctl/iic_dri/state_reg[3]/CLK (GTP_DFF_R)",
+      "endpoint": "hd_sda (port)",
+      "logic_levels": "2",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_blk_r/CLK (GTP_DFF_RE)",
+      "endpoint": "lcd_blk (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_cs_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_cs (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_dc_r/CLK (GTP_DFF_RE)",
+      "endpoint": "lcd_dc (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_rd_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_rd (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_res_r/CLK (GTP_DFF_RE)",
+      "endpoint": "lcd_res (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_wr_r/CLK (GTP_DFF_SE)",
+      "endpoint": "lcd_wr (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/u_axi2sd/u_sd_sectors_high/u_sdcmd_ctrl/sdclk/CLK (GTP_DFF_C)",
+      "endpoint": "sdclk (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_cscl_r/CLK (GTP_DFF_S)",
+      "endpoint": "touch_scl (port)",
+      "logic_levels": "1",
+      "slack": null
+    },
+    {
+      "startpoint": "u_cpu_ddr_storage/u_peripherals/lcd_csda_r/CLK (GTP_DFF_S)",
+      "endpoint": "touch_sda (port)",
+      "logic_levels": "1",
+      "slack": null
+    }
+  ],
+  "source_manifest_sha256": "27b206289ee6edc882300d133a02c402c8d74e94bb00425462f480a603c20c9d",
+  "snr": "D:\\PDS_builds\\V061_20261028\\I10C_SOC_SELECTED_R12\\prj_tasks\\syn_1\\synthesize\\colorbar2hdmi_ddr_test.snr",
+  "snr_sha256": "25990153ce9a74a84576eb3c6b889fbec5da0a5ff449fc25d6766094c68ad487",
+  "netlist_sha256": "dbd952f26a02a37776f591fbbde3854bbb0835bbf28c0b4b66d6751c32dc736b",
+  "CPU_core_unchanged": true,
+  "physical": false,
+  "board": false,
+  "promoted": false,
+  "capacity_record_correction": {
+    "timestamp": "2026-11-03T09:41:03.780321+08:00",
+    "original": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\I10C_SOC_SELECTED_R12\\RESULT_CAPACITY_PARSER_ORIGINAL.json",
+    "original_sha256": "ad2b89534e57d991771b2c33d59ecad7eecdfd29cc8694294ba55c71d16fcb75",
+    "reason": "Legacy capacity parser hardcodes old full74 flags. Only mapped structure is measured here; all current-source full74 evidence remains pending.",
+    "resources_and_timing_changed": false
+  }
+}
