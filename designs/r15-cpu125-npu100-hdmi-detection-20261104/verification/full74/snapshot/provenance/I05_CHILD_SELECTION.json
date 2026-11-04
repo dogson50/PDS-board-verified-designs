@@ -1,0 +1,185 @@
+{
+  "timestamp": "2026-10-31T09:28:08.986405+08:00",
+  "parent": "I04_RETIREMENT_COMBINED",
+  "performance_cycles_max": 6111732,
+  "reviewed": true,
+  "children": {
+    "frontend": {
+      "directory": "/mnt/e/PDS_CPU/R31/R13/quad_packed9",
+      "source": "candidate/p125_graph74_frontend.sv",
+      "source_sha256": "589dcf2b788e169a61e2fdec952e37df19b8ac99a1ba0b44e6e5988b84ea93e9",
+      "manifest_sha256": "a361b91f7150c9c44686bffe33231eba4850e4710e8229ad91defe23a94397e6",
+      "result_sha256": "df431b84cf0b059cef452e35d87a68ca935d987c641682dc628a087ebcd1aebb",
+      "required_modes": [
+        "function",
+        "negative",
+        "default"
+      ],
+      "integration_parameters": {
+        "BOUND_K": 1,
+        "BOUND_G": 1,
+        "BOUND_B": 1
+      },
+      "local_metrics": {
+        "lut": 11812,
+        "ff": 3420,
+        "bram36eq": 98.5,
+        "apm": 7.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.203,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 9372
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.583,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 9372
+          }
+        ]
+      },
+      "memory_layout_changed": true,
+      "native_result": "/mnt/e/PDS_CPU/V061_CPU_NPU_INTEGRATION_20261028/analysis/RESOURCE_GOAL_10H_20261031/R09_WEIGHT_BRAM/mapped_native/combined_r2/RESULT.json",
+      "native_result_sha256": "4f585eea3366ef9353573f79a1e6cc2991da4007fcab6cf1a73a1deb51ed4710"
+    },
+    "mirror": {
+      "directory": "/mnt/e/PDS_CPU/R31/R11/bounded_geometry",
+      "source": "rtl/p125_runtime_mirror_external.sv",
+      "source_sha256": "0de372e44396a1b049884cffbf6b811a5c84d72790df90370495153c4857ffde",
+      "manifest_sha256": "e0b229bc7e89ec4e48011025df6aff33271a39ed95e9bc7802f179fb0d32c2ff",
+      "result_sha256": "01f611009e378d788d18c77fd94a2047dc15872f2a260757f0d1162ef505cb7e",
+      "required_modes": [
+        "function",
+        "negative",
+        "default"
+      ],
+      "integration_parameters": {
+        "BOUNDED_INDEX": 1,
+        "BOUNDED_GROUPS": 1,
+        "BOUNDED_STRIPES": 1,
+        "EXTERNAL_GROUP_BYTES": 0
+      },
+      "local_metrics": {
+        "lut": 602,
+        "ff": 2199,
+        "bram36eq": 0.0,
+        "apm": 4.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.094,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1507
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1507
+          }
+        ]
+      }
+    },
+    "retire": {
+      "directory": "/mnt/e/PDS_CPU/R31/R08/runtime/all_geometry",
+      "source": "rtl/p125_graph74_retire.sv",
+      "source_sha256": "9e3808ab1f8e2651b5f8917b21345d5e5e4fe674f1e43cb0a6441120618963e1",
+      "manifest_sha256": "d680522479c4c1d6ead0108b8b776a52bb8032b5faced63cd61218a01247defa",
+      "result_sha256": "feaa401ba167058c53c9905f624718e6fb83dd7d75100b55034dca8d42a00954",
+      "required_modes": [
+        "function",
+        "negative",
+        "default"
+      ],
+      "integration_parameters": {},
+      "local_metrics": {
+        "lut": 750,
+        "ff": 1963,
+        "bram36eq": 0.0,
+        "apm": 0.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 4.248,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1130
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1130
+          }
+        ]
+      }
+    },
+    "upsample": {
+      "directory": "/mnt/e/PDS_CPU/R31/R15R2/bounded",
+      "source": "rtl/p125_graph74_upsample.sv",
+      "source_sha256": "3c61948c858b0ecf889bffe1de3665b3a2ebffa5588597ff2bcee503d29d2ff3",
+      "manifest_sha256": "17156150ffd406e7f523f524d163290ce1ad4bb9954bbafc33c615ed8d79efbe",
+      "result_sha256": "02d78701798ebb8b237d79eb9ae00f1d10339652af67f952c6de636b6ff99c59",
+      "required_modes": [
+        "function",
+        "negative",
+        "default"
+      ],
+      "integration_parameters": {
+        "BOUND_GEOMETRY": 1,
+        "LOAD_CURSOR": 0,
+        "OUTPUT_CURSOR": 0,
+        "ADDRESS_CURSOR": 0
+      },
+      "local_metrics": {
+        "lut": 229,
+        "ff": 633,
+        "bram36eq": 4.0,
+        "apm": 4.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.996,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 931
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 931
+          }
+        ]
+      }
+    }
+  },
+  "selection_rule": "Local measured resource/timing and cycle/oracle gates; same-source native gate for memory layout. Integrated PPA and full74 remain mandatory.",
+  "CPU_RTL_changes": false,
+  "physical": false,
+  "promoted": false
+}

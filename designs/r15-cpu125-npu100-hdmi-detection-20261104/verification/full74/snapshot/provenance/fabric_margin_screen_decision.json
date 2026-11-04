@@ -1,0 +1,1171 @@
+{
+  "status": "local_margin_screen_pass_full74_pending",
+  "comparison": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_194335_COMMAND_PRODUCTS_EXACT",
+  "accepted_snapshot": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_172335_RASTER320_FULL74_INPUT",
+  "accepted_source_changed": false,
+  "full74": false,
+  "promotion": false,
+  "metrics": {
+    "lut": 65408,
+    "ff": 59465,
+    "bram36eq": 221.5,
+    "apm": 549.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.106,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 170391
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "clk",
+        "wns_ns": 3.172,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 12
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 0.675,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 6868
+      },
+      {
+        "launch_clock": "clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 3.13,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 11
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.406,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 170391
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 0.428,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 6868
+      }
+    ]
+  },
+  "comparison_metrics": {
+    "lut": 65075,
+    "ff": 58333,
+    "bram36eq": 221.5,
+    "apm": 551.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.872,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 168195
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "clk",
+        "wns_ns": -0.185,
+        "tns_ns": -0.185,
+        "failing_endpoints": 1,
+        "total_endpoints": 12
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 0.727,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 6868
+      },
+      {
+        "launch_clock": "clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 3.12,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 11
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.406,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 168195
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.568,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 1
+      },
+      {
+        "launch_clock": "ui_clk",
+        "capture_clock": "ui_clk",
+        "wns_ns": 0.428,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 6868
+      }
+    ]
+  },
+  "delta": {
+    "lut": 333,
+    "ff": 1132,
+    "bram36eq": 0.0,
+    "apm": -2.0
+  },
+  "npu_setup_gain_ns": 0.234,
+  "local_numeric_gates_pass": true,
+  "resource_gates_pass": true,
+  "directed": {
+    "pass_all": true,
+    "records": [
+      {
+        "hypothesis": "feature",
+        "mode": "candidate",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_ddr_view_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_candidate",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/candidate.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/tb_initial_exhaustive.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/candidate_compile.log",
+          "sha256": "70314f9ef604dd2ef70c24afcd1d2c923c60976cc1c47cf47b3cf00da6a7b6b5"
+        },
+        "simulation": {
+          "exit_code": 0,
+          "command": [
+            "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_candidate/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/candidate_run.log",
+          "sha256": "df9a184ec9fab9733d09677b633d1ddce402f16c0ea7a85231db684459f3d77f"
+        },
+        "passed": true,
+        "output": "PASS INITIAL_COLUMN_EXHAUSTIVE checks=    8388608\nPASS DDR_VIEW_EXACT cases=58 cycles=511753 reads=801483 writes=346576 holds=85443 overlap=111014 slot2=7 slot3=51 errors=4 resets=6\n- /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/tb_initial_exhaustive.sv:151: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 5us; walltime 0.245 s; speed 20.879 us/s\n- Verilator: cpu 0.245 s on 1 threads; allocated 7 MB\n",
+        "object_directory": "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_candidate",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "feature",
+        "mode": "negative",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_ddr_view_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_negative",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/negative.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/tb_initial_exhaustive.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/negative_compile.log",
+          "sha256": "e5034fccdb7d0dbb8be857c72cdfec88a4ecf3c9b72dba30b003bb9fd937914d"
+        },
+        "simulation": {
+          "exit_code": 1,
+          "command": [
+            "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_negative/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/negative_run.log",
+          "sha256": "4cdfb79f58aae4f1f02a4f6c5465a07e39b42e742f06a838e379fa3e150a6b2b"
+        },
+        "passed": true,
+        "output": "PASS INITIAL_COLUMN_EXHAUSTIVE checks=    8388608\n[1155] %Fatal: tb_initial_exhaustive.sv:79: Assertion failed in tb_ddr_view_exact.unnamedblk2: read address mismatch bank=0\n%Error: /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature/tb_initial_exhaustive.sv:79: Verilog $stop\nAborting...\n",
+        "object_directory": "/root/d750_p125/20261027_205257_FABRIC_STORAGE_BOUNDARIES_WRAP_INITIAL/feature_negative",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "mirror",
+        "mode": "candidate",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_mirror_payload_boundary",
+            "--Mdir",
+            "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_candidate",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/candidate.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/candidate_compile.log",
+          "sha256": "e5dd6644e628ee70576c18d4992ca788157b3a4afbb46659913606c415e1abf6"
+        },
+        "simulation": {
+          "exit_code": 0,
+          "command": [
+            "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_candidate/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/candidate_run.log",
+          "sha256": "fbb662f848323a5d38c1eceff514cfa98c0b621a37ea16af7e66be823657eacb"
+        },
+        "passed": true,
+        "output": "PASS MIRROR_WRITE_BOUNDARY checks=45122 reads=45050 writes=40123 modes=3 phases=3 segments=3 banks=2 independent_oracle=1\n- /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/tb.sv:73: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 451ns; walltime 0.029 s; speed 15.604 us/s\n- Verilator: cpu 0.023 s on 1 threads; allocated 7 MB\n",
+        "object_directory": "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_candidate",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "mirror",
+        "mode": "negative",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_mirror_payload_boundary",
+            "--Mdir",
+            "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_negative",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/negative.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/negative_compile.log",
+          "sha256": "a28dbfde18345784606af098d0276a8a488c145d11896f1a878f1b32308bc82c"
+        },
+        "simulation": {
+          "exit_code": 1,
+          "command": [
+            "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_negative/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/negative_run.log",
+          "sha256": "87e630035962f6588608e61a594351132b98a2f0465c1c9cc37e176df262a6ef"
+        },
+        "passed": true,
+        "output": "[51236] %Fatal: tb.sv:33: Assertion failed in tb_mirror_payload_boundary.check: MEMORY_MISMATCH check=5123\n%Error: /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror/tb.sv:33: Verilog $stop\nAborting...\n",
+        "object_directory": "/root/d750_p125/20261027_202527_FABRIC_STORAGE_BOUNDARIES/mirror_negative",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "runtime",
+        "mode": "candidate",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb",
+            "--Mdir",
+            "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_candidate",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/candidate.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/candidate_compile.log",
+          "sha256": "3997c4f12614353ec5ff6ed642246d85fa33719d37bdac8b9184ffc949ab85eb"
+        },
+        "simulation": {
+          "exit_code": 0,
+          "command": [
+            "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_candidate/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/candidate_run.log",
+          "sha256": "771f502e9997cf1549a307d994606a4e8cfbbe18b318be85e32329f345148833"
+        },
+        "passed": true,
+        "output": "PASS RUNTIME_SHAPE checks=   12682913\n- /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/tb.sv:23: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 13us; walltime 0.583 s; speed 21.755 us/s\n- Verilator: cpu 0.583 s on 1 threads; allocated 7 MB\n",
+        "object_directory": "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_candidate",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "runtime",
+        "mode": "negative",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb",
+            "--Mdir",
+            "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_negative",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/negative.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/negative_compile.log",
+          "sha256": "a7759389385e9b0b36f939871fec7a11d0d4b8b18144b04e32238eb57c26e3c5"
+        },
+        "simulation": {
+          "exit_code": 1,
+          "command": [
+            "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_negative/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/negative_run.log",
+          "sha256": "2d20b36bd8c2aada2349749658111fe7a592e821d0ef983669d1cc3e4d57acc6"
+        },
+        "passed": true,
+        "output": "[67] %Fatal: tb.sv:8: Assertion failed in tb.check: SHAPE_MISMATCH mesh= 64 stripe=    0 pixels=ffffffc0\n%Error: /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_200321_FABRIC_MARGIN_BATCH/runtime/tb.sv:8: Verilog $stop\nAborting...\n",
+        "object_directory": "/root/d750_p125/20261027_200321_FABRIC_MARGIN_BATCH/runtime_negative",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "gather",
+        "mode": "candidate",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_gather_release_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_candidate",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/candidate.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/candidate_compile.log",
+          "sha256": "6987193cba33f1af4bd4a8d2192692517ea71d6085fac4c6ae62782de20a4dcc"
+        },
+        "simulation": {
+          "exit_code": 0,
+          "command": [
+            "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_candidate/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/candidate_run.log",
+          "sha256": "decb24120a4273c90680802f8359a312151892903bb5f6a0115b718318b4545e"
+        },
+        "passed": true,
+        "output": "PASS GATHER_RELEASE_CASE id=1 epoch=27 words=270 holds=111 simultaneous=161\nPASS GATHER_RELEASE_CASE id=2 epoch=27 words=450 holds=185 simultaneous=201\nPASS GATHER_RELEASE_CASE id=3 epoch=27 words=400 holds=169 simultaneous=259\nPASS GATHER_RELEASE_CASE id=0 epoch=27 words=57600 holds=24494 simultaneous=42092\nPASS GATHER_RELEASE_CASE id=1 epoch=53 words=270 holds=111 simultaneous=161\nPASS GATHER_RELEASE_CASE id=2 epoch=53 words=450 holds=185 simultaneous=201\nPASS GATHER_RELEASE_CASE id=3 epoch=53 words=400 holds=169 simultaneous=259\nPASS GATHER_RELEASE_CASE id=0 epoch=53 words=57600 holds=24494 simultaneous=42092\nPASS GATHER_RELEASE_EXACT cases=4 epochs=2 midstream_reset=1 after_done_hold=1\n- /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/tb.sv:107: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 3ms; walltime 0.239 s; speed 11.654 ms/s\n- Verilator: cpu 0.239 s on 1 threads; allocated 8 MB\n",
+        "object_directory": "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_candidate",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "gather",
+        "mode": "negative",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_gather_release_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_negative",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/negative.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/negative_compile.log",
+          "sha256": "734c23ab55b6ea83322fa68297cba805e8348dc794073e12b709c17e436658fc"
+        },
+        "simulation": {
+          "exit_code": 1,
+          "command": [
+            "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_negative/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/negative_run.log",
+          "sha256": "cdf247ed8d3f2706e26796715424895e58c391a9c0251fac25d7a8f5cebcb67d"
+        },
+        "passed": true,
+        "output": "[45000] %Fatal: negative.sv:174: Assertion failed in tb_gather_release_exact.actual.versions[1].new_version.dut: GATHER_COUNT_ALIGNMENT_MISMATCH\n%Error: /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather/negative.sv:174: Verilog $stop\nAborting...\n",
+        "object_directory": "/root/d750_p125/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT/gather_negative",
+        "reused_exact_source": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_210525_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT"
+      },
+      {
+        "hypothesis": "retire_ready",
+        "mode": "candidate",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_retire_ready_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_candidate",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/candidate.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/candidate_compile.log",
+          "sha256": "46de79eb0011ebac402ff808b3224cb4e00043b64379b91f2d6e0a3e6daa1b44"
+        },
+        "simulation": {
+          "exit_code": 0,
+          "command": [
+            "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_candidate/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/candidate_run.log",
+          "sha256": "44929b528b421922bcf64db5d065358608593f6ea029589fd2f86a0be07e491e"
+        },
+        "passed": true,
+        "output": "PASS RETIRE_READY_CASE id=0 pixels=1 channels=64 frames=3 cycles=486 stalls=5 overlap=0\nPASS RETIRE_READY_CASE id=3 pixels=33 channels=64 frames=3 cycles=1092 stalls=251 overlap=166\nPASS RETIRE_READY_CASE id=1 pixels=16 channels=128 frames=3 cycles=1432 stalls=319 overlap=0\nPASS RETIRE_READY_CASE id=2 pixels=32 channels=256 frames=3 cycles=3827 stalls=1081 overlap=0\nPASS RETIRE_READY_CASE id=6 pixels=65 channels=256 frames=3 cycles=6484 stalls=2125 overlap=896\nPASS RETIRE_READY_CASE id=4 pixels=400 channels=128 frames=3 cycles=16820 stalls=6470 overlap=2776\nPASS RETIRE_READY_CASE id=5 pixels=400 channels=256 frames=3 cycles=33129 stalls=12652 overlap=5574\nPASS RETIRE_READY_EXACT cases=7 frames=21 reset_abort=7 injected_errors=7\n- /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/tb.sv:93: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01\n- Verilator: $finish at 331us; walltime 0.080 s; speed 4.132 ms/s\n- Verilator: cpu 0.045 s on 1 threads; allocated 8 MB\n",
+        "object_directory": "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_candidate"
+      },
+      {
+        "hypothesis": "retire_ready",
+        "mode": "negative",
+        "compile": {
+          "exit_code": 0,
+          "command": [
+            "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+            "--binary",
+            "--timing",
+            "--assert",
+            "-Wno-fatal",
+            "--top-module",
+            "tb_retire_ready_exact",
+            "--Mdir",
+            "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_negative",
+            "-o",
+            "sim",
+            "-j",
+            "4",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/negative.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/reference.sv",
+            "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/tb.sv"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/negative_compile.log",
+          "sha256": "3d750809fb1a3659f8eaf413ed4fb31428d99eb1e54d42be31236c0ca46bc7fa"
+        },
+        "simulation": {
+          "exit_code": 1,
+          "command": [
+            "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_negative/sim"
+          ],
+          "log": "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/negative_run.log",
+          "sha256": "42f871db8dc0430ac53573c2fbe83d33f68b14a2cdde3ca88b45809157794aa8"
+        },
+        "passed": true,
+        "output": "[896000] %Fatal: tb.sv:36: Assertion failed in tb_retire_ready_exact.d.compare: RETIRE_READY_MISMATCH case=3 cycle=89\n%Error: /mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready/tb.sv:36: Verilog $stop\nAborting...\n",
+        "object_directory": "/root/d750_p125/20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY/retire_ready_negative"
+      }
+    ],
+    "full74": false
+  },
+  "capacity": {
+    "total_APM": 549,
+    "array_dual_INT8_APM": 512,
+    "structural_INT8_lanes": 1024,
+    "netlist_sha256": "7f55c48cb35d34cc91f1e4791efbc9690ed0db261ffa4772057fb2c6117f07a6",
+    "compute_sources_unchanged": true,
+    "full_workload_capacity_requalification": false
+  },
+  "cdc": {
+    "mapped_pairs": [
+      {
+        "first": {
+          "instance": "ui_phase[0]",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "ui_phase[0]",
+            "C": "\\chain_writer/acknowledgments/u_fifo/wr_rst_n_inv_1",
+            "CLK": "nt_ui_clk",
+            "D": "generic_desired"
+          }
+        },
+        "second": {
+          "instance": "ui_phase[1]",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "ui_phase[1]",
+            "C": "\\chain_writer/acknowledgments/u_fifo/wr_rst_n_inv_1",
+            "CLK": "nt_ui_clk",
+            "D": "ui_phase[0]"
+          }
+        },
+        "private_first_stage": true
+      },
+      {
+        "first": {
+          "instance": "npu_phase_ack[0]",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "npu_phase_ack[0]",
+            "C": "\\chain31/mirror31/rst_n_inv_1",
+            "CLK": "nt_clk",
+            "D": "ui_phase[1]"
+          }
+        },
+        "second": {
+          "instance": "npu_phase_ack[1]",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "npu_phase_ack[1]",
+            "C": "\\chain31/mirror31/rst_n_inv_1",
+            "CLK": "nt_clk",
+            "D": "npu_phase_ack[0]"
+          }
+        },
+        "private_first_stage": true
+      },
+      {
+        "first": {
+          "instance": "sw_error_meta_vname",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "sw_error_meta",
+            "C": "\\chain31/mirror31/rst_n_inv_1",
+            "CLK": "nt_clk",
+            "D": "sw_physical_error_ui"
+          }
+        },
+        "second": {
+          "instance": "sw_error_sync",
+          "primitive": "GTP_DFF_C",
+          "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+          "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+          "pins": {
+            "Q": "sw_physical_error",
+            "C": "\\chain31/mirror31/rst_n_inv_1",
+            "CLK": "nt_clk",
+            "D": "sw_error_meta"
+          }
+        },
+        "private_first_stage": true
+      }
+    ],
+    "round_trip_connections_exact": true,
+    "unchanged_synchronizer_RTL": true,
+    "only_constraint_change": "Q pin -> register cell collection for UI-phase source; destination remains exact NPU first-stage D[0]. Existing4ns max datapath and first-stage-only hold exception unchanged.",
+    "phase_ack_measured_paths": [
+      {
+        "slack_ns": 3.276,
+        "start": "ui_phase[1]/CLK",
+        "end": "npu_phase_ack[0]/D",
+        "launch": "ui_clk",
+        "capture": "clk",
+        "data_delay_ns": 0.588
+      }
+    ],
+    "first_to_second_stages_remain_timed": true,
+    "constraint_import_clean": true,
+    "constraint_sha256": "3d183fbdc712d25e9da3feb59289889a21c77aa842fafc30e37886d6914c24fb",
+    "constraint_check_sha256": "4764eb1346435ffb702598f5602e5e945e96a67161874a304418c2c2b91027bc",
+    "limitations": "Asynchronous first-stage hold intentionally excepted. Correct binding and mapped structure do not establish metastability MTBF, reset-release robustness or routed CDC signoff."
+  },
+  "samples": {
+    "source": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_211002_FABRIC_STORAGE_BOUNDARIES_GATHER_COUNT_RETIRE_READY\\fabric_candidate\\build\\prj_tasks\\syn_1\\synthesize\\report_db\\synthesize_logic_level_distribution.db",
+    "sha256": "aeeb1b880030af577f4a5ce7092590f7dd4e3920f23f7d77f26a171f1617ef90",
+    "total_sample_rows": 2365,
+    "complete_endpoint_coverage": false,
+    "scope": "At most100 expanded paths per logic-depth bucket; absence is not a timing PASS.",
+    "families": {
+      "feature_storage_capture": {
+        "worst_ns": 1.455,
+        "rows": 302,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_0/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_1/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_2/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_3/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_4/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_5/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[0].mem_6/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          },
+          {
+            "slack_ns": 1.455,
+            "levels": "3",
+            "start": "job/window/stride2_copy_1/CLK",
+            "end": "feature_storage/bank[1].mem_0/ADDRA[14]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.430"
+          }
+        ]
+      },
+      "runtime_to_compute": {
+        "worst_ns": 4.289,
+        "rows": 6,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 4.289,
+            "levels": "4",
+            "start": "runtime/exec_stripe[0]/CLK",
+            "end": "shared/compute/N34293/X[3]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.092"
+          },
+          {
+            "slack_ns": 4.289,
+            "levels": "4",
+            "start": "runtime/exec_stripe[0]/CLK",
+            "end": "shared/compute/N34293/X[4]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.092"
+          },
+          {
+            "slack_ns": 4.319,
+            "levels": "4",
+            "start": "runtime/exec_stripe[0]/CLK",
+            "end": "shared/compute/N34293/X[0]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.062"
+          },
+          {
+            "slack_ns": 4.319,
+            "levels": "4",
+            "start": "runtime/exec_stripe[0]/CLK",
+            "end": "shared/compute/N34293/X[1]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.062"
+          },
+          {
+            "slack_ns": 4.319,
+            "levels": "4",
+            "start": "runtime/exec_stripe[0]/CLK",
+            "end": "shared/compute/N34293/X[2]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.062"
+          },
+          {
+            "slack_ns": 4.408,
+            "levels": "4",
+            "start": "runtime/exec_stripe[27]/CLK",
+            "end": "shared/compute/N34293/X[5]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "3.973"
+          }
+        ]
+      },
+      "retirement_to_mirror": {
+        "worst_ns": 4.852,
+        "rows": 62,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[128]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[129]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[130]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[131]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[132]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[133]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[134]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          },
+          {
+            "slack_ns": 4.852,
+            "levels": "4",
+            "start": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/CLKB",
+            "end": "mirror_storage/banks[0].pending_word[135]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "4.962"
+          }
+        ]
+      },
+      "post_sum_boundary": {
+        "worst_ns": 1.554,
+        "rows": 172,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 1.554,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[2].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.352"
+          },
+          {
+            "slack_ns": 1.609,
+            "levels": "16",
+            "start": "prefix01/conv0/post/sum_boundary.shift_q[0]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[0].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.297"
+          },
+          {
+            "slack_ns": 1.609,
+            "levels": "16",
+            "start": "prefix01/conv0/post/sum_boundary.shift_q[0]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[2].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.297"
+          },
+          {
+            "slack_ns": 1.61,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[6].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.296"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[6].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[2].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.692,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[0].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.214"
+          }
+        ]
+      },
+      "all_post_slot_paths": {
+        "worst_ns": 1.554,
+        "rows": 172,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 1.554,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[2].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.352"
+          },
+          {
+            "slack_ns": 1.609,
+            "levels": "16",
+            "start": "prefix01/conv0/post/sum_boundary.shift_q[0]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[0].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.297"
+          },
+          {
+            "slack_ns": 1.609,
+            "levels": "16",
+            "start": "prefix01/conv0/post/sum_boundary.shift_q[0]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[2].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.297"
+          },
+          {
+            "slack_ns": 1.61,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[6].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.296"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[6].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[0].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.67,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[1].paired_bank[2].payload_bwe_2/DIB[31]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.236"
+          },
+          {
+            "slack_ns": 1.692,
+            "levels": "16",
+            "start": "runtime/post/sum_boundary.shift_q[2]/CLK",
+            "end": "retirement_storage/regions[0].paired_bank[0].payload_bwe_2/DIB[32]",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "8.214"
+          }
+        ]
+      },
+      "compute_to_runtime": {
+        "worst_ns": 7.317,
+        "rows": 10,
+        "negative_rows": 0,
+        "worst_paths": [
+          {
+            "slack_ns": 7.317,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[63]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.497"
+          },
+          {
+            "slack_ns": 7.317,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[127]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.497"
+          },
+          {
+            "slack_ns": 7.339,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[62]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.475"
+          },
+          {
+            "slack_ns": 7.339,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[126]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.475"
+          },
+          {
+            "slack_ns": 7.361,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[61]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.453"
+          },
+          {
+            "slack_ns": 7.361,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[125]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.453"
+          },
+          {
+            "slack_ns": 7.383,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[60]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.431"
+          },
+          {
+            "slack_ns": 7.383,
+            "levels": "16",
+            "start": "shared/compute/io_products_REG/CLK",
+            "end": "runtime/owner_products[124]/D",
+            "launch": "clk",
+            "capture": "clk",
+            "data_delay": "2.431"
+          }
+        ]
+      }
+    },
+    "negative_path_groups": []
+  },
+  "worst_npu_samples": [
+    {
+      "slack_ns": 1.106,
+      "levels": 10,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[2].lane_column[2][0]/D",
+      "data_delay_ns": 8.708
+    },
+    {
+      "slack_ns": 1.106,
+      "levels": 10,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[2].lane_column[2][5]/D",
+      "data_delay_ns": 8.708
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[0].lane_column[0][0]/D",
+      "data_delay_ns": 8.68
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[0].lane_column[0][6]/D",
+      "data_delay_ns": 8.68
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[1].lane_column[1][0]/D",
+      "data_delay_ns": 8.68
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[3].lane_column[3][0]/D",
+      "data_delay_ns": 8.68
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[3].lane_column[3][1]/D",
+      "data_delay_ns": 8.68
+    },
+    {
+      "slack_ns": 1.134,
+      "levels": 9,
+      "start": "job/window/raster_mode/CLK",
+      "end": "job/window/prepared_column[3].lane_column[3][2]/D",
+      "data_delay_ns": 8.68
+    }
+  ],
+  "manifest_sha256": "5ec46cc50c84a75a51ecff777494378854957f71bb9d89d128d229f5e1025afc"
+}

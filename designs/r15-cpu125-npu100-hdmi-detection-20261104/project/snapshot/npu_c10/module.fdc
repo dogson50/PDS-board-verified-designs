@@ -1,0 +1,94 @@
+create_generated_clock -name {npu_clk} -source [get_ports {clk_p}] [get_pins {g_npu.u_npu_pll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {4} -divide_by {5}
+
+# Bound child: fabric
+
+# Only the two writer FIFOs. Keep all ordinary same-clock paths.
+set_false_path -from [get_clocks {npu_clk}] -through [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_data[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -from [get_clocks {soc_clk_170}] -through [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_data[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.engine.*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+
+# Single-bit stable level/round-trip phase handshake: first stages only.
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.chain_writer.protocol_error}] -to [get_pins {g_npu.u_npu_endpoint.engine.sw_error_meta/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.chain_writer.protocol_error}] -to [get_pins {g_npu.u_npu_endpoint.engine.sw_error_meta/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.generic_desired}] -to [get_pins {g_npu.u_npu_endpoint.engine.ui_phase[1:0]/D[0]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.generic_desired}] -to [get_pins {g_npu.u_npu_endpoint.engine.ui_phase[1:0]/D[0]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.engine.ui_phase[1:0]}] -to [get_pins {g_npu.u_npu_endpoint.engine.npu_phase_ack[1:0]/D[0]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.engine.ui_phase[1:0]}] -to [get_pins {g_npu.u_npu_endpoint.engine.npu_phase_ack[1:0]/D[0]}]
+
+# Bound child: reader
+
+# The command and response channels are explicit asynchronous FIFOs.  Their
+# inferred RAM data output is not a synchronous timing arc between the FIFO
+# write and read domains; only the registered Gray-pointer synchronizers are
+# timed below.  These exceptions are limited to the RAM DO -> rd_data D pins.
+set_false_path -from [get_clocks {soc_clk_170}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_data[*]/D[*]}]
+set_false_path -from [get_clocks {npu_clk}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_data[*]/D[*]}]
+
+# Keep the actual CDC safety requirement: Gray pointers must arrive within a
+# bounded skew/delay at the first synchronizer stage.
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_bin[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_bin[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_bin[*]}] -to [get_pins {g_npu.u_npu_endpoint.shared_reads.*clients*.response_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.shared_reads.*command_cdc*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+
+# Bound child: mmio
+# Payload RAM arcs are the only intentionally asynchronous data paths.
+set_false_path -from [get_clocks {soc_clk_170}] -through [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_data[*]/D[*]}]
+set_false_path -from [get_clocks {npu_clk}] -through [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_data[*]/D[*]}]
+set_false_path -from [get_clocks {soc_clk_170}] -through [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_data[*]/D[*]}]
+set_false_path -from [get_clocks {npu_clk}] -through [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.mem*/DO*}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_data[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+# Response FIFOs run npu_clk->clk, so their receiving synchronizers are wr_gray_rd_sync1.
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+# The opposite pointer direction is also a real CDC path and remains bounded.
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray[*]}] -to [get_pins {g_npu.u_npu_endpoint.u_ctrl.*u_wreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rreq*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_wrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*] g_npu.u_npu_endpoint.u_ctrl.*u_rrsp*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+
+# Endpoint stable-level first stages, 4ns bounded datapath.
+set_max_delay -datapath_only 4.0 -from [get_cells {g_npu.u_npu_endpoint.started}] -to [get_pins {g_npu.u_npu_endpoint.ui_go[1:0]/D[0]}]
+set_false_path -hold -from [get_cells {g_npu.u_npu_endpoint.started}] -to [get_pins {g_npu.u_npu_endpoint.ui_go[1:0]/D[0]}]
+set_max_delay -datapath_only 4.0 -from [get_clocks {npu_clk}] -to [get_pins {g_npu.u_npu_endpoint.irq_meta*/D[*]}]
+set_false_path -hold -from [get_clocks {npu_clk}] -to [get_pins {g_npu.u_npu_endpoint.irq_meta*/D[*]}]
+set_false_path -from [get_cells {ddr_lock_fault_q}] -to [get_pins {g_npu.u_npu_rst.sync[*]/C}]
+
+# Live RGB565 video lease: synchronized request/grant; bank stable until release.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_video_lease.request}] -to [get_pins {u_video_lease.req_meta/D[*]}]
+set_false_path -hold -from [get_cells {u_video_lease.request}] -to [get_pins {u_video_lease.req_meta/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_video_lease.grant}] -to [get_pins {u_video_lease.grant_meta/D[*]}]
+set_false_path -hold -from [get_cells {u_video_lease.grant}] -to [get_pins {u_video_lease.grant_meta/D[*]}]
+
+# Bundled video bank payload is stable before the synchronized grant and until release.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_video_lease.pinned_bank[*]}] -to [get_pins {u_video_lease.selected_bank[*]/D[*]}]
+set_false_path -hold -from [get_cells {u_video_lease.pinned_bank[*]}] -to [get_pins {u_video_lease.selected_bank[*]/D[*]}]
+# The now-live overlay config FIFO uses bounded Gray-pointer first-stage CDC.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.wr_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.wr_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.wr_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.rd_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.rd_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.rd_gray[*]}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.rd_gray_wr_sync1[*]/D[*]}]
+
+# P253 selected display FIFO: payload held until Gray-published word is read.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video.r0HDMIbuf_fifo.video_high*}] -to [get_clocks {pix_clk}]
+set_false_path -hold -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video.r0HDMIbuf_fifo.video_high*}] -to [get_clocks {pix_clk}]
+# P243 config FIFO payload is stable before synchronized pointer publication.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.mem*}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.rd_data[*]/D[*]}]
+set_false_path -hold -from [get_cells {u_readout.u_overlay.config_cdc.u_fifo.mem*}] -to [get_pins {u_readout.u_overlay.config_cdc.u_fifo.rd_data[*]/D[*]}]

@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-10-31T11:25:20.252776+08:00",
+  "variant": "bounded",
+  "retained_parent": "I04_RETIREMENT_COMBINED",
+  "assembly": "I06_PACKET_COMBINED; not promoted or used as a functional parent",
+  "assembly_manifest_sha256": "a6eb3d77c0803389e3c2148a826cf2b62aa833bb4c1e5658184a9b737a197629",
+  "assembly_endpoint_result_sha256": "bcdba6abbcc26fe3de96547b0c8240f59510c9aa53860b22fc2dce467376829f",
+  "reader": {
+    "directory": "/mnt/e/PDS_CPU/R31/R18R2/reader/bounded",
+    "manifest_sha256": "d34dcf21c7506b4e98139bb66c984be97b28050e40c9f5ff9e2e9a099b7ec620",
+    "result_sha256": "2db543ad6cc14f470ab66d6f30305511404c650f52d0f3ccbbfce4070893c174",
+    "metrics": {
+      "lut": 6328,
+      "ff": 5787,
+      "bram36eq": 0.0,
+      "apm": 0.0,
+      "setup": [
+        {
+          "launch_clock": "npu_clk",
+          "capture_clock": "npu_clk",
+          "wns_ns": 6.488,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 7543
+        },
+        {
+          "launch_clock": "ui_clk",
+          "capture_clock": "npu_clk",
+          "wns_ns": 3.172,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 1156
+        },
+        {
+          "launch_clock": "ui_clk",
+          "capture_clock": "ui_clk",
+          "wns_ns": 0.508,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 9169
+        },
+        {
+          "launch_clock": "npu_clk",
+          "capture_clock": "ui_clk",
+          "wns_ns": 3.172,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 104
+        }
+      ],
+      "hold": [
+        {
+          "launch_clock": "npu_clk",
+          "capture_clock": "npu_clk",
+          "wns_ns": 0.521,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 7543
+        },
+        {
+          "launch_clock": "ui_clk",
+          "capture_clock": "ui_clk",
+          "wns_ns": 0.324,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 9169
+        }
+      ]
+    },
+    "parameters": {
+      "N": 6,
+      "ARRIVAL": "6'b001100"
+    },
+    "gate_schema": "Original FUNCTION_DETAIL_RESULT/NEGATIVE_RESULT manifest_sha256; no evidence rewritten.",
+    "gate_sha256": {
+      "function": "cb845ec15c800327d26d60e893469f51bd3382456ea0f8c70f9f8192a1cb5465",
+      "negative": "1c24d94839bf2b4da04fe15a31952932c623e0580bccf16ed112641619a1deee"
+    },
+    "math_audit_sha256": "a9b73875b092aa18479dc6dee0457a1603820b2f524bf2a78706b147b3befd33"
+  },
+  "source_sha256": "51e08161d1f11ef96647703382c0ec0c843f5b34f8900eb688da0db5aed59f75",
+  "performance_cycles_max": 6111732,
+  "full74": false,
+  "physical": false,
+  "promoted": false
+}

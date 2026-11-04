@@ -1,0 +1,725 @@
+{
+  "status": "local_timing_pass_combined_function_pending",
+  "timing_pass": true,
+  "metrics": {
+    "lut": 13368,
+    "ff": 2878,
+    "bram36eq": 102.0,
+    "apm": 9.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.339,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 8913
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.583,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 8913
+      }
+    ]
+  },
+  "configuration": {
+    "top": "p125_graph74_frontend_production",
+    "dut": "p125_graph74_frontend",
+    "parameters": {
+      "MAX_GROUPS": 144,
+      "B0_WORDS": 9216,
+      "B1_WORDS": 4096,
+      "EXTERNAL_UPPER": 1
+    },
+    "threads": 4,
+    "part": "PG2L200H/FBB676/-6",
+    "clk_period_ns": 10,
+    "fanout": 64,
+    "retiming": true,
+    "defines": [
+      "SYNTHESIS=1"
+    ],
+    "max_path": 100,
+    "nworst": 1,
+    "io_delays": "none",
+    "constraint_sha256": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98"
+  },
+  "source_sha256": "f393d1295a31f5981335306869da71782a8efb60060b41a936e228acc05278a5",
+  "input_manifest": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_165227_FRONTEND_PRODUCTION_B14096_EXTERNAL1_THREADS4\\INPUT_MANIFEST.json",
+  "input_manifest_sha256": "56e5de64c04d23e74ed5110b98c19f89c019ce2a9e66bd357c98953b4a2ae9cf",
+  "snr": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_165227_FRONTEND_PRODUCTION_B14096_EXTERNAL1_THREADS4\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_production.snr",
+  "snr_sha256": "65c7f201d6031091cf29e05e147eb3f6dfd665eaab1d380a91968d55bf29e89c",
+  "netlist": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_165227_FRONTEND_PRODUCTION_B14096_EXTERNAL1_THREADS4\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_frontend_production_syn.vm",
+  "netlist_sha256": "bfcc106ea144ebf651f33e1549e087bface6c1cbfddcba63b3b01569b6ad24e7",
+  "pds": {
+    "command": [
+      "D:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-work_dir",
+      "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_165227_FRONTEND_PRODUCTION_B14096_EXTERNAL1_THREADS4\\build",
+      "-project_name",
+      "P125_FRONTEND_PRODUCTION",
+      "-file",
+      "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_165227_FRONTEND_PRODUCTION_B14096_EXTERNAL1_THREADS4\\run.tcl"
+    ],
+    "exit_code": 0,
+    "log": "PDS_SYNTHESIS.log",
+    "sha256": "3d188b58b7184a5fbb2f7e403ea057df306bcd1773deadbcdf7910ca087f44bf"
+  },
+  "worst_setup_paths": [
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/N485/RSTX (GTP_APM_E2)",
+      "logic_levels": "6",
+      "slack": "1.339"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/N359/RSTX (GTP_APM_E2)",
+      "logic_levels": "5",
+      "slack": "1.607"
+    },
+    {
+      "startpoint": "dut/cout[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": "8",
+      "slack": "1.839"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/N485/CEX1 (GTP_APM_E2)",
+      "logic_levels": "5",
+      "slack": "2.129"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/N359/CEX1 (GTP_APM_E2)",
+      "logic_levels": "4",
+      "slack": "2.397"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[16]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[17]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[18]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[19]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[20]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[21]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[22]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[23]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[24]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[25]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[26]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[27]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[28]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[29]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[30]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[31]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.621"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[7]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[8]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[9]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[10]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[11]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[12]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[13]/R (GTP_DFF_RE)",
+      "logic_levels": "6",
+      "slack": "2.689"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[0]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[1]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[2]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[3]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[4]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[5]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[6]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[7]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[8]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[9]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[10]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[11]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[12]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[13]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[14]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[15]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.889"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[0]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[1]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[2]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[3]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[4]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[5]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_pixel[6]/R (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "2.957"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/ready_bank[0]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "2.969"
+    },
+    {
+      "startpoint": "dut/N359/CLK (GTP_APM_E2)",
+      "endpoint": "dut/ready_bank[1]/D (GTP_DFF_R)",
+      "logic_levels": "6",
+      "slack": "2.969"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[16]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[17]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[18]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[19]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[20]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[21]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[22]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[23]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[24]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[25]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[26]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[27]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[28]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[29]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[30]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/N485/CLK (GTP_APM_E2)",
+      "endpoint": "dut/fill_stripe[31]/CE (GTP_DFF_RE)",
+      "logic_levels": "5",
+      "slack": "3.218"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[0].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[1].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[2].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[3].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[4].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[5].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[6].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[7].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[8].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[9].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[10].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[11].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[12].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[13].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[14].original_rows.mem_bwe_3/BWEA[6] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[15].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[16].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[17].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[18].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[19].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[20].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[21].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[22].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[23].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[24].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[25].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[26].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[27].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[28].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[29].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "dut/fill_stripe[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/abank[30].original_rows.mem_2_bwe_3/BWEA[7] (GTP_DRM36K_E1)",
+      "logic_levels": "7",
+      "slack": "3.370"
+    },
+    {
+      "startpoint": "cfg_k[19] (port)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": "28",
+      "slack": null
+    }
+  ],
+  "historical_parameters": {
+    "MAX_GROUPS": 144,
+    "B0_WORDS": 9216,
+    "B1_WORDS": 9216,
+    "EXTERNAL_UPPER": 0
+  },
+  "historical_default_metrics": {
+    "lut": 13407.0,
+    "ff": 2882.0,
+    "bram36eq": 134.0,
+    "apm": null,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.193,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 11830
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.583,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 11830
+      }
+    ]
+  },
+  "comparable_for_optimization_gain": false,
+  "comparison_scope": "Production parameter correction; historical default configuration is not an RTL improvement baseline.",
+  "functional": {
+    "status": "historical_candidate_nominal_pass_current_combination_pending",
+    "historical_result": "E:/PDS_CPU/p125-npu-yolov8-d750/sim/work/arch67_nominal_20261026T214409Z/RESULT.json",
+    "cycles": 5329783
+  },
+  "new_simulation": false,
+  "promotion": false,
+  "route": false,
+  "source_selection_changed": false,
+  "scope": "Standalone clk register timing with actual production parameters and external storage/transform ports; no IO delays, Fabric or physical qualification."
+}

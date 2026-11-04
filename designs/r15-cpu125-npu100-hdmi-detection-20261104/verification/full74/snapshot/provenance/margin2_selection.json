@@ -1,0 +1,1289 @@
+{
+  "schema": "p125.margin2_quick.v1",
+  "updated_at": "2026-10-27T14:32:02.943098+08:00",
+  "user_request": "Three low-margin modules strictly above +2ns; quick synthesis only",
+  "status": "all_three_synthesis_targets_pass_function_pending",
+  "target": {
+    "clk_period_ns": 10,
+    "setup_gt_ns": 2,
+    "hold_ge_ns": 0,
+    "threads": 4,
+    "stage": "post_synthesis",
+    "io_delays": "none"
+  },
+  "selected": [
+    {
+      "module": "window",
+      "parameters": {
+        "MAX_ROW_WORDS": 640,
+        "RING": 12,
+        "EXTERNAL_ADDRESS_PREP": 1
+      },
+      "baseline_result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_114357_DDR_VIEW_EXACT_C31_PIECE_Y_FACTOR\\RESULT.json",
+      "baseline_result_sha256": "1c9afee703e86d1dce911704ae9e2ec005f8bd2b041a72545aa33eb132a15e91",
+      "baseline_metrics": {
+        "lut": 3058,
+        "ff": 971,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.125,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2033
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2033
+          }
+        ]
+      },
+      "screen": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\RESULT.json",
+      "screen_sha256": "39126d9135b1681c10594df753ef1e45ff59e41a70947f034185be52163dec32",
+      "source_sha256": "864f54c3fe1f7e779c65c6cdd5b6c9fc103eeb25bbffe7efdab1a32f4d0e9c94",
+      "selected_source": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\P125_MARGIN2_SELECTED_20261027\\rtl\\p125_graph74_ddr_view4.sv",
+      "selected_source_sha256": "864f54c3fe1f7e779c65c6cdd5b6c9fc103eeb25bbffe7efdab1a32f4d0e9c94",
+      "metrics": {
+        "lut": 3549,
+        "ff": 1169,
+        "bram36eq": 0.0,
+        "apm": 20.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.068,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ]
+      },
+      "worst_paths": [
+        {
+          "start": "dut/stride2_copy/CLK (GTP_DFF_RE)",
+          "end": "dut/sticky_errors[6]/D (GTP_DFF_R)",
+          "slack": 2.068
+        },
+        {
+          "start": "dut/stride2_copy/CLK (GTP_DFF_RE)",
+          "end": "dut/sticky_errors[6]/D (GTP_DFF_R)",
+          "slack": 2.068
+        },
+        {
+          "start": "dut/stride2_copy/CLK (GTP_DFF_RE)",
+          "end": "dut/sticky_errors[6]/D (GTP_DFF_R)",
+          "slack": 2.068
+        }
+      ],
+      "synthesis_evidence_sha256": {
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\INPUT_MANIFEST.json": "4aaea526af46a7fdee137ec5bea25541e061a48b515053babc1dd9d03c27cc19",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\run.tcl": "13e4b41aacc591805130a7a814f8cef12a23a8bbe1ede7566f16e456832c8119",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\module100.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\PDS_SYNTHESIS.log": "42d6630011788b656b5a85a9b6980d84e83b64447a71d3738f04d72b238ab804",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top.snr": "2172e1f67c529d03a7ba6797c00da4c94913df8b32a6cf6012a3317f1bc9320b",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.vm": "24d1e35fa4a5afe4162862da2e91a5bfb57dbd178c85826705f5a7d152461ae0"
+      },
+      "status": "PPA_screen_pass_function_pending"
+    },
+    {
+      "module": "legacy",
+      "parameters": {
+        "CHUNK": 8192
+      },
+      "baseline_result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\P125_RESIDUAL_EXACT_REVIEW_20261027.json",
+      "baseline_result_sha256": "85622e6cedfd369b009614a51a7dda38c57e1c3997c580636866feb882d6facc",
+      "baseline_metrics": {
+        "lut": 965,
+        "ff": 912,
+        "bram36eq": 0.0,
+        "apm": 3.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.356,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1782
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1782
+          }
+        ]
+      },
+      "screen": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\RESULT.json",
+      "screen_sha256": "b01fe25b15265af2ac0229bc895019be4e110007145e198151638612582d5a18",
+      "source_sha256": "e14ab6e110ee04fdb2a2f7aa715e68473a08cde4748fe3eba21f97458220f9b5",
+      "selected_source": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\P125_MARGIN2_SELECTED_20261027\\rtl\\p125_residual_ddr.sv",
+      "selected_source_sha256": "c751cfbdd104138f6376cd02e3efb791cdb78502d364f0de9afcc84ffd92c6d5",
+      "metrics": {
+        "lut": 966,
+        "ff": 913,
+        "bram36eq": 0.0,
+        "apm": 3.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.658,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ]
+      },
+      "worst_paths": [
+        {
+          "start": "offset[0]/CLK (GTP_DFF_RE)",
+          "end": "offset[31]/D (GTP_DFF_RE)",
+          "slack": 2.658
+        },
+        {
+          "start": "offset[0]/CLK (GTP_DFF_RE)",
+          "end": "offset[30]/D (GTP_DFF_RE)",
+          "slack": 2.68
+        },
+        {
+          "start": "offset[0]/CLK (GTP_DFF_RE)",
+          "end": "offset[29]/D (GTP_DFF_RE)",
+          "slack": 2.702
+        }
+      ],
+      "synthesis_evidence_sha256": {
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\INPUT_MANIFEST.json": "d5b38e1e364753a71ee65f160050fa78588e5cd61d6da1c8f3cc8e658668e579",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\run.tcl": "ff7981bfab8dc5f7192d317383a58382c16a2edceeb783f2fc95d86f4b980944",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\module100.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\PDS_SYNTHESIS.log": "f045cbb9cf3edbb0194e600c3a5051a3e636f3ab44acad32b9565a89c824c196",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\build\\prj_tasks\\syn_1\\synthesize\\p125_residual_legacy_external.snr": "66b974ae9282fa99a78cec986ea6442c86c5ab933f9ed305065836d1f81bb4b5",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\build\\prj_tasks\\syn_1\\synthesize\\p125_residual_legacy_external_syn.vm": "f886c54b01ccb6c32a01a9074ee0250ccec74f9f4370354d4d563f3d66b2a5d4"
+      },
+      "status": "PPA_screen_pass_function_pending"
+    },
+    {
+      "module": "retire",
+      "parameters": {
+        "MAX_NT": 8
+      },
+      "baseline_result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_123717_RETIRE_EXACT_C02_SIZES_REGISTERED_ROM\\RESULT.json",
+      "baseline_result_sha256": "5ef25cc41e749c3a6ae687019ea786e38764a5c56fe769dcb01ac9ab8c69b70b",
+      "baseline_metrics": {
+        "lut": 1041,
+        "ff": 175,
+        "bram36eq": 0.0,
+        "apm": 3.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.586,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 384
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 384
+          }
+        ]
+      },
+      "screen": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\RESULT.json",
+      "screen_sha256": "a450439ea0cccc63ec0076a0ff622a6f268892078956a558fc8a435d91a594f2",
+      "source_sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de",
+      "selected_source": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\P125_MARGIN2_SELECTED_20261027\\rtl\\p125_graph74_retire.sv",
+      "selected_source_sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de",
+      "metrics": {
+        "lut": 1050,
+        "ff": 175,
+        "bram36eq": 0.0,
+        "apm": 1.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 3.423,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 344
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 344
+          }
+        ]
+      },
+      "worst_paths": [
+        {
+          "start": "mesh64_q/CLK (GTP_DFF_RE)",
+          "end": "protocol_error/CE (GTP_DFF_RE)",
+          "slack": 3.423
+        },
+        {
+          "start": "mesh64_q/CLK (GTP_DFF_RE)",
+          "end": "protocol_error/CE (GTP_DFF_RE)",
+          "slack": 3.423
+        },
+        {
+          "start": "mesh64_q/CLK (GTP_DFF_RE)",
+          "end": "pixel[0]/R (GTP_DFF_RE)",
+          "slack": 4.791
+        }
+      ],
+      "synthesis_evidence_sha256": {
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\INPUT_MANIFEST.json": "7644bf6b660c6db49c34b9b8e33beec34c4bc2594d67d33e648b8d1372117289",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\run.tcl": "df6b4fd2476bc54c629e49ffc7b0fc8d49b9d07d0f113b307160b6bf87c64e82",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\module100.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\PDS_SYNTHESIS.log": "9f46da9df97939e9f9e86ad3a580c29a6eeb822e38c277e80dd6fd22c2256747",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_retire.snr": "eef800ee8040839334c88a0bf95b247a34e9255ec71a173481c34830fa3a89ae",
+        "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_retire_syn.vm": "857f04a35812e7357d8188a84950285561388477cd7e95359cf875a40e2dec89"
+      },
+      "status": "PPA_screen_pass_function_pending"
+    }
+  ],
+  "candidates": [
+    {
+      "selected": true,
+      "decision": "retain_synthesis_only_function_pending",
+      "metrics": {
+        "lut": 1050,
+        "ff": 175,
+        "bram36eq": 0.0,
+        "apm": 1.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 3.423,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 344
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 344
+          }
+        ]
+      },
+      "source_sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\RESULT.json",
+      "result_sha256": "a450439ea0cccc63ec0076a0ff622a6f268892078956a558fc8a435d91a594f2"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 930,
+        "ff": 913,
+        "bram36eq": 0.0,
+        "apm": 3.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.792,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ]
+      },
+      "source_sha256": "cc5322872833190b1d4ab340aef6029cb9138a97a9421d5998c5d6bf9ce29167",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140241_MARGIN2_LEGACY_FINAL_REMAINING\\RESULT.json",
+      "result_sha256": "dd57244b76b87c6878dec4ce48a965bbe64895df10a8c3dc7789f63e036582bd"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3098,
+        "ff": 982,
+        "bram36eq": 0.0,
+        "apm": 20.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.011,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2030
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2030
+          }
+        ]
+      },
+      "source_sha256": "e0f720943ffca491e6d57161fb6533d6e1f54f0d23e853f03772c9fbcbe04cd0",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140325_MARGIN2_WINDOW_WRITE_ROW_SHIFTADD\\RESULT.json",
+      "result_sha256": "d1d482d1584c9f11d46047cadcf71e5475dd4bfd55c7c49ef45497d74ce54972"
+    },
+    {
+      "selected": true,
+      "decision": "retain_synthesis_only_function_pending",
+      "metrics": {
+        "lut": 966,
+        "ff": 913,
+        "bram36eq": 0.0,
+        "apm": 3.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.658,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 1783
+          }
+        ]
+      },
+      "source_sha256": "e14ab6e110ee04fdb2a2f7aa715e68473a08cde4748fe3eba21f97458220f9b5",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140410_MARGIN2_LEGACY_PARALLEL_FINAL\\RESULT.json",
+      "result_sha256": "b01fe25b15265af2ac0229bc895019be4e110007145e198151638612582d5a18"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3153,
+        "ff": 981,
+        "bram36eq": 0.0,
+        "apm": 19.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.74,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2009
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2009
+          }
+        ]
+      },
+      "source_sha256": "b46e3df5e7ac1c8c79366e92d0e4f2c73c5e426d9f8e8dd8147d0265e241b7d2",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140556_MARGIN2_WINDOW_ALL_ROWS_SHIFTADD\\RESULT.json",
+      "result_sha256": "40a27334271d85a1efa2d9d75dd1ffeb98a634083d3d95e52542107be61f75f5"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3358,
+        "ff": 986,
+        "bram36eq": 0.0,
+        "apm": 19.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.095,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2014
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2014
+          }
+        ]
+      },
+      "source_sha256": "9175dc03179f2758a51a71919e33ec962c96aa8b82a98c440ed31c34dd53335f",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140640_MARGIN2_WINDOW_ROWS_LANE_SELECT\\RESULT.json",
+      "result_sha256": "ba6581f2137359e2f6c2483f62488818248fec6acb4bceb2f84c7e029a711f9a"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3369,
+        "ff": 990,
+        "bram36eq": 0.0,
+        "apm": 19.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.332,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2022
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2022
+          }
+        ]
+      },
+      "source_sha256": "9daa5371ef4e59da1e9b9e3f413148d370e9c85ef97dcdeef50e588d20419579",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140813_MARGIN2_WINDOW_ROWS_LANE_CURSOR\\RESULT.json",
+      "result_sha256": "35171e90db3c41cd3a96c7c25d40219f599b7edf5aca44bc6cbcad9ad1a49859"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3440,
+        "ff": 1037,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.079,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2071
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2071
+          }
+        ]
+      },
+      "source_sha256": "422de840291f6aaed8272df0e2ff1536d3042d007010d42cf32b17e978210d1c",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140945_MARGIN2_WINDOW_ROW_TABLE\\RESULT.json",
+      "result_sha256": "f134c58bd32f4775fe9b78017203dbb336f0a769083f501f342aebcbe23d4907"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3441,
+        "ff": 1155,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.459,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2187
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2187
+          }
+        ]
+      },
+      "source_sha256": "31f2ea81ae39cea6991c628db1ace093665dffdc94f7275a3536eef9c4e59a95",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141055_MARGIN2_WINDOW_ROW_TABLE_PRESERVE\\RESULT.json",
+      "result_sha256": "4c6f4a7757871e001e4026f3a0a1af5444c4eb404f269e893d2888ef228881d5"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3472,
+        "ff": 1154,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.412,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2185
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2185
+          }
+        ]
+      },
+      "source_sha256": "a02d14ac680d2ab32cd68a79af6334502fdd81365ad7bdcca2b39e30880553ba",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141149_MARGIN2_WINDOW_ROW_TABLE_Y_SELECT\\RESULT.json",
+      "result_sha256": "8bb91f4d9a9b3fab02ed97576c6d059f976059552ac5b978ae5d1582d762a414"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3486,
+        "ff": 1162,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.445,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2207
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2207
+          }
+        ]
+      },
+      "source_sha256": "0e577caf107ffb197896ca8912bb0b68f13c672f32b71176488510a3f99127a3",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141417_MARGIN2_WINDOW_ITERATOR_FLAGS\\RESULT.json",
+      "result_sha256": "fddcc830a7d272aa792d6be0a7b85db193ddb385116eab1af7de0e09fdb4f95b"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3494,
+        "ff": 1161,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.746,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2196
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2196
+          }
+        ]
+      },
+      "source_sha256": "193766cf6b196206a0fe1127f65b8f981646fc0b48963386eb6766882cee6384",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141551_MARGIN2_WINDOW_ROW_LIVE_FLAGS\\RESULT.json",
+      "result_sha256": "12f6d5d3a3b0dc762443eb71abad515d6b3ee1b2744a76a4720414aa4e39a58c"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3485,
+        "ff": 1161,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.573,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2196
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2196
+          }
+        ]
+      },
+      "source_sha256": "9560008456606c91df4b354d81bab1cf814a79093e10319532d9a8ee38c2f6c7",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141716_MARGIN2_WINDOW_RING_SELECT\\RESULT.json",
+      "result_sha256": "3478c9b5bd84f862133e308eaf3538bbfae679ebb1bfb6d05db9d718269e26f6"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3483,
+        "ff": 1161,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.615,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2184
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2184
+          }
+        ]
+      },
+      "source_sha256": "3db984bd5f26a2843b78bf218778b4d28d6d702d9e339b376d2a136c4e5121b4",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141840_MARGIN2_WINDOW_KERNEL_FF_PRESERVE\\RESULT.json",
+      "result_sha256": "dfa336c0fe8d81a9dfcc8576ec15920232adbc1e9e5fc97f2560f08a129bc88a"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3611,
+        "ff": 1176,
+        "bram36eq": 0.0,
+        "apm": 25.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.281,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2439
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2439
+          }
+        ]
+      },
+      "source_sha256": "cdbc153fb5b556cbc2ef57f1c8e801afa86c8919f24dbcc69afadc409b7dff3a",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142003_MARGIN2_WINDOW_LATE_STRIDE_KERNEL_LUT\\RESULT.json",
+      "result_sha256": "ff9bc4f70bb7ad62a3575267300b001b140c32036bf7f11e39d1b103c217d3f6"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3657,
+        "ff": 1183,
+        "bram36eq": 0.0,
+        "apm": 23.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.04,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2458
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2458
+          }
+        ]
+      },
+      "source_sha256": "7dcfe676901a4edf0b3d97ba3e2688064655f3140ab09b8df85bcd8c534ac431",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142206_MARGIN2_WINDOW_WRITE_COLUMN_CURSOR\\RESULT.json",
+      "result_sha256": "5677d7b2338dec82d564037104baaee9f442ccc8d22a59b3ca6885ec1f7bd6e6"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3526,
+        "ff": 1163,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.766,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2198
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2198
+          }
+        ]
+      },
+      "source_sha256": "4cd56425ee993ba6863a22c9a8d3f2da7def85af7ed1732e0cd4c7df4576bd61",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142505_MARGIN2_WINDOW_TILE_WRAP_FLAGS\\RESULT.json",
+      "result_sha256": "580ae9fe26f4da37519f236af25e8524a0331853fa75d2f13ddec71612d0d17d"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3532,
+        "ff": 1171,
+        "bram36eq": 0.0,
+        "apm": 21.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.344,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2208
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2208
+          }
+        ]
+      },
+      "source_sha256": "0272c6b5038d3b4cce98f2486148a21bfbc4e0a8c7af37cac879fa22083a59a7",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142708_MARGIN2_WINDOW_STICKY_ERROR_BANKS\\RESULT.json",
+      "result_sha256": "488529b9e843e3afb8545d9758dd7212340817fe5fe776eee4c92d5552f7308d"
+    },
+    {
+      "selected": false,
+      "decision": "reject_margin_below_requested_2ns",
+      "metrics": {
+        "lut": 3560,
+        "ff": 1169,
+        "bram36eq": 0.0,
+        "apm": 20.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 1.974,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ]
+      },
+      "source_sha256": "29c7a1ec2f8743f7c8c849e806e6b9ba96f9e809d74a8f4891a1b601449e2509",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142818_MARGIN2_WINDOW_STICKY_KERNEL_LUT\\RESULT.json",
+      "result_sha256": "034699d66dbbd12089114ed6bc62e46823046b2893a692c28c524ba8a15b34d2"
+    },
+    {
+      "selected": true,
+      "decision": "retain_synthesis_only_function_pending",
+      "metrics": {
+        "lut": 3549,
+        "ff": 1169,
+        "bram36eq": 0.0,
+        "apm": 20.0,
+        "setup": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 2.068,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ],
+        "hold": [
+          {
+            "launch_clock": "clk",
+            "capture_clock": "clk",
+            "wns_ns": 0.619,
+            "tns_ns": 0.0,
+            "failing_endpoints": 0,
+            "total_endpoints": 2191
+          }
+        ]
+      },
+      "source_sha256": "864f54c3fe1f7e779c65c6cdd5b6c9fc103eeb25bbffe7efdab1a32f4d0e9c94",
+      "result": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142918_MARGIN2_WINDOW_STICKY_KERNEL_RING\\RESULT.json",
+      "result_sha256": "39126d9135b1681c10594df753ef1e45ff59e41a70947f034185be52163dec32"
+    }
+  ],
+  "selected_bundle": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\P125_MARGIN2_SELECTED_20261027",
+  "selected_files_sha256": {
+    "rtl\\p125_graph74_ddr_view4.sv": "864f54c3fe1f7e779c65c6cdd5b6c9fc103eeb25bbffe7efdab1a32f4d0e9c94",
+    "rtl\\p125_graph74_retire.sv": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de",
+    "rtl\\p125_residual_ddr.sv": "c751cfbdd104138f6376cd02e3efb791cdb78502d364f0de9afcc84ffd92c6d5",
+    "rtl\\silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+    "standalone\\p125_residual_legacy_external.sv": "e14ab6e110ee04fdb2a2f7aa715e68473a08cde4748fe3eba21f97458220f9b5"
+  },
+  "accepted_functional_snapshot": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_123923_RETIRE_C02_FULL74_INPUT\\INPUT_MANIFEST.json",
+  "accepted_functional_snapshot_sha256": "61c22cc2c3336396ce03693d3d099f9e29bdc247f747dd8aa2cce855e2f1b54c",
+  "functional_validation": "not_run_by_user_instruction",
+  "full74": "not_run",
+  "promotion": false,
+  "parent_synthesis": "not_run",
+  "route": "not_run",
+  "cleanup": {
+    "bytes": 879164288,
+    "removed": [
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140241_MARGIN2_LEGACY_FINAL_REMAINING\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 49896721,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140241_MARGIN2_LEGACY_FINAL_REMAINING\\build\\prj_tasks\\syn_1\\synthesize\\p125_residual_legacy_external_syn.adf",
+        "bytes": 108074,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140241_MARGIN2_LEGACY_FINAL_REMAINING\\build\\prj_tasks\\syn_1\\synthesize\\p125_residual_legacy_external_syn.netlist",
+        "bytes": 273806,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140325_MARGIN2_WINDOW_WRITE_ROW_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 44588824,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140325_MARGIN2_WINDOW_WRITE_ROW_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 292229,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140325_MARGIN2_WINDOW_WRITE_ROW_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 777603,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140556_MARGIN2_WINDOW_ALL_ROWS_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 53593231,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140556_MARGIN2_WINDOW_ALL_ROWS_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 294949,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140556_MARGIN2_WINDOW_ALL_ROWS_SHIFTADD\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 779706,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140640_MARGIN2_WINDOW_ROWS_LANE_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 56032790,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140640_MARGIN2_WINDOW_ROWS_LANE_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 307003,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140640_MARGIN2_WINDOW_ROWS_LANE_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 809382,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140813_MARGIN2_WINDOW_ROWS_LANE_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 52190433,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140813_MARGIN2_WINDOW_ROWS_LANE_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 307008,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140813_MARGIN2_WINDOW_ROWS_LANE_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 810232,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140945_MARGIN2_WINDOW_ROW_TABLE\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 52901753,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140945_MARGIN2_WINDOW_ROW_TABLE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 311957,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140945_MARGIN2_WINDOW_ROW_TABLE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 833094,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141055_MARGIN2_WINDOW_ROW_TABLE_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 53453115,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141055_MARGIN2_WINDOW_ROW_TABLE_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 314992,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141055_MARGIN2_WINDOW_ROW_TABLE_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 848332,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141149_MARGIN2_WINDOW_ROW_TABLE_Y_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 40102844,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141149_MARGIN2_WINDOW_ROW_TABLE_Y_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 317258,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141149_MARGIN2_WINDOW_ROW_TABLE_Y_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 852403,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141417_MARGIN2_WINDOW_ITERATOR_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 55807804,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141417_MARGIN2_WINDOW_ITERATOR_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 317953,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141417_MARGIN2_WINDOW_ITERATOR_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 854650,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141551_MARGIN2_WINDOW_ROW_LIVE_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 56088656,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141551_MARGIN2_WINDOW_ROW_LIVE_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 318448,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141551_MARGIN2_WINDOW_ROW_LIVE_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 855684,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141716_MARGIN2_WINDOW_RING_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 58553984,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141716_MARGIN2_WINDOW_RING_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 317910,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141716_MARGIN2_WINDOW_RING_SELECT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 854984,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141840_MARGIN2_WINDOW_KERNEL_FF_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 41851982,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141840_MARGIN2_WINDOW_KERNEL_FF_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 317677,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_141840_MARGIN2_WINDOW_KERNEL_FF_PRESERVE\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 854930,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142003_MARGIN2_WINDOW_LATE_STRIDE_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 57789049,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142003_MARGIN2_WINDOW_LATE_STRIDE_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 327243,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142003_MARGIN2_WINDOW_LATE_STRIDE_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 889655,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142206_MARGIN2_WINDOW_WRITE_COLUMN_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 59960468,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142206_MARGIN2_WINDOW_WRITE_COLUMN_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 328596,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142206_MARGIN2_WINDOW_WRITE_COLUMN_CURSOR\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 886994,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142505_MARGIN2_WINDOW_TILE_WRAP_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 45567232,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142505_MARGIN2_WINDOW_TILE_WRAP_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 320630,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142505_MARGIN2_WINDOW_TILE_WRAP_FLAGS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 859763,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142708_MARGIN2_WINDOW_STICKY_ERROR_BANKS\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 40439485,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142708_MARGIN2_WINDOW_STICKY_ERROR_BANKS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 321169,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142708_MARGIN2_WINDOW_STICKY_ERROR_BANKS\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 860577,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142818_MARGIN2_WINDOW_STICKY_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\report_db",
+        "bytes": 41438413,
+        "files": 20,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142818_MARGIN2_WINDOW_STICKY_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.adf",
+        "bytes": 322604,
+        "files": 1,
+        "status": "removed"
+      },
+      {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_142818_MARGIN2_WINDOW_STICKY_KERNEL_LUT\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top_syn.netlist",
+        "bytes": 860009,
+        "files": 1,
+        "status": "removed"
+      }
+    ],
+    "selected_databases_retained": true
+  },
+  "limits": [
+    "No new functional or cycle-count claims. Old full74 scores do not qualify these changed sources.",
+    "Window sticky error causes are registered separately and reduced at the output; the combinational output reduction and all external interface paths are outside this no-I/O-delay local timing scope.",
+    "Window cached geometry/iterator predicates and descriptor lookahead require exact-cycle, backpressure, restart, error and boundary verification before reuse.",
+    "Legacy standalone CHUNK8192 includes both input modes; production parent ties cfg_stream low. Parent/composite has not been re-synthesized.",
+    "Legacy prior report nworst1, current nworst20: reporting depth differs; clocks, part, 4 threads, fanout64 and retiming match.",
+    "No fresh whole-NPU capacity, total resources or physical qualification."
+  ],
+  "next_gate": "User requested synthesis only. Await later functional-validation instruction; do not promote these sources into Job."
+}

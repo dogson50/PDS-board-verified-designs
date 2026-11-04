@@ -1,0 +1,215 @@
+{
+  "status": "pass_cycle_exact",
+  "candidate_sha256": "87c197380d70cc29719d6e33b641896e69d0638d57f5b1c170a9c4d93693affc",
+  "parent_sha256": "d26862a59eba53c236fda16cb8575ffc375fbf5004aa663d38c87f65ecb2cede",
+  "object_directory": "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486",
+  "runs": [
+    {
+      "top": "tb_arch45_nms_math",
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 3.1845215920000003,
+      "command": [
+        "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "--unroll-count",
+        "1",
+        "--output-split",
+        "10000",
+        "-CFLAGS",
+        "-O0",
+        "-j",
+        "4",
+        "--top-module",
+        "tb_arch45_nms_math",
+        "--Mdir",
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_arch45_nms_math",
+        "-o",
+        "sim",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/parent.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/bbl_npu_yolo_post_candidate.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_dfl16_pipeline.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_tile_ram128.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/tb_arch45_nms_math.sv"
+      ],
+      "log": "tb_arch45_nms_math_compile.log",
+      "sha256": "60db4921541bf88b69156d938dc713c837a109a9ca76f07b77f8cd9c6322d9c0"
+    },
+    {
+      "top": "tb_arch45_nms_math",
+      "stage": "simulation",
+      "exit_code": 0,
+      "seconds": 0.5216753409999999,
+      "command": [
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_arch45_nms_math/sim"
+      ],
+      "log": "tb_arch45_nms_math_simulation.log",
+      "sha256": "12376ca8696cf403aa6c55c6c2fdcb17469a5ac6c1cc301b59a9d5b9499581f2"
+    },
+    {
+      "top": "tb_ppa_nms_signature",
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 4.686675264,
+      "command": [
+        "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "--unroll-count",
+        "1",
+        "--output-split",
+        "10000",
+        "-CFLAGS",
+        "-O0",
+        "-j",
+        "4",
+        "--top-module",
+        "tb_ppa_nms_signature",
+        "--Mdir",
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_ppa_nms_signature",
+        "-o",
+        "sim",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/parent.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/bbl_npu_yolo_post_candidate.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_dfl16_pipeline.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_tile_ram128.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/tb_ppa_nms_signature.sv"
+      ],
+      "log": "tb_ppa_nms_signature_compile.log",
+      "sha256": "7da0012e42eed6afc62a6622c740f1804053d9ad3b8a4f777d0bdf998a6e5176"
+    },
+    {
+      "top": "tb_ppa_nms_signature",
+      "stage": "simulation",
+      "exit_code": 0,
+      "seconds": 3.279406517,
+      "command": [
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_ppa_nms_signature/sim"
+      ],
+      "log": "tb_ppa_nms_signature_simulation.log",
+      "sha256": "1a9f529d6369eba141f36feef0ad2fed87f99544313d2deffb82710367ee2655"
+    },
+    {
+      "top": "tb_post_config_address",
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 4.1860289019999986,
+      "command": [
+        "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "--unroll-count",
+        "1",
+        "--output-split",
+        "10000",
+        "-CFLAGS",
+        "-O0",
+        "-j",
+        "4",
+        "--top-module",
+        "tb_post_config_address",
+        "--Mdir",
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_post_config_address",
+        "-o",
+        "sim",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/parent.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/bbl_npu_yolo_post_candidate.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_dfl16_pipeline.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_tile_ram128.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/tb_post_config_address.sv"
+      ],
+      "log": "tb_post_config_address_compile.log",
+      "sha256": "43ac8ba8579a592cb2f3c5fb10c10282b01e32f536043307e4db689417f5ac79"
+    },
+    {
+      "top": "tb_post_config_address",
+      "stage": "simulation",
+      "exit_code": 0,
+      "seconds": 0.26913535299999936,
+      "command": [
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_post_config_address/sim"
+      ],
+      "log": "tb_post_config_address_simulation.log",
+      "sha256": "7125407a78e61b79216179f95bd88a9249dbd91775e9055ca1890b23ef4cef1e"
+    },
+    {
+      "top": "tb_post_dfl_geometry",
+      "stage": "compile",
+      "exit_code": 0,
+      "seconds": 4.284583251999997,
+      "command": [
+        "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+        "--binary",
+        "--timing",
+        "--assert",
+        "-Wno-fatal",
+        "--unroll-count",
+        "1",
+        "--output-split",
+        "10000",
+        "-CFLAGS",
+        "-O0",
+        "-j",
+        "4",
+        "--top-module",
+        "tb_post_dfl_geometry",
+        "--Mdir",
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_post_dfl_geometry",
+        "-o",
+        "sim",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/parent.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/bbl_npu_yolo_post_candidate.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_dfl16_pipeline.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/post_tile_ram128.sv",
+        "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/POST_NPU_CLOSURE_20261027/c10_geometry_precompute/directed/source/tb_post_dfl_geometry.sv"
+      ],
+      "log": "tb_post_dfl_geometry_compile.log",
+      "sha256": "a25ff14602a2c8787a9daddc44f8895411d93eea1bda51b1caab96e8fc208ca5"
+    },
+    {
+      "top": "tb_post_dfl_geometry",
+      "stage": "simulation",
+      "exit_code": 0,
+      "seconds": 0.6216955039999981,
+      "command": [
+        "/root/d750_p125/post_npu_c10_geometry_precompute_1793116486/tb_post_dfl_geometry/sim"
+      ],
+      "log": "tb_post_dfl_geometry_simulation.log",
+      "sha256": "0dddfeae6a589b0117e674e015736b07c8c78d2f7c8f34b073fbdd63481acc90"
+    }
+  ],
+  "sources_sha256": {
+    "source/bbl_npu_yolo_post_candidate.sv": "87c197380d70cc29719d6e33b641896e69d0638d57f5b1c170a9c4d93693affc",
+    "source/cy_exp.mem": "ce8bbed6e85f07b9573d4e6fb16a01e99d2e2d7a2f49908615dc05f3386cffa9",
+    "source/cy_sigmoid.mem": "dbbba4e87cbba8f478c7e3ad4807410afb8f305e051179fec4fbef07887917f8",
+    "source/parent.sv": "ce69eef8b1301b733d832660802cfa6d750d5a949475f462c716e761e851a315",
+    "source/post_dfl16_pipeline.sv": "98dda33ee30fb2ba537acb8fe3408970670ba8e214a6d0c75c05b55c16937377",
+    "source/post_tile_ram128.sv": "f4a74453d60b7610f508740443f6d7e857ebb372731b1f12a1f64b04a98a7175",
+    "source/runner.py": "afbf9ea223fd53ae01219134bb336e879586ba42ae95c4910d7ac27811260c04",
+    "source/tb_arch45_nms_math.sv": "6c16c72166abb222c429cfdb336745dc1c1abd8039561fc4cb0147224125bfcb",
+    "source/tb_post_config_address.sv": "d9ff38dc6972605cbe3bef34e2ddb7b6d2de6b0aef879b96c5741a9cff41d627",
+    "source/tb_post_dfl_geometry.sv": "26b0e67b2a361d9fa3c2b7c21b785062637e638e6e57160ade2f0579639abcf0",
+    "source/tb_ppa_nms_signature.sv": "c0be22de0e45fd917aba9f42d523e1ecb6c409532623f07cdcf04e738797850a"
+  },
+  "scope": "Actual current parent/candidate; bounded NMS arithmetic, backpressure and reset; seeded real NMS insertion ports and all37 defined MMIO registers every cycle; independent FNV32 product and admitted-anchor signature. Full74 remains separate.",
+  "summaries": [
+    "PASS ARCH45_NMS_MATH cycles=40000 accepted=20235 retired=20216 stalls=15358 resets=10 arithmetic=381920 thresholds=81920",
+    "PASS PPA_NMS_SIGNATURE cases=24 cycles=57836 mmio_checks=2139932 warm_cycles=543 skip_cycles=883 pair_cycles=55656 insert_writes=1521 held_done=161 no_reset_cases=22 reset_in_warm=1 parent_cycle_lockstep=1 independent_signature=1",
+    "PASS POST_CONFIG_ADDRESS checks=240000 writes=3205 busy_blocked=1071 resets=11 geometry_checks=0",
+    "PASS POST_DFL_GEOMETRY points=10000 returns=40000 invalid_gaps=10191 resets=625 original_capture_edge=1"
+  ],
+  "arbitrary_signature_cases": 500000,
+  "executed_test_modules": [
+    "tb_arch45_nms_math",
+    "tb_ppa_nms_signature",
+    "tb_post_config_address",
+    "tb_post_dfl_geometry"
+  ]
+}

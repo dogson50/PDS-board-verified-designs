@@ -1,0 +1,421 @@
+{
+  "status": "PASS_CPU_CLASS_CONFIDENCE_LABELS_ON_BOARD",
+  "date_local": "2026-11-04",
+  "selected_firmware": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P271_CPU_DETECTION_LABELS_R1\\build_r4\\FREERTOS.BIN",
+  "selected_firmware_sha256": "899342223171d17eadc6a660263838fc83ca51122b38c32a15c821e364e32552",
+  "previous_r8_preserved": true,
+  "local_verification": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P271_CPU_DETECTION_LABELS_R1\\local_r4\\RESULT.json",
+  "local_verification_sha256": "5a926cb7d0a8b0d244d879f34ed9e6678e51bc4d252507df2e14ba7bb07476a8",
+  "build_manifest_sha256": "8a1027546e9d32f5ae163af8631fcfd9a932083ac24d0460859c0cc7b94894f1",
+  "bitstream_sha256": "e150dc5b194721b997bbab0928aa8b5768a215725f185b2727ed959d9d293d36",
+  "rtl_changed": false,
+  "cpu_rtl_changed": false,
+  "bitstream_changed": false,
+  "flash_written": false,
+  "sd_written": false,
+  "frozen_rtl": {
+    "snapshot/npu_c10/p125_camera_reader.sv": "f64e316b7b4d7c36c20fc5693db2c380c46a3dcf2901ca88bfd588e7a69d2440",
+    "snapshot/source/colorbar2hdmi_ddr_test.sv": "fcc38be907c29d69324e86245b6401994e6c78f68596ecf199af93215c062fb7",
+    "snapshot/npu_c10/p125_hdmi_bbox_overlay.sv": "97f6af36b33e654588a11126f4d1aa8ddd77214bb3e7057486eac1cd6191f9c4"
+  },
+  "user_visual_confirmation": "Class/confidence clear and correctly positioned; reduced-refresh text has no flicker and looks good. User reports box flicker.",
+  "renderer": {
+    "max_labels": 8,
+    "classes": 80,
+    "score_format": "Q16 rounded percent",
+    "bank_rotation_delay_ms": 8,
+    "npu_input_rows_unchanged": true,
+    "method": "Only odd physical RGB565 rows; whole cache lines; three banks; FENCE.I publish",
+    "synchronous_renderer_in_npu_service": false
+  },
+  "performance": {
+    "definition": "CPU frame start to overlay MMIO commit; FPS includes scheduling gaps; excludes physical scanout and asynchronous text drawing completion",
+    "source": "Same selected firmware; sequential live-camera ON/OFF/ON windows, not an identical frozen-image benchmark",
+    "on_initial": {
+      "state": 1,
+      "error": 0,
+      "weights": 6630912,
+      "load_ms": 11143,
+      "config_us": 12955,
+      "samples": 208,
+      "hw_cycles": 5575553,
+      "hw_us": 55755,
+      "e_us": 55978,
+      "mean_us": 55994,
+      "min_us": 55198,
+      "max_us": 56761,
+      "fps_milli": 17747,
+      "cpu_cycles_hi": 0,
+      "cpu_cycles_lo": 6997344,
+      "detections": 2,
+      "boxes": 2,
+      "video_error": 0,
+      "irq": 209,
+      "labels": 1,
+      "label_refreshes": 1424,
+      "label_max_us": 2229
+    },
+    "off": {
+      "state": 1,
+      "error": 0,
+      "weights": 6630912,
+      "load_ms": 11143,
+      "config_us": 12955,
+      "samples": 208,
+      "hw_cycles": 5507509,
+      "hw_us": 55075,
+      "e_us": 55989,
+      "mean_us": 55942,
+      "min_us": 55132,
+      "max_us": 55992,
+      "fps_milli": 17767,
+      "cpu_cycles_hi": 0,
+      "cpu_cycles_lo": 6998625,
+      "detections": 2,
+      "boxes": 2,
+      "video_error": 0,
+      "irq": 815,
+      "labels": 0,
+      "label_refreshes": 4514,
+      "label_max_us": 3908
+    },
+    "on_final": {
+      "state": 1,
+      "error": 0,
+      "weights": 6630912,
+      "load_ms": 11143,
+      "config_us": 12955,
+      "samples": 352,
+      "hw_cycles": 5546228,
+      "hw_us": 55462,
+      "e_us": 55980,
+      "mean_us": 55999,
+      "min_us": 55452,
+      "max_us": 56977,
+      "fps_milli": 17741,
+      "cpu_cycles_hi": 0,
+      "cpu_cycles_lo": 6997577,
+      "detections": 1,
+      "boxes": 1,
+      "video_error": 0,
+      "irq": 1496,
+      "labels": 1,
+      "label_refreshes": 7167,
+      "label_max_us": 3908
+    },
+    "on_initial_fps": 17.747,
+    "off_fps": 17.767,
+    "on_final_fps": 17.741,
+    "final_fps_reduction_percent": 0.1463387178476938,
+    "final_mean_latency_increase_us": 57,
+    "original_1ms_on": {
+      "state": 1,
+      "error": 0,
+      "weights": 6630912,
+      "load_ms": 11144,
+      "config_us": 12949,
+      "samples": 128,
+      "hw_cycles": 5760416,
+      "hw_us": 57604,
+      "e_us": 57972,
+      "mean_us": 58152,
+      "min_us": 55151,
+      "max_us": 59240,
+      "fps_milli": 17096,
+      "cpu_cycles_hi": 0,
+      "cpu_cycles_lo": 7246592,
+      "detections": 3,
+      "boxes": 3,
+      "video_error": 0,
+      "irq": 129,
+      "labels": 1,
+      "label_refreshes": 4821,
+      "label_max_us": 3461
+    },
+    "intermediate_4ms_on": {
+      "state": 1,
+      "error": 0,
+      "weights": 6630912,
+      "load_ms": 11143,
+      "config_us": 12939,
+      "samples": 160,
+      "hw_cycles": 5616253,
+      "hw_us": 56162,
+      "e_us": 56977,
+      "mean_us": 56910,
+      "min_us": 55283,
+      "max_us": 57240,
+      "fps_milli": 17465,
+      "cpu_cycles_hi": 0,
+      "cpu_cycles_lo": 7122204,
+      "detections": 2,
+      "boxes": 2,
+      "video_error": 0,
+      "irq": 161,
+      "labels": 1,
+      "label_refreshes": 1953,
+      "label_max_us": 3532
+    }
+  },
+  "box_observation": {
+    "duration_seconds": 16,
+    "polling_interval_seconds": 1,
+    "detections": [
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 84,
+        "x0": 34,
+        "y0": 0,
+        "x1": 1096,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 80,
+        "x0": 40,
+        "y0": 2,
+        "x1": 1096,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 85,
+        "x0": 40,
+        "y0": 4,
+        "x1": 1114,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 20,
+        "y0": 0,
+        "x1": 1174,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 85,
+        "x0": 64,
+        "y0": 2,
+        "x1": 1106,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 88,
+        "x0": 34,
+        "y0": 0,
+        "x1": 1108,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 89,
+        "x0": 20,
+        "y0": 0,
+        "x1": 1108,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 20,
+        "y0": 0,
+        "x1": 1106,
+        "y1": 712
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 20,
+        "y0": 0,
+        "x1": 1122,
+        "y1": 708
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 18,
+        "y0": 0,
+        "x1": 1126,
+        "y1": 712
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 22,
+        "y0": 4,
+        "x1": 1152,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 89,
+        "x0": 24,
+        "y0": 4,
+        "x1": 1142,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 87,
+        "x0": 24,
+        "y0": 2,
+        "x1": 1112,
+        "y1": 712
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 85,
+        "x0": 22,
+        "y0": 4,
+        "x1": 1130,
+        "y1": 712
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 88,
+        "x0": 38,
+        "y0": 0,
+        "x1": 1116,
+        "y1": 710
+      },
+      {
+        "slot": 0,
+        "class": 0,
+        "percent": 90,
+        "x0": 62,
+        "y0": 0,
+        "x1": 1120,
+        "y1": 710
+      }
+    ],
+    "overlay_update": "Pending/active lists; active list swaps on VS; BEGIN clears pending list only",
+    "interpretation": "Stop/start during A/B tests intentionally cleared boxes. Continuous-run sampled coordinates vary. No per-frame dropout proof or temporal stabilization claimed."
+  },
+  "final_state": "Selected R4 continuous NPU inference with labels enabled; original camera unchanged; UART released",
+  "sessions": {
+    "detection_labels_pre_stop_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_pre_stop_r1",
+      "uart_sha256": "bff69f7d82abd729fe62fe59f9ac61d6eb484fe779f1f3507f07e5ed6b91cfde",
+      "result_sha256": "ee9e3ad93f9f109c7dc11a6b31103269eafd066f24933930b034e3a34264a9b6"
+    },
+    "detection_labels_download_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_download_r1",
+      "uart_sha256": "29d6f3cc9b00b80d0f231d96dc4a370c47892086e76617833aa2a05522494e2a",
+      "result_sha256": "56ce7c2bd12801bcd65f91b3be41eb359014661e6034a98d17d079d7c81ae88e"
+    },
+    "detection_labels_on_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_on_r1",
+      "uart_sha256": "fab48bf114288811021886094e1673e6c89e0041b5f6346865c65fe6dd17557c",
+      "result_sha256": "8087f4a7f12e587285be1393580655e39a6f1f283718484e0bbff9ec3044a97f"
+    },
+    "detection_labels_stop_on_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_stop_on_r1",
+      "uart_sha256": "bb9e5b68fb9058a82029cfd89175b100dd33d07c343e0df59998772d059f0c9e",
+      "result_sha256": "1188fb08c4a2027b9e6eae3dd38bc1974fc0a08442d96cd1320a99ad718aff35"
+    },
+    "detection_labels_disable_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_disable_r1",
+      "uart_sha256": "367f02322dfc45d9667fce08ba717844223865d157369bf1647341913dd7da72",
+      "result_sha256": "410b171bb9ea4712aa8cd261b5c513d5617eee559bdaa3905935505ce655e3e0"
+    },
+    "detection_labels_off_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_off_r1",
+      "uart_sha256": "0f1bf377c71f7e334f0b38476d3c46a7485a9f0c27038a032f29089727273ccd",
+      "result_sha256": "f6eadcfd69c9cecae673ec7e7a55879032cc8c833007c17cb42d500d818353d2"
+    },
+    "detection_labels_r2_stop_off": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_r2_stop_off",
+      "uart_sha256": "2138edc1695fe41523ee283ab27dbd4613288cb8fce2d3448278090327050806",
+      "result_sha256": "d6b78544359193d1b971a45b2b922de5fa87c5ae825df68aac510125cf25de5d"
+    },
+    "detection_labels_download_r3": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_download_r3",
+      "uart_sha256": "74f897995e64ab936f2522ff1f2f47f9318eb28f0b2651b03e986b96d91127b6",
+      "result_sha256": "37f201ad0c505794f0667a843d3cb2ed7bd1a915f1cdad9dd796830fd5f88042"
+    },
+    "detection_labels_on_r3": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_on_r3",
+      "uart_sha256": "45eea02bf5c24f92986b0cc547ba35c6a245b452da8423a1d80b267d7e13563c",
+      "result_sha256": "f5a39888ac8addd5fcc01f369f405578e41146c497234a84f720832f3bb6a6fd"
+    },
+    "detection_labels_stop_r3": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_stop_r3",
+      "uart_sha256": "a2c0fb048dd9faa3d0f357df518ebea41d45e4ad6d5a3274b2d971b8bc2efdfd",
+      "result_sha256": "347ddcd88c6f9de5368cc2b47f30823c7a7546c673bacf5300958bf8864c9729"
+    },
+    "detection_labels_download_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_download_r4",
+      "uart_sha256": "768ebca849715307d257dec79c921944bab1b18d82301a43b1edf1e31779d96c",
+      "result_sha256": "eb5bc2083a3ae8dd2542185e8797e091053221a6c7b1a0e7d984b70eafa00b92"
+    },
+    "detection_labels_on_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_on_r4",
+      "uart_sha256": "2aefc88049f80a96e571d04e2ccc27d5f7303ebb48644c6008130e74ba2b0648",
+      "result_sha256": "823705acaa6f6a5834a470fdd6d75842a90c8274667535606a9d872b2b40c976"
+    },
+    "detection_labels_stop_on_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_stop_on_r4",
+      "uart_sha256": "af75b181ea2c7b38445da542c0fe86c9717747e13e167cf0bedf4368628074bf",
+      "result_sha256": "c2a17169aaf9622fcdd0113a300451a0426459f10e8b9a4636510f9ab09e6f51"
+    },
+    "detection_labels_disable_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_disable_r4",
+      "uart_sha256": "bcd0305cce9efaaf23f87fb357b4b5c45a18cc646b7445380e126279a82da5bc",
+      "result_sha256": "112559a7ab623ac2745b004c7b63d868a4a312017b148c63df0c7414ca26b915"
+    },
+    "detection_labels_off_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_off_r4",
+      "uart_sha256": "6bc82c6d7512b5ec040fe7e18e28200a4a68a12faffea20b538685092bfd5d3f",
+      "result_sha256": "8ea6a9671b69583b03c68e982e3c515b2d0b0ce1df8578170f783eed8ce9633c"
+    },
+    "detection_labels_stop_off_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_stop_off_r4",
+      "uart_sha256": "eabbe5cb4ed10e823ad8e82069ceeefafc73850ac2841fcba1c3c4b541d65c5f",
+      "result_sha256": "14f39aec9b062177ed3840f4aade4281cfd4990c1996f6c35fa4bd66f197c3df"
+    },
+    "detection_labels_enable_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_enable_r4",
+      "uart_sha256": "8daa9bcf31eff7710e44510ea04707863e3d282d1927fd984dad73bbbfa0226c",
+      "result_sha256": "28ca9f2ebaf7e48c1052f07624a1daca54ab20a10d64dd58cde2433c01fc9728"
+    },
+    "detection_labels_final_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_final_r4",
+      "uart_sha256": "5583655bc4c7f20b5dab71a16d97e1e5ce2193d3b9ed3c200e2ee4da27c91b78",
+      "result_sha256": "ddf2866f6fffe59c575bff2b6049154dcae5fa2c089602eb6b2591f4be5cac00"
+    },
+    "detection_labels_box_observe_r4": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\detection_labels_box_observe_r4",
+      "uart_sha256": "632de781371562563264527620a97e59f71a1db6983139c5936e9080af2394cd",
+      "result_sha256": "0415341755f43f7e5c0cc185952cccd141cd6693ad28dd9d6733ba7075f11566"
+    }
+  },
+  "limitations": [
+    "COCO80 object detector; not a face-trained model.",
+    "No board numeric-accuracy comparison to a software inference oracle.",
+    "Live scene and number of detections vary; no zero-overhead claim.",
+    "Odd-row text is interlaced; video frame writes can overwrite labels between software refreshes.",
+    "Labels and hardware rectangles are updated asynchronously.",
+    "No temporal box matching, smoothing or missed-detection hold is enabled.",
+    "label_max_us includes preemption; it is not uninterrupted CPU drawing time.",
+    "Firmware is a volatile UART download; SD autoboot firmware was not replaced."
+  ],
+  "selected_snapshot": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P271_CPU_DETECTION_LABELS_R1\\selected_r4"
+}

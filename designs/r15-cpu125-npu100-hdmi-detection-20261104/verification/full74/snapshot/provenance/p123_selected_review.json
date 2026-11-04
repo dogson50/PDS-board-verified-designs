@@ -1,0 +1,3420 @@
+{
+  "timestamp": "2026-11-02T17:36:40.590471+08:00",
+  "decision": "retain_local_pending_combination_full74_and_ancestor_timing",
+  "metrics": {
+    "baseline": {
+      "lut": 4732,
+      "ff": 4712,
+      "bram36eq": 6.5,
+      "apm": 13.0,
+      "setup": [
+        {
+          "launch_clock": "clk",
+          "capture_clock": "clk",
+          "wns_ns": -0.04,
+          "tns_ns": -1.92,
+          "failing_endpoints": 48,
+          "total_endpoints": 8379
+        }
+      ],
+      "hold": [
+        {
+          "launch_clock": "clk",
+          "capture_clock": "clk",
+          "wns_ns": 0.421,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 8379
+        }
+      ]
+    },
+    "prepared": {
+      "lut": 4793,
+      "ff": 4869,
+      "bram36eq": 6.5,
+      "apm": 8.0,
+      "setup": [
+        {
+          "launch_clock": "clk",
+          "capture_clock": "clk",
+          "wns_ns": 1.206,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 8636
+        }
+      ],
+      "hold": [
+        {
+          "launch_clock": "clk",
+          "capture_clock": "clk",
+          "wns_ns": 0.421,
+          "tns_ns": 0.0,
+          "failing_endpoints": 0,
+          "total_endpoints": 8636
+        }
+      ]
+    }
+  },
+  "resource_delta": {
+    "lut": 61,
+    "ff": 157,
+    "bram36eq": 0.0,
+    "apm": -5.0
+  },
+  "gates": {
+    "function_public_cycles_and_records": true,
+    "real_RTL_mutant_detected": true,
+    "setup_floor": true,
+    "setup_nonregression": true,
+    "zero_setup_failures": true,
+    "hold_nonregression": true,
+    "BRAM_nonincrease": true,
+    "APM_nonincrease": true,
+    "small_local_resource_increase": true
+  },
+  "directed_path_audit": {
+    "baseline": {
+      "first_setup": {
+        "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+        "end": "dut/N1642/Z[8] (GTP_APM_E2)",
+        "type": "max (slow corner)",
+        "levels": 8,
+        "status": "VIOLATED",
+        "slack_ns": -0.04
+      },
+      "printed_paths": [
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[10] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[11] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[12] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[13] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[14] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[15] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[16] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[17] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[18] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[19] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[20] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[21] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[22] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[23] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[24] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[25] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[26] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[27] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[28] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[29] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[30] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1642/Z[31] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[10] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[11] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[12] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[13] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[14] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[15] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[16] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[17] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[18] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[19] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[20] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[21] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[22] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[23] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[24] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[25] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[26] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[27] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[28] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[29] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[30] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1650/Z[31] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "VIOLATED",
+          "slack_ns": -0.04
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[10] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[11] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[12] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[13] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[14] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[15] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[16] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[17] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[18] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[19] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[20] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[21] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[22] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[23] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[24] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[25] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[26] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[27] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[28] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[29] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[30] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1646/Z[31] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[10] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[11] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[12] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[13] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[14] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[15] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[16] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[17] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[18] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[19] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[20] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[21] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[22] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[23] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[24] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[25] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[26] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[27] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[28] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[29] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[30] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/N1654/Z[31] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 0.271
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[29]/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 16,
+          "status": "MET",
+          "slack_ns": 0.498
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[28]/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 16,
+          "status": "MET",
+          "slack_ns": 0.52
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[27]/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 15,
+          "status": "MET",
+          "slack_ns": 0.542
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[26]/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 15,
+          "status": "MET",
+          "slack_ns": 0.564
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[0]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[1]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[2]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[3]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[4]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[5]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[6]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[7]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[8]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[9]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[10]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[11]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[12]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[13]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[14]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[15]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[16]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[17]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[18]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[19]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[20]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[21]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[22]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[23]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[24]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[25]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[26]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[27]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[28]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[29]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[30]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[31]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[32]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[33]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[34]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[35]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[36]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[37]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[38]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[39]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[40]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[41]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[42]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[43]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[44]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[45]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[46]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[47]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[48]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[49]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[50]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[51]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[52]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[53]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[54]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[55]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[56]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[57]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[58]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[59]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[60]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[61]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[62]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[63]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[64]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[65]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[66]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[67]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[68]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[69]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[70]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[71]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[72]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[73]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[74]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[75]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[76]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[77]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[78]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[79]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[80]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[81]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[82]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[83]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[84]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[85]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[86]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[87]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[88]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[89]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[90]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[91]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[92]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[93]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[94]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[95]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/write_low_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI1[0] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[1]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI1[1] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[2]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI2[0] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[3]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI2[1] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        }
+      ],
+      "snr": {
+        "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\baseline\\build\\prj_tasks\\syn_1\\synthesize\\p121_post_external_context.snr",
+        "sha256": "32b60fb886a283cd43e0888f581f31a55a6b7bf5886b2de093a48d73d8ca6b80"
+      },
+      "all_constraints_met": false,
+      "single_corner": true
+    },
+    "prepared": {
+      "first_setup": {
+        "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+        "end": "dut/point_anchor_r[0]_ret/D (GTP_DFF_CE)",
+        "type": "max (slow corner)",
+        "levels": 5,
+        "status": "MET",
+        "slack_ns": 1.206
+      },
+      "printed_paths": [
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[0]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[1]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[2]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[2]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[3]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[3]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[4]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[4]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[5]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[5]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[6]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[6]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[7]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[7]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[8]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[8]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[9]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[9]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[10]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[10]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[11]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[11]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[12]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[12]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[13]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[13]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[14]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[14]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[15]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[15]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[28]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[29]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.206
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[1]_ret_2/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[16]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[17]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[18]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[19]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[20]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[21]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[22]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[23]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[24]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[25]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[26]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/point_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/point_anchor_r[27]_ret/D (GTP_DFF_CE)",
+          "type": "max (slow corner)",
+          "levels": 5,
+          "status": "MET",
+          "slack_ns": 1.258
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[0] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[1] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[2] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[3] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[4] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[5] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[6] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[7] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N746/X[10] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[0] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 1.676
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_cand_primary/large_storage.impl/mem_0/CEB (GTP_DRM36K_E1)",
+          "type": "max (slow corner)",
+          "levels": 9,
+          "status": "MET",
+          "slack_ns": 1.963
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_cand_primary/large_storage.impl/mem_1/CEB (GTP_DRM18K_E1)",
+          "type": "max (slow corner)",
+          "levels": 9,
+          "status": "MET",
+          "slack_ns": 1.963
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[0]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[1]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[2]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[3]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[4]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[5]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[6]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[7]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[8]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[9]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[10]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[11]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[12]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[13]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[14]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/nms_pairs_r[15]/R (GTP_DFF_RE)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 1.982
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[23] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 12,
+          "status": "MET",
+          "slack_ns": 2.036
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[24] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 12,
+          "status": "MET",
+          "slack_ns": 2.036
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.066
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[8] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 2.088
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[22] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 12,
+          "status": "MET",
+          "slack_ns": 2.11
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[7] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 2.11
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[21] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 11,
+          "status": "MET",
+          "slack_ns": 2.132
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[6] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 2.132
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[20] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 11,
+          "status": "MET",
+          "slack_ns": 2.154
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[5] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 7,
+          "status": "MET",
+          "slack_ns": 2.154
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[19] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 11,
+          "status": "MET",
+          "slack_ns": 2.176
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[4] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 6,
+          "status": "MET",
+          "slack_ns": 2.176
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[1] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.177
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[3] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.177
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[5] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.177
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[7] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.177
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[9] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.177
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[18] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 11,
+          "status": "MET",
+          "slack_ns": 2.198
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[3] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 6,
+          "status": "MET",
+          "slack_ns": 2.198
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[17] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 10,
+          "status": "MET",
+          "slack_ns": 2.22
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/N2167/X[2] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 6,
+          "status": "MET",
+          "slack_ns": 2.22
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[16] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 10,
+          "status": "MET",
+          "slack_ns": 2.242
+        },
+        {
+          "start": "dut/dfl_shared/tags_r[20][2]/CLK (GTP_DFF)",
+          "end": "dut/N814/X[15] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 10,
+          "status": "MET",
+          "slack_ns": 2.264
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[0] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.293
+        },
+        {
+          "start": "dut/u_cand_primary/large_storage.impl/mem_0/CLKB (GTP_DRM36K_E1)",
+          "end": "dut/u_nms_prefix_elastic/N91/X[2] (GTP_APM_E2)",
+          "type": "max (slow corner)",
+          "levels": 8,
+          "status": "MET",
+          "slack_ns": 2.293
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[0]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[1]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_0_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[2]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[3]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[4]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_3_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[5]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[6]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[7]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_6_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[8]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[9]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[10]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_9_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[11]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[12]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[13]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_12_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[14]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[15]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[16]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_15_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[17]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[18]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[19]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_18_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[20]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[21]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[22]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_21_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[23]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[24]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[25]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_24_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[26]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[27]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[28]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_27_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[29]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[30]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[31]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_30_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[32]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[33]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[34]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_33_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[35]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[36]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[37]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_36_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[38]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[39]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[40]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_39_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[41]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[42]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[43]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_42_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[44]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[45]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[46]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_45_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[47]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[48]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[49]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_48_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[50]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[51]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[52]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_51_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[53]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[54]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[55]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_54_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[56]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[57]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[58]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_57_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[59]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[60]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[61]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_60_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[62]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[63]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[64]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_63_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[65]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[66]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[67]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_66_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[68]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[69]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[70]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_69_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[71]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[72]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[73]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_72_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[74]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[75]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[76]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_75_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[77]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[78]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[79]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_78_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[80]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[81]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[82]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_81_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[83]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[84]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[85]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_84_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[86]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[87]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[88]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_87_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[89]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[90]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[91]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_90_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[92]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[93]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[94]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/u_det_mmio/small_storage.impl/mem_93_x1x4/WCLK (GTP_RAM64X1X4)",
+          "end": "dut/u_det_mmio/small_storage.impl/mem_doreg[95]/D (GTP_DFF_E)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.421
+        },
+        {
+          "start": "dut/write_low_r[0]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI1[0] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[1]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI1[1] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[2]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI2[0] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        },
+        {
+          "start": "dut/write_low_r[3]/CLK (GTP_DFF_CE)",
+          "end": "dut/box_ram0/mem_0_x2x4/DI2[1] (GTP_RAM32X2X4)",
+          "type": "min (slow corner)",
+          "levels": 0,
+          "status": "MET",
+          "slack_ns": 0.428
+        }
+      ],
+      "snr": {
+        "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\prepared\\build\\prj_tasks\\syn_1\\synthesize\\p121_post_external_context.snr",
+        "sha256": "1ea28b1a19ba27daa8f03199825512fa332bd054a9b5aeb7c2ea727e58098694"
+      },
+      "all_constraints_met": true,
+      "single_corner": true
+    }
+  },
+  "cycle_observations": {
+    "baseline": [
+      {
+        "seed": 1,
+        "jobs": [
+          "POST_RESOURCE_JOB mode=0 points=1200 candidates=0 top=0 elapsed=24676",
+          "POST_RESOURCE_JOB mode=1 points=1728 candidates=1728 top=300 elapsed=38167",
+          "POST_RESOURCE_JOB mode=2 points=4800 candidates=4800 top=300 elapsed=161221",
+          "POST_RESOURCE_JOB mode=3 points=1200 candidates=1200 top=300 elapsed=26924",
+          "POST_RESOURCE_JOB mode=4 points=1200 candidates=1200 top=300 elapsed=70714"
+        ],
+        "public_exact": [
+          "PASS POST_RESOURCE_PUBLIC_EXACT completed=5 accepted=6 record_fields=10920 checks=335973 points=10128 error_beats=300 resets=2"
+        ]
+      },
+      {
+        "seed": 171,
+        "jobs": [
+          "POST_RESOURCE_JOB mode=0 points=1200 candidates=0 top=0 elapsed=24676",
+          "POST_RESOURCE_JOB mode=1 points=1728 candidates=1728 top=300 elapsed=38167",
+          "POST_RESOURCE_JOB mode=2 points=4800 candidates=4800 top=300 elapsed=160955",
+          "POST_RESOURCE_JOB mode=3 points=1200 candidates=1200 top=300 elapsed=26924",
+          "POST_RESOURCE_JOB mode=4 points=1200 candidates=1200 top=300 elapsed=70715"
+        ],
+        "public_exact": [
+          "PASS POST_RESOURCE_PUBLIC_EXACT completed=5 accepted=6 record_fields=10920 checks=335708 points=10128 error_beats=300 resets=2"
+        ]
+      }
+    ],
+    "prepared": [
+      {
+        "seed": 1,
+        "jobs": [
+          "POST_RESOURCE_JOB mode=0 points=1200 candidates=0 top=0 elapsed=24676",
+          "POST_RESOURCE_JOB mode=1 points=1728 candidates=1728 top=300 elapsed=38167",
+          "POST_RESOURCE_JOB mode=2 points=4800 candidates=4800 top=300 elapsed=161221",
+          "POST_RESOURCE_JOB mode=3 points=1200 candidates=1200 top=300 elapsed=26924",
+          "POST_RESOURCE_JOB mode=4 points=1200 candidates=1200 top=300 elapsed=70714"
+        ],
+        "public_exact": [
+          "PASS POST_RESOURCE_PUBLIC_EXACT completed=5 accepted=6 record_fields=10920 checks=335973 points=10128 error_beats=300 resets=2"
+        ]
+      },
+      {
+        "seed": 171,
+        "jobs": [
+          "POST_RESOURCE_JOB mode=0 points=1200 candidates=0 top=0 elapsed=24676",
+          "POST_RESOURCE_JOB mode=1 points=1728 candidates=1728 top=300 elapsed=38167",
+          "POST_RESOURCE_JOB mode=2 points=4800 candidates=4800 top=300 elapsed=160955",
+          "POST_RESOURCE_JOB mode=3 points=1200 candidates=1200 top=300 elapsed=26924",
+          "POST_RESOURCE_JOB mode=4 points=1200 candidates=1200 top=300 elapsed=70715"
+        ],
+        "public_exact": [
+          "PASS POST_RESOURCE_PUBLIC_EXACT completed=5 accepted=6 record_fields=10920 checks=335708 points=10128 error_beats=300 resets=2"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\baseline\\INPUT_MANIFEST.json",
+      "sha256": "f7f565e941738b462d240e7ab83c6776ed32da4cb5a5428f640fdf23a01064a0"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\baseline\\FUNCTION_RESULT.json",
+      "sha256": "c45b89b34cbad58d33f47029b783e785705768be6a31efe8c8ed20621ab613dd"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\baseline\\RESULT.json",
+      "sha256": "4291411a738217e339fbe6012c58cfad77b18f2ea1bcf260f584ba434de384f6"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\prepared\\INPUT_MANIFEST.json",
+      "sha256": "0d6f826a2dc73c6f14920b6ab9c55caf0876d4548eed3a592c2690bd395ed3f5"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\prepared\\FUNCTION_RESULT.json",
+      "sha256": "7356b9edb6b26d208a65fdd8b2044b2fa18780455e3e43d5c82d8eede27ee3c5"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\prepared\\RESULT.json",
+      "sha256": "df460092a8756564a8ba3815fae90737d6030468201679c04b1d95e8eebd55fb"
+    },
+    {
+      "path": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P121_POST_COORDINATES_R3\\prepared\\NEGATIVE_RESULT.json",
+      "sha256": "41f4986d2947c9ecc58a33ff08c2d2d8f6434cd3015d0e3cc0b90b1ccb01a6a2"
+    }
+  ],
+  "quick_synthesis_threads": 4,
+  "stage": "post_synthesis_standalone_external_page",
+  "simulation_parameters": {
+    "EXTERNAL_CAND_MMIO": 1
+  },
+  "CPU_frozen": true,
+  "full74": false,
+  "integrated_NPU_synthesis": false,
+  "system_synthesis": false,
+  "physical": false,
+  "physical_congestion_improvement_verified": false,
+  "promoted": false,
+  "local_IO": "436 dynamic standalone ports exceed package pins; this is a synthesis screen, not a pin-assigned physical design.",
+  "timing_scope": "Single slow corner standalone clk100 screen; not integrated or routed timing closure.",
+  "history": {
+    "R1": "Candidate numeric gate rejected unsigned extension of a negative coefficient.",
+    "R2": "Not executed; wrapper prepared, then superseded by signed-product correction.",
+    "R3": "Explicit external-page wrapper and isolated signed product pass."
+  }
+}

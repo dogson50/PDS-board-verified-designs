@@ -1,0 +1,103 @@
+{
+  "mapped_pairs": [
+    {
+      "first": {
+        "instance": "ui_phase[0]",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "ui_phase[0]",
+          "C": "\\chain_writer/acknowledgments/u_fifo/wr_rst_n_inv_1",
+          "CLK": "nt_ui_clk",
+          "D": "generic_desired"
+        }
+      },
+      "second": {
+        "instance": "ui_phase[1]",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "ui_phase[1]",
+          "C": "\\chain_writer/acknowledgments/u_fifo/wr_rst_n_inv_1",
+          "CLK": "nt_ui_clk",
+          "D": "ui_phase[0]"
+        }
+      },
+      "private_first_stage": true
+    },
+    {
+      "first": {
+        "instance": "npu_phase_ack[0]",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "npu_phase_ack[0]",
+          "C": "\\chain31/mirror31/rst_n_inv_1",
+          "CLK": "nt_clk",
+          "D": "ui_phase[1]"
+        }
+      },
+      "second": {
+        "instance": "npu_phase_ack[1]",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "npu_phase_ack[1]",
+          "C": "\\chain31/mirror31/rst_n_inv_1",
+          "CLK": "nt_clk",
+          "D": "npu_phase_ack[0]"
+        }
+      },
+      "private_first_stage": true
+    },
+    {
+      "first": {
+        "instance": "sw_error_meta_vname",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "sw_error_meta",
+          "C": "\\chain31/mirror31/rst_n_inv_1",
+          "CLK": "nt_clk",
+          "D": "sw_physical_error_ui"
+        }
+      },
+      "second": {
+        "instance": "sw_error_sync",
+        "primitive": "GTP_DFF_C",
+        "attributes": "(* PAP_ASYNC_REG=\"TRUE\", PAP_PRESERVE=\"TRUE\" *)    ",
+        "parameters": " .GRS_EN(\"TRUE\"), .INIT(1'b0)",
+        "pins": {
+          "Q": "sw_physical_error",
+          "C": "\\chain31/mirror31/rst_n_inv_1",
+          "CLK": "nt_clk",
+          "D": "sw_error_meta"
+        }
+      },
+      "private_first_stage": true
+    }
+  ],
+  "round_trip_connections_exact": true,
+  "unchanged_synchronizer_RTL": true,
+  "only_constraint_change": "Q pin -> register cell collection for UI-phase source; destination remains exact NPU first-stage D[0]. Existing4ns max datapath and first-stage-only hold exception unchanged.",
+  "phase_ack_measured_paths": [
+    {
+      "slack_ns": 3.276,
+      "start": "ui_phase[1]/CLK",
+      "end": "npu_phase_ack[0]/D",
+      "launch": "ui_clk",
+      "capture": "clk",
+      "data_delay_ns": 0.588
+    }
+  ],
+  "first_to_second_stages_remain_timed": true,
+  "constraint_import_clean": true,
+  "constraint_sha256": "3d183fbdc712d25e9da3feb59289889a21c77aa842fafc30e37886d6914c24fb",
+  "constraint_check_sha256": "4764eb1346435ffb702598f5602e5e945e96a67161874a304418c2c2b91027bc",
+  "limitations": "Asynchronous first-stage hold intentionally excepted. Correct binding and mapped structure do not establish metastability MTBF, reset-release robustness or routed CDC signoff."
+}

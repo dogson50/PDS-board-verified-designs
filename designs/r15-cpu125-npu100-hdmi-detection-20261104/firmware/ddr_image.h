@@ -1,0 +1,4 @@
+#include <stdint.h>
+#define APP_IMAGE_ADDRESS UINT32_C(0x84300000)
+#define APP_IMAGE_BYTES 151236u
+#define APP_IMAGE_CRC32 UINT32_C(0x14caf7a8)

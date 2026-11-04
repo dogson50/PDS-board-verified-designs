@@ -1,0 +1,7 @@
+# The selected child ADF uses an actual reported 0.200ns setup uncertainty.
+# The integrated PLL contributes 0.150ns before user clock-pair uncertainty;
+# C132 measured 0.350ns with user0.200ns. User0.050ns targets the same total
+# 0.200ns as the selected standalone CPU; verify the actual report each time.
+set_clock_uncertainty {0.050} -setup -from [get_clocks {soc_clk_170}] -to [get_clocks {soc_clk_170}]
+# Keep the native CPU boundary; do not optimize external RTL through it.
+define_attribute {i:u_cpu_ddr_storage/u_cpu/core} syn_hier {hard}

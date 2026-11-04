@@ -1,0 +1,11 @@
+#ifndef FREERTOS_RISC_V_CHIP_SPECIFIC_EXTENSIONS_H
+#define FREERTOS_RISC_V_CHIP_SPECIFIC_EXTENSIONS_H
+
+/* MTIP is supplied by the SoC MMIO timer at 0x10007000. */
+#define portasmHAS_MTIME        1
+#define portasmHAS_SIFIVE_CLINT 0
+#define portasmADDITIONAL_CONTEXT_SIZE 0
+#define portasmSAVE_ADDITIONAL_REGISTERS
+#define portasmRESTORE_ADDITIONAL_REGISTERS
+
+#endif

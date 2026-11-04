@@ -1,0 +1,83 @@
+{
+  "pass_gate": true,
+  "runs": [
+    {
+      "name": "candidate",
+      "compile": {
+        "command": [
+          "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+          "--binary",
+          "--timing",
+          "--assert",
+          "-Wno-fatal",
+          "--top-module",
+          "tb_raster_factor",
+          "--Mdir",
+          "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_candidate",
+          "-o",
+          "sim",
+          "-j",
+          "4",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/reference.sv",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/candidate.sv",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/tb_raster_factor.sv"
+        ],
+        "exit_code": 0,
+        "log": "candidate_compile.log",
+        "sha256": "36b2e27020bc69b5245dc0e7578f8b58aa29ebe359e731efb4a728040626ebb3"
+      },
+      "run": {
+        "command": [
+          "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_candidate/sim"
+        ],
+        "exit_code": 0,
+        "log": "candidate_run.log",
+        "sha256": "6318455e2c6742c15d873b7f8167e9ae980a9e209feb5b27ef9de08bf2b9fdba"
+      },
+      "pass_gate": true,
+      "object_directory": "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_candidate",
+      "summary": [
+        "PASS RASTER_FACTOR cases=80 completed=72 cycles=172200 packets=92206 error_cases=19 all_outputs=1"
+      ]
+    },
+    {
+      "name": "negative",
+      "compile": {
+        "command": [
+          "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+          "--binary",
+          "--timing",
+          "--assert",
+          "-Wno-fatal",
+          "--top-module",
+          "tb_raster_factor",
+          "--Mdir",
+          "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_negative",
+          "-o",
+          "sim",
+          "-j",
+          "4",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/reference.sv",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/negative.sv",
+          "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/tb_raster_factor.sv"
+        ],
+        "exit_code": 0,
+        "log": "negative_compile.log",
+        "sha256": "b3753b1ffed469938e8db00b51c09ffbfa10fa12b855496462f525e6c1ba6162"
+      },
+      "run": {
+        "command": [
+          "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_negative/sim"
+        ],
+        "exit_code": 1,
+        "log": "negative_run.log",
+        "sha256": "737cb91c26829e1d6b36ed03eb705ffec4dc92e8786bb98601fd052d5d2fb94c"
+      },
+      "pass_gate": true,
+      "object_directory": "/root/d750_p125/20261027_171602_RASTER320_DISTRIBUTED_ADDRESS/directed_negative",
+      "summary": [
+        "[36000] %Fatal: tb_raster_factor.sv:67: Assertion failed in tb_raster_factor.tick: RASTER_MISMATCH feature_wa case=0 cycle=3"
+      ]
+    }
+  ]
+}

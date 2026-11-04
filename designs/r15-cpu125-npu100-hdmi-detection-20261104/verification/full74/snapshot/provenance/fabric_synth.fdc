@@ -1,0 +1,26 @@
+create_clock -name {clk} -period {10.0} -waveform {0.0 5.0} [get_ports clk]
+create_clock -name {ui_clk} -period {5.882352941} -waveform {0.0 2.9411764705} [get_ports ui_clk]
+
+# Only the two writer FIFOs. Keep all ordinary same-clock paths.
+set_false_path -from [get_clocks {clk}] -through [get_pins {*chain_writer*.packets*.u_fifo*.mem*/DO*}] -to [get_pins {*chain_writer*.packets*.u_fifo*.rd_data[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {*chain_writer*.packets*.u_fifo*.wr_gray[*] *chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {*chain_writer*.packets*.u_fifo*.wr_gray[*] *chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {*chain_writer*.packets*.u_fifo*.wr_gray[*] *chain_writer*.packets*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {*chain_writer*.packets*.u_fifo*.rd_gray[*] *chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {*chain_writer*.packets*.u_fifo*.rd_gray[*] *chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {*chain_writer*.packets*.u_fifo*.rd_gray[*] *chain_writer*.packets*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.packets*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -from [get_clocks {ui_clk}] -through [get_pins {*chain_writer*.acknowledgments*.u_fifo*.mem*/DO*}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.rd_data[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] *chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] *chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.wr_gray[*] *chain_writer*.acknowledgments*.u_fifo*.wr_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.wr_gray_rd_sync1[*]/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] *chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_max_skew 4.0 -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] *chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+set_false_path -hold -from [get_cells {*chain_writer*.acknowledgments*.u_fifo*.rd_gray[*] *chain_writer*.acknowledgments*.u_fifo*.rd_bin[*]}] -to [get_pins {*chain_writer*.acknowledgments*.u_fifo*.rd_gray_wr_sync1[*]/D[*]}]
+
+# Single-bit stable level/round-trip phase handshake: first stages only.
+set_max_delay -datapath_only 4.0 -from [get_cells {chain_writer.protocol_error}] -to [get_pins {sw_error_meta/D[*]}]
+set_false_path -hold -from [get_cells {chain_writer.protocol_error}] -to [get_pins {sw_error_meta/D[*]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {generic_desired}] -to [get_pins {ui_phase[1:0]/D[0]}]
+set_false_path -hold -from [get_cells {generic_desired}] -to [get_pins {ui_phase[1:0]/D[0]}]
+set_max_delay -datapath_only 4.0 -from [get_cells {ui_phase[1:0]}] -to [get_pins {npu_phase_ack[1:0]/D[0]}]
+set_false_path -hold -from [get_cells {ui_phase[1:0]}] -to [get_pins {npu_phase_ack[1:0]/D[0]}]

@@ -1,0 +1,61 @@
+
+Discarded input sections
+
+ .riscv.attributes
+                0x00000000       0x41 C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+ .comment       0x00000000       0x34 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+ .riscv.attributes
+                0x00000000       0x3f C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+BOOT             0x00002000         0x0000dc00         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+LOAD C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+
+.text           0x00002000      0x5f8
+ *(.text.start)
+ .text.start    0x00002000       0x40 C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+                0x00002000                _start
+ *(.text .text.*)
+ .text          0x00002040        0x0 C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+ .text          0x00002040      0x5b8 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+                0x00002040                ddr_loader_trap
+                0x00002080                ddr_loader_main
+
+.rodata         0x000025f8       0x5c
+ *(.rodata .rodata.*)
+ .rodata.str1.4
+                0x000025f8       0x58 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+ .rodata        0x00002650        0x4 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+
+.data           0x00002654        0x0
+ *(.data .data.*)
+ .data          0x00002654        0x0 C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+ .data          0x00002654        0x0 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+ *(.sdata .sdata.*)
+
+.bss            0x00002654      0x400
+ *(.bss .bss.*)
+ .bss           0x00002654        0x0 C:\Users\XJ_DES~1\AppData\Local\Temp\ccI4qZ8J.o
+ .bss           0x00002654      0x400 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o
+ *(.sbss .sbss.*)
+ *(COMMON)
+                0x00000001                        ASSERT ((SIZEOF (.data) == 0x0), loader must not require data relocation)
+                0x00000001                        ASSERT ((. <= 0xfc00), UART loader overlaps reserved stack)
+
+/DISCARD/
+ *(.comment)
+ *(.eh_frame .eh_frame.*)
+ *(.riscv.attributes)
+OUTPUT(E:\PDS_CPU\V061_CPU_NPU_INTEGRATION_20261028\analysis\I10C_SOC_TIMING_20261031\P272_CPU_BENCHMARK_HANDOFF_R1\build_r2\ddr_loader.elf elf32-littleriscv)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 C:\Users\XJ_DES~1\AppData\Local\Temp\cc7sKKpG.o

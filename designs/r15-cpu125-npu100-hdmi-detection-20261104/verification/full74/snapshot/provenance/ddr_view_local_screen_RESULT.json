@@ -1,0 +1,186 @@
+{
+  "label": "C31_PIECE_Y_FACTOR",
+  "module": "p125_graph74_ddr_view4",
+  "parameters": {
+    "MAX_ROW_WORDS": 640,
+    "RING": 12,
+    "EXTERNAL_ADDRESS_PREP": 1
+  },
+  "baseline_sha256": "eb0c44821c4382f36442bd77954a7f76983c29e982f5c768eda6747402e8fcce",
+  "candidate_origin": "E:\\PDS_CPU\\p125-npu-yolov8-d750\\rtl\\candidates\\p125_graph74_ddr_view4_candidate31_piece_y_factor.sv",
+  "input_manifest_sha256": "4207f91e03cd3072a1dcfac2781b47314fb922184eabbfd9be6c0151d9e48166",
+  "parent_job_sha256": "8573dd285a9d1162c98ed34c6319abb4315f7bb7f35865ab5466eff9b6e7e460",
+  "files_sha256": {
+    "baseline.sv": "eb0c44821c4382f36442bd77954a7f76983c29e982f5c768eda6747402e8fcce",
+    "candidate.sv": "fc1f8396f60827b7dceef6b46b2278a2d3e0b5597893f411e83fd3475bc0a65e",
+    "launcher.py": "4c01573aa20e0f65506a603c4bdd38effb840be1088ecf37f1e4be937bc6f87f",
+    "module100.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+    "parent.sv": "d252885420b5c38a446d4be4883d6c155e535dc81c111488533493485496b889",
+    "run.tcl": "f0ac874164bb64e8145e4fdc239017beef3d2418a1559cf04b574a57119ac3be",
+    "tb.sv": "8e3c5bdd3330be6bde802a69a2f8d0738d89e1b617db8bde80033c0c6c41d203",
+    "wrapper.sv": "5c51dddb2a41dce1633c293bb1bafe6aa733341f878415328dbb9ab453756d10"
+  },
+  "threads": 4,
+  "status": "timing_pass_full74_pending",
+  "full74": "not_run",
+  "promotion": false,
+  "route_qualified": false,
+  "functional": {
+    "compile_rc": 0,
+    "sim_rc": 0,
+    "object_directory": "/root/d750_p125/20261027_114357_DDR_VIEW_EXACT_C31_PIECE_Y_FACTOR/obj",
+    "pass": true
+  },
+  "pds_rc": 0,
+  "pds_seconds": 19.781000000075437,
+  "snr": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_114357_DDR_VIEW_EXACT_C31_PIECE_Y_FACTOR\\build\\prj_tasks\\syn_1\\synthesize\\p125_ddr_view_exact_top.snr",
+  "metrics": {
+    "lut": 3058,
+    "ff": 971,
+    "bram36eq": 0.0,
+    "apm": 21.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.125,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2033
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 2033
+      }
+    ]
+  },
+  "worst_setup_paths": [
+    {
+      "startpoint": "dut/load_index[2]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[3]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[2]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[3]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[2]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[3]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[2]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[3]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[2]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/load_index[3]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/protocol_error/D (GTP_DFF_R)",
+      "logic_levels": 5,
+      "slack_ns": 1.125
+    },
+    {
+      "startpoint": "dut/cg[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N1983/RSTZ (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.146
+    },
+    {
+      "startpoint": "dut/load_group[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N1983/RSTZ (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.146
+    },
+    {
+      "startpoint": "dut/cg[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N172/CEY1 (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.257
+    },
+    {
+      "startpoint": "dut/load_group[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N172/CEY1 (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.257
+    },
+    {
+      "startpoint": "dut/cg[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N1983/RSTX (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.314
+    },
+    {
+      "startpoint": "dut/load_group[1]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/N1983/RSTX (GTP_APM_E2)",
+      "logic_levels": 11,
+      "slack_ns": 1.314
+    },
+    {
+      "startpoint": "dut/load_group[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/rd_cursor[31]/D (GTP_DFF_RE)",
+      "logic_levels": 21,
+      "slack_ns": 1.407
+    },
+    {
+      "startpoint": "dut/load_group[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/rd_cursor[31]/D (GTP_DFF_RE)",
+      "logic_levels": 21,
+      "slack_ns": 1.407
+    },
+    {
+      "startpoint": "dut/load_group[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/rd_cursor[31]/D (GTP_DFF_RE)",
+      "logic_levels": 21,
+      "slack_ns": 1.407
+    },
+    {
+      "startpoint": "dut/load_group[0]/CLK (GTP_DFF_RE)",
+      "endpoint": "dut/rd_cursor[31]/D (GTP_DFF_RE)",
+      "logic_levels": 21,
+      "slack_ns": 1.407
+    }
+  ],
+  "snr_sha256": "1a012b0e80184b54891fd9cf81bd7b7a99fe046f4d7ee2911f801a578eb92014"
+}

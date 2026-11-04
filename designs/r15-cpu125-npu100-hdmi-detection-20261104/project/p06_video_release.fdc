@@ -1,0 +1,4 @@
+
+# P06 audited raw reset assertion. Release-Q downstream consumers remain timed.
+set_false_path -from [get_cells {u_dma_ui_rst.sync[*] g_npu.u_npu_link_rst.sync[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO.video_release_q[*]/C u_dma.g_r0_enabled.u_r0fifo_video.video_release_q[*]/C u_dma.g_r0_enabled.u_r0fifo_video.r0HDMIbuf_fifo.g_sync_read_reset.rd_reset_pipe[*]/P*}]
+set_false_path -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO.video_release_q[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO.w0_ISPbuf_fifo.g_sync_read_reset.rd_reset_pipe[*]/P*}]

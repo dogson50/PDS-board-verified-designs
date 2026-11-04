@@ -1,0 +1,192 @@
+{
+  "label": "C02_SIZES_REGISTERED_ROM",
+  "module": "p125_graph74_retire",
+  "parameters": {
+    "MAX_NT": 8
+  },
+  "baseline_sha256": "c8f537bc90b1e7d9115644d27a73a067354a86b24055043ef32478031e118304",
+  "candidate_origin": "E:\\PDS_CPU\\p125-npu-yolov8-d750\\rtl\\candidates\\p125_graph74_retire_candidate02_sizes_registered.sv",
+  "input_manifest_sha256": "c9cc183a4b15bdf4239237479d959dacfe5d7405b22bdba462ba45ec342f5dda",
+  "parent_job_sha256": "8573dd285a9d1162c98ed34c6319abb4315f7bb7f35865ab5466eff9b6e7e460",
+  "storage_source_sha256": "cacaab930f1bbc5e65cf521cee47d9c65158488d345cc9158890cafd1cf7516a",
+  "files_sha256": {
+    "baseline.sv": "c8f537bc90b1e7d9115644d27a73a067354a86b24055043ef32478031e118304",
+    "CONFIGURATION.json": "077791e3f8495f93a03c6b9c5781efcf3bb6425182021720e28d92dd12d8ae03",
+    "launcher.py": "32dfddcb9e7cabde2d811109b6d4deaef8417c120ff2ca27f7100d1ebcd19169",
+    "module100.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+    "parent.sv": "b82ca4e8e62c91768a2ffcfad1d9c6334feb94151b89422b5eb2d61c174fb39e",
+    "run.tcl": "e6d4d3037ca47596365c33deb3126f593c986138b7e316984135cc21570ec884",
+    "silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+    "storage.sv": "1175f565ff310fb3e61a4a26536e57a3b94f6e103922f796c266d306f25997bd",
+    "tb.sv": "198dea22c2f36a9fa39cf57d470881a93aa88d857d86507bb354874da9993638",
+    "build/silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39",
+    "rtl/p125_graph74_retire.sv": "05a514f7affeffc9a4de74649dc12e65f686d42219221b15b2bb82327bbad3ea",
+    "rtl/silu.mem": "61564f9d43839811c402e5375496a7a1ea7d33963acd250fef7a01d9a3772c39"
+  },
+  "status": "timing_pass_full74_pending",
+  "full74": "not_run",
+  "promotion": false,
+  "route_qualified": false,
+  "functional": {
+    "compile_rc": 0,
+    "sim_rc": 0,
+    "object_directory": "/root/d750_p125/20261027_123717_RETIRE_EXACT_C02_SIZES_REGISTERED_ROM/obj",
+    "summary": [
+      "PASS RETIRE_EXACT cycles=201847 cases=248 puts=65441 emits=91008 overlaps=17498 stalls=60353 restarts=5 aborts=1 injections=7"
+    ],
+    "pass": true
+  },
+  "pds_rc": 0,
+  "pds_seconds": 11.468999999924563,
+  "rom_loaded": true,
+  "metrics": {
+    "lut": 1041,
+    "ff": 175,
+    "bram36eq": 0.0,
+    "apm": 3.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.586,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 384
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 384
+      }
+    ]
+  },
+  "snr": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_123717_RETIRE_EXACT_C02_SIZES_REGISTERED_ROM\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_retire.snr",
+  "snr_sha256": "dfb24e6cfb2b37c26f23a0f27a8f04e286d18ff401ca6ddd76b0e6ec3863b5db",
+  "worst_setup_paths": [
+    {
+      "startpoint": "N8/CLK (GTP_APM_E2)",
+      "endpoint": "protocol_error/CE (GTP_DFF_RE)",
+      "logic_levels": 8,
+      "slack_ns": 1.586
+    },
+    {
+      "startpoint": "N8/CLK (GTP_APM_E2)",
+      "endpoint": "protocol_error/CE (GTP_DFF_RE)",
+      "logic_levels": 8,
+      "slack_ns": 1.586
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[0]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[0]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[1]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[1]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[2]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[2]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[3]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[3]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[4]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[4]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[5]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "pixel[5]/R (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.459
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "exhausted/D (GTP_DFF_R)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "exhausted/D (GTP_DFF_R)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "last_q/D (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "last_q/D (GTP_DFF_RE)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "release_q/D (GTP_DFF_R)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    },
+    {
+      "startpoint": "N21/CLK (GTP_APM_E2)",
+      "endpoint": "release_q/D (GTP_DFF_R)",
+      "logic_levels": 13,
+      "slack_ns": 2.888
+    }
+  ]
+}

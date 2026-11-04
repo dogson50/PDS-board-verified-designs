@@ -1,0 +1,191 @@
+{
+  "status": "PASS_CPU_BENCHMARK_AUTOSTOP_AND_CLEAR_OVERLAY_ON_BOARD",
+  "date_local": "2026-11-04",
+  "selected_firmware": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P272_CPU_BENCHMARK_HANDOFF_R1\\build_r2\\FREERTOS.BIN",
+  "selected_firmware_sha256": "47bd9b7104aa7c3b217dc88b83ff36f5d61e092136bfba845d00cf211cfa0538",
+  "firmware_manifest_sha256": "2569a2b98c50fc4870dba85fac00951f1978541fad8ce92971d24c39d5bbb4ee",
+  "local_verification": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P272_CPU_BENCHMARK_HANDOFF_R1\\local_r2\\RESULT.json",
+  "local_verification_sha256": "8ef03769be6bd86d2c70a5244423c184900daa0ee8fb4a5292deea07dac5bfd8",
+  "bitstream_sha256": "e150dc5b194721b997bbab0928aa8b5768a215725f185b2727ed959d9d293d36",
+  "rtl_changed": false,
+  "cpu_rtl_changed": false,
+  "bitstream_changed": false,
+  "flash_written": false,
+  "sd_written": false,
+  "git_pushed": false,
+  "publication_status": "WAIT_FOR_USER_FINAL_SYSTEM_CONFIRMATION",
+  "user_visual_confirmation": "User confirmed both boxes and class/confidence text disappeared after stop.",
+  "changes": [
+    "CPU page start/stop inference controls.",
+    "Benchmark requests safely drain NPU before either timed window.",
+    "In-flight final frame commits an empty overlay when stopping.",
+    "Labels stop after empty result publication; ongoing video refresh removes old pixels."
+  ],
+  "benchmark": {
+    "performance": {
+      "iterations": 11000,
+      "cycles": 2196491510,
+      "ms": 17571,
+      "rate_milli": 625998,
+      "per_mhz_milli": 5007,
+      "valid": 1,
+      "time_retries": 0,
+      "timed_windows": 4,
+      "irq_enabled_ok": 1,
+      "timed_ticks": 19898,
+      "seedcrc": 59893,
+      "list": 59156,
+      "matrix": 8151,
+      "state": 36410,
+      "final": 13311
+    },
+    "validation": {
+      "iterations": 11000,
+      "cycles": 2198825659,
+      "ms": 17590,
+      "rate_milli": 625333,
+      "per_mhz_milli": 5002,
+      "valid": 1,
+      "time_retries": 0,
+      "timed_windows": 4,
+      "irq_enabled_ok": 1,
+      "timed_ticks": 19697,
+      "seedcrc": 6386,
+      "list": 58305,
+      "matrix": 1863,
+      "state": 36228,
+      "final": 13505
+    }
+  },
+  "stopped": {
+    "state": 1,
+    "error": 0,
+    "weights": 6630912,
+    "load_ms": 11144,
+    "config_us": 12958,
+    "samples": 248,
+    "hw_cycles": 5528949,
+    "hw_us": 55289,
+    "e_us": 55983,
+    "mean_us": 56023,
+    "min_us": 55263,
+    "max_us": 59987,
+    "fps_milli": 17733,
+    "cpu_cycles_hi": 0,
+    "cpu_cycles_lo": 6997893,
+    "detections": 1,
+    "boxes": 0,
+    "video_error": 0,
+    "irq": 289,
+    "labels": 1,
+    "label_refreshes": 1840,
+    "label_max_us": 46424
+  },
+  "final_idle": {
+    "state": 1,
+    "error": 0,
+    "weights": 6630912,
+    "load_ms": 11144,
+    "config_us": 12958,
+    "samples": 218,
+    "hw_cycles": 5537800,
+    "hw_us": 55378,
+    "e_us": 55972,
+    "mean_us": 55999,
+    "min_us": 55948,
+    "max_us": 56992,
+    "fps_milli": 17742,
+    "cpu_cycles_hi": 0,
+    "cpu_cycles_lo": 6996624,
+    "detections": 2,
+    "boxes": 0,
+    "video_error": 0,
+    "irq": 852,
+    "labels": 1,
+    "label_refreshes": 5439,
+    "label_max_us": 46424
+  },
+  "resumed": {
+    "state": 1,
+    "error": 0,
+    "weights": 6630912,
+    "load_ms": 11144,
+    "config_us": 12958,
+    "samples": 48,
+    "hw_cycles": 5562771,
+    "hw_us": 55627,
+    "e_us": 55984,
+    "mean_us": 55990,
+    "min_us": 55948,
+    "max_us": 56268,
+    "fps_milli": 17777,
+    "cpu_cycles_hi": 0,
+    "cpu_cycles_lo": 6998007,
+    "detections": 3,
+    "boxes": 3,
+    "video_error": 0,
+    "irq": 682,
+    "labels": 1,
+    "label_refreshes": 4329,
+    "label_max_us": 46424
+  },
+  "sessions": {
+    "cpu_page_final_reset_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_reset_r1",
+      "uart_sha256": "f89cc87c43979aa898f2d5b8a8b71a0cd75f86c46bf3acfb153470b240e3552f",
+      "result_sha256": "684508975a8382e759fa8699580591382fbfb11c1a65c6352b5b8d48644f8cdf"
+    },
+    "cpu_page_final_download_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_download_r1",
+      "uart_sha256": "19a11d881b9385bca83caec73cf01873c9abd6e3cd14d6018455e6d9f077f85f",
+      "result_sha256": "5bc62c43a89e8b3b43989dc2ecfd3a05f2770243701cdb2635f5856ac214880f"
+    },
+    "cpu_page_final_stop_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_stop_r1",
+      "uart_sha256": "634312c1cbd5a572d8005c2325dcef9871792c614492ae011cd0b392a02e2264",
+      "result_sha256": "577c1dc88ef89296b1a8c5a2e3163e97634efec6384e409d0e0ea8c5b191b847"
+    },
+    "cpu_page_final_autostop_loop_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_autostop_loop_r1",
+      "uart_sha256": "359664a07132c800f5f5d110cb165003832304f971aa8fb1354958ee5438e6db",
+      "result_sha256": "a1d4feb7b610b852ab4ce34d1f50d29c7c462bf4eaa1f1e992f0205e977c578a"
+    },
+    "cpu_page_final_benchmark_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_benchmark_r1",
+      "uart_sha256": "6593a877a5aaad19c05eb49935e8e2c8ffa2e29bdc40022e8daeccf8c2db228e",
+      "result_sha256": "5a450ac5867cdf3fd8222b791e4af0f27c7713be0847975d412cba52475339be"
+    },
+    "cpu_page_final_benchmark_complete_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_benchmark_complete_r1",
+      "uart_sha256": "2959d6304224c8f03254f4b6f2da7d6036d7404236518d3f4a70b0d99b8c2fea",
+      "result_sha256": "52afd1ddfaa562c6a3df05f557cbe0358a787b30b05c3ce231ca778915ea61c6"
+    },
+    "cpu_page_final_resume_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_resume_r1",
+      "uart_sha256": "80d427710161e47dbc79da6bd73ebf5925655414d4f557e54d8feca0cf424ece",
+      "result_sha256": "60152240c3fe01d9f563af21a1aff64b40fb3cecf3a26dab12ebace19ea495cc"
+    },
+    "cpu_page_final_leave_stopped_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_leave_stopped_r1",
+      "uart_sha256": "f22256408e9befdacaa33008ed15deeabec8504b4ce15d3f3a489ae3bc7471e1",
+      "result_sha256": "d1a6024d65620d4075bc4e09f66198d6c17cf43a209d4cb51c7f45ffde83a903"
+    },
+    "cpu_page_final_idle_r1": {
+      "directory": "E:\\PDS_CPU\\V061_CPU_NPU_INTEGRATION_20261028\\analysis\\I10C_SOC_TIMING_20261031\\P268_R15_BOARD_TEST_R1\\cpu_page_final_idle_r1",
+      "uart_sha256": "43e92d8a3688618e0f6b06858ad9ff6cebc3a0f77fd98a836074d2be4622c08d",
+      "result_sha256": "e62a5414b55e91ba78053851adfb0c89e4a492670e3979733c55154156678da9"
+    }
+  },
+  "historical_evidence": {
+    "intermediate_user_touch_test": "P268_R15_BOARD_TEST_R1/cpu_page_touch_test_r2",
+    "incomplete_warm_reload": "P268_R15_BOARD_TEST_R1/cpu_page_download_r3",
+    "recovery": "Reprogrammed identical frozen bit to FPGA SRAM, then downloaded selected firmware."
+  },
+  "limitations": [
+    "Full-system Git upload is pending final user confirmation.",
+    "CoreMark is the interactive CPU-page measurement with IRQ, touch and LCD updates enabled; home-page scores are not comparable.",
+    "This fix does not change model accuracy or add temporal detection smoothing.",
+    "Firmware is loaded over UART; existing SD autoboot firmware was not replaced.",
+    "A warm CPU-only firmware reload while an old NPU task is active requires stopping it first or resetting the FPGA."
+  ]
+}

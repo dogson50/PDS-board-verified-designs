@@ -1,0 +1,25 @@
+
+# Bounded asynchronous first-stage crossings only. Sync2 and all ordinary logic remain timed.
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray_rsync1[*]/D*}]
+set_max_skew 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray_rsync1[*]/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.wptr_gray_rsync1[*]/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray_wsync1[*]/D*}]
+set_max_skew 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray_wsync1[*]/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray[*] u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_bin[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rptr_gray_wsync1[*]/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*wptr_gray_rsync1[*]/D*}]
+set_max_skew 4.0 -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*wptr_gray_rsync1[*]/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.wptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*wptr_gray_rsync1[*]/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray_wsync1[*]/D*}]
+set_max_skew 4.0 -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray_wsync1[*]/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray[*] u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_bin[*]}] -to [get_pins {u_dma.g_r0_enabled.u_r0fifo_video*.r0HDMIbuf_fifo*.*rptr_gray_wsync1[*]/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fifo_rst_done}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fifo_rst_done_r1/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fifo_rst_done}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fifo_rst_done_r1/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.W0_tuser_r3}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fs_r1/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.W0_tuser_r3}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0fs_r1/D*}]
+set_max_delay -datapath_only 4.0 -from [get_clocks {soc_clk_170}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_idle_wclk_meta/D*}]
+set_false_path -hold -from [get_clocks {soc_clk_170}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_idle_wclk_meta/D*}]
+set_max_delay -datapath_only 4.0 -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rd_empty_r}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_empty_wclk_meta/D*}]
+set_false_path -hold -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.rd_empty_r}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_empty_wclk_meta/D*}]
+# Raw asynchronous reset may release at either phase only at the two-FF reset synchronizer.
+# Its final Q drives the FIFO read-domain resets; those recovery/removal checks remain timed.
+set_false_path -from [get_cells {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0rst_cnt[*]}] -to [get_pins {u_dma.g_w0_enabled.u_W0FIFO_VIDEO*.w0_ISPbuf_fifo*.g_sync_read_reset.rd_reset_pipe[*]/P*}]

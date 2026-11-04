@@ -1,0 +1,129 @@
+{
+  "module": "retire",
+  "mode": "mesh_shifts",
+  "source_sha256": "d32f8cb67b365bfd22c3d276ead9ada123165afa5eabf79fa258ba4d42aff5de",
+  "metrics": {
+    "lut": 1050,
+    "ff": 175,
+    "bram36eq": 0.0,
+    "apm": 1.0,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 3.423,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 344
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 344
+      }
+    ]
+  },
+  "worst_paths": [
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "protocol_error/CE (GTP_DFF_RE)",
+      "slack": 3.423
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "protocol_error/CE (GTP_DFF_RE)",
+      "slack": 3.423
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[0]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[0]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[1]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[1]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[2]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[2]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[3]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[3]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[4]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[4]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[5]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "mesh64_q/CLK (GTP_DFF_RE)",
+      "end": "pixel[5]/R (GTP_DFF_RE)",
+      "slack": 4.791
+    },
+    {
+      "start": "ready_bank[0]/CLK (GTP_DFF_R)",
+      "end": "N646/CEX1 (GTP_APM_E2)",
+      "slack": 5.028
+    }
+  ],
+  "target_pass": true,
+  "status": "PPA_screen_pass_function_pending",
+  "functional_validation": "not_run_by_user_instruction",
+  "promotion": false,
+  "snr": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\build\\prj_tasks\\syn_1\\synthesize\\p125_graph74_retire.snr",
+  "snr_sha256": "eef800ee8040839334c88a0bf95b247a34e9255ec71a173481c34830fa3a89ae",
+  "pds": {
+    "command": [
+      "D:/pango/PDS_2025.2-ads/bin/pds_shell.exe",
+      "-work_dir",
+      "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\build",
+      "-project_name",
+      "P125_MARGIN2",
+      "-file",
+      "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_140155_MARGIN2_RETIRE_MESH_SHIFTS\\run.tcl"
+    ],
+    "exit_code": 0,
+    "log": "PDS_SYNTHESIS.log",
+    "sha256": "9f46da9df97939e9f9e86ad3a580c29a6eeb822e38c277e80dd6fd22c2256747"
+  },
+  "manifest_sha256": "7644bf6b660c6db49c34b9b8e33beec34c4bc2594d67d33e648b8d1372117289"
+}

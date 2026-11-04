@@ -1,0 +1,783 @@
+{
+  "schema_version": 3,
+  "schema": "buckyball-npu-mvp-v1",
+  "project": "D750_NPU_YOLO_20261018",
+  "description": "D750/PF26 integrated NPU: 1024 parallel signed INT8 multipliers, 100 MHz NPU and 170 MHz CPU/bus. Historical body/fallback evidence is diagnostic only.",
+  "target": {
+    "part": "Logos2-PG2L200H-FBB676-6",
+    "top": "npu_soc_mmio",
+    "npu_clock_mhz": 100,
+    "cpu_clock_mhz": 170,
+    "bus_clock_mhz": 170,
+    "clock_period_ns": 10.0,
+    "physical_lut_ceiling": 70000,
+    "timing_scope": "Full integrated 1024-lane NPU; synthesis is a screen, closure requires comparable routed setup and hold.",
+    "systolic_array_budget": {
+      "int8_multipliers": 1024,
+      "array_physical_apm_max": 512,
+      "packing": "two independent signed INT8 multiplications per GTP_APM_E2 SIMD instance",
+      "array_int32_accumulation": "Exact INT32-visible accumulation/writeback required; current dual-lane primitive has bounded 24-bit local sums plus INT32 old-C.",
+      "control_apm": "Included in total NPU APM <= 650; 512 array APM leaves up to 138 for other logic, subject to measured integration.",
+      "npu_clock_hz": 100000000,
+      "cpu_bus_clock_hz": 170000000,
+      "peak_gmac_per_second": 102.4,
+      "peak_gops_per_second_mac_counts_as_two": 204.8,
+      "authorized_by": "User reaffirmed 1024 parallel multipliers and 100 MHz / APM650 / BRAM~200 / LUT~60000 / FF~80000 / utilization>=80% on 2026-10-20."
+    },
+    "frequency_mhz": 100
+  },
+  "baseline": {
+    "candidate": "P02_UPSTREAM",
+    "snapshot": "dataflow/P02_UPSTREAM/snapshot",
+    "status": "user_selected_original_baseline",
+    "nominal_evidence": "dataflow/P02_UPSTREAM/results/runs/20261018_154009_p02_dataflow_full_s91/evidence.json",
+    "nominal_efficiency": "dataflow/P02_UPSTREAM/results/runs/20261018_154009_p02_dataflow_full_s91/EFFICIENCY.json",
+    "nominal_cycles": 69094723,
+    "verified_ops": 74,
+    "verified_bytes": 17555200,
+    "detections": 4,
+    "feed_cycles": 17076000,
+    "route_qualified": false,
+    "note": "User explicitly selected original P02, superseding P06 as the current architectural experiment parent; historical P06 evidence remains.",
+    "role": "Historical P02 functional/software ABI reference; not current 1024-lane, 100 MHz or utilization qualification."
+  },
+  "buckyball_flow": {
+    "enabled": true,
+    "version": "adapted-v1",
+    "source_basis": {
+      "repository": "DangoSys/buckyball",
+      "commit": "c3317d2f0739f829c93a86bee145acc191898e81",
+      "document_commit": "c3ae130b3e1367e9c347ce896ec7217fc3dffd02",
+      "skills_commit": "dc9dff7ce4ac3c6ac1de1748f7cb079bd030dc9b",
+      "mcps_commit": "a34c9b7203df6b4ff78e9691da9e060f72228830"
+    },
+    "stage_order": [
+      "frozen",
+      "address",
+      "debug",
+      "full",
+      "synth",
+      "directed_audit",
+      "route",
+      "decision"
+    ],
+    "single_structural_hypothesis": true,
+    "immutable_after_frozen": [
+      "rtl",
+      "constraints",
+      "firmware",
+      "testbench",
+      "flow",
+      "parent_evidence"
+    ],
+    "transaction_bundle": [
+      "payload",
+      "valid",
+      "ready",
+      "owner",
+      "tag",
+      "address",
+      "region_or_index",
+      "last_or_completion",
+      "error_or_poison"
+    ],
+    "decision_values": [
+      "retained",
+      "rejected",
+      "quarantined",
+      "pending"
+    ],
+    "comparison_rule": "Only compare the same stage, clock, workload, source identity and DDR model; a simulation PASS never substitutes for routed timing closure.",
+    "capacity_precondition": "Before debug/full target credit, prove 1024 concurrent useful multipliers in the selected integrated top. Mapped capacity must be re-audited after synth.",
+    "quick_gate_order": [
+      "capacity",
+      "fast_function",
+      "fast_efficiency",
+      "full_nominal",
+      "full_stress",
+      "synth",
+      "directed_audit",
+      "route",
+      "decision"
+    ],
+    "active_research_stage_order": [
+      "batch_5_to_10_structural_hypotheses",
+      "gate0_static_structure_ports",
+      "gate1_directed_cycle_or_protocol_equivalence",
+      "gate2_optional_real_context_unit_synth",
+      "gate3_same_source_policy_selected_endpoint_synth",
+      "fresh_mapped_capacity_ports_clock_audit",
+      "rank_actual_PPA_select_batch_winner",
+      "gate4_selected_complete74_nominal",
+      "retain_only_full74_passed_parent_then_next_batch"
+    ],
+    "active_research_policy": "dataflow/P125_GRAPH_FUSED_80/AUTONOMOUS_PPA_POLICY.json",
+    "active_research_override": {
+      "profiles": [
+        "nominal"
+      ],
+      "complete_endpoint_synth_threads": 4,
+      "new_full_place_route": "paused",
+      "stress": "pending_user_authorization",
+      "final_stage_order_unchanged": true,
+      "nominal_CPU_cycles_max": 5329783,
+      "mainline_BRAM36eq_max": 232,
+      "full74_before_every_synth": false,
+      "batch_select_full74_after_synth": true,
+      "minimum_local_verification_before_synth": true,
+      "unverified_parent_forbidden": true,
+      "complete_endpoint_synth_flow": {
+        "automatic_partition_block": false
+      },
+      "synthesis_configuration_selection": {
+        "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\goal_history\\20261024_user_four_thread_override\\RESULT.json",
+        "sha256": "e0531a5535bf00e1e4bd71143383f5a006f07d08484332358af6fb1bbf55001e"
+      }
+    },
+    "active_research_batch_policy": {
+      "default_experiments": 5,
+      "max_experiments": 10,
+      "ledger": "analysis/PPA_FAST_BATCH_EXPERIMENTS.json",
+      "no_improvement_full74_runs": 0,
+      "default_full74_winners_per_batch": 1,
+      "prioritize_full74_LUT_saved": 1000,
+      "rank_for_batch_selection_LUT_saved": [
+        300,
+        1000
+      ],
+      "early_full74_LUT_saved_range": [
+        2000,
+        3000
+      ],
+      "early_full74_requires_BRAM_le_232": true,
+      "early_full74_requires_FF_APM_and_acceptable_timing": true,
+      "unverified_screen_qualification": "PPA_screen_pass_function_pending",
+      "full74_pass_required_before_next_parent": true,
+      "full74_failure": "save_failure_reject_and_try_next_qualified_rank",
+      "high_risk_protocol_requires_strengthened_directed_and_end_to_end_checks": true,
+      "compatible_merge_requires_local_integration_and_fresh_combined_synth": true
+    },
+    "hierarchical_module_closure": {
+      "enabled": true,
+      "mode": "top_down_architecture_bottom_up_ppa",
+      "module_tier_order": [
+        "leaf_storage_arithmetic_cdc",
+        "local_stream_and_compute_blocks",
+        "graph_job_and_fabric",
+        "integrated_endpoint",
+        "top_level_npu_soc"
+      ],
+      "inventory_before_optimization": true,
+      "inventory_requirements": [
+        "real_rtl_reachability",
+        "source_and_constraint_sha256",
+        "clock_domains_and_cdc_directions",
+        "local_ppa_and_worst_paths",
+        "functional_evidence_state",
+        "promoted_parent_bindings"
+      ],
+      "local_timing_targets": {
+        "primary_npu_clk_setup_wns_min_ns": 1.0,
+        "primary_npu_clk_hold_wns_min_ns": 0.0,
+        "cross_domain_setup_wns_min_ns": 0.0,
+        "cross_domain_hold_wns_min_ns": 0.0,
+        "cross_domain_review_floor_ns": 0.2,
+        "secondary_clock_setup_wns_min_ns": 0.0,
+        "secondary_clock_hold_wns_min_ns": 0.0
+      },
+      "promotion_gates": [
+        "immutable_source_snapshot",
+        "same_configuration_fast_module_synthesis",
+        "local_timing_and_resource_gate",
+        "focused_protocol_or_cycle_check",
+        "same_tier_combined_full74_nominal_when_batched",
+        "promoted_source_hash_bound_into_next_parent"
+      ],
+      "batch_functional_policy": {
+        "small_leaf_full74_can_defer": true,
+        "combine_same_tier_modules": true,
+        "one_normal_full74_instance": true,
+        "use_all_promoted_children": true,
+        "golden_ddr_fence_raw32_quant_silu_detections_unchanged": true,
+        "full74_pass_required_for_promotion": true
+      },
+      "skip_policy": {
+        "skip_only_matching_source_constraint_configuration_hash": true,
+        "timing_pass_without_margin_is_pending": true,
+        "functional_pass_without_parent_binding_is_pending": true,
+        "preserve_rejected_evidence": true
+      },
+      "execution": {
+        "pds_serial": true,
+        "pds_threads": 4,
+        "simulation_max_instances": 1,
+        "stress": "pending_user_authorization",
+        "route": "deferred_until_integrated_candidate"
+      }
+    }
+  },
+  "mcp": {
+    "server_name": "buckyball_npu_d750",
+    "entrypoint": "tools/mcp_server.py",
+    "transport": "stdio",
+    "read_only": true,
+    "execution_environment": {
+      "contract_version": "p125-20261027-toolchain-v1",
+      "wsl_distribution": "Ubuntu-24.04",
+      "storage_policy": "F-backed WSL and Linux build/cache roots; do not create large build artifacts on C:",
+      "required_tools": {
+        "verilator": "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+        "make": "/nix/store/z565rgmn9vccv2h0g87z725pw610jmm8-gnumake-4.4.1/bin/make",
+        "cxx": "/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0/bin/g++",
+        "riscv_gcc": "/nix/store/1467pc4600cqqf78dhz240d7j38ml4yz-riscv64-none-elf-gcc-wrapper-15.3.0/bin/riscv64-none-elf-gcc",
+        "riscv_objcopy": "/nix/store/1467pc4600cqqf78dhz240d7j38ml4yz-riscv64-none-elf-gcc-wrapper-15.3.0/bin/riscv64-none-elf-objcopy",
+        "pds_shell": "D:/pango/PDS_2025.2-ads/bin/pds_shell.exe"
+      },
+      "toolchain_rule": "Use the verified native Nix compiler wrapper and its matching linker/runtime; do not select a raw GCC by glob or mix it with the Ubuntu linker. The separate RISC-V firmware compiler wrapper remains valid.",
+      "preflight": "python dataflow/P125_GRAPH_FUSED_80/tools/check_p125_environment.py",
+      "linux_build_root": "/root/d750_p125",
+      "nix_gc_root_directory": "/root/d750_p125/toolchain-gcroots",
+      "windows_wsl_base_path": "F:/WSL/Ubuntu-24.04",
+      "sim_compile_jobs": 4,
+      "pds_threads": 4,
+      "eda_serial": true,
+      "simulation_max_instances": 1
+    },
+    "tool_timeout_sec": 180,
+    "forbidden_actions": [
+      "shell",
+      "rtl_edit",
+      "simulation",
+      "pds",
+      "synthesis",
+      "route",
+      "board",
+      "promote",
+      "delete"
+    ],
+    "execution_context_command": "python tools/npu_flow.py execution",
+    "research_storage": {
+      "user_direction_date": "2026-10-24",
+      "WSL_distribution": "F:/WSL/Ubuntu-24.04/ext4.vhdx",
+      "WSL_swap": "F:/WSL/swap.vhdx",
+      "Linux_build_root": "/root/d750_p125",
+      "Linux_caches": "F-backed root filesystem",
+      "Windows_evidence_root": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80",
+      "new_large_research_artifacts_on_C": false,
+      "migration_evidence": "analysis/WSL_F_MIGRATION_VERIFIED.json",
+      "Chisel_Mill_intermediates": "/root/d750_p125 on F-backed Linux filesystem",
+      "Verilator_builds": "/root/d750_p125 on F-backed Linux filesystem",
+      "selected_generated_RTL_and_reports": "E project evidence; large temporary builds remain F"
+    },
+    "active_research": {
+      "goal": "P125_GRAPH_FUSED_80",
+      "policy": "dataflow/P125_GRAPH_FUSED_80/AUTONOMOUS_PPA_POLICY.json",
+      "live": "dataflow/P125_GRAPH_FUSED_80/AUTONOMOUS_PPA_LIVE.json",
+      "storage_verification": "dataflow/P125_GRAPH_FUSED_80/analysis/WSL_F_MIGRATION_VERIFIED.json",
+      "legacy_current_candidate_role": "Historical target-evidence registry only; read live P125 research context for active work."
+    }
+  },
+  "workload_contract": {
+    "model": "frozen INT8 YOLOv8n",
+    "operators": 74,
+    "detections": 4,
+    "verified_bytes": 17555200,
+    "cpu_hz": 170000000,
+    "npu_hz": 100000000,
+    "golden_is_independent": true,
+    "output_poison_byte": "0xA5",
+    "ddr_profiles": [
+      "nominal",
+      "stress"
+    ],
+    "no_false_path_or_multicycle": true,
+    "ddr_models": {
+      "nominal": {
+        "b_delay": 37,
+        "read_latency": 7
+      },
+      "stress": {
+        "b_delay": 113,
+        "read_latency": 19
+      }
+    }
+  },
+  "performance_gates": {
+    "full": {
+      "verified_ops": {
+        "equals": 74
+      },
+      "verified_bytes": {
+        "equals": 17555200
+      },
+      "detections": {
+        "equals": 4
+      },
+      "feed_cycles": {
+        "comparison": "report_only; array width changes feed count. Do not require the 256-lane baseline minimum or substitute feed/busy for useful products."
+      },
+      "npu_cycles": {
+        "comparison": "report_absolute_and_percent_delta"
+      },
+      "completion_errors": {
+        "equals": 0
+      },
+      "required_counters": [
+        "qe_hazard",
+        "qe_raw",
+        "qe_war",
+        "qe_waw",
+        "qe_target_full",
+        "lf_q_empty",
+        "lf_q_writer",
+        "sidecar_occupancy",
+        "sidecar_bypass"
+      ],
+      "requires_nominal_and_stress": true,
+      "requires_same_implementation_capacity_and_utilization": true
+    },
+    "resource_screen": {
+      "required": true,
+      "comparison": "same_top_same_constraints_same_tool",
+      "npu_resource_ceiling_must_be_declared_before_rtl_edit": true,
+      "lut_max": 70000,
+      "ff_max": 90000,
+      "apm_max": 650,
+      "bram36k_equivalent_target": 240,
+      "scope": "whole integrated NPU; body and fallback totals are not target resources",
+      "accounting": "Include all mapped LUT categories; record physical and equivalent BRAM separately.",
+      "lut_preferred": 60000,
+      "ff_preferred": 80000,
+      "bram36k_equivalent_max": 250,
+      "relaxation_requires": [
+        "full SoC resource margin",
+        "measured performance benefit"
+      ]
+    },
+    "timing": {
+      "synth_is_screen_only": true,
+      "route_setup_min_ns": 0,
+      "route_hold_min_ns": 0,
+      "all_corners_required": true
+    },
+    "capacity": {
+      "required": true,
+      "parallel_int8_multipliers": 1024,
+      "all_outputs_verified": true,
+      "proof": "elaborated hierarchy before full workload; mapped hierarchy after synthesis",
+      "scope": "integrated_npu",
+      "read_only_command": "python tools/npu_flow.py capacity --candidate {candidate}"
+    }
+  },
+  "candidates": {
+    "P05_RGB_PAIR_ONLY": {
+      "root": "dataflow/P05_RGB_PAIR_ONLY",
+      "parent": "baseline_adapted_D750",
+      "status": "retained_previous_baseline",
+      "hypothesis": "RGB pair-only dataflow adaptation; no FIFO-depth claim.",
+      "manifest": "dataflow/P05_RGB_PAIR_ONLY/MANIFEST.json",
+      "debug_evidence": "dataflow/P05_RGB_PAIR_ONLY/results/runs/20261018_181234_p05_pair_only_stage93_r3_s93/evidence.json",
+      "full_evidence": "dataflow/P05_RGB_PAIR_ONLY/results/runs/20261018_181601_p05_pair_only_nominal_s91/evidence.json",
+      "full_efficiency": "dataflow/P05_RGB_PAIR_ONLY/results/runs/20261018_181601_p05_pair_only_nominal_s91/EFFICIENCY.json",
+      "decision": "retained",
+      "decision_reason": "Superseded by P06 after a comparable nominal run; kept for lineage and evidence comparison."
+    },
+    "P06_REGION16": {
+      "root": "dataflow/P06_REGION16",
+      "parent": "P05_RGB_PAIR_ONLY",
+      "status": "historical_parameter_experiment",
+      "hypothesis": "Refine the scoreboard region from 64 rows to 16 rows to remove false WAR/WAW conflicts while preserving descriptor and memory semantics.",
+      "manifest": "dataflow/P06_REGION16/MANIFEST.json",
+      "debug_evidence": "dataflow/P06_REGION16/results/runs/20261018_192807_p06_region16_smoke2_s93/evidence.json",
+      "full_evidence": "dataflow/P06_REGION16/results/runs/20261018_193252_p06_region16_nominal_s91/evidence.json",
+      "full_efficiency": "dataflow/P06_REGION16/results/runs/20261018_193252_p06_region16_nominal_s91/EFFICIENCY.json",
+      "decision": "retained",
+      "decision_reason": "74/74 and 4 detections pass with nominal npu_cycles=68434270. Stress, synthesis and route are intentionally still missing."
+    },
+    "P07_REGION16_GEMMQ8": {
+      "root": "dataflow/P07_REGION16_GEMMQ8",
+      "parent": "P06_REGION16",
+      "status": "rejected_functional_failure",
+      "hypothesis": "Increase only the local GEMM command FIFO from 4 to 8 entries to absorb target_queue_full bubbles.",
+      "manifest": "dataflow/P07_REGION16_GEMMQ8/MANIFEST.json",
+      "debug_evidence": "dataflow/P07_REGION16_GEMMQ8/results/runs/20261018_195347_p07_gemmq8_smoke_s93/evidence.json",
+      "full_evidence": "dataflow/P07_REGION16_GEMMQ8/results/runs/20261018_195657_p07_gemmq8_nominal_s91/evidence.json",
+      "decision": "rejected",
+      "decision_reason": "Smoke passed but the nominal full workload failed; the candidate cannot be used as a performance comparison or parent."
+    },
+    "GEMM_READY_RS2": {
+      "root": "candidates/GEMM_READY_RS2",
+      "parent": "P02_UPSTREAM",
+      "status": "superseded_plan",
+      "hypothesis": "Add a four-entry ready reservation sidecar containing descriptor/region/tag/age/shadow metadata, without copying A/B/C payloads; permit a ready independent GEMM to bypass a RAW-blocked GEMM.",
+      "decision": "pending",
+      "decision_reason": "Implemented as P08 from P02; nominal passes but regresses +0.742%; see P08 decision before repeating."
+    },
+    "P08_P02_GEMM_READY_RS": {
+      "root": "dataflow/P08_P02_GEMM_READY_RS",
+      "parent": "P02_UPSTREAM",
+      "status": "rejected_nominal_performance_regression",
+      "hypothesis": "Four-entry metadata-only GEMM ready queue, oldest-ready bypass only when GEMM idle; same admission and arbitration.",
+      "manifest": "dataflow/P08_P02_GEMM_READY_RS/MANIFEST.json",
+      "debug_evidence": "dataflow/P08_P02_GEMM_READY_RS/results/runs/20261018_223532_rs_frozen_smoke_s93/evidence.json",
+      "decision": "rejected",
+      "decision_reason": "Nominal functional PASS, but total NPU cycles increase by 512601 (+0.7418815%); 5560 real bypasses fail to improve end-to-end latency.",
+      "full_evidence": "dataflow/P08_P02_GEMM_READY_RS/results/runs/20261018_223907_rs_frozen_nominal_s91/evidence.json",
+      "full_efficiency": "dataflow/P08_P02_GEMM_READY_RS/results/runs/20261018_223907_rs_frozen_nominal_s91/EFFICIENCY.json"
+    },
+    "P02_UPSTREAM": {
+      "root": "dataflow/P02_UPSTREAM",
+      "parent": "P01_OBSERVE",
+      "status": "user_selected_original_baseline",
+      "hypothesis": "Original RTL plus passive upstream observers; selected by user as architectural baseline.",
+      "manifest": "flow_state/P02_SIMULATION_SOURCE_MANIFEST.json",
+      "full_evidence": "dataflow/P02_UPSTREAM/results/runs/20261018_154009_p02_dataflow_full_s91/evidence.json",
+      "full_efficiency": "dataflow/P02_UPSTREAM/results/runs/20261018_154009_p02_dataflow_full_s91/EFFICIENCY.json",
+      "decision": "retained",
+      "decision_reason": "User-selected original simulation baseline; no NPU-on physical qualification inherited.",
+      "manifest_root": "."
+    },
+    "P35_1024_BANDWIDTH_PLAN": {
+      "root": "dataflow/P35_1024_BANDWIDTH_PLAN",
+      "parent": "P34_PHYSICAL_INPUT_RAM",
+      "original_baseline": "P02_UPSTREAM",
+      "status": "planned",
+      "hypothesis": "two independent P34 pair engines supplied by a registered four-read/two-write adapter to eight single-read/single-write banks",
+      "decision": "pending",
+      "decision_reason": "Architecture contract and analytical bandwidth only; no RTL, simulation or synthesis.",
+      "contract": "dataflow/P35_1024_BANDWIDTH_PLAN/CONTRACT.json",
+      "report": "dataflow/P35_1024_BANDWIDTH_PLAN/ARCHITECTURE.md",
+      "resource_screen": {
+        "scope": "standalone engine including the bank-port adapter; not a whole-SoC allocation",
+        "lut_max": 60000,
+        "ff_max": 110000,
+        "drm36k_equivalent_max": 128,
+        "array_apm_max": 512,
+        "total_apm_max": 520,
+        "origin": "provisional engineering screen, not additional user-provided numbers",
+        "whole_soc_remaining_resources": "must be measured before physical integration"
+      }
+    },
+    "P36_C_FORWARD_R1": {
+      "root": "dataflow/P36_C_FORWARD_R1",
+      "parent": "P34_PHYSICAL_INPUT_RAM",
+      "original_baseline": "P02_UPSTREAM",
+      "status": "quick_research_retained",
+      "manifest": "dataflow/P36_C_FORWARD_R1/MANIFEST.json",
+      "hypothesis": "Committed-C fully valid tile cache copies into existing old-C RAM in parallel with A/B fill; original writes/completions remain",
+      "decision": "retained",
+      "decision_reason": "all 11 cases pass; unchanged writes/products; 32/128 K144 chains 81.76/85.44%; stress 72.61% and 1024/real producer qualification pending"
+    },
+    "P37_1024_BANKED_R1": {
+      "root": "dataflow/P37_1024_BANKED_R1",
+      "parent": "P36_C_FORWARD_R1",
+      "original_baseline": "P02_UPSTREAM",
+      "status": "quick_research_retained",
+      "manifest": "dataflow/P37_1024_BANKED_R1/MANIFEST.json",
+      "decision": "retained",
+      "decision_reason": "normal compute-window81.75%; stress61.36%; producer and resource qualification pending"
+    },
+    "P38_DUAL_WEIGHT_READ_R1": {
+      "root": "dataflow/P38_DUAL_WEIGHT_READ_R1",
+      "status": "quick_research_retained",
+      "parent": "P37_1024_BANKED_R1",
+      "manifest": "dataflow/P38_DUAL_WEIGHT_READ_R1/MANIFEST.json",
+      "decision": "retained",
+      "decision_reason": "Idle physical weight write-side port becomes second reader; 7x3 cases pass. Normal82.82%, stress77.97%; preloaded compute window."
+    },
+    "P39_A_SLOT_ALIAS_R1": {
+      "root": "dataflow/P39_A_SLOT_ALIAS_R1",
+      "status": "quick_research_retained",
+      "parent": "P38_DUAL_WEIGHT_READ_R1",
+      "manifest": "dataflow/P39_A_SLOT_ALIAS_R1/MANIFEST.json",
+      "decision": "retained",
+      "decision_reason": "A slot alias correct in 7x2 cases, normal83.06% but stress unchanged77.97%; small gain, foundation for producer ownership."
+    },
+    "P40_DIRECT_A_PRODUCER_R2": {
+      "root": "dataflow/P40_DIRECT_A_PRODUCER_R2",
+      "status": "quick_research_retained",
+      "parent": "P40_DIRECT_A_PRODUCER_R1",
+      "manifest": "dataflow/P40_DIRECT_A_PRODUCER_R2/MANIFEST.json",
+      "decision": "retained",
+      "decision_reason": "Leased direct-A producer with original DMA and four IM2COL; synthetic40x40C64N64K3 convolution body91.39%, stress90.95%, all intermediate INT32 writes verified. Actual model/post/Pool pending."
+    },
+    "P52_NPU100_BASELINE_ALIGN": {
+      "root": "dataflow/P52_NPU100_BASELINE_ALIGN",
+      "parent": "P51_RESULT_BRAM_R2",
+      "status": "integration_gap_1024_not_qualified",
+      "decision": "pending",
+      "hypothesis": "Integrate real 1024-lane direct-A computation with the complete command, scratchpad, post-processing and DDR paths.",
+      "manifest": "dataflow/P52_NPU100_BASELINE_ALIGN/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "full_evidence": "dataflow/P52_NPU100_BASELINE_ALIGN/results/joint/20261020_083516_s112_full_nominal_s91_s91/evidence.json",
+      "stress_evidence": "dataflow/P52_NPU100_BASELINE_ALIGN/results/joint/20261020_085030_s112_full_stress_s91_s91/evidence.json",
+      "scope_audit": "dataflow/P52_NPU100_BASELINE_ALIGN/ARCHITECTURE_SCOPE_AUDIT_20261020.json",
+      "capacity_observation": {
+        "joint_and_s112_synthesis_parallel_int8_multipliers": 256,
+        "independent_body_parallel_int8_multipliers": 1024,
+        "integrated_1024_qualified": false
+      },
+      "decision_reason": "No source-bound integrated 1024 evidence. Existing full-joint/synthesis use PAIR_ENABLE=0; separate 1024-body efficiency does not close this gap."
+    },
+    "IM2COL_PREP_STAGE_S112": {
+      "root": "dataflow/P52_NPU100_BASELINE_ALIGN/candidates/IM2COL_PREP_STAGE_S112",
+      "parent": "P52_NPU100_BASELINE_ALIGN",
+      "status": "historical_256_lane_fallback",
+      "decision": "pending",
+      "hypothesis": "Historical IM2COL prep-stage timing experiment on one 16x16 fallback engine.",
+      "manifest": "flow_state/contract_revisions/20261020_NPU1024/S112_RECORDED_SOURCE_LOCK.json",
+      "manifest_root": ".",
+      "full_evidence": "dataflow/P52_NPU100_BASELINE_ALIGN/results/joint/20261020_083516_s112_full_nominal_s91_s91/evidence.json",
+      "stress_evidence": "dataflow/P52_NPU100_BASELINE_ALIGN/results/joint/20261020_085030_s112_full_stress_s91_s91/evidence.json",
+      "synthesis_evidence": "dataflow/P52_NPU100_BASELINE_ALIGN/candidates/IM2COL_PREP_STAGE_S112/RESULT.json",
+      "scope_audit": "dataflow/P52_NPU100_BASELINE_ALIGN/ARCHITECTURE_SCOPE_AUDIT_20261020.json",
+      "capacity_observation": {
+        "parallel_int8_multipliers": 256,
+        "array_apm": 128,
+        "total_apm": 156,
+        "mesh_count": 1,
+        "scope": "single_16x16_fallback",
+        "qualifies_current_target": false
+      },
+      "decision_reason": "Nominal/stress functionality and 94.8677 MHz synthesis remain historical fallback evidence; 256 != 1024."
+    },
+    "P61_ELASTIC_FOUR_ARRAY": {
+      "root": "dataflow/P61_ELASTIC_FOUR_ARRAY",
+      "parent": "P60_NATIVE4_DIRECT_B_HIT",
+      "status": "simulation_research_pending_integration",
+      "decision": "pending",
+      "manifest": "dataflow/P61_ELASTIC_FOUR_ARRAY/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "hypothesis": "Decouple credit-based loading, four-mesh computation and ordered writeback with complete transaction ownership.",
+      "capacity_observation": {
+        "core_layer_parallel_int8_multipliers": 1024,
+        "mesh_count": 4,
+        "elaborated_core_peak_products": 1024,
+        "core_verified_bytes": 11520,
+        "integrated_target_qualified": false
+      },
+      "decision_reason": "27 same-model engine comparisons and 9 core layers pass; upstream waiting and global scratchpad ownership still serialize integrated scheduling. Resource estimates only; full 74-op and routed target gates remain unqualified."
+    },
+    "P62_REGION_TILE_PIPELINE": {
+      "root": "dataflow/P62_REGION_TILE_PIPELINE",
+      "parent": "P61_ELASTIC_FOUR_ARRAY",
+      "status": "quick_core_simulation_research_pending_full_integration",
+      "decision": "pending",
+      "manifest": "dataflow/P62_REGION_TILE_PIPELINE/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "hypothesis": "Region ownership, multi-inflight native epoch and two C contexts overlap preparation, four-array compute and post/store.",
+      "capacity_observation": {
+        "core_layer_parallel_int8_multipliers": 1024,
+        "mesh_count": 4,
+        "max_native_inflight": 3,
+        "core_peak_useful_products": 1024,
+        "protocol_committed_bytes": 17664,
+        "integrated_target_qualified": false
+      },
+      "decision_reason": "12 quick core matrix runs pass; same-cache nine-layer cycles improve 60095 to 37184 nominal and 69014 to 43992 under DMA pressure. Whole-layer view, CPU/MMIO/full74, mapped resources and routed target gates remain unqualified."
+    },
+    "P63_NATIVE_K_PANEL": {
+      "root": "dataflow/P63_NATIVE_K_PANEL",
+      "parent": "P62_REGION_TILE_PIPELINE",
+      "status": "quick_core_simulation_research_pending_full_integration",
+      "decision": "pending",
+      "manifest": "dataflow/P63_NATIVE_K_PANEL/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "hypothesis": "Concatenate input-group A/B slices in the existing 256-row banks before each native launch; reduce intermediate INT32 writeback and old-C reads.",
+      "decision_reason": "20 serial quick tests pass. Same cache4/reuse1 extended-15 cycles improve 117028 to 102748 nominal (12.202%) and 141103 to 131535 stress (6.781%); initial 15% reduction target missed. Retain research RTL; full74/CPU-MMIO/mapped-resource/routed-target gates remain pending.",
+      "capacity_observation": {
+        "core_layer_parallel_int8_multipliers": 1024,
+        "mesh_count": 4,
+        "core_peak_useful_products": 1024,
+        "protocol1_committed_bytes": 17664,
+        "protocol2_committed_bytes": 8192,
+        "integrated_target_qualified": false
+      },
+      "quick_evidence": {
+        "matrix": "dataflow/P63_NATIVE_K_PANEL/results/20261020_211703_matrix/RESULT.json",
+        "runs": 20,
+        "layer_checks": 136,
+        "protocol_checks": 4,
+        "selected_core_fingerprint": "f43ac08aea11a2c29c45ab244e4052aa11383b0849853206d8652138f20d3d48"
+      }
+    },
+    "P64_STREAM_IM2COL": {
+      "root": "dataflow/P64_STREAM_IM2COL",
+      "parent": "P63_NATIVE_K_PANEL",
+      "status": "rejected_user_cost_benefit_decision",
+      "decision": "rejected",
+      "manifest": "dataflow/P64_STREAM_IM2COL/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "hypothesis": "Stream ordered source row pairs with 16 row credits; independent spatial gathers write channel pairs into parity-split A banks.",
+      "decision_reason": "User rejected P64: whole-layer benefit does not justify replicated gather/resource cost. Retain measured evidence and reference RTL; stop this optimization direction. Review existing traffic/residency/task granularity before selecting new hardware.",
+      "capacity_observation": {
+        "core_layer_parallel_int8_multipliers": 1024,
+        "mesh_count": 4,
+        "core_peak_useful_products": 1024,
+        "protocol1_committed_bytes": 17664,
+        "protocol2_committed_bytes": 8192,
+        "integrated_target_qualified": false
+      },
+      "quick_evidence": {
+        "matrix": "dataflow/P64_STREAM_IM2COL/results/20261020_222536_matrix/RESULT.json",
+        "runs": 24,
+        "layer_checks": 136,
+        "protocol_checks": 6,
+        "selected_core_fingerprint": "771ebb0334e53709f85ee43cdc81f8825e06e1d4d3851ce63b58b2e7507d549c"
+      },
+      "resource_budget_proven": false,
+      "baseline_promoted": false,
+      "development_active": false,
+      "decision_record": "dataflow/P64_STREAM_IM2COL/DECISION.json"
+    },
+    "P65_SAFE_WEIGHT_REUSE": {
+      "root": "dataflow/P65_SAFE_WEIGHT_REUSE",
+      "parent": "P63_NATIVE_K_PANEL",
+      "status": "quick_function_pass_performance_screen_failed",
+      "decision": "rejected",
+      "manifest": "dataflow/P65_SAFE_WEIGHT_REUSE/MANIFEST.json",
+      "manifest_format": "p52_rtl_bundle",
+      "hypothesis": "Reuse multi-input-group 1x1 weights using destination residency plus grouped small cache packets in unchanged128KiB payload RAM.",
+      "resource_budget_proven": false,
+      "baseline_promoted": false,
+      "decision_reason": "Rejected at predeclared5pct cycle-reduction screen: nominal15 saves1.0706pct and stress15 saves4.6512pct;29-layer sample saves0.6444/3.1279pct. Weight bytes fall30.2827pct but descriptor count and panel production remain; small-layer regressions exist. Retain reusable metadata/cache RTL only.",
+      "capacity_observation": {
+        "core_layer_parallel_int8_multipliers": 1024,
+        "mesh_count": 4,
+        "core_peak_useful_products": 1024,
+        "integrated_target_qualified": false
+      },
+      "quick_evidence": {
+        "matrix": "dataflow/P65_SAFE_WEIGHT_REUSE/results/20261020_230208_matrix/RESULT.json",
+        "runs": 18,
+        "layer_checks": 236,
+        "protocol_checks": 6,
+        "selected_core_fingerprint": "b135a6eef6fdd02b1cf36bd4c2c21a614cd1db871832c8619dba9581713773e3"
+      }
+    },
+    "P77_CHISEL_1024_QUICK": {
+      "root": "dataflow/P77_CHISEL_1024_QUICK",
+      "parent": "P02_UPSTREAM",
+      "status": "quick_function_pass_performance_regression",
+      "hypothesis": "Chisel four-mesh generator, credit reads, synchronous memories and P02/P63 peripheral ABI adaptation",
+      "decision": "quarantined",
+      "decision_reason": "Retain first Chisel integration version; slower than P02, below utilization target. Do not promote.",
+      "scope_audit": "dataflow/P77_CHISEL_1024_QUICK/CAPACITY_OBSERVATION.json",
+      "capacity_observation": {
+        "parallel_int8_products": 1024,
+        "peak_concurrent_useful_products": 1024,
+        "proof": "quick single-clock integrated elaboration and simulation; target CPU/bus/CDC binding absent"
+      },
+      "full_target_qualified": false
+    }
+  },
+  "paths": {
+    "ledger": "flow_state/LEDGER.jsonl",
+    "decisions": "flow_state/DECISIONS.json",
+    "runner_logs": "results/flow_runner",
+    "research": "research/NPU_DESIGN_REFERENCES_20261018"
+  },
+  "fingerprint_globs": [
+    "npu/**/*.sv",
+    "npu/**/*.v",
+    "rtl/**/*.sv",
+    "rtl/**/*.mem",
+    "firmware/**/*.c",
+    "firmware/**/*.h",
+    "sim/**/*.svh",
+    "tools/**/*.py",
+    "dataflow/*/MANIFEST.json",
+    ".npu-timing-mvp.json"
+  ],
+  "identity_status_prefixes": [
+    "npu/",
+    "rtl/",
+    "firmware/",
+    "sim/",
+    "tools/",
+    "dataflow/",
+    ".npu-timing-mvp.json"
+  ],
+  "gates": {
+    "frozen": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage frozen",
+      "pass_pattern": "\"pass\": true"
+    },
+    "address": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage address",
+      "pass_pattern": "\"pass\": true"
+    },
+    "debug": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage debug",
+      "pass_pattern": "\"pass\": true"
+    },
+    "full": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage full",
+      "pass_pattern": "\"pass\": true"
+    },
+    "synth": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage synth",
+      "pass_pattern": "\"pass\": true"
+    },
+    "directed_audit": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage directed_audit",
+      "pass_pattern": "\"pass\": true"
+    },
+    "route": {
+      "command": "python tools/npu_flow.py verify --candidate {candidate} --stage route",
+      "pass_pattern": "\"pass\": true"
+    },
+    "capacity": {
+      "command": "python tools/npu_flow.py capacity --candidate {candidate}",
+      "pass_pattern": "\"pass\": true"
+    }
+  },
+  "current_candidate": "P52_NPU100_BASELINE_ALIGN",
+  "architecture_contract": {
+    "revision": "2026-10-20-1024-parallel-int8-v1",
+    "enforced": true,
+    "parallel_int8_multipliers": 1024,
+    "dtype": "signed INT8 x signed INT8",
+    "capacity_definition": "1024 independent useful products in the same NPU clock cycle; time multiplexing, duplicate/discarded cluster outputs and busy-cycle counters cannot establish capacity.",
+    "reference_topology": "Four 16x16 meshes in two direct-A pairs; architectural alternatives require the same measured capacity and observable output semantics.",
+    "packed_int8_lanes_per_apm": 2,
+    "reference_array_apm": 512,
+    "total_apm_max": 650,
+    "lut_target": 60000,
+    "ff_target": 80000,
+    "bram36k_equivalent_target": 240,
+    "bram_policy": "2026-10-23 final contract: hard <=250; prefer230-240; real DRM18=0.5 and physical ports audited",
+    "utilization_min": 0.8,
+    "utilization_metric": "useful_products/(1024*elapsed_npu_cycles)",
+    "fast_utilization": "Same integrated implementation; representative layer measurement window and exclusions must be explicit.",
+    "final_utilization": "Full nominal and stress workload windows, no excluded cycles; raw product counts, peak concurrency and elapsed cycles required.",
+    "evidence_schema": "npu-target-evidence-v1",
+    "evidence_contract": "tools/NPU1024_EVIDENCE.md",
+    "identity_binding": [
+      "top",
+      "parameters",
+      "defines",
+      "selected source SHA256",
+      "NPU/CPU/bus clocks",
+      "implementation fingerprint"
+    ],
+    "historical_policy": "Keep original records unchanged. 256-lane fallback function/PPA and separate 1024-body efficiency cannot be combined as one integrated result.",
+    "execution_policy": {
+      "subagents": false,
+      "eda_serial": true,
+      "max_threads": 16,
+      "board": "unchanged D750; no Flash/SD writes"
+    },
+    "bram36k_equivalent_max": 250,
+    "lut_absolute_max": 70000,
+    "ff_absolute_max": 90000
+  },
+  "active_user_contract": "dataflow/P125_GRAPH_FUSED_80/LONGTERM_GOAL_STATE.json",
+  "active_research": {
+    "goal": "P125_GRAPH_FUSED_80",
+    "policy": "dataflow/P125_GRAPH_FUSED_80/AUTONOMOUS_PPA_POLICY.json",
+    "live": "dataflow/P125_GRAPH_FUSED_80/AUTONOMOUS_PPA_LIVE.json",
+    "storage_verification": "dataflow/P125_GRAPH_FUSED_80/analysis/WSL_F_MIGRATION_VERIFIED.json",
+    "legacy_current_candidate_role": "Historical target-evidence registry only; read live P125 research context for active work."
+  }
+}

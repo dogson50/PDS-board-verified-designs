@@ -1,0 +1,55 @@
+{
+  "candidate": "p125_shared_compute4_bound_adaptive",
+  "parent": "ARCH67",
+  "top": "p125_shared_compute4",
+  "status": "completed",
+  "scope": "standalone parent with exact promoted P125AdaptiveCompute child; no full74 or route gate",
+  "tool": {
+    "pds": "Fabric Compiler 2025.2",
+    "threads": 4,
+    "return_code": 0,
+    "elapsed_s": 114.875
+  },
+  "source": {
+    "directory": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_052440_MODULE_p125_shared_compute4_bound_adaptive_threads4\\rtl",
+    "parent_sha256": "5370cf42b4e40d7cc1d05f72f0de1563d8f8fa87a5beea921a2433d63c2c9aa6",
+    "adaptive_child_sha256": "bd5bfe76dcbad73b7e36abe95fd3768f01dfcbaa2a026d9a8a7cedf9e5d7345e"
+  },
+  "constraint": {
+    "path": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_052440_MODULE_p125_shared_compute4_bound_adaptive_threads4\\module100.fdc",
+    "sha256": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+    "clock": "clk",
+    "period_ns": 10.0
+  },
+  "evidence": {
+    "log": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_052440_MODULE_p125_shared_compute4_bound_adaptive_threads4\\PDS_SYNTHESIS.log",
+    "run_tcl": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_052440_MODULE_p125_shared_compute4_bound_adaptive_threads4\\run.tcl",
+    "snr": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_052440_MODULE_p125_shared_compute4_bound_adaptive_threads4\\build\\prj_tasks\\syn_1\\synthesize\\p125_shared_compute4.snr"
+  },
+  "metrics": {
+    "lut": 15328.0,
+    "ff": 36872.0,
+    "bram36eq": 0.0,
+    "apm": null,
+    "setup": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 1.077,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 97098
+      }
+    ],
+    "hold": [
+      {
+        "launch_clock": "clk",
+        "capture_clock": "clk",
+        "wns_ns": 0.619,
+        "tns_ns": 0.0,
+        "failing_endpoints": 0,
+        "total_endpoints": 97098
+      }
+    ]
+  }
+}

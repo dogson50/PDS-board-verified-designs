@@ -1,0 +1,50 @@
+{
+  "pass": true,
+  "compile": {
+    "command": [
+      "/nix/store/0zhg9pq5x1kjgmhy2zdqgj1q310wr5d4-verilator-5.050/bin/verilator",
+      "--binary",
+      "--timing",
+      "--assert",
+      "-Wno-fatal",
+      "--top-module",
+      "tb_job_config_exact",
+      "--Mdir",
+      "/root/d750_p125/20261027_145815_JOB_MARGIN2_STRIDE/miter",
+      "-o",
+      "sim",
+      "-j",
+      "4",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_graph74_job.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_stream_read_mux.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_dma_read128.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_unified_tagged_read_engine.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_graph74_ddr_view4.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_runtime_weights.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_graph74_retire.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_graph74_upsample.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_runtime_mirror_external.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_residual_ddr.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_linear_copy.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/rtl/p125_stream_fifo.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/parent.sv",
+      "/mnt/e/PDS_CPU/D750_NPU_YOLO_20261018/dataflow/P125_GRAPH_FUSED_80/analysis/20261027_145815_JOB_MARGIN2_STRIDE/tb.sv"
+    ],
+    "exit_code": 0,
+    "log": "compile.log",
+    "sha256": "f9e81e6fc90a8d4981528388167b8a5d9c8d284ca1e53e8d82128a23c7795653"
+  },
+  "run": {
+    "command": [
+      "/root/d750_p125/20261027_145815_JOB_MARGIN2_STRIDE/miter/sim"
+    ],
+    "exit_code": 0,
+    "log": "directed.log",
+    "sha256": "b9412cbf34d092caa7becb299704f114475d731b80eef6ebc507c0712e2f0664"
+  },
+  "object_directory": "/root/d750_p125/20261027_145815_JOB_MARGIN2_STRIDE/miter",
+  "summary": [
+    "PASS JOB_CONFIG_EXACT cases=512 cycles=6143 complete_top_outputs=1 config_noise=1 busy_start=1"
+  ],
+  "scope": "Actual Job pair and exact children; all top outputs compared cycle-by-cycle; exhaustive kind/stride/kernel configuration boundary with shape variants, configuration noise and starts while busy. No compute responses; final full74 remains required for changed RTL."
+}

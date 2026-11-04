@@ -1,6 +1,8 @@
 # PDS-board-verified-designs
 
-**最新星枢交互集成版**：[v0.5.0-d750-lcd-touch-freertos-o3](designs/v0.5.0-d750-lcd-touch-freertos-o3)，D750 170 MHz + LCD/GT911 + FreeRTOS，全程序 O3/DDR 执行，测评中触摸与切页正常。12/12 时序及实板验收通过；实测约 5.385 CoreMark/MHz（含正常系统负载），NPU 保持关闭。CPU 优化基线仍独立保留。
+**最新 CPU + NPU 完整系统**：[R15 CPU125 / NPU100 / DMA200 / RGB565 检测](designs/r15-cpu125-npu100-hdmi-detection-20261104)。包含已上板的 PDS 工程、RTL/IP/约束、最终布线数据库和比特流、CPU/FreeRTOS 源码与程序、模型权重和 SD 资源。支持检测框旁显示类别与置信度、启动/停止推理、CPU 实测自动停推理和停止后清框。12 组内部时序报告、74 算子仿真及本次板上功能验证通过；模型为 YOLOv8n COCO80 通用目标检测。
+
+**此前星枢交互集成版**：[v0.5.0-d750-lcd-touch-freertos-o3](designs/v0.5.0-d750-lcd-touch-freertos-o3)，D750 170 MHz + LCD/GT911 + FreeRTOS，全程序 O3/DDR 执行，测评中触摸与切页正常。12/12 时序及实板验收通过；实测约 5.385 CoreMark/MHz（含正常系统负载），NPU 保持关闭。CPU 优化基线仍独立保留。
 
 **当前 CPU 性能开发基线**：[D750 / D715-D635 v0.4（170 MHz）](designs/v0.4.0-d750-d715-cpu170)，已完成 P&R 与实板验证，CoreMark performance 为 **5.351274493 CoreMark/MHz**。此版本由 `d750-release` 合入 `main`；原 C09 v0.4、v0.5 视频集成候选和触摸屏历史工作均独立保留，不参与本次 CPU 改动。
 

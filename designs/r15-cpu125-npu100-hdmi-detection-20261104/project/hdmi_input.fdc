@@ -1,0 +1,70 @@
+# HDMI receiver input pins for the LCD/GT911 + 720p HDMI fusion.
+# Official PGL200Pro HDMI receiver parallel bus. The receiver has already
+# decoded TMDS and presents RGB888 plus DE/HS/VS synchronous to pixclk_in.
+define_attribute {p:pixclk_in} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:pixclk_in} {PAP_IO_LOC} {K21}
+define_attribute {p:vs_in} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:vs_in} {PAP_IO_LOC} {H24}
+define_attribute {p:hs_in} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:hs_in} {PAP_IO_LOC} {J23}
+define_attribute {p:de_in} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:de_in} {PAP_IO_LOC} {H23}
+define_attribute {p:r_in[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[7]} {PAP_IO_LOC} {H22}
+define_attribute {p:r_in[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[6]} {PAP_IO_LOC} {G20}
+define_attribute {p:r_in[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[5]} {PAP_IO_LOC} {G21}
+define_attribute {p:r_in[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[4]} {PAP_IO_LOC} {K20}
+define_attribute {p:r_in[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[3]} {PAP_IO_LOC} {J20}
+define_attribute {p:r_in[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[2]} {PAP_IO_LOC} {J19}
+define_attribute {p:r_in[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[1]} {PAP_IO_LOC} {H19}
+define_attribute {p:r_in[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:r_in[0]} {PAP_IO_LOC} {M15}
+define_attribute {p:g_in[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[7]} {PAP_IO_LOC} {L15}
+define_attribute {p:g_in[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[6]} {PAP_IO_LOC} {K16}
+define_attribute {p:g_in[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[5]} {PAP_IO_LOC} {K17}
+define_attribute {p:g_in[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[4]} {PAP_IO_LOC} {K15}
+define_attribute {p:g_in[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[3]} {PAP_IO_LOC} {J16}
+define_attribute {p:g_in[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[2]} {PAP_IO_LOC} {J15}
+define_attribute {p:g_in[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[1]} {PAP_IO_LOC} {J14}
+define_attribute {p:g_in[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:g_in[0]} {PAP_IO_LOC} {L14}
+define_attribute {p:b_in[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[7]} {PAP_IO_LOC} {M14}
+define_attribute {p:b_in[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[6]} {PAP_IO_LOC} {M17}
+define_attribute {p:b_in[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[5]} {PAP_IO_LOC} {M16}
+define_attribute {p:b_in[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[4]} {PAP_IO_LOC} {L17}
+define_attribute {p:b_in[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[3]} {PAP_IO_LOC} {H18}
+define_attribute {p:b_in[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[2]} {PAP_IO_LOC} {J18}
+define_attribute {p:b_in[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[1]} {PAP_IO_LOC} {J21}
+define_attribute {p:b_in[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:b_in[0]} {PAP_IO_LOC} {L18}
+foreach pin {pixclk_in vs_in hs_in de_in r_in[7] r_in[6] r_in[5] r_in[4] r_in[3] r_in[2] r_in[1] r_in[0] g_in[7] g_in[6] g_in[5] g_in[4] g_in[3] g_in[2] g_in[1] g_in[0] b_in[7] b_in[6] b_in[5] b_in[4] b_in[3] b_in[2] b_in[1] b_in[0]} {
+    define_attribute [format {p:%s} $pin] {PAP_IO_VCCIO} {3.3}
+    define_attribute [format {p:%s} $pin] {PAP_IO_STANDARD} {LVCMOS33}
+    define_attribute [format {p:%s} $pin] {PAP_IO_NONE} {TRUE}
+    define_attribute [format {p:%s} $pin] {PAP_IO_REGISTER} {TRUE}
+}
+
+
+# Official HDMI_IN reference mode: 1280x720@60, 74.25 MHz.
+create_clock -name {pixclk_in} [get_ports {pixclk_in}] -period {13.468} -waveform {0.000 6.734}
+set_clock_groups -name hdmi_input_clock -asynchronous -group [get_clocks {pixclk_in}]

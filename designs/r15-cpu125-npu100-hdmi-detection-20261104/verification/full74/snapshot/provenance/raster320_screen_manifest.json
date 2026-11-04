@@ -1,0 +1,18 @@
+{
+  "baseline": "E:\\PDS_CPU\\D750_NPU_YOLO_20261018\\dataflow\\P125_GRAPH_FUSED_80\\analysis\\20261027_171026_FABRIC_ENTRY_EXACT_CHILDREN\\raster320\\RESULT.json",
+  "baseline_sha256": "80e525738f93b4fa5df038d5716f95dfd05f983c6fc6aade918d5fca4d9dd9a6",
+  "changed_module": "p125_raster_reader_external",
+  "parameters": {
+    "MAX_ROW_WORDS": 320
+  },
+  "full_source_sha256": "757f6411ae568d2255bfe3a34aa345fcf2a2a95461c6cee0fc4519162aae8d51",
+  "files_sha256": {
+    "launcher.py": "0ba9cfe531f63f406477782d92ebfbc9df7fb4c9a302d129322eebb9616627a5",
+    "module.fdc": "688ec16f7c1c39eedb2e7847b54fc094fbb3c56fde28e399cebc983d9d1c8f98",
+    "p125_raster_reader.sv": "757f6411ae568d2255bfe3a34aa345fcf2a2a95461c6cee0fc4519162aae8d51",
+    "run.tcl": "bd2a1505f4bfe60450a03d499f0585246efc36602506f10eb6b846a59037cffe",
+    "rtl\\p125_exact_raster320.sv": "da00cbc296ab2e8b5ca6285553d8c2b1de62ffaa6573f4f8abc6c0bde9f156b0",
+    "rtl\\p125_raster_reader_external.sv": "e0585973230dcee3dbd9bbd413bfb1cb708b852ba55ee5ee84f96828cf6b6764"
+  },
+  "hypothesis": "Distribute load_index row multiplier using existing strip_words register. No new state, cycle or handshake; all collision/error checks retained."
+}
