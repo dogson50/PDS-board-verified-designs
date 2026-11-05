@@ -1,0 +1,159 @@
+{
+  "schema": "pds-repository-catalog-v1",
+  "updated": "2026-11-05",
+  "repository": "https://github.com/dogson50/PDS-board-verified-designs",
+  "recommended_version": "r15",
+  "versions": [
+    {
+      "id": "r15", "name": "R15 CPU + NPU + HDMI 完整系统", "group": "recommended",
+      "ref_kind": "branch", "ref": "release/r15-cpu125-npu100-hdmi-detection-20261104",
+      "commit": "696b1f236b8fbebb3d1ae5d3a57a60fae255ac50",
+      "path": "designs/r15-cpu125-npu100-hdmi-detection-20261104", "readme": "README.md",
+      "clocks": "CPU125 / NPU100 / 应用DMA200 / nativeDDR125 MHz",
+      "purpose": "HDMI 摄像头输入；板上 COCO80 推理；框与类别置信度；FreeRTOS 与 CPU 测评",
+      "qualification": "完整74有视频仿真、整机布线和12项内部时序摘要、现场功能通过；非生产/PVT全签核",
+      "evidence": ["RELEASE.json", "PROVENANCE.json", "PACKAGE_MANIFEST.json"],
+      "artifacts": ["project/D750_LCD_TOUCH.pds", "bitstream/colorbar2hdmi_ddr_test.sbit", "firmware/FREERTOS.BIN"],
+      "bit_sha256": "e150dc5b194721b997bbab0928aa8b5768a215725f185b2727ed959d9d293d36",
+      "firmware_sha256": "47bd9b7104aa7c3b217dc88b83ff36f5d61e092136bfba845d00cf211cfa0538"
+    },
+    {
+      "id": "hdmi-v061", "name": "v0.6.1 LCD/触摸 + HDMI 输入基线", "group": "baseline",
+      "ref_kind": "branch", "ref": "release/v0.6.1-d750-lcd-touch-hdmi-in720p",
+      "commit": "3d46545881504b1e5278a2486ddeb133a7b6ac87",
+      "path": "designs/v0.6.1-d750-lcd-touch-hdmi-in720p", "readme": "README.md",
+      "clocks": "CPU170 MHz；NPU关闭；720p60",
+      "purpose": "无 NPU 的 HDMI 输入至 DDR 再输出，LCD/GT911/FreeRTOS",
+      "qualification": "12项时序通过、板上程序运行及物理显示由用户确认；README中的早期待确认以RELEASE.json为准",
+      "evidence": ["evidence/RELEASE.json"],
+      "artifacts": ["bitstream/colorbar2hdmi_ddr_test_720p_txfix.sbit", "software/freertos_demo/build/freertos_demo.bin"]
+    },
+    {
+      "id": "cpu-d750-170", "name": "D750 / D715-D635 CPU170 基线", "group": "baseline",
+      "ref_kind": "tag", "ref": "v0.4.0-d750-d715-cpu170",
+      "commit": "89e824e27698325afe5d637d88cdbc143a571e9d",
+      "path": "designs/v0.4.0-d750-d715-cpu170", "readme": "README.md",
+      "clocks": "CPU170 MHz；NPU关闭",
+      "purpose": "独立 CPU、Cache、DDR 与裸机性能基线",
+      "qualification": "物理时序与CPU/DDR板测通过，裸机5.351274493 CoreMark/MHz；不转移到R15集成版",
+      "evidence": ["evidence/board/COREMARK_RESULT.json"], "artifacts": []
+    },
+    {
+      "id": "lcd-freertos-v05", "name": "v0.5 LCD/触摸 + FreeRTOS O3", "group": "history",
+      "ref_kind": "tag", "ref": "v0.5.0-d750-lcd-touch-freertos-o3",
+      "commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10",
+      "path": "designs/v0.5.0-d750-lcd-touch-freertos-o3", "readme": "README.md",
+      "clocks": "CPU170 MHz；NPU关闭",
+      "purpose": "LCD、GT911、FreeRTOS/O3与DDR程序执行",
+      "qualification": "历史时序、显示、触摸与CPU测评证据；GitHub旧Latest指向此版本",
+      "evidence": ["evidence/RELEASE.json"], "artifacts": []
+    },
+    {
+      "id": "hdmi-only-v05", "name": "v0.5 HDMI-only 1080p", "group": "history",
+      "ref_kind": "tag", "ref": "v0.5.0-d750-hdmi-only-1080p",
+      "commit": "4069482b872b39c9598cdbc0e7ba418782f208b8",
+      "path": "designs/v0.5.0-d750-hdmi-only-1080p", "readme": "README.md",
+      "clocks": "以此版工程为准",
+      "purpose": "独立HDMI-only 1080p视频演示及主机摄像头工作流",
+      "qualification": "独立历史视频版，非R15的HDMI输入/NPU整机",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "v1-host-yunet", "name": "V1 主机YuNet + FPGA视频/NPU计算验证", "group": "history",
+      "ref_kind": "branch", "ref": "feat/d750-soc125-host-yunet-v1",
+      "commit": "4ba248f84eda5eb36e253f6efbb7a9de60730d91",
+      "path": "designs/v0.6.0-d750-175-camera-touch-integration", "readme": "README_CN.md",
+      "clocks": "实际CPU125 / NPU50 MHz；目录175是历史名称",
+      "purpose": "PC运行YuNet并画框，经以太网送FPGA显示；NPU执行独立Golden测试",
+      "qualification": "现场视频、动态框和触摸确认；不代表板载NPU完整人脸推理",
+      "evidence": ["evidence/soc125_hdmi180_20261023/USER_FIELD_CHECK_20261023.json"], "artifacts": []
+    },
+    {
+      "id": "c09-v04", "name": "v0.4 C09缓存地址修复SoC", "group": "history",
+      "ref_kind": "tag", "ref": "v0.4.0-c09-cache-regions-npu-optional",
+      "commit": "8785195e235fe5aa7e51af8ca29077ebcfb13c65",
+      "path": "designs/v0.4.0-c09-cache-regions-npu-optional", "readme": "README.md",
+      "clocks": "CPU200 MHz；通过的是NPU关闭版",
+      "purpose": "旧CPU SoC的Boot D-cache修复和cached-DMA所有权",
+      "qualification": "NPU关闭时板测与CoreMark长测通过；与D750 CPU170是不同CPU基线，NPU开启未完成验收",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "s30-r17-v03", "name": "v0.3 S30 + 标准L2 R17", "group": "history",
+      "ref_kind": "tag", "ref": "v0.3.0-s30-standard-l2-r17",
+      "commit": "6fe3b2c0486f614e3b33072b12c3c484ecac8b10",
+      "path": "designs/v0.3.0-s30-standard-l2-r17", "readme": "README.md",
+      "clocks": "CPU200 MHz；旧CPU工程",
+      "purpose": "64KiB标准L2、UART与SD大程序",
+      "qualification": "历史时序与实板功能通过；不是D750/R15的CPU200资格",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "uart-v02", "name": "v0.2 UART下载SoC", "group": "history",
+      "ref_kind": "tag", "ref": "v0.2.0", "commit": "da1a15b83a5cdd5b0047cdb539b096378044b037",
+      "path": "designs/v0.2.0-soc-uart-download", "readme": "README.md",
+      "clocks": "以此版工程为准",
+      "purpose": "CPU启动、Boot SRAM、UART固件下载与DDR AXIS适配",
+      "qualification": "历史板上启动、下载、心跳和约束内时序通过；无NPU",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "b044-v02", "name": "v0.2 B044 R0以太网摄像头", "group": "history",
+      "ref_kind": "tag", "ref": "v0.2.0-r0-b044", "commit": "dddaf226fb0e30f80ee6ba53a1f18177b1e51893",
+      "path": "designs/v0.2.0-r0-ethernet-camera-720p", "readme": "README.md",
+      "clocks": "720p视频工程",
+      "purpose": "PC摄像头经以太网至DDR/HDMI，支持回传核对",
+      "qualification": "历史视频实板约29FPS、回传RGB565一致；与v0.2 UART版是不同设计",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "colorbar-v01", "name": "v0.1 DDR至HDMI彩条", "group": "history",
+      "ref_kind": "tag", "ref": "v0.1.0", "commit": "e82139cff4995b44f79121d8894ed5c24d6f881e",
+      "path": "designs/v0.1.0-ddr2hdmi-720p60-colorbar", "readme": "README.md",
+      "clocks": "720p60视频工程",
+      "purpose": "最早的DDR到HDMI彩条链路",
+      "qualification": "历史上板通过；不是摄像头检测工程",
+      "evidence": [], "artifacts": []
+    },
+    {
+      "id": "r12-handoff", "name": "R12跨电脑布线交接", "group": "candidate",
+      "ref_kind": "branch", "ref": "handoff/r12-cpu125-npu100-app200-20261103",
+      "commit": "362969645a5ead7ac1d9735b51141965351fffce",
+      "path": "designs/r12-cpu125-npu100-app200-20261103", "readme": "README.md",
+      "clocks": "CPU125 / NPU100 / 应用DMA200 / nativeDDR125 MHz",
+      "purpose": "冻结RTL、综合证据、5,996,172周期Full74，供另一电脑实施物理实现",
+      "qualification": "仅综合/仿真交接；无合格布线和bit；DDR/PHY负项未豁免，不能当作上板版",
+      "evidence": ["PACKAGE_MANIFEST.json"], "artifacts": []
+    },
+    {
+      "id": "c10-demo", "name": "C10 COCO80以太网检测演示r1", "group": "candidate",
+      "ref_kind": "branch", "ref": "release/c10-contest-demo-r1", "commit": "e651e4405a2df56ed95d9cb6961ab5758f1069dc",
+      "path": "docs/contest_delivery_20261103", "readme": "README_CN.md",
+      "clocks": "CPU125 / NPU50 MHz",
+      "purpose": "以太网输入的板上Graph74/DFL/NMS/OSD演示，约1.31FPS",
+      "qualification": "冻结演示与15分钟检查点已有；非最终全功能签核，外部IO/集成CoreMark等边界见冻结说明；不混用R15成绩",
+      "evidence": ["DATA_TABLE_CN.md", "MEASUREMENTS_ONE_PAGE_CN.md"], "artifacts": []
+    },
+    {
+      "id": "cpu-ethernet-v05-candidate", "name": "v0.5 CPU + 以太网视频候选", "group": "candidate",
+      "ref_kind": "tag", "ref": "v0.5.0-d750-lcd-touch-freertos-o3",
+      "commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10",
+      "path": "designs/v0.5.0-cpu-ethernet-hdmi-integrated", "readme": "README.md",
+      "clocks": "旧CPU200 MHz候选",
+      "purpose": "CPU、SD、DDR与以太网视频集成探索；由相邻历史tag固定归档",
+      "qualification": "部分CPU/DDR/物理证据已有，视频/HDMI现场与完整外部IO未验收；同一tag内也有候选目录，不代表全部verified",
+      "evidence": [], "artifacts": []
+    }
+  ],
+  "branches": [
+    {"name": "main", "commit": "5f7975fd9ab700bcb52627cb231813386a6dfd10", "role": "版本导航和原有历史归档；最新工程通过版本链接进入", "version_id": null},
+    {"name": "release/r15-cpu125-npu100-hdmi-detection-20261104", "commit": "696b1f236b8fbebb3d1ae5d3a57a60fae255ac50", "role": "当前完整系统；源码、bit和CPU程序同版配套", "version_id": "r15"},
+    {"name": "release/v0.6.1-d750-lcd-touch-hdmi-in720p", "commit": "3d46545881504b1e5278a2486ddeb133a7b6ac87", "role": "无NPU HDMI输入基线", "version_id": "hdmi-v061"},
+    {"name": "d750-release", "commit": "89e824e27698325afe5d637d88cdbc143a571e9d", "role": "CPU170历史基线，已有同提交固定tag", "version_id": "cpu-d750-170"},
+    {"name": "hdmi-only-release", "commit": "4069482b872b39c9598cdbc0e7ba418782f208b8", "role": "HDMI-only 1080p历史版，已有同提交固定tag", "version_id": "hdmi-only-v05"},
+    {"name": "feat/d750-soc125-host-yunet-v1", "commit": "4ba248f84eda5eb36e253f6efbb7a9de60730d91", "role": "V1封存；PC YuNet与NPU计算测试分开", "version_id": "v1-host-yunet"},
+    {"name": "feat/d750-l2-fmax", "commit": "09940a06b369b19b4dd9daefbb8b5f2a650d4f02", "role": "独立CPU/L2频率研究历史分支；不继承整机资格", "version_id": null},
+    {"name": "handoff/r12-cpu125-npu100-app200-20261103", "commit": "362969645a5ead7ac1d9735b51141965351fffce", "role": "跨电脑物理实现交接；非已布线/上板版", "version_id": "r12-handoff"},
+    {"name": "release/c10-contest-demo-r1", "commit": "e651e4405a2df56ed95d9cb6961ab5758f1069dc", "role": "历史NPU50以太网检测冻结演示；非当前R15", "version_id": "c10-demo"}
+  ]
+}
